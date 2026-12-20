@@ -278,6 +278,10 @@ func (*CoreMessage_Close) isCoreMessage_Body() {}
 //
 // It carries the facts of the HTTP request that the core needs to decide, as
 // the gateway saw them. The gateway checks none of them against OCPP.
+//
+// When no ConnectResult arrives within a bound, for example because the core
+// is away, the gateway refuses the upgrade itself and the station retries.
+// Proposal: HTTP 503; the M1 recovery ADR fixes the status and the bound.
 type Connect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The gateway node that holds the socket. The core sends every CoreMessage
@@ -558,6 +562,10 @@ func (x *Refused) GetHttpStatus() uint32 {
 }
 
 // Frame carries one WebSocket frame that the station sent.
+//
+// OCPP-J uses text frames only. A binary frame never becomes a Frame.
+// Proposal: the gateway closes the socket with code 1003 (RFC 6455 section
+// 7.4.1) and sends Closed.
 type Frame struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The payload of the frame, byte for byte as received. OCPP-J uses text

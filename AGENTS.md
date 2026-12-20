@@ -119,7 +119,9 @@ proto targets at its end, which only `ocppapi` has.
   `.sql` or `.proto` source and generate them again. Do not edit them by
   hand. golangci-lint skips them. In this repository the generated Go
   code is the public API, so it sits at the import path of each contract,
-  for example `gateway/gateway.pb.go`, and not in a `gen/` folder.
+  for example `gateway/gateway.pb.go`, and not in a `gen/` folder. So
+  the coverage total of `make test` includes the `.pb.go` files and reads
+  low. The coverage target counts hand-written code only.
 - **Branches** follow [Conventional Branch](https://conventionalbranch.org/):
   `feature/`, `bugfix/`, `hotfix/`, `release/` or `chore/`, then a short
   description in lower case with hyphens.

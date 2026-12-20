@@ -81,6 +81,10 @@ message CoreMessage {
 //
 // It carries the facts of the HTTP request that the core needs to decide, as
 // the gateway saw them. The gateway checks none of them against OCPP.
+//
+// When no ConnectResult arrives within a bound, for example because the core
+// is away, the gateway refuses the upgrade itself and the station retries.
+// Proposal: HTTP 503; the M1 recovery ADR fixes the status and the bound.
 message Connect {
   // The gateway node that holds the socket. The core sends every CoreMessage
   // of this connection to this node.
@@ -141,6 +145,10 @@ message Refused {
 }
 
 // Frame carries one WebSocket frame that the station sent.
+//
+// OCPP-J uses text frames only. A binary frame never becomes a Frame.
+// Proposal: the gateway closes the socket with code 1003 (RFC 6455 section
+// 7.4.1) and sends Closed.
 message Frame {
   // The payload of the frame, byte for byte as received. OCPP-J uses text
   // frames, so it is normally UTF-8 text. The gateway does not check it, so
