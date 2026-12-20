@@ -8,8 +8,9 @@
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
-> **Status:** in development, before v1.0.0. The API can change in any
-> commit. Other repositories pin this module by commit until v1.0.0.
+> **Status:** in development, before v1.0.0. The gateway contract is
+> drafted; the other APIs are placeholders. The API can change in any commit.
+> Other repositories pin this module by commit until v1.0.0.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview
@@ -36,16 +37,42 @@ alone, by any project.
 
 ## Contracts
 
-| Contract | Milestone |
-| --- | --- |
-| Gateway contract: Connect, ConnectResult, Frame, Send, Closed, Close | M0 (proto), M1 (in use) |
-| OCPP 1.6 Command, Events and Decider APIs | M1 |
-| OCPP 1.6 Data API, and the Administration API | M2 |
-| OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
-| OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
+Each contract is its own Go package. The packages of the APIs that later
+milestones build hold only their package comment today.
+
+| Package | Contract | Milestone |
+| --- | --- | --- |
+| [`gateway`](gateway) | Gateway contract: Connect, ConnectResult, Frame, Send, Closed, Close | M0 (proto), M1 (in use) |
+| [`ocpp16/command`](ocpp16/command), [`ocpp16/events`](ocpp16/events), [`ocpp16/decider`](ocpp16/decider) | OCPP 1.6 Command, Events and Decider APIs | M1 |
+| [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
+| [`admin`](admin) | Administration API | M2 |
+| [`ocpp201/...`](ocpp201) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
+| [`ocpp21/...`](ocpp21) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
 
 From M2, the MCP tool definitions of the engine are generated from the same
 protos, so the API and the tools cannot drift apart.
+
+## The gateway contract
+
+The OCPP-J gateway holds the charging station sockets and moves raw text
+only. The core runs the OCPP sessions and decides everything. They talk
+through six messages, three in each direction:
+
+| Gateway to core | Core to gateway |
+| --- | --- |
+| `Connect`: a station asks to open a WebSocket | `ConnectResult`: complete (`Accepted`) or refuse (`Refused`) the upgrade |
+| `Frame`: a frame the station sent | `Send`: a frame to send to the station |
+| `Closed`: the socket closed | `Close`: close the socket |
+
+A `GatewayMessage` carries one message from the gateway to the core, and a
+`CoreMessage` one from the core to the gateway. Both carry the station id
+and the connection id.
+
+The contract names no transport. The messages travel through a queue, keyed
+by station id: PostgreSQL by default, NATS JetStream or Kafka by setting.
+Delivery is at least once, so a receiver applies a repeated message only
+once. The proto is
+[`proto/ocppapi/gateway/v1/gateway.proto`](proto/ocppapi/gateway/v1/gateway.proto).
 
 ## Requirements
 
@@ -61,8 +88,24 @@ go get github.com/evcorehq/ocppapi
 
 ## Usage
 
-The contracts come in the next pull requests. Each contract is its own
-package, with a runnable example.
+A gateway node tells the core that a station asks to connect:
+
+```go
+msg := &gateway.GatewayMessage{
+    StationId:    "CP001",
+    ConnectionId: "c-7f3a",
+    Body: &gateway.GatewayMessage_Connect{
+        Connect: &gateway.Connect{
+            GatewayId:    "gw-1",
+            Subprotocols: []string{"ocpp1.6"},
+        },
+    },
+}
+
+data, err := proto.Marshal(msg) // put data on the queue, keyed by "CP001"
+```
+
+The package examples on pkg.go.dev show the other messages.
 
 ## Change a proto
 
@@ -80,7 +123,9 @@ modules:
 
 | Module | Why |
 | --- | --- |
-| None yet | `google.golang.org/protobuf` joins with the first proto, and `google.golang.org/grpc` with the first gRPC service (plan decision D5) |
+| `google.golang.org/protobuf` | The runtime of the generated Go code (plan decision D5) |
+
+`google.golang.org/grpc` joins with the first gRPC service, in M1.
 
 buf, `protoc-gen-go` and `protoc-gen-go-grpc` are build tools, not
 dependencies.

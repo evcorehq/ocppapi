@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package ocppapi.gateway.v1;
+
+option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
+
+// The gateway contract: the messages that join an OCPP-J gateway, which holds
+// the charging station sockets, to the core, which runs the OCPP sessions.
+//
+// The gateway moves raw text only. It never parses OCPP. The core decides
+// everything that OCPP decides: whether a station may connect, which
+// subprotocol it uses, and what goes on the wire.
+//
+// The contract has six messages:
+//
+//   - Connect: gateway to core. A station asks to open a WebSocket.
+//   - ConnectResult: core to gateway. Complete or refuse the upgrade.
+//   - Frame: gateway to core. A frame the station sent.
+//   - Send: core to gateway. A frame to send to the station.
+//   - Closed: gateway to core. The socket closed.
+//   - Close: core to gateway. Close the socket.
+//
+// The contract does not name a transport. The messages travel through a queue
+// port, keyed by station id: PostgreSQL by default, NATS JetStream or Kafka by
+// setting. A GatewayMessage carries a message from the gateway to the core. A
+// CoreMessage carries a message from the core to the gateway. Every message of
+// one station travels in order, and one core instance serves a station at a
+// time.
+//
+// Delivery is at least once. A receiver can see the same message twice, and
+// must apply it only once.
+
+// GatewayMessage is one message from a gateway node to the core.
+message GatewayMessage {
+  // The charging station identity: the last segment of the WebSocket URL
+  // path, percent-decoded (OCPP-J 1.6 section 3.1.1; OCPP 2.0.1 and 2.1
+  // part 4 section 3.1.1). It is the queue key.
+  string station_id = 1;
+
+  // The socket that this message belongs to. The gateway gives each socket a
+  // new id when the station connects, and never reuses it. A station that
+  // reconnects gets a new id, so a receiver can drop a message of an old
+  // socket.
+  string connection_id = 2;
+
+  // The message itself.
+  oneof body {
+    // A station asks to open a WebSocket.
+    Connect connect = 3;
+    // A frame the station sent.
+    Frame frame = 4;
+    // The socket closed.
+    Closed closed = 5;
+  }
+}
+
+// CoreMessage is one message from the core to the gateway node that holds a
+// station's socket. The core learns that node from Connect.gateway_id.
+message CoreMessage {
+  // The charging station identity, as in GatewayMessage.station_id.
+  string station_id = 1;
+
+  // The socket that this message is for, as in GatewayMessage.connection_id.
+  // The gateway drops a message whose socket is already closed.
+  string connection_id = 2;
+
+  // The message itself.
+  oneof body {
+    // Complete or refuse the WebSocket upgrade.
+    ConnectResult connect_result = 3;
+    // A frame to send to the station.
+    Send send = 4;
+    // Close the socket.
+    Close close = 5;
+  }
+}
+
+// Connect tells the core that a station asks to open a WebSocket. The gateway
+// sends it before it completes the HTTP upgrade, and holds the request until
+// ConnectResult comes back.
+//
+// It carries the facts of the HTTP request that the core needs to decide, as
+// the gateway saw them. The gateway checks none of them against OCPP.
+message Connect {
+  // The gateway node that holds the socket. The core sends every CoreMessage
+  // of this connection to this node.
+  string gateway_id = 1;
+
+  // The values of the Sec-WebSocket-Protocol header, in the order the station
+  // offered them, for example "ocpp1.6" or "ocpp2.0.1". Empty when the
+  // station offered none.
+  repeated string subprotocols = 2;
+
+  // True when the station connected over TLS (wss). Security profiles 2 and 3
+  // need TLS.
+  bool tls = 3;
+
+  // The client certificate chain the station presented in the TLS handshake,
+  // each certificate in DER form, the station's own certificate first. The
+  // gateway has verified the chain against its trusted CA certificates.
+  // Empty when the station presented none. Security profile 3 uses it.
+  repeated bytes client_certificates = 4;
+
+  // The value of the HTTP Authorization header, unchanged, for example
+  // "Basic <base64>". Empty when the request had none. Security profiles 1
+  // and 2 use it.
+  string authorization = 5;
+}
+
+// ConnectResult tells the gateway how to answer a Connect.
+message ConnectResult {
+  // The answer.
+  oneof result {
+    // Complete the WebSocket upgrade.
+    Accepted accepted = 1;
+    // Refuse the upgrade with an HTTP status.
+    Refused refused = 2;
+  }
+}
+
+// Accepted tells the gateway to complete the WebSocket upgrade.
+message Accepted {
+  // The subprotocol to put in the Sec-WebSocket-Protocol header of the
+  // response. Empty means no header. The spec uses an empty value when the
+  // core agrees to none of the offered subprotocols: the core completes the
+  // handshake without the header and then sends Close at once (OCPP-J 1.6
+  // section 3.2; OCPP 2.0.1 part 4 section 3.2; OCPP 2.1 part 4 section
+  // 3.3).
+  string subprotocol = 1;
+}
+
+// Refused tells the gateway to refuse the WebSocket upgrade.
+message Refused {
+  // The HTTP status code of the response, for example 404 when the core does
+  // not know the station (OCPP-J 1.6 section 3.2; OCPP 2.0.1 part 4
+  // section 3.2; OCPP 2.1 part 4 section 3.3) or 401 when the Basic
+  // authentication fails (security profiles 1 and 2). The gateway adds the
+  // headers that HTTP requires for the status, such as WWW-Authenticate for
+  // 401.
+  uint32 http_status = 1;
+}
+
+// Frame carries one WebSocket frame that the station sent.
+message Frame {
+  // The payload of the frame, byte for byte as received. OCPP-J uses text
+  // frames, so it is normally UTF-8 text. The gateway does not check it, so
+  // the core sees malformed input too and answers it as OCPP-J requires.
+  bytes data = 1;
+}
+
+// Send carries one WebSocket text frame for the gateway to send to the
+// station.
+message Send {
+  // The payload of the frame, byte for byte. The gateway sends it as a text
+  // frame and does not change it.
+  bytes data = 1;
+}
+
+// Closed tells the core that the socket closed, by either side or because
+// the connection failed.
+message Closed {
+  // The WebSocket close code (RFC 6455 section 7.4), for example 1000 for a
+  // normal closure. 1006 when the connection dropped without a close frame.
+  uint32 code = 1;
+
+  // The close reason from the close frame. Empty when there was none.
+  string reason = 2;
+}
+
+// Close tells the gateway to close the socket.
+message Close {
+  // The WebSocket close code to send (RFC 6455 section 7.4), for example 1000
+  // for a normal closure.
+  uint32 code = 1;
+
+  // The close reason to send. Empty for none. RFC 6455 limits it to 123
+  // bytes.
+  string reason = 2;
+}

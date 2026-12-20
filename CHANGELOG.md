@@ -8,6 +8,16 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add the gateway contract, package `gateway` (proto
+  `ocppapi.gateway.v1`): the envelopes `GatewayMessage` and `CoreMessage`,
+  keyed by station id and connection id, and the six messages `Connect`,
+  `ConnectResult` (`Accepted` or `Refused`), `Frame`, `Send`, `Closed` and
+  `Close`. It names no transport.
+- Add the placeholder packages `admin`, and `command`, `events`, `data` and
+  `decider` under `ocpp16`, `ocpp201` and `ocpp21`. They hold no code yet.
+
 ### Build System
 
 - Add the shared tooling of the evcore Go repositories: CI (lint, tests with
