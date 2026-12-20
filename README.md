@@ -1,1 +1,103 @@
 # ocppapi
+
+[![CI](https://github.com/evcorehq/ocppapi/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocppapi/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocppapi.svg)](https://pkg.go.dev/github.com/evcorehq/ocppapi)
+[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocppapi?logo=go)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+`ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
+the Go code generated from them.
+
+> **Status:** in development, before v1.0.0. The API can change in any
+> commit. Other repositories pin this module by commit until v1.0.0.
+> [CHANGELOG.md](CHANGELOG.md) lists each change.
+
+## Overview
+
+The evcore engine is a pure OCPP engine for the CSMS side. It is not a CSMS.
+A CSMS, a gateway or any other program talks to the engine through the
+contracts in this module, and needs nothing else from it. The reference CSMS
+([`reference-csms`](https://github.com/evcorehq/reference-csms)) imports only
+this module, to prove that the contracts are enough.
+
+The APIs are defined in proto and served over gRPC, with REST through
+grpc-gateway (plan decision D5). The Command API uses the message names of
+each spec (D4). The Decider is a gRPC service that the CSMS implements (D7).
+The gateway contract travels through a queue, not through gRPC.
+
+| It does | It never does |
+| --- | --- |
+| Define the contracts in proto, with a doc comment on every message and field | Run a server, a client or a queue: the engine, the gateway and the CSMS do |
+| Ship the generated Go code, so a consumer needs no code generator | Parse or validate OCPP: the primitive libraries and `ocpp16j`, `ocpp201j`, `ocpp21j` do |
+| Guard the protos with `buf lint` and `buf breaking` in CI | Share a type between OCPP versions: each version has its own APIs |
+
+`ocppapi` is one piece of the evcore OCPP engine. Every piece can be used
+alone, by any project.
+
+## Contracts
+
+| Contract | Milestone |
+| --- | --- |
+| Gateway contract: Connect, ConnectResult, Frame, Send, Closed, Close | M0 (proto), M1 (in use) |
+| OCPP 1.6 Command, Events and Decider APIs | M1 |
+| OCPP 1.6 Data API, and the Administration API | M2 |
+| OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
+| OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
+
+From M2, the MCP tool definitions of the engine are generated from the same
+protos, so the API and the tools cannot drift apart.
+
+## Requirements
+
+- Go 1.26 or later.
+- To change a proto: nothing more. `make proto-tools` installs buf and the
+  protoc plugins, at the versions the Makefile pins, into `./bin`.
+
+## Install
+
+```sh
+go get github.com/evcorehq/ocppapi
+```
+
+## Usage
+
+The contracts come in the next pull requests. Each contract is its own
+package, with a runnable example.
+
+## Change a proto
+
+1. Edit the `.proto` file under [`proto/`](proto).
+2. Run `make proto`. It lints the protos and generates the Go code.
+3. Commit the proto and the generated code together.
+
+CI runs `make proto-check`: `buf lint`, a check that the generated code is
+up to date, and `buf breaking` against the base of the pull request.
+
+## Dependencies
+
+The standard library comes first. This module uses only these outside
+modules:
+
+| Module | Why |
+| --- | --- |
+| None yet | `google.golang.org/protobuf` joins with the first proto, and `google.golang.org/grpc` with the first gRPC service (plan decision D5) |
+
+buf, `protoc-gen-go` and `protoc-gen-go-grpc` are build tools, not
+dependencies.
+
+## Documentation
+
+- [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi): the API
+  reference and the runnable examples.
+- [docs/](docs/README.md): design notes and architecture decision records.
+- [AGENTS.md](AGENTS.md): the commands and rules for people and coding
+  agents who change this repository.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). By opening a pull request you accept
+the [Contributor License Agreement](CLA.md).
+
+## License
+
+[MIT](LICENSE), copyright Alexis Sánchez.
