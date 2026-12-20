@@ -27,3 +27,5 @@ with the section names of Conventional Changelog. The project follows
   `make proto-check`, and a CI job that runs `buf lint`, checks that the
   generated Go code is up to date, and runs `buf breaking` against the base
   commit.
+- Restore the Dependency Review workflow: it checks the dependencies a pull
+  request adds or changes, now that the dependency graph is on.
