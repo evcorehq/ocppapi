@@ -29,3 +29,6 @@ with the section names of Conventional Changelog. The project follows
   commit.
 - Restore the Dependency Review workflow: it checks the dependencies a pull
   request adds or changes, now that the dependency graph is on.
+- Rename the PostgreSQL test setting `DATABASE_URL` to
+  `OCPP_DATABASE_URL` in the Makefile and CI, the name the other evcore
+  repositories use.
