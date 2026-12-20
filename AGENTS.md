@@ -117,7 +117,9 @@ proto targets at its end, which only `ocppapi` has.
   in the ADR or pull request. Do not settle it alone.
 - **Generated code.** Files from sqlc or buf are generated: change the
   `.sql` or `.proto` source and generate them again. Do not edit them by
-  hand. golangci-lint skips them.
+  hand. golangci-lint skips them. In this repository the generated Go
+  code is the public API, so it sits at the import path of each contract,
+  for example `gateway/gateway.pb.go`, and not in a `gen/` folder.
 - **Branches** follow [Conventional Branch](https://conventionalbranch.org/):
   `feature/`, `bugfix/`, `hotfix/`, `release/` or `chore/`, then a short
   description in lower case with hyphens.
