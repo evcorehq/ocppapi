@@ -5,9 +5,11 @@ package gateway_test
 import (
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/evcorehq/ocppapi/gateway"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // The values that the examples share.
@@ -99,7 +101,8 @@ func Example_refuse() {
 	// Output: 404
 }
 
-// The gateway passes a frame from the station to the core, byte for byte.
+// The gateway passes a frame from the station to the core, byte for byte,
+// with the time it read the frame.
 func Example_frame() {
 	msg := &gateway.GatewayMessage{
 		StationId:    "CP004",
@@ -108,13 +111,17 @@ func Example_frame() {
 		Subprotocol:  ocpp16,
 		Body: &gateway.GatewayMessage_Frame{
 			Frame: &gateway.Frame{
-				Data: []byte(`[2,"19223201","Heartbeat",{}]`),
+				Data:       []byte(`[2,"19223201","Heartbeat",{}]`),
+				ReceivedAt: timestamppb.New(receivedAt()),
 			},
 		},
 	}
 
 	fmt.Println(string(msg.GetFrame().GetData()))
-	// Output: [2,"19223201","Heartbeat",{}]
+	fmt.Println(msg.GetFrame().GetReceivedAt().AsTime().Format(time.RFC3339))
+	// Output:
+	// [2,"19223201","Heartbeat",{}]
+	// 2026-12-21T13:00:00Z
 }
 
 // Each gateway node writes a heartbeat to the queue every 10 seconds. The
@@ -128,4 +135,14 @@ func Example_nodeHeartbeat() {
 
 	fmt.Println(beat.GetGatewayId(), beat.GetBootId())
 	// Output: gw-1 019b4a3c-5e00-7000-8000-000000000001
+}
+
+// receivedAt is the time a gateway read a frame, for the examples.
+func receivedAt() time.Time {
+	at, err := time.Parse(time.RFC3339, "2026-12-21T13:00:00Z")
+	if err != nil {
+		panic(err)
+	}
+
+	return at
 }

@@ -63,7 +63,7 @@ through six messages, three in each direction:
 | Gateway to core | Core to gateway |
 | --- | --- |
 | `Connect`: a station asks to open a WebSocket | `ConnectResult`: complete (`Accepted`) or refuse (`Refused`) the upgrade |
-| `Frame`: a frame the station sent | `Send`: a frame to send to the station |
+| `Frame`: a frame the station sent, with the time the gateway read it | `Send`: a frame to send to the station |
 | `Closed`: the socket closed | `Close`: close the socket |
 
 A `GatewayMessage` carries one message from the gateway to the core, and a

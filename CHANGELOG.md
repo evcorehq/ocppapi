@@ -40,6 +40,9 @@ with the section names of Conventional Changelog. The project follows
   (`gateway_id`, `boot_id`). Connection ids and boot ids are UUIDs of
   version 7. An `Accepted` with an empty subprotocol alone makes the gateway
   close the socket; no `Close` follows.
+- Gateway contract: `Frame` gains `received_at`, the time the gateway read
+  the frame. The core uses it as the time of receipt (OCPP 1.6 section 6.47),
+  so a frame that waited in the queue keeps its real time.
 - Add the placeholder packages `admin`, and `command`, `events`, `data` and
   `decider` under `ocpp16`, `ocpp201` and `ocpp21`. They hold no code yet.
 

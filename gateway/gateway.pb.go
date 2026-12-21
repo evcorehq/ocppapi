@@ -9,6 +9,7 @@ package gateway
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -606,7 +607,13 @@ type Frame struct {
 	// The payload of the frame, byte for byte as received. OCPP-J uses text
 	// frames, so it is normally UTF-8 text. The gateway does not check it, so
 	// the core sees malformed input too and answers it as OCPP-J requires.
-	Data          []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Data []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	// When the gateway read the frame from the socket, by the gateway node's
+	// clock. The core uses it as the time of receipt, for example for a
+	// StatusNotification without a timestamp (OCPP 1.6 section 6.47), and not
+	// the time it takes the frame from the queue. So a frame that waited in
+	// the queue while the core was away keeps its real time.
+	ReceivedAt    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=received_at,json=receivedAt,proto3" json:"received_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -644,6 +651,13 @@ func (*Frame) Descriptor() ([]byte, []int) {
 func (x *Frame) GetData() []byte {
 	if x != nil {
 		return x.Data
+	}
+	return nil
+}
+
+func (x *Frame) GetReceivedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ReceivedAt
 	}
 	return nil
 }
@@ -881,7 +895,7 @@ var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\"\xbf\x02\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbf\x02\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -918,9 +932,11 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\"*\n" +
 	"\aRefused\x12\x1f\n" +
 	"\vhttp_status\x18\x01 \x01(\rR\n" +
-	"httpStatus\"\x1b\n" +
+	"httpStatus\"X\n" +
 	"\x05Frame\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data\"\x1a\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\x12;\n" +
+	"\vreceived_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"receivedAt\"\x1a\n" +
 	"\x04Send\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\"4\n" +
 	"\x06Closed\x12\x12\n" +
@@ -948,32 +964,34 @@ func file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP() []byte {
 
 var file_ocppapi_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_ocppapi_gateway_v1_gateway_proto_goTypes = []any{
-	(*GatewayMessage)(nil), // 0: ocppapi.gateway.v1.GatewayMessage
-	(*CoreMessage)(nil),    // 1: ocppapi.gateway.v1.CoreMessage
-	(*Connect)(nil),        // 2: ocppapi.gateway.v1.Connect
-	(*ConnectResult)(nil),  // 3: ocppapi.gateway.v1.ConnectResult
-	(*Accepted)(nil),       // 4: ocppapi.gateway.v1.Accepted
-	(*Refused)(nil),        // 5: ocppapi.gateway.v1.Refused
-	(*Frame)(nil),          // 6: ocppapi.gateway.v1.Frame
-	(*Send)(nil),           // 7: ocppapi.gateway.v1.Send
-	(*Closed)(nil),         // 8: ocppapi.gateway.v1.Closed
-	(*Close)(nil),          // 9: ocppapi.gateway.v1.Close
-	(*NodeHeartbeat)(nil),  // 10: ocppapi.gateway.v1.NodeHeartbeat
+	(*GatewayMessage)(nil),        // 0: ocppapi.gateway.v1.GatewayMessage
+	(*CoreMessage)(nil),           // 1: ocppapi.gateway.v1.CoreMessage
+	(*Connect)(nil),               // 2: ocppapi.gateway.v1.Connect
+	(*ConnectResult)(nil),         // 3: ocppapi.gateway.v1.ConnectResult
+	(*Accepted)(nil),              // 4: ocppapi.gateway.v1.Accepted
+	(*Refused)(nil),               // 5: ocppapi.gateway.v1.Refused
+	(*Frame)(nil),                 // 6: ocppapi.gateway.v1.Frame
+	(*Send)(nil),                  // 7: ocppapi.gateway.v1.Send
+	(*Closed)(nil),                // 8: ocppapi.gateway.v1.Closed
+	(*Close)(nil),                 // 9: ocppapi.gateway.v1.Close
+	(*NodeHeartbeat)(nil),         // 10: ocppapi.gateway.v1.NodeHeartbeat
+	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 }
 var file_ocppapi_gateway_v1_gateway_proto_depIdxs = []int32{
-	2, // 0: ocppapi.gateway.v1.GatewayMessage.connect:type_name -> ocppapi.gateway.v1.Connect
-	6, // 1: ocppapi.gateway.v1.GatewayMessage.frame:type_name -> ocppapi.gateway.v1.Frame
-	8, // 2: ocppapi.gateway.v1.GatewayMessage.closed:type_name -> ocppapi.gateway.v1.Closed
-	3, // 3: ocppapi.gateway.v1.CoreMessage.connect_result:type_name -> ocppapi.gateway.v1.ConnectResult
-	7, // 4: ocppapi.gateway.v1.CoreMessage.send:type_name -> ocppapi.gateway.v1.Send
-	9, // 5: ocppapi.gateway.v1.CoreMessage.close:type_name -> ocppapi.gateway.v1.Close
-	4, // 6: ocppapi.gateway.v1.ConnectResult.accepted:type_name -> ocppapi.gateway.v1.Accepted
-	5, // 7: ocppapi.gateway.v1.ConnectResult.refused:type_name -> ocppapi.gateway.v1.Refused
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	2,  // 0: ocppapi.gateway.v1.GatewayMessage.connect:type_name -> ocppapi.gateway.v1.Connect
+	6,  // 1: ocppapi.gateway.v1.GatewayMessage.frame:type_name -> ocppapi.gateway.v1.Frame
+	8,  // 2: ocppapi.gateway.v1.GatewayMessage.closed:type_name -> ocppapi.gateway.v1.Closed
+	3,  // 3: ocppapi.gateway.v1.CoreMessage.connect_result:type_name -> ocppapi.gateway.v1.ConnectResult
+	7,  // 4: ocppapi.gateway.v1.CoreMessage.send:type_name -> ocppapi.gateway.v1.Send
+	9,  // 5: ocppapi.gateway.v1.CoreMessage.close:type_name -> ocppapi.gateway.v1.Close
+	4,  // 6: ocppapi.gateway.v1.ConnectResult.accepted:type_name -> ocppapi.gateway.v1.Accepted
+	5,  // 7: ocppapi.gateway.v1.ConnectResult.refused:type_name -> ocppapi.gateway.v1.Refused
+	11, // 8: ocppapi.gateway.v1.Frame.received_at:type_name -> google.protobuf.Timestamp
+	9,  // [9:9] is the sub-list for method output_type
+	9,  // [9:9] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_gateway_v1_gateway_proto_init() }
