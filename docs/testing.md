@@ -222,14 +222,18 @@ CI runs the same commands. Run `make check` before pushing.
 - Unit tests: `gateway/contract_test.go` checks the shape of the gateway
   contract through its descriptors (the body of each envelope and the
   station id and connection id fields); `gateway/example_test.go` encodes
-  and decodes the messages.
-- Coverage: `gateway` holds only generated code (`gateway.pb.go`) and its
-  `doc.go`, so `COVER_SKIP` leaves it out; generated code is not held to a
-  floor. The other packages hold only a `doc.go` so far.
+  and decodes the messages. `ocpp16/contract_test.go` checks the OCPP 1.6
+  APIs the same way: the operations of each service, `station_id` in every
+  request, the spec's JSON names, and that each enum holds exactly the spec
+  values in the spec's order. Each API package has an `example_test.go`.
+- Coverage: `gateway`, `ocpp16/types`, `ocpp16/command`, `ocpp16/events`
+  and `ocpp16/decider` hold only generated code and their `doc.go`, so
+  `COVER_SKIP` leaves them out; generated code is not held to a floor. The
+  other packages hold only a `doc.go` so far.
 - Fuzz targets: none. The module parses no input itself: decoding is
   `google.golang.org/protobuf` on generated types.
 - Benchmarks and race tests: none. No hot path of section 7.3 and no shared
   state.
-- Gaps: the admin and per-version packages (`ocpp16/...`, `ocpp201/...`,
-  `ocpp21/...`) have no code yet; when hand-written code lands there, it is
+- Gaps: `admin`, `ocpp16/data`, `ocpp201/...` and `ocpp21/...` have no
+  code yet; when hand-written code lands there, it is
   held to 90%.

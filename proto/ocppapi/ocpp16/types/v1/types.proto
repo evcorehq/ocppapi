@@ -1,0 +1,496 @@
+syntax = "proto3";
+
+package ocppapi.ocpp16.types.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp16/types;types";
+
+// The data types of OCPP 1.6 (chapter 7) that the Command, Events and Decider
+// APIs share.
+//
+// Names follow the spec. A field of the spec named "idTag" is "id_tag" here,
+// and its JSON name is "idTag" again. An enum value is the spec value in
+// upper snake case after the enum name: AuthorizationStatus "ConcurrentTx" is
+// AUTHORIZATION_STATUS_CONCURRENT_TX. The zero value of every enum is
+// UNSPECIFIED and is never a spec value.
+//
+// Encoding rules:
+//
+//   - integer: int32. ocpp16types holds integer as int32 too.
+//   - decimal: string, the decimal text, for example "16.5". Never a float,
+//     so no value changes on the way.
+//   - dateTime: google.protobuf.Timestamp.
+//   - CiString: string. The engine checks the length with ocpp16types.
+//   - An optional field of the spec is a proto3 optional field, or a message
+//     field, so "not sent" differs from zero. An optional enum field is
+//     UNSPECIFIED when not sent.
+//
+// This file only describes the shape. The engine checks every value against
+// the spec when it converts it to the ocpp16types and ocpp16messages values.
+
+// AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).
+enum AuthorizationStatus {
+  // Not a spec value.
+  AUTHORIZATION_STATUS_UNSPECIFIED = 0;
+  // Identifier is allowed for charging.
+  AUTHORIZATION_STATUS_ACCEPTED = 1;
+  // Identifier has been blocked. Not allowed for charging.
+  AUTHORIZATION_STATUS_BLOCKED = 2;
+  // Identifier has expired. Not allowed for charging.
+  AUTHORIZATION_STATUS_EXPIRED = 3;
+  // Identifier is unknown. Not allowed for charging.
+  AUTHORIZATION_STATUS_INVALID = 4;
+  // Identifier is already involved in another transaction and multiple
+  // transactions are not allowed.
+  AUTHORIZATION_STATUS_CONCURRENT_TX = 5;
+}
+
+// DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section
+// 7.23).
+enum DataTransferStatus {
+  // Not a spec value.
+  DATA_TRANSFER_STATUS_UNSPECIFIED = 0;
+  // Message has been accepted.
+  DATA_TRANSFER_STATUS_ACCEPTED = 1;
+  // Message has been rejected.
+  DATA_TRANSFER_STATUS_REJECTED = 2;
+  // Message could not be interpreted due to unknown messageId string.
+  DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID = 3;
+  // Message could not be interpreted due to unknown vendorId string.
+  DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID = 4;
+}
+
+// RegistrationStatus is the status in BootNotification.conf (OCPP 1.6,
+// section 7.38).
+enum RegistrationStatus {
+  // Not a spec value.
+  REGISTRATION_STATUS_UNSPECIFIED = 0;
+  // Charge point is accepted by Central System.
+  REGISTRATION_STATUS_ACCEPTED = 1;
+  // Central System is not yet ready to accept the Charge Point. Central
+  // System may send messages to retrieve information or prepare the Charge
+  // Point.
+  REGISTRATION_STATUS_PENDING = 2;
+  // Charge point is not accepted by Central System. This may happen when
+  // the Charge Point id is not known by Central System.
+  REGISTRATION_STATUS_REJECTED = 3;
+}
+
+// Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).
+enum Reason {
+  // Not a spec value.
+  REASON_UNSPECIFIED = 0;
+  // DeAuthorized.
+  REASON_DE_AUTHORIZED = 1;
+  // EmergencyStop.
+  REASON_EMERGENCY_STOP = 2;
+  // EVDisconnected.
+  REASON_EV_DISCONNECTED = 3;
+  // HardReset.
+  REASON_HARD_RESET = 4;
+  // Local.
+  REASON_LOCAL = 5;
+  // Other.
+  REASON_OTHER = 6;
+  // PowerLoss.
+  REASON_POWER_LOSS = 7;
+  // Reboot.
+  REASON_REBOOT = 8;
+  // Remote.
+  REASON_REMOTE = 9;
+  // SoftReset.
+  REASON_SOFT_RESET = 10;
+  // UnlockCommand.
+  REASON_UNLOCK_COMMAND = 11;
+}
+
+// IdTagInfo contains status information about an identifier (OCPP 1.6,
+// section 7.27).
+message IdTagInfo {
+  // Optional. The date at which idTag should be removed from the
+  // Authorization Cache.
+  google.protobuf.Timestamp expiry_date = 1;
+
+  // Optional. The parent-identifier, an IdToken (CiString20).
+  optional string parent_id_tag = 2;
+
+  // Required. Whether the idTag has been accepted or not by the Central
+  // System.
+  AuthorizationStatus status = 3;
+}
+
+// ChargePointErrorCode is the error code in a StatusNotification (OCPP 1.6,
+// section 7.6).
+enum ChargePointErrorCode {
+  // Not a spec value.
+  CHARGE_POINT_ERROR_CODE_UNSPECIFIED = 0;
+  // ConnectorLockFailure.
+  CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE = 1;
+  // EVCommunicationError.
+  CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR = 2;
+  // GroundFailure.
+  CHARGE_POINT_ERROR_CODE_GROUND_FAILURE = 3;
+  // HighTemperature.
+  CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE = 4;
+  // InternalError.
+  CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR = 5;
+  // LocalListConflict.
+  CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT = 6;
+  // NoError.
+  CHARGE_POINT_ERROR_CODE_NO_ERROR = 7;
+  // OtherError.
+  CHARGE_POINT_ERROR_CODE_OTHER_ERROR = 8;
+  // OverCurrentFailure.
+  CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE = 9;
+  // OverVoltage.
+  CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE = 10;
+  // PowerMeterFailure.
+  CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE = 11;
+  // PowerSwitchFailure.
+  CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE = 12;
+  // ReaderFailure.
+  CHARGE_POINT_ERROR_CODE_READER_FAILURE = 13;
+  // ResetFailure.
+  CHARGE_POINT_ERROR_CODE_RESET_FAILURE = 14;
+  // UnderVoltage.
+  CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE = 15;
+  // WeakSignal.
+  CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL = 16;
+}
+
+// ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section
+// 7.7).
+enum ChargePointStatus {
+  // Not a spec value.
+  CHARGE_POINT_STATUS_UNSPECIFIED = 0;
+  // Available.
+  CHARGE_POINT_STATUS_AVAILABLE = 1;
+  // Preparing.
+  CHARGE_POINT_STATUS_PREPARING = 2;
+  // Charging.
+  CHARGE_POINT_STATUS_CHARGING = 3;
+  // SuspendedEVSE.
+  CHARGE_POINT_STATUS_SUSPENDED_EVSE = 4;
+  // SuspendedEV.
+  CHARGE_POINT_STATUS_SUSPENDED_EV = 5;
+  // Finishing.
+  CHARGE_POINT_STATUS_FINISHING = 6;
+  // Reserved.
+  CHARGE_POINT_STATUS_RESERVED = 7;
+  // Unavailable.
+  CHARGE_POINT_STATUS_UNAVAILABLE = 8;
+  // Faulted.
+  CHARGE_POINT_STATUS_FAULTED = 9;
+}
+
+// ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,
+// section 7.10).
+enum ChargingProfilePurposeType {
+  // Not a spec value.
+  CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED = 0;
+  // ChargePointMaxProfile.
+  CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE = 1;
+  // TxDefaultProfile.
+  CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE = 2;
+  // TxProfile.
+  CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE = 3;
+}
+
+// ChargingProfileKindType is the kind of a ChargingProfile (OCPP 1.6,
+// section 7.9).
+enum ChargingProfileKindType {
+  // Not a spec value.
+  CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED = 0;
+  // Absolute.
+  CHARGING_PROFILE_KIND_TYPE_ABSOLUTE = 1;
+  // Recurring.
+  CHARGING_PROFILE_KIND_TYPE_RECURRING = 2;
+  // Relative.
+  CHARGING_PROFILE_KIND_TYPE_RELATIVE = 3;
+}
+
+// RecurrencyKindType is the recurrency of a Recurring ChargingProfile (OCPP
+// 1.6, section 7.37).
+enum RecurrencyKindType {
+  // Not a spec value.
+  RECURRENCY_KIND_TYPE_UNSPECIFIED = 0;
+  // Daily.
+  RECURRENCY_KIND_TYPE_DAILY = 1;
+  // Weekly.
+  RECURRENCY_KIND_TYPE_WEEKLY = 2;
+}
+
+// ChargingRateUnitType is the unit of a ChargingSchedule (OCPP 1.6, section
+// 7.12).
+enum ChargingRateUnitType {
+  // Not a spec value.
+  CHARGING_RATE_UNIT_TYPE_UNSPECIFIED = 0;
+  // W: Watts (power).
+  CHARGING_RATE_UNIT_TYPE_W = 1;
+  // A: Amperes (current).
+  CHARGING_RATE_UNIT_TYPE_A = 2;
+}
+
+// ChargingProfile is a charging profile (OCPP 1.6, section 7.8).
+message ChargingProfile {
+  // Required. Unique identifier for this profile.
+  int32 charging_profile_id = 1;
+
+  // Optional. Only valid if chargingProfilePurpose is TxProfile.
+  optional int32 transaction_id = 2;
+
+  // Required. Value determining level in hierarchy stack of profiles.
+  int32 stack_level = 3;
+
+  // Required. Defines the purpose of the schedule.
+  ChargingProfilePurposeType charging_profile_purpose = 4;
+
+  // Required. Indicates the kind of schedule.
+  ChargingProfileKindType charging_profile_kind = 5;
+
+  // Optional. Indicates the start point of a recurrence.
+  RecurrencyKindType recurrency_kind = 6;
+
+  // Optional. Point in time at which the profile starts to be valid.
+  google.protobuf.Timestamp valid_from = 7;
+
+  // Optional. Point in time at which the profile stops to be valid.
+  google.protobuf.Timestamp valid_to = 8;
+
+  // Required. Contains limits for the available power or current over time.
+  ChargingSchedule charging_schedule = 9;
+}
+
+// ChargingSchedule is a charging schedule (OCPP 1.6, section 7.13).
+message ChargingSchedule {
+  // Optional. Duration of the charging schedule in seconds.
+  optional int32 duration = 1;
+
+  // Optional. Starting point of an absolute schedule.
+  google.protobuf.Timestamp start_schedule = 2;
+
+  // Required. The unit of measure Limit is expressed in.
+  ChargingRateUnitType charging_rate_unit = 3;
+
+  // Required. List of ChargingSchedulePeriod elements, at least one.
+  repeated ChargingSchedulePeriod charging_schedule_period = 4;
+
+  // Optional. Minimum charging rate supported by the electric vehicle, a
+  // decimal with at most one digit after the point, for example "8.1".
+  optional string min_charging_rate = 5;
+}
+
+// ChargingSchedulePeriod is one period of a ChargingSchedule (OCPP 1.6,
+// section 7.14).
+message ChargingSchedulePeriod {
+  // Required. Start of the period, in seconds from the start of schedule.
+  int32 start_period = 1;
+
+  // Required. Charging rate limit during the schedule period, a decimal with
+  // at most one digit after the point, for example "32.0".
+  string limit = 2;
+
+  // Optional. The number of phases that can be used for charging.
+  optional int32 number_phases = 3;
+}
+
+// ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).
+enum ReadingContext {
+  // Not a spec value.
+  READING_CONTEXT_UNSPECIFIED = 0;
+  // Interruption.Begin.
+  READING_CONTEXT_INTERRUPTION_BEGIN = 1;
+  // Interruption.End.
+  READING_CONTEXT_INTERRUPTION_END = 2;
+  // Other.
+  READING_CONTEXT_OTHER = 3;
+  // Sample.Clock.
+  READING_CONTEXT_SAMPLE_CLOCK = 4;
+  // Sample.Periodic.
+  READING_CONTEXT_SAMPLE_PERIODIC = 5;
+  // Transaction.Begin.
+  READING_CONTEXT_TRANSACTION_BEGIN = 6;
+  // Transaction.End.
+  READING_CONTEXT_TRANSACTION_END = 7;
+  // Trigger.
+  READING_CONTEXT_TRIGGER = 8;
+}
+
+// ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).
+enum ValueFormat {
+  // Not a spec value.
+  VALUE_FORMAT_UNSPECIFIED = 0;
+  // Raw: data is to be interpreted as integer/decimal numeric data.
+  VALUE_FORMAT_RAW = 1;
+  // SignedData: data is represented as a signed binary data block.
+  VALUE_FORMAT_SIGNED_DATA = 2;
+}
+
+// Measurand is the measured quantity of a SampledValue (OCPP 1.6, section
+// 7.31).
+enum Measurand {
+  // Not a spec value.
+  MEASURAND_UNSPECIFIED = 0;
+  // Current.Export.
+  MEASURAND_CURRENT_EXPORT = 1;
+  // Current.Import.
+  MEASURAND_CURRENT_IMPORT = 2;
+  // Current.Offered.
+  MEASURAND_CURRENT_OFFERED = 3;
+  // Energy.Active.Export.Register.
+  MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER = 4;
+  // Energy.Active.Import.Register.
+  MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER = 5;
+  // Energy.Reactive.Export.Register.
+  MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER = 6;
+  // Energy.Reactive.Import.Register.
+  MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER = 7;
+  // Energy.Active.Export.Interval.
+  MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL = 8;
+  // Energy.Active.Import.Interval.
+  MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL = 9;
+  // Energy.Reactive.Export.Interval.
+  MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL = 10;
+  // Energy.Reactive.Import.Interval.
+  MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL = 11;
+  // Frequency.
+  MEASURAND_FREQUENCY = 12;
+  // Power.Active.Export.
+  MEASURAND_POWER_ACTIVE_EXPORT = 13;
+  // Power.Active.Import.
+  MEASURAND_POWER_ACTIVE_IMPORT = 14;
+  // Power.Factor.
+  MEASURAND_POWER_FACTOR = 15;
+  // Power.Offered.
+  MEASURAND_POWER_OFFERED = 16;
+  // Power.Reactive.Export.
+  MEASURAND_POWER_REACTIVE_EXPORT = 17;
+  // Power.Reactive.Import.
+  MEASURAND_POWER_REACTIVE_IMPORT = 18;
+  // RPM.
+  MEASURAND_RPM = 19;
+  // SoC.
+  MEASURAND_SOC = 20;
+  // Temperature.
+  MEASURAND_TEMPERATURE = 21;
+  // Voltage.
+  MEASURAND_VOLTAGE = 22;
+}
+
+// Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).
+enum Phase {
+  // Not a spec value.
+  PHASE_UNSPECIFIED = 0;
+  // L1.
+  PHASE_L1 = 1;
+  // L2.
+  PHASE_L2 = 2;
+  // L3.
+  PHASE_L3 = 3;
+  // N.
+  PHASE_N = 4;
+  // L1-N.
+  PHASE_L1_N = 5;
+  // L2-N.
+  PHASE_L2_N = 6;
+  // L3-N.
+  PHASE_L3_N = 7;
+  // L1-L2.
+  PHASE_L1_L2 = 8;
+  // L2-L3.
+  PHASE_L2_L3 = 9;
+  // L3-L1.
+  PHASE_L3_L1 = 10;
+}
+
+// Location is the location of a SampledValue (OCPP 1.6, section 7.30).
+enum Location {
+  // Not a spec value.
+  LOCATION_UNSPECIFIED = 0;
+  // Body.
+  LOCATION_BODY = 1;
+  // Cable.
+  LOCATION_CABLE = 2;
+  // EV.
+  LOCATION_EV = 3;
+  // Inlet.
+  LOCATION_INLET = 4;
+  // Outlet.
+  LOCATION_OUTLET = 5;
+}
+
+// UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).
+enum UnitOfMeasure {
+  // Not a spec value.
+  UNIT_OF_MEASURE_UNSPECIFIED = 0;
+  // Wh.
+  UNIT_OF_MEASURE_WH = 1;
+  // kWh.
+  UNIT_OF_MEASURE_KWH = 2;
+  // varh.
+  UNIT_OF_MEASURE_VARH = 3;
+  // kvarh.
+  UNIT_OF_MEASURE_KVARH = 4;
+  // W.
+  UNIT_OF_MEASURE_W = 5;
+  // kW.
+  UNIT_OF_MEASURE_KW = 6;
+  // VA.
+  UNIT_OF_MEASURE_VA = 7;
+  // kVA.
+  UNIT_OF_MEASURE_KVA = 8;
+  // var.
+  UNIT_OF_MEASURE_VAR = 9;
+  // kvar.
+  UNIT_OF_MEASURE_KVAR = 10;
+  // A.
+  UNIT_OF_MEASURE_A = 11;
+  // V.
+  UNIT_OF_MEASURE_V = 12;
+  // Celsius.
+  UNIT_OF_MEASURE_CELSIUS = 13;
+  // Fahrenheit.
+  UNIT_OF_MEASURE_FAHRENHEIT = 14;
+  // K.
+  UNIT_OF_MEASURE_K = 15;
+  // Percent.
+  UNIT_OF_MEASURE_PERCENT = 16;
+}
+
+// MeterValue is a collection of sampled values taken at the same point in
+// time (OCPP 1.6, section 7.33).
+message MeterValue {
+  // Required. Timestamp for measured value(s).
+  google.protobuf.Timestamp timestamp = 1;
+
+  // Required. One or more measured values.
+  repeated SampledValue sampled_value = 2;
+}
+
+// SampledValue is a single value of a MeterValue (OCPP 1.6, section 7.43).
+message SampledValue {
+  // Required. Value as a "Raw" (decimal) number or "SignedData", as the
+  // station sent it, byte for byte.
+  string value = 1;
+
+  // Optional. Type of detail value: start, end or sample. The spec default
+  // is Sample.Periodic.
+  ReadingContext context = 2;
+
+  // Optional. Raw or signed data. The spec default is Raw.
+  ValueFormat format = 3;
+
+  // Optional. Type of measurement. The spec default is
+  // Energy.Active.Import.Register.
+  Measurand measurand = 4;
+
+  // Optional. Indicates how the measured value is to be interpreted.
+  Phase phase = 5;
+
+  // Optional. Indicates where the measured value has been sampled.
+  Location location = 6;
+
+  // Optional. Unit of the value. The spec default is Wh.
+  UnitOfMeasure unit = 7;
+}

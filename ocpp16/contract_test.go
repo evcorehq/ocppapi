@@ -1,0 +1,382 @@
+//go:build !functional && !integration
+
+package ocpp16_test
+
+import (
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/evcorehq/ocppapi/ocpp16/command"
+	"github.com/evcorehq/ocppapi/ocpp16/decider"
+	"github.com/evcorehq/ocppapi/ocpp16/events"
+	"github.com/evcorehq/ocppapi/ocpp16/types"
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
+
+const (
+	// The only service of each proto file.
+	firstService = 0
+	// The number of services in each proto file.
+	serviceCount = 1
+	// The number of UNSPECIFIED, the first value of every enumeration.
+	unspecified = 0
+	// Each enumeration has one value that is not a spec value.
+	unspecifiedCount = 1
+	// The separator of the words of an upper snake case name.
+	underscore = "_"
+	// The field that names the Charge Point in every request.
+	stationIDField protoreflect.FieldNumber = 1
+	// Spec values that several enumerations share.
+	accepted = "Accepted"
+	rejected = "Rejected"
+)
+
+// methods returns the RPC names of the only service of a proto file.
+func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
+	t.Helper()
+
+	if file.Services().Len() != serviceCount {
+		t.Fatalf("%s: want exactly one service", file.Path())
+	}
+
+	list := file.Services().Get(firstService).Methods()
+	names := make([]string, list.Len())
+
+	for i := range names {
+		names[i] = string(list.Get(i).Name())
+	}
+
+	return names
+}
+
+// The Command API has one RPC per operation of the Core profile that the
+// Central System initiates (OCPP 1.6, chapter 5), named as the spec names it.
+func TestCommandService_operations(t *testing.T) {
+	t.Parallel()
+
+	got := methods(t, command.File_ocppapi_ocpp16_command_v1_command_proto)
+	want := []string{
+		"ChangeAvailability",
+		"ChangeConfiguration",
+		"ClearCache",
+		"DataTransfer",
+		"GetConfiguration",
+		"RemoteStartTransaction",
+		"RemoteStopTransaction",
+		"Reset",
+		"UnlockConnector",
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("CommandService = %v, want %v", got, want)
+	}
+}
+
+// The Decider API asks the CSMS for the business answers of the Charge
+// Point operations that need one (OCPP 1.6, chapter 4).
+func TestDeciderService_operations(t *testing.T) {
+	t.Parallel()
+
+	got := methods(t, decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
+	want := []string{
+		"BootNotification",
+		"Authorize",
+		"StartTransaction",
+		"StopTransaction",
+		"DataTransfer",
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("DeciderService = %v, want %v", got, want)
+	}
+}
+
+// The Events API has one server stream.
+func TestEventsService_subscribe(t *testing.T) {
+	t.Parallel()
+
+	file := events.File_ocppapi_ocpp16_events_v1_events_proto
+
+	got := methods(t, file)
+	if !slices.Equal(got, []string{"Subscribe"}) {
+		t.Fatalf("EventsService = %v, want [Subscribe]", got)
+	}
+
+	method := file.Services().Get(firstService).Methods().ByName("Subscribe")
+	if !method.IsStreamingServer() || method.IsStreamingClient() {
+		t.Error("Subscribe must be a server stream")
+	}
+}
+
+// Every request of the Command and Decider APIs names the Charge Point in
+// field 1, station_id (OCPP-J 1.6, section 3.1.1).
+func TestRequests_stationID(t *testing.T) {
+	t.Parallel()
+
+	files := []protoreflect.FileDescriptor{
+		command.File_ocppapi_ocpp16_command_v1_command_proto,
+		decider.File_ocppapi_ocpp16_decider_v1_decider_proto,
+	}
+
+	for _, file := range files {
+		list := file.Services().Get(firstService).Methods()
+		for i := range list.Len() {
+			input := list.Get(i).Input()
+
+			field := input.Fields().ByNumber(stationIDField)
+			if field == nil || field.Name() != "station_id" ||
+				field.Kind() != protoreflect.StringKind {
+				t.Errorf("%s: field 1 is not station_id", input.FullName())
+			}
+		}
+	}
+}
+
+// The JSON names are the spec's field names, so the REST API reads like the
+// spec (OCPP 1.6, chapters 6 and 7).
+func TestJSONNames_spec(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		message protoreflect.ProtoMessage
+		want    []string
+	}{
+		{
+			new(command.RemoteStartTransactionRequest),
+			[]string{"stationId", "connectorId", "idTag", "chargingProfile"},
+		},
+		{
+			new(decider.BootNotificationRequest),
+			[]string{
+				"stationId", "chargeBoxSerialNumber", "chargePointModel",
+				"chargePointSerialNumber", "chargePointVendor",
+				"firmwareVersion", "iccid", "imsi", "meterSerialNumber",
+				"meterType",
+			},
+		},
+		{
+			new(types.IdTagInfo),
+			[]string{"expiryDate", "parentIdTag", "status"},
+		},
+		{
+			new(types.ChargingProfile),
+			[]string{
+				"chargingProfileId", "transactionId", "stackLevel",
+				"chargingProfilePurpose", "chargingProfileKind",
+				"recurrencyKind", "validFrom", "validTo", "chargingSchedule",
+			},
+		},
+		{
+			new(types.SampledValue),
+			[]string{
+				"value", "context", "format", "measurand", "phase",
+				"location", "unit",
+			},
+		},
+	}
+
+	for _, test := range tests {
+		desc := test.message.ProtoReflect().Descriptor()
+		fields := desc.Fields()
+		got := make([]string, fields.Len())
+
+		for i := range got {
+			got[i] = fields.Get(i).JSONName()
+		}
+
+		if !slices.Equal(got, test.want) {
+			t.Errorf("%s JSON = %v, want %v", desc.FullName(), got, test.want)
+		}
+	}
+}
+
+// upperSnake turns a spec name into upper snake case, for example
+// "ConcurrentTx" into "CONCURRENT_TX" and "L1-N" into "L1_N".
+func upperSnake(name string) string {
+	boundary := regexp.MustCompile(`([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])`)
+	name = strings.NewReplacer(".", underscore, "-", underscore).Replace(name)
+
+	return strings.ToUpper(boundary.ReplaceAllString(name, "${1}${3}_${2}${4}"))
+}
+
+// protoValue returns the proto enum value name of a spec value, for example
+// "ConcurrentTx" of AuthorizationStatus gives
+// AUTHORIZATION_STATUS_CONCURRENT_TX.
+func protoValue(enum protoreflect.EnumDescriptor, value string) string {
+	// Units and SoC keep their letters together.
+	exceptions := map[string]string{
+		"SoC": "SOC", "kWh": "KWH", "kW": "KW", "kVA": "KVA",
+	}
+
+	name, ok := exceptions[value]
+	if !ok {
+		name = upperSnake(value)
+	}
+
+	return upperSnake(string(enum.Name())) + underscore + name
+}
+
+// specEnum is an enumeration and the spec's values for it, in the spec's
+// order.
+type specEnum struct {
+	enum protoreflect.EnumDescriptor
+	spec []string
+}
+
+// typesEnum returns the named enumeration of package types.
+//
+//nolint:ireturn // protoreflect descriptors are interfaces.
+func typesEnum(name protoreflect.Name) protoreflect.EnumDescriptor {
+	return types.File_ocppapi_ocpp16_types_v1_types_proto.Enums().ByName(name)
+}
+
+// commandEnum returns the named enumeration of package command.
+//
+//nolint:ireturn // protoreflect descriptors are interfaces.
+func commandEnum(name protoreflect.Name) protoreflect.EnumDescriptor {
+	return command.File_ocppapi_ocpp16_command_v1_command_proto.Enums().
+		ByName(name)
+}
+
+// typesEnums lists the enumerations of package types (OCPP 1.6, chapter 7).
+func typesEnums() []specEnum {
+	return []specEnum{
+		{typesEnum("AuthorizationStatus"), []string{ // 7.2
+			accepted, "Blocked", "Expired", "Invalid", "ConcurrentTx",
+		}},
+		{typesEnum("DataTransferStatus"), []string{ // 7.23
+			accepted, rejected, "UnknownMessageId", "UnknownVendorId",
+		}},
+		{typesEnum("RegistrationStatus"), []string{ // 7.38
+			accepted, "Pending", rejected,
+		}},
+		{typesEnum("Reason"), []string{ // 7.36
+			"DeAuthorized", "EmergencyStop", "EVDisconnected", "HardReset",
+			"Local", "Other", "PowerLoss", "Reboot", "Remote", "SoftReset",
+			"UnlockCommand",
+		}},
+		{typesEnum("ChargePointErrorCode"), []string{ // 7.6
+			"ConnectorLockFailure", "EVCommunicationError", "GroundFailure",
+			"HighTemperature", "InternalError", "LocalListConflict",
+			"NoError", "OtherError", "OverCurrentFailure", "OverVoltage",
+			"PowerMeterFailure", "PowerSwitchFailure", "ReaderFailure",
+			"ResetFailure", "UnderVoltage", "WeakSignal",
+		}},
+		{typesEnum("ChargePointStatus"), []string{ // 7.7
+			"Available", "Preparing", "Charging", "SuspendedEVSE",
+			"SuspendedEV", "Finishing", "Reserved", "Unavailable", "Faulted",
+		}},
+		{typesEnum("ChargingProfilePurposeType"), []string{ // 7.10
+			"ChargePointMaxProfile", "TxDefaultProfile", "TxProfile",
+		}},
+		{typesEnum("ChargingProfileKindType"), []string{ // 7.9
+			"Absolute", "Recurring", "Relative",
+		}},
+		{typesEnum("RecurrencyKindType"), []string{ // 7.37
+			"Daily", "Weekly",
+		}},
+		{typesEnum("ChargingRateUnitType"), []string{"W", "A"}}, // 7.12
+		{typesEnum("ReadingContext"), []string{ // 7.35
+			"Interruption.Begin", "Interruption.End", "Other", "Sample.Clock",
+			"Sample.Periodic", "Transaction.Begin", "Transaction.End",
+			"Trigger",
+		}},
+		{typesEnum("ValueFormat"), []string{"Raw", "SignedData"}}, // 7.49
+		{typesEnum("Measurand"), []string{ // 7.31
+			"Current.Export", "Current.Import", "Current.Offered",
+			"Energy.Active.Export.Register", "Energy.Active.Import.Register",
+			"Energy.Reactive.Export.Register",
+			"Energy.Reactive.Import.Register",
+			"Energy.Active.Export.Interval", "Energy.Active.Import.Interval",
+			"Energy.Reactive.Export.Interval",
+			"Energy.Reactive.Import.Interval", "Frequency",
+			"Power.Active.Export", "Power.Active.Import", "Power.Factor",
+			"Power.Offered", "Power.Reactive.Export", "Power.Reactive.Import",
+			"RPM", "SoC", "Temperature", "Voltage",
+		}},
+		{typesEnum("Phase"), []string{ // 7.34
+			"L1", "L2", "L3", "N", "L1-N", "L2-N", "L3-N", "L1-L2", "L2-L3",
+			"L3-L1",
+		}},
+		{typesEnum("Location"), []string{ // 7.30
+			"Body", "Cable", "EV", "Inlet", "Outlet",
+		}},
+		{typesEnum("UnitOfMeasure"), []string{ // 7.45
+			"Wh", "kWh", "varh", "kvarh", "W", "kW", "VA", "kVA", "var",
+			"kvar", "A", "V", "Celsius", "Fahrenheit", "K", "Percent",
+		}},
+	}
+}
+
+// commandEnums lists the enumerations of package command (OCPP 1.6,
+// chapter 7).
+func commandEnums() []specEnum {
+	return []specEnum{
+		{commandEnum("AvailabilityType"), []string{ // 7.4
+			"Inoperative", "Operative",
+		}},
+		{commandEnum("AvailabilityStatus"), []string{ // 7.3
+			accepted, rejected, "Scheduled",
+		}},
+		{commandEnum("ConfigurationStatus"), []string{ // 7.22
+			accepted, rejected, "RebootRequired", "NotSupported",
+		}},
+		{commandEnum("ClearCacheStatus"), []string{ // 7.20
+			accepted, rejected,
+		}},
+		{commandEnum("RemoteStartStopStatus"), []string{ // 7.39
+			accepted, rejected,
+		}},
+		{commandEnum("ResetType"), []string{"Hard", "Soft"}}, // 7.42
+		{commandEnum("ResetStatus"), []string{ // 7.41
+			accepted, rejected,
+		}},
+		{commandEnum("UnlockStatus"), []string{ // 7.46
+			"Unlocked", "UnlockFailed", "NotSupported",
+		}},
+	}
+}
+
+// checkEnum checks that an enumeration holds UNSPECIFIED as 0 and then
+// exactly the spec values, in the spec's order, numbered from 1.
+func checkEnum(t *testing.T, entry specEnum) {
+	t.Helper()
+
+	values := entry.enum.Values()
+	got := make([]string, values.Len())
+
+	for i := range got {
+		got[i] = string(values.Get(i).Name())
+
+		if int(values.Get(i).Number()) != i {
+			t.Errorf("%s: %s is not %d", entry.enum.FullName(), got[i], i)
+		}
+	}
+
+	want := make([]string, len(entry.spec)+unspecifiedCount)
+	want[unspecified] = protoValue(entry.enum, "Unspecified")
+
+	for i, value := range entry.spec {
+		want[i+unspecifiedCount] = protoValue(entry.enum, value)
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("%s = %v, want %v", entry.enum.FullName(), got, want)
+	}
+}
+
+// Each enumeration holds UNSPECIFIED as 0 and then exactly the spec values
+// (OCPP 1.6, chapter 7).
+func TestEnums_specValues(t *testing.T) {
+	t.Parallel()
+
+	for _, entry := range slices.Concat(typesEnums(), commandEnums()) {
+		if entry.enum == nil {
+			t.Fatal("enumeration not found")
+		}
+
+		checkEnum(t, entry)
+	}
+}

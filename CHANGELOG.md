@@ -10,6 +10,25 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- Add the OCPP 1.6 Command, Events and Decider APIs, with the data types they
+  share:
+  - `ocpp16/command` (proto `ocppapi.ocpp16.command.v1`): `CommandService`,
+    one RPC per Core operation that the Central System starts
+    (ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer,
+    GetConfiguration, RemoteStartTransaction, RemoteStopTransaction, Reset,
+    UnlockConnector), and `CallError`, the detail of a station's CALLERROR.
+  - `ocpp16/events` (proto `ocppapi.ocpp16.events.v1`): `EventsService`
+    with `Subscribe`, a stream of `Event` (Connected, Disconnected,
+    BootNotification, StatusNotification, StartTransaction, MeterValues,
+    StopTransaction, DataTransfer), delivered at least once and resumed by
+    `after_event_id`.
+  - `ocpp16/decider` (proto `ocppapi.ocpp16.decider.v1`): `DeciderService`,
+    which the CSMS implements: BootNotification, Authorize,
+    StartTransaction, StopTransaction and DataTransfer.
+  - `ocpp16/types` (proto `ocppapi.ocpp16.types.v1`): IdTagInfo,
+    ChargingProfile, ChargingSchedule, MeterValue, SampledValue and the
+    enumerations of OCPP 1.6 chapter 7 that the APIs use.
+- Add `google.golang.org/grpc` as a dependency, for the generated services.
 - Add the gateway contract, package `gateway` (proto
   `ocppapi.gateway.v1`): the envelopes `GatewayMessage` and `CoreMessage`,
   keyed by station id and connection id, and the six messages `Connect`,

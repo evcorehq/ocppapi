@@ -15,8 +15,9 @@ SHELL := /bin/bash
 COVER_FLOOR ?= 90
 COVER_FLOOR_CMD ?= 50
 # Packages held to no floor: test helpers, scripts and generated code.
-# gateway holds only the code buf generates (gateway.pb.go) and its doc.go.
-COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)|/gateway$$
+# gateway and the ocpp16 API packages hold only the code buf generates and
+# their doc.go.
+COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)|/gateway$$|/ocpp16/(types|command|events|decider)$$
 # Test tooling from github.com/evcorehq/testkit, at one version.
 TESTKIT_VERSION ?= latest
 COVERFLOOR ?= go run github.com/evcorehq/testkit/cmd/coverfloor@$(TESTKIT_VERSION)

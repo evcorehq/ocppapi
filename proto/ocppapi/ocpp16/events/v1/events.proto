@@ -1,0 +1,244 @@
+syntax = "proto3";
+
+package ocppapi.ocpp16.events.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp16/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp16/events;events";
+
+// EventsService is the Events API of OCPP 1.6. The CSMS calls Subscribe and
+// gets what the Charge Points reported, as events, in the order the engine
+// stored them.
+//
+// Each event carries the fields of the .req message that the Charge Point
+// sent, as the Charge Point sent them, and the answer that the engine sent
+// back where there is one. The engine stores an event in the same step as
+// the state change (outbox), so no reported fact is lost.
+//
+// Delivery is at least once. A CSMS that reconnects passes the id of the
+// last event it handled, and the engine sends every event after it. The CSMS
+// can see an event twice and must apply it only once, by its event_id.
+service EventsService {
+  // Subscribe streams the events after SubscribeRequest.after_event_id, in
+  // order, then every new event as it happens. The stream ends only when
+  // the CSMS cancels it or the engine stops.
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}
+
+// SubscribeRequest starts an event stream.
+message SubscribeRequest {
+  // The event_id of the last event the CSMS handled. The stream starts with
+  // the event after it. Empty starts with the oldest event the engine keeps.
+  // Proposal: how long the engine keeps events is left to M2.
+  string after_event_id = 1;
+}
+
+// SubscribeResponse carries one event of the stream.
+message SubscribeResponse {
+  // The event.
+  Event event = 1;
+}
+
+// Event is one fact that a Charge Point reported.
+message Event {
+  // The id of the event. Unique and opaque. The CSMS passes it back in
+  // SubscribeRequest.after_event_id, and uses it to apply an event only
+  // once.
+  string event_id = 1;
+
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 2;
+
+  // When the engine received the message. The time the Charge Point gave,
+  // where the spec has one, is in the body.
+  google.protobuf.Timestamp received_at = 3;
+
+  // The event itself.
+  oneof body {
+    // The Charge Point connected.
+    Connected connected = 4;
+    // The Charge Point's connection closed.
+    Disconnected disconnected = 5;
+    // The Charge Point sent BootNotification.req.
+    BootNotification boot_notification = 6;
+    // The Charge Point sent StatusNotification.req.
+    StatusNotification status_notification = 7;
+    // The Charge Point sent StartTransaction.req.
+    StartTransaction start_transaction = 8;
+    // The Charge Point sent MeterValues.req.
+    MeterValues meter_values = 9;
+    // The Charge Point sent StopTransaction.req.
+    StopTransaction stop_transaction = 10;
+    // The Charge Point sent DataTransfer.req.
+    DataTransfer data_transfer = 11;
+  }
+}
+
+// Connected tells that the Charge Point opened its WebSocket connection
+// (OCPP-J 1.6, section 3).
+message Connected {
+  // The subprotocol agreed in the handshake, for example "ocpp1.6"
+  // (OCPP-J 1.6, section 3.2).
+  string subprotocol = 1;
+}
+
+// Disconnected tells that the Charge Point's WebSocket connection closed.
+message Disconnected {
+  // The WebSocket close code (RFC 6455, section 7.4), for example 1000 for
+  // a normal closure, or 1006 when the connection dropped without a close
+  // frame.
+  uint32 code = 1;
+
+  // The close reason. Empty when there was none.
+  string reason = 2;
+}
+
+// BootNotification is BootNotification.req (OCPP 1.6, section 6.3) and the
+// status and interval of the BootNotification.conf that the engine sent
+// (section 6.4).
+message BootNotification {
+  // Optional. The serial number of the Charge Box (CiString25).
+  optional string charge_box_serial_number = 1;
+
+  // Required. The model of the Charge Point (CiString20).
+  string charge_point_model = 2;
+
+  // Optional. The serial number of the Charge Point (CiString25).
+  optional string charge_point_serial_number = 3;
+
+  // Required. The vendor of the Charge Point (CiString20).
+  string charge_point_vendor = 4;
+
+  // Optional. The firmware version of the Charge Point (CiString50).
+  optional string firmware_version = 5;
+
+  // Optional. The ICCID of the modem's SIM card (CiString20).
+  optional string iccid = 6;
+
+  // Optional. The IMSI of the modem's SIM card (CiString20).
+  optional string imsi = 7;
+
+  // Optional. The serial number of the main electrical meter (CiString25).
+  optional string meter_serial_number = 8;
+
+  // Optional. The type of the main electrical meter (CiString25).
+  optional string meter_type = 9;
+
+  // The status that the engine answered.
+  ocppapi.ocpp16.types.v1.RegistrationStatus status = 10;
+
+  // The interval in seconds that the engine answered.
+  int32 interval = 11;
+}
+
+// StatusNotification is StatusNotification.req (OCPP 1.6, section 6.47),
+// stored as reported.
+message StatusNotification {
+  // Required. The connector. 0 means the main controller of the Charge
+  // Point.
+  int32 connector_id = 1;
+
+  // Required. The error code reported by the Charge Point.
+  ocppapi.ocpp16.types.v1.ChargePointErrorCode error_code = 2;
+
+  // Optional. Additional free format information (CiString50).
+  optional string info = 3;
+
+  // Required. The current status of the connector or Charge Point.
+  ocppapi.ocpp16.types.v1.ChargePointStatus status = 4;
+
+  // Optional. The time the status was reported by the Charge Point.
+  google.protobuf.Timestamp timestamp = 5;
+
+  // Optional. The vendor-specific implementation (CiString255).
+  optional string vendor_id = 6;
+
+  // Optional. The vendor-specific error code (CiString50).
+  optional string vendor_error_code = 7;
+}
+
+// StartTransaction is StartTransaction.req (OCPP 1.6, section 6.45) and the
+// StartTransaction.conf that the engine sent (section 6.46).
+message StartTransaction {
+  // Required. The connector on which the transaction started.
+  int32 connector_id = 1;
+
+  // Required. The identifier for which the transaction started (CiString20).
+  string id_tag = 2;
+
+  // Required. The meter value in Wh at the start of the transaction.
+  int32 meter_start = 3;
+
+  // Optional. The reservation that this transaction ends.
+  optional int32 reservation_id = 4;
+
+  // Required. When the transaction started.
+  google.protobuf.Timestamp timestamp = 5;
+
+  // The transaction id that the engine issued.
+  int32 transaction_id = 6;
+
+  // The idTagInfo that the engine answered.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 7;
+}
+
+// MeterValues is MeterValues.req (OCPP 1.6, section 6.31).
+message MeterValues {
+  // Required. The connector. 0 means the main energy meter of the Charge
+  // Point.
+  int32 connector_id = 1;
+
+  // Optional. The transaction these values belong to.
+  optional int32 transaction_id = 2;
+
+  // Required. The sampled meter values, each with a timestamp.
+  repeated ocppapi.ocpp16.types.v1.MeterValue meter_value = 3;
+}
+
+// StopTransaction is StopTransaction.req (OCPP 1.6, section 6.49) and the
+// idTagInfo of the StopTransaction.conf that the engine sent (section 6.50).
+message StopTransaction {
+  // Optional. The identifier that requested to stop the transaction
+  // (CiString20).
+  optional string id_tag = 1;
+
+  // Required. The meter value in Wh at the end of the transaction.
+  int32 meter_stop = 2;
+
+  // Required. When the transaction stopped.
+  google.protobuf.Timestamp timestamp = 3;
+
+  // Required. The transaction that stopped.
+  int32 transaction_id = 4;
+
+  // Optional. Why the transaction stopped.
+  ocppapi.ocpp16.types.v1.Reason reason = 5;
+
+  // Optional. Meter values for billing purposes.
+  repeated ocppapi.ocpp16.types.v1.MeterValue transaction_data = 6;
+
+  // The idTagInfo that the engine answered. Unset when it sent none.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 7;
+}
+
+// DataTransfer is DataTransfer.req sent by the Charge Point (OCPP 1.6,
+// section 6.15) and the DataTransfer.conf that the engine sent (section
+// 6.16). The data passes through untouched.
+message DataTransfer {
+  // Required. Identifies the vendor-specific implementation (CiString255).
+  string vendor_id = 1;
+
+  // Optional. Additional identification field (CiString50).
+  optional string message_id = 2;
+
+  // Optional. The data the Charge Point sent.
+  optional string data = 3;
+
+  // The status that the engine answered. UNSPECIFIED when the engine
+  // answered with a CALLERROR because the Decider gave no answer.
+  ocppapi.ocpp16.types.v1.DataTransferStatus status = 4;
+
+  // Optional. The data that the engine answered.
+  optional string response_data = 5;
+}

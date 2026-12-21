@@ -8,8 +8,9 @@
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
-> **Status:** in development, before v1.0.0. The gateway contract is
-> drafted; the other APIs are placeholders. The API can change in any commit.
+> **Status:** in development, before v1.0.0. The gateway contract and the
+> OCPP 1.6 Command, Events and Decider APIs are drafted; the other APIs are
+> placeholders. The API can change in any commit.
 > Other repositories pin this module by commit until v1.0.0.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
@@ -44,6 +45,7 @@ milestones build hold only their package comment today.
 | --- | --- | --- |
 | [`gateway`](gateway) | Gateway contract: Connect, ConnectResult, Frame, Send, Closed, Close | M0 (proto), M1 (in use) |
 | [`ocpp16/command`](ocpp16/command), [`ocpp16/events`](ocpp16/events), [`ocpp16/decider`](ocpp16/decider) | OCPP 1.6 Command, Events and Decider APIs | M1 |
+| [`ocpp16/types`](ocpp16/types) | OCPP 1.6 data types that those APIs share (chapter 7) | M1 |
 | [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
 | [`admin`](admin) | Administration API | M2 |
 | [`ocpp201/...`](ocpp201) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
@@ -73,6 +75,23 @@ by station id: PostgreSQL by default, NATS JetStream or Kafka by setting.
 Delivery is at least once, so a receiver applies a repeated message only
 once. The proto is
 [`proto/ocppapi/gateway/v1/gateway.proto`](proto/ocppapi/gateway/v1/gateway.proto).
+
+## The OCPP 1.6 APIs
+
+The APIs of OCPP 1.6 use the spec's operation and field names (ADR 0015 in
+`evcorehq/ocpp`). The JSON names of the fields are the spec's names, so the
+REST API reads like the spec.
+
+| Service | Who serves it | Operations |
+| --- | --- | --- |
+| `ocpp16.command.v1.CommandService` | The engine | One RPC per Core operation that the Central System starts: ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, RemoteStartTransaction, RemoteStopTransaction, Reset, UnlockConnector |
+| `ocpp16.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charge Points reported, at least once |
+| `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer: the business answers |
+
+A decimal of the spec is a string, never a float. A dateTime is a
+`google.protobuf.Timestamp`. The zero value of every enum is `UNSPECIFIED`,
+which is never a spec value. The engine checks every value against the spec
+with `ocpp16types` and `ocpp16messages`; the protos describe shape only.
 
 ## Requirements
 
@@ -124,8 +143,7 @@ modules:
 | Module | Why |
 | --- | --- |
 | `google.golang.org/protobuf` | The runtime of the generated Go code (plan decision D5) |
-
-`google.golang.org/grpc` joins with the first gRPC service, in M1.
+| `google.golang.org/grpc` | The runtime of the generated gRPC services (plan decision D5) |
 
 buf, `protoc-gen-go` and `protoc-gen-go-grpc` are build tools, not
 dependencies.
