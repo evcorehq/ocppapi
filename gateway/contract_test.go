@@ -8,12 +8,22 @@ import (
 
 	"github.com/evcorehq/ocppapi/gateway"
 	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/descriptorpb"
+)
+
+// The names that the tests share.
+const (
+	gatewayMessage protoreflect.Name = "GatewayMessage"
+	coreMessage    protoreflect.Name = "CoreMessage"
+	gatewayIDName                    = "gateway_id"
 )
 
 // The envelope fields that every message carries.
 const (
 	stationIDField    protoreflect.FieldNumber = 1
 	connectionIDField protoreflect.FieldNumber = 2
+	gatewayIDField    protoreflect.FieldNumber = 6
+	subprotocolField  protoreflect.FieldNumber = 7
 )
 
 // message returns the descriptor of the named message of the contract.
@@ -98,5 +108,82 @@ func TestEnvelopes_keys(t *testing.T) {
 			t.Errorf("%s: field %d is not connection_id",
 				name, connectionIDField)
 		}
+	}
+}
+
+// fieldName returns the name of the field with the given number of the named
+// message, or "" when it has none.
+func fieldName(
+	t *testing.T,
+	name protoreflect.Name,
+	number protoreflect.FieldNumber,
+) protoreflect.Name {
+	t.Helper()
+
+	field := message(t, name).Fields().ByNumber(number)
+	if field == nil {
+		return ""
+	}
+
+	return field.Name()
+}
+
+// Both envelopes name the gateway node, so the queue can route a
+// CoreMessage and the core can rebuild a station's state from any
+// GatewayMessage.
+func TestEnvelopes_gatewayID(t *testing.T) {
+	t.Parallel()
+
+	for _, name := range []protoreflect.Name{gatewayMessage, coreMessage} {
+		got := fieldName(t, name, gatewayIDField)
+		if got != gatewayIDName {
+			t.Errorf("%s: field %d = %q, want gateway_id",
+				name, gatewayIDField, got)
+		}
+	}
+}
+
+// A GatewayMessage carries the agreed subprotocol, which picks the version
+// engine.
+func TestGatewayMessage_subprotocol(t *testing.T) {
+	t.Parallel()
+
+	got := fieldName(t, gatewayMessage, subprotocolField)
+	if got != "subprotocol" {
+		t.Errorf("GatewayMessage field %d = %q, want subprotocol",
+			subprotocolField, got)
+	}
+}
+
+// Connect.gateway_id moved into the envelope. The field stays, deprecated,
+// because the contract only grows.
+func TestConnect_gatewayIDDeprecated(t *testing.T) {
+	t.Parallel()
+
+	field := message(t, "Connect").Fields().ByName(gatewayIDName)
+	if field == nil {
+		t.Fatal("Connect.gateway_id is gone; the contract only grows")
+	}
+
+	opts, ok := field.Options().(*descriptorpb.FieldOptions)
+	if !ok || !opts.GetDeprecated() {
+		t.Error("Connect.gateway_id is not marked deprecated")
+	}
+}
+
+// A NodeHeartbeat names the node and the run of the node.
+func TestNodeHeartbeat_fields(t *testing.T) {
+	t.Parallel()
+
+	want := []string{gatewayIDName, "boot_id"}
+	fields := message(t, "NodeHeartbeat").Fields()
+	got := make([]string, fields.Len())
+
+	for i := range got {
+		got[i] = string(fields.Get(i).Name())
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("NodeHeartbeat fields = %v, want %v", got, want)
 	}
 }

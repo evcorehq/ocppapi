@@ -29,6 +29,20 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 //
 // Delivery is at least once. A receiver can see the same message twice, and
 // must apply it only once.
+//
+// Every GatewayMessage carries the station id, the connection id, the gateway
+// node id and the agreed subprotocol. So a core that has no record for a
+// station rebuilds the link from any message, and needs no re-announcement.
+// A message for a connection other than the station's current one is
+// dropped. The newest connection is the one of the latest Connect in the
+// station's queue order.
+//
+// Besides these messages, each gateway node writes a NodeHeartbeat to the
+// queue, so the core knows which nodes are alive.
+//
+// Connection ids and boot ids are UUIDs of version 7 (RFC 9562 section
+// 5.7) in their text form, made by the gateway node. Their time order lets
+// the core compare two ids of one node without keeping state.
 
 // GatewayMessage is one message from a gateway node to the core.
 message GatewayMessage {
@@ -37,10 +51,10 @@ message GatewayMessage {
   // part 4 section 3.1.1). It is the queue key.
   string station_id = 1;
 
-  // The socket that this message belongs to. The gateway gives each socket a
-  // new id when the station connects, and never reuses it. A station that
-  // reconnects gets a new id, so a receiver can drop a message of an old
-  // socket.
+  // The socket that this message belongs to: a UUID of version 7. The
+  // gateway gives each socket a new id when the station connects, and never
+  // reuses it. A station that reconnects gets a new id, so a receiver can
+  // drop a message of an old socket.
   string connection_id = 2;
 
   // The message itself.
@@ -52,10 +66,19 @@ message GatewayMessage {
     // The socket closed.
     Closed closed = 5;
   }
+
+  // The gateway node that holds the socket. The core sends every CoreMessage
+  // of this connection to this node.
+  string gateway_id = 6;
+
+  // The subprotocol agreed for this socket, for example "ocpp1.6". It picks
+  // the version engine. Empty on Connect, before the core has agreed to one,
+  // and on a Closed for a socket that never opened.
+  string subprotocol = 7;
 }
 
 // CoreMessage is one message from the core to the gateway node that holds a
-// station's socket. The core learns that node from Connect.gateway_id.
+// station's socket. The core learns that node from GatewayMessage.gateway_id.
 message CoreMessage {
   // The charging station identity, as in GatewayMessage.station_id.
   string station_id = 1;
@@ -73,6 +96,10 @@ message CoreMessage {
     // Close the socket.
     Close close = 5;
   }
+
+  // The gateway node that must take this message: the gateway_id of the
+  // GatewayMessages of this connection. The queue routes on it.
+  string gateway_id = 6;
 }
 
 // Connect tells the core that a station asks to open a WebSocket. The gateway
@@ -82,13 +109,14 @@ message CoreMessage {
 // It carries the facts of the HTTP request that the core needs to decide, as
 // the gateway saw them. The gateway checks none of them against OCPP.
 //
-// When no ConnectResult arrives within a bound, for example because the core
-// is away, the gateway refuses the upgrade itself and the station retries.
-// Proposal: HTTP 503; the M1 recovery ADR fixes the status and the bound.
+// When no ConnectResult arrives within 10 seconds, for example because the
+// core is away, the gateway refuses the upgrade itself with HTTP 503 and
+// sends Closed for the connection. The station retries with back-off
+// (OCPP-J 1.6 errata v1.0 item 3.3).
 message Connect {
-  // The gateway node that holds the socket. The core sends every CoreMessage
-  // of this connection to this node.
-  string gateway_id = 1;
+  // Deprecated: use GatewayMessage.gateway_id. The gateway leaves it empty.
+  // It stays because the contract only grows.
+  string gateway_id = 1 [deprecated = true];
 
   // The values of the Sec-WebSocket-Protocol header, in the order the station
   // offered them, for example "ocpp1.6" or "ocpp2.0.1". Empty when the
@@ -125,11 +153,11 @@ message ConnectResult {
 // Accepted tells the gateway to complete the WebSocket upgrade.
 message Accepted {
   // The subprotocol to put in the Sec-WebSocket-Protocol header of the
-  // response. Empty means no header. The spec uses an empty value when the
-  // core agrees to none of the offered subprotocols: the core completes the
-  // handshake without the header and then sends Close at once (OCPP-J 1.6
+  // response. Empty when the core agrees to none of the offered
+  // subprotocols: the gateway then completes the handshake without the
+  // header and closes the socket at once with 1002 Protocol Error (OCPP-J 1.6
   // section 3.2; OCPP 2.0.1 part 4 section 3.2; OCPP 2.1 part 4 section
-  // 3.3).
+  // 3.3). It sends Closed for it. No Close from the core is needed.
   string subprotocol = 1;
 }
 
@@ -146,9 +174,9 @@ message Refused {
 
 // Frame carries one WebSocket frame that the station sent.
 //
-// OCPP-J uses text frames only. A binary frame never becomes a Frame.
-// Proposal: the gateway closes the socket with code 1003 (RFC 6455 section
-// 7.4.1) and sends Closed.
+// OCPP-J uses text frames only. A binary frame never becomes a Frame: the
+// gateway closes the socket with code 1003 Unsupported Data (RFC 6455
+// section 7.4.1) and sends Closed.
 message Frame {
   // The payload of the frame, byte for byte as received. OCPP-J uses text
   // frames, so it is normally UTF-8 text. The gateway does not check it, so
@@ -184,4 +212,25 @@ message Close {
   // The close reason to send. Empty for none. RFC 6455 limits it to 123
   // bytes.
   string reason = 2;
+}
+
+// NodeHeartbeat tells the core that a gateway node is alive. Each node writes
+// one to the queue every 10 seconds. It is not keyed by station.
+//
+// A node with no heartbeat for 30 seconds is gone: the core closes all its
+// connections, as if a Closed with code 1006 had arrived for each. A
+// heartbeat with a new boot_id means that the node restarted: the core
+// closes every connection of the node whose connection_id is older than the
+// boot_id.
+//
+// A node that cannot write its heartbeat for 20 seconds closes all its
+// sockets with 1011 Internal Error, so its sockets are gone before the core
+// closes their connections at 30 seconds.
+message NodeHeartbeat {
+  // The gateway node, as in GatewayMessage.gateway_id.
+  string gateway_id = 1;
+
+  // A UUID of version 7 that the node makes when it starts. Every
+  // connection_id of this run of the node is newer.
+  string boot_id = 2;
 }

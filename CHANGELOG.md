@@ -34,6 +34,12 @@ with the section names of Conventional Changelog. The project follows
   keyed by station id and connection id, and the six messages `Connect`,
   `ConnectResult` (`Accepted` or `Refused`), `Frame`, `Send`, `Closed` and
   `Close`. It names no transport.
+- Gateway contract, after ADR 0030 of the engine: both envelopes gain
+  `gateway_id`, and `GatewayMessage` gains the agreed `subprotocol`.
+  `Connect.gateway_id` is deprecated and left empty. Add `NodeHeartbeat`
+  (`gateway_id`, `boot_id`). Connection ids and boot ids are UUIDs of
+  version 7. An `Accepted` with an empty subprotocol alone makes the gateway
+  close the socket; no `Close` follows.
 - Add the placeholder packages `admin`, and `command`, `events`, `data` and
   `decider` under `ocpp16`, `ocpp201` and `ocpp21`. They hold no code yet.
 
