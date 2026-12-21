@@ -560,8 +560,11 @@ func (x *StopTransactionRequest) GetTransactionData() []*types.MeterValue {
 // StopTransactionResponse is StopTransaction.conf (OCPP 1.6, section 6.50).
 type StopTransactionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional in the spec. Whether the identifier is authorized. Leave it
-	// unset to send StopTransaction.conf without idTagInfo.
+	// Required here, optional in the spec: whether the identifier is
+	// authorized. The spec makes it optional because a transaction may stop
+	// without an identifier; the engine calls the Decider only when there is
+	// one, and sends StopTransaction.conf without idTagInfo itself otherwise.
+	// An answer without it counts as no answer.
 	IdTagInfo     *types.IdTagInfo `protobuf:"bytes,1,opt,name=id_tag_info,json=idTagInfo,proto3" json:"id_tag_info,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
