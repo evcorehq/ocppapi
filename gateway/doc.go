@@ -17,7 +17,12 @@
 //
 // A [GatewayMessage] carries one message from the gateway to the core. A
 // [CoreMessage] carries one message from the core to the gateway. Both carry
-// the station id and the connection id.
+// the station id, the connection id and the gateway node id. A
+// GatewayMessage also carries the agreed subprotocol, so a core that lost its
+// state for a station rebuilds it from any message.
+//
+// Each gateway node also writes a [NodeHeartbeat] every 10 seconds. A node
+// silent for 30 seconds is gone, and a new boot id means that it restarted.
 //
 // # Transport
 //
@@ -34,7 +39,9 @@
 // # Connection ids
 //
 // The gateway gives each socket a new connection id when the station
-// connects, and never reuses it. When a station connects again, the newest
+// connects, and never reuses it. Connection ids and boot ids are UUIDs of
+// version 7 (RFC 9562 section 5.7), so the core can order two ids of one
+// node without state. When a station connects again, the newest
 // connection wins and the core closes the old one. A message whose connection
 // id names a closed socket is dropped.
 //

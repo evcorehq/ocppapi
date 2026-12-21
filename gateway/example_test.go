@@ -10,16 +10,27 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
+// The values that the examples share.
+const (
+	// gatewayNode is the name of a gateway node, from OCPP_GATEWAY_ID.
+	gatewayNode = "gw-1"
+
+	// ocpp16 is the subprotocol of OCPP 1.6J (OCPP-J 1.6 section 3.1.2).
+	ocpp16 = "ocpp1.6"
+)
+
 // A gateway node tells the core that a station asks to connect. The message
 // goes through the queue as bytes, keyed by the station id.
 func Example_connect() {
 	msg := &gateway.GatewayMessage{
 		StationId:    "CP001",
-		ConnectionId: "c-7f3a",
+		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
+		GatewayId:    gatewayNode,
+		Subprotocol:  "",
 		Body: &gateway.GatewayMessage_Connect{
 			Connect: &gateway.Connect{
-				GatewayId:          "gw-1",
-				Subprotocols:       []string{"ocpp2.0.1", "ocpp1.6"},
+				GatewayId:          "",
+				Subprotocols:       []string{"ocpp2.0.1", ocpp16},
 				Tls:                true,
 				ClientCertificates: nil,
 				Authorization:      "",
@@ -51,11 +62,12 @@ func Example_connect() {
 func Example_accept() {
 	msg := &gateway.CoreMessage{
 		StationId:    "CP002",
-		ConnectionId: "c-2",
+		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f61",
+		GatewayId:    gatewayNode,
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Accepted{
-					Accepted: &gateway.Accepted{Subprotocol: "ocpp1.6"},
+					Accepted: &gateway.Accepted{Subprotocol: ocpp16},
 				},
 			},
 		},
@@ -70,7 +82,8 @@ func Example_accept() {
 func Example_refuse() {
 	msg := &gateway.CoreMessage{
 		StationId:    "UNKNOWN",
-		ConnectionId: "c-81b2",
+		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f62",
+		GatewayId:    gatewayNode,
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Refused{
@@ -90,7 +103,9 @@ func Example_refuse() {
 func Example_frame() {
 	msg := &gateway.GatewayMessage{
 		StationId:    "CP004",
-		ConnectionId: "c-4",
+		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f63",
+		GatewayId:    gatewayNode,
+		Subprotocol:  ocpp16,
 		Body: &gateway.GatewayMessage_Frame{
 			Frame: &gateway.Frame{
 				Data: []byte(`[2,"19223201","Heartbeat",{}]`),
@@ -100,4 +115,17 @@ func Example_frame() {
 
 	fmt.Println(string(msg.GetFrame().GetData()))
 	// Output: [2,"19223201","Heartbeat",{}]
+}
+
+// Each gateway node writes a heartbeat to the queue every 10 seconds. The
+// boot id changes when the node restarts, so the core can close the
+// connections of the earlier run.
+func Example_nodeHeartbeat() {
+	beat := &gateway.NodeHeartbeat{
+		GatewayId: gatewayNode,
+		BootId:    "019b4a3c-5e00-7000-8000-000000000001",
+	}
+
+	fmt.Println(beat.GetGatewayId(), beat.GetBootId())
+	// Output: gw-1 019b4a3c-5e00-7000-8000-000000000001
 }

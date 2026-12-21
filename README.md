@@ -65,14 +65,21 @@ through six messages, three in each direction:
 | `Closed`: the socket closed | `Close`: close the socket |
 
 A `GatewayMessage` carries one message from the gateway to the core, and a
-`CoreMessage` one from the core to the gateway. Both carry the station id
-and the connection id.
+`CoreMessage` one from the core to the gateway. Both carry the station id,
+the connection id and the gateway node id. A `GatewayMessage` also carries
+the agreed subprotocol, so the core can rebuild a station's state from any
+message. Each gateway node also writes a `NodeHeartbeat` every 10 seconds.
+Connection ids and boot ids are UUIDs of version 7.
 
 The contract names no transport. The messages travel through a queue, keyed
 by station id: PostgreSQL by default, NATS JetStream or Kafka by setting.
 Delivery is at least once, so a receiver applies a repeated message only
 once. The proto is
 [`proto/ocppapi/gateway/v1/gateway.proto`](proto/ocppapi/gateway/v1/gateway.proto).
+The rules of the link, including what happens when the core or the queue is
+away, are in
+[ADR 0030](https://github.com/evcorehq/ocpp/blob/main/docs/adr/0030-gateway-link-recovery-and-contract.md)
+of the engine.
 
 ## Requirements
 
@@ -93,10 +100,10 @@ A gateway node tells the core that a station asks to connect:
 ```go
 msg := &gateway.GatewayMessage{
     StationId:    "CP001",
-    ConnectionId: "c-7f3a",
+    ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
+    GatewayId:    "gw-1",
     Body: &gateway.GatewayMessage_Connect{
         Connect: &gateway.Connect{
-            GatewayId:    "gw-1",
             Subprotocols: []string{"ocpp1.6"},
         },
     },

@@ -28,10 +28,10 @@ type GatewayMessage struct {
 	// path, percent-decoded (OCPP-J 1.6 section 3.1.1; OCPP 2.0.1 and 2.1
 	// part 4 section 3.1.1). It is the queue key.
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// The socket that this message belongs to. The gateway gives each socket a
-	// new id when the station connects, and never reuses it. A station that
-	// reconnects gets a new id, so a receiver can drop a message of an old
-	// socket.
+	// The socket that this message belongs to: a UUID of version 7. The
+	// gateway gives each socket a new id when the station connects, and never
+	// reuses it. A station that reconnects gets a new id, so a receiver can
+	// drop a message of an old socket.
 	ConnectionId string `protobuf:"bytes,2,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
 	// The message itself.
 	//
@@ -40,7 +40,14 @@ type GatewayMessage struct {
 	//	*GatewayMessage_Connect
 	//	*GatewayMessage_Frame
 	//	*GatewayMessage_Closed
-	Body          isGatewayMessage_Body `protobuf_oneof:"body"`
+	Body isGatewayMessage_Body `protobuf_oneof:"body"`
+	// The gateway node that holds the socket. The core sends every CoreMessage
+	// of this connection to this node.
+	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
+	// The subprotocol agreed for this socket, for example "ocpp1.6". It picks
+	// the version engine. Empty on Connect, before the core has agreed to one,
+	// and on a Closed for a socket that never opened.
+	Subprotocol   string `protobuf:"bytes,7,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -123,6 +130,20 @@ func (x *GatewayMessage) GetClosed() *Closed {
 	return nil
 }
 
+func (x *GatewayMessage) GetGatewayId() string {
+	if x != nil {
+		return x.GatewayId
+	}
+	return ""
+}
+
+func (x *GatewayMessage) GetSubprotocol() string {
+	if x != nil {
+		return x.Subprotocol
+	}
+	return ""
+}
+
 type isGatewayMessage_Body interface {
 	isGatewayMessage_Body()
 }
@@ -149,7 +170,7 @@ func (*GatewayMessage_Frame) isGatewayMessage_Body() {}
 func (*GatewayMessage_Closed) isGatewayMessage_Body() {}
 
 // CoreMessage is one message from the core to the gateway node that holds a
-// station's socket. The core learns that node from Connect.gateway_id.
+// station's socket. The core learns that node from GatewayMessage.gateway_id.
 type CoreMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The charging station identity, as in GatewayMessage.station_id.
@@ -164,7 +185,10 @@ type CoreMessage struct {
 	//	*CoreMessage_ConnectResult
 	//	*CoreMessage_Send
 	//	*CoreMessage_Close
-	Body          isCoreMessage_Body `protobuf_oneof:"body"`
+	Body isCoreMessage_Body `protobuf_oneof:"body"`
+	// The gateway node that must take this message: the gateway_id of the
+	// GatewayMessages of this connection. The queue routes on it.
+	GatewayId     string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -247,6 +271,13 @@ func (x *CoreMessage) GetClose() *Close {
 	return nil
 }
 
+func (x *CoreMessage) GetGatewayId() string {
+	if x != nil {
+		return x.GatewayId
+	}
+	return ""
+}
+
 type isCoreMessage_Body interface {
 	isCoreMessage_Body()
 }
@@ -279,13 +310,16 @@ func (*CoreMessage_Close) isCoreMessage_Body() {}
 // It carries the facts of the HTTP request that the core needs to decide, as
 // the gateway saw them. The gateway checks none of them against OCPP.
 //
-// When no ConnectResult arrives within a bound, for example because the core
-// is away, the gateway refuses the upgrade itself and the station retries.
-// Proposal: HTTP 503; the M1 recovery ADR fixes the status and the bound.
+// When no ConnectResult arrives within 10 seconds, for example because the
+// core is away, the gateway refuses the upgrade itself with HTTP 503 and
+// sends Closed for the connection. The station retries with back-off
+// (OCPP-J 1.6 errata v1.0 item 3.3).
 type Connect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The gateway node that holds the socket. The core sends every CoreMessage
-	// of this connection to this node.
+	// Deprecated: use GatewayMessage.gateway_id. The gateway leaves it empty.
+	// It stays because the contract only grows.
+	//
+	// Deprecated: Marked as deprecated in ocppapi/gateway/v1/gateway.proto.
 	GatewayId string `protobuf:"bytes,1,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	// The values of the Sec-WebSocket-Protocol header, in the order the station
 	// offered them, for example "ocpp1.6" or "ocpp2.0.1". Empty when the
@@ -337,6 +371,7 @@ func (*Connect) Descriptor() ([]byte, []int) {
 	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{2}
 }
 
+// Deprecated: Marked as deprecated in ocppapi/gateway/v1/gateway.proto.
 func (x *Connect) GetGatewayId() string {
 	if x != nil {
 		return x.GatewayId
@@ -463,11 +498,11 @@ func (*ConnectResult_Refused) isConnectResult_Result() {}
 type Accepted struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The subprotocol to put in the Sec-WebSocket-Protocol header of the
-	// response. Empty means no header. The spec uses an empty value when the
-	// core agrees to none of the offered subprotocols: the core completes the
-	// handshake without the header and then sends Close at once (OCPP-J 1.6
+	// response. Empty when the core agrees to none of the offered
+	// subprotocols: the gateway then completes the handshake without the
+	// header and closes the socket at once with 1002 Protocol Error (OCPP-J 1.6
 	// section 3.2; OCPP 2.0.1 part 4 section 3.2; OCPP 2.1 part 4 section
-	// 3.3).
+	// 3.3). It sends Closed for it. No Close from the core is needed.
 	Subprotocol   string `protobuf:"bytes,1,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -563,9 +598,9 @@ func (x *Refused) GetHttpStatus() uint32 {
 
 // Frame carries one WebSocket frame that the station sent.
 //
-// OCPP-J uses text frames only. A binary frame never becomes a Frame.
-// Proposal: the gateway closes the socket with code 1003 (RFC 6455 section
-// 7.4.1) and sends Closed.
+// OCPP-J uses text frames only. A binary frame never becomes a Frame: the
+// gateway closes the socket with code 1003 Unsupported Data (RFC 6455
+// section 7.4.1) and sends Closed.
 type Frame struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The payload of the frame, byte for byte as received. OCPP-J uses text
@@ -775,30 +810,98 @@ func (x *Close) GetReason() string {
 	return ""
 }
 
+// NodeHeartbeat tells the core that a gateway node is alive. Each node writes
+// one to the queue every 10 seconds. It is not keyed by station.
+//
+// A node with no heartbeat for 30 seconds is gone: the core closes all its
+// connections, as if a Closed with code 1006 had arrived for each. A
+// heartbeat with a new boot_id means that the node restarted: the core
+// closes every connection of the node whose connection_id is older than the
+// boot_id.
+type NodeHeartbeat struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The gateway node, as in GatewayMessage.gateway_id.
+	GatewayId string `protobuf:"bytes,1,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
+	// A UUID of version 7 that the node makes when it starts. Every
+	// connection_id of this run of the node is newer.
+	BootId        string `protobuf:"bytes,2,opt,name=boot_id,json=bootId,proto3" json:"boot_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NodeHeartbeat) Reset() {
+	*x = NodeHeartbeat{}
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NodeHeartbeat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeHeartbeat) ProtoMessage() {}
+
+func (x *NodeHeartbeat) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeHeartbeat.ProtoReflect.Descriptor instead.
+func (*NodeHeartbeat) Descriptor() ([]byte, []int) {
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *NodeHeartbeat) GetGatewayId() string {
+	if x != nil {
+		return x.GatewayId
+	}
+	return ""
+}
+
+func (x *NodeHeartbeat) GetBootId() string {
+	if x != nil {
+		return x.BootId
+	}
+	return ""
+}
+
 var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\"\xfe\x01\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\"\xbf\x02\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x127\n" +
 	"\aconnect\x18\x03 \x01(\v2\x1b.ocppapi.gateway.v1.ConnectH\x00R\aconnect\x121\n" +
 	"\x05frame\x18\x04 \x01(\v2\x19.ocppapi.gateway.v1.FrameH\x00R\x05frame\x124\n" +
-	"\x06closed\x18\x05 \x01(\v2\x1a.ocppapi.gateway.v1.ClosedH\x00R\x06closedB\x06\n" +
-	"\x04body\"\x88\x02\n" +
+	"\x06closed\x18\x05 \x01(\v2\x1a.ocppapi.gateway.v1.ClosedH\x00R\x06closed\x12\x1d\n" +
+	"\n" +
+	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
+	"\vsubprotocol\x18\a \x01(\tR\vsubprotocolB\x06\n" +
+	"\x04body\"\xa7\x02\n" +
 	"\vCoreMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12J\n" +
 	"\x0econnect_result\x18\x03 \x01(\v2!.ocppapi.gateway.v1.ConnectResultH\x00R\rconnectResult\x12.\n" +
 	"\x04send\x18\x04 \x01(\v2\x18.ocppapi.gateway.v1.SendH\x00R\x04send\x121\n" +
-	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05closeB\x06\n" +
-	"\x04body\"\xb5\x01\n" +
-	"\aConnect\x12\x1d\n" +
+	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05close\x12\x1d\n" +
 	"\n" +
-	"gateway_id\x18\x01 \x01(\tR\tgatewayId\x12\"\n" +
+	"gateway_id\x18\x06 \x01(\tR\tgatewayIdB\x06\n" +
+	"\x04body\"\xb9\x01\n" +
+	"\aConnect\x12!\n" +
+	"\n" +
+	"gateway_id\x18\x01 \x01(\tB\x02\x18\x01R\tgatewayId\x12\"\n" +
 	"\fsubprotocols\x18\x02 \x03(\tR\fsubprotocols\x12\x10\n" +
 	"\x03tls\x18\x03 \x01(\bR\x03tls\x12/\n" +
 	"\x13client_certificates\x18\x04 \x03(\fR\x12clientCertificates\x12$\n" +
@@ -821,7 +924,11 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"3\n" +
 	"\x05Close\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\rR\x04code\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reasonB-Z+github.com/evcorehq/ocppapi/gateway;gatewayb\x06proto3"
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"G\n" +
+	"\rNodeHeartbeat\x12\x1d\n" +
+	"\n" +
+	"gateway_id\x18\x01 \x01(\tR\tgatewayId\x12\x17\n" +
+	"\aboot_id\x18\x02 \x01(\tR\x06bootIdB-Z+github.com/evcorehq/ocppapi/gateway;gatewayb\x06proto3"
 
 var (
 	file_ocppapi_gateway_v1_gateway_proto_rawDescOnce sync.Once
@@ -835,7 +942,7 @@ func file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP() []byte {
 	return file_ocppapi_gateway_v1_gateway_proto_rawDescData
 }
 
-var file_ocppapi_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_ocppapi_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_ocppapi_gateway_v1_gateway_proto_goTypes = []any{
 	(*GatewayMessage)(nil), // 0: ocppapi.gateway.v1.GatewayMessage
 	(*CoreMessage)(nil),    // 1: ocppapi.gateway.v1.CoreMessage
@@ -847,6 +954,7 @@ var file_ocppapi_gateway_v1_gateway_proto_goTypes = []any{
 	(*Send)(nil),           // 7: ocppapi.gateway.v1.Send
 	(*Closed)(nil),         // 8: ocppapi.gateway.v1.Closed
 	(*Close)(nil),          // 9: ocppapi.gateway.v1.Close
+	(*NodeHeartbeat)(nil),  // 10: ocppapi.gateway.v1.NodeHeartbeat
 }
 var file_ocppapi_gateway_v1_gateway_proto_depIdxs = []int32{
 	2, // 0: ocppapi.gateway.v1.GatewayMessage.connect:type_name -> ocppapi.gateway.v1.Connect
@@ -889,7 +997,7 @@ func file_ocppapi_gateway_v1_gateway_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_gateway_v1_gateway_proto_rawDesc), len(file_ocppapi_gateway_v1_gateway_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
