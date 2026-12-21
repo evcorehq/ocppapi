@@ -67,8 +67,9 @@ through six messages, three in each direction:
 A `GatewayMessage` carries one message from the gateway to the core, and a
 `CoreMessage` one from the core to the gateway. Both carry the station id,
 the connection id and the gateway node id. A `GatewayMessage` also carries
-the agreed subprotocol, so the core can rebuild a station's state from any
-message. Each gateway node also writes a `NodeHeartbeat` every 10 seconds.
+the agreed subprotocol, so a core with no record for a station can rebuild
+the link from any message. A message for a connection other than the
+station's current one is dropped. Each gateway node also writes a `NodeHeartbeat` every 10 seconds.
 Connection ids and boot ids are UUIDs of version 7.
 
 The contract names no transport. The messages travel through a queue, keyed

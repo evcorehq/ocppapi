@@ -18,8 +18,9 @@
 // A [GatewayMessage] carries one message from the gateway to the core. A
 // [CoreMessage] carries one message from the core to the gateway. Both carry
 // the station id, the connection id and the gateway node id. A
-// GatewayMessage also carries the agreed subprotocol, so a core that lost its
-// state for a station rebuilds it from any message.
+// GatewayMessage also carries the agreed subprotocol, so a core that has no
+// record for a station rebuilds the link from any message. A message for a
+// connection other than the station's current one is dropped.
 //
 // Each gateway node also writes a [NodeHeartbeat] every 10 seconds. A node
 // silent for 30 seconds is gone, and a new boot id means that it restarted.

@@ -818,6 +818,10 @@ func (x *Close) GetReason() string {
 // heartbeat with a new boot_id means that the node restarted: the core
 // closes every connection of the node whose connection_id is older than the
 // boot_id.
+//
+// A node that cannot write its heartbeat for 20 seconds closes all its
+// sockets with 1011 Internal Error, so its sockets are gone before the core
+// closes their connections at 30 seconds.
 type NodeHeartbeat struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The gateway node, as in GatewayMessage.gateway_id.

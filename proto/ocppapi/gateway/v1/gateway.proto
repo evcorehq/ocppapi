@@ -31,8 +31,11 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 // must apply it only once.
 //
 // Every GatewayMessage carries the station id, the connection id, the gateway
-// node id and the agreed subprotocol. So a core that lost its state for a
-// station rebuilds it from any message, and needs no re-announcement.
+// node id and the agreed subprotocol. So a core that has no record for a
+// station rebuilds the link from any message, and needs no re-announcement.
+// A message for a connection other than the station's current one is
+// dropped. The newest connection is the one of the latest Connect in the
+// station's queue order.
 //
 // Besides these messages, each gateway node writes a NodeHeartbeat to the
 // queue, so the core knows which nodes are alive.
@@ -219,6 +222,10 @@ message Close {
 // heartbeat with a new boot_id means that the node restarted: the core
 // closes every connection of the node whose connection_id is older than the
 // boot_id.
+//
+// A node that cannot write its heartbeat for 20 seconds closes all its
+// sockets with 1011 Internal Error, so its sockets are gone before the core
+// closes their connections at 30 seconds.
 message NodeHeartbeat {
   // The gateway node, as in GatewayMessage.gateway_id.
   string gateway_id = 1;
