@@ -69,8 +69,9 @@ A `GatewayMessage` carries one message from the gateway to the core, and a
 the connection id and the gateway node id. A `GatewayMessage` also carries
 the agreed subprotocol, so a core with no record for a station can rebuild
 the link from any message. A message for a connection other than the
-station's current one is dropped. Each gateway node also writes a `NodeHeartbeat` every 10 seconds.
-Connection ids and boot ids are UUIDs of version 7.
+station's current one is dropped. Each gateway node also writes a
+`NodeHeartbeat` every 10 seconds. Connection ids and boot ids are UUIDs of
+version 7.
 
 The contract names no transport. The messages travel through a queue, keyed
 by station id: PostgreSQL by default, NATS JetStream or Kafka by setting.
