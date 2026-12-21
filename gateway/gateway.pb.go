@@ -46,10 +46,10 @@ type GatewayMessage struct {
 	// of this connection to this node.
 	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	// The subprotocol agreed for this socket, for example "ocpp1.6". It picks
-	// the version engine. Empty on Connect, before the core has agreed to one,
-	// and on the Closed that the gateway sends when a Connect got no
-	// ConnectResult in time and it refused the upgrade with 503. After a
-	// Refused the gateway sends no Closed.
+	// the version engine. Empty on Connect, before the core has agreed to one.
+	// Also empty on the Closed that follows an Accepted with an empty
+	// subprotocol (1002), and on the Closed that follows a Connect that got no
+	// ConnectResult in time (503). After a Refused the gateway sends no Closed.
 	Subprotocol   string `protobuf:"bytes,7,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
