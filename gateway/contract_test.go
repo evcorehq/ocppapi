@@ -187,3 +187,18 @@ func TestNodeHeartbeat_fields(t *testing.T) {
 		t.Errorf("NodeHeartbeat fields = %v, want %v", got, want)
 	}
 }
+
+// A Frame carries the time the gateway read it, so the core keeps the time of
+// receipt (OCPP 1.6 section 6.47) when the frame waited in the queue.
+func TestFrame_receivedAt(t *testing.T) {
+	t.Parallel()
+
+	field := message(t, "Frame").Fields().ByName("received_at")
+	if field == nil {
+		t.Fatal("Frame has no received_at")
+	}
+
+	if got := field.Message().FullName(); got != "google.protobuf.Timestamp" {
+		t.Errorf("Frame.received_at is %s, want google.protobuf.Timestamp", got)
+	}
+}

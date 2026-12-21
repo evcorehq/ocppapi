@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package ocppapi.gateway.v1;
 
+import "google/protobuf/timestamp.proto";
+
 option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 
 // The gateway contract: the messages that join an OCPP-J gateway, which holds
@@ -72,8 +74,10 @@ message GatewayMessage {
   string gateway_id = 6;
 
   // The subprotocol agreed for this socket, for example "ocpp1.6". It picks
-  // the version engine. Empty on Connect, before the core has agreed to one,
-  // and on a Closed for a socket that never opened.
+  // the version engine. Empty on Connect, before the core has agreed to one.
+  // Also empty on the Closed that follows an Accepted with an empty
+  // subprotocol (1002), and on the Closed that follows a Connect that got no
+  // ConnectResult in time (503). After a Refused the gateway sends no Closed.
   string subprotocol = 7;
 }
 
@@ -182,6 +186,15 @@ message Frame {
   // frames, so it is normally UTF-8 text. The gateway does not check it, so
   // the core sees malformed input too and answers it as OCPP-J requires.
   bytes data = 1;
+
+  // When the gateway read the frame from the socket, by the gateway node's
+  // clock. The core uses it as the time of receipt, for example for a
+  // StatusNotification without a timestamp (OCPP 1.6 section 6.47), and not
+  // the time it takes the frame from the queue. So a frame that waited in
+  // the queue while the core was away keeps its real time.
+  // The gateway always sets it. When it is unset, the core falls back to the
+  // time it takes the frame and logs the gap.
+  google.protobuf.Timestamp received_at = 2;
 }
 
 // Send carries one WebSocket text frame for the gateway to send to the
