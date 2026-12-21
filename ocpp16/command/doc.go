@@ -1,8 +1,37 @@
-// Package command will hold the Command API of OCPP 1.6. The Command API
-// sends the messages that the CSMS starts, such as RemoteStartTransaction,
-// to a charging station, and returns the station's answer. It uses the
-// message names of the spec (decision D4).
+// Package command is the Command API of OCPP 1.6. The CSMS calls the
+// [CommandServiceClient] to send an operation that the Central System
+// initiates (OCPP 1.6, chapter 5) to a Charge Point, and gets the Charge
+// Point's answer back as typed data.
 //
-// This package is a placeholder. It holds no code yet: the proto and the
-// generated Go code come in milestone M1 of the engine plan.
+// There is one RPC per operation of the Core profile, named as the spec names
+// it (decision D4, ADR 0015 in evcorehq/ocpp):
+//
+//	ChangeAvailability       OCPP 1.6, section 5.2
+//	ChangeConfiguration      OCPP 1.6, section 5.3
+//	ClearCache               OCPP 1.6, section 5.4
+//	DataTransfer             OCPP 1.6, section 5.6
+//	GetConfiguration         OCPP 1.6, section 5.8
+//	RemoteStartTransaction   OCPP 1.6, section 5.11
+//	RemoteStopTransaction    OCPP 1.6, section 5.12
+//	Reset                    OCPP 1.6, section 5.14
+//	UnlockConnector          OCPP 1.6, section 5.18
+//
+// Each request carries the station id and the fields of the .req message.
+// Each response carries the fields of the .conf message.
+//
+// # Errors
+//
+// The engine answers with these gRPC status codes:
+//
+//   - InvalidArgument: the request breaks a rule of the spec. Nothing was
+//     sent.
+//   - Unavailable: the Charge Point is not connected. Nothing was sent, and
+//     the engine keeps no queue of commands. Proposal.
+//   - DeadlineExceeded: the Charge Point sent no answer in time.
+//   - Aborted: the Charge Point answered with a CALLERROR (OCPP-J 1.6,
+//     section 4.2.3). The status carries a [CallError] detail. Proposal.
+//
+// The engine serves this API; this package holds the generated code only.
+// The Go code is generated from proto/ocppapi/ocpp16/command/v1/command.proto.
+// Do not edit the .pb.go files: change the proto and run "make proto".
 package command

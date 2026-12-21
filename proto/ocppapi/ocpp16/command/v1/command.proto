@@ -1,0 +1,366 @@
+syntax = "proto3";
+
+package ocppapi.ocpp16.command.v1;
+
+import "ocppapi/ocpp16/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
+
+// CommandService is the Command API of OCPP 1.6. The CSMS calls it to send
+// an operation that the Central System initiates (OCPP 1.6, chapter 5) to a
+// Charge Point, and gets the Charge Point's answer back.
+//
+// There is one RPC per operation of the Core profile, named as the spec
+// names the operation. Each request carries the station id and the fields of
+// the operation's .req message. Each response carries the fields of the
+// .conf message that the Charge Point sent.
+//
+// The engine builds the .req with the constructors of ocpp16messages, so it
+// checks every field against the spec before anything goes on the wire.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: the request breaks a rule of the spec, for example
+//     an idTag longer than 20 characters. Nothing was sent.
+//   - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and
+//     the engine does not keep the command for later. Proposal.
+//   - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The
+//     command may or may not have run on the Charge Point.
+//   - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,
+//     section 4.2.3). The status carries a CallError detail with the error
+//     code, description and details. Proposal.
+service CommandService {
+  // ChangeAvailability asks the Charge Point to change the availability of
+  // a connector or of the whole Charge Point (OCPP 1.6, section 5.2).
+  rpc ChangeAvailability(ChangeAvailabilityRequest) returns (ChangeAvailabilityResponse);
+
+  // ChangeConfiguration asks the Charge Point to change a configuration key
+  // (OCPP 1.6, section 5.3).
+  rpc ChangeConfiguration(ChangeConfigurationRequest) returns (ChangeConfigurationResponse);
+
+  // ClearCache asks the Charge Point to clear its Authorization Cache (OCPP
+  // 1.6, section 5.4).
+  rpc ClearCache(ClearCacheRequest) returns (ClearCacheResponse);
+
+  // DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,
+  // section 5.6). The engine passes vendorId, messageId and data through
+  // untouched.
+  rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+
+  // GetConfiguration asks the Charge Point for the values of configuration
+  // keys (OCPP 1.6, section 5.8).
+  rpc GetConfiguration(GetConfigurationRequest) returns (GetConfigurationResponse);
+
+  // RemoteStartTransaction asks the Charge Point to start a transaction
+  // (OCPP 1.6, section 5.11).
+  rpc RemoteStartTransaction(RemoteStartTransactionRequest) returns (RemoteStartTransactionResponse);
+
+  // RemoteStopTransaction asks the Charge Point to stop a transaction (OCPP
+  // 1.6, section 5.12).
+  rpc RemoteStopTransaction(RemoteStopTransactionRequest) returns (RemoteStopTransactionResponse);
+
+  // Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).
+  rpc Reset(ResetRequest) returns (ResetResponse);
+
+  // UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6,
+  // section 5.18).
+  rpc UnlockConnector(UnlockConnectorRequest) returns (UnlockConnectorResponse);
+}
+
+// CallError is the detail of an ABORTED status: the CALLERROR that the
+// Charge Point answered with (OCPP-J 1.6, section 4.2.3).
+message CallError {
+  // The errorCode, for example "NotImplemented" (OCPP-J 1.6, section 4.2.3,
+  // table "Valid Error Codes").
+  string error_code = 1;
+
+  // The errorDescription. Empty when the Charge Point sent none.
+  string error_description = 2;
+
+  // The errorDetails, as the JSON object text the Charge Point sent, for
+  // example "{}".
+  string error_details = 3;
+}
+
+// AvailabilityType is the type in ChangeAvailability.req (OCPP 1.6, section
+// 7.4).
+enum AvailabilityType {
+  // Not a spec value.
+  AVAILABILITY_TYPE_UNSPECIFIED = 0;
+  // Inoperative: charging not possible.
+  AVAILABILITY_TYPE_INOPERATIVE = 1;
+  // Operative: charging possible.
+  AVAILABILITY_TYPE_OPERATIVE = 2;
+}
+
+// AvailabilityStatus is the status in ChangeAvailability.conf (OCPP 1.6,
+// section 7.3).
+enum AvailabilityStatus {
+  // Not a spec value.
+  AVAILABILITY_STATUS_UNSPECIFIED = 0;
+  // Request has been accepted and will be executed.
+  AVAILABILITY_STATUS_ACCEPTED = 1;
+  // Request has not been accepted and will not be executed.
+  AVAILABILITY_STATUS_REJECTED = 2;
+  // Request has been accepted and will be executed when transaction(s) in
+  // progress have finished.
+  AVAILABILITY_STATUS_SCHEDULED = 3;
+}
+
+// ChangeAvailabilityRequest is ChangeAvailability.req (OCPP 1.6, section
+// 6.7).
+message ChangeAvailabilityRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The id of the connector. 0 means the Charge Point and all
+  // connectors.
+  int32 connector_id = 2;
+
+  // Required. The type of availability change.
+  AvailabilityType type = 3;
+}
+
+// ChangeAvailabilityResponse is ChangeAvailability.conf (OCPP 1.6, section
+// 6.8).
+message ChangeAvailabilityResponse {
+  // Required. Whether the Charge Point can perform the change.
+  AvailabilityStatus status = 1;
+}
+
+// ConfigurationStatus is the status in ChangeConfiguration.conf (OCPP 1.6,
+// section 7.22).
+enum ConfigurationStatus {
+  // Not a spec value.
+  CONFIGURATION_STATUS_UNSPECIFIED = 0;
+  // Configuration key is supported and setting has been changed.
+  CONFIGURATION_STATUS_ACCEPTED = 1;
+  // Configuration key is supported, but setting could not be changed.
+  CONFIGURATION_STATUS_REJECTED = 2;
+  // Configuration key is supported and setting has been changed, but change
+  // will be available after reboot.
+  CONFIGURATION_STATUS_REBOOT_REQUIRED = 3;
+  // Configuration key is not supported.
+  CONFIGURATION_STATUS_NOT_SUPPORTED = 4;
+}
+
+// ChangeConfigurationRequest is ChangeConfiguration.req (OCPP 1.6, section
+// 6.9).
+message ChangeConfigurationRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The name of the configuration setting to change (CiString50).
+  string key = 2;
+
+  // Required. The new value (CiString500).
+  string value = 3;
+}
+
+// ChangeConfigurationResponse is ChangeConfiguration.conf (OCPP 1.6, section
+// 6.10).
+message ChangeConfigurationResponse {
+  // Required. Whether the Charge Point was able to change the setting.
+  ConfigurationStatus status = 1;
+}
+
+// ClearCacheStatus is the status in ClearCache.conf (OCPP 1.6, section 7.20).
+enum ClearCacheStatus {
+  // Not a spec value.
+  CLEAR_CACHE_STATUS_UNSPECIFIED = 0;
+  // Command has been executed.
+  CLEAR_CACHE_STATUS_ACCEPTED = 1;
+  // Command has not been executed.
+  CLEAR_CACHE_STATUS_REJECTED = 2;
+}
+
+// ClearCacheRequest is ClearCache.req (OCPP 1.6, section 6.11). The .req has
+// no fields.
+message ClearCacheRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+}
+
+// ClearCacheResponse is ClearCache.conf (OCPP 1.6, section 6.12).
+message ClearCacheResponse {
+  // Required. Whether the Charge Point executed the command.
+  ClearCacheStatus status = 1;
+}
+
+// DataTransferRequest is DataTransfer.req sent by the Central System (OCPP
+// 1.6, section 6.15).
+message DataTransferRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Identifies the vendor-specific implementation (CiString255).
+  string vendor_id = 2;
+
+  // Optional. Additional identification field (CiString50).
+  optional string message_id = 3;
+
+  // Optional. Data without specified length or format, passed through
+  // untouched.
+  optional string data = 4;
+}
+
+// DataTransferResponse is DataTransfer.conf sent by the Charge Point (OCPP
+// 1.6, section 6.16).
+message DataTransferResponse {
+  // Required. The success or failure of the data transfer.
+  ocppapi.ocpp16.types.v1.DataTransferStatus status = 1;
+
+  // Optional. Data in response to the request, passed through untouched.
+  optional string data = 2;
+}
+
+// GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
+message GetConfigurationRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The keys to get (each a CiString50). Empty asks for every key.
+  repeated string key = 2;
+}
+
+// KeyValue is one configuration key in GetConfiguration.conf (OCPP 1.6,
+// section 7.29).
+message KeyValue {
+  // Required. The name of the key (CiString50).
+  string key = 1;
+
+  // Required. False if the value can be set with ChangeConfiguration.
+  bool readonly = 2;
+
+  // Optional. The value of the key (CiString500). Not sent when the key is
+  // known but its value is not set.
+  optional string value = 3;
+}
+
+// GetConfigurationResponse is GetConfiguration.conf (OCPP 1.6, section
+// 6.24).
+message GetConfigurationResponse {
+  // Optional. The requested, known configuration keys.
+  repeated KeyValue configuration_key = 1;
+
+  // Optional. The requested keys that are unknown (each a CiString50).
+  repeated string unknown_key = 2;
+}
+
+// RemoteStartStopStatus is the status in RemoteStartTransaction.conf and
+// RemoteStopTransaction.conf (OCPP 1.6, section 7.39).
+enum RemoteStartStopStatus {
+  // Not a spec value.
+  REMOTE_START_STOP_STATUS_UNSPECIFIED = 0;
+  // Command will be executed.
+  REMOTE_START_STOP_STATUS_ACCEPTED = 1;
+  // Command will not be executed.
+  REMOTE_START_STOP_STATUS_REJECTED = 2;
+}
+
+// RemoteStartTransactionRequest is RemoteStartTransaction.req (OCPP 1.6,
+// section 6.33).
+message RemoteStartTransactionRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Number of the connector on which to start the transaction.
+  // Greater than 0.
+  optional int32 connector_id = 2;
+
+  // Required. The identifier that the Charge Point must use to start the
+  // transaction (IdToken, CiString20).
+  string id_tag = 3;
+
+  // Optional. Charging profile to be used by the Charge Point for the
+  // requested transaction. Its purpose must be TxProfile.
+  ocppapi.ocpp16.types.v1.ChargingProfile charging_profile = 4;
+}
+
+// RemoteStartTransactionResponse is RemoteStartTransaction.conf (OCPP 1.6,
+// section 6.34).
+message RemoteStartTransactionResponse {
+  // Required. Whether the Charge Point accepts the request.
+  RemoteStartStopStatus status = 1;
+}
+
+// RemoteStopTransactionRequest is RemoteStopTransaction.req (OCPP 1.6,
+// section 6.35).
+message RemoteStopTransactionRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The identifier of the transaction to stop.
+  int32 transaction_id = 2;
+}
+
+// RemoteStopTransactionResponse is RemoteStopTransaction.conf (OCPP 1.6,
+// section 6.36).
+message RemoteStopTransactionResponse {
+  // Required. Whether the Charge Point accepts the request.
+  RemoteStartStopStatus status = 1;
+}
+
+// ResetType is the type in Reset.req (OCPP 1.6, section 7.42).
+enum ResetType {
+  // Not a spec value.
+  RESET_TYPE_UNSPECIFIED = 0;
+  // Hard: restart all hardware, the Charge Point need not stop
+  // transactions gracefully first.
+  RESET_TYPE_HARD = 1;
+  // Soft: stop ongoing transactions gracefully and restart the application.
+  RESET_TYPE_SOFT = 2;
+}
+
+// ResetStatus is the status in Reset.conf (OCPP 1.6, section 7.41).
+enum ResetStatus {
+  // Not a spec value.
+  RESET_STATUS_UNSPECIFIED = 0;
+  // Command will be executed.
+  RESET_STATUS_ACCEPTED = 1;
+  // Command will not be executed.
+  RESET_STATUS_REJECTED = 2;
+}
+
+// ResetRequest is Reset.req (OCPP 1.6, section 6.39).
+message ResetRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The type of reset.
+  ResetType type = 2;
+}
+
+// ResetResponse is Reset.conf (OCPP 1.6, section 6.40).
+message ResetResponse {
+  // Required. Whether the Charge Point accepts the reset.
+  ResetStatus status = 1;
+}
+
+// UnlockStatus is the status in UnlockConnector.conf (OCPP 1.6, section
+// 7.46).
+enum UnlockStatus {
+  // Not a spec value.
+  UNLOCK_STATUS_UNSPECIFIED = 0;
+  // Connector has successfully been unlocked.
+  UNLOCK_STATUS_UNLOCKED = 1;
+  // Failed to unlock the connector.
+  UNLOCK_STATUS_UNLOCK_FAILED = 2;
+  // Charge Point has no connector lock.
+  UNLOCK_STATUS_NOT_SUPPORTED = 3;
+}
+
+// UnlockConnectorRequest is UnlockConnector.req (OCPP 1.6, section 6.53).
+message UnlockConnectorRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The connector to unlock. Greater than 0.
+  int32 connector_id = 2;
+}
+
+// UnlockConnectorResponse is UnlockConnector.conf (OCPP 1.6, section 6.54).
+message UnlockConnectorResponse {
+  // Required. Whether the Charge Point unlocked the connector.
+  UnlockStatus status = 1;
+}

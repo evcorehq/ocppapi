@@ -1,7 +1,28 @@
-// Package events will hold the Events API of OCPP 1.6. The Events API
-// streams what the charging stations report, such as StatusNotification and
-// MeterValues, to the CSMS. Delivery is at least once.
+// Package events is the Events API of OCPP 1.6. The CSMS calls
+// [EventsServiceClient.Subscribe] and gets what the Charge Points reported,
+// as a stream of [Event] values, in the order the engine stored them.
 //
-// This package is a placeholder. It holds no code yet: the proto and the
-// generated Go code come in milestone M1 of the engine plan.
+// Each event carries the fields of the .req message that the Charge Point
+// sent, as it sent them, and the answer the engine sent back where there is
+// one:
+//
+//	Connected            the WebSocket connection opened
+//	Disconnected         the WebSocket connection closed
+//	BootNotification     OCPP 1.6, section 4.2
+//	StatusNotification   OCPP 1.6, section 4.9
+//	StartTransaction     OCPP 1.6, section 4.8
+//	MeterValues          OCPP 1.6, section 4.7
+//	StopTransaction      OCPP 1.6, section 4.10
+//	DataTransfer         OCPP 1.6, section 4.3
+//
+// # Delivery
+//
+// Delivery is at least once. A CSMS that reconnects passes the event_id of
+// the last event it handled in [SubscribeRequest], and the stream starts with
+// the event after it. The CSMS can see an event twice and must apply it only
+// once, by its event_id.
+//
+// The engine serves this API; this package holds the generated code only.
+// The Go code is generated from proto/ocppapi/ocpp16/events/v1/events.proto.
+// Do not edit the .pb.go files: change the proto and run "make proto".
 package events

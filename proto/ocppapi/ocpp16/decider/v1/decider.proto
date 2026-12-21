@@ -1,0 +1,213 @@
+syntax = "proto3";
+
+package ocppapi.ocpp16.decider.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp16/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp16/decider;decider";
+
+// DeciderService is the Decider API of OCPP 1.6. The CSMS implements it,
+// and the engine calls it for the business answers of the Central System:
+// whether a Charge Point is accepted, whether an idTag may charge, and what
+// to answer to a DataTransfer (ADR 0016 in evcorehq/ocpp).
+//
+// Each request carries the station id and the fields of the .req message
+// that the Charge Point sent, already checked against the spec. Each response
+// carries only the fields of the .conf message that are a business answer.
+// The engine fills the rest: currentTime of BootNotification.conf from its
+// own clock, and transactionId of StartTransaction.conf, which the engine
+// issues.
+//
+// The engine calls with a deadline below the Charge Point's own timeout.
+// When the Decider does not answer in time, answers with an error, or is not
+// set, the engine sends the answer the spec defines for that message, and
+// CALLERROR InternalError where the spec defines none (ADR 0017 in
+// evcorehq/ocpp):
+//
+//   - BootNotification: status Pending with a retry interval.
+//   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
+//     Point retries (OCPP 1.6, section 3.7.1).
+//   - Authorize, DataTransfer: CALLERROR InternalError.
+//
+// The engine checks every answer against the spec. An answer that breaks a
+// rule of the spec counts as no answer, and the engine sends the fallback.
+service DeciderService {
+  // BootNotification decides whether the Central System accepts the Charge
+  // Point (OCPP 1.6, section 4.2).
+  rpc BootNotification(BootNotificationRequest) returns (BootNotificationResponse);
+
+  // Authorize decides whether an idTag may charge (OCPP 1.6, section 4.1).
+  rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);
+
+  // StartTransaction gives the idTagInfo for the idTag that started a
+  // transaction (OCPP 1.6, section 4.8).
+  rpc StartTransaction(StartTransactionRequest) returns (StartTransactionResponse);
+
+  // StopTransaction gives the idTagInfo for the idTag that stopped a
+  // transaction (OCPP 1.6, section 4.10). The engine calls it only when the
+  // StopTransaction.req has an idTag.
+  rpc StopTransaction(StopTransactionRequest) returns (StopTransactionResponse);
+
+  // DataTransfer answers vendor-specific data from the Charge Point (OCPP
+  // 1.6, section 4.3). The engine passes vendorId, messageId and data
+  // through untouched in both directions. A CSMS that does not know the
+  // vendorId answers status UnknownVendorId.
+  rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+}
+
+// BootNotificationRequest is BootNotification.req (OCPP 1.6, section 6.3).
+message BootNotificationRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The serial number of the Charge Box inside the Charge Point
+  // (CiString25). Deprecated in the spec, in favour of
+  // chargePointSerialNumber.
+  optional string charge_box_serial_number = 2;
+
+  // Required. The model of the Charge Point (CiString20).
+  string charge_point_model = 3;
+
+  // Optional. The serial number of the Charge Point (CiString25).
+  optional string charge_point_serial_number = 4;
+
+  // Required. The vendor of the Charge Point (CiString20).
+  string charge_point_vendor = 5;
+
+  // Optional. The firmware version of the Charge Point (CiString50).
+  optional string firmware_version = 6;
+
+  // Optional. The ICCID of the modem's SIM card (CiString20).
+  optional string iccid = 7;
+
+  // Optional. The IMSI of the modem's SIM card (CiString20).
+  optional string imsi = 8;
+
+  // Optional. The serial number of the main electrical meter (CiString25).
+  optional string meter_serial_number = 9;
+
+  // Optional. The type of the main electrical meter (CiString25).
+  optional string meter_type = 10;
+}
+
+// BootNotificationResponse is the business part of BootNotification.conf
+// (OCPP 1.6, section 6.4). The engine adds currentTime.
+message BootNotificationResponse {
+  // Required. Whether the Charge Point has been registered.
+  ocppapi.ocpp16.types.v1.RegistrationStatus status = 1;
+
+  // Required. When status is Accepted, the heartbeat interval in seconds.
+  // Otherwise the minimum wait in seconds before the Charge Point sends the
+  // next BootNotification.req.
+  int32 interval = 2;
+}
+
+// AuthorizeRequest is Authorize.req (OCPP 1.6, section 6.1).
+message AuthorizeRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The identifier that needs to be authorized (IdToken,
+  // CiString20).
+  string id_tag = 2;
+}
+
+// AuthorizeResponse is Authorize.conf (OCPP 1.6, section 6.2).
+message AuthorizeResponse {
+  // Required. Whether the identifier is authorized.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 1;
+}
+
+// StartTransactionRequest is StartTransaction.req (OCPP 1.6, section 6.45).
+message StartTransactionRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The connector on which the transaction is started. Greater
+  // than 0.
+  int32 connector_id = 2;
+
+  // Required. The identifier for which the transaction is started (IdToken,
+  // CiString20).
+  string id_tag = 3;
+
+  // Required. The meter value in Wh for the connector at the start of the
+  // transaction.
+  int32 meter_start = 4;
+
+  // Optional. The reservation that this transaction ends.
+  optional int32 reservation_id = 5;
+
+  // Required. When the transaction started.
+  google.protobuf.Timestamp timestamp = 6;
+}
+
+// StartTransactionResponse is the business part of StartTransaction.conf
+// (OCPP 1.6, section 6.46). The engine adds transactionId.
+message StartTransactionResponse {
+  // Required. Whether the identifier is authorized.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 1;
+}
+
+// StopTransactionRequest is StopTransaction.req (OCPP 1.6, section 6.49).
+message StopTransactionRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional in the spec, always set here: the identifier that requested to
+  // stop the transaction (IdToken, CiString20). The engine calls the
+  // Decider only when the Charge Point sent one.
+  string id_tag = 2;
+
+  // Required. The meter value in Wh for the connector at the end of the
+  // transaction.
+  int32 meter_stop = 3;
+
+  // Required. When the transaction stopped.
+  google.protobuf.Timestamp timestamp = 4;
+
+  // Required. The transaction id that StartTransaction.conf gave.
+  int32 transaction_id = 5;
+
+  // Optional. Why the transaction stopped. The spec reads a missing reason
+  // as Local.
+  ocppapi.ocpp16.types.v1.Reason reason = 6;
+
+  // Optional. Meter values for billing purposes.
+  repeated ocppapi.ocpp16.types.v1.MeterValue transaction_data = 7;
+}
+
+// StopTransactionResponse is StopTransaction.conf (OCPP 1.6, section 6.50).
+message StopTransactionResponse {
+  // Optional in the spec. Whether the identifier is authorized. Leave it
+  // unset to send StopTransaction.conf without idTagInfo.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 1;
+}
+
+// DataTransferRequest is DataTransfer.req sent by the Charge Point (OCPP
+// 1.6, section 6.15).
+message DataTransferRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Identifies the vendor-specific implementation (CiString255).
+  string vendor_id = 2;
+
+  // Optional. Additional identification field (CiString50).
+  optional string message_id = 3;
+
+  // Optional. Data without specified length or format, as the Charge Point
+  // sent it.
+  optional string data = 4;
+}
+
+// DataTransferResponse is DataTransfer.conf (OCPP 1.6, section 6.16).
+message DataTransferResponse {
+  // Required. The success or failure of the data transfer.
+  ocppapi.ocpp16.types.v1.DataTransferStatus status = 1;
+
+  // Optional. Data in response to the request, sent to the Charge Point
+  // untouched.
+  optional string data = 2;
+}
