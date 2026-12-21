@@ -75,7 +75,9 @@ message GatewayMessage {
 
   // The subprotocol agreed for this socket, for example "ocpp1.6". It picks
   // the version engine. Empty on Connect, before the core has agreed to one,
-  // and on a Closed for a socket that never opened.
+  // and on the Closed that the gateway sends when a Connect got no
+  // ConnectResult in time and it refused the upgrade with 503. After a
+  // Refused the gateway sends no Closed.
   string subprotocol = 7;
 }
 
@@ -190,6 +192,8 @@ message Frame {
   // StatusNotification without a timestamp (OCPP 1.6 section 6.47), and not
   // the time it takes the frame from the queue. So a frame that waited in
   // the queue while the core was away keeps its real time.
+  // The gateway always sets it. When it is unset, the core falls back to the
+  // time it takes the frame and logs the gap.
   google.protobuf.Timestamp received_at = 2;
 }
 

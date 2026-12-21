@@ -47,7 +47,9 @@ type GatewayMessage struct {
 	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	// The subprotocol agreed for this socket, for example "ocpp1.6". It picks
 	// the version engine. Empty on Connect, before the core has agreed to one,
-	// and on a Closed for a socket that never opened.
+	// and on the Closed that the gateway sends when a Connect got no
+	// ConnectResult in time and it refused the upgrade with 503. After a
+	// Refused the gateway sends no Closed.
 	Subprotocol   string `protobuf:"bytes,7,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -613,6 +615,8 @@ type Frame struct {
 	// StatusNotification without a timestamp (OCPP 1.6 section 6.47), and not
 	// the time it takes the frame from the queue. So a frame that waited in
 	// the queue while the core was away keeps its real time.
+	// The gateway always sets it. When it is unset, the core falls back to the
+	// time it takes the frame and logs the gap.
 	ReceivedAt    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=received_at,json=receivedAt,proto3" json:"received_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
