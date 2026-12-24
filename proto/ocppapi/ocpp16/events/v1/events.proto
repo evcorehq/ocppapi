@@ -72,6 +72,10 @@ message Event {
     StopTransaction stop_transaction = 10;
     // The Charge Point sent DataTransfer.req.
     DataTransfer data_transfer = 11;
+    // The Charge Point sent DiagnosticsStatusNotification.req.
+    DiagnosticsStatusNotification diagnostics_status_notification = 12;
+    // The Charge Point sent FirmwareStatusNotification.req.
+    FirmwareStatusNotification firmware_status_notification = 13;
   }
 }
 
@@ -241,4 +245,56 @@ message DataTransfer {
 
   // Optional. The data that the engine answered.
   optional string response_data = 5;
+}
+
+// DiagnosticsStatus is the status in a DiagnosticsStatusNotification (OCPP
+// 1.6, section 7.24).
+enum DiagnosticsStatus {
+  // Not a spec value.
+  DIAGNOSTICS_STATUS_UNSPECIFIED = 0;
+  // Charge Point is not performing diagnostics related tasks. Only sent after
+  // a TriggerMessage.
+  DIAGNOSTICS_STATUS_IDLE = 1;
+  // Diagnostics information has been uploaded.
+  DIAGNOSTICS_STATUS_UPLOADED = 2;
+  // Uploading of diagnostics failed.
+  DIAGNOSTICS_STATUS_UPLOAD_FAILED = 3;
+  // File is being uploaded.
+  DIAGNOSTICS_STATUS_UPLOADING = 4;
+}
+
+// DiagnosticsStatusNotification is DiagnosticsStatusNotification.req (OCPP
+// 1.6, section 6.17).
+message DiagnosticsStatusNotification {
+  // Required. The status of the diagnostics upload.
+  DiagnosticsStatus status = 1;
+}
+
+// FirmwareStatus is the status in a FirmwareStatusNotification (OCPP 1.6,
+// section 7.25).
+enum FirmwareStatus {
+  // Not a spec value.
+  FIRMWARE_STATUS_UNSPECIFIED = 0;
+  // New firmware has been downloaded by Charge Point.
+  FIRMWARE_STATUS_DOWNLOADED = 1;
+  // Charge point failed to download firmware.
+  FIRMWARE_STATUS_DOWNLOAD_FAILED = 2;
+  // Firmware is being downloaded.
+  FIRMWARE_STATUS_DOWNLOADING = 3;
+  // Charge Point is not performing firmware update related tasks. Only sent
+  // after a TriggerMessage.
+  FIRMWARE_STATUS_IDLE = 4;
+  // Installation of new firmware has failed.
+  FIRMWARE_STATUS_INSTALLATION_FAILED = 5;
+  // Firmware is being installed.
+  FIRMWARE_STATUS_INSTALLING = 6;
+  // New firmware has successfully been installed in charge point.
+  FIRMWARE_STATUS_INSTALLED = 7;
+}
+
+// FirmwareStatusNotification is FirmwareStatusNotification.req (OCPP 1.6,
+// section 6.19).
+message FirmwareStatusNotification {
+  // Required. The progress status of the firmware installation.
+  FirmwareStatus status = 1;
 }

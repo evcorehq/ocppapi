@@ -93,7 +93,7 @@ REST API reads like the spec.
 
 | Service | Who serves it | Operations |
 | --- | --- | --- |
-| `ocpp16.command.v1.CommandService` | The engine | One RPC per Core operation that the Central System starts: ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, RemoteStartTransaction, RemoteStopTransaction, Reset, UnlockConnector |
+| `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts, but Smart Charging: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, TriggerMessage, UnlockConnector, UpdateFirmware |
 | `ocpp16.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charge Points reported, at least once |
 | `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer: the business answers |
 

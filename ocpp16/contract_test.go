@@ -31,6 +31,12 @@ const (
 	// Spec values that several enumerations share.
 	accepted = "Accepted"
 	rejected = "Rejected"
+	// Names that several operations or enumerations share.
+	stationID        = "stationId"
+	location         = "location"
+	dataTransfer     = "DataTransfer"
+	notSupported     = "NotSupported"
+	bootNotification = "BootNotification"
 )
 
 // methods returns the RPC names of the only service of a proto file.
@@ -51,22 +57,30 @@ func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
 	return names
 }
 
-// The Command API has one RPC per operation of the Core profile that the
-// Central System initiates (OCPP 1.6, chapter 5), named as the spec names it.
+// The Command API has one RPC per operation that the Central System initiates
+// (OCPP 1.6, chapter 5), named as the spec names it. The operations of the
+// Smart Charging profile are not there yet.
 func TestCommandService_operations(t *testing.T) {
 	t.Parallel()
 
 	got := methods(t, command.File_ocppapi_ocpp16_command_v1_command_proto)
 	want := []string{
+		"CancelReservation",
 		"ChangeAvailability",
 		"ChangeConfiguration",
 		"ClearCache",
-		"DataTransfer",
+		dataTransfer,
 		"GetConfiguration",
+		"GetDiagnostics",
+		"GetLocalListVersion",
 		"RemoteStartTransaction",
 		"RemoteStopTransaction",
+		"ReserveNow",
 		"Reset",
+		"SendLocalList",
+		"TriggerMessage",
 		"UnlockConnector",
+		"UpdateFirmware",
 	}
 
 	if !slices.Equal(got, want) {
@@ -81,11 +95,11 @@ func TestDeciderService_operations(t *testing.T) {
 
 	got := methods(t, decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
 	want := []string{
-		"BootNotification",
+		bootNotification,
 		"Authorize",
 		"StartTransaction",
 		"StopTransaction",
-		"DataTransfer",
+		dataTransfer,
 	}
 
 	if !slices.Equal(got, want) {
@@ -134,23 +148,58 @@ func TestRequests_stationID(t *testing.T) {
 	}
 }
 
-// The JSON names are the spec's field names, so the REST API reads like the
-// spec (OCPP 1.6, chapters 6 and 7).
-func TestJSONNames_spec(t *testing.T) {
-	t.Parallel()
+// specFields is a message and the spec's field names for it, after the
+// station id of a request.
+type specFields struct {
+	message protoreflect.ProtoMessage
+	want    []string
+}
 
-	tests := []struct {
-		message protoreflect.ProtoMessage
-		want    []string
-	}{
+// commandFields lists messages of package command.
+func commandFields() []specFields {
+	return []specFields{
 		{
 			new(command.RemoteStartTransactionRequest),
-			[]string{"stationId", "connectorId", "idTag", "chargingProfile"},
+			[]string{stationID, "connectorId", "idTag", "chargingProfile"},
 		},
+		{
+			new(command.ReserveNowRequest),
+			[]string{
+				stationID, "connectorId", "expiryDate", "idTag",
+				"parentIdTag", "reservationId",
+			},
+		},
+		{
+			new(command.SendLocalListRequest),
+			[]string{
+				stationID, "listVersion", "localAuthorizationList",
+				"updateType",
+			},
+		},
+		{
+			new(command.GetDiagnosticsRequest),
+			[]string{
+				stationID, location, "retries", "retryInterval",
+				"startTime", "stopTime",
+			},
+		},
+		{
+			new(command.UpdateFirmwareRequest),
+			[]string{
+				stationID, location, "retries", "retrieveDate",
+				"retryInterval",
+			},
+		},
+	}
+}
+
+// sharedFields lists messages of packages decider and types.
+func sharedFields() []specFields {
+	return []specFields{
 		{
 			new(decider.BootNotificationRequest),
 			[]string{
-				"stationId", "chargeBoxSerialNumber", "chargePointModel",
+				stationID, "chargeBoxSerialNumber", "chargePointModel",
 				"chargePointSerialNumber", "chargePointVendor",
 				"firmwareVersion", "iccid", "imsi", "meterSerialNumber",
 				"meterType",
@@ -172,12 +221,18 @@ func TestJSONNames_spec(t *testing.T) {
 			new(types.SampledValue),
 			[]string{
 				"value", "context", "format", "measurand", "phase",
-				"location", "unit",
+				location, "unit",
 			},
 		},
 	}
+}
 
-	for _, test := range tests {
+// The JSON names are the spec's field names, so the REST API reads like the
+// spec (OCPP 1.6, chapters 6 and 7).
+func TestJSONNames_spec(t *testing.T) {
+	t.Parallel()
+
+	for _, test := range slices.Concat(commandFields(), sharedFields()) {
 		desc := test.message.ProtoReflect().Descriptor()
 		fields := desc.Fields()
 		got := make([]string, fields.Len())
@@ -189,6 +244,31 @@ func TestJSONNames_spec(t *testing.T) {
 		if !slices.Equal(got, test.want) {
 			t.Errorf("%s JSON = %v, want %v", desc.FullName(), got, test.want)
 		}
+	}
+}
+
+// Each message of the Charge Point that the CSMS learns about is one body of
+// Event, named as the spec names the message.
+func TestEvent_bodies(t *testing.T) {
+	t.Parallel()
+
+	fields := new(events.Event).ProtoReflect().Descriptor().Oneofs().
+		ByName("body").Fields()
+	got := make([]string, fields.Len())
+
+	for i := range got {
+		got[i] = string(fields.Get(i).Message().Name())
+	}
+
+	want := []string{
+		"Connected", "Disconnected", bootNotification,
+		"StatusNotification", "StartTransaction", "MeterValues",
+		"StopTransaction", dataTransfer, "DiagnosticsStatusNotification",
+		"FirmwareStatusNotification",
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("Event bodies = %v, want %v", got, want)
 	}
 }
 
@@ -321,7 +401,7 @@ func commandEnums() []specEnum {
 			accepted, rejected, "Scheduled",
 		}},
 		{commandEnum("ConfigurationStatus"), []string{ // 7.22
-			accepted, rejected, "RebootRequired", "NotSupported",
+			accepted, rejected, "RebootRequired", notSupported,
 		}},
 		{commandEnum("ClearCacheStatus"), []string{ // 7.20
 			accepted, rejected,
@@ -334,7 +414,42 @@ func commandEnums() []specEnum {
 			accepted, rejected,
 		}},
 		{commandEnum("UnlockStatus"), []string{ // 7.46
-			"Unlocked", "UnlockFailed", "NotSupported",
+			"Unlocked", "UnlockFailed", notSupported,
+		}},
+		{commandEnum("CancelReservationStatus"), []string{ // 7.5
+			accepted, rejected,
+		}},
+		{commandEnum("ReservationStatus"), []string{ // 7.40
+			accepted, "Faulted", "Occupied", rejected, "Unavailable",
+		}},
+		{commandEnum("UpdateType"), []string{ // 7.48
+			"Differential", "Full",
+		}},
+		{commandEnum("UpdateStatus"), []string{ // 7.47
+			accepted, "Failed", notSupported, "VersionMismatch",
+		}},
+		{commandEnum("MessageTrigger"), []string{ // 7.32
+			bootNotification, "DiagnosticsStatusNotification",
+			"FirmwareStatusNotification", "Heartbeat", "MeterValues",
+			"StatusNotification",
+		}},
+		{commandEnum("TriggerMessageStatus"), []string{ // 7.44
+			accepted, rejected, "NotImplemented",
+		}},
+	}
+}
+
+// eventsEnums lists the enumerations of package events (OCPP 1.6, chapter 7).
+func eventsEnums() []specEnum {
+	enums := events.File_ocppapi_ocpp16_events_v1_events_proto.Enums()
+
+	return []specEnum{
+		{enums.ByName("DiagnosticsStatus"), []string{ // 7.24
+			"Idle", "Uploaded", "UploadFailed", "Uploading",
+		}},
+		{enums.ByName("FirmwareStatus"), []string{ // 7.25
+			"Downloaded", "DownloadFailed", "Downloading", "Idle",
+			"InstallationFailed", "Installing", "Installed",
 		}},
 	}
 }
@@ -372,7 +487,9 @@ func checkEnum(t *testing.T, entry specEnum) {
 func TestEnums_specValues(t *testing.T) {
 	t.Parallel()
 
-	for _, entry := range slices.Concat(typesEnums(), commandEnums()) {
+	enums := slices.Concat(typesEnums(), commandEnums(), eventsEnums())
+
+	for _, entry := range enums {
 		if entry.enum == nil {
 			t.Fatal("enumeration not found")
 		}

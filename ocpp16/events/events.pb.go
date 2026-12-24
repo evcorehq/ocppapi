@@ -23,6 +23,144 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// DiagnosticsStatus is the status in a DiagnosticsStatusNotification (OCPP
+// 1.6, section 7.24).
+type DiagnosticsStatus int32
+
+const (
+	// Not a spec value.
+	DiagnosticsStatus_DIAGNOSTICS_STATUS_UNSPECIFIED DiagnosticsStatus = 0
+	// Charge Point is not performing diagnostics related tasks. Only sent after
+	// a TriggerMessage.
+	DiagnosticsStatus_DIAGNOSTICS_STATUS_IDLE DiagnosticsStatus = 1
+	// Diagnostics information has been uploaded.
+	DiagnosticsStatus_DIAGNOSTICS_STATUS_UPLOADED DiagnosticsStatus = 2
+	// Uploading of diagnostics failed.
+	DiagnosticsStatus_DIAGNOSTICS_STATUS_UPLOAD_FAILED DiagnosticsStatus = 3
+	// File is being uploaded.
+	DiagnosticsStatus_DIAGNOSTICS_STATUS_UPLOADING DiagnosticsStatus = 4
+)
+
+// Enum value maps for DiagnosticsStatus.
+var (
+	DiagnosticsStatus_name = map[int32]string{
+		0: "DIAGNOSTICS_STATUS_UNSPECIFIED",
+		1: "DIAGNOSTICS_STATUS_IDLE",
+		2: "DIAGNOSTICS_STATUS_UPLOADED",
+		3: "DIAGNOSTICS_STATUS_UPLOAD_FAILED",
+		4: "DIAGNOSTICS_STATUS_UPLOADING",
+	}
+	DiagnosticsStatus_value = map[string]int32{
+		"DIAGNOSTICS_STATUS_UNSPECIFIED":   0,
+		"DIAGNOSTICS_STATUS_IDLE":          1,
+		"DIAGNOSTICS_STATUS_UPLOADED":      2,
+		"DIAGNOSTICS_STATUS_UPLOAD_FAILED": 3,
+		"DIAGNOSTICS_STATUS_UPLOADING":     4,
+	}
+)
+
+func (x DiagnosticsStatus) Enum() *DiagnosticsStatus {
+	p := new(DiagnosticsStatus)
+	*p = x
+	return p
+}
+
+func (x DiagnosticsStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DiagnosticsStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_events_v1_events_proto_enumTypes[0].Descriptor()
+}
+
+func (DiagnosticsStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_events_v1_events_proto_enumTypes[0]
+}
+
+func (x DiagnosticsStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DiagnosticsStatus.Descriptor instead.
+func (DiagnosticsStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_events_v1_events_proto_rawDescGZIP(), []int{0}
+}
+
+// FirmwareStatus is the status in a FirmwareStatusNotification (OCPP 1.6,
+// section 7.25).
+type FirmwareStatus int32
+
+const (
+	// Not a spec value.
+	FirmwareStatus_FIRMWARE_STATUS_UNSPECIFIED FirmwareStatus = 0
+	// New firmware has been downloaded by Charge Point.
+	FirmwareStatus_FIRMWARE_STATUS_DOWNLOADED FirmwareStatus = 1
+	// Charge point failed to download firmware.
+	FirmwareStatus_FIRMWARE_STATUS_DOWNLOAD_FAILED FirmwareStatus = 2
+	// Firmware is being downloaded.
+	FirmwareStatus_FIRMWARE_STATUS_DOWNLOADING FirmwareStatus = 3
+	// Charge Point is not performing firmware update related tasks. Only sent
+	// after a TriggerMessage.
+	FirmwareStatus_FIRMWARE_STATUS_IDLE FirmwareStatus = 4
+	// Installation of new firmware has failed.
+	FirmwareStatus_FIRMWARE_STATUS_INSTALLATION_FAILED FirmwareStatus = 5
+	// Firmware is being installed.
+	FirmwareStatus_FIRMWARE_STATUS_INSTALLING FirmwareStatus = 6
+	// New firmware has successfully been installed in charge point.
+	FirmwareStatus_FIRMWARE_STATUS_INSTALLED FirmwareStatus = 7
+)
+
+// Enum value maps for FirmwareStatus.
+var (
+	FirmwareStatus_name = map[int32]string{
+		0: "FIRMWARE_STATUS_UNSPECIFIED",
+		1: "FIRMWARE_STATUS_DOWNLOADED",
+		2: "FIRMWARE_STATUS_DOWNLOAD_FAILED",
+		3: "FIRMWARE_STATUS_DOWNLOADING",
+		4: "FIRMWARE_STATUS_IDLE",
+		5: "FIRMWARE_STATUS_INSTALLATION_FAILED",
+		6: "FIRMWARE_STATUS_INSTALLING",
+		7: "FIRMWARE_STATUS_INSTALLED",
+	}
+	FirmwareStatus_value = map[string]int32{
+		"FIRMWARE_STATUS_UNSPECIFIED":         0,
+		"FIRMWARE_STATUS_DOWNLOADED":          1,
+		"FIRMWARE_STATUS_DOWNLOAD_FAILED":     2,
+		"FIRMWARE_STATUS_DOWNLOADING":         3,
+		"FIRMWARE_STATUS_IDLE":                4,
+		"FIRMWARE_STATUS_INSTALLATION_FAILED": 5,
+		"FIRMWARE_STATUS_INSTALLING":          6,
+		"FIRMWARE_STATUS_INSTALLED":           7,
+	}
+)
+
+func (x FirmwareStatus) Enum() *FirmwareStatus {
+	p := new(FirmwareStatus)
+	*p = x
+	return p
+}
+
+func (x FirmwareStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FirmwareStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_events_v1_events_proto_enumTypes[1].Descriptor()
+}
+
+func (FirmwareStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_events_v1_events_proto_enumTypes[1]
+}
+
+func (x FirmwareStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FirmwareStatus.Descriptor instead.
+func (FirmwareStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_events_v1_events_proto_rawDescGZIP(), []int{1}
+}
+
 // SubscribeRequest starts an event stream.
 type SubscribeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -141,6 +279,8 @@ type Event struct {
 	//	*Event_MeterValues
 	//	*Event_StopTransaction
 	//	*Event_DataTransfer
+	//	*Event_DiagnosticsStatusNotification
+	//	*Event_FirmwareStatusNotification
 	Body          isEvent_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -276,6 +416,24 @@ func (x *Event) GetDataTransfer() *DataTransfer {
 	return nil
 }
 
+func (x *Event) GetDiagnosticsStatusNotification() *DiagnosticsStatusNotification {
+	if x != nil {
+		if x, ok := x.Body.(*Event_DiagnosticsStatusNotification); ok {
+			return x.DiagnosticsStatusNotification
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetFirmwareStatusNotification() *FirmwareStatusNotification {
+	if x != nil {
+		if x, ok := x.Body.(*Event_FirmwareStatusNotification); ok {
+			return x.FirmwareStatusNotification
+		}
+	}
+	return nil
+}
+
 type isEvent_Body interface {
 	isEvent_Body()
 }
@@ -320,6 +478,16 @@ type Event_DataTransfer struct {
 	DataTransfer *DataTransfer `protobuf:"bytes,11,opt,name=data_transfer,json=dataTransfer,proto3,oneof"`
 }
 
+type Event_DiagnosticsStatusNotification struct {
+	// The Charge Point sent DiagnosticsStatusNotification.req.
+	DiagnosticsStatusNotification *DiagnosticsStatusNotification `protobuf:"bytes,12,opt,name=diagnostics_status_notification,json=diagnosticsStatusNotification,proto3,oneof"`
+}
+
+type Event_FirmwareStatusNotification struct {
+	// The Charge Point sent FirmwareStatusNotification.req.
+	FirmwareStatusNotification *FirmwareStatusNotification `protobuf:"bytes,13,opt,name=firmware_status_notification,json=firmwareStatusNotification,proto3,oneof"`
+}
+
 func (*Event_Connected) isEvent_Body() {}
 
 func (*Event_Disconnected) isEvent_Body() {}
@@ -335,6 +503,10 @@ func (*Event_MeterValues) isEvent_Body() {}
 func (*Event_StopTransaction) isEvent_Body() {}
 
 func (*Event_DataTransfer) isEvent_Body() {}
+
+func (*Event_DiagnosticsStatusNotification) isEvent_Body() {}
+
+func (*Event_FirmwareStatusNotification) isEvent_Body() {}
 
 // Connected tells that the Charge Point opened its WebSocket connection
 // (OCPP-J 1.6, section 3).
@@ -1034,6 +1206,100 @@ func (x *DataTransfer) GetResponseData() string {
 	return ""
 }
 
+// DiagnosticsStatusNotification is DiagnosticsStatusNotification.req (OCPP
+// 1.6, section 6.17).
+type DiagnosticsStatusNotification struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The status of the diagnostics upload.
+	Status        DiagnosticsStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.events.v1.DiagnosticsStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiagnosticsStatusNotification) Reset() {
+	*x = DiagnosticsStatusNotification{}
+	mi := &file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiagnosticsStatusNotification) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiagnosticsStatusNotification) ProtoMessage() {}
+
+func (x *DiagnosticsStatusNotification) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiagnosticsStatusNotification.ProtoReflect.Descriptor instead.
+func (*DiagnosticsStatusNotification) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_events_v1_events_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *DiagnosticsStatusNotification) GetStatus() DiagnosticsStatus {
+	if x != nil {
+		return x.Status
+	}
+	return DiagnosticsStatus_DIAGNOSTICS_STATUS_UNSPECIFIED
+}
+
+// FirmwareStatusNotification is FirmwareStatusNotification.req (OCPP 1.6,
+// section 6.19).
+type FirmwareStatusNotification struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The progress status of the firmware installation.
+	Status        FirmwareStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.events.v1.FirmwareStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FirmwareStatusNotification) Reset() {
+	*x = FirmwareStatusNotification{}
+	mi := &file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirmwareStatusNotification) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirmwareStatusNotification) ProtoMessage() {}
+
+func (x *FirmwareStatusNotification) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirmwareStatusNotification.ProtoReflect.Descriptor instead.
+func (*FirmwareStatusNotification) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_events_v1_events_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *FirmwareStatusNotification) GetStatus() FirmwareStatus {
+	if x != nil {
+		return x.Status
+	}
+	return FirmwareStatus_FIRMWARE_STATUS_UNSPECIFIED
+}
+
 var File_ocppapi_ocpp16_events_v1_events_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp16_events_v1_events_proto_rawDesc = "" +
@@ -1042,7 +1308,7 @@ const file_ocppapi_ocpp16_events_v1_events_proto_rawDesc = "" +
 	"\x10SubscribeRequest\x12$\n" +
 	"\x0eafter_event_id\x18\x01 \x01(\tR\fafterEventId\"J\n" +
 	"\x11SubscribeResponse\x125\n" +
-	"\x05event\x18\x01 \x01(\v2\x1f.ocppapi.ocpp16.events.v1.EventR\x05event\"\xa3\x06\n" +
+	"\x05event\x18\x01 \x01(\v2\x1f.ocppapi.ocpp16.events.v1.EventR\x05event\"\xa1\b\n" +
 	"\x05Event\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x1d\n" +
 	"\n" +
@@ -1057,7 +1323,9 @@ const file_ocppapi_ocpp16_events_v1_events_proto_rawDesc = "" +
 	"\fmeter_values\x18\t \x01(\v2%.ocppapi.ocpp16.events.v1.MeterValuesH\x00R\vmeterValues\x12V\n" +
 	"\x10stop_transaction\x18\n" +
 	" \x01(\v2).ocppapi.ocpp16.events.v1.StopTransactionH\x00R\x0fstopTransaction\x12M\n" +
-	"\rdata_transfer\x18\v \x01(\v2&.ocppapi.ocpp16.events.v1.DataTransferH\x00R\fdataTransferB\x06\n" +
+	"\rdata_transfer\x18\v \x01(\v2&.ocppapi.ocpp16.events.v1.DataTransferH\x00R\fdataTransfer\x12\x81\x01\n" +
+	"\x1fdiagnostics_status_notification\x18\f \x01(\v27.ocppapi.ocpp16.events.v1.DiagnosticsStatusNotificationH\x00R\x1ddiagnosticsStatusNotification\x12x\n" +
+	"\x1cfirmware_status_notification\x18\r \x01(\v24.ocppapi.ocpp16.events.v1.FirmwareStatusNotificationH\x00R\x1afirmwareStatusNotificationB\x06\n" +
 	"\x04body\"-\n" +
 	"\tConnected\x12 \n" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\":\n" +
@@ -1133,7 +1401,26 @@ const file_ocppapi_ocpp16_events_v1_events_proto_rawDesc = "" +
 	"\rresponse_data\x18\x05 \x01(\tH\x02R\fresponseData\x88\x01\x01B\r\n" +
 	"\v_message_idB\a\n" +
 	"\x05_dataB\x10\n" +
-	"\x0e_response_data2w\n" +
+	"\x0e_response_data\"d\n" +
+	"\x1dDiagnosticsStatusNotification\x12C\n" +
+	"\x06status\x18\x01 \x01(\x0e2+.ocppapi.ocpp16.events.v1.DiagnosticsStatusR\x06status\"^\n" +
+	"\x1aFirmwareStatusNotification\x12@\n" +
+	"\x06status\x18\x01 \x01(\x0e2(.ocppapi.ocpp16.events.v1.FirmwareStatusR\x06status*\xbd\x01\n" +
+	"\x11DiagnosticsStatus\x12\"\n" +
+	"\x1eDIAGNOSTICS_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17DIAGNOSTICS_STATUS_IDLE\x10\x01\x12\x1f\n" +
+	"\x1bDIAGNOSTICS_STATUS_UPLOADED\x10\x02\x12$\n" +
+	" DIAGNOSTICS_STATUS_UPLOAD_FAILED\x10\x03\x12 \n" +
+	"\x1cDIAGNOSTICS_STATUS_UPLOADING\x10\x04*\x99\x02\n" +
+	"\x0eFirmwareStatus\x12\x1f\n" +
+	"\x1bFIRMWARE_STATUS_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aFIRMWARE_STATUS_DOWNLOADED\x10\x01\x12#\n" +
+	"\x1fFIRMWARE_STATUS_DOWNLOAD_FAILED\x10\x02\x12\x1f\n" +
+	"\x1bFIRMWARE_STATUS_DOWNLOADING\x10\x03\x12\x18\n" +
+	"\x14FIRMWARE_STATUS_IDLE\x10\x04\x12'\n" +
+	"#FIRMWARE_STATUS_INSTALLATION_FAILED\x10\x05\x12\x1e\n" +
+	"\x1aFIRMWARE_STATUS_INSTALLING\x10\x06\x12\x1d\n" +
+	"\x19FIRMWARE_STATUS_INSTALLED\x10\a2w\n" +
 	"\rEventsService\x12f\n" +
 	"\tSubscribe\x12*.ocppapi.ocpp16.events.v1.SubscribeRequest\x1a+.ocppapi.ocpp16.events.v1.SubscribeResponse0\x01B2Z0github.com/evcorehq/ocppapi/ocpp16/events;eventsb\x06proto3"
 
@@ -1149,58 +1436,67 @@ func file_ocppapi_ocpp16_events_v1_events_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_events_v1_events_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_ocppapi_ocpp16_events_v1_events_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_ocppapi_ocpp16_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_ocppapi_ocpp16_events_v1_events_proto_goTypes = []any{
-	(*SubscribeRequest)(nil),        // 0: ocppapi.ocpp16.events.v1.SubscribeRequest
-	(*SubscribeResponse)(nil),       // 1: ocppapi.ocpp16.events.v1.SubscribeResponse
-	(*Event)(nil),                   // 2: ocppapi.ocpp16.events.v1.Event
-	(*Connected)(nil),               // 3: ocppapi.ocpp16.events.v1.Connected
-	(*Disconnected)(nil),            // 4: ocppapi.ocpp16.events.v1.Disconnected
-	(*BootNotification)(nil),        // 5: ocppapi.ocpp16.events.v1.BootNotification
-	(*StatusNotification)(nil),      // 6: ocppapi.ocpp16.events.v1.StatusNotification
-	(*StartTransaction)(nil),        // 7: ocppapi.ocpp16.events.v1.StartTransaction
-	(*MeterValues)(nil),             // 8: ocppapi.ocpp16.events.v1.MeterValues
-	(*StopTransaction)(nil),         // 9: ocppapi.ocpp16.events.v1.StopTransaction
-	(*DataTransfer)(nil),            // 10: ocppapi.ocpp16.events.v1.DataTransfer
-	(*timestamppb.Timestamp)(nil),   // 11: google.protobuf.Timestamp
-	(types.RegistrationStatus)(0),   // 12: ocppapi.ocpp16.types.v1.RegistrationStatus
-	(types.ChargePointErrorCode)(0), // 13: ocppapi.ocpp16.types.v1.ChargePointErrorCode
-	(types.ChargePointStatus)(0),    // 14: ocppapi.ocpp16.types.v1.ChargePointStatus
-	(*types.IdTagInfo)(nil),         // 15: ocppapi.ocpp16.types.v1.IdTagInfo
-	(*types.MeterValue)(nil),        // 16: ocppapi.ocpp16.types.v1.MeterValue
-	(types.Reason)(0),               // 17: ocppapi.ocpp16.types.v1.Reason
-	(types.DataTransferStatus)(0),   // 18: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(DiagnosticsStatus)(0),                // 0: ocppapi.ocpp16.events.v1.DiagnosticsStatus
+	(FirmwareStatus)(0),                   // 1: ocppapi.ocpp16.events.v1.FirmwareStatus
+	(*SubscribeRequest)(nil),              // 2: ocppapi.ocpp16.events.v1.SubscribeRequest
+	(*SubscribeResponse)(nil),             // 3: ocppapi.ocpp16.events.v1.SubscribeResponse
+	(*Event)(nil),                         // 4: ocppapi.ocpp16.events.v1.Event
+	(*Connected)(nil),                     // 5: ocppapi.ocpp16.events.v1.Connected
+	(*Disconnected)(nil),                  // 6: ocppapi.ocpp16.events.v1.Disconnected
+	(*BootNotification)(nil),              // 7: ocppapi.ocpp16.events.v1.BootNotification
+	(*StatusNotification)(nil),            // 8: ocppapi.ocpp16.events.v1.StatusNotification
+	(*StartTransaction)(nil),              // 9: ocppapi.ocpp16.events.v1.StartTransaction
+	(*MeterValues)(nil),                   // 10: ocppapi.ocpp16.events.v1.MeterValues
+	(*StopTransaction)(nil),               // 11: ocppapi.ocpp16.events.v1.StopTransaction
+	(*DataTransfer)(nil),                  // 12: ocppapi.ocpp16.events.v1.DataTransfer
+	(*DiagnosticsStatusNotification)(nil), // 13: ocppapi.ocpp16.events.v1.DiagnosticsStatusNotification
+	(*FirmwareStatusNotification)(nil),    // 14: ocppapi.ocpp16.events.v1.FirmwareStatusNotification
+	(*timestamppb.Timestamp)(nil),         // 15: google.protobuf.Timestamp
+	(types.RegistrationStatus)(0),         // 16: ocppapi.ocpp16.types.v1.RegistrationStatus
+	(types.ChargePointErrorCode)(0),       // 17: ocppapi.ocpp16.types.v1.ChargePointErrorCode
+	(types.ChargePointStatus)(0),          // 18: ocppapi.ocpp16.types.v1.ChargePointStatus
+	(*types.IdTagInfo)(nil),               // 19: ocppapi.ocpp16.types.v1.IdTagInfo
+	(*types.MeterValue)(nil),              // 20: ocppapi.ocpp16.types.v1.MeterValue
+	(types.Reason)(0),                     // 21: ocppapi.ocpp16.types.v1.Reason
+	(types.DataTransferStatus)(0),         // 22: ocppapi.ocpp16.types.v1.DataTransferStatus
 }
 var file_ocppapi_ocpp16_events_v1_events_proto_depIdxs = []int32{
-	2,  // 0: ocppapi.ocpp16.events.v1.SubscribeResponse.event:type_name -> ocppapi.ocpp16.events.v1.Event
-	11, // 1: ocppapi.ocpp16.events.v1.Event.received_at:type_name -> google.protobuf.Timestamp
-	3,  // 2: ocppapi.ocpp16.events.v1.Event.connected:type_name -> ocppapi.ocpp16.events.v1.Connected
-	4,  // 3: ocppapi.ocpp16.events.v1.Event.disconnected:type_name -> ocppapi.ocpp16.events.v1.Disconnected
-	5,  // 4: ocppapi.ocpp16.events.v1.Event.boot_notification:type_name -> ocppapi.ocpp16.events.v1.BootNotification
-	6,  // 5: ocppapi.ocpp16.events.v1.Event.status_notification:type_name -> ocppapi.ocpp16.events.v1.StatusNotification
-	7,  // 6: ocppapi.ocpp16.events.v1.Event.start_transaction:type_name -> ocppapi.ocpp16.events.v1.StartTransaction
-	8,  // 7: ocppapi.ocpp16.events.v1.Event.meter_values:type_name -> ocppapi.ocpp16.events.v1.MeterValues
-	9,  // 8: ocppapi.ocpp16.events.v1.Event.stop_transaction:type_name -> ocppapi.ocpp16.events.v1.StopTransaction
-	10, // 9: ocppapi.ocpp16.events.v1.Event.data_transfer:type_name -> ocppapi.ocpp16.events.v1.DataTransfer
-	12, // 10: ocppapi.ocpp16.events.v1.BootNotification.status:type_name -> ocppapi.ocpp16.types.v1.RegistrationStatus
-	13, // 11: ocppapi.ocpp16.events.v1.StatusNotification.error_code:type_name -> ocppapi.ocpp16.types.v1.ChargePointErrorCode
-	14, // 12: ocppapi.ocpp16.events.v1.StatusNotification.status:type_name -> ocppapi.ocpp16.types.v1.ChargePointStatus
-	11, // 13: ocppapi.ocpp16.events.v1.StatusNotification.timestamp:type_name -> google.protobuf.Timestamp
-	11, // 14: ocppapi.ocpp16.events.v1.StartTransaction.timestamp:type_name -> google.protobuf.Timestamp
-	15, // 15: ocppapi.ocpp16.events.v1.StartTransaction.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	16, // 16: ocppapi.ocpp16.events.v1.MeterValues.meter_value:type_name -> ocppapi.ocpp16.types.v1.MeterValue
-	11, // 17: ocppapi.ocpp16.events.v1.StopTransaction.timestamp:type_name -> google.protobuf.Timestamp
-	17, // 18: ocppapi.ocpp16.events.v1.StopTransaction.reason:type_name -> ocppapi.ocpp16.types.v1.Reason
-	16, // 19: ocppapi.ocpp16.events.v1.StopTransaction.transaction_data:type_name -> ocppapi.ocpp16.types.v1.MeterValue
-	15, // 20: ocppapi.ocpp16.events.v1.StopTransaction.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	18, // 21: ocppapi.ocpp16.events.v1.DataTransfer.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
-	0,  // 22: ocppapi.ocpp16.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp16.events.v1.SubscribeRequest
-	1,  // 23: ocppapi.ocpp16.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp16.events.v1.SubscribeResponse
-	23, // [23:24] is the sub-list for method output_type
-	22, // [22:23] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	4,  // 0: ocppapi.ocpp16.events.v1.SubscribeResponse.event:type_name -> ocppapi.ocpp16.events.v1.Event
+	15, // 1: ocppapi.ocpp16.events.v1.Event.received_at:type_name -> google.protobuf.Timestamp
+	5,  // 2: ocppapi.ocpp16.events.v1.Event.connected:type_name -> ocppapi.ocpp16.events.v1.Connected
+	6,  // 3: ocppapi.ocpp16.events.v1.Event.disconnected:type_name -> ocppapi.ocpp16.events.v1.Disconnected
+	7,  // 4: ocppapi.ocpp16.events.v1.Event.boot_notification:type_name -> ocppapi.ocpp16.events.v1.BootNotification
+	8,  // 5: ocppapi.ocpp16.events.v1.Event.status_notification:type_name -> ocppapi.ocpp16.events.v1.StatusNotification
+	9,  // 6: ocppapi.ocpp16.events.v1.Event.start_transaction:type_name -> ocppapi.ocpp16.events.v1.StartTransaction
+	10, // 7: ocppapi.ocpp16.events.v1.Event.meter_values:type_name -> ocppapi.ocpp16.events.v1.MeterValues
+	11, // 8: ocppapi.ocpp16.events.v1.Event.stop_transaction:type_name -> ocppapi.ocpp16.events.v1.StopTransaction
+	12, // 9: ocppapi.ocpp16.events.v1.Event.data_transfer:type_name -> ocppapi.ocpp16.events.v1.DataTransfer
+	13, // 10: ocppapi.ocpp16.events.v1.Event.diagnostics_status_notification:type_name -> ocppapi.ocpp16.events.v1.DiagnosticsStatusNotification
+	14, // 11: ocppapi.ocpp16.events.v1.Event.firmware_status_notification:type_name -> ocppapi.ocpp16.events.v1.FirmwareStatusNotification
+	16, // 12: ocppapi.ocpp16.events.v1.BootNotification.status:type_name -> ocppapi.ocpp16.types.v1.RegistrationStatus
+	17, // 13: ocppapi.ocpp16.events.v1.StatusNotification.error_code:type_name -> ocppapi.ocpp16.types.v1.ChargePointErrorCode
+	18, // 14: ocppapi.ocpp16.events.v1.StatusNotification.status:type_name -> ocppapi.ocpp16.types.v1.ChargePointStatus
+	15, // 15: ocppapi.ocpp16.events.v1.StatusNotification.timestamp:type_name -> google.protobuf.Timestamp
+	15, // 16: ocppapi.ocpp16.events.v1.StartTransaction.timestamp:type_name -> google.protobuf.Timestamp
+	19, // 17: ocppapi.ocpp16.events.v1.StartTransaction.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	20, // 18: ocppapi.ocpp16.events.v1.MeterValues.meter_value:type_name -> ocppapi.ocpp16.types.v1.MeterValue
+	15, // 19: ocppapi.ocpp16.events.v1.StopTransaction.timestamp:type_name -> google.protobuf.Timestamp
+	21, // 20: ocppapi.ocpp16.events.v1.StopTransaction.reason:type_name -> ocppapi.ocpp16.types.v1.Reason
+	20, // 21: ocppapi.ocpp16.events.v1.StopTransaction.transaction_data:type_name -> ocppapi.ocpp16.types.v1.MeterValue
+	19, // 22: ocppapi.ocpp16.events.v1.StopTransaction.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	22, // 23: ocppapi.ocpp16.events.v1.DataTransfer.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
+	0,  // 24: ocppapi.ocpp16.events.v1.DiagnosticsStatusNotification.status:type_name -> ocppapi.ocpp16.events.v1.DiagnosticsStatus
+	1,  // 25: ocppapi.ocpp16.events.v1.FirmwareStatusNotification.status:type_name -> ocppapi.ocpp16.events.v1.FirmwareStatus
+	2,  // 26: ocppapi.ocpp16.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp16.events.v1.SubscribeRequest
+	3,  // 27: ocppapi.ocpp16.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp16.events.v1.SubscribeResponse
+	27, // [27:28] is the sub-list for method output_type
+	26, // [26:27] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp16_events_v1_events_proto_init() }
@@ -1217,6 +1513,8 @@ func file_ocppapi_ocpp16_events_v1_events_proto_init() {
 		(*Event_MeterValues)(nil),
 		(*Event_StopTransaction)(nil),
 		(*Event_DataTransfer)(nil),
+		(*Event_DiagnosticsStatusNotification)(nil),
+		(*Event_FirmwareStatusNotification)(nil),
 	}
 	file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[5].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_events_v1_events_proto_msgTypes[6].OneofWrappers = []any{}
@@ -1229,13 +1527,14 @@ func file_ocppapi_ocpp16_events_v1_events_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_events_v1_events_proto_rawDesc), len(file_ocppapi_ocpp16_events_v1_events_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   11,
+			NumEnums:      2,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_ocppapi_ocpp16_events_v1_events_proto_goTypes,
 		DependencyIndexes: file_ocppapi_ocpp16_events_v1_events_proto_depIdxs,
+		EnumInfos:         file_ocppapi_ocpp16_events_v1_events_proto_enumTypes,
 		MessageInfos:      file_ocppapi_ocpp16_events_v1_events_proto_msgTypes,
 	}.Build()
 	File_ocppapi_ocpp16_events_v1_events_proto = out.File
