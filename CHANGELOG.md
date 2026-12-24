@@ -8,6 +8,13 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `ocpp16/command.CommandServiceClient` has seven new methods, one for each
+  new RPC. Code that implements this interface, such as a test double, must
+  add them. A server that embeds `UnimplementedCommandServiceServer` does
+  not change.
+
 ### Features
 
 - Command API of OCPP 1.6: add CancelReservation, GetDiagnostics,
