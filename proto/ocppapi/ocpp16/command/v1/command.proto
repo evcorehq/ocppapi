@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package ocppapi.ocpp16.command.v1;
 
+import "google/protobuf/timestamp.proto";
 import "ocppapi/ocpp16/types/v1/types.proto";
 
 option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
@@ -10,8 +11,8 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
 // an operation that the Central System initiates (OCPP 1.6, chapter 5) to a
 // Charge Point, and gets the Charge Point's answer back.
 //
-// There is one RPC per operation of the Core profile, named as the spec
-// names the operation. Each request carries the station id and the fields of
+// There is one RPC per operation, named as the spec names the operation. The
+// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
 // the operation's .req message. Each response carries the fields of the
 // .conf message that the Charge Point sent.
 //
@@ -30,6 +31,10 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
 //     section 4.2.3). The status carries a CallError detail with the error
 //     code, description and details. Proposal.
 service CommandService {
+  // CancelReservation asks the Charge Point to cancel a reservation (OCPP
+  // 1.6, section 5.1).
+  rpc CancelReservation(CancelReservationRequest) returns (CancelReservationResponse);
+
   // ChangeAvailability asks the Charge Point to change the availability of
   // a connector or of the whole Charge Point (OCPP 1.6, section 5.2).
   rpc ChangeAvailability(ChangeAvailabilityRequest) returns (ChangeAvailabilityResponse);
@@ -51,6 +56,15 @@ service CommandService {
   // keys (OCPP 1.6, section 5.8).
   rpc GetConfiguration(GetConfigurationRequest) returns (GetConfigurationResponse);
 
+  // GetDiagnostics asks the Charge Point to upload its diagnostics to a
+  // location (OCPP 1.6, section 5.9). The Charge Point reports the upload
+  // with DiagnosticsStatusNotification, which the Events API carries.
+  rpc GetDiagnostics(GetDiagnosticsRequest) returns (GetDiagnosticsResponse);
+
+  // GetLocalListVersion asks the Charge Point for the version of its Local
+  // Authorization List (OCPP 1.6, section 5.10).
+  rpc GetLocalListVersion(GetLocalListVersionRequest) returns (GetLocalListVersionResponse);
+
   // RemoteStartTransaction asks the Charge Point to start a transaction
   // (OCPP 1.6, section 5.11).
   rpc RemoteStartTransaction(RemoteStartTransactionRequest) returns (RemoteStartTransactionResponse);
@@ -59,12 +73,30 @@ service CommandService {
   // 1.6, section 5.12).
   rpc RemoteStopTransaction(RemoteStopTransactionRequest) returns (RemoteStopTransactionResponse);
 
+  // ReserveNow asks the Charge Point to reserve a connector for an idTag
+  // (OCPP 1.6, section 5.13).
+  rpc ReserveNow(ReserveNowRequest) returns (ReserveNowResponse);
+
   // Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).
   rpc Reset(ResetRequest) returns (ResetResponse);
+
+  // SendLocalList sends a Local Authorization List, or changes to it, to the
+  // Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
+  // Differential update fails, the CSMS sends the Full list.
+  rpc SendLocalList(SendLocalListRequest) returns (SendLocalListResponse);
+
+  // TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
+  // section 5.17).
+  rpc TriggerMessage(TriggerMessageRequest) returns (TriggerMessageResponse);
 
   // UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6,
   // section 5.18).
   rpc UnlockConnector(UnlockConnectorRequest) returns (UnlockConnectorResponse);
+
+  // UpdateFirmware asks the Charge Point to install new firmware (OCPP 1.6,
+  // section 5.19). The Charge Point reports its progress with
+  // FirmwareStatusNotification, which the Events API carries.
+  rpc UpdateFirmware(UpdateFirmwareRequest) returns (UpdateFirmwareResponse);
 }
 
 // CallError is the detail of an ABORTED status: the CALLERROR that the
@@ -364,3 +396,267 @@ message UnlockConnectorResponse {
   // Required. Whether the Charge Point unlocked the connector.
   UnlockStatus status = 1;
 }
+
+// CancelReservationStatus is the status in CancelReservation.conf (OCPP 1.6,
+// section 7.5).
+enum CancelReservationStatus {
+  // Not a spec value.
+  CANCEL_RESERVATION_STATUS_UNSPECIFIED = 0;
+  // Reservation for the identifier has been cancelled.
+  CANCEL_RESERVATION_STATUS_ACCEPTED = 1;
+  // Reservation could not be cancelled, because there is no reservation
+  // active for the identifier.
+  CANCEL_RESERVATION_STATUS_REJECTED = 2;
+}
+
+// CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5).
+message CancelReservationRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Id of the reservation to cancel.
+  int32 reservation_id = 2;
+}
+
+// CancelReservationResponse is CancelReservation.conf (OCPP 1.6, section
+// 6.6).
+message CancelReservationResponse {
+  // Required. The success or failure of the cancelling.
+  CancelReservationStatus status = 1;
+}
+
+// GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
+message GetDiagnosticsRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The location (directory) where the diagnostics file shall be
+  // uploaded to (anyURI).
+  string location = 2;
+
+  // Optional. How many times the Charge Point must retry to upload the
+  // diagnostics before giving up (errata v4.0, item 3.50).
+  optional int32 retries = 3;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  optional int32 retry_interval = 4;
+
+  // Optional. The date and time of the oldest logging information to
+  // include.
+  google.protobuf.Timestamp start_time = 5;
+
+  // Optional. The date and time of the latest logging information to
+  // include.
+  google.protobuf.Timestamp stop_time = 6;
+}
+
+// GetDiagnosticsResponse is GetDiagnostics.conf (OCPP 1.6, section 6.26).
+message GetDiagnosticsResponse {
+  // Optional. The name of the file that will be uploaded (CiString255). Not
+  // sent when no diagnostic information is available.
+  optional string file_name = 1;
+}
+
+// GetLocalListVersionRequest is GetLocalListVersion.req (OCPP 1.6, section
+// 6.27). The .req has no fields.
+message GetLocalListVersionRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+}
+
+// GetLocalListVersionResponse is GetLocalListVersion.conf (OCPP 1.6, section
+// 6.28).
+message GetLocalListVersionResponse {
+  // Required. The version of the list. 0 means that the list is empty, and
+  // -1 that the Charge Point does not support Local Authorization Lists
+  // (section 5.10).
+  int32 list_version = 1;
+}
+
+// ReservationStatus is the status in ReserveNow.conf (OCPP 1.6, section
+// 7.40).
+enum ReservationStatus {
+  // Not a spec value.
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  // Reservation has been made.
+  RESERVATION_STATUS_ACCEPTED = 1;
+  // Reservation has not been made, because connectors or specified connector
+  // are in a faulted state.
+  RESERVATION_STATUS_FAULTED = 2;
+  // Reservation has not been made. All connectors or the specified connector
+  // are occupied.
+  RESERVATION_STATUS_OCCUPIED = 3;
+  // Reservation has not been made. Charge Point is not configured to accept
+  // reservations.
+  RESERVATION_STATUS_REJECTED = 4;
+  // Reservation has not been made, because connectors or specified connector
+  // are in an unavailable state.
+  RESERVATION_STATUS_UNAVAILABLE = 5;
+}
+
+// ReserveNowRequest is ReserveNow.req (OCPP 1.6, section 6.37).
+message ReserveNowRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The id of the connector to be reserved. 0 means that the
+  // reservation is not for a specific connector.
+  int32 connector_id = 2;
+
+  // Required. The date and time when the reservation ends.
+  google.protobuf.Timestamp expiry_date = 3;
+
+  // Required. The identifier for which the Charge Point has to reserve a
+  // connector (IdToken, CiString20).
+  string id_tag = 4;
+
+  // Optional. The parent idTag (IdToken, CiString20).
+  optional string parent_id_tag = 5;
+
+  // Required. Unique id for this reservation.
+  int32 reservation_id = 6;
+}
+
+// ReserveNowResponse is ReserveNow.conf (OCPP 1.6, section 6.38).
+message ReserveNowResponse {
+  // Required. The success or failure of the reservation.
+  ReservationStatus status = 1;
+}
+
+// UpdateType is the updateType in SendLocalList.req (OCPP 1.6, section 7.48).
+enum UpdateType {
+  // Not a spec value.
+  UPDATE_TYPE_UNSPECIFIED = 0;
+  // The current Local Authorization List must be updated with the values in
+  // this message.
+  UPDATE_TYPE_DIFFERENTIAL = 1;
+  // The current Local Authorization List must be replaced by the values in
+  // this message.
+  UPDATE_TYPE_FULL = 2;
+}
+
+// UpdateStatus is the status in SendLocalList.conf (OCPP 1.6, section 7.47).
+enum UpdateStatus {
+  // Not a spec value.
+  UPDATE_STATUS_UNSPECIFIED = 0;
+  // Local Authorization List successfully updated.
+  UPDATE_STATUS_ACCEPTED = 1;
+  // Failed to update the Local Authorization List.
+  UPDATE_STATUS_FAILED = 2;
+  // Update of Local Authorization List is not supported by Charge Point.
+  UPDATE_STATUS_NOT_SUPPORTED = 3;
+  // Version number in the request for a differential update is less or equal
+  // then version number of current list.
+  UPDATE_STATUS_VERSION_MISMATCH = 4;
+}
+
+// AuthorizationData is one entry of a Local Authorization List update (OCPP
+// 1.6, section 7.1).
+message AuthorizationData {
+  // Required. The identifier to which this authorization applies (IdToken,
+  // CiString20).
+  string id_tag = 1;
+
+  // Optional, required when the update is Full. In a Differential update an
+  // entry with it is added or updated, and an entry without it is deleted
+  // from the list.
+  ocppapi.ocpp16.types.v1.IdTagInfo id_tag_info = 2;
+}
+
+// SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41).
+message SendLocalListRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The version of the list after the update. Not 0 or -1 (errata
+  // v4.0, item 3.52).
+  int32 list_version = 2;
+
+  // Optional. The new list of a Full update, or the changes of a
+  // Differential update. Each idTag appears once.
+  repeated AuthorizationData local_authorization_list = 3;
+
+  // Required. The type of update.
+  UpdateType update_type = 4;
+}
+
+// SendLocalListResponse is SendLocalList.conf (OCPP 1.6, section 6.42).
+message SendLocalListResponse {
+  // Required. Whether the Charge Point received and applied the update.
+  UpdateStatus status = 1;
+}
+
+// MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,
+// section 7.32).
+enum MessageTrigger {
+  // Not a spec value.
+  MESSAGE_TRIGGER_UNSPECIFIED = 0;
+  // To trigger a BootNotification request.
+  MESSAGE_TRIGGER_BOOT_NOTIFICATION = 1;
+  // To trigger a DiagnosticsStatusNotification request.
+  MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION = 2;
+  // To trigger a FirmwareStatusNotification request.
+  MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION = 3;
+  // To trigger a Heartbeat request.
+  MESSAGE_TRIGGER_HEARTBEAT = 4;
+  // To trigger a MeterValues request.
+  MESSAGE_TRIGGER_METER_VALUES = 5;
+  // To trigger a StatusNotification request.
+  MESSAGE_TRIGGER_STATUS_NOTIFICATION = 6;
+}
+
+// TriggerMessageStatus is the status in TriggerMessage.conf (OCPP 1.6,
+// section 7.44).
+enum TriggerMessageStatus {
+  // Not a spec value.
+  TRIGGER_MESSAGE_STATUS_UNSPECIFIED = 0;
+  // Requested notification will be sent.
+  TRIGGER_MESSAGE_STATUS_ACCEPTED = 1;
+  // Requested notification will not be sent.
+  TRIGGER_MESSAGE_STATUS_REJECTED = 2;
+  // Requested notification cannot be sent because it is either not
+  // implemented or unknown.
+  TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED = 3;
+}
+
+// TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51).
+message TriggerMessageRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The message that the Charge Point should send.
+  MessageTrigger requested_message = 2;
+
+  // Optional. The connector to which the request applies. Greater than 0.
+  optional int32 connector_id = 3;
+}
+
+// TriggerMessageResponse is TriggerMessage.conf (OCPP 1.6, section 6.52).
+message TriggerMessageResponse {
+  // Required. Whether the Charge Point will send the requested message.
+  TriggerMessageStatus status = 1;
+}
+
+// UpdateFirmwareRequest is UpdateFirmware.req (OCPP 1.6, section 6.55).
+message UpdateFirmwareRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The location from which to retrieve the firmware (anyURI).
+  string location = 2;
+
+  // Optional. How many times the Charge Point must try to download the
+  // firmware before giving up.
+  optional int32 retries = 3;
+
+  // Required. The date and time after which the Charge Point is allowed to
+  // retrieve the (new) firmware.
+  google.protobuf.Timestamp retrieve_date = 4;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  optional int32 retry_interval = 5;
+}
+
+// UpdateFirmwareResponse is UpdateFirmware.conf (OCPP 1.6, section 6.56). The
+// .conf has no fields.
+message UpdateFirmwareResponse {}

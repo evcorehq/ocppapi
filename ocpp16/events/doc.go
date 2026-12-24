@@ -6,14 +6,16 @@
 // sent, as it sent them, and the answer the engine sent back where there is
 // one:
 //
-//	Connected            the WebSocket connection opened
-//	Disconnected         the WebSocket connection closed
-//	BootNotification     OCPP 1.6, section 4.2
-//	StatusNotification   OCPP 1.6, section 4.9
-//	StartTransaction     OCPP 1.6, section 4.8
-//	MeterValues          OCPP 1.6, section 4.7
-//	StopTransaction      OCPP 1.6, section 4.10
-//	DataTransfer         OCPP 1.6, section 4.3
+//	Connected                       the WebSocket connection opened
+//	Disconnected                    the WebSocket connection closed
+//	BootNotification                OCPP 1.6, section 4.2
+//	StatusNotification              OCPP 1.6, section 4.9
+//	StartTransaction                OCPP 1.6, section 4.8
+//	MeterValues                     OCPP 1.6, section 4.7
+//	StopTransaction                 OCPP 1.6, section 4.10
+//	DataTransfer                    OCPP 1.6, section 4.3
+//	DiagnosticsStatusNotification   OCPP 1.6, section 4.4
+//	FirmwareStatusNotification      OCPP 1.6, section 4.5
 //
 // # Delivery
 //

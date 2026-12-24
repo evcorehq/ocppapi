@@ -10,6 +10,7 @@ import (
 	types "github.com/evcorehq/ocppapi/ocpp16/types"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -468,6 +469,377 @@ func (x UnlockStatus) Number() protoreflect.EnumNumber {
 // Deprecated: Use UnlockStatus.Descriptor instead.
 func (UnlockStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{7}
+}
+
+// CancelReservationStatus is the status in CancelReservation.conf (OCPP 1.6,
+// section 7.5).
+type CancelReservationStatus int32
+
+const (
+	// Not a spec value.
+	CancelReservationStatus_CANCEL_RESERVATION_STATUS_UNSPECIFIED CancelReservationStatus = 0
+	// Reservation for the identifier has been cancelled.
+	CancelReservationStatus_CANCEL_RESERVATION_STATUS_ACCEPTED CancelReservationStatus = 1
+	// Reservation could not be cancelled, because there is no reservation
+	// active for the identifier.
+	CancelReservationStatus_CANCEL_RESERVATION_STATUS_REJECTED CancelReservationStatus = 2
+)
+
+// Enum value maps for CancelReservationStatus.
+var (
+	CancelReservationStatus_name = map[int32]string{
+		0: "CANCEL_RESERVATION_STATUS_UNSPECIFIED",
+		1: "CANCEL_RESERVATION_STATUS_ACCEPTED",
+		2: "CANCEL_RESERVATION_STATUS_REJECTED",
+	}
+	CancelReservationStatus_value = map[string]int32{
+		"CANCEL_RESERVATION_STATUS_UNSPECIFIED": 0,
+		"CANCEL_RESERVATION_STATUS_ACCEPTED":    1,
+		"CANCEL_RESERVATION_STATUS_REJECTED":    2,
+	}
+)
+
+func (x CancelReservationStatus) Enum() *CancelReservationStatus {
+	p := new(CancelReservationStatus)
+	*p = x
+	return p
+}
+
+func (x CancelReservationStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CancelReservationStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8].Descriptor()
+}
+
+func (CancelReservationStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8]
+}
+
+func (x CancelReservationStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CancelReservationStatus.Descriptor instead.
+func (CancelReservationStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{8}
+}
+
+// ReservationStatus is the status in ReserveNow.conf (OCPP 1.6, section
+// 7.40).
+type ReservationStatus int32
+
+const (
+	// Not a spec value.
+	ReservationStatus_RESERVATION_STATUS_UNSPECIFIED ReservationStatus = 0
+	// Reservation has been made.
+	ReservationStatus_RESERVATION_STATUS_ACCEPTED ReservationStatus = 1
+	// Reservation has not been made, because connectors or specified connector
+	// are in a faulted state.
+	ReservationStatus_RESERVATION_STATUS_FAULTED ReservationStatus = 2
+	// Reservation has not been made. All connectors or the specified connector
+	// are occupied.
+	ReservationStatus_RESERVATION_STATUS_OCCUPIED ReservationStatus = 3
+	// Reservation has not been made. Charge Point is not configured to accept
+	// reservations.
+	ReservationStatus_RESERVATION_STATUS_REJECTED ReservationStatus = 4
+	// Reservation has not been made, because connectors or specified connector
+	// are in an unavailable state.
+	ReservationStatus_RESERVATION_STATUS_UNAVAILABLE ReservationStatus = 5
+)
+
+// Enum value maps for ReservationStatus.
+var (
+	ReservationStatus_name = map[int32]string{
+		0: "RESERVATION_STATUS_UNSPECIFIED",
+		1: "RESERVATION_STATUS_ACCEPTED",
+		2: "RESERVATION_STATUS_FAULTED",
+		3: "RESERVATION_STATUS_OCCUPIED",
+		4: "RESERVATION_STATUS_REJECTED",
+		5: "RESERVATION_STATUS_UNAVAILABLE",
+	}
+	ReservationStatus_value = map[string]int32{
+		"RESERVATION_STATUS_UNSPECIFIED": 0,
+		"RESERVATION_STATUS_ACCEPTED":    1,
+		"RESERVATION_STATUS_FAULTED":     2,
+		"RESERVATION_STATUS_OCCUPIED":    3,
+		"RESERVATION_STATUS_REJECTED":    4,
+		"RESERVATION_STATUS_UNAVAILABLE": 5,
+	}
+)
+
+func (x ReservationStatus) Enum() *ReservationStatus {
+	p := new(ReservationStatus)
+	*p = x
+	return p
+}
+
+func (x ReservationStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ReservationStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9].Descriptor()
+}
+
+func (ReservationStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9]
+}
+
+func (x ReservationStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ReservationStatus.Descriptor instead.
+func (ReservationStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{9}
+}
+
+// UpdateType is the updateType in SendLocalList.req (OCPP 1.6, section 7.48).
+type UpdateType int32
+
+const (
+	// Not a spec value.
+	UpdateType_UPDATE_TYPE_UNSPECIFIED UpdateType = 0
+	// The current Local Authorization List must be updated with the values in
+	// this message.
+	UpdateType_UPDATE_TYPE_DIFFERENTIAL UpdateType = 1
+	// The current Local Authorization List must be replaced by the values in
+	// this message.
+	UpdateType_UPDATE_TYPE_FULL UpdateType = 2
+)
+
+// Enum value maps for UpdateType.
+var (
+	UpdateType_name = map[int32]string{
+		0: "UPDATE_TYPE_UNSPECIFIED",
+		1: "UPDATE_TYPE_DIFFERENTIAL",
+		2: "UPDATE_TYPE_FULL",
+	}
+	UpdateType_value = map[string]int32{
+		"UPDATE_TYPE_UNSPECIFIED":  0,
+		"UPDATE_TYPE_DIFFERENTIAL": 1,
+		"UPDATE_TYPE_FULL":         2,
+	}
+)
+
+func (x UpdateType) Enum() *UpdateType {
+	p := new(UpdateType)
+	*p = x
+	return p
+}
+
+func (x UpdateType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UpdateType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10].Descriptor()
+}
+
+func (UpdateType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10]
+}
+
+func (x UpdateType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UpdateType.Descriptor instead.
+func (UpdateType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{10}
+}
+
+// UpdateStatus is the status in SendLocalList.conf (OCPP 1.6, section 7.47).
+type UpdateStatus int32
+
+const (
+	// Not a spec value.
+	UpdateStatus_UPDATE_STATUS_UNSPECIFIED UpdateStatus = 0
+	// Local Authorization List successfully updated.
+	UpdateStatus_UPDATE_STATUS_ACCEPTED UpdateStatus = 1
+	// Failed to update the Local Authorization List.
+	UpdateStatus_UPDATE_STATUS_FAILED UpdateStatus = 2
+	// Update of Local Authorization List is not supported by Charge Point.
+	UpdateStatus_UPDATE_STATUS_NOT_SUPPORTED UpdateStatus = 3
+	// Version number in the request for a differential update is less or equal
+	// then version number of current list.
+	UpdateStatus_UPDATE_STATUS_VERSION_MISMATCH UpdateStatus = 4
+)
+
+// Enum value maps for UpdateStatus.
+var (
+	UpdateStatus_name = map[int32]string{
+		0: "UPDATE_STATUS_UNSPECIFIED",
+		1: "UPDATE_STATUS_ACCEPTED",
+		2: "UPDATE_STATUS_FAILED",
+		3: "UPDATE_STATUS_NOT_SUPPORTED",
+		4: "UPDATE_STATUS_VERSION_MISMATCH",
+	}
+	UpdateStatus_value = map[string]int32{
+		"UPDATE_STATUS_UNSPECIFIED":      0,
+		"UPDATE_STATUS_ACCEPTED":         1,
+		"UPDATE_STATUS_FAILED":           2,
+		"UPDATE_STATUS_NOT_SUPPORTED":    3,
+		"UPDATE_STATUS_VERSION_MISMATCH": 4,
+	}
+)
+
+func (x UpdateStatus) Enum() *UpdateStatus {
+	p := new(UpdateStatus)
+	*p = x
+	return p
+}
+
+func (x UpdateStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UpdateStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11].Descriptor()
+}
+
+func (UpdateStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11]
+}
+
+func (x UpdateStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UpdateStatus.Descriptor instead.
+func (UpdateStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{11}
+}
+
+// MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,
+// section 7.32).
+type MessageTrigger int32
+
+const (
+	// Not a spec value.
+	MessageTrigger_MESSAGE_TRIGGER_UNSPECIFIED MessageTrigger = 0
+	// To trigger a BootNotification request.
+	MessageTrigger_MESSAGE_TRIGGER_BOOT_NOTIFICATION MessageTrigger = 1
+	// To trigger a DiagnosticsStatusNotification request.
+	MessageTrigger_MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION MessageTrigger = 2
+	// To trigger a FirmwareStatusNotification request.
+	MessageTrigger_MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION MessageTrigger = 3
+	// To trigger a Heartbeat request.
+	MessageTrigger_MESSAGE_TRIGGER_HEARTBEAT MessageTrigger = 4
+	// To trigger a MeterValues request.
+	MessageTrigger_MESSAGE_TRIGGER_METER_VALUES MessageTrigger = 5
+	// To trigger a StatusNotification request.
+	MessageTrigger_MESSAGE_TRIGGER_STATUS_NOTIFICATION MessageTrigger = 6
+)
+
+// Enum value maps for MessageTrigger.
+var (
+	MessageTrigger_name = map[int32]string{
+		0: "MESSAGE_TRIGGER_UNSPECIFIED",
+		1: "MESSAGE_TRIGGER_BOOT_NOTIFICATION",
+		2: "MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION",
+		3: "MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION",
+		4: "MESSAGE_TRIGGER_HEARTBEAT",
+		5: "MESSAGE_TRIGGER_METER_VALUES",
+		6: "MESSAGE_TRIGGER_STATUS_NOTIFICATION",
+	}
+	MessageTrigger_value = map[string]int32{
+		"MESSAGE_TRIGGER_UNSPECIFIED":                     0,
+		"MESSAGE_TRIGGER_BOOT_NOTIFICATION":               1,
+		"MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION": 2,
+		"MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION":    3,
+		"MESSAGE_TRIGGER_HEARTBEAT":                       4,
+		"MESSAGE_TRIGGER_METER_VALUES":                    5,
+		"MESSAGE_TRIGGER_STATUS_NOTIFICATION":             6,
+	}
+)
+
+func (x MessageTrigger) Enum() *MessageTrigger {
+	p := new(MessageTrigger)
+	*p = x
+	return p
+}
+
+func (x MessageTrigger) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MessageTrigger) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12].Descriptor()
+}
+
+func (MessageTrigger) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12]
+}
+
+func (x MessageTrigger) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MessageTrigger.Descriptor instead.
+func (MessageTrigger) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{12}
+}
+
+// TriggerMessageStatus is the status in TriggerMessage.conf (OCPP 1.6,
+// section 7.44).
+type TriggerMessageStatus int32
+
+const (
+	// Not a spec value.
+	TriggerMessageStatus_TRIGGER_MESSAGE_STATUS_UNSPECIFIED TriggerMessageStatus = 0
+	// Requested notification will be sent.
+	TriggerMessageStatus_TRIGGER_MESSAGE_STATUS_ACCEPTED TriggerMessageStatus = 1
+	// Requested notification will not be sent.
+	TriggerMessageStatus_TRIGGER_MESSAGE_STATUS_REJECTED TriggerMessageStatus = 2
+	// Requested notification cannot be sent because it is either not
+	// implemented or unknown.
+	TriggerMessageStatus_TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED TriggerMessageStatus = 3
+)
+
+// Enum value maps for TriggerMessageStatus.
+var (
+	TriggerMessageStatus_name = map[int32]string{
+		0: "TRIGGER_MESSAGE_STATUS_UNSPECIFIED",
+		1: "TRIGGER_MESSAGE_STATUS_ACCEPTED",
+		2: "TRIGGER_MESSAGE_STATUS_REJECTED",
+		3: "TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED",
+	}
+	TriggerMessageStatus_value = map[string]int32{
+		"TRIGGER_MESSAGE_STATUS_UNSPECIFIED":     0,
+		"TRIGGER_MESSAGE_STATUS_ACCEPTED":        1,
+		"TRIGGER_MESSAGE_STATUS_REJECTED":        2,
+		"TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED": 3,
+	}
+)
+
+func (x TriggerMessageStatus) Enum() *TriggerMessageStatus {
+	p := new(TriggerMessageStatus)
+	*p = x
+	return p
+}
+
+func (x TriggerMessageStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TriggerMessageStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13].Descriptor()
+}
+
+func (TriggerMessageStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13]
+}
+
+func (x TriggerMessageStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TriggerMessageStatus.Descriptor instead.
+func (TriggerMessageStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
 }
 
 // CallError is the detail of an ABORTED status: the CALLERROR that the
@@ -1592,11 +1964,902 @@ func (x *UnlockConnectorResponse) GetStatus() UnlockStatus {
 	return UnlockStatus_UNLOCK_STATUS_UNSPECIFIED
 }
 
+// CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5).
+type CancelReservationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. Id of the reservation to cancel.
+	ReservationId int32 `protobuf:"varint,2,opt,name=reservation_id,json=reservationId,proto3" json:"reservation_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelReservationRequest) Reset() {
+	*x = CancelReservationRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelReservationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelReservationRequest) ProtoMessage() {}
+
+func (x *CancelReservationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelReservationRequest.ProtoReflect.Descriptor instead.
+func (*CancelReservationRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *CancelReservationRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *CancelReservationRequest) GetReservationId() int32 {
+	if x != nil {
+		return x.ReservationId
+	}
+	return 0
+}
+
+// CancelReservationResponse is CancelReservation.conf (OCPP 1.6, section
+// 6.6).
+type CancelReservationResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The success or failure of the cancelling.
+	Status        CancelReservationStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.CancelReservationStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelReservationResponse) Reset() {
+	*x = CancelReservationResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelReservationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelReservationResponse) ProtoMessage() {}
+
+func (x *CancelReservationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelReservationResponse.ProtoReflect.Descriptor instead.
+func (*CancelReservationResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *CancelReservationResponse) GetStatus() CancelReservationStatus {
+	if x != nil {
+		return x.Status
+	}
+	return CancelReservationStatus_CANCEL_RESERVATION_STATUS_UNSPECIFIED
+}
+
+// GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
+type GetDiagnosticsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The location (directory) where the diagnostics file shall be
+	// uploaded to (anyURI).
+	Location string `protobuf:"bytes,2,opt,name=location,proto3" json:"location,omitempty"`
+	// Optional. How many times the Charge Point must retry to upload the
+	// diagnostics before giving up (errata v4.0, item 3.50).
+	Retries *int32 `protobuf:"varint,3,opt,name=retries,proto3,oneof" json:"retries,omitempty"`
+	// Optional. The interval in seconds after which a retry may be attempted.
+	RetryInterval *int32 `protobuf:"varint,4,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`
+	// Optional. The date and time of the oldest logging information to
+	// include.
+	StartTime *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	// Optional. The date and time of the latest logging information to
+	// include.
+	StopTime      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=stop_time,json=stopTime,proto3" json:"stop_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDiagnosticsRequest) Reset() {
+	*x = GetDiagnosticsRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDiagnosticsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDiagnosticsRequest) ProtoMessage() {}
+
+func (x *GetDiagnosticsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDiagnosticsRequest.ProtoReflect.Descriptor instead.
+func (*GetDiagnosticsRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GetDiagnosticsRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *GetDiagnosticsRequest) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+func (x *GetDiagnosticsRequest) GetRetries() int32 {
+	if x != nil && x.Retries != nil {
+		return *x.Retries
+	}
+	return 0
+}
+
+func (x *GetDiagnosticsRequest) GetRetryInterval() int32 {
+	if x != nil && x.RetryInterval != nil {
+		return *x.RetryInterval
+	}
+	return 0
+}
+
+func (x *GetDiagnosticsRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *GetDiagnosticsRequest) GetStopTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StopTime
+	}
+	return nil
+}
+
+// GetDiagnosticsResponse is GetDiagnostics.conf (OCPP 1.6, section 6.26).
+type GetDiagnosticsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Optional. The name of the file that will be uploaded (CiString255). Not
+	// sent when no diagnostic information is available.
+	FileName      *string `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3,oneof" json:"file_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDiagnosticsResponse) Reset() {
+	*x = GetDiagnosticsResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDiagnosticsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDiagnosticsResponse) ProtoMessage() {}
+
+func (x *GetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDiagnosticsResponse.ProtoReflect.Descriptor instead.
+func (*GetDiagnosticsResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetDiagnosticsResponse) GetFileName() string {
+	if x != nil && x.FileName != nil {
+		return *x.FileName
+	}
+	return ""
+}
+
+// GetLocalListVersionRequest is GetLocalListVersion.req (OCPP 1.6, section
+// 6.27). The .req has no fields.
+type GetLocalListVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId     string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLocalListVersionRequest) Reset() {
+	*x = GetLocalListVersionRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLocalListVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLocalListVersionRequest) ProtoMessage() {}
+
+func (x *GetLocalListVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLocalListVersionRequest.ProtoReflect.Descriptor instead.
+func (*GetLocalListVersionRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GetLocalListVersionRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+// GetLocalListVersionResponse is GetLocalListVersion.conf (OCPP 1.6, section
+// 6.28).
+type GetLocalListVersionResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The version of the list. 0 means that the list is empty, and
+	// -1 that the Charge Point does not support Local Authorization Lists
+	// (section 5.10).
+	ListVersion   int32 `protobuf:"varint,1,opt,name=list_version,json=listVersion,proto3" json:"list_version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLocalListVersionResponse) Reset() {
+	*x = GetLocalListVersionResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLocalListVersionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLocalListVersionResponse) ProtoMessage() {}
+
+func (x *GetLocalListVersionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLocalListVersionResponse.ProtoReflect.Descriptor instead.
+func (*GetLocalListVersionResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetLocalListVersionResponse) GetListVersion() int32 {
+	if x != nil {
+		return x.ListVersion
+	}
+	return 0
+}
+
+// ReserveNowRequest is ReserveNow.req (OCPP 1.6, section 6.37).
+type ReserveNowRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The id of the connector to be reserved. 0 means that the
+	// reservation is not for a specific connector.
+	ConnectorId int32 `protobuf:"varint,2,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
+	// Required. The date and time when the reservation ends.
+	ExpiryDate *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expiry_date,json=expiryDate,proto3" json:"expiry_date,omitempty"`
+	// Required. The identifier for which the Charge Point has to reserve a
+	// connector (IdToken, CiString20).
+	IdTag string `protobuf:"bytes,4,opt,name=id_tag,json=idTag,proto3" json:"id_tag,omitempty"`
+	// Optional. The parent idTag (IdToken, CiString20).
+	ParentIdTag *string `protobuf:"bytes,5,opt,name=parent_id_tag,json=parentIdTag,proto3,oneof" json:"parent_id_tag,omitempty"`
+	// Required. Unique id for this reservation.
+	ReservationId int32 `protobuf:"varint,6,opt,name=reservation_id,json=reservationId,proto3" json:"reservation_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveNowRequest) Reset() {
+	*x = ReserveNowRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveNowRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveNowRequest) ProtoMessage() {}
+
+func (x *ReserveNowRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveNowRequest.ProtoReflect.Descriptor instead.
+func (*ReserveNowRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ReserveNowRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *ReserveNowRequest) GetConnectorId() int32 {
+	if x != nil {
+		return x.ConnectorId
+	}
+	return 0
+}
+
+func (x *ReserveNowRequest) GetExpiryDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiryDate
+	}
+	return nil
+}
+
+func (x *ReserveNowRequest) GetIdTag() string {
+	if x != nil {
+		return x.IdTag
+	}
+	return ""
+}
+
+func (x *ReserveNowRequest) GetParentIdTag() string {
+	if x != nil && x.ParentIdTag != nil {
+		return *x.ParentIdTag
+	}
+	return ""
+}
+
+func (x *ReserveNowRequest) GetReservationId() int32 {
+	if x != nil {
+		return x.ReservationId
+	}
+	return 0
+}
+
+// ReserveNowResponse is ReserveNow.conf (OCPP 1.6, section 6.38).
+type ReserveNowResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The success or failure of the reservation.
+	Status        ReservationStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.ReservationStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveNowResponse) Reset() {
+	*x = ReserveNowResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveNowResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveNowResponse) ProtoMessage() {}
+
+func (x *ReserveNowResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveNowResponse.ProtoReflect.Descriptor instead.
+func (*ReserveNowResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ReserveNowResponse) GetStatus() ReservationStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ReservationStatus_RESERVATION_STATUS_UNSPECIFIED
+}
+
+// AuthorizationData is one entry of a Local Authorization List update (OCPP
+// 1.6, section 7.1).
+type AuthorizationData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The identifier to which this authorization applies (IdToken,
+	// CiString20).
+	IdTag string `protobuf:"bytes,1,opt,name=id_tag,json=idTag,proto3" json:"id_tag,omitempty"`
+	// Optional, required when the update is Full. In a Differential update an
+	// entry with it is added or updated, and an entry without it is deleted
+	// from the list.
+	IdTagInfo     *types.IdTagInfo `protobuf:"bytes,2,opt,name=id_tag_info,json=idTagInfo,proto3" json:"id_tag_info,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AuthorizationData) Reset() {
+	*x = AuthorizationData{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuthorizationData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuthorizationData) ProtoMessage() {}
+
+func (x *AuthorizationData) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuthorizationData.ProtoReflect.Descriptor instead.
+func (*AuthorizationData) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *AuthorizationData) GetIdTag() string {
+	if x != nil {
+		return x.IdTag
+	}
+	return ""
+}
+
+func (x *AuthorizationData) GetIdTagInfo() *types.IdTagInfo {
+	if x != nil {
+		return x.IdTagInfo
+	}
+	return nil
+}
+
+// SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41).
+type SendLocalListRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The version of the list after the update. Not 0 or -1 (errata
+	// v4.0, item 3.52).
+	ListVersion int32 `protobuf:"varint,2,opt,name=list_version,json=listVersion,proto3" json:"list_version,omitempty"`
+	// Optional. The new list of a Full update, or the changes of a
+	// Differential update. Each idTag appears once.
+	LocalAuthorizationList []*AuthorizationData `protobuf:"bytes,3,rep,name=local_authorization_list,json=localAuthorizationList,proto3" json:"local_authorization_list,omitempty"`
+	// Required. The type of update.
+	UpdateType    UpdateType `protobuf:"varint,4,opt,name=update_type,json=updateType,proto3,enum=ocppapi.ocpp16.command.v1.UpdateType" json:"update_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendLocalListRequest) Reset() {
+	*x = SendLocalListRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendLocalListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendLocalListRequest) ProtoMessage() {}
+
+func (x *SendLocalListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendLocalListRequest.ProtoReflect.Descriptor instead.
+func (*SendLocalListRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *SendLocalListRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *SendLocalListRequest) GetListVersion() int32 {
+	if x != nil {
+		return x.ListVersion
+	}
+	return 0
+}
+
+func (x *SendLocalListRequest) GetLocalAuthorizationList() []*AuthorizationData {
+	if x != nil {
+		return x.LocalAuthorizationList
+	}
+	return nil
+}
+
+func (x *SendLocalListRequest) GetUpdateType() UpdateType {
+	if x != nil {
+		return x.UpdateType
+	}
+	return UpdateType_UPDATE_TYPE_UNSPECIFIED
+}
+
+// SendLocalListResponse is SendLocalList.conf (OCPP 1.6, section 6.42).
+type SendLocalListResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Whether the Charge Point received and applied the update.
+	Status        UpdateStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.UpdateStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendLocalListResponse) Reset() {
+	*x = SendLocalListResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendLocalListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendLocalListResponse) ProtoMessage() {}
+
+func (x *SendLocalListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendLocalListResponse.ProtoReflect.Descriptor instead.
+func (*SendLocalListResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SendLocalListResponse) GetStatus() UpdateStatus {
+	if x != nil {
+		return x.Status
+	}
+	return UpdateStatus_UPDATE_STATUS_UNSPECIFIED
+}
+
+// TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51).
+type TriggerMessageRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The message that the Charge Point should send.
+	RequestedMessage MessageTrigger `protobuf:"varint,2,opt,name=requested_message,json=requestedMessage,proto3,enum=ocppapi.ocpp16.command.v1.MessageTrigger" json:"requested_message,omitempty"`
+	// Optional. The connector to which the request applies. Greater than 0.
+	ConnectorId   *int32 `protobuf:"varint,3,opt,name=connector_id,json=connectorId,proto3,oneof" json:"connector_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TriggerMessageRequest) Reset() {
+	*x = TriggerMessageRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TriggerMessageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TriggerMessageRequest) ProtoMessage() {}
+
+func (x *TriggerMessageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TriggerMessageRequest.ProtoReflect.Descriptor instead.
+func (*TriggerMessageRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *TriggerMessageRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *TriggerMessageRequest) GetRequestedMessage() MessageTrigger {
+	if x != nil {
+		return x.RequestedMessage
+	}
+	return MessageTrigger_MESSAGE_TRIGGER_UNSPECIFIED
+}
+
+func (x *TriggerMessageRequest) GetConnectorId() int32 {
+	if x != nil && x.ConnectorId != nil {
+		return *x.ConnectorId
+	}
+	return 0
+}
+
+// TriggerMessageResponse is TriggerMessage.conf (OCPP 1.6, section 6.52).
+type TriggerMessageResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Whether the Charge Point will send the requested message.
+	Status        TriggerMessageStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.TriggerMessageStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TriggerMessageResponse) Reset() {
+	*x = TriggerMessageResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TriggerMessageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TriggerMessageResponse) ProtoMessage() {}
+
+func (x *TriggerMessageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TriggerMessageResponse.ProtoReflect.Descriptor instead.
+func (*TriggerMessageResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *TriggerMessageResponse) GetStatus() TriggerMessageStatus {
+	if x != nil {
+		return x.Status
+	}
+	return TriggerMessageStatus_TRIGGER_MESSAGE_STATUS_UNSPECIFIED
+}
+
+// UpdateFirmwareRequest is UpdateFirmware.req (OCPP 1.6, section 6.55).
+type UpdateFirmwareRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The location from which to retrieve the firmware (anyURI).
+	Location string `protobuf:"bytes,2,opt,name=location,proto3" json:"location,omitempty"`
+	// Optional. How many times the Charge Point must try to download the
+	// firmware before giving up.
+	Retries *int32 `protobuf:"varint,3,opt,name=retries,proto3,oneof" json:"retries,omitempty"`
+	// Required. The date and time after which the Charge Point is allowed to
+	// retrieve the (new) firmware.
+	RetrieveDate *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=retrieve_date,json=retrieveDate,proto3" json:"retrieve_date,omitempty"`
+	// Optional. The interval in seconds after which a retry may be attempted.
+	RetryInterval *int32 `protobuf:"varint,5,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateFirmwareRequest) Reset() {
+	*x = UpdateFirmwareRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateFirmwareRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFirmwareRequest) ProtoMessage() {}
+
+func (x *UpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFirmwareRequest.ProtoReflect.Descriptor instead.
+func (*UpdateFirmwareRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *UpdateFirmwareRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *UpdateFirmwareRequest) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+func (x *UpdateFirmwareRequest) GetRetries() int32 {
+	if x != nil && x.Retries != nil {
+		return *x.Retries
+	}
+	return 0
+}
+
+func (x *UpdateFirmwareRequest) GetRetrieveDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RetrieveDate
+	}
+	return nil
+}
+
+func (x *UpdateFirmwareRequest) GetRetryInterval() int32 {
+	if x != nil && x.RetryInterval != nil {
+		return *x.RetryInterval
+	}
+	return 0
+}
+
+// UpdateFirmwareResponse is UpdateFirmware.conf (OCPP 1.6, section 6.56). The
+// .conf has no fields.
+type UpdateFirmwareResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateFirmwareResponse) Reset() {
+	*x = UpdateFirmwareResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateFirmwareResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFirmwareResponse) ProtoMessage() {}
+
+func (x *UpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFirmwareResponse.ProtoReflect.Descriptor instead.
+func (*UpdateFirmwareResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{34}
+}
+
 var File_ocppapi_ocpp16_command_v1_command_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\n" +
-	"'ocppapi/ocpp16/command/v1/command.proto\x12\x19ocppapi.ocpp16.command.v1\x1a#ocppapi/ocpp16/types/v1/types.proto\"|\n" +
+	"'ocppapi/ocpp16/command/v1/command.proto\x12\x19ocppapi.ocpp16.command.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a#ocppapi/ocpp16/types/v1/types.proto\"|\n" +
 	"\tCallError\x12\x1d\n" +
 	"\n" +
 	"error_code\x18\x01 \x01(\tR\terrorCode\x12+\n" +
@@ -1673,7 +2936,77 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12!\n" +
 	"\fconnector_id\x18\x02 \x01(\x05R\vconnectorId\"Z\n" +
 	"\x17UnlockConnectorResponse\x12?\n" +
-	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.ocpp16.command.v1.UnlockStatusR\x06status*y\n" +
+	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.ocpp16.command.v1.UnlockStatusR\x06status\"`\n" +
+	"\x18CancelReservationRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12%\n" +
+	"\x0ereservation_id\x18\x02 \x01(\x05R\rreservationId\"g\n" +
+	"\x19CancelReservationResponse\x12J\n" +
+	"\x06status\x18\x01 \x01(\x0e22.ocppapi.ocpp16.command.v1.CancelReservationStatusR\x06status\"\xb0\x02\n" +
+	"\x15GetDiagnosticsRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1a\n" +
+	"\blocation\x18\x02 \x01(\tR\blocation\x12\x1d\n" +
+	"\aretries\x18\x03 \x01(\x05H\x00R\aretries\x88\x01\x01\x12*\n" +
+	"\x0eretry_interval\x18\x04 \x01(\x05H\x01R\rretryInterval\x88\x01\x01\x129\n" +
+	"\n" +
+	"start_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x127\n" +
+	"\tstop_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bstopTimeB\n" +
+	"\n" +
+	"\b_retriesB\x11\n" +
+	"\x0f_retry_interval\"H\n" +
+	"\x16GetDiagnosticsResponse\x12 \n" +
+	"\tfile_name\x18\x01 \x01(\tH\x00R\bfileName\x88\x01\x01B\f\n" +
+	"\n" +
+	"_file_name\";\n" +
+	"\x1aGetLocalListVersionRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\"@\n" +
+	"\x1bGetLocalListVersionResponse\x12!\n" +
+	"\flist_version\x18\x01 \x01(\x05R\vlistVersion\"\x8b\x02\n" +
+	"\x11ReserveNowRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12!\n" +
+	"\fconnector_id\x18\x02 \x01(\x05R\vconnectorId\x12;\n" +
+	"\vexpiry_date\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"expiryDate\x12\x15\n" +
+	"\x06id_tag\x18\x04 \x01(\tR\x05idTag\x12'\n" +
+	"\rparent_id_tag\x18\x05 \x01(\tH\x00R\vparentIdTag\x88\x01\x01\x12%\n" +
+	"\x0ereservation_id\x18\x06 \x01(\x05R\rreservationIdB\x10\n" +
+	"\x0e_parent_id_tag\"Z\n" +
+	"\x12ReserveNowResponse\x12D\n" +
+	"\x06status\x18\x01 \x01(\x0e2,.ocppapi.ocpp16.command.v1.ReservationStatusR\x06status\"n\n" +
+	"\x11AuthorizationData\x12\x15\n" +
+	"\x06id_tag\x18\x01 \x01(\tR\x05idTag\x12B\n" +
+	"\vid_tag_info\x18\x02 \x01(\v2\".ocppapi.ocpp16.types.v1.IdTagInfoR\tidTagInfo\"\x88\x02\n" +
+	"\x14SendLocalListRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12!\n" +
+	"\flist_version\x18\x02 \x01(\x05R\vlistVersion\x12f\n" +
+	"\x18local_authorization_list\x18\x03 \x03(\v2,.ocppapi.ocpp16.command.v1.AuthorizationDataR\x16localAuthorizationList\x12F\n" +
+	"\vupdate_type\x18\x04 \x01(\x0e2%.ocppapi.ocpp16.command.v1.UpdateTypeR\n" +
+	"updateType\"X\n" +
+	"\x15SendLocalListResponse\x12?\n" +
+	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.ocpp16.command.v1.UpdateStatusR\x06status\"\xc7\x01\n" +
+	"\x15TriggerMessageRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12V\n" +
+	"\x11requested_message\x18\x02 \x01(\x0e2).ocppapi.ocpp16.command.v1.MessageTriggerR\x10requestedMessage\x12&\n" +
+	"\fconnector_id\x18\x03 \x01(\x05H\x00R\vconnectorId\x88\x01\x01B\x0f\n" +
+	"\r_connector_id\"a\n" +
+	"\x16TriggerMessageResponse\x12G\n" +
+	"\x06status\x18\x01 \x01(\x0e2/.ocppapi.ocpp16.command.v1.TriggerMessageStatusR\x06status\"\xfd\x01\n" +
+	"\x15UpdateFirmwareRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1a\n" +
+	"\blocation\x18\x02 \x01(\tR\blocation\x12\x1d\n" +
+	"\aretries\x18\x03 \x01(\x05H\x00R\aretries\x88\x01\x01\x12?\n" +
+	"\rretrieve_date\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\fretrieveDate\x12*\n" +
+	"\x0eretry_interval\x18\x05 \x01(\x05H\x01R\rretryInterval\x88\x01\x01B\n" +
+	"\n" +
+	"\b_retriesB\x11\n" +
+	"\x0f_retry_interval\"\x18\n" +
+	"\x16UpdateFirmwareResponse*y\n" +
 	"\x10AvailabilityType\x12!\n" +
 	"\x1dAVAILABILITY_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dAVAILABILITY_TYPE_INOPERATIVE\x10\x01\x12\x1f\n" +
@@ -1709,18 +3042,61 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\x19UNLOCK_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16UNLOCK_STATUS_UNLOCKED\x10\x01\x12\x1f\n" +
 	"\x1bUNLOCK_STATUS_UNLOCK_FAILED\x10\x02\x12\x1f\n" +
-	"\x1bUNLOCK_STATUS_NOT_SUPPORTED\x10\x032\xe7\b\n" +
-	"\x0eCommandService\x12\x81\x01\n" +
+	"\x1bUNLOCK_STATUS_NOT_SUPPORTED\x10\x03*\x94\x01\n" +
+	"\x17CancelReservationStatus\x12)\n" +
+	"%CANCEL_RESERVATION_STATUS_UNSPECIFIED\x10\x00\x12&\n" +
+	"\"CANCEL_RESERVATION_STATUS_ACCEPTED\x10\x01\x12&\n" +
+	"\"CANCEL_RESERVATION_STATUS_REJECTED\x10\x02*\xde\x01\n" +
+	"\x11ReservationStatus\x12\"\n" +
+	"\x1eRESERVATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x1bRESERVATION_STATUS_ACCEPTED\x10\x01\x12\x1e\n" +
+	"\x1aRESERVATION_STATUS_FAULTED\x10\x02\x12\x1f\n" +
+	"\x1bRESERVATION_STATUS_OCCUPIED\x10\x03\x12\x1f\n" +
+	"\x1bRESERVATION_STATUS_REJECTED\x10\x04\x12\"\n" +
+	"\x1eRESERVATION_STATUS_UNAVAILABLE\x10\x05*]\n" +
+	"\n" +
+	"UpdateType\x12\x1b\n" +
+	"\x17UPDATE_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18UPDATE_TYPE_DIFFERENTIAL\x10\x01\x12\x14\n" +
+	"\x10UPDATE_TYPE_FULL\x10\x02*\xa8\x01\n" +
+	"\fUpdateStatus\x12\x1d\n" +
+	"\x19UPDATE_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16UPDATE_STATUS_ACCEPTED\x10\x01\x12\x18\n" +
+	"\x14UPDATE_STATUS_FAILED\x10\x02\x12\x1f\n" +
+	"\x1bUPDATE_STATUS_NOT_SUPPORTED\x10\x03\x12\"\n" +
+	"\x1eUPDATE_STATUS_VERSION_MISMATCH\x10\x04*\xa9\x02\n" +
+	"\x0eMessageTrigger\x12\x1f\n" +
+	"\x1bMESSAGE_TRIGGER_UNSPECIFIED\x10\x00\x12%\n" +
+	"!MESSAGE_TRIGGER_BOOT_NOTIFICATION\x10\x01\x123\n" +
+	"/MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION\x10\x02\x120\n" +
+	",MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION\x10\x03\x12\x1d\n" +
+	"\x19MESSAGE_TRIGGER_HEARTBEAT\x10\x04\x12 \n" +
+	"\x1cMESSAGE_TRIGGER_METER_VALUES\x10\x05\x12'\n" +
+	"#MESSAGE_TRIGGER_STATUS_NOTIFICATION\x10\x06*\xb4\x01\n" +
+	"\x14TriggerMessageStatus\x12&\n" +
+	"\"TRIGGER_MESSAGE_STATUS_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fTRIGGER_MESSAGE_STATUS_ACCEPTED\x10\x01\x12#\n" +
+	"\x1fTRIGGER_MESSAGE_STATUS_REJECTED\x10\x02\x12*\n" +
+	"&TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED\x10\x032\xb2\x0f\n" +
+	"\x0eCommandService\x12~\n" +
+	"\x11CancelReservation\x123.ocppapi.ocpp16.command.v1.CancelReservationRequest\x1a4.ocppapi.ocpp16.command.v1.CancelReservationResponse\x12\x81\x01\n" +
 	"\x12ChangeAvailability\x124.ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest\x1a5.ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse\x12\x84\x01\n" +
 	"\x13ChangeConfiguration\x125.ocppapi.ocpp16.command.v1.ChangeConfigurationRequest\x1a6.ocppapi.ocpp16.command.v1.ChangeConfigurationResponse\x12i\n" +
 	"\n" +
 	"ClearCache\x12,.ocppapi.ocpp16.command.v1.ClearCacheRequest\x1a-.ocppapi.ocpp16.command.v1.ClearCacheResponse\x12o\n" +
 	"\fDataTransfer\x12..ocppapi.ocpp16.command.v1.DataTransferRequest\x1a/.ocppapi.ocpp16.command.v1.DataTransferResponse\x12{\n" +
-	"\x10GetConfiguration\x122.ocppapi.ocpp16.command.v1.GetConfigurationRequest\x1a3.ocppapi.ocpp16.command.v1.GetConfigurationResponse\x12\x8d\x01\n" +
+	"\x10GetConfiguration\x122.ocppapi.ocpp16.command.v1.GetConfigurationRequest\x1a3.ocppapi.ocpp16.command.v1.GetConfigurationResponse\x12u\n" +
+	"\x0eGetDiagnostics\x120.ocppapi.ocpp16.command.v1.GetDiagnosticsRequest\x1a1.ocppapi.ocpp16.command.v1.GetDiagnosticsResponse\x12\x84\x01\n" +
+	"\x13GetLocalListVersion\x125.ocppapi.ocpp16.command.v1.GetLocalListVersionRequest\x1a6.ocppapi.ocpp16.command.v1.GetLocalListVersionResponse\x12\x8d\x01\n" +
 	"\x16RemoteStartTransaction\x128.ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest\x1a9.ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse\x12\x8a\x01\n" +
-	"\x15RemoteStopTransaction\x127.ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest\x1a8.ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse\x12Z\n" +
-	"\x05Reset\x12'.ocppapi.ocpp16.command.v1.ResetRequest\x1a(.ocppapi.ocpp16.command.v1.ResetResponse\x12x\n" +
-	"\x0fUnlockConnector\x121.ocppapi.ocpp16.command.v1.UnlockConnectorRequest\x1a2.ocppapi.ocpp16.command.v1.UnlockConnectorResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/command;commandb\x06proto3"
+	"\x15RemoteStopTransaction\x127.ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest\x1a8.ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse\x12i\n" +
+	"\n" +
+	"ReserveNow\x12,.ocppapi.ocpp16.command.v1.ReserveNowRequest\x1a-.ocppapi.ocpp16.command.v1.ReserveNowResponse\x12Z\n" +
+	"\x05Reset\x12'.ocppapi.ocpp16.command.v1.ResetRequest\x1a(.ocppapi.ocpp16.command.v1.ResetResponse\x12r\n" +
+	"\rSendLocalList\x12/.ocppapi.ocpp16.command.v1.SendLocalListRequest\x1a0.ocppapi.ocpp16.command.v1.SendLocalListResponse\x12u\n" +
+	"\x0eTriggerMessage\x120.ocppapi.ocpp16.command.v1.TriggerMessageRequest\x1a1.ocppapi.ocpp16.command.v1.TriggerMessageResponse\x12x\n" +
+	"\x0fUnlockConnector\x121.ocppapi.ocpp16.command.v1.UnlockConnectorRequest\x1a2.ocppapi.ocpp16.command.v1.UnlockConnectorResponse\x12u\n" +
+	"\x0eUpdateFirmware\x120.ocppapi.ocpp16.command.v1.UpdateFirmwareRequest\x1a1.ocppapi.ocpp16.command.v1.UpdateFirmwareResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/command;commandb\x06proto3"
 
 var (
 	file_ocppapi_ocpp16_command_v1_command_proto_rawDescOnce sync.Once
@@ -1734,8 +3110,8 @@ func file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
+var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_ocppapi_ocpp16_command_v1_command_proto_goTypes = []any{
 	(AvailabilityType)(0),                  // 0: ocppapi.ocpp16.command.v1.AvailabilityType
 	(AvailabilityStatus)(0),                // 1: ocppapi.ocpp16.command.v1.AvailabilityStatus
@@ -1745,65 +3121,114 @@ var file_ocppapi_ocpp16_command_v1_command_proto_goTypes = []any{
 	(ResetType)(0),                         // 5: ocppapi.ocpp16.command.v1.ResetType
 	(ResetStatus)(0),                       // 6: ocppapi.ocpp16.command.v1.ResetStatus
 	(UnlockStatus)(0),                      // 7: ocppapi.ocpp16.command.v1.UnlockStatus
-	(*CallError)(nil),                      // 8: ocppapi.ocpp16.command.v1.CallError
-	(*ChangeAvailabilityRequest)(nil),      // 9: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	(*ChangeAvailabilityResponse)(nil),     // 10: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	(*ChangeConfigurationRequest)(nil),     // 11: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	(*ChangeConfigurationResponse)(nil),    // 12: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	(*ClearCacheRequest)(nil),              // 13: ocppapi.ocpp16.command.v1.ClearCacheRequest
-	(*ClearCacheResponse)(nil),             // 14: ocppapi.ocpp16.command.v1.ClearCacheResponse
-	(*DataTransferRequest)(nil),            // 15: ocppapi.ocpp16.command.v1.DataTransferRequest
-	(*DataTransferResponse)(nil),           // 16: ocppapi.ocpp16.command.v1.DataTransferResponse
-	(*GetConfigurationRequest)(nil),        // 17: ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	(*KeyValue)(nil),                       // 18: ocppapi.ocpp16.command.v1.KeyValue
-	(*GetConfigurationResponse)(nil),       // 19: ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	(*RemoteStartTransactionRequest)(nil),  // 20: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	(*RemoteStartTransactionResponse)(nil), // 21: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	(*RemoteStopTransactionRequest)(nil),   // 22: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	(*RemoteStopTransactionResponse)(nil),  // 23: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	(*ResetRequest)(nil),                   // 24: ocppapi.ocpp16.command.v1.ResetRequest
-	(*ResetResponse)(nil),                  // 25: ocppapi.ocpp16.command.v1.ResetResponse
-	(*UnlockConnectorRequest)(nil),         // 26: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	(*UnlockConnectorResponse)(nil),        // 27: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	(types.DataTransferStatus)(0),          // 28: ocppapi.ocpp16.types.v1.DataTransferStatus
-	(*types.ChargingProfile)(nil),          // 29: ocppapi.ocpp16.types.v1.ChargingProfile
+	(CancelReservationStatus)(0),           // 8: ocppapi.ocpp16.command.v1.CancelReservationStatus
+	(ReservationStatus)(0),                 // 9: ocppapi.ocpp16.command.v1.ReservationStatus
+	(UpdateType)(0),                        // 10: ocppapi.ocpp16.command.v1.UpdateType
+	(UpdateStatus)(0),                      // 11: ocppapi.ocpp16.command.v1.UpdateStatus
+	(MessageTrigger)(0),                    // 12: ocppapi.ocpp16.command.v1.MessageTrigger
+	(TriggerMessageStatus)(0),              // 13: ocppapi.ocpp16.command.v1.TriggerMessageStatus
+	(*CallError)(nil),                      // 14: ocppapi.ocpp16.command.v1.CallError
+	(*ChangeAvailabilityRequest)(nil),      // 15: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	(*ChangeAvailabilityResponse)(nil),     // 16: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	(*ChangeConfigurationRequest)(nil),     // 17: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	(*ChangeConfigurationResponse)(nil),    // 18: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	(*ClearCacheRequest)(nil),              // 19: ocppapi.ocpp16.command.v1.ClearCacheRequest
+	(*ClearCacheResponse)(nil),             // 20: ocppapi.ocpp16.command.v1.ClearCacheResponse
+	(*DataTransferRequest)(nil),            // 21: ocppapi.ocpp16.command.v1.DataTransferRequest
+	(*DataTransferResponse)(nil),           // 22: ocppapi.ocpp16.command.v1.DataTransferResponse
+	(*GetConfigurationRequest)(nil),        // 23: ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	(*KeyValue)(nil),                       // 24: ocppapi.ocpp16.command.v1.KeyValue
+	(*GetConfigurationResponse)(nil),       // 25: ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	(*RemoteStartTransactionRequest)(nil),  // 26: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	(*RemoteStartTransactionResponse)(nil), // 27: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	(*RemoteStopTransactionRequest)(nil),   // 28: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	(*RemoteStopTransactionResponse)(nil),  // 29: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	(*ResetRequest)(nil),                   // 30: ocppapi.ocpp16.command.v1.ResetRequest
+	(*ResetResponse)(nil),                  // 31: ocppapi.ocpp16.command.v1.ResetResponse
+	(*UnlockConnectorRequest)(nil),         // 32: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	(*UnlockConnectorResponse)(nil),        // 33: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	(*CancelReservationRequest)(nil),       // 34: ocppapi.ocpp16.command.v1.CancelReservationRequest
+	(*CancelReservationResponse)(nil),      // 35: ocppapi.ocpp16.command.v1.CancelReservationResponse
+	(*GetDiagnosticsRequest)(nil),          // 36: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	(*GetDiagnosticsResponse)(nil),         // 37: ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	(*GetLocalListVersionRequest)(nil),     // 38: ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	(*GetLocalListVersionResponse)(nil),    // 39: ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	(*ReserveNowRequest)(nil),              // 40: ocppapi.ocpp16.command.v1.ReserveNowRequest
+	(*ReserveNowResponse)(nil),             // 41: ocppapi.ocpp16.command.v1.ReserveNowResponse
+	(*AuthorizationData)(nil),              // 42: ocppapi.ocpp16.command.v1.AuthorizationData
+	(*SendLocalListRequest)(nil),           // 43: ocppapi.ocpp16.command.v1.SendLocalListRequest
+	(*SendLocalListResponse)(nil),          // 44: ocppapi.ocpp16.command.v1.SendLocalListResponse
+	(*TriggerMessageRequest)(nil),          // 45: ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	(*TriggerMessageResponse)(nil),         // 46: ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	(*UpdateFirmwareRequest)(nil),          // 47: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	(*UpdateFirmwareResponse)(nil),         // 48: ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	(types.DataTransferStatus)(0),          // 49: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(*types.ChargingProfile)(nil),          // 50: ocppapi.ocpp16.types.v1.ChargingProfile
+	(*timestamppb.Timestamp)(nil),          // 51: google.protobuf.Timestamp
+	(*types.IdTagInfo)(nil),                // 52: ocppapi.ocpp16.types.v1.IdTagInfo
 }
 var file_ocppapi_ocpp16_command_v1_command_proto_depIdxs = []int32{
 	0,  // 0: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest.type:type_name -> ocppapi.ocpp16.command.v1.AvailabilityType
 	1,  // 1: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse.status:type_name -> ocppapi.ocpp16.command.v1.AvailabilityStatus
 	2,  // 2: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse.status:type_name -> ocppapi.ocpp16.command.v1.ConfigurationStatus
 	3,  // 3: ocppapi.ocpp16.command.v1.ClearCacheResponse.status:type_name -> ocppapi.ocpp16.command.v1.ClearCacheStatus
-	28, // 4: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
-	18, // 5: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
-	29, // 6: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
+	49, // 4: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
+	24, // 5: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
+	50, // 6: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
 	4,  // 7: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
 	4,  // 8: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
 	5,  // 9: ocppapi.ocpp16.command.v1.ResetRequest.type:type_name -> ocppapi.ocpp16.command.v1.ResetType
 	6,  // 10: ocppapi.ocpp16.command.v1.ResetResponse.status:type_name -> ocppapi.ocpp16.command.v1.ResetStatus
 	7,  // 11: ocppapi.ocpp16.command.v1.UnlockConnectorResponse.status:type_name -> ocppapi.ocpp16.command.v1.UnlockStatus
-	9,  // 12: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	11, // 13: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	13, // 14: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
-	15, // 15: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
-	17, // 16: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	20, // 17: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	22, // 18: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	24, // 19: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
-	26, // 20: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	10, // 21: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	12, // 22: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	14, // 23: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
-	16, // 24: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
-	19, // 25: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	21, // 26: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	23, // 27: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	25, // 28: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
-	27, // 29: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	21, // [21:30] is the sub-list for method output_type
-	12, // [12:21] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	8,  // 12: ocppapi.ocpp16.command.v1.CancelReservationResponse.status:type_name -> ocppapi.ocpp16.command.v1.CancelReservationStatus
+	51, // 13: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.start_time:type_name -> google.protobuf.Timestamp
+	51, // 14: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.stop_time:type_name -> google.protobuf.Timestamp
+	51, // 15: ocppapi.ocpp16.command.v1.ReserveNowRequest.expiry_date:type_name -> google.protobuf.Timestamp
+	9,  // 16: ocppapi.ocpp16.command.v1.ReserveNowResponse.status:type_name -> ocppapi.ocpp16.command.v1.ReservationStatus
+	52, // 17: ocppapi.ocpp16.command.v1.AuthorizationData.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	42, // 18: ocppapi.ocpp16.command.v1.SendLocalListRequest.local_authorization_list:type_name -> ocppapi.ocpp16.command.v1.AuthorizationData
+	10, // 19: ocppapi.ocpp16.command.v1.SendLocalListRequest.update_type:type_name -> ocppapi.ocpp16.command.v1.UpdateType
+	11, // 20: ocppapi.ocpp16.command.v1.SendLocalListResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateStatus
+	12, // 21: ocppapi.ocpp16.command.v1.TriggerMessageRequest.requested_message:type_name -> ocppapi.ocpp16.command.v1.MessageTrigger
+	13, // 22: ocppapi.ocpp16.command.v1.TriggerMessageResponse.status:type_name -> ocppapi.ocpp16.command.v1.TriggerMessageStatus
+	51, // 23: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest.retrieve_date:type_name -> google.protobuf.Timestamp
+	34, // 24: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:input_type -> ocppapi.ocpp16.command.v1.CancelReservationRequest
+	15, // 25: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	17, // 26: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	19, // 27: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
+	21, // 28: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
+	23, // 29: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	36, // 30: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:input_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	38, // 31: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:input_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	26, // 32: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	28, // 33: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	40, // 34: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:input_type -> ocppapi.ocpp16.command.v1.ReserveNowRequest
+	30, // 35: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
+	43, // 36: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:input_type -> ocppapi.ocpp16.command.v1.SendLocalListRequest
+	45, // 37: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:input_type -> ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	32, // 38: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	47, // 39: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	35, // 40: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:output_type -> ocppapi.ocpp16.command.v1.CancelReservationResponse
+	16, // 41: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	18, // 42: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	20, // 43: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
+	22, // 44: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
+	25, // 45: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	37, // 46: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:output_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	39, // 47: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:output_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	27, // 48: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	29, // 49: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	41, // 50: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:output_type -> ocppapi.ocpp16.command.v1.ReserveNowResponse
+	31, // 51: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
+	44, // 52: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:output_type -> ocppapi.ocpp16.command.v1.SendLocalListResponse
+	46, // 53: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:output_type -> ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	33, // 54: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	48, // 55: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	40, // [40:56] is the sub-list for method output_type
+	24, // [24:40] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp16_command_v1_command_proto_init() }
@@ -1815,13 +3240,18 @@ func file_ocppapi_ocpp16_command_v1_command_proto_init() {
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc), len(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc)),
-			NumEnums:      8,
-			NumMessages:   20,
+			NumEnums:      14,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -19,15 +19,22 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	CommandService_CancelReservation_FullMethodName      = "/ocppapi.ocpp16.command.v1.CommandService/CancelReservation"
 	CommandService_ChangeAvailability_FullMethodName     = "/ocppapi.ocpp16.command.v1.CommandService/ChangeAvailability"
 	CommandService_ChangeConfiguration_FullMethodName    = "/ocppapi.ocpp16.command.v1.CommandService/ChangeConfiguration"
 	CommandService_ClearCache_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
 	CommandService_DataTransfer_FullMethodName           = "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
 	CommandService_GetConfiguration_FullMethodName       = "/ocppapi.ocpp16.command.v1.CommandService/GetConfiguration"
+	CommandService_GetDiagnostics_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/GetDiagnostics"
+	CommandService_GetLocalListVersion_FullMethodName    = "/ocppapi.ocpp16.command.v1.CommandService/GetLocalListVersion"
 	CommandService_RemoteStartTransaction_FullMethodName = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStartTransaction"
 	CommandService_RemoteStopTransaction_FullMethodName  = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStopTransaction"
+	CommandService_ReserveNow_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/ReserveNow"
 	CommandService_Reset_FullMethodName                  = "/ocppapi.ocpp16.command.v1.CommandService/Reset"
+	CommandService_SendLocalList_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
+	CommandService_TriggerMessage_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
 	CommandService_UnlockConnector_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
+	CommandService_UpdateFirmware_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
 )
 
 // CommandServiceClient is the client API for CommandService service.
@@ -38,8 +45,8 @@ const (
 // an operation that the Central System initiates (OCPP 1.6, chapter 5) to a
 // Charge Point, and gets the Charge Point's answer back.
 //
-// There is one RPC per operation of the Core profile, named as the spec
-// names the operation. Each request carries the station id and the fields of
+// There is one RPC per operation, named as the spec names the operation. The
+// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
 // the operation's .req message. Each response carries the fields of the
 // .conf message that the Charge Point sent.
 //
@@ -58,6 +65,9 @@ const (
 //     section 4.2.3). The status carries a CallError detail with the error
 //     code, description and details. Proposal.
 type CommandServiceClient interface {
+	// CancelReservation asks the Charge Point to cancel a reservation (OCPP
+	// 1.6, section 5.1).
+	CancelReservation(ctx context.Context, in *CancelReservationRequest, opts ...grpc.CallOption) (*CancelReservationResponse, error)
 	// ChangeAvailability asks the Charge Point to change the availability of
 	// a connector or of the whole Charge Point (OCPP 1.6, section 5.2).
 	ChangeAvailability(ctx context.Context, in *ChangeAvailabilityRequest, opts ...grpc.CallOption) (*ChangeAvailabilityResponse, error)
@@ -74,17 +84,38 @@ type CommandServiceClient interface {
 	// GetConfiguration asks the Charge Point for the values of configuration
 	// keys (OCPP 1.6, section 5.8).
 	GetConfiguration(ctx context.Context, in *GetConfigurationRequest, opts ...grpc.CallOption) (*GetConfigurationResponse, error)
+	// GetDiagnostics asks the Charge Point to upload its diagnostics to a
+	// location (OCPP 1.6, section 5.9). The Charge Point reports the upload
+	// with DiagnosticsStatusNotification, which the Events API carries.
+	GetDiagnostics(ctx context.Context, in *GetDiagnosticsRequest, opts ...grpc.CallOption) (*GetDiagnosticsResponse, error)
+	// GetLocalListVersion asks the Charge Point for the version of its Local
+	// Authorization List (OCPP 1.6, section 5.10).
+	GetLocalListVersion(ctx context.Context, in *GetLocalListVersionRequest, opts ...grpc.CallOption) (*GetLocalListVersionResponse, error)
 	// RemoteStartTransaction asks the Charge Point to start a transaction
 	// (OCPP 1.6, section 5.11).
 	RemoteStartTransaction(ctx context.Context, in *RemoteStartTransactionRequest, opts ...grpc.CallOption) (*RemoteStartTransactionResponse, error)
 	// RemoteStopTransaction asks the Charge Point to stop a transaction (OCPP
 	// 1.6, section 5.12).
 	RemoteStopTransaction(ctx context.Context, in *RemoteStopTransactionRequest, opts ...grpc.CallOption) (*RemoteStopTransactionResponse, error)
+	// ReserveNow asks the Charge Point to reserve a connector for an idTag
+	// (OCPP 1.6, section 5.13).
+	ReserveNow(ctx context.Context, in *ReserveNowRequest, opts ...grpc.CallOption) (*ReserveNowResponse, error)
 	// Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).
 	Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*ResetResponse, error)
+	// SendLocalList sends a Local Authorization List, or changes to it, to the
+	// Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
+	// Differential update fails, the CSMS sends the Full list.
+	SendLocalList(ctx context.Context, in *SendLocalListRequest, opts ...grpc.CallOption) (*SendLocalListResponse, error)
+	// TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
+	// section 5.17).
+	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6,
 	// section 5.18).
 	UnlockConnector(ctx context.Context, in *UnlockConnectorRequest, opts ...grpc.CallOption) (*UnlockConnectorResponse, error)
+	// UpdateFirmware asks the Charge Point to install new firmware (OCPP 1.6,
+	// section 5.19). The Charge Point reports its progress with
+	// FirmwareStatusNotification, which the Events API carries.
+	UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error)
 }
 
 type commandServiceClient struct {
@@ -93,6 +124,16 @@ type commandServiceClient struct {
 
 func NewCommandServiceClient(cc grpc.ClientConnInterface) CommandServiceClient {
 	return &commandServiceClient{cc}
+}
+
+func (c *commandServiceClient) CancelReservation(ctx context.Context, in *CancelReservationRequest, opts ...grpc.CallOption) (*CancelReservationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelReservationResponse)
+	err := c.cc.Invoke(ctx, CommandService_CancelReservation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *commandServiceClient) ChangeAvailability(ctx context.Context, in *ChangeAvailabilityRequest, opts ...grpc.CallOption) (*ChangeAvailabilityResponse, error) {
@@ -145,6 +186,26 @@ func (c *commandServiceClient) GetConfiguration(ctx context.Context, in *GetConf
 	return out, nil
 }
 
+func (c *commandServiceClient) GetDiagnostics(ctx context.Context, in *GetDiagnosticsRequest, opts ...grpc.CallOption) (*GetDiagnosticsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDiagnosticsResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetDiagnostics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetLocalListVersion(ctx context.Context, in *GetLocalListVersionRequest, opts ...grpc.CallOption) (*GetLocalListVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetLocalListVersionResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetLocalListVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) RemoteStartTransaction(ctx context.Context, in *RemoteStartTransactionRequest, opts ...grpc.CallOption) (*RemoteStartTransactionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RemoteStartTransactionResponse)
@@ -165,10 +226,40 @@ func (c *commandServiceClient) RemoteStopTransaction(ctx context.Context, in *Re
 	return out, nil
 }
 
+func (c *commandServiceClient) ReserveNow(ctx context.Context, in *ReserveNowRequest, opts ...grpc.CallOption) (*ReserveNowResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReserveNowResponse)
+	err := c.cc.Invoke(ctx, CommandService_ReserveNow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*ResetResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResetResponse)
 	err := c.cc.Invoke(ctx, CommandService_Reset_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SendLocalList(ctx context.Context, in *SendLocalListRequest, opts ...grpc.CallOption) (*SendLocalListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SendLocalListResponse)
+	err := c.cc.Invoke(ctx, CommandService_SendLocalList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TriggerMessageResponse)
+	err := c.cc.Invoke(ctx, CommandService_TriggerMessage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -185,6 +276,16 @@ func (c *commandServiceClient) UnlockConnector(ctx context.Context, in *UnlockCo
 	return out, nil
 }
 
+func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateFirmwareResponse)
+	err := c.cc.Invoke(ctx, CommandService_UpdateFirmware_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommandServiceServer is the server API for CommandService service.
 // All implementations must embed UnimplementedCommandServiceServer
 // for forward compatibility.
@@ -193,8 +294,8 @@ func (c *commandServiceClient) UnlockConnector(ctx context.Context, in *UnlockCo
 // an operation that the Central System initiates (OCPP 1.6, chapter 5) to a
 // Charge Point, and gets the Charge Point's answer back.
 //
-// There is one RPC per operation of the Core profile, named as the spec
-// names the operation. Each request carries the station id and the fields of
+// There is one RPC per operation, named as the spec names the operation. The
+// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
 // the operation's .req message. Each response carries the fields of the
 // .conf message that the Charge Point sent.
 //
@@ -213,6 +314,9 @@ func (c *commandServiceClient) UnlockConnector(ctx context.Context, in *UnlockCo
 //     section 4.2.3). The status carries a CallError detail with the error
 //     code, description and details. Proposal.
 type CommandServiceServer interface {
+	// CancelReservation asks the Charge Point to cancel a reservation (OCPP
+	// 1.6, section 5.1).
+	CancelReservation(context.Context, *CancelReservationRequest) (*CancelReservationResponse, error)
 	// ChangeAvailability asks the Charge Point to change the availability of
 	// a connector or of the whole Charge Point (OCPP 1.6, section 5.2).
 	ChangeAvailability(context.Context, *ChangeAvailabilityRequest) (*ChangeAvailabilityResponse, error)
@@ -229,17 +333,38 @@ type CommandServiceServer interface {
 	// GetConfiguration asks the Charge Point for the values of configuration
 	// keys (OCPP 1.6, section 5.8).
 	GetConfiguration(context.Context, *GetConfigurationRequest) (*GetConfigurationResponse, error)
+	// GetDiagnostics asks the Charge Point to upload its diagnostics to a
+	// location (OCPP 1.6, section 5.9). The Charge Point reports the upload
+	// with DiagnosticsStatusNotification, which the Events API carries.
+	GetDiagnostics(context.Context, *GetDiagnosticsRequest) (*GetDiagnosticsResponse, error)
+	// GetLocalListVersion asks the Charge Point for the version of its Local
+	// Authorization List (OCPP 1.6, section 5.10).
+	GetLocalListVersion(context.Context, *GetLocalListVersionRequest) (*GetLocalListVersionResponse, error)
 	// RemoteStartTransaction asks the Charge Point to start a transaction
 	// (OCPP 1.6, section 5.11).
 	RemoteStartTransaction(context.Context, *RemoteStartTransactionRequest) (*RemoteStartTransactionResponse, error)
 	// RemoteStopTransaction asks the Charge Point to stop a transaction (OCPP
 	// 1.6, section 5.12).
 	RemoteStopTransaction(context.Context, *RemoteStopTransactionRequest) (*RemoteStopTransactionResponse, error)
+	// ReserveNow asks the Charge Point to reserve a connector for an idTag
+	// (OCPP 1.6, section 5.13).
+	ReserveNow(context.Context, *ReserveNowRequest) (*ReserveNowResponse, error)
 	// Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).
 	Reset(context.Context, *ResetRequest) (*ResetResponse, error)
+	// SendLocalList sends a Local Authorization List, or changes to it, to the
+	// Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
+	// Differential update fails, the CSMS sends the Full list.
+	SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error)
+	// TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
+	// section 5.17).
+	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6,
 	// section 5.18).
 	UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error)
+	// UpdateFirmware asks the Charge Point to install new firmware (OCPP 1.6,
+	// section 5.19). The Charge Point reports its progress with
+	// FirmwareStatusNotification, which the Events API carries.
+	UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error)
 	mustEmbedUnimplementedCommandServiceServer()
 }
 
@@ -250,6 +375,9 @@ type CommandServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCommandServiceServer struct{}
 
+func (UnimplementedCommandServiceServer) CancelReservation(context.Context, *CancelReservationRequest) (*CancelReservationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelReservation not implemented")
+}
 func (UnimplementedCommandServiceServer) ChangeAvailability(context.Context, *ChangeAvailabilityRequest) (*ChangeAvailabilityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ChangeAvailability not implemented")
 }
@@ -265,17 +393,35 @@ func (UnimplementedCommandServiceServer) DataTransfer(context.Context, *DataTran
 func (UnimplementedCommandServiceServer) GetConfiguration(context.Context, *GetConfigurationRequest) (*GetConfigurationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConfiguration not implemented")
 }
+func (UnimplementedCommandServiceServer) GetDiagnostics(context.Context, *GetDiagnosticsRequest) (*GetDiagnosticsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDiagnostics not implemented")
+}
+func (UnimplementedCommandServiceServer) GetLocalListVersion(context.Context, *GetLocalListVersionRequest) (*GetLocalListVersionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLocalListVersion not implemented")
+}
 func (UnimplementedCommandServiceServer) RemoteStartTransaction(context.Context, *RemoteStartTransactionRequest) (*RemoteStartTransactionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoteStartTransaction not implemented")
 }
 func (UnimplementedCommandServiceServer) RemoteStopTransaction(context.Context, *RemoteStopTransactionRequest) (*RemoteStopTransactionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoteStopTransaction not implemented")
 }
+func (UnimplementedCommandServiceServer) ReserveNow(context.Context, *ReserveNowRequest) (*ReserveNowResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReserveNow not implemented")
+}
 func (UnimplementedCommandServiceServer) Reset(context.Context, *ResetRequest) (*ResetResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Reset not implemented")
 }
+func (UnimplementedCommandServiceServer) SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendLocalList not implemented")
+}
+func (UnimplementedCommandServiceServer) TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method TriggerMessage not implemented")
+}
 func (UnimplementedCommandServiceServer) UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UnlockConnector not implemented")
+}
+func (UnimplementedCommandServiceServer) UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateFirmware not implemented")
 }
 func (UnimplementedCommandServiceServer) mustEmbedUnimplementedCommandServiceServer() {}
 func (UnimplementedCommandServiceServer) testEmbeddedByValue()                        {}
@@ -296,6 +442,24 @@ func RegisterCommandServiceServer(s grpc.ServiceRegistrar, srv CommandServiceSer
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&CommandService_ServiceDesc, srv)
+}
+
+func _CommandService_CancelReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelReservationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).CancelReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_CancelReservation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).CancelReservation(ctx, req.(*CancelReservationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _CommandService_ChangeAvailability_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -388,6 +552,42 @@ func _CommandService_GetConfiguration_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_GetDiagnostics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDiagnosticsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetDiagnostics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetDiagnostics_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetDiagnostics(ctx, req.(*GetDiagnosticsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetLocalListVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetLocalListVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetLocalListVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetLocalListVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetLocalListVersion(ctx, req.(*GetLocalListVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_RemoteStartTransaction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RemoteStartTransactionRequest)
 	if err := dec(in); err != nil {
@@ -424,6 +624,24 @@ func _CommandService_RemoteStopTransaction_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_ReserveNow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveNowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ReserveNow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ReserveNow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ReserveNow(ctx, req.(*ReserveNowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_Reset_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResetRequest)
 	if err := dec(in); err != nil {
@@ -438,6 +656,42 @@ func _CommandService_Reset_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).Reset(ctx, req.(*ResetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SendLocalList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendLocalListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SendLocalList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SendLocalList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SendLocalList(ctx, req.(*SendLocalListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_TriggerMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TriggerMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).TriggerMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_TriggerMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).TriggerMessage(ctx, req.(*TriggerMessageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -460,6 +714,24 @@ func _CommandService_UnlockConnector_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_UpdateFirmware_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateFirmwareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).UpdateFirmware(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_UpdateFirmware_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).UpdateFirmware(ctx, req.(*UpdateFirmwareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommandService_ServiceDesc is the grpc.ServiceDesc for CommandService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -467,6 +739,10 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "ocppapi.ocpp16.command.v1.CommandService",
 	HandlerType: (*CommandServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CancelReservation",
+			Handler:    _CommandService_CancelReservation_Handler,
+		},
 		{
 			MethodName: "ChangeAvailability",
 			Handler:    _CommandService_ChangeAvailability_Handler,
@@ -488,6 +764,14 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_GetConfiguration_Handler,
 		},
 		{
+			MethodName: "GetDiagnostics",
+			Handler:    _CommandService_GetDiagnostics_Handler,
+		},
+		{
+			MethodName: "GetLocalListVersion",
+			Handler:    _CommandService_GetLocalListVersion_Handler,
+		},
+		{
 			MethodName: "RemoteStartTransaction",
 			Handler:    _CommandService_RemoteStartTransaction_Handler,
 		},
@@ -496,12 +780,28 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_RemoteStopTransaction_Handler,
 		},
 		{
+			MethodName: "ReserveNow",
+			Handler:    _CommandService_ReserveNow_Handler,
+		},
+		{
 			MethodName: "Reset",
 			Handler:    _CommandService_Reset_Handler,
 		},
 		{
+			MethodName: "SendLocalList",
+			Handler:    _CommandService_SendLocalList_Handler,
+		},
+		{
+			MethodName: "TriggerMessage",
+			Handler:    _CommandService_TriggerMessage_Handler,
+		},
+		{
 			MethodName: "UnlockConnector",
 			Handler:    _CommandService_UnlockConnector_Handler,
+		},
+		{
+			MethodName: "UpdateFirmware",
+			Handler:    _CommandService_UpdateFirmware_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

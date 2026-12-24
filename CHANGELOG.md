@@ -10,6 +10,12 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- Command API of OCPP 1.6: add CancelReservation, GetDiagnostics,
+  GetLocalListVersion, ReserveNow, SendLocalList, TriggerMessage and
+  UpdateFirmware, with their types. The service now has every operation of
+  chapter 5 but the three of Smart Charging.
+- Events API of OCPP 1.6: add the events DiagnosticsStatusNotification and
+  FirmwareStatusNotification.
 - Add the OCPP 1.6 Command, Events and Decider APIs, with the data types they
   share:
   - `ocpp16/command` (proto `ocppapi.ocpp16.command.v1`): `CommandService`,
