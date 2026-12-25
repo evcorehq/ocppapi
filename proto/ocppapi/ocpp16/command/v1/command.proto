@@ -167,7 +167,7 @@ enum AvailabilityStatus {
 // ChangeAvailabilityRequest is ChangeAvailability.req (OCPP 1.6, section
 // 6.7).
 message ChangeAvailabilityRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The id of the connector. 0 means the Charge Point and all
@@ -204,7 +204,7 @@ enum ConfigurationStatus {
 // ChangeConfigurationRequest is ChangeConfiguration.req (OCPP 1.6, section
 // 6.9).
 message ChangeConfigurationRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The name of the configuration setting to change (CiString50).
@@ -234,7 +234,7 @@ enum ClearCacheStatus {
 // ClearCacheRequest is ClearCache.req (OCPP 1.6, section 6.11). The .req has
 // no fields.
 message ClearCacheRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 }
 
@@ -247,7 +247,7 @@ message ClearCacheResponse {
 // DataTransferRequest is DataTransfer.req sent by the Central System (OCPP
 // 1.6, section 6.15).
 message DataTransferRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. Identifies the vendor-specific implementation (CiString255).
@@ -273,7 +273,7 @@ message DataTransferResponse {
 
 // GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
 message GetConfigurationRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Optional. The keys to get (each a CiString50). Empty asks for every key.
@@ -318,7 +318,7 @@ enum RemoteStartStopStatus {
 // RemoteStartTransactionRequest is RemoteStartTransaction.req (OCPP 1.6,
 // section 6.33).
 message RemoteStartTransactionRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Optional. Number of the connector on which to start the transaction.
@@ -344,7 +344,7 @@ message RemoteStartTransactionResponse {
 // RemoteStopTransactionRequest is RemoteStopTransaction.req (OCPP 1.6,
 // section 6.35).
 message RemoteStopTransactionRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The identifier of the transaction to stop.
@@ -381,7 +381,7 @@ enum ResetStatus {
 
 // ResetRequest is Reset.req (OCPP 1.6, section 6.39).
 message ResetRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The type of reset.
@@ -409,7 +409,7 @@ enum UnlockStatus {
 
 // UnlockConnectorRequest is UnlockConnector.req (OCPP 1.6, section 6.53).
 message UnlockConnectorRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The connector to unlock. Greater than 0.
@@ -436,7 +436,7 @@ enum CancelReservationStatus {
 
 // CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5).
 message CancelReservationRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. Id of the reservation to cancel.
@@ -452,7 +452,7 @@ message CancelReservationResponse {
 
 // GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
 message GetDiagnosticsRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The location (directory) where the diagnostics file shall be
@@ -485,7 +485,7 @@ message GetDiagnosticsResponse {
 // GetLocalListVersionRequest is GetLocalListVersion.req (OCPP 1.6, section
 // 6.27). The .req has no fields.
 message GetLocalListVersionRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 }
 
@@ -521,7 +521,7 @@ enum ReservationStatus {
 
 // ReserveNowRequest is ReserveNow.req (OCPP 1.6, section 6.37).
 message ReserveNowRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The id of the connector to be reserved. 0 means that the
@@ -590,7 +590,7 @@ message AuthorizationData {
 
 // SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41).
 message SendLocalListRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The version of the list after the update. Not 0 or -1 (errata
@@ -646,7 +646,7 @@ enum TriggerMessageStatus {
 
 // TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51).
 message TriggerMessageRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The message that the Charge Point should send.
@@ -664,7 +664,7 @@ message TriggerMessageResponse {
 
 // UpdateFirmwareRequest is UpdateFirmware.req (OCPP 1.6, section 6.55).
 message UpdateFirmwareRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. The location from which to retrieve the firmware (anyURI).
@@ -752,7 +752,7 @@ enum DeleteCertificateStatusEnumType {
 // DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security
 // Whitepaper, section 5.3).
 message DeleteCertificateRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. Indicates the certificate of which deletion is requested.
@@ -781,7 +781,7 @@ enum GetInstalledCertificateStatusEnumType {
 // GetInstalledCertificateIdsRequest is GetInstalledCertificateIds.req (OCPP
 // 1.6 Security Whitepaper, section 5.7).
 message GetInstalledCertificateIdsRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. Indicates the type of certificates requested.
@@ -844,7 +844,7 @@ enum LogStatusEnumType {
 
 // GetLogRequest is GetLog.req (OCPP 1.6 Security Whitepaper, section 5.9).
 message GetLogRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. This contains the type of log file that the Charge Point
@@ -899,7 +899,7 @@ enum CertificateStatusEnumType {
 // InstallCertificateRequest is InstallCertificate.req (OCPP 1.6 Security
 // Whitepaper, section 5.11).
 message InstallCertificateRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Required. Indicates the certificate type that is sent.
@@ -959,7 +959,7 @@ enum UpdateFirmwareStatusEnumType {
 // SignedUpdateFirmwareRequest is SignedUpdateFirmware.req (OCPP 1.6 Security
 // Whitepaper, section 5.21).
 message SignedUpdateFirmwareRequest {
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
   // Optional. This specifies how many times Charge Point must try to

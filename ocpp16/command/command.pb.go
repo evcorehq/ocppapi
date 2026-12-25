@@ -1383,7 +1383,7 @@ func (x *CallError) GetErrorDetails() string {
 // 6.7).
 type ChangeAvailabilityRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The id of the connector. 0 means the Charge Point and all
 	// connectors.
@@ -1496,7 +1496,7 @@ func (x *ChangeAvailabilityResponse) GetStatus() AvailabilityStatus {
 // 6.9).
 type ChangeConfigurationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The name of the configuration setting to change (CiString50).
 	Key string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
@@ -1608,7 +1608,7 @@ func (x *ChangeConfigurationResponse) GetStatus() ConfigurationStatus {
 // no fields.
 type ClearCacheRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId     string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1701,7 +1701,7 @@ func (x *ClearCacheResponse) GetStatus() ClearCacheStatus {
 // 1.6, section 6.15).
 type DataTransferRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Identifies the vendor-specific implementation (CiString255).
 	VendorId string `protobuf:"bytes,2,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
@@ -1831,7 +1831,7 @@ func (x *DataTransferResponse) GetData() string {
 // GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
 type GetConfigurationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. The keys to get (each a CiString50). Empty asks for every key.
 	Key           []string `protobuf:"bytes,2,rep,name=key,proto3" json:"key,omitempty"`
@@ -2009,7 +2009,7 @@ func (x *GetConfigurationResponse) GetUnknownKey() []string {
 // section 6.33).
 type RemoteStartTransactionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. Number of the connector on which to start the transaction.
 	// Greater than 0.
@@ -2133,7 +2133,7 @@ func (x *RemoteStartTransactionResponse) GetStatus() RemoteStartStopStatus {
 // section 6.35).
 type RemoteStopTransactionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The identifier of the transaction to stop.
 	TransactionId int32 `protobuf:"varint,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
@@ -2235,7 +2235,7 @@ func (x *RemoteStopTransactionResponse) GetStatus() RemoteStartStopStatus {
 // ResetRequest is Reset.req (OCPP 1.6, section 6.39).
 type ResetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The type of reset.
 	Type          ResetType `protobuf:"varint,2,opt,name=type,proto3,enum=ocppapi.ocpp16.command.v1.ResetType" json:"type,omitempty"`
@@ -2336,7 +2336,7 @@ func (x *ResetResponse) GetStatus() ResetStatus {
 // UnlockConnectorRequest is UnlockConnector.req (OCPP 1.6, section 6.53).
 type UnlockConnectorRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The connector to unlock. Greater than 0.
 	ConnectorId   int32 `protobuf:"varint,2,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
@@ -2437,7 +2437,7 @@ func (x *UnlockConnectorResponse) GetStatus() UnlockStatus {
 // CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5).
 type CancelReservationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Id of the reservation to cancel.
 	ReservationId int32 `protobuf:"varint,2,opt,name=reservation_id,json=reservationId,proto3" json:"reservation_id,omitempty"`
@@ -2539,7 +2539,7 @@ func (x *CancelReservationResponse) GetStatus() CancelReservationStatus {
 // GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
 type GetDiagnosticsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The location (directory) where the diagnostics file shall be
 	// uploaded to (anyURI).
@@ -2682,7 +2682,7 @@ func (x *GetDiagnosticsResponse) GetFileName() string {
 // 6.27). The .req has no fields.
 type GetLocalListVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId     string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2777,7 +2777,7 @@ func (x *GetLocalListVersionResponse) GetListVersion() int32 {
 // ReserveNowRequest is ReserveNow.req (OCPP 1.6, section 6.37).
 type ReserveNowRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The id of the connector to be reserved. 0 means that the
 	// reservation is not for a specific connector.
@@ -2975,7 +2975,7 @@ func (x *AuthorizationData) GetIdTagInfo() *types.IdTagInfo {
 // SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41).
 type SendLocalListRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The version of the list after the update. Not 0 or -1 (errata
 	// v4.0, item 3.52).
@@ -3096,7 +3096,7 @@ func (x *SendLocalListResponse) GetStatus() UpdateStatus {
 // TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51).
 type TriggerMessageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The message that the Charge Point should send.
 	RequestedMessage MessageTrigger `protobuf:"varint,2,opt,name=requested_message,json=requestedMessage,proto3,enum=ocppapi.ocpp16.command.v1.MessageTrigger" json:"requested_message,omitempty"`
@@ -3206,7 +3206,7 @@ func (x *TriggerMessageResponse) GetStatus() TriggerMessageStatus {
 // UpdateFirmwareRequest is UpdateFirmware.req (OCPP 1.6, section 6.55).
 type UpdateFirmwareRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The location from which to retrieve the firmware (anyURI).
 	Location string `protobuf:"bytes,2,opt,name=location,proto3" json:"location,omitempty"`
@@ -3412,7 +3412,7 @@ func (x *CertificateHashDataType) GetSerialNumber() string {
 // Whitepaper, section 5.3).
 type DeleteCertificateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Indicates the certificate of which deletion is requested.
 	CertificateHashData *CertificateHashDataType `protobuf:"bytes,2,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
@@ -3515,7 +3515,7 @@ func (x *DeleteCertificateResponse) GetStatus() DeleteCertificateStatusEnumType 
 // 1.6 Security Whitepaper, section 5.7).
 type GetInstalledCertificateIdsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Indicates the type of certificates requested.
 	CertificateType CertificateUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp16.command.v1.CertificateUseEnumType" json:"certificate_type,omitempty"`
@@ -3695,7 +3695,7 @@ func (x *LogParametersType) GetLatestTimestamp() *timestamppb.Timestamp {
 // GetLogRequest is GetLog.req (OCPP 1.6 Security Whitepaper, section 5.9).
 type GetLogRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. This contains the type of log file that the Charge Point
 	// should send.
@@ -3851,7 +3851,7 @@ func (x *GetLogResponse) GetFilename() string {
 // Whitepaper, section 5.11).
 type InstallCertificateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Indicates the certificate type that is sent.
 	CertificateType CertificateUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp16.command.v1.CertificateUseEnumType" json:"certificate_type,omitempty"`
@@ -4047,7 +4047,7 @@ func (x *FirmwareType) GetSignature() string {
 // Whitepaper, section 5.21).
 type SignedUpdateFirmwareRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. This specifies how many times Charge Point must try to
 	// download the firmware before giving up. If this field is not present,

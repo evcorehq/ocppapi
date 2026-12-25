@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocppapi/ocpp16/command"
+	"github.com/evcorehq/ocppapi/ocpp16/data"
 	"github.com/evcorehq/ocppapi/ocpp16/decider"
 	"github.com/evcorehq/ocppapi/ocpp16/events"
 	"github.com/evcorehq/ocppapi/ocpp16/types"
@@ -36,6 +37,7 @@ const (
 	// Names that several operations or enumerations share.
 	stationID        = "stationId"
 	location         = "location"
+	idTag            = "idTag"
 	requestID        = "requestId"
 	retries          = "retries"
 	retryInterval    = "retryInterval"
@@ -135,13 +137,14 @@ func TestEventsService_subscribe(t *testing.T) {
 	}
 }
 
-// Every request of the Command and Decider APIs names the Charge Point in
+// Every request of the Command, Data and Decider APIs names the Charge Point in
 // field 1, station_id (OCPP-J 1.6, section 3.1.1).
 func TestRequests_stationID(t *testing.T) {
 	t.Parallel()
 
 	files := []protoreflect.FileDescriptor{
 		command.File_ocppapi_ocpp16_command_v1_command_proto,
+		data.File_ocppapi_ocpp16_data_v1_data_proto,
 		decider.File_ocppapi_ocpp16_decider_v1_decider_proto,
 	}
 
@@ -171,12 +174,12 @@ func commandFields() []specFields {
 	return []specFields{
 		{
 			new(command.RemoteStartTransactionRequest),
-			[]string{stationID, "connectorId", "idTag", "chargingProfile"},
+			[]string{stationID, "connectorId", idTag, "chargingProfile"},
 		},
 		{
 			new(command.ReserveNowRequest),
 			[]string{
-				stationID, "connectorId", "expiryDate", "idTag",
+				stationID, "connectorId", "expiryDate", idTag,
 				"parentIdTag", "reservationId",
 			},
 		},
@@ -246,6 +249,28 @@ func securityFields() []specFields {
 	}
 }
 
+// dataFields lists messages of package data.
+func dataFields() []specFields {
+	return []specFields{
+		{
+			new(data.BootNotification),
+			[]string{
+				"chargeBoxSerialNumber", "chargePointModel",
+				"chargePointSerialNumber", "chargePointVendor",
+				"firmwareVersion", "iccid", "imsi", "meterSerialNumber",
+				"meterType",
+			},
+		},
+		{
+			new(data.StopTransaction),
+			[]string{
+				idTag, "meterStop", "timestamp", "reason",
+				"transactionData",
+			},
+		},
+	}
+}
+
 // sharedFields lists messages of packages decider and types.
 func sharedFields() []specFields {
 	return []specFields{
@@ -286,7 +311,7 @@ func TestJSONNames_spec(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range slices.Concat(
-		commandFields(), securityFields(), sharedFields(),
+		commandFields(), securityFields(), dataFields(), sharedFields(),
 	) {
 		desc := test.message.ProtoReflect().Descriptor()
 		fields := desc.Fields()

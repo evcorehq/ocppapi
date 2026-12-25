@@ -92,3 +92,10 @@ http:
 
     - selector: ocppapi.ocpp16.events.v1.EventsService.Subscribe
       get: "/v1/ocpp16/events"
+
+    - selector: ocppapi.ocpp16.data.v1.DataService.GetChargePoint
+      get: "/v1/stations/{station_id}/ocpp16"
+    - selector: ocppapi.ocpp16.data.v1.DataService.ListTransactions
+      get: "/v1/stations/{station_id}/ocpp16/transactions"
+    - selector: ocppapi.ocpp16.data.v1.DataService.GetTransaction
+      get: "/v1/stations/{station_id}/ocpp16/transactions/{transaction_id}"

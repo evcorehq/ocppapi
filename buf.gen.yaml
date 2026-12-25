@@ -35,3 +35,9 @@ plugins:
       - grpc_api_configuration=proto/http.yaml
       - allow_merge=true
       - merge_file_name=ocppapi
+  # The tool definitions of package mcp. The plugin is in this module.
+  - local: ["go", "run", "./internal/protoc-gen-mcp"]
+    out: mcp
+    strategy: all
+    exclude_types:
+      - ocppapi.ocpp16.decider.v1.DeciderService

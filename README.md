@@ -9,8 +9,8 @@
 the Go code generated from them.
 
 > **Status:** in development, before v1.0.0. The gateway contract, the
-> Administration API and the OCPP 1.6 Command, Events and Decider APIs are
-> drafted; the other APIs are placeholders. The API can change in any commit.
+> Administration API and the OCPP 1.6 Command, Events, Data and Decider APIs
+> are drafted; the other APIs are placeholders. The API can change in any commit.
 > Other repositories pin this module by commit until v1.0.0.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
@@ -49,11 +49,12 @@ milestones build hold only their package comment today.
 | [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
 | [`admin`](admin) | Administration API | M2 |
 | [`openapi`](openapi) | OpenAPI document of the REST API | M2 |
+| [`mcp`](mcp) | MCP tool definitions of the Administration, Command and Data APIs | M2 |
 | [`ocpp201/...`](ocpp201) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
 | [`ocpp21/...`](ocpp21) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
 
-From M2, the MCP tool definitions of the engine are generated from the same
-protos, so the API and the tools cannot drift apart.
+The REST code, the OpenAPI document and the MCP tool definitions are
+generated from the same protos, so they cannot drift apart from the gRPC API.
 
 ## The gateway contract
 
@@ -111,10 +112,22 @@ in [`proto/http.yaml`](proto/http.yaml):
 | --- | --- |
 | `/v1/stations`, `/v1/stations/{station_id}`, and below it `/security-profile` and `/authorization-key` | Administration |
 | `POST /v1/stations/{station_id}/ocpp16/{operation}`, for example `.../ocpp16/Reset` | OCPP 1.6 Command |
+| `GET /v1/stations/{station_id}/ocpp16`, and below it `/transactions` and `/transactions/{transaction_id}` | OCPP 1.6 Data |
 | `GET /v1/ocpp16/events` | OCPP 1.6 Events, as a stream of JSON objects |
 
 [`openapi/ocppapi.swagger.json`](openapi/ocppapi.swagger.json) describes
 them (OpenAPI 2.0), and package `openapi` gives it to a program.
+
+## MCP tools
+
+An AI agent operates the engine through the
+[Model Context Protocol](https://modelcontextprotocol.io). Package
+[`mcp`](mcp) defines one tool for each operation of the Administration API and
+of the Command and Data APIs, for example `ListStations` and
+`ocpp16_RemoteStartTransaction`. The comments of the protos describe each tool
+and each argument, and the arguments are the JSON form of the request. A tool
+that changes nothing is marked read-only. The engine serves the tools; the
+plugin [`internal/protoc-gen-mcp`](internal/protoc-gen-mcp) generates them.
 
 ## The OCPP 1.6 APIs
 
@@ -126,6 +139,7 @@ REST API reads like the spec.
 | --- | --- | --- |
 | `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts, but Smart Charging, CertificateSigned and ExtendedTriggerMessage: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, TriggerMessage, UnlockConnector, UpdateFirmware, and of the Security Whitepaper DeleteCertificate, GetInstalledCertificateIds, GetLog, InstallCertificate, SignedUpdateFirmware |
 | `ocpp16.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charge Points reported, at least once |
+| `ocpp16.data.v1.DataService` | The engine | GetChargePoint, GetTransaction, ListTransactions: the last boot, the last status and meter value of each connector, and the transactions |
 | `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer: the business answers |
 
 A decimal of the spec is a string, never a float. A dateTime is a
