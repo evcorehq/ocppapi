@@ -29,6 +29,10 @@ with the section names of Conventional Changelog. The project follows
 - Events APIs of OCPP 1.6 and 2.0.1: the event `CallRefused`. It tells the CSMS
   that the engine answered a CALL with a CALLERROR, with the Action, the
   errorCode, the errorDescription and the payload as the station sent it.
+- Gateway contract: `traceparent` in GatewayMessage and CoreMessage, the W3C
+  trace context of the message. One trace can then follow a message through
+  the gateway, the queue and the core. It is optional: without it, or with an
+  invalid value, the receiver starts a new trace.
 - Add the APIs of OCPP 2.1 for the messages that OCPP 2.0.1 uses in Core and
   Advanced Security: `ocpp21/command`, `ocpp21/events`, `ocpp21/data` and
   `ocpp21/decider`, over gRPC, REST and MCP. `ocpp21/messages` and

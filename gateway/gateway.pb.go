@@ -50,7 +50,15 @@ type GatewayMessage struct {
 	// Also empty on the Closed that follows an Accepted with an empty
 	// subprotocol (1002), and on the Closed that follows a Connect that got no
 	// ConnectResult in time (503). After a Refused the gateway sends no Closed.
-	Subprotocol   string `protobuf:"bytes,7,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
+	Subprotocol string `protobuf:"bytes,7,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
+	// The trace context of this message, in the format of the traceparent
+	// header (W3C Trace Context section 3.2), for example
+	// "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01". The core
+	// continues that trace, so one trace shows the message in both programs.
+	// Empty or invalid: the core starts a new trace. It never changes how the
+	// core handles the message. A value that a station sends in a request
+	// header never goes here.
+	Traceparent   string `protobuf:"bytes,8,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -147,6 +155,13 @@ func (x *GatewayMessage) GetSubprotocol() string {
 	return ""
 }
 
+func (x *GatewayMessage) GetTraceparent() string {
+	if x != nil {
+		return x.Traceparent
+	}
+	return ""
+}
+
 type isGatewayMessage_Body interface {
 	isGatewayMessage_Body()
 }
@@ -191,7 +206,10 @@ type CoreMessage struct {
 	Body isCoreMessage_Body `protobuf_oneof:"body"`
 	// The gateway node that must take this message: the gateway_id of the
 	// GatewayMessages of this connection. The queue routes on it.
-	GatewayId     string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
+	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
+	// The trace context of this message, as in GatewayMessage.traceparent. The
+	// gateway continues that trace. Empty or invalid: it starts a new one.
+	Traceparent   string `protobuf:"bytes,7,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -277,6 +295,13 @@ func (x *CoreMessage) GetClose() *Close {
 func (x *CoreMessage) GetGatewayId() string {
 	if x != nil {
 		return x.GatewayId
+	}
+	return ""
+}
+
+func (x *CoreMessage) GetTraceparent() string {
+	if x != nil {
+		return x.Traceparent
 	}
 	return ""
 }
@@ -899,7 +924,7 @@ var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbf\x02\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe1\x02\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -909,8 +934,9 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x06closed\x18\x05 \x01(\v2\x1a.ocppapi.gateway.v1.ClosedH\x00R\x06closed\x12\x1d\n" +
 	"\n" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
-	"\vsubprotocol\x18\a \x01(\tR\vsubprotocolB\x06\n" +
-	"\x04body\"\xa7\x02\n" +
+	"\vsubprotocol\x18\a \x01(\tR\vsubprotocol\x12 \n" +
+	"\vtraceparent\x18\b \x01(\tR\vtraceparentB\x06\n" +
+	"\x04body\"\xc9\x02\n" +
 	"\vCoreMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -919,7 +945,8 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x04send\x18\x04 \x01(\v2\x18.ocppapi.gateway.v1.SendH\x00R\x04send\x121\n" +
 	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05close\x12\x1d\n" +
 	"\n" +
-	"gateway_id\x18\x06 \x01(\tR\tgatewayIdB\x06\n" +
+	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
+	"\vtraceparent\x18\a \x01(\tR\vtraceparentB\x06\n" +
 	"\x04body\"\xb9\x01\n" +
 	"\aConnect\x12!\n" +
 	"\n" +
