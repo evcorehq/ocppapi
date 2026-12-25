@@ -19,11 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DeciderService_Authorize_FullMethodName        = "/ocppapi.ocpp21.decider.v1.DeciderService/Authorize"
-	DeciderService_BootNotification_FullMethodName = "/ocppapi.ocpp21.decider.v1.DeciderService/BootNotification"
-	DeciderService_DataTransfer_FullMethodName     = "/ocppapi.ocpp21.decider.v1.DeciderService/DataTransfer"
-	DeciderService_SignCertificate_FullMethodName  = "/ocppapi.ocpp21.decider.v1.DeciderService/SignCertificate"
-	DeciderService_TransactionEvent_FullMethodName = "/ocppapi.ocpp21.decider.v1.DeciderService/TransactionEvent"
+	DeciderService_Authorize_FullMethodName                 = "/ocppapi.ocpp21.decider.v1.DeciderService/Authorize"
+	DeciderService_BootNotification_FullMethodName          = "/ocppapi.ocpp21.decider.v1.DeciderService/BootNotification"
+	DeciderService_DataTransfer_FullMethodName              = "/ocppapi.ocpp21.decider.v1.DeciderService/DataTransfer"
+	DeciderService_Get15118EVCertificate_FullMethodName     = "/ocppapi.ocpp21.decider.v1.DeciderService/Get15118EVCertificate"
+	DeciderService_GetCertificateStatus_FullMethodName      = "/ocppapi.ocpp21.decider.v1.DeciderService/GetCertificateStatus"
+	DeciderService_NotifyEVChargingNeeds_FullMethodName     = "/ocppapi.ocpp21.decider.v1.DeciderService/NotifyEVChargingNeeds"
+	DeciderService_NotifyEVChargingSchedule_FullMethodName  = "/ocppapi.ocpp21.decider.v1.DeciderService/NotifyEVChargingSchedule"
+	DeciderService_NotifySettlement_FullMethodName          = "/ocppapi.ocpp21.decider.v1.DeciderService/NotifySettlement"
+	DeciderService_OpenPeriodicEventStream_FullMethodName   = "/ocppapi.ocpp21.decider.v1.DeciderService/OpenPeriodicEventStream"
+	DeciderService_PullDynamicScheduleUpdate_FullMethodName = "/ocppapi.ocpp21.decider.v1.DeciderService/PullDynamicScheduleUpdate"
+	DeciderService_SignCertificate_FullMethodName           = "/ocppapi.ocpp21.decider.v1.DeciderService/SignCertificate"
+	DeciderService_TransactionEvent_FullMethodName          = "/ocppapi.ocpp21.decider.v1.DeciderService/TransactionEvent"
+	DeciderService_VatNumberValidation_FullMethodName       = "/ocppapi.ocpp21.decider.v1.DeciderService/VatNumberValidation"
 )
 
 // DeciderServiceClient is the client API for DeciderService service.
@@ -33,8 +41,9 @@ const (
 // DeciderService is the Decider API of OCPP 2.1. The CSMS implements it,
 // and the engine calls it for the business answers of the CSMS: whether a
 // Charging Station is accepted, whether an idToken may charge, what a
-// transaction costs, what to answer to a DataTransfer, and whether a
-// certificate will be signed (ADR 0016 in evcorehq/ocpp).
+// transaction costs, what to answer to a DataTransfer, whether a certificate
+// will be signed, and the answers for payments, charging schedules, ISO 15118
+// certificates and event streams (ADR 0016 in evcorehq/ocpp).
 //
 // Each request carries the station id and the request that the Charging
 // Station sent, already checked against the spec. Each response carries the
@@ -52,7 +61,16 @@ const (
 //     because every field of it is optional.
 //   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
 //     The Charging Station sends a TransactionEvent again (E13).
-//   - DataTransfer: CALLERROR InternalError.
+//   - GetCertificateStatus: status Failed (M06.FR.04).
+//   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
+//     NoChargingProfile when the request has a controlMode, which only
+//     ISO 15118-20 has (K18.FR.04 and K19.FR.04).
+//   - NotifySettlement: an empty NotifySettlementResponse, because every field
+//     of it is optional.
+//   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
+//   - PullDynamicScheduleUpdate: status Rejected.
+//   - DataTransfer, Get15118EVCertificate, NotifyEVChargingSchedule,
+//     VatNumberValidation: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -66,6 +84,28 @@ type DeciderServiceClient interface {
 	// case P02). A CSMS that does not know the vendorId answers status
 	// UnknownVendorId.
 	DataTransfer(ctx context.Context, in *DataTransferRequest, opts ...grpc.CallOption) (*DataTransferResponse, error)
+	// Get15118EVCertificate answers a request of an EV for a contract
+	// certificate (use cases M01 and M02), with the response of the contract
+	// certificate pool.
+	Get15118EVCertificate(ctx context.Context, in *Get15118EVCertificateRequest, opts ...grpc.CallOption) (*Get15118EVCertificateResponse, error)
+	// GetCertificateStatus gives the OCSP status of a certificate (use case M06).
+	GetCertificateStatus(ctx context.Context, in *GetCertificateStatusRequest, opts ...grpc.CallOption) (*GetCertificateStatusResponse, error)
+	// NotifyEVChargingNeeds tells whether the CSMS will send a charging profile
+	// for the needs of the EV (use cases K15 and K17 to K19), and whether it
+	// allows the requested energy transfer (use case Q01). The CSMS sends the
+	// charging profile afterwards, with SetChargingProfile of the Command API.
+	NotifyEVChargingNeeds(ctx context.Context, in *NotifyEVChargingNeedsRequest, opts ...grpc.CallOption) (*NotifyEVChargingNeedsResponse, error)
+	// NotifyEVChargingSchedule tells whether the charging schedule of the EV is
+	// within the limits of the CSMS (K15.FR.11 and K15.FR.12).
+	NotifyEVChargingSchedule(ctx context.Context, in *NotifyEVChargingScheduleRequest, opts ...grpc.CallOption) (*NotifyEVChargingScheduleResponse, error)
+	// NotifySettlement gives the receipt for a settled payment (use case C21).
+	NotifySettlement(ctx context.Context, in *NotifySettlementRequest, opts ...grpc.CallOption) (*NotifySettlementResponse, error)
+	// OpenPeriodicEventStream decides whether the CSMS accepts a periodic event
+	// stream (use case N11). The Events API has the data of the stream.
+	OpenPeriodicEventStream(ctx context.Context, in *OpenPeriodicEventStreamRequest, opts ...grpc.CallOption) (*OpenPeriodicEventStreamResponse, error)
+	// PullDynamicScheduleUpdate gives the current limits of a dynamic charging
+	// profile (use case K28).
+	PullDynamicScheduleUpdate(ctx context.Context, in *PullDynamicScheduleUpdateRequest, opts ...grpc.CallOption) (*PullDynamicScheduleUpdateResponse, error)
 	// SignCertificate takes the Certificate Signing Request of the Charging
 	// Station (use cases A02 and A03). The CSMS answers at once whether it can
 	// process the request, and has a Certificate Authority sign it afterwards
@@ -76,6 +116,8 @@ type DeciderServiceClient interface {
 	// the status of its idToken, and the cost of the transaction. The engine
 	// calls it for every TransactionEventRequest.
 	TransactionEvent(ctx context.Context, in *TransactionEventRequest, opts ...grpc.CallOption) (*TransactionEventResponse, error)
+	// VatNumberValidation validates the VAT number of an EV Driver (C18.FR.09).
+	VatNumberValidation(ctx context.Context, in *VatNumberValidationRequest, opts ...grpc.CallOption) (*VatNumberValidationResponse, error)
 }
 
 type deciderServiceClient struct {
@@ -116,6 +158,76 @@ func (c *deciderServiceClient) DataTransfer(ctx context.Context, in *DataTransfe
 	return out, nil
 }
 
+func (c *deciderServiceClient) Get15118EVCertificate(ctx context.Context, in *Get15118EVCertificateRequest, opts ...grpc.CallOption) (*Get15118EVCertificateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Get15118EVCertificateResponse)
+	err := c.cc.Invoke(ctx, DeciderService_Get15118EVCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) GetCertificateStatus(ctx context.Context, in *GetCertificateStatusRequest, opts ...grpc.CallOption) (*GetCertificateStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCertificateStatusResponse)
+	err := c.cc.Invoke(ctx, DeciderService_GetCertificateStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) NotifyEVChargingNeeds(ctx context.Context, in *NotifyEVChargingNeedsRequest, opts ...grpc.CallOption) (*NotifyEVChargingNeedsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyEVChargingNeedsResponse)
+	err := c.cc.Invoke(ctx, DeciderService_NotifyEVChargingNeeds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) NotifyEVChargingSchedule(ctx context.Context, in *NotifyEVChargingScheduleRequest, opts ...grpc.CallOption) (*NotifyEVChargingScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyEVChargingScheduleResponse)
+	err := c.cc.Invoke(ctx, DeciderService_NotifyEVChargingSchedule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) NotifySettlement(ctx context.Context, in *NotifySettlementRequest, opts ...grpc.CallOption) (*NotifySettlementResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifySettlementResponse)
+	err := c.cc.Invoke(ctx, DeciderService_NotifySettlement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) OpenPeriodicEventStream(ctx context.Context, in *OpenPeriodicEventStreamRequest, opts ...grpc.CallOption) (*OpenPeriodicEventStreamResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpenPeriodicEventStreamResponse)
+	err := c.cc.Invoke(ctx, DeciderService_OpenPeriodicEventStream_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) PullDynamicScheduleUpdate(ctx context.Context, in *PullDynamicScheduleUpdateRequest, opts ...grpc.CallOption) (*PullDynamicScheduleUpdateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PullDynamicScheduleUpdateResponse)
+	err := c.cc.Invoke(ctx, DeciderService_PullDynamicScheduleUpdate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *deciderServiceClient) SignCertificate(ctx context.Context, in *SignCertificateRequest, opts ...grpc.CallOption) (*SignCertificateResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SignCertificateResponse)
@@ -136,6 +248,16 @@ func (c *deciderServiceClient) TransactionEvent(ctx context.Context, in *Transac
 	return out, nil
 }
 
+func (c *deciderServiceClient) VatNumberValidation(ctx context.Context, in *VatNumberValidationRequest, opts ...grpc.CallOption) (*VatNumberValidationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VatNumberValidationResponse)
+	err := c.cc.Invoke(ctx, DeciderService_VatNumberValidation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DeciderServiceServer is the server API for DeciderService service.
 // All implementations must embed UnimplementedDeciderServiceServer
 // for forward compatibility.
@@ -143,8 +265,9 @@ func (c *deciderServiceClient) TransactionEvent(ctx context.Context, in *Transac
 // DeciderService is the Decider API of OCPP 2.1. The CSMS implements it,
 // and the engine calls it for the business answers of the CSMS: whether a
 // Charging Station is accepted, whether an idToken may charge, what a
-// transaction costs, what to answer to a DataTransfer, and whether a
-// certificate will be signed (ADR 0016 in evcorehq/ocpp).
+// transaction costs, what to answer to a DataTransfer, whether a certificate
+// will be signed, and the answers for payments, charging schedules, ISO 15118
+// certificates and event streams (ADR 0016 in evcorehq/ocpp).
 //
 // Each request carries the station id and the request that the Charging
 // Station sent, already checked against the spec. Each response carries the
@@ -162,7 +285,16 @@ func (c *deciderServiceClient) TransactionEvent(ctx context.Context, in *Transac
 //     because every field of it is optional.
 //   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
 //     The Charging Station sends a TransactionEvent again (E13).
-//   - DataTransfer: CALLERROR InternalError.
+//   - GetCertificateStatus: status Failed (M06.FR.04).
+//   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
+//     NoChargingProfile when the request has a controlMode, which only
+//     ISO 15118-20 has (K18.FR.04 and K19.FR.04).
+//   - NotifySettlement: an empty NotifySettlementResponse, because every field
+//     of it is optional.
+//   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
+//   - PullDynamicScheduleUpdate: status Rejected.
+//   - DataTransfer, Get15118EVCertificate, NotifyEVChargingSchedule,
+//     VatNumberValidation: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -176,6 +308,28 @@ type DeciderServiceServer interface {
 	// case P02). A CSMS that does not know the vendorId answers status
 	// UnknownVendorId.
 	DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error)
+	// Get15118EVCertificate answers a request of an EV for a contract
+	// certificate (use cases M01 and M02), with the response of the contract
+	// certificate pool.
+	Get15118EVCertificate(context.Context, *Get15118EVCertificateRequest) (*Get15118EVCertificateResponse, error)
+	// GetCertificateStatus gives the OCSP status of a certificate (use case M06).
+	GetCertificateStatus(context.Context, *GetCertificateStatusRequest) (*GetCertificateStatusResponse, error)
+	// NotifyEVChargingNeeds tells whether the CSMS will send a charging profile
+	// for the needs of the EV (use cases K15 and K17 to K19), and whether it
+	// allows the requested energy transfer (use case Q01). The CSMS sends the
+	// charging profile afterwards, with SetChargingProfile of the Command API.
+	NotifyEVChargingNeeds(context.Context, *NotifyEVChargingNeedsRequest) (*NotifyEVChargingNeedsResponse, error)
+	// NotifyEVChargingSchedule tells whether the charging schedule of the EV is
+	// within the limits of the CSMS (K15.FR.11 and K15.FR.12).
+	NotifyEVChargingSchedule(context.Context, *NotifyEVChargingScheduleRequest) (*NotifyEVChargingScheduleResponse, error)
+	// NotifySettlement gives the receipt for a settled payment (use case C21).
+	NotifySettlement(context.Context, *NotifySettlementRequest) (*NotifySettlementResponse, error)
+	// OpenPeriodicEventStream decides whether the CSMS accepts a periodic event
+	// stream (use case N11). The Events API has the data of the stream.
+	OpenPeriodicEventStream(context.Context, *OpenPeriodicEventStreamRequest) (*OpenPeriodicEventStreamResponse, error)
+	// PullDynamicScheduleUpdate gives the current limits of a dynamic charging
+	// profile (use case K28).
+	PullDynamicScheduleUpdate(context.Context, *PullDynamicScheduleUpdateRequest) (*PullDynamicScheduleUpdateResponse, error)
 	// SignCertificate takes the Certificate Signing Request of the Charging
 	// Station (use cases A02 and A03). The CSMS answers at once whether it can
 	// process the request, and has a Certificate Authority sign it afterwards
@@ -186,6 +340,8 @@ type DeciderServiceServer interface {
 	// the status of its idToken, and the cost of the transaction. The engine
 	// calls it for every TransactionEventRequest.
 	TransactionEvent(context.Context, *TransactionEventRequest) (*TransactionEventResponse, error)
+	// VatNumberValidation validates the VAT number of an EV Driver (C18.FR.09).
+	VatNumberValidation(context.Context, *VatNumberValidationRequest) (*VatNumberValidationResponse, error)
 	mustEmbedUnimplementedDeciderServiceServer()
 }
 
@@ -205,11 +361,35 @@ func (UnimplementedDeciderServiceServer) BootNotification(context.Context, *Boot
 func (UnimplementedDeciderServiceServer) DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DataTransfer not implemented")
 }
+func (UnimplementedDeciderServiceServer) Get15118EVCertificate(context.Context, *Get15118EVCertificateRequest) (*Get15118EVCertificateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Get15118EVCertificate not implemented")
+}
+func (UnimplementedDeciderServiceServer) GetCertificateStatus(context.Context, *GetCertificateStatusRequest) (*GetCertificateStatusResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCertificateStatus not implemented")
+}
+func (UnimplementedDeciderServiceServer) NotifyEVChargingNeeds(context.Context, *NotifyEVChargingNeedsRequest) (*NotifyEVChargingNeedsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NotifyEVChargingNeeds not implemented")
+}
+func (UnimplementedDeciderServiceServer) NotifyEVChargingSchedule(context.Context, *NotifyEVChargingScheduleRequest) (*NotifyEVChargingScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NotifyEVChargingSchedule not implemented")
+}
+func (UnimplementedDeciderServiceServer) NotifySettlement(context.Context, *NotifySettlementRequest) (*NotifySettlementResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NotifySettlement not implemented")
+}
+func (UnimplementedDeciderServiceServer) OpenPeriodicEventStream(context.Context, *OpenPeriodicEventStreamRequest) (*OpenPeriodicEventStreamResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenPeriodicEventStream not implemented")
+}
+func (UnimplementedDeciderServiceServer) PullDynamicScheduleUpdate(context.Context, *PullDynamicScheduleUpdateRequest) (*PullDynamicScheduleUpdateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PullDynamicScheduleUpdate not implemented")
+}
 func (UnimplementedDeciderServiceServer) SignCertificate(context.Context, *SignCertificateRequest) (*SignCertificateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SignCertificate not implemented")
 }
 func (UnimplementedDeciderServiceServer) TransactionEvent(context.Context, *TransactionEventRequest) (*TransactionEventResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method TransactionEvent not implemented")
+}
+func (UnimplementedDeciderServiceServer) VatNumberValidation(context.Context, *VatNumberValidationRequest) (*VatNumberValidationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method VatNumberValidation not implemented")
 }
 func (UnimplementedDeciderServiceServer) mustEmbedUnimplementedDeciderServiceServer() {}
 func (UnimplementedDeciderServiceServer) testEmbeddedByValue()                        {}
@@ -286,6 +466,132 @@ func _DeciderService_DataTransfer_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DeciderService_Get15118EVCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Get15118EVCertificateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).Get15118EVCertificate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_Get15118EVCertificate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).Get15118EVCertificate(ctx, req.(*Get15118EVCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_GetCertificateStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCertificateStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).GetCertificateStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_GetCertificateStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).GetCertificateStatus(ctx, req.(*GetCertificateStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_NotifyEVChargingNeeds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyEVChargingNeedsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).NotifyEVChargingNeeds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_NotifyEVChargingNeeds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).NotifyEVChargingNeeds(ctx, req.(*NotifyEVChargingNeedsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_NotifyEVChargingSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyEVChargingScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).NotifyEVChargingSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_NotifyEVChargingSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).NotifyEVChargingSchedule(ctx, req.(*NotifyEVChargingScheduleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_NotifySettlement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifySettlementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).NotifySettlement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_NotifySettlement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).NotifySettlement(ctx, req.(*NotifySettlementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_OpenPeriodicEventStream_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpenPeriodicEventStreamRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).OpenPeriodicEventStream(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_OpenPeriodicEventStream_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).OpenPeriodicEventStream(ctx, req.(*OpenPeriodicEventStreamRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_PullDynamicScheduleUpdate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PullDynamicScheduleUpdateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).PullDynamicScheduleUpdate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_PullDynamicScheduleUpdate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).PullDynamicScheduleUpdate(ctx, req.(*PullDynamicScheduleUpdateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DeciderService_SignCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SignCertificateRequest)
 	if err := dec(in); err != nil {
@@ -322,6 +628,24 @@ func _DeciderService_TransactionEvent_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DeciderService_VatNumberValidation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VatNumberValidationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).VatNumberValidation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_VatNumberValidation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).VatNumberValidation(ctx, req.(*VatNumberValidationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DeciderService_ServiceDesc is the grpc.ServiceDesc for DeciderService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,12 +666,44 @@ var DeciderService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _DeciderService_DataTransfer_Handler,
 		},
 		{
+			MethodName: "Get15118EVCertificate",
+			Handler:    _DeciderService_Get15118EVCertificate_Handler,
+		},
+		{
+			MethodName: "GetCertificateStatus",
+			Handler:    _DeciderService_GetCertificateStatus_Handler,
+		},
+		{
+			MethodName: "NotifyEVChargingNeeds",
+			Handler:    _DeciderService_NotifyEVChargingNeeds_Handler,
+		},
+		{
+			MethodName: "NotifyEVChargingSchedule",
+			Handler:    _DeciderService_NotifyEVChargingSchedule_Handler,
+		},
+		{
+			MethodName: "NotifySettlement",
+			Handler:    _DeciderService_NotifySettlement_Handler,
+		},
+		{
+			MethodName: "OpenPeriodicEventStream",
+			Handler:    _DeciderService_OpenPeriodicEventStream_Handler,
+		},
+		{
+			MethodName: "PullDynamicScheduleUpdate",
+			Handler:    _DeciderService_PullDynamicScheduleUpdate_Handler,
+		},
+		{
 			MethodName: "SignCertificate",
 			Handler:    _DeciderService_SignCertificate_Handler,
 		},
 		{
 			MethodName: "TransactionEvent",
 			Handler:    _DeciderService_TransactionEvent_Handler,
+		},
+		{
+			MethodName: "VatNumberValidation",
+			Handler:    _DeciderService_VatNumberValidation_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

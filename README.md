@@ -176,9 +176,15 @@ string that holds a decimal or JSON text.
 ## The OCPP 2.1 APIs
 
 The APIs of OCPP 2.1 (`ocpp21/...`) have the same services and the same rules
-as those of OCPP 2.0.1. Today they cover the messages that OCPP 2.0.1 uses in
-Core and Advanced Security, with the fields that OCPP 2.1 adds. The messages
-that are new in OCPP 2.1 are not there yet.
+as those of OCPP 2.0.1. They cover the messages of every certification
+profile of OCPP 2.1: Core, Advanced Security, Smart Charging, ISO 15118
+Support, Bidirectional Power Transfer and DER Control.
+
+The Decider also answers Get15118EVCertificate, GetCertificateStatus,
+NotifyEVChargingNeeds, NotifyEVChargingSchedule, NotifySettlement,
+OpenPeriodicEventStream, PullDynamicScheduleUpdate and VatNumberValidation.
+NotifyPeriodicEventStream is a SEND message, which has no answer: the CSMS gets
+it from the Events API.
 
 An enumeration that OCPP 2.1 opens to other values, such as the type of an
 idToken, is a string. The packages share no type with `ocpp201/...`.

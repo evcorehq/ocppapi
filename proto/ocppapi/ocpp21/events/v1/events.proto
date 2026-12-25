@@ -87,6 +87,35 @@ message Event {
     ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest security_event_notification = 18;
     // The Charging Station sent a StatusNotificationRequest.
     ocppapi.ocpp21.messages.v1.StatusNotificationRequest status_notification = 19;
+    // The Charging Station sent a BatterySwapRequest.
+    ocppapi.ocpp21.messages.v1.BatterySwapRequest battery_swap = 21;
+    // The Charging Station sent a ClearedChargingLimitRequest.
+    ocppapi.ocpp21.messages.v1.ClearedChargingLimitRequest cleared_charging_limit = 22;
+    // The Charging Station sent a ClosePeriodicEventStreamRequest.
+    ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamRequest close_periodic_event_stream = 23;
+    // The Charging Station sent a NotifyChargingLimitRequest.
+    ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest notify_charging_limit = 24;
+    // The Charging Station sent a NotifyDERAlarmRequest.
+    ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest notify_der_alarm = 25;
+    // The Charging Station sent a NotifyDERStartStopRequest.
+    ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest notify_der_start_stop = 26;
+    // The Charging Station sent a NotifyEVChargingNeedsRequest.
+    NotifyEVChargingNeeds notify_ev_charging_needs = 27;
+    // The Charging Station sent a NotifyEVChargingScheduleRequest.
+    NotifyEVChargingSchedule notify_ev_charging_schedule = 28;
+    // The Charging Station sent a NotifyPriorityChargingRequest.
+    ocppapi.ocpp21.messages.v1.NotifyPriorityChargingRequest notify_priority_charging = 29;
+    // The Charging Station sent a NotifySettlementRequest.
+    NotifySettlement notify_settlement = 30;
+    // The Charging Station sent an OpenPeriodicEventStreamRequest.
+    OpenPeriodicEventStream open_periodic_event_stream = 31;
+    // The Charging Station sent a ReportChargingProfilesRequest.
+    ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest report_charging_profiles = 32;
+    // The Charging Station sent a ReportDERControlRequest.
+    ocppapi.ocpp21.messages.v1.ReportDERControlRequest report_der_control = 33;
+    // The Charging Station sent a NotifyPeriodicEventStream. It is a SEND
+    // message, so it has no answer (Part 4, section 4.2.4).
+    ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream notify_periodic_event_stream = 34;
   }
 }
 
@@ -134,4 +163,40 @@ message TransactionEvent {
 
   // What the engine answered.
   ocppapi.ocpp21.messages.v1.TransactionEventResponse response = 2;
+}
+
+// NotifyEVChargingNeeds is a NotifyEVChargingNeedsRequest and its answer.
+message NotifyEVChargingNeeds {
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse response = 2;
+}
+
+// NotifyEVChargingSchedule is a NotifyEVChargingScheduleRequest and its answer.
+message NotifyEVChargingSchedule {
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse response = 2;
+}
+
+// NotifySettlement is a NotifySettlementRequest and its answer.
+message NotifySettlement {
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifySettlementRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp21.messages.v1.NotifySettlementResponse response = 2;
+}
+
+// OpenPeriodicEventStream is an OpenPeriodicEventStreamRequest and its answer.
+message OpenPeriodicEventStream {
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse response = 2;
 }

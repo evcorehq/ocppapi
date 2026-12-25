@@ -233,6 +233,12 @@ http:
     - selector: ocppapi.ocpp201.data.v1.DataService.ListVariables
       get: "/v1/stations/{station_id}/ocpp201/variables"
 
+    - selector: ocppapi.ocpp21.command.v1.CommandService.AFRRSignal
+      post: "/v1/stations/{station_id}/ocpp21/AFRRSignal"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.AdjustPeriodicEventStream
+      post: "/v1/stations/{station_id}/ocpp21/AdjustPeriodicEventStream"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.CancelReservation
       post: "/v1/stations/{station_id}/ocpp21/CancelReservation"
       body: "*"
@@ -242,11 +248,23 @@ http:
     - selector: ocppapi.ocpp21.command.v1.CommandService.ChangeAvailability
       post: "/v1/stations/{station_id}/ocpp21/ChangeAvailability"
       body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.ChangeTransactionTariff
+      post: "/v1/stations/{station_id}/ocpp21/ChangeTransactionTariff"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.ClearCache
       post: "/v1/stations/{station_id}/ocpp21/ClearCache"
       body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.ClearChargingProfile
+      post: "/v1/stations/{station_id}/ocpp21/ClearChargingProfile"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.ClearDERControl
+      post: "/v1/stations/{station_id}/ocpp21/ClearDERControl"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.ClearDisplayMessage
       post: "/v1/stations/{station_id}/ocpp21/ClearDisplayMessage"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.ClearTariffs
+      post: "/v1/stations/{station_id}/ocpp21/ClearTariffs"
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.ClearVariableMonitoring
       post: "/v1/stations/{station_id}/ocpp21/ClearVariableMonitoring"
@@ -266,6 +284,15 @@ http:
     - selector: ocppapi.ocpp21.command.v1.CommandService.GetBaseReport
       post: "/v1/stations/{station_id}/ocpp21/GetBaseReport"
       body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.GetChargingProfiles
+      post: "/v1/stations/{station_id}/ocpp21/GetChargingProfiles"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.GetCompositeSchedule
+      post: "/v1/stations/{station_id}/ocpp21/GetCompositeSchedule"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.GetDERControl
+      post: "/v1/stations/{station_id}/ocpp21/GetDERControl"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.GetDisplayMessages
       post: "/v1/stations/{station_id}/ocpp21/GetDisplayMessages"
       body: "*"
@@ -281,8 +308,14 @@ http:
     - selector: ocppapi.ocpp21.command.v1.CommandService.GetMonitoringReport
       post: "/v1/stations/{station_id}/ocpp21/GetMonitoringReport"
       body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.GetPeriodicEventStream
+      post: "/v1/stations/{station_id}/ocpp21/GetPeriodicEventStream"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.GetReport
       post: "/v1/stations/{station_id}/ocpp21/GetReport"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.GetTariffs
+      post: "/v1/stations/{station_id}/ocpp21/GetTariffs"
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.GetTransactionStatus
       post: "/v1/stations/{station_id}/ocpp21/GetTransactionStatus"
@@ -292,6 +325,12 @@ http:
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.InstallCertificate
       post: "/v1/stations/{station_id}/ocpp21/InstallCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.NotifyAllowedEnergyTransfer
+      post: "/v1/stations/{station_id}/ocpp21/NotifyAllowedEnergyTransfer"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.RequestBatterySwap
+      post: "/v1/stations/{station_id}/ocpp21/RequestBatterySwap"
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.RequestStartTransaction
       post: "/v1/stations/{station_id}/ocpp21/RequestStartTransaction"
@@ -307,6 +346,15 @@ http:
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.SendLocalList
       post: "/v1/stations/{station_id}/ocpp21/SendLocalList"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.SetChargingProfile
+      post: "/v1/stations/{station_id}/ocpp21/SetChargingProfile"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.SetDERControl
+      post: "/v1/stations/{station_id}/ocpp21/SetDERControl"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.SetDefaultTariff
+      post: "/v1/stations/{station_id}/ocpp21/SetDefaultTariff"
       body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.SetDisplayMessage
       post: "/v1/stations/{station_id}/ocpp21/SetDisplayMessage"
@@ -332,8 +380,14 @@ http:
     - selector: ocppapi.ocpp21.command.v1.CommandService.UnlockConnector
       post: "/v1/stations/{station_id}/ocpp21/UnlockConnector"
       body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.UpdateDynamicSchedule
+      post: "/v1/stations/{station_id}/ocpp21/UpdateDynamicSchedule"
+      body: "*"
     - selector: ocppapi.ocpp21.command.v1.CommandService.UpdateFirmware
       post: "/v1/stations/{station_id}/ocpp21/UpdateFirmware"
+      body: "*"
+    - selector: ocppapi.ocpp21.command.v1.CommandService.UsePriorityCharging
+      post: "/v1/stations/{station_id}/ocpp21/UsePriorityCharging"
       body: "*"
 
     - selector: ocppapi.ocpp21.events.v1.EventsService.Subscribe

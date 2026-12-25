@@ -19,40 +19,58 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CommandService_CancelReservation_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/CancelReservation"
-	CommandService_CertificateSigned_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/CertificateSigned"
-	CommandService_ChangeAvailability_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/ChangeAvailability"
-	CommandService_ClearCache_FullMethodName                 = "/ocppapi.ocpp21.command.v1.CommandService/ClearCache"
-	CommandService_ClearDisplayMessage_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/ClearDisplayMessage"
-	CommandService_ClearVariableMonitoring_FullMethodName    = "/ocppapi.ocpp21.command.v1.CommandService/ClearVariableMonitoring"
-	CommandService_CostUpdated_FullMethodName                = "/ocppapi.ocpp21.command.v1.CommandService/CostUpdated"
-	CommandService_CustomerInformation_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/CustomerInformation"
-	CommandService_DataTransfer_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/DataTransfer"
-	CommandService_DeleteCertificate_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/DeleteCertificate"
-	CommandService_GetBaseReport_FullMethodName              = "/ocppapi.ocpp21.command.v1.CommandService/GetBaseReport"
-	CommandService_GetDisplayMessages_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/GetDisplayMessages"
-	CommandService_GetInstalledCertificateIds_FullMethodName = "/ocppapi.ocpp21.command.v1.CommandService/GetInstalledCertificateIds"
-	CommandService_GetLocalListVersion_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/GetLocalListVersion"
-	CommandService_GetLog_FullMethodName                     = "/ocppapi.ocpp21.command.v1.CommandService/GetLog"
-	CommandService_GetMonitoringReport_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/GetMonitoringReport"
-	CommandService_GetReport_FullMethodName                  = "/ocppapi.ocpp21.command.v1.CommandService/GetReport"
-	CommandService_GetTransactionStatus_FullMethodName       = "/ocppapi.ocpp21.command.v1.CommandService/GetTransactionStatus"
-	CommandService_GetVariables_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/GetVariables"
-	CommandService_InstallCertificate_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/InstallCertificate"
-	CommandService_RequestStartTransaction_FullMethodName    = "/ocppapi.ocpp21.command.v1.CommandService/RequestStartTransaction"
-	CommandService_RequestStopTransaction_FullMethodName     = "/ocppapi.ocpp21.command.v1.CommandService/RequestStopTransaction"
-	CommandService_ReserveNow_FullMethodName                 = "/ocppapi.ocpp21.command.v1.CommandService/ReserveNow"
-	CommandService_Reset_FullMethodName                      = "/ocppapi.ocpp21.command.v1.CommandService/Reset"
-	CommandService_SendLocalList_FullMethodName              = "/ocppapi.ocpp21.command.v1.CommandService/SendLocalList"
-	CommandService_SetDisplayMessage_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/SetDisplayMessage"
-	CommandService_SetMonitoringBase_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringBase"
-	CommandService_SetMonitoringLevel_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringLevel"
-	CommandService_SetNetworkProfile_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/SetNetworkProfile"
-	CommandService_SetVariableMonitoring_FullMethodName      = "/ocppapi.ocpp21.command.v1.CommandService/SetVariableMonitoring"
-	CommandService_SetVariables_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/SetVariables"
-	CommandService_TriggerMessage_FullMethodName             = "/ocppapi.ocpp21.command.v1.CommandService/TriggerMessage"
-	CommandService_UnlockConnector_FullMethodName            = "/ocppapi.ocpp21.command.v1.CommandService/UnlockConnector"
-	CommandService_UpdateFirmware_FullMethodName             = "/ocppapi.ocpp21.command.v1.CommandService/UpdateFirmware"
+	CommandService_AFRRSignal_FullMethodName                  = "/ocppapi.ocpp21.command.v1.CommandService/AFRRSignal"
+	CommandService_AdjustPeriodicEventStream_FullMethodName   = "/ocppapi.ocpp21.command.v1.CommandService/AdjustPeriodicEventStream"
+	CommandService_CancelReservation_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/CancelReservation"
+	CommandService_CertificateSigned_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/CertificateSigned"
+	CommandService_ChangeAvailability_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/ChangeAvailability"
+	CommandService_ChangeTransactionTariff_FullMethodName     = "/ocppapi.ocpp21.command.v1.CommandService/ChangeTransactionTariff"
+	CommandService_ClearCache_FullMethodName                  = "/ocppapi.ocpp21.command.v1.CommandService/ClearCache"
+	CommandService_ClearChargingProfile_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/ClearChargingProfile"
+	CommandService_ClearDERControl_FullMethodName             = "/ocppapi.ocpp21.command.v1.CommandService/ClearDERControl"
+	CommandService_ClearDisplayMessage_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/ClearDisplayMessage"
+	CommandService_ClearTariffs_FullMethodName                = "/ocppapi.ocpp21.command.v1.CommandService/ClearTariffs"
+	CommandService_ClearVariableMonitoring_FullMethodName     = "/ocppapi.ocpp21.command.v1.CommandService/ClearVariableMonitoring"
+	CommandService_CostUpdated_FullMethodName                 = "/ocppapi.ocpp21.command.v1.CommandService/CostUpdated"
+	CommandService_CustomerInformation_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/CustomerInformation"
+	CommandService_DataTransfer_FullMethodName                = "/ocppapi.ocpp21.command.v1.CommandService/DataTransfer"
+	CommandService_DeleteCertificate_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/DeleteCertificate"
+	CommandService_GetBaseReport_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/GetBaseReport"
+	CommandService_GetChargingProfiles_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/GetChargingProfiles"
+	CommandService_GetCompositeSchedule_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/GetCompositeSchedule"
+	CommandService_GetDERControl_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/GetDERControl"
+	CommandService_GetDisplayMessages_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/GetDisplayMessages"
+	CommandService_GetInstalledCertificateIds_FullMethodName  = "/ocppapi.ocpp21.command.v1.CommandService/GetInstalledCertificateIds"
+	CommandService_GetLocalListVersion_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/GetLocalListVersion"
+	CommandService_GetLog_FullMethodName                      = "/ocppapi.ocpp21.command.v1.CommandService/GetLog"
+	CommandService_GetMonitoringReport_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/GetMonitoringReport"
+	CommandService_GetPeriodicEventStream_FullMethodName      = "/ocppapi.ocpp21.command.v1.CommandService/GetPeriodicEventStream"
+	CommandService_GetReport_FullMethodName                   = "/ocppapi.ocpp21.command.v1.CommandService/GetReport"
+	CommandService_GetTariffs_FullMethodName                  = "/ocppapi.ocpp21.command.v1.CommandService/GetTariffs"
+	CommandService_GetTransactionStatus_FullMethodName        = "/ocppapi.ocpp21.command.v1.CommandService/GetTransactionStatus"
+	CommandService_GetVariables_FullMethodName                = "/ocppapi.ocpp21.command.v1.CommandService/GetVariables"
+	CommandService_InstallCertificate_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/InstallCertificate"
+	CommandService_NotifyAllowedEnergyTransfer_FullMethodName = "/ocppapi.ocpp21.command.v1.CommandService/NotifyAllowedEnergyTransfer"
+	CommandService_RequestBatterySwap_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/RequestBatterySwap"
+	CommandService_RequestStartTransaction_FullMethodName     = "/ocppapi.ocpp21.command.v1.CommandService/RequestStartTransaction"
+	CommandService_RequestStopTransaction_FullMethodName      = "/ocppapi.ocpp21.command.v1.CommandService/RequestStopTransaction"
+	CommandService_ReserveNow_FullMethodName                  = "/ocppapi.ocpp21.command.v1.CommandService/ReserveNow"
+	CommandService_Reset_FullMethodName                       = "/ocppapi.ocpp21.command.v1.CommandService/Reset"
+	CommandService_SendLocalList_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/SendLocalList"
+	CommandService_SetChargingProfile_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/SetChargingProfile"
+	CommandService_SetDERControl_FullMethodName               = "/ocppapi.ocpp21.command.v1.CommandService/SetDERControl"
+	CommandService_SetDefaultTariff_FullMethodName            = "/ocppapi.ocpp21.command.v1.CommandService/SetDefaultTariff"
+	CommandService_SetDisplayMessage_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/SetDisplayMessage"
+	CommandService_SetMonitoringBase_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringBase"
+	CommandService_SetMonitoringLevel_FullMethodName          = "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringLevel"
+	CommandService_SetNetworkProfile_FullMethodName           = "/ocppapi.ocpp21.command.v1.CommandService/SetNetworkProfile"
+	CommandService_SetVariableMonitoring_FullMethodName       = "/ocppapi.ocpp21.command.v1.CommandService/SetVariableMonitoring"
+	CommandService_SetVariables_FullMethodName                = "/ocppapi.ocpp21.command.v1.CommandService/SetVariables"
+	CommandService_TriggerMessage_FullMethodName              = "/ocppapi.ocpp21.command.v1.CommandService/TriggerMessage"
+	CommandService_UnlockConnector_FullMethodName             = "/ocppapi.ocpp21.command.v1.CommandService/UnlockConnector"
+	CommandService_UpdateDynamicSchedule_FullMethodName       = "/ocppapi.ocpp21.command.v1.CommandService/UpdateDynamicSchedule"
+	CommandService_UpdateFirmware_FullMethodName              = "/ocppapi.ocpp21.command.v1.CommandService/UpdateFirmware"
+	CommandService_UsePriorityCharging_FullMethodName         = "/ocppapi.ocpp21.command.v1.CommandService/UsePriorityCharging"
 )
 
 // CommandServiceClient is the client API for CommandService service.
@@ -84,6 +102,12 @@ const (
 //     section 4.2.3). The status carries a CallError detail with the error
 //     code, description and details.
 type CommandServiceClient interface {
+	// AFRRSignal sends AFRRSignalRequest to the Charging Station
+	// (Messages, section 1.2).
+	AFRRSignal(ctx context.Context, in *AFRRSignalRequest, opts ...grpc.CallOption) (*AFRRSignalResponse, error)
+	// AdjustPeriodicEventStream sends AdjustPeriodicEventStreamRequest to the Charging Station
+	// (Messages, section 1.1).
+	AdjustPeriodicEventStream(ctx context.Context, in *AdjustPeriodicEventStreamRequest, opts ...grpc.CallOption) (*AdjustPeriodicEventStreamResponse, error)
 	// CancelReservation sends CancelReservationRequest to the Charging Station
 	// (Messages, section 1.6).
 	CancelReservation(ctx context.Context, in *CancelReservationRequest, opts ...grpc.CallOption) (*CancelReservationResponse, error)
@@ -93,12 +117,24 @@ type CommandServiceClient interface {
 	// ChangeAvailability sends ChangeAvailabilityRequest to the Charging Station
 	// (Messages, section 1.8).
 	ChangeAvailability(ctx context.Context, in *ChangeAvailabilityRequest, opts ...grpc.CallOption) (*ChangeAvailabilityResponse, error)
+	// ChangeTransactionTariff sends ChangeTransactionTariffRequest to the Charging Station
+	// (Messages, section 1.9).
+	ChangeTransactionTariff(ctx context.Context, in *ChangeTransactionTariffRequest, opts ...grpc.CallOption) (*ChangeTransactionTariffResponse, error)
 	// ClearCache sends ClearCacheRequest to the Charging Station
 	// (Messages, section 1.10).
 	ClearCache(ctx context.Context, in *ClearCacheRequest, opts ...grpc.CallOption) (*ClearCacheResponse, error)
+	// ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station
+	// (Messages, section 1.11).
+	ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error)
+	// ClearDERControl sends ClearDERControlRequest to the Charging Station
+	// (Messages, section 1.12).
+	ClearDERControl(ctx context.Context, in *ClearDERControlRequest, opts ...grpc.CallOption) (*ClearDERControlResponse, error)
 	// ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.13).
 	ClearDisplayMessage(ctx context.Context, in *ClearDisplayMessageRequest, opts ...grpc.CallOption) (*ClearDisplayMessageResponse, error)
+	// ClearTariffs sends ClearTariffsRequest to the Charging Station
+	// (Messages, section 1.15).
+	ClearTariffs(ctx context.Context, in *ClearTariffsRequest, opts ...grpc.CallOption) (*ClearTariffsResponse, error)
 	// ClearVariableMonitoring sends ClearVariableMonitoringRequest to the Charging Station
 	// (Messages, section 1.16).
 	ClearVariableMonitoring(ctx context.Context, in *ClearVariableMonitoringRequest, opts ...grpc.CallOption) (*ClearVariableMonitoringResponse, error)
@@ -117,6 +153,15 @@ type CommandServiceClient interface {
 	// GetBaseReport sends GetBaseReportRequest to the Charging Station
 	// (Messages, section 1.24).
 	GetBaseReport(ctx context.Context, in *GetBaseReportRequest, opts ...grpc.CallOption) (*GetBaseReportResponse, error)
+	// GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station
+	// (Messages, section 1.27).
+	GetChargingProfiles(ctx context.Context, in *GetChargingProfilesRequest, opts ...grpc.CallOption) (*GetChargingProfilesResponse, error)
+	// GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station
+	// (Messages, section 1.28).
+	GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error)
+	// GetDERControl sends GetDERControlRequest to the Charging Station
+	// (Messages, section 1.29).
+	GetDERControl(ctx context.Context, in *GetDERControlRequest, opts ...grpc.CallOption) (*GetDERControlResponse, error)
 	// GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station
 	// (Messages, section 1.30).
 	GetDisplayMessages(ctx context.Context, in *GetDisplayMessagesRequest, opts ...grpc.CallOption) (*GetDisplayMessagesResponse, error)
@@ -132,9 +177,15 @@ type CommandServiceClient interface {
 	// GetMonitoringReport sends GetMonitoringReportRequest to the Charging Station
 	// (Messages, section 1.34).
 	GetMonitoringReport(ctx context.Context, in *GetMonitoringReportRequest, opts ...grpc.CallOption) (*GetMonitoringReportResponse, error)
+	// GetPeriodicEventStream sends GetPeriodicEventStreamRequest to the Charging Station
+	// (Messages, section 1.35).
+	GetPeriodicEventStream(ctx context.Context, in *GetPeriodicEventStreamRequest, opts ...grpc.CallOption) (*GetPeriodicEventStreamResponse, error)
 	// GetReport sends GetReportRequest to the Charging Station
 	// (Messages, section 1.36).
 	GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error)
+	// GetTariffs sends GetTariffsRequest to the Charging Station
+	// (Messages, section 1.37).
+	GetTariffs(ctx context.Context, in *GetTariffsRequest, opts ...grpc.CallOption) (*GetTariffsResponse, error)
 	// GetTransactionStatus sends GetTransactionStatusRequest to the Charging Station
 	// (Messages, section 1.38).
 	GetTransactionStatus(ctx context.Context, in *GetTransactionStatusRequest, opts ...grpc.CallOption) (*GetTransactionStatusResponse, error)
@@ -144,6 +195,12 @@ type CommandServiceClient interface {
 	// InstallCertificate sends InstallCertificateRequest to the Charging Station
 	// (Messages, section 1.41).
 	InstallCertificate(ctx context.Context, in *InstallCertificateRequest, opts ...grpc.CallOption) (*InstallCertificateResponse, error)
+	// NotifyAllowedEnergyTransfer sends NotifyAllowedEnergyTransferRequest to the Charging Station
+	// (Messages, section 1.44).
+	NotifyAllowedEnergyTransfer(ctx context.Context, in *NotifyAllowedEnergyTransferRequest, opts ...grpc.CallOption) (*NotifyAllowedEnergyTransferResponse, error)
+	// RequestBatterySwap sends RequestBatterySwapRequest to the Charging Station
+	// (Messages, section 1.65).
+	RequestBatterySwap(ctx context.Context, in *RequestBatterySwapRequest, opts ...grpc.CallOption) (*RequestBatterySwapResponse, error)
 	// RequestStartTransaction sends RequestStartTransactionRequest to the Charging Station
 	// (Messages, section 1.66).
 	RequestStartTransaction(ctx context.Context, in *RequestStartTransactionRequest, opts ...grpc.CallOption) (*RequestStartTransactionResponse, error)
@@ -159,6 +216,15 @@ type CommandServiceClient interface {
 	// SendLocalList sends SendLocalListRequest to the Charging Station
 	// (Messages, section 1.72).
 	SendLocalList(ctx context.Context, in *SendLocalListRequest, opts ...grpc.CallOption) (*SendLocalListResponse, error)
+	// SetChargingProfile sends SetChargingProfileRequest to the Charging Station
+	// (Messages, section 1.73).
+	SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error)
+	// SetDERControl sends SetDERControlRequest to the Charging Station
+	// (Messages, section 1.75).
+	SetDERControl(ctx context.Context, in *SetDERControlRequest, opts ...grpc.CallOption) (*SetDERControlResponse, error)
+	// SetDefaultTariff sends SetDefaultTariffRequest to the Charging Station
+	// (Messages, section 1.74).
+	SetDefaultTariff(ctx context.Context, in *SetDefaultTariffRequest, opts ...grpc.CallOption) (*SetDefaultTariffResponse, error)
 	// SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.76).
 	SetDisplayMessage(ctx context.Context, in *SetDisplayMessageRequest, opts ...grpc.CallOption) (*SetDisplayMessageResponse, error)
@@ -183,9 +249,15 @@ type CommandServiceClient interface {
 	// UnlockConnector sends UnlockConnectorRequest to the Charging Station
 	// (Messages, section 1.86).
 	UnlockConnector(ctx context.Context, in *UnlockConnectorRequest, opts ...grpc.CallOption) (*UnlockConnectorResponse, error)
+	// UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the Charging Station
+	// (Messages, section 1.88).
+	UpdateDynamicSchedule(ctx context.Context, in *UpdateDynamicScheduleRequest, opts ...grpc.CallOption) (*UpdateDynamicScheduleResponse, error)
 	// UpdateFirmware sends UpdateFirmwareRequest to the Charging Station
 	// (Messages, section 1.89).
 	UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error)
+	// UsePriorityCharging sends UsePriorityChargingRequest to the Charging Station
+	// (Messages, section 1.90).
+	UsePriorityCharging(ctx context.Context, in *UsePriorityChargingRequest, opts ...grpc.CallOption) (*UsePriorityChargingResponse, error)
 }
 
 type commandServiceClient struct {
@@ -194,6 +266,26 @@ type commandServiceClient struct {
 
 func NewCommandServiceClient(cc grpc.ClientConnInterface) CommandServiceClient {
 	return &commandServiceClient{cc}
+}
+
+func (c *commandServiceClient) AFRRSignal(ctx context.Context, in *AFRRSignalRequest, opts ...grpc.CallOption) (*AFRRSignalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AFRRSignalResponse)
+	err := c.cc.Invoke(ctx, CommandService_AFRRSignal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) AdjustPeriodicEventStream(ctx context.Context, in *AdjustPeriodicEventStreamRequest, opts ...grpc.CallOption) (*AdjustPeriodicEventStreamResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AdjustPeriodicEventStreamResponse)
+	err := c.cc.Invoke(ctx, CommandService_AdjustPeriodicEventStream_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *commandServiceClient) CancelReservation(ctx context.Context, in *CancelReservationRequest, opts ...grpc.CallOption) (*CancelReservationResponse, error) {
@@ -226,6 +318,16 @@ func (c *commandServiceClient) ChangeAvailability(ctx context.Context, in *Chang
 	return out, nil
 }
 
+func (c *commandServiceClient) ChangeTransactionTariff(ctx context.Context, in *ChangeTransactionTariffRequest, opts ...grpc.CallOption) (*ChangeTransactionTariffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChangeTransactionTariffResponse)
+	err := c.cc.Invoke(ctx, CommandService_ChangeTransactionTariff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) ClearCache(ctx context.Context, in *ClearCacheRequest, opts ...grpc.CallOption) (*ClearCacheResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ClearCacheResponse)
@@ -236,10 +338,40 @@ func (c *commandServiceClient) ClearCache(ctx context.Context, in *ClearCacheReq
 	return out, nil
 }
 
+func (c *commandServiceClient) ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClearChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_ClearChargingProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) ClearDERControl(ctx context.Context, in *ClearDERControlRequest, opts ...grpc.CallOption) (*ClearDERControlResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClearDERControlResponse)
+	err := c.cc.Invoke(ctx, CommandService_ClearDERControl_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) ClearDisplayMessage(ctx context.Context, in *ClearDisplayMessageRequest, opts ...grpc.CallOption) (*ClearDisplayMessageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ClearDisplayMessageResponse)
 	err := c.cc.Invoke(ctx, CommandService_ClearDisplayMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) ClearTariffs(ctx context.Context, in *ClearTariffsRequest, opts ...grpc.CallOption) (*ClearTariffsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClearTariffsResponse)
+	err := c.cc.Invoke(ctx, CommandService_ClearTariffs_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -306,6 +438,36 @@ func (c *commandServiceClient) GetBaseReport(ctx context.Context, in *GetBaseRep
 	return out, nil
 }
 
+func (c *commandServiceClient) GetChargingProfiles(ctx context.Context, in *GetChargingProfilesRequest, opts ...grpc.CallOption) (*GetChargingProfilesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetChargingProfilesResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetChargingProfiles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCompositeScheduleResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetCompositeSchedule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetDERControl(ctx context.Context, in *GetDERControlRequest, opts ...grpc.CallOption) (*GetDERControlResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDERControlResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetDERControl_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) GetDisplayMessages(ctx context.Context, in *GetDisplayMessagesRequest, opts ...grpc.CallOption) (*GetDisplayMessagesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetDisplayMessagesResponse)
@@ -356,10 +518,30 @@ func (c *commandServiceClient) GetMonitoringReport(ctx context.Context, in *GetM
 	return out, nil
 }
 
+func (c *commandServiceClient) GetPeriodicEventStream(ctx context.Context, in *GetPeriodicEventStreamRequest, opts ...grpc.CallOption) (*GetPeriodicEventStreamResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPeriodicEventStreamResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetPeriodicEventStream_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetReportResponse)
 	err := c.cc.Invoke(ctx, CommandService_GetReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetTariffs(ctx context.Context, in *GetTariffsRequest, opts ...grpc.CallOption) (*GetTariffsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTariffsResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetTariffs_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -390,6 +572,26 @@ func (c *commandServiceClient) InstallCertificate(ctx context.Context, in *Insta
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(InstallCertificateResponse)
 	err := c.cc.Invoke(ctx, CommandService_InstallCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) NotifyAllowedEnergyTransfer(ctx context.Context, in *NotifyAllowedEnergyTransferRequest, opts ...grpc.CallOption) (*NotifyAllowedEnergyTransferResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyAllowedEnergyTransferResponse)
+	err := c.cc.Invoke(ctx, CommandService_NotifyAllowedEnergyTransfer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) RequestBatterySwap(ctx context.Context, in *RequestBatterySwapRequest, opts ...grpc.CallOption) (*RequestBatterySwapResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RequestBatterySwapResponse)
+	err := c.cc.Invoke(ctx, CommandService_RequestBatterySwap_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -440,6 +642,36 @@ func (c *commandServiceClient) SendLocalList(ctx context.Context, in *SendLocalL
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SendLocalListResponse)
 	err := c.cc.Invoke(ctx, CommandService_SendLocalList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_SetChargingProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SetDERControl(ctx context.Context, in *SetDERControlRequest, opts ...grpc.CallOption) (*SetDERControlResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDERControlResponse)
+	err := c.cc.Invoke(ctx, CommandService_SetDERControl_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SetDefaultTariff(ctx context.Context, in *SetDefaultTariffRequest, opts ...grpc.CallOption) (*SetDefaultTariffResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDefaultTariffResponse)
+	err := c.cc.Invoke(ctx, CommandService_SetDefaultTariff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -526,10 +758,30 @@ func (c *commandServiceClient) UnlockConnector(ctx context.Context, in *UnlockCo
 	return out, nil
 }
 
+func (c *commandServiceClient) UpdateDynamicSchedule(ctx context.Context, in *UpdateDynamicScheduleRequest, opts ...grpc.CallOption) (*UpdateDynamicScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateDynamicScheduleResponse)
+	err := c.cc.Invoke(ctx, CommandService_UpdateDynamicSchedule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateFirmwareResponse)
 	err := c.cc.Invoke(ctx, CommandService_UpdateFirmware_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UsePriorityChargingRequest, opts ...grpc.CallOption) (*UsePriorityChargingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UsePriorityChargingResponse)
+	err := c.cc.Invoke(ctx, CommandService_UsePriorityCharging_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -565,6 +817,12 @@ func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFir
 //     section 4.2.3). The status carries a CallError detail with the error
 //     code, description and details.
 type CommandServiceServer interface {
+	// AFRRSignal sends AFRRSignalRequest to the Charging Station
+	// (Messages, section 1.2).
+	AFRRSignal(context.Context, *AFRRSignalRequest) (*AFRRSignalResponse, error)
+	// AdjustPeriodicEventStream sends AdjustPeriodicEventStreamRequest to the Charging Station
+	// (Messages, section 1.1).
+	AdjustPeriodicEventStream(context.Context, *AdjustPeriodicEventStreamRequest) (*AdjustPeriodicEventStreamResponse, error)
 	// CancelReservation sends CancelReservationRequest to the Charging Station
 	// (Messages, section 1.6).
 	CancelReservation(context.Context, *CancelReservationRequest) (*CancelReservationResponse, error)
@@ -574,12 +832,24 @@ type CommandServiceServer interface {
 	// ChangeAvailability sends ChangeAvailabilityRequest to the Charging Station
 	// (Messages, section 1.8).
 	ChangeAvailability(context.Context, *ChangeAvailabilityRequest) (*ChangeAvailabilityResponse, error)
+	// ChangeTransactionTariff sends ChangeTransactionTariffRequest to the Charging Station
+	// (Messages, section 1.9).
+	ChangeTransactionTariff(context.Context, *ChangeTransactionTariffRequest) (*ChangeTransactionTariffResponse, error)
 	// ClearCache sends ClearCacheRequest to the Charging Station
 	// (Messages, section 1.10).
 	ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error)
+	// ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station
+	// (Messages, section 1.11).
+	ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error)
+	// ClearDERControl sends ClearDERControlRequest to the Charging Station
+	// (Messages, section 1.12).
+	ClearDERControl(context.Context, *ClearDERControlRequest) (*ClearDERControlResponse, error)
 	// ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.13).
 	ClearDisplayMessage(context.Context, *ClearDisplayMessageRequest) (*ClearDisplayMessageResponse, error)
+	// ClearTariffs sends ClearTariffsRequest to the Charging Station
+	// (Messages, section 1.15).
+	ClearTariffs(context.Context, *ClearTariffsRequest) (*ClearTariffsResponse, error)
 	// ClearVariableMonitoring sends ClearVariableMonitoringRequest to the Charging Station
 	// (Messages, section 1.16).
 	ClearVariableMonitoring(context.Context, *ClearVariableMonitoringRequest) (*ClearVariableMonitoringResponse, error)
@@ -598,6 +868,15 @@ type CommandServiceServer interface {
 	// GetBaseReport sends GetBaseReportRequest to the Charging Station
 	// (Messages, section 1.24).
 	GetBaseReport(context.Context, *GetBaseReportRequest) (*GetBaseReportResponse, error)
+	// GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station
+	// (Messages, section 1.27).
+	GetChargingProfiles(context.Context, *GetChargingProfilesRequest) (*GetChargingProfilesResponse, error)
+	// GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station
+	// (Messages, section 1.28).
+	GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error)
+	// GetDERControl sends GetDERControlRequest to the Charging Station
+	// (Messages, section 1.29).
+	GetDERControl(context.Context, *GetDERControlRequest) (*GetDERControlResponse, error)
 	// GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station
 	// (Messages, section 1.30).
 	GetDisplayMessages(context.Context, *GetDisplayMessagesRequest) (*GetDisplayMessagesResponse, error)
@@ -613,9 +892,15 @@ type CommandServiceServer interface {
 	// GetMonitoringReport sends GetMonitoringReportRequest to the Charging Station
 	// (Messages, section 1.34).
 	GetMonitoringReport(context.Context, *GetMonitoringReportRequest) (*GetMonitoringReportResponse, error)
+	// GetPeriodicEventStream sends GetPeriodicEventStreamRequest to the Charging Station
+	// (Messages, section 1.35).
+	GetPeriodicEventStream(context.Context, *GetPeriodicEventStreamRequest) (*GetPeriodicEventStreamResponse, error)
 	// GetReport sends GetReportRequest to the Charging Station
 	// (Messages, section 1.36).
 	GetReport(context.Context, *GetReportRequest) (*GetReportResponse, error)
+	// GetTariffs sends GetTariffsRequest to the Charging Station
+	// (Messages, section 1.37).
+	GetTariffs(context.Context, *GetTariffsRequest) (*GetTariffsResponse, error)
 	// GetTransactionStatus sends GetTransactionStatusRequest to the Charging Station
 	// (Messages, section 1.38).
 	GetTransactionStatus(context.Context, *GetTransactionStatusRequest) (*GetTransactionStatusResponse, error)
@@ -625,6 +910,12 @@ type CommandServiceServer interface {
 	// InstallCertificate sends InstallCertificateRequest to the Charging Station
 	// (Messages, section 1.41).
 	InstallCertificate(context.Context, *InstallCertificateRequest) (*InstallCertificateResponse, error)
+	// NotifyAllowedEnergyTransfer sends NotifyAllowedEnergyTransferRequest to the Charging Station
+	// (Messages, section 1.44).
+	NotifyAllowedEnergyTransfer(context.Context, *NotifyAllowedEnergyTransferRequest) (*NotifyAllowedEnergyTransferResponse, error)
+	// RequestBatterySwap sends RequestBatterySwapRequest to the Charging Station
+	// (Messages, section 1.65).
+	RequestBatterySwap(context.Context, *RequestBatterySwapRequest) (*RequestBatterySwapResponse, error)
 	// RequestStartTransaction sends RequestStartTransactionRequest to the Charging Station
 	// (Messages, section 1.66).
 	RequestStartTransaction(context.Context, *RequestStartTransactionRequest) (*RequestStartTransactionResponse, error)
@@ -640,6 +931,15 @@ type CommandServiceServer interface {
 	// SendLocalList sends SendLocalListRequest to the Charging Station
 	// (Messages, section 1.72).
 	SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error)
+	// SetChargingProfile sends SetChargingProfileRequest to the Charging Station
+	// (Messages, section 1.73).
+	SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error)
+	// SetDERControl sends SetDERControlRequest to the Charging Station
+	// (Messages, section 1.75).
+	SetDERControl(context.Context, *SetDERControlRequest) (*SetDERControlResponse, error)
+	// SetDefaultTariff sends SetDefaultTariffRequest to the Charging Station
+	// (Messages, section 1.74).
+	SetDefaultTariff(context.Context, *SetDefaultTariffRequest) (*SetDefaultTariffResponse, error)
 	// SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.76).
 	SetDisplayMessage(context.Context, *SetDisplayMessageRequest) (*SetDisplayMessageResponse, error)
@@ -664,9 +964,15 @@ type CommandServiceServer interface {
 	// UnlockConnector sends UnlockConnectorRequest to the Charging Station
 	// (Messages, section 1.86).
 	UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error)
+	// UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the Charging Station
+	// (Messages, section 1.88).
+	UpdateDynamicSchedule(context.Context, *UpdateDynamicScheduleRequest) (*UpdateDynamicScheduleResponse, error)
 	// UpdateFirmware sends UpdateFirmwareRequest to the Charging Station
 	// (Messages, section 1.89).
 	UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error)
+	// UsePriorityCharging sends UsePriorityChargingRequest to the Charging Station
+	// (Messages, section 1.90).
+	UsePriorityCharging(context.Context, *UsePriorityChargingRequest) (*UsePriorityChargingResponse, error)
 	mustEmbedUnimplementedCommandServiceServer()
 }
 
@@ -677,6 +983,12 @@ type CommandServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCommandServiceServer struct{}
 
+func (UnimplementedCommandServiceServer) AFRRSignal(context.Context, *AFRRSignalRequest) (*AFRRSignalResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AFRRSignal not implemented")
+}
+func (UnimplementedCommandServiceServer) AdjustPeriodicEventStream(context.Context, *AdjustPeriodicEventStreamRequest) (*AdjustPeriodicEventStreamResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AdjustPeriodicEventStream not implemented")
+}
 func (UnimplementedCommandServiceServer) CancelReservation(context.Context, *CancelReservationRequest) (*CancelReservationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelReservation not implemented")
 }
@@ -686,11 +998,23 @@ func (UnimplementedCommandServiceServer) CertificateSigned(context.Context, *Cer
 func (UnimplementedCommandServiceServer) ChangeAvailability(context.Context, *ChangeAvailabilityRequest) (*ChangeAvailabilityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ChangeAvailability not implemented")
 }
+func (UnimplementedCommandServiceServer) ChangeTransactionTariff(context.Context, *ChangeTransactionTariffRequest) (*ChangeTransactionTariffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChangeTransactionTariff not implemented")
+}
 func (UnimplementedCommandServiceServer) ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearCache not implemented")
 }
+func (UnimplementedCommandServiceServer) ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClearChargingProfile not implemented")
+}
+func (UnimplementedCommandServiceServer) ClearDERControl(context.Context, *ClearDERControlRequest) (*ClearDERControlResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClearDERControl not implemented")
+}
 func (UnimplementedCommandServiceServer) ClearDisplayMessage(context.Context, *ClearDisplayMessageRequest) (*ClearDisplayMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearDisplayMessage not implemented")
+}
+func (UnimplementedCommandServiceServer) ClearTariffs(context.Context, *ClearTariffsRequest) (*ClearTariffsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClearTariffs not implemented")
 }
 func (UnimplementedCommandServiceServer) ClearVariableMonitoring(context.Context, *ClearVariableMonitoringRequest) (*ClearVariableMonitoringResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearVariableMonitoring not implemented")
@@ -710,6 +1034,15 @@ func (UnimplementedCommandServiceServer) DeleteCertificate(context.Context, *Del
 func (UnimplementedCommandServiceServer) GetBaseReport(context.Context, *GetBaseReportRequest) (*GetBaseReportResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetBaseReport not implemented")
 }
+func (UnimplementedCommandServiceServer) GetChargingProfiles(context.Context, *GetChargingProfilesRequest) (*GetChargingProfilesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetChargingProfiles not implemented")
+}
+func (UnimplementedCommandServiceServer) GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCompositeSchedule not implemented")
+}
+func (UnimplementedCommandServiceServer) GetDERControl(context.Context, *GetDERControlRequest) (*GetDERControlResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDERControl not implemented")
+}
 func (UnimplementedCommandServiceServer) GetDisplayMessages(context.Context, *GetDisplayMessagesRequest) (*GetDisplayMessagesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDisplayMessages not implemented")
 }
@@ -725,8 +1058,14 @@ func (UnimplementedCommandServiceServer) GetLog(context.Context, *GetLogRequest)
 func (UnimplementedCommandServiceServer) GetMonitoringReport(context.Context, *GetMonitoringReportRequest) (*GetMonitoringReportResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMonitoringReport not implemented")
 }
+func (UnimplementedCommandServiceServer) GetPeriodicEventStream(context.Context, *GetPeriodicEventStreamRequest) (*GetPeriodicEventStreamResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPeriodicEventStream not implemented")
+}
 func (UnimplementedCommandServiceServer) GetReport(context.Context, *GetReportRequest) (*GetReportResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReport not implemented")
+}
+func (UnimplementedCommandServiceServer) GetTariffs(context.Context, *GetTariffsRequest) (*GetTariffsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTariffs not implemented")
 }
 func (UnimplementedCommandServiceServer) GetTransactionStatus(context.Context, *GetTransactionStatusRequest) (*GetTransactionStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTransactionStatus not implemented")
@@ -736,6 +1075,12 @@ func (UnimplementedCommandServiceServer) GetVariables(context.Context, *GetVaria
 }
 func (UnimplementedCommandServiceServer) InstallCertificate(context.Context, *InstallCertificateRequest) (*InstallCertificateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method InstallCertificate not implemented")
+}
+func (UnimplementedCommandServiceServer) NotifyAllowedEnergyTransfer(context.Context, *NotifyAllowedEnergyTransferRequest) (*NotifyAllowedEnergyTransferResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NotifyAllowedEnergyTransfer not implemented")
+}
+func (UnimplementedCommandServiceServer) RequestBatterySwap(context.Context, *RequestBatterySwapRequest) (*RequestBatterySwapResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestBatterySwap not implemented")
 }
 func (UnimplementedCommandServiceServer) RequestStartTransaction(context.Context, *RequestStartTransactionRequest) (*RequestStartTransactionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RequestStartTransaction not implemented")
@@ -751,6 +1096,15 @@ func (UnimplementedCommandServiceServer) Reset(context.Context, *ResetRequest) (
 }
 func (UnimplementedCommandServiceServer) SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendLocalList not implemented")
+}
+func (UnimplementedCommandServiceServer) SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetChargingProfile not implemented")
+}
+func (UnimplementedCommandServiceServer) SetDERControl(context.Context, *SetDERControlRequest) (*SetDERControlResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDERControl not implemented")
+}
+func (UnimplementedCommandServiceServer) SetDefaultTariff(context.Context, *SetDefaultTariffRequest) (*SetDefaultTariffResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDefaultTariff not implemented")
 }
 func (UnimplementedCommandServiceServer) SetDisplayMessage(context.Context, *SetDisplayMessageRequest) (*SetDisplayMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetDisplayMessage not implemented")
@@ -776,8 +1130,14 @@ func (UnimplementedCommandServiceServer) TriggerMessage(context.Context, *Trigge
 func (UnimplementedCommandServiceServer) UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UnlockConnector not implemented")
 }
+func (UnimplementedCommandServiceServer) UpdateDynamicSchedule(context.Context, *UpdateDynamicScheduleRequest) (*UpdateDynamicScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateDynamicSchedule not implemented")
+}
 func (UnimplementedCommandServiceServer) UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateFirmware not implemented")
+}
+func (UnimplementedCommandServiceServer) UsePriorityCharging(context.Context, *UsePriorityChargingRequest) (*UsePriorityChargingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UsePriorityCharging not implemented")
 }
 func (UnimplementedCommandServiceServer) mustEmbedUnimplementedCommandServiceServer() {}
 func (UnimplementedCommandServiceServer) testEmbeddedByValue()                        {}
@@ -798,6 +1158,42 @@ func RegisterCommandServiceServer(s grpc.ServiceRegistrar, srv CommandServiceSer
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&CommandService_ServiceDesc, srv)
+}
+
+func _CommandService_AFRRSignal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AFRRSignalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).AFRRSignal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_AFRRSignal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).AFRRSignal(ctx, req.(*AFRRSignalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_AdjustPeriodicEventStream_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AdjustPeriodicEventStreamRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).AdjustPeriodicEventStream(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_AdjustPeriodicEventStream_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).AdjustPeriodicEventStream(ctx, req.(*AdjustPeriodicEventStreamRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _CommandService_CancelReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -854,6 +1250,24 @@ func _CommandService_ChangeAvailability_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_ChangeTransactionTariff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeTransactionTariffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ChangeTransactionTariff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ChangeTransactionTariff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ChangeTransactionTariff(ctx, req.(*ChangeTransactionTariffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_ClearCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ClearCacheRequest)
 	if err := dec(in); err != nil {
@@ -872,6 +1286,42 @@ func _CommandService_ClearCache_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_ClearChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClearChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ClearChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, req.(*ClearChargingProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_ClearDERControl_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClearDERControlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ClearDERControl(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ClearDERControl_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ClearDERControl(ctx, req.(*ClearDERControlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_ClearDisplayMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ClearDisplayMessageRequest)
 	if err := dec(in); err != nil {
@@ -886,6 +1336,24 @@ func _CommandService_ClearDisplayMessage_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).ClearDisplayMessage(ctx, req.(*ClearDisplayMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_ClearTariffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClearTariffsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ClearTariffs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ClearTariffs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ClearTariffs(ctx, req.(*ClearTariffsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -998,6 +1466,60 @@ func _CommandService_GetBaseReport_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_GetChargingProfiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetChargingProfilesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetChargingProfiles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetChargingProfiles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetChargingProfiles(ctx, req.(*GetChargingProfilesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetCompositeSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCompositeScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetCompositeSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, req.(*GetCompositeScheduleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetDERControl_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDERControlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetDERControl(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetDERControl_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetDERControl(ctx, req.(*GetDERControlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_GetDisplayMessages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetDisplayMessagesRequest)
 	if err := dec(in); err != nil {
@@ -1088,6 +1610,24 @@ func _CommandService_GetMonitoringReport_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_GetPeriodicEventStream_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPeriodicEventStreamRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetPeriodicEventStream(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetPeriodicEventStream_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetPeriodicEventStream(ctx, req.(*GetPeriodicEventStreamRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_GetReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetReportRequest)
 	if err := dec(in); err != nil {
@@ -1102,6 +1642,24 @@ func _CommandService_GetReport_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).GetReport(ctx, req.(*GetReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetTariffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTariffsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetTariffs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetTariffs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetTariffs(ctx, req.(*GetTariffsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1156,6 +1714,42 @@ func _CommandService_InstallCertificate_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).InstallCertificate(ctx, req.(*InstallCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_NotifyAllowedEnergyTransfer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyAllowedEnergyTransferRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).NotifyAllowedEnergyTransfer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_NotifyAllowedEnergyTransfer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).NotifyAllowedEnergyTransfer(ctx, req.(*NotifyAllowedEnergyTransferRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_RequestBatterySwap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestBatterySwapRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).RequestBatterySwap(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_RequestBatterySwap_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).RequestBatterySwap(ctx, req.(*RequestBatterySwapRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1246,6 +1840,60 @@ func _CommandService_SendLocalList_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).SendLocalList(ctx, req.(*SendLocalListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SetChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SetChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, req.(*SetChargingProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SetDERControl_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDERControlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SetDERControl(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SetDERControl_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SetDERControl(ctx, req.(*SetDERControlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SetDefaultTariff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDefaultTariffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SetDefaultTariff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SetDefaultTariff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SetDefaultTariff(ctx, req.(*SetDefaultTariffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1394,6 +2042,24 @@ func _CommandService_UnlockConnector_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_UpdateDynamicSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateDynamicScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).UpdateDynamicSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_UpdateDynamicSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).UpdateDynamicSchedule(ctx, req.(*UpdateDynamicScheduleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_UpdateFirmware_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateFirmwareRequest)
 	if err := dec(in); err != nil {
@@ -1412,6 +2078,24 @@ func _CommandService_UpdateFirmware_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_UsePriorityCharging_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UsePriorityChargingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).UsePriorityCharging(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_UsePriorityCharging_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).UsePriorityCharging(ctx, req.(*UsePriorityChargingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommandService_ServiceDesc is the grpc.ServiceDesc for CommandService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1419,6 +2103,14 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "ocppapi.ocpp21.command.v1.CommandService",
 	HandlerType: (*CommandServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "AFRRSignal",
+			Handler:    _CommandService_AFRRSignal_Handler,
+		},
+		{
+			MethodName: "AdjustPeriodicEventStream",
+			Handler:    _CommandService_AdjustPeriodicEventStream_Handler,
+		},
 		{
 			MethodName: "CancelReservation",
 			Handler:    _CommandService_CancelReservation_Handler,
@@ -1432,12 +2124,28 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_ChangeAvailability_Handler,
 		},
 		{
+			MethodName: "ChangeTransactionTariff",
+			Handler:    _CommandService_ChangeTransactionTariff_Handler,
+		},
+		{
 			MethodName: "ClearCache",
 			Handler:    _CommandService_ClearCache_Handler,
 		},
 		{
+			MethodName: "ClearChargingProfile",
+			Handler:    _CommandService_ClearChargingProfile_Handler,
+		},
+		{
+			MethodName: "ClearDERControl",
+			Handler:    _CommandService_ClearDERControl_Handler,
+		},
+		{
 			MethodName: "ClearDisplayMessage",
 			Handler:    _CommandService_ClearDisplayMessage_Handler,
+		},
+		{
+			MethodName: "ClearTariffs",
+			Handler:    _CommandService_ClearTariffs_Handler,
 		},
 		{
 			MethodName: "ClearVariableMonitoring",
@@ -1464,6 +2172,18 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_GetBaseReport_Handler,
 		},
 		{
+			MethodName: "GetChargingProfiles",
+			Handler:    _CommandService_GetChargingProfiles_Handler,
+		},
+		{
+			MethodName: "GetCompositeSchedule",
+			Handler:    _CommandService_GetCompositeSchedule_Handler,
+		},
+		{
+			MethodName: "GetDERControl",
+			Handler:    _CommandService_GetDERControl_Handler,
+		},
+		{
 			MethodName: "GetDisplayMessages",
 			Handler:    _CommandService_GetDisplayMessages_Handler,
 		},
@@ -1484,8 +2204,16 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_GetMonitoringReport_Handler,
 		},
 		{
+			MethodName: "GetPeriodicEventStream",
+			Handler:    _CommandService_GetPeriodicEventStream_Handler,
+		},
+		{
 			MethodName: "GetReport",
 			Handler:    _CommandService_GetReport_Handler,
+		},
+		{
+			MethodName: "GetTariffs",
+			Handler:    _CommandService_GetTariffs_Handler,
 		},
 		{
 			MethodName: "GetTransactionStatus",
@@ -1498,6 +2226,14 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "InstallCertificate",
 			Handler:    _CommandService_InstallCertificate_Handler,
+		},
+		{
+			MethodName: "NotifyAllowedEnergyTransfer",
+			Handler:    _CommandService_NotifyAllowedEnergyTransfer_Handler,
+		},
+		{
+			MethodName: "RequestBatterySwap",
+			Handler:    _CommandService_RequestBatterySwap_Handler,
 		},
 		{
 			MethodName: "RequestStartTransaction",
@@ -1518,6 +2254,18 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendLocalList",
 			Handler:    _CommandService_SendLocalList_Handler,
+		},
+		{
+			MethodName: "SetChargingProfile",
+			Handler:    _CommandService_SetChargingProfile_Handler,
+		},
+		{
+			MethodName: "SetDERControl",
+			Handler:    _CommandService_SetDERControl_Handler,
+		},
+		{
+			MethodName: "SetDefaultTariff",
+			Handler:    _CommandService_SetDefaultTariff_Handler,
 		},
 		{
 			MethodName: "SetDisplayMessage",
@@ -1552,8 +2300,16 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_UnlockConnector_Handler,
 		},
 		{
+			MethodName: "UpdateDynamicSchedule",
+			Handler:    _CommandService_UpdateDynamicSchedule_Handler,
+		},
+		{
 			MethodName: "UpdateFirmware",
 			Handler:    _CommandService_UpdateFirmware_Handler,
+		},
+		{
+			MethodName: "UsePriorityCharging",
+			Handler:    _CommandService_UsePriorityCharging_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
