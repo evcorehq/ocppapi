@@ -26,6 +26,8 @@ with the section names of Conventional Changelog. The project follows
   Security: `ocpp201/command`, `ocpp201/events`, `ocpp201/data` and
   `ocpp201/decider`, over gRPC, REST and MCP. `ocpp201/messages` and
   `ocpp201/types` hold the messages and datatypes that they share.
+- Administration API: `basic_auth_password` in CreateStation and
+  SetAuthorizationKey, the password of an OCPP 2.0.1 station as text.
 - Certificate renewal of OCPP 1.6 (Security Whitepaper, use cases A02 and
   A03): the Command API has CertificateSigned and ExtendedTriggerMessage, and
   the Decider API has SignCertificate. The Command API now has every operation

@@ -113,14 +113,20 @@ message CreateStationRequest {
   int32 security_profile = 2;
 
   // Optional. The password of the station: 16 to 20 bytes in hexadecimal, so
-  // 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it
-  // is unset and security_profile is 1 or 2, the engine makes one.
+  // 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the
+  // request has no password and security_profile is 1 or 2, the engine makes
+  // an authorization_key.
   optional string authorization_key = 3 [debug_redact = true];
 
   // What the certificate of the station must hold. Required when
   // security_profile is 3, and optional for a station that goes to profile 3
   // later.
   CertificateSubject certificate_subject = 4;
+
+  // Optional. The password of an OCPP 2.0.1 station, in place of
+  // authorization_key: a text of 16 to 64 characters, which the station sends
+  // as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+  optional string basic_auth_password = 5 [debug_redact = true];
 }
 
 // CreateStationResponse returns the station.
@@ -184,9 +190,14 @@ message SetAuthorizationKeyRequest {
   string station_id = 1;
 
   // Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40
-  // characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset,
-  // the engine makes one.
+  // characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request
+  // has no password, the engine makes an authorization_key.
   optional string authorization_key = 2 [debug_redact = true];
+
+  // Optional. The new password of an OCPP 2.0.1 station, in place of
+  // authorization_key: a text of 16 to 64 characters, which the station sends
+  // as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+  optional string basic_auth_password = 3 [debug_redact = true];
 }
 
 // SetAuthorizationKeyResponse returns the password that the engine made.
