@@ -252,6 +252,114 @@ func (ClearCacheStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{3}
 }
 
+// ClearChargingProfileStatus is the status in ClearChargingProfile.conf (OCPP
+// 1.6, section 7.21).
+type ClearChargingProfileStatus int32
+
+const (
+	// Not a spec value.
+	ClearChargingProfileStatus_CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED ClearChargingProfileStatus = 0
+	// Request has been accepted and will be executed.
+	ClearChargingProfileStatus_CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED ClearChargingProfileStatus = 1
+	// No charging profiles were found matching the request.
+	ClearChargingProfileStatus_CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN ClearChargingProfileStatus = 2
+)
+
+// Enum value maps for ClearChargingProfileStatus.
+var (
+	ClearChargingProfileStatus_name = map[int32]string{
+		0: "CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED",
+		1: "CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED",
+		2: "CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN",
+	}
+	ClearChargingProfileStatus_value = map[string]int32{
+		"CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED": 0,
+		"CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED":    1,
+		"CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN":     2,
+	}
+)
+
+func (x ClearChargingProfileStatus) Enum() *ClearChargingProfileStatus {
+	p := new(ClearChargingProfileStatus)
+	*p = x
+	return p
+}
+
+func (x ClearChargingProfileStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ClearChargingProfileStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[4].Descriptor()
+}
+
+func (ClearChargingProfileStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[4]
+}
+
+func (x ClearChargingProfileStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ClearChargingProfileStatus.Descriptor instead.
+func (ClearChargingProfileStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{4}
+}
+
+// GetCompositeScheduleStatus is the status in GetCompositeSchedule.conf (OCPP
+// 1.6, section 7.26).
+type GetCompositeScheduleStatus int32
+
+const (
+	// Not a spec value.
+	GetCompositeScheduleStatus_GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED GetCompositeScheduleStatus = 0
+	// Request has been accepted and will be executed.
+	GetCompositeScheduleStatus_GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED GetCompositeScheduleStatus = 1
+	// Request has not been accepted and will not be executed.
+	GetCompositeScheduleStatus_GET_COMPOSITE_SCHEDULE_STATUS_REJECTED GetCompositeScheduleStatus = 2
+)
+
+// Enum value maps for GetCompositeScheduleStatus.
+var (
+	GetCompositeScheduleStatus_name = map[int32]string{
+		0: "GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED",
+		1: "GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED",
+		2: "GET_COMPOSITE_SCHEDULE_STATUS_REJECTED",
+	}
+	GetCompositeScheduleStatus_value = map[string]int32{
+		"GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED": 0,
+		"GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED":    1,
+		"GET_COMPOSITE_SCHEDULE_STATUS_REJECTED":    2,
+	}
+)
+
+func (x GetCompositeScheduleStatus) Enum() *GetCompositeScheduleStatus {
+	p := new(GetCompositeScheduleStatus)
+	*p = x
+	return p
+}
+
+func (x GetCompositeScheduleStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GetCompositeScheduleStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[5].Descriptor()
+}
+
+func (GetCompositeScheduleStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[5]
+}
+
+func (x GetCompositeScheduleStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GetCompositeScheduleStatus.Descriptor instead.
+func (GetCompositeScheduleStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{5}
+}
+
 // RemoteStartStopStatus is the status in RemoteStartTransaction.conf and
 // RemoteStopTransaction.conf (OCPP 1.6, section 7.39).
 type RemoteStartStopStatus int32
@@ -290,11 +398,11 @@ func (x RemoteStartStopStatus) String() string {
 }
 
 func (RemoteStartStopStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[4].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[6].Descriptor()
 }
 
 func (RemoteStartStopStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[4]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[6]
 }
 
 func (x RemoteStartStopStatus) Number() protoreflect.EnumNumber {
@@ -303,7 +411,7 @@ func (x RemoteStartStopStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RemoteStartStopStatus.Descriptor instead.
 func (RemoteStartStopStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{4}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{6}
 }
 
 // ResetType is the type in Reset.req (OCPP 1.6, section 7.42).
@@ -344,11 +452,11 @@ func (x ResetType) String() string {
 }
 
 func (ResetType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[5].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[7].Descriptor()
 }
 
 func (ResetType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[5]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[7]
 }
 
 func (x ResetType) Number() protoreflect.EnumNumber {
@@ -357,7 +465,7 @@ func (x ResetType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResetType.Descriptor instead.
 func (ResetType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{5}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{7}
 }
 
 // ResetStatus is the status in Reset.conf (OCPP 1.6, section 7.41).
@@ -397,11 +505,11 @@ func (x ResetStatus) String() string {
 }
 
 func (ResetStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[6].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8].Descriptor()
 }
 
 func (ResetStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[6]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8]
 }
 
 func (x ResetStatus) Number() protoreflect.EnumNumber {
@@ -410,7 +518,7 @@ func (x ResetStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResetStatus.Descriptor instead.
 func (ResetStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{6}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{8}
 }
 
 // UnlockStatus is the status in UnlockConnector.conf (OCPP 1.6, section
@@ -455,11 +563,11 @@ func (x UnlockStatus) String() string {
 }
 
 func (UnlockStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[7].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9].Descriptor()
 }
 
 func (UnlockStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[7]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9]
 }
 
 func (x UnlockStatus) Number() protoreflect.EnumNumber {
@@ -468,7 +576,7 @@ func (x UnlockStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UnlockStatus.Descriptor instead.
 func (UnlockStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{9}
 }
 
 // CancelReservationStatus is the status in CancelReservation.conf (OCPP 1.6,
@@ -510,11 +618,11 @@ func (x CancelReservationStatus) String() string {
 }
 
 func (CancelReservationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10].Descriptor()
 }
 
 func (CancelReservationStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[8]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10]
 }
 
 func (x CancelReservationStatus) Number() protoreflect.EnumNumber {
@@ -523,7 +631,7 @@ func (x CancelReservationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CancelReservationStatus.Descriptor instead.
 func (CancelReservationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{8}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{10}
 }
 
 // ReservationStatus is the status in ReserveNow.conf (OCPP 1.6, section
@@ -580,11 +688,11 @@ func (x ReservationStatus) String() string {
 }
 
 func (ReservationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11].Descriptor()
 }
 
 func (ReservationStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[9]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11]
 }
 
 func (x ReservationStatus) Number() protoreflect.EnumNumber {
@@ -593,7 +701,7 @@ func (x ReservationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReservationStatus.Descriptor instead.
 func (ReservationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{9}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{11}
 }
 
 // UpdateType is the updateType in SendLocalList.req (OCPP 1.6, section 7.48).
@@ -635,11 +743,11 @@ func (x UpdateType) String() string {
 }
 
 func (UpdateType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12].Descriptor()
 }
 
 func (UpdateType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[10]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12]
 }
 
 func (x UpdateType) Number() protoreflect.EnumNumber {
@@ -648,7 +756,7 @@ func (x UpdateType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateType.Descriptor instead.
 func (UpdateType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{12}
 }
 
 // UpdateStatus is the status in SendLocalList.conf (OCPP 1.6, section 7.47).
@@ -697,11 +805,11 @@ func (x UpdateStatus) String() string {
 }
 
 func (UpdateStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13].Descriptor()
 }
 
 func (UpdateStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[11]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13]
 }
 
 func (x UpdateStatus) Number() protoreflect.EnumNumber {
@@ -710,7 +818,65 @@ func (x UpdateStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateStatus.Descriptor instead.
 func (UpdateStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
+}
+
+// ChargingProfileStatus is the status in SetChargingProfile.conf (OCPP 1.6,
+// section 7.11).
+type ChargingProfileStatus int32
+
+const (
+	// Not a spec value.
+	ChargingProfileStatus_CHARGING_PROFILE_STATUS_UNSPECIFIED ChargingProfileStatus = 0
+	// Request has been accepted and will be executed.
+	ChargingProfileStatus_CHARGING_PROFILE_STATUS_ACCEPTED ChargingProfileStatus = 1
+	// Request has not been accepted and will not be executed.
+	ChargingProfileStatus_CHARGING_PROFILE_STATUS_REJECTED ChargingProfileStatus = 2
+	// The Charge Point does not support the request.
+	ChargingProfileStatus_CHARGING_PROFILE_STATUS_NOT_SUPPORTED ChargingProfileStatus = 3
+)
+
+// Enum value maps for ChargingProfileStatus.
+var (
+	ChargingProfileStatus_name = map[int32]string{
+		0: "CHARGING_PROFILE_STATUS_UNSPECIFIED",
+		1: "CHARGING_PROFILE_STATUS_ACCEPTED",
+		2: "CHARGING_PROFILE_STATUS_REJECTED",
+		3: "CHARGING_PROFILE_STATUS_NOT_SUPPORTED",
+	}
+	ChargingProfileStatus_value = map[string]int32{
+		"CHARGING_PROFILE_STATUS_UNSPECIFIED":   0,
+		"CHARGING_PROFILE_STATUS_ACCEPTED":      1,
+		"CHARGING_PROFILE_STATUS_REJECTED":      2,
+		"CHARGING_PROFILE_STATUS_NOT_SUPPORTED": 3,
+	}
+)
+
+func (x ChargingProfileStatus) Enum() *ChargingProfileStatus {
+	p := new(ChargingProfileStatus)
+	*p = x
+	return p
+}
+
+func (x ChargingProfileStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ChargingProfileStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14].Descriptor()
+}
+
+func (ChargingProfileStatus) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14]
+}
+
+func (x ChargingProfileStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ChargingProfileStatus.Descriptor instead.
+func (ChargingProfileStatus) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{14}
 }
 
 // MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,
@@ -767,11 +933,11 @@ func (x MessageTrigger) String() string {
 }
 
 func (MessageTrigger) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15].Descriptor()
 }
 
 func (MessageTrigger) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[12]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15]
 }
 
 func (x MessageTrigger) Number() protoreflect.EnumNumber {
@@ -780,7 +946,7 @@ func (x MessageTrigger) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MessageTrigger.Descriptor instead.
 func (MessageTrigger) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{15}
 }
 
 // TriggerMessageStatus is the status in TriggerMessage.conf (OCPP 1.6,
@@ -826,11 +992,11 @@ func (x TriggerMessageStatus) String() string {
 }
 
 func (TriggerMessageStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16].Descriptor()
 }
 
 func (TriggerMessageStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[13]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16]
 }
 
 func (x TriggerMessageStatus) Number() protoreflect.EnumNumber {
@@ -839,7 +1005,7 @@ func (x TriggerMessageStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TriggerMessageStatus.Descriptor instead.
 func (TriggerMessageStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{16}
 }
 
 // CertificateUseEnumType is the certificateType in InstallCertificate.req and
@@ -881,11 +1047,11 @@ func (x CertificateUseEnumType) String() string {
 }
 
 func (CertificateUseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17].Descriptor()
 }
 
 func (CertificateUseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17]
 }
 
 func (x CertificateUseEnumType) Number() protoreflect.EnumNumber {
@@ -894,7 +1060,7 @@ func (x CertificateUseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CertificateUseEnumType.Descriptor instead.
 func (CertificateUseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{14}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{17}
 }
 
 // HashAlgorithmEnumType is the hashAlgorithm of a CertificateHashDataType
@@ -939,11 +1105,11 @@ func (x HashAlgorithmEnumType) String() string {
 }
 
 func (HashAlgorithmEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18].Descriptor()
 }
 
 func (HashAlgorithmEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18]
 }
 
 func (x HashAlgorithmEnumType) Number() protoreflect.EnumNumber {
@@ -952,7 +1118,7 @@ func (x HashAlgorithmEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use HashAlgorithmEnumType.Descriptor instead.
 func (HashAlgorithmEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{15}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{18}
 }
 
 // DeleteCertificateStatusEnumType is the status in DeleteCertificate.conf
@@ -997,11 +1163,11 @@ func (x DeleteCertificateStatusEnumType) String() string {
 }
 
 func (DeleteCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19].Descriptor()
 }
 
 func (DeleteCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19]
 }
 
 func (x DeleteCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1010,7 +1176,7 @@ func (x DeleteCertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DeleteCertificateStatusEnumType.Descriptor instead.
 func (DeleteCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{16}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{19}
 }
 
 // GetInstalledCertificateStatusEnumType is the status in
@@ -1052,11 +1218,11 @@ func (x GetInstalledCertificateStatusEnumType) String() string {
 }
 
 func (GetInstalledCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20].Descriptor()
 }
 
 func (GetInstalledCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20]
 }
 
 func (x GetInstalledCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1065,7 +1231,7 @@ func (x GetInstalledCertificateStatusEnumType) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use GetInstalledCertificateStatusEnumType.Descriptor instead.
 func (GetInstalledCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{17}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
 }
 
 // LogEnumType is the logType in GetLog.req (OCPP 1.6 Security Whitepaper,
@@ -1107,11 +1273,11 @@ func (x LogEnumType) String() string {
 }
 
 func (LogEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21].Descriptor()
 }
 
 func (LogEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21]
 }
 
 func (x LogEnumType) Number() protoreflect.EnumNumber {
@@ -1120,7 +1286,7 @@ func (x LogEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LogEnumType.Descriptor instead.
 func (LogEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{18}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
 }
 
 // LogStatusEnumType is the status in GetLog.conf (OCPP 1.6 Security
@@ -1167,11 +1333,11 @@ func (x LogStatusEnumType) String() string {
 }
 
 func (LogStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[22].Descriptor()
 }
 
 func (LogStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[22]
 }
 
 func (x LogStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1180,7 +1346,7 @@ func (x LogStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LogStatusEnumType.Descriptor instead.
 func (LogStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{19}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{22}
 }
 
 // CertificateStatusEnumType is the status in InstallCertificate.conf (OCPP
@@ -1227,11 +1393,11 @@ func (x CertificateStatusEnumType) String() string {
 }
 
 func (CertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[23].Descriptor()
 }
 
 func (CertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[23]
 }
 
 func (x CertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1240,7 +1406,7 @@ func (x CertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CertificateStatusEnumType.Descriptor instead.
 func (CertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{23}
 }
 
 // UpdateFirmwareStatusEnumType is the status in SignedUpdateFirmware.conf
@@ -1296,11 +1462,11 @@ func (x UpdateFirmwareStatusEnumType) String() string {
 }
 
 func (UpdateFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21].Descriptor()
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[24].Descriptor()
 }
 
 func (UpdateFirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21]
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[24]
 }
 
 func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1309,7 +1475,7 @@ func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateFirmwareStatusEnumType.Descriptor instead.
 func (UpdateFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{24}
 }
 
 // CallError is the detail of an ABORTED status: the CALLERROR that the
@@ -1697,6 +1863,139 @@ func (x *ClearCacheResponse) GetStatus() ClearCacheStatus {
 	return ClearCacheStatus_CLEAR_CACHE_STATUS_UNSPECIFIED
 }
 
+// ClearChargingProfileRequest is ClearChargingProfile.req (OCPP 1.6, section
+// 6.13). Without id, the Charge Point removes the profiles that match all the
+// given criteria (errata v4.0, item 3.26).
+type ClearChargingProfileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Optional. The id of the charging profile to clear. With it, the Charge
+	// Point ignores the other fields.
+	Id *int32 `protobuf:"varint,2,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// Optional. The connector for which to clear charging profiles. 0 means the
+	// charging profile for the overall Charge Point.
+	ConnectorId *int32 `protobuf:"varint,3,opt,name=connector_id,json=connectorId,proto3,oneof" json:"connector_id,omitempty"`
+	// Optional. The purpose of the charging profiles to clear.
+	ChargingProfilePurpose types.ChargingProfilePurposeType `protobuf:"varint,4,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp16.types.v1.ChargingProfilePurposeType" json:"charging_profile_purpose,omitempty"`
+	// Optional. The stackLevel for which to clear charging profiles.
+	StackLevel    *int32 `protobuf:"varint,5,opt,name=stack_level,json=stackLevel,proto3,oneof" json:"stack_level,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClearChargingProfileRequest) Reset() {
+	*x = ClearChargingProfileRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClearChargingProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClearChargingProfileRequest) ProtoMessage() {}
+
+func (x *ClearChargingProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClearChargingProfileRequest.ProtoReflect.Descriptor instead.
+func (*ClearChargingProfileRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ClearChargingProfileRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *ClearChargingProfileRequest) GetId() int32 {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return 0
+}
+
+func (x *ClearChargingProfileRequest) GetConnectorId() int32 {
+	if x != nil && x.ConnectorId != nil {
+		return *x.ConnectorId
+	}
+	return 0
+}
+
+func (x *ClearChargingProfileRequest) GetChargingProfilePurpose() types.ChargingProfilePurposeType {
+	if x != nil {
+		return x.ChargingProfilePurpose
+	}
+	return types.ChargingProfilePurposeType(0)
+}
+
+func (x *ClearChargingProfileRequest) GetStackLevel() int32 {
+	if x != nil && x.StackLevel != nil {
+		return *x.StackLevel
+	}
+	return 0
+}
+
+// ClearChargingProfileResponse is ClearChargingProfile.conf (OCPP 1.6,
+// section 6.14).
+type ClearChargingProfileResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Whether the Charge Point was able to execute the request.
+	Status        ClearChargingProfileStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.ClearChargingProfileStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClearChargingProfileResponse) Reset() {
+	*x = ClearChargingProfileResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClearChargingProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClearChargingProfileResponse) ProtoMessage() {}
+
+func (x *ClearChargingProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClearChargingProfileResponse.ProtoReflect.Descriptor instead.
+func (*ClearChargingProfileResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ClearChargingProfileResponse) GetStatus() ClearChargingProfileStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ClearChargingProfileStatus_CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED
+}
+
 // DataTransferRequest is DataTransfer.req sent by the Central System (OCPP
 // 1.6, section 6.15).
 type DataTransferRequest struct {
@@ -1716,7 +2015,7 @@ type DataTransferRequest struct {
 
 func (x *DataTransferRequest) Reset() {
 	*x = DataTransferRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[7]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1728,7 +2027,7 @@ func (x *DataTransferRequest) String() string {
 func (*DataTransferRequest) ProtoMessage() {}
 
 func (x *DataTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[7]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1741,7 +2040,7 @@ func (x *DataTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataTransferRequest.ProtoReflect.Descriptor instead.
 func (*DataTransferRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *DataTransferRequest) GetStationId() string {
@@ -1786,7 +2085,7 @@ type DataTransferResponse struct {
 
 func (x *DataTransferResponse) Reset() {
 	*x = DataTransferResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1798,7 +2097,7 @@ func (x *DataTransferResponse) String() string {
 func (*DataTransferResponse) ProtoMessage() {}
 
 func (x *DataTransferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1811,7 +2110,7 @@ func (x *DataTransferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataTransferResponse.ProtoReflect.Descriptor instead.
 func (*DataTransferResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{8}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DataTransferResponse) GetStatus() types.DataTransferStatus {
@@ -1828,6 +2127,157 @@ func (x *DataTransferResponse) GetData() string {
 	return ""
 }
 
+// GetCompositeScheduleRequest is GetCompositeSchedule.req (OCPP 1.6, section
+// 6.21).
+type GetCompositeScheduleRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The connector for which the schedule is requested. 0 asks for
+	// the expected consumption of the grid connection.
+	ConnectorId int32 `protobuf:"varint,2,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
+	// Required. The length of the requested schedule, in seconds.
+	Duration int32 `protobuf:"varint,3,opt,name=duration,proto3" json:"duration,omitempty"`
+	// Optional. Forces a power or current profile.
+	ChargingRateUnit types.ChargingRateUnitType `protobuf:"varint,4,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp16.types.v1.ChargingRateUnitType" json:"charging_rate_unit,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GetCompositeScheduleRequest) Reset() {
+	*x = GetCompositeScheduleRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCompositeScheduleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCompositeScheduleRequest) ProtoMessage() {}
+
+func (x *GetCompositeScheduleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCompositeScheduleRequest.ProtoReflect.Descriptor instead.
+func (*GetCompositeScheduleRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetCompositeScheduleRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *GetCompositeScheduleRequest) GetConnectorId() int32 {
+	if x != nil {
+		return x.ConnectorId
+	}
+	return 0
+}
+
+func (x *GetCompositeScheduleRequest) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *GetCompositeScheduleRequest) GetChargingRateUnit() types.ChargingRateUnitType {
+	if x != nil {
+		return x.ChargingRateUnit
+	}
+	return types.ChargingRateUnitType(0)
+}
+
+// GetCompositeScheduleResponse is GetCompositeSchedule.conf (OCPP 1.6,
+// section 6.22).
+type GetCompositeScheduleResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Whether the Charge Point was able to process the request.
+	Status GetCompositeScheduleStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.GetCompositeScheduleStatus" json:"status,omitempty"`
+	// Optional. The connector to which the charging schedule applies.
+	ConnectorId *int32 `protobuf:"varint,2,opt,name=connector_id,json=connectorId,proto3,oneof" json:"connector_id,omitempty"`
+	// Optional. The point in time to which the periods of the charging schedule
+	// are relative.
+	ScheduleStart *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=schedule_start,json=scheduleStart,proto3" json:"schedule_start,omitempty"`
+	// Optional. The planned composite charging schedule: the energy consumption
+	// over time.
+	ChargingSchedule *types.ChargingSchedule `protobuf:"bytes,4,opt,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GetCompositeScheduleResponse) Reset() {
+	*x = GetCompositeScheduleResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCompositeScheduleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCompositeScheduleResponse) ProtoMessage() {}
+
+func (x *GetCompositeScheduleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCompositeScheduleResponse.ProtoReflect.Descriptor instead.
+func (*GetCompositeScheduleResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetCompositeScheduleResponse) GetStatus() GetCompositeScheduleStatus {
+	if x != nil {
+		return x.Status
+	}
+	return GetCompositeScheduleStatus_GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED
+}
+
+func (x *GetCompositeScheduleResponse) GetConnectorId() int32 {
+	if x != nil && x.ConnectorId != nil {
+		return *x.ConnectorId
+	}
+	return 0
+}
+
+func (x *GetCompositeScheduleResponse) GetScheduleStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduleStart
+	}
+	return nil
+}
+
+func (x *GetCompositeScheduleResponse) GetChargingSchedule() *types.ChargingSchedule {
+	if x != nil {
+		return x.ChargingSchedule
+	}
+	return nil
+}
+
 // GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
 type GetConfigurationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1841,7 +2291,7 @@ type GetConfigurationRequest struct {
 
 func (x *GetConfigurationRequest) Reset() {
 	*x = GetConfigurationRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[9]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1853,7 +2303,7 @@ func (x *GetConfigurationRequest) String() string {
 func (*GetConfigurationRequest) ProtoMessage() {}
 
 func (x *GetConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[9]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1866,7 +2316,7 @@ func (x *GetConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*GetConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{9}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetConfigurationRequest) GetStationId() string {
@@ -1900,7 +2350,7 @@ type KeyValue struct {
 
 func (x *KeyValue) Reset() {
 	*x = KeyValue{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1912,7 +2362,7 @@ func (x *KeyValue) String() string {
 func (*KeyValue) ProtoMessage() {}
 
 func (x *KeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1925,7 +2375,7 @@ func (x *KeyValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KeyValue.ProtoReflect.Descriptor instead.
 func (*KeyValue) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *KeyValue) GetKey() string {
@@ -1963,7 +2413,7 @@ type GetConfigurationResponse struct {
 
 func (x *GetConfigurationResponse) Reset() {
 	*x = GetConfigurationResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[11]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1975,7 +2425,7 @@ func (x *GetConfigurationResponse) String() string {
 func (*GetConfigurationResponse) ProtoMessage() {}
 
 func (x *GetConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[11]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1988,7 +2438,7 @@ func (x *GetConfigurationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*GetConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetConfigurationResponse) GetConfigurationKey() []*KeyValue {
@@ -2026,7 +2476,7 @@ type RemoteStartTransactionRequest struct {
 
 func (x *RemoteStartTransactionRequest) Reset() {
 	*x = RemoteStartTransactionRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2038,7 +2488,7 @@ func (x *RemoteStartTransactionRequest) String() string {
 func (*RemoteStartTransactionRequest) ProtoMessage() {}
 
 func (x *RemoteStartTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2051,7 +2501,7 @@ func (x *RemoteStartTransactionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoteStartTransactionRequest.ProtoReflect.Descriptor instead.
 func (*RemoteStartTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RemoteStartTransactionRequest) GetStationId() string {
@@ -2094,7 +2544,7 @@ type RemoteStartTransactionResponse struct {
 
 func (x *RemoteStartTransactionResponse) Reset() {
 	*x = RemoteStartTransactionResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[13]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2106,7 +2556,7 @@ func (x *RemoteStartTransactionResponse) String() string {
 func (*RemoteStartTransactionResponse) ProtoMessage() {}
 
 func (x *RemoteStartTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[13]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2119,7 +2569,7 @@ func (x *RemoteStartTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoteStartTransactionResponse.ProtoReflect.Descriptor instead.
 func (*RemoteStartTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *RemoteStartTransactionResponse) GetStatus() RemoteStartStopStatus {
@@ -2143,7 +2593,7 @@ type RemoteStopTransactionRequest struct {
 
 func (x *RemoteStopTransactionRequest) Reset() {
 	*x = RemoteStopTransactionRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[14]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2155,7 +2605,7 @@ func (x *RemoteStopTransactionRequest) String() string {
 func (*RemoteStopTransactionRequest) ProtoMessage() {}
 
 func (x *RemoteStopTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[14]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2168,7 +2618,7 @@ func (x *RemoteStopTransactionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoteStopTransactionRequest.ProtoReflect.Descriptor instead.
 func (*RemoteStopTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{14}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RemoteStopTransactionRequest) GetStationId() string {
@@ -2197,7 +2647,7 @@ type RemoteStopTransactionResponse struct {
 
 func (x *RemoteStopTransactionResponse) Reset() {
 	*x = RemoteStopTransactionResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[15]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2209,7 +2659,7 @@ func (x *RemoteStopTransactionResponse) String() string {
 func (*RemoteStopTransactionResponse) ProtoMessage() {}
 
 func (x *RemoteStopTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[15]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2222,7 +2672,7 @@ func (x *RemoteStopTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoteStopTransactionResponse.ProtoReflect.Descriptor instead.
 func (*RemoteStopTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{15}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RemoteStopTransactionResponse) GetStatus() RemoteStartStopStatus {
@@ -2245,7 +2695,7 @@ type ResetRequest struct {
 
 func (x *ResetRequest) Reset() {
 	*x = ResetRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[16]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2257,7 +2707,7 @@ func (x *ResetRequest) String() string {
 func (*ResetRequest) ProtoMessage() {}
 
 func (x *ResetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[16]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2270,7 +2720,7 @@ func (x *ResetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetRequest.ProtoReflect.Descriptor instead.
 func (*ResetRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{16}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ResetRequest) GetStationId() string {
@@ -2298,7 +2748,7 @@ type ResetResponse struct {
 
 func (x *ResetResponse) Reset() {
 	*x = ResetResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[17]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2310,7 +2760,7 @@ func (x *ResetResponse) String() string {
 func (*ResetResponse) ProtoMessage() {}
 
 func (x *ResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[17]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2323,7 +2773,7 @@ func (x *ResetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetResponse.ProtoReflect.Descriptor instead.
 func (*ResetResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{17}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ResetResponse) GetStatus() ResetStatus {
@@ -2346,7 +2796,7 @@ type UnlockConnectorRequest struct {
 
 func (x *UnlockConnectorRequest) Reset() {
 	*x = UnlockConnectorRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[18]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2358,7 +2808,7 @@ func (x *UnlockConnectorRequest) String() string {
 func (*UnlockConnectorRequest) ProtoMessage() {}
 
 func (x *UnlockConnectorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[18]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2371,7 +2821,7 @@ func (x *UnlockConnectorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnlockConnectorRequest.ProtoReflect.Descriptor instead.
 func (*UnlockConnectorRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{18}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UnlockConnectorRequest) GetStationId() string {
@@ -2399,7 +2849,7 @@ type UnlockConnectorResponse struct {
 
 func (x *UnlockConnectorResponse) Reset() {
 	*x = UnlockConnectorResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[19]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2861,7 @@ func (x *UnlockConnectorResponse) String() string {
 func (*UnlockConnectorResponse) ProtoMessage() {}
 
 func (x *UnlockConnectorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[19]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2424,7 +2874,7 @@ func (x *UnlockConnectorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnlockConnectorResponse.ProtoReflect.Descriptor instead.
 func (*UnlockConnectorResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{19}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UnlockConnectorResponse) GetStatus() UnlockStatus {
@@ -2447,7 +2897,7 @@ type CancelReservationRequest struct {
 
 func (x *CancelReservationRequest) Reset() {
 	*x = CancelReservationRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2459,7 +2909,7 @@ func (x *CancelReservationRequest) String() string {
 func (*CancelReservationRequest) ProtoMessage() {}
 
 func (x *CancelReservationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[20]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2472,7 +2922,7 @@ func (x *CancelReservationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelReservationRequest.ProtoReflect.Descriptor instead.
 func (*CancelReservationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CancelReservationRequest) GetStationId() string {
@@ -2501,7 +2951,7 @@ type CancelReservationResponse struct {
 
 func (x *CancelReservationResponse) Reset() {
 	*x = CancelReservationResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2513,7 +2963,7 @@ func (x *CancelReservationResponse) String() string {
 func (*CancelReservationResponse) ProtoMessage() {}
 
 func (x *CancelReservationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[21]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2526,7 +2976,7 @@ func (x *CancelReservationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelReservationResponse.ProtoReflect.Descriptor instead.
 func (*CancelReservationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CancelReservationResponse) GetStatus() CancelReservationStatus {
@@ -2561,7 +3011,7 @@ type GetDiagnosticsRequest struct {
 
 func (x *GetDiagnosticsRequest) Reset() {
 	*x = GetDiagnosticsRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2573,7 +3023,7 @@ func (x *GetDiagnosticsRequest) String() string {
 func (*GetDiagnosticsRequest) ProtoMessage() {}
 
 func (x *GetDiagnosticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2586,7 +3036,7 @@ func (x *GetDiagnosticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDiagnosticsRequest.ProtoReflect.Descriptor instead.
 func (*GetDiagnosticsRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{22}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetDiagnosticsRequest) GetStationId() string {
@@ -2643,7 +3093,7 @@ type GetDiagnosticsResponse struct {
 
 func (x *GetDiagnosticsResponse) Reset() {
 	*x = GetDiagnosticsResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2655,7 +3105,7 @@ func (x *GetDiagnosticsResponse) String() string {
 func (*GetDiagnosticsResponse) ProtoMessage() {}
 
 func (x *GetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2668,7 +3118,7 @@ func (x *GetDiagnosticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDiagnosticsResponse.ProtoReflect.Descriptor instead.
 func (*GetDiagnosticsResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{23}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetDiagnosticsResponse) GetFileName() string {
@@ -2690,7 +3140,7 @@ type GetLocalListVersionRequest struct {
 
 func (x *GetLocalListVersionRequest) Reset() {
 	*x = GetLocalListVersionRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2702,7 +3152,7 @@ func (x *GetLocalListVersionRequest) String() string {
 func (*GetLocalListVersionRequest) ProtoMessage() {}
 
 func (x *GetLocalListVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[24]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2715,7 +3165,7 @@ func (x *GetLocalListVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocalListVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetLocalListVersionRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{24}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetLocalListVersionRequest) GetStationId() string {
@@ -2739,7 +3189,7 @@ type GetLocalListVersionResponse struct {
 
 func (x *GetLocalListVersionResponse) Reset() {
 	*x = GetLocalListVersionResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2751,7 +3201,7 @@ func (x *GetLocalListVersionResponse) String() string {
 func (*GetLocalListVersionResponse) ProtoMessage() {}
 
 func (x *GetLocalListVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[25]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2764,7 +3214,7 @@ func (x *GetLocalListVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocalListVersionResponse.ProtoReflect.Descriptor instead.
 func (*GetLocalListVersionResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{25}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GetLocalListVersionResponse) GetListVersion() int32 {
@@ -2797,7 +3247,7 @@ type ReserveNowRequest struct {
 
 func (x *ReserveNowRequest) Reset() {
 	*x = ReserveNowRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2809,7 +3259,7 @@ func (x *ReserveNowRequest) String() string {
 func (*ReserveNowRequest) ProtoMessage() {}
 
 func (x *ReserveNowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2822,7 +3272,7 @@ func (x *ReserveNowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveNowRequest.ProtoReflect.Descriptor instead.
 func (*ReserveNowRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{26}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ReserveNowRequest) GetStationId() string {
@@ -2878,7 +3328,7 @@ type ReserveNowResponse struct {
 
 func (x *ReserveNowResponse) Reset() {
 	*x = ReserveNowResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2890,7 +3340,7 @@ func (x *ReserveNowResponse) String() string {
 func (*ReserveNowResponse) ProtoMessage() {}
 
 func (x *ReserveNowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2903,7 +3353,7 @@ func (x *ReserveNowResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveNowResponse.ProtoReflect.Descriptor instead.
 func (*ReserveNowResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{27}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ReserveNowResponse) GetStatus() ReservationStatus {
@@ -2930,7 +3380,7 @@ type AuthorizationData struct {
 
 func (x *AuthorizationData) Reset() {
 	*x = AuthorizationData{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2942,7 +3392,7 @@ func (x *AuthorizationData) String() string {
 func (*AuthorizationData) ProtoMessage() {}
 
 func (x *AuthorizationData) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[28]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2955,7 +3405,7 @@ func (x *AuthorizationData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizationData.ProtoReflect.Descriptor instead.
 func (*AuthorizationData) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{28}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *AuthorizationData) GetIdTag() string {
@@ -2991,7 +3441,7 @@ type SendLocalListRequest struct {
 
 func (x *SendLocalListRequest) Reset() {
 	*x = SendLocalListRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3003,7 +3453,7 @@ func (x *SendLocalListRequest) String() string {
 func (*SendLocalListRequest) ProtoMessage() {}
 
 func (x *SendLocalListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[29]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3016,7 +3466,7 @@ func (x *SendLocalListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendLocalListRequest.ProtoReflect.Descriptor instead.
 func (*SendLocalListRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{29}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *SendLocalListRequest) GetStationId() string {
@@ -3058,7 +3508,7 @@ type SendLocalListResponse struct {
 
 func (x *SendLocalListResponse) Reset() {
 	*x = SendLocalListResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3070,7 +3520,7 @@ func (x *SendLocalListResponse) String() string {
 func (*SendLocalListResponse) ProtoMessage() {}
 
 func (x *SendLocalListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3083,7 +3533,7 @@ func (x *SendLocalListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendLocalListResponse.ProtoReflect.Descriptor instead.
 func (*SendLocalListResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{30}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *SendLocalListResponse) GetStatus() UpdateStatus {
@@ -3091,6 +3541,122 @@ func (x *SendLocalListResponse) GetStatus() UpdateStatus {
 		return x.Status
 	}
 	return UpdateStatus_UPDATE_STATUS_UNSPECIFIED
+}
+
+// SetChargingProfileRequest is SetChargingProfile.req (OCPP 1.6, section
+// 6.43).
+type SetChargingProfileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The connector to which the charging profile applies. With 0, a
+	// ChargePointMaxProfile limits the whole Charge Point, and a
+	// TxDefaultProfile applies to new transactions on every connector (errata
+	// v4.0, item 3.53).
+	ConnectorId int32 `protobuf:"varint,2,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
+	// Required. The charging profile to set at the Charge Point. A TxProfile
+	// needs the id of its transaction (section 5.16).
+	CsChargingProfiles *types.ChargingProfile `protobuf:"bytes,3,opt,name=cs_charging_profiles,json=csChargingProfiles,proto3" json:"cs_charging_profiles,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *SetChargingProfileRequest) Reset() {
+	*x = SetChargingProfileRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetChargingProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetChargingProfileRequest) ProtoMessage() {}
+
+func (x *SetChargingProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetChargingProfileRequest.ProtoReflect.Descriptor instead.
+func (*SetChargingProfileRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *SetChargingProfileRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *SetChargingProfileRequest) GetConnectorId() int32 {
+	if x != nil {
+		return x.ConnectorId
+	}
+	return 0
+}
+
+func (x *SetChargingProfileRequest) GetCsChargingProfiles() *types.ChargingProfile {
+	if x != nil {
+		return x.CsChargingProfiles
+	}
+	return nil
+}
+
+// SetChargingProfileResponse is SetChargingProfile.conf (OCPP 1.6, section
+// 6.44).
+type SetChargingProfileResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Whether the Charge Point accepts the charging profile.
+	Status        ChargingProfileStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.ChargingProfileStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetChargingProfileResponse) Reset() {
+	*x = SetChargingProfileResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetChargingProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetChargingProfileResponse) ProtoMessage() {}
+
+func (x *SetChargingProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetChargingProfileResponse.ProtoReflect.Descriptor instead.
+func (*SetChargingProfileResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *SetChargingProfileResponse) GetStatus() ChargingProfileStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ChargingProfileStatus_CHARGING_PROFILE_STATUS_UNSPECIFIED
 }
 
 // TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51).
@@ -3108,7 +3674,7 @@ type TriggerMessageRequest struct {
 
 func (x *TriggerMessageRequest) Reset() {
 	*x = TriggerMessageRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3120,7 +3686,7 @@ func (x *TriggerMessageRequest) String() string {
 func (*TriggerMessageRequest) ProtoMessage() {}
 
 func (x *TriggerMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3133,7 +3699,7 @@ func (x *TriggerMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TriggerMessageRequest.ProtoReflect.Descriptor instead.
 func (*TriggerMessageRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{31}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TriggerMessageRequest) GetStationId() string {
@@ -3168,7 +3734,7 @@ type TriggerMessageResponse struct {
 
 func (x *TriggerMessageResponse) Reset() {
 	*x = TriggerMessageResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3180,7 +3746,7 @@ func (x *TriggerMessageResponse) String() string {
 func (*TriggerMessageResponse) ProtoMessage() {}
 
 func (x *TriggerMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[32]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3193,7 +3759,7 @@ func (x *TriggerMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TriggerMessageResponse.ProtoReflect.Descriptor instead.
 func (*TriggerMessageResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{32}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *TriggerMessageResponse) GetStatus() TriggerMessageStatus {
@@ -3224,7 +3790,7 @@ type UpdateFirmwareRequest struct {
 
 func (x *UpdateFirmwareRequest) Reset() {
 	*x = UpdateFirmwareRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3236,7 +3802,7 @@ func (x *UpdateFirmwareRequest) String() string {
 func (*UpdateFirmwareRequest) ProtoMessage() {}
 
 func (x *UpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3249,7 +3815,7 @@ func (x *UpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFirmwareRequest.ProtoReflect.Descriptor instead.
 func (*UpdateFirmwareRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{33}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UpdateFirmwareRequest) GetStationId() string {
@@ -3297,7 +3863,7 @@ type UpdateFirmwareResponse struct {
 
 func (x *UpdateFirmwareResponse) Reset() {
 	*x = UpdateFirmwareResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3309,7 +3875,7 @@ func (x *UpdateFirmwareResponse) String() string {
 func (*UpdateFirmwareResponse) ProtoMessage() {}
 
 func (x *UpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[34]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +3888,7 @@ func (x *UpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFirmwareResponse.ProtoReflect.Descriptor instead.
 func (*UpdateFirmwareResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{34}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{40}
 }
 
 // CertificateHashDataType identifies a certificate (OCPP 1.6 Security
@@ -3352,7 +3918,7 @@ type CertificateHashDataType struct {
 
 func (x *CertificateHashDataType) Reset() {
 	*x = CertificateHashDataType{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3364,7 +3930,7 @@ func (x *CertificateHashDataType) String() string {
 func (*CertificateHashDataType) ProtoMessage() {}
 
 func (x *CertificateHashDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3377,7 +3943,7 @@ func (x *CertificateHashDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CertificateHashDataType.ProtoReflect.Descriptor instead.
 func (*CertificateHashDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{35}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CertificateHashDataType) GetHashAlgorithm() HashAlgorithmEnumType {
@@ -3422,7 +3988,7 @@ type DeleteCertificateRequest struct {
 
 func (x *DeleteCertificateRequest) Reset() {
 	*x = DeleteCertificateRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3434,7 +4000,7 @@ func (x *DeleteCertificateRequest) String() string {
 func (*DeleteCertificateRequest) ProtoMessage() {}
 
 func (x *DeleteCertificateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3447,7 +4013,7 @@ func (x *DeleteCertificateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCertificateRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCertificateRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{36}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DeleteCertificateRequest) GetStationId() string {
@@ -3476,7 +4042,7 @@ type DeleteCertificateResponse struct {
 
 func (x *DeleteCertificateResponse) Reset() {
 	*x = DeleteCertificateResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3488,7 +4054,7 @@ func (x *DeleteCertificateResponse) String() string {
 func (*DeleteCertificateResponse) ProtoMessage() {}
 
 func (x *DeleteCertificateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3501,7 +4067,7 @@ func (x *DeleteCertificateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCertificateResponse.ProtoReflect.Descriptor instead.
 func (*DeleteCertificateResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{37}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DeleteCertificateResponse) GetStatus() DeleteCertificateStatusEnumType {
@@ -3525,7 +4091,7 @@ type GetInstalledCertificateIdsRequest struct {
 
 func (x *GetInstalledCertificateIdsRequest) Reset() {
 	*x = GetInstalledCertificateIdsRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3537,7 +4103,7 @@ func (x *GetInstalledCertificateIdsRequest) String() string {
 func (*GetInstalledCertificateIdsRequest) ProtoMessage() {}
 
 func (x *GetInstalledCertificateIdsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3550,7 +4116,7 @@ func (x *GetInstalledCertificateIdsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetInstalledCertificateIdsRequest.ProtoReflect.Descriptor instead.
 func (*GetInstalledCertificateIdsRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{38}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetInstalledCertificateIdsRequest) GetStationId() string {
@@ -3582,7 +4148,7 @@ type GetInstalledCertificateIdsResponse struct {
 
 func (x *GetInstalledCertificateIdsResponse) Reset() {
 	*x = GetInstalledCertificateIdsResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3594,7 +4160,7 @@ func (x *GetInstalledCertificateIdsResponse) String() string {
 func (*GetInstalledCertificateIdsResponse) ProtoMessage() {}
 
 func (x *GetInstalledCertificateIdsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3607,7 +4173,7 @@ func (x *GetInstalledCertificateIdsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetInstalledCertificateIdsResponse.ProtoReflect.Descriptor instead.
 func (*GetInstalledCertificateIdsResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{39}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetInstalledCertificateIdsResponse) GetStatus() GetInstalledCertificateStatusEnumType {
@@ -3643,7 +4209,7 @@ type LogParametersType struct {
 
 func (x *LogParametersType) Reset() {
 	*x = LogParametersType{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3655,7 +4221,7 @@ func (x *LogParametersType) String() string {
 func (*LogParametersType) ProtoMessage() {}
 
 func (x *LogParametersType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3668,7 +4234,7 @@ func (x *LogParametersType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogParametersType.ProtoReflect.Descriptor instead.
 func (*LogParametersType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{40}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *LogParametersType) GetRemoteLocation() string {
@@ -3719,7 +4285,7 @@ type GetLogRequest struct {
 
 func (x *GetLogRequest) Reset() {
 	*x = GetLogRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3731,7 +4297,7 @@ func (x *GetLogRequest) String() string {
 func (*GetLogRequest) ProtoMessage() {}
 
 func (x *GetLogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3744,7 +4310,7 @@ func (x *GetLogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogRequest.ProtoReflect.Descriptor instead.
 func (*GetLogRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{41}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetLogRequest) GetStationId() string {
@@ -3805,7 +4371,7 @@ type GetLogResponse struct {
 
 func (x *GetLogResponse) Reset() {
 	*x = GetLogResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3817,7 +4383,7 @@ func (x *GetLogResponse) String() string {
 func (*GetLogResponse) ProtoMessage() {}
 
 func (x *GetLogResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3830,7 +4396,7 @@ func (x *GetLogResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogResponse.ProtoReflect.Descriptor instead.
 func (*GetLogResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{42}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetLogResponse) GetStatus() LogStatusEnumType {
@@ -3863,7 +4429,7 @@ type InstallCertificateRequest struct {
 
 func (x *InstallCertificateRequest) Reset() {
 	*x = InstallCertificateRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3875,7 +4441,7 @@ func (x *InstallCertificateRequest) String() string {
 func (*InstallCertificateRequest) ProtoMessage() {}
 
 func (x *InstallCertificateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3888,7 +4454,7 @@ func (x *InstallCertificateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallCertificateRequest.ProtoReflect.Descriptor instead.
 func (*InstallCertificateRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{43}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *InstallCertificateRequest) GetStationId() string {
@@ -3924,7 +4490,7 @@ type InstallCertificateResponse struct {
 
 func (x *InstallCertificateResponse) Reset() {
 	*x = InstallCertificateResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3936,7 +4502,7 @@ func (x *InstallCertificateResponse) String() string {
 func (*InstallCertificateResponse) ProtoMessage() {}
 
 func (x *InstallCertificateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3949,7 +4515,7 @@ func (x *InstallCertificateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallCertificateResponse.ProtoReflect.Descriptor instead.
 func (*InstallCertificateResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{44}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *InstallCertificateResponse) GetStatus() CertificateStatusEnumType {
@@ -3980,7 +4546,7 @@ type FirmwareType struct {
 
 func (x *FirmwareType) Reset() {
 	*x = FirmwareType{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3992,7 +4558,7 @@ func (x *FirmwareType) String() string {
 func (*FirmwareType) ProtoMessage() {}
 
 func (x *FirmwareType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4005,7 +4571,7 @@ func (x *FirmwareType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirmwareType.ProtoReflect.Descriptor instead.
 func (*FirmwareType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{45}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *FirmwareType) GetLocation() string {
@@ -4067,7 +4633,7 @@ type SignedUpdateFirmwareRequest struct {
 
 func (x *SignedUpdateFirmwareRequest) Reset() {
 	*x = SignedUpdateFirmwareRequest{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4079,7 +4645,7 @@ func (x *SignedUpdateFirmwareRequest) String() string {
 func (*SignedUpdateFirmwareRequest) ProtoMessage() {}
 
 func (x *SignedUpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4092,7 +4658,7 @@ func (x *SignedUpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignedUpdateFirmwareRequest.ProtoReflect.Descriptor instead.
 func (*SignedUpdateFirmwareRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{46}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SignedUpdateFirmwareRequest) GetStationId() string {
@@ -4143,7 +4709,7 @@ type SignedUpdateFirmwareResponse struct {
 
 func (x *SignedUpdateFirmwareResponse) Reset() {
 	*x = SignedUpdateFirmwareResponse{}
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4155,7 +4721,7 @@ func (x *SignedUpdateFirmwareResponse) String() string {
 func (*SignedUpdateFirmwareResponse) ProtoMessage() {}
 
 func (x *SignedUpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4168,7 +4734,7 @@ func (x *SignedUpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignedUpdateFirmwareResponse.ProtoReflect.Descriptor instead.
 func (*SignedUpdateFirmwareResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{47}
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SignedUpdateFirmwareResponse) GetStatus() UpdateFirmwareStatusEnumType {
@@ -4206,7 +4772,20 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\"Y\n" +
 	"\x12ClearCacheResponse\x12C\n" +
-	"\x06status\x18\x01 \x01(\x0e2+.ocppapi.ocpp16.command.v1.ClearCacheStatusR\x06status\"\xa6\x01\n" +
+	"\x06status\x18\x01 \x01(\x0e2+.ocppapi.ocpp16.command.v1.ClearCacheStatusR\x06status\"\xb6\x02\n" +
+	"\x1bClearChargingProfileRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\x13\n" +
+	"\x02id\x18\x02 \x01(\x05H\x00R\x02id\x88\x01\x01\x12&\n" +
+	"\fconnector_id\x18\x03 \x01(\x05H\x01R\vconnectorId\x88\x01\x01\x12m\n" +
+	"\x18charging_profile_purpose\x18\x04 \x01(\x0e23.ocppapi.ocpp16.types.v1.ChargingProfilePurposeTypeR\x16chargingProfilePurpose\x12$\n" +
+	"\vstack_level\x18\x05 \x01(\x05H\x02R\n" +
+	"stackLevel\x88\x01\x01B\x05\n" +
+	"\x03_idB\x0f\n" +
+	"\r_connector_idB\x0e\n" +
+	"\f_stack_level\"m\n" +
+	"\x1cClearChargingProfileResponse\x12M\n" +
+	"\x06status\x18\x01 \x01(\x0e25.ocppapi.ocpp16.command.v1.ClearChargingProfileStatusR\x06status\"\xa6\x01\n" +
 	"\x13DataTransferRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1b\n" +
@@ -4219,7 +4798,19 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\x14DataTransferResponse\x12C\n" +
 	"\x06status\x18\x01 \x01(\x0e2+.ocppapi.ocpp16.types.v1.DataTransferStatusR\x06status\x12\x17\n" +
 	"\x04data\x18\x02 \x01(\tH\x00R\x04data\x88\x01\x01B\a\n" +
-	"\x05_data\"J\n" +
+	"\x05_data\"\xd8\x01\n" +
+	"\x1bGetCompositeScheduleRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12!\n" +
+	"\fconnector_id\x18\x02 \x01(\x05R\vconnectorId\x12\x1a\n" +
+	"\bduration\x18\x03 \x01(\x05R\bduration\x12[\n" +
+	"\x12charging_rate_unit\x18\x04 \x01(\x0e2-.ocppapi.ocpp16.types.v1.ChargingRateUnitTypeR\x10chargingRateUnit\"\xc1\x02\n" +
+	"\x1cGetCompositeScheduleResponse\x12M\n" +
+	"\x06status\x18\x01 \x01(\x0e25.ocppapi.ocpp16.command.v1.GetCompositeScheduleStatusR\x06status\x12&\n" +
+	"\fconnector_id\x18\x02 \x01(\x05H\x00R\vconnectorId\x88\x01\x01\x12A\n" +
+	"\x0eschedule_start\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\rscheduleStart\x12V\n" +
+	"\x11charging_schedule\x18\x04 \x01(\v2).ocppapi.ocpp16.types.v1.ChargingScheduleR\x10chargingScheduleB\x0f\n" +
+	"\r_connector_id\"J\n" +
 	"\x17GetConfigurationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12\x10\n" +
@@ -4310,7 +4901,14 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\vupdate_type\x18\x04 \x01(\x0e2%.ocppapi.ocpp16.command.v1.UpdateTypeR\n" +
 	"updateType\"X\n" +
 	"\x15SendLocalListResponse\x12?\n" +
-	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.ocpp16.command.v1.UpdateStatusR\x06status\"\xc7\x01\n" +
+	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.ocpp16.command.v1.UpdateStatusR\x06status\"\xb9\x01\n" +
+	"\x19SetChargingProfileRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12!\n" +
+	"\fconnector_id\x18\x02 \x01(\x05R\vconnectorId\x12Z\n" +
+	"\x14cs_charging_profiles\x18\x03 \x01(\v2(.ocppapi.ocpp16.types.v1.ChargingProfileR\x12csChargingProfiles\"f\n" +
+	"\x1aSetChargingProfileResponse\x12H\n" +
+	"\x06status\x18\x01 \x01(\x0e20.ocppapi.ocpp16.command.v1.ChargingProfileStatusR\x06status\"\xc7\x01\n" +
 	"\x15TriggerMessageRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12V\n" +
@@ -4412,7 +5010,15 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\x10ClearCacheStatus\x12\"\n" +
 	"\x1eCLEAR_CACHE_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bCLEAR_CACHE_STATUS_ACCEPTED\x10\x01\x12\x1f\n" +
-	"\x1bCLEAR_CACHE_STATUS_REJECTED\x10\x02*\x8f\x01\n" +
+	"\x1bCLEAR_CACHE_STATUS_REJECTED\x10\x02*\xa2\x01\n" +
+	"\x1aClearChargingProfileStatus\x12-\n" +
+	")CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED\x10\x00\x12*\n" +
+	"&CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED\x10\x01\x12)\n" +
+	"%CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN\x10\x02*\xa3\x01\n" +
+	"\x1aGetCompositeScheduleStatus\x12-\n" +
+	")GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED\x10\x00\x12*\n" +
+	"&GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED\x10\x01\x12*\n" +
+	"&GET_COMPOSITE_SCHEDULE_STATUS_REJECTED\x10\x02*\x8f\x01\n" +
 	"\x15RemoteStartStopStatus\x12(\n" +
 	"$REMOTE_START_STOP_STATUS_UNSPECIFIED\x10\x00\x12%\n" +
 	"!REMOTE_START_STOP_STATUS_ACCEPTED\x10\x01\x12%\n" +
@@ -4451,7 +5057,12 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\x16UPDATE_STATUS_ACCEPTED\x10\x01\x12\x18\n" +
 	"\x14UPDATE_STATUS_FAILED\x10\x02\x12\x1f\n" +
 	"\x1bUPDATE_STATUS_NOT_SUPPORTED\x10\x03\x12\"\n" +
-	"\x1eUPDATE_STATUS_VERSION_MISMATCH\x10\x04*\xa9\x02\n" +
+	"\x1eUPDATE_STATUS_VERSION_MISMATCH\x10\x04*\xb7\x01\n" +
+	"\x15ChargingProfileStatus\x12'\n" +
+	"#CHARGING_PROFILE_STATUS_UNSPECIFIED\x10\x00\x12$\n" +
+	" CHARGING_PROFILE_STATUS_ACCEPTED\x10\x01\x12$\n" +
+	" CHARGING_PROFILE_STATUS_REJECTED\x10\x02\x12)\n" +
+	"%CHARGING_PROFILE_STATUS_NOT_SUPPORTED\x10\x03*\xa9\x02\n" +
 	"\x0eMessageTrigger\x12\x1f\n" +
 	"\x1bMESSAGE_TRIGGER_UNSPECIFIED\x10\x00\x12%\n" +
 	"!MESSAGE_TRIGGER_BOOT_NOTIFICATION\x10\x01\x123\n" +
@@ -4503,14 +5114,16 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	")UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED\x10\x02\x126\n" +
 	"2UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED\x10\x03\x128\n" +
 	"4UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE\x10\x04\x128\n" +
-	"4UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE\x10\x052\xbb\x14\n" +
+	"4UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE\x10\x052\xd3\x17\n" +
 	"\x0eCommandService\x12~\n" +
 	"\x11CancelReservation\x123.ocppapi.ocpp16.command.v1.CancelReservationRequest\x1a4.ocppapi.ocpp16.command.v1.CancelReservationResponse\x12\x81\x01\n" +
 	"\x12ChangeAvailability\x124.ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest\x1a5.ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse\x12\x84\x01\n" +
 	"\x13ChangeConfiguration\x125.ocppapi.ocpp16.command.v1.ChangeConfigurationRequest\x1a6.ocppapi.ocpp16.command.v1.ChangeConfigurationResponse\x12i\n" +
 	"\n" +
-	"ClearCache\x12,.ocppapi.ocpp16.command.v1.ClearCacheRequest\x1a-.ocppapi.ocpp16.command.v1.ClearCacheResponse\x12o\n" +
-	"\fDataTransfer\x12..ocppapi.ocpp16.command.v1.DataTransferRequest\x1a/.ocppapi.ocpp16.command.v1.DataTransferResponse\x12{\n" +
+	"ClearCache\x12,.ocppapi.ocpp16.command.v1.ClearCacheRequest\x1a-.ocppapi.ocpp16.command.v1.ClearCacheResponse\x12\x87\x01\n" +
+	"\x14ClearChargingProfile\x126.ocppapi.ocpp16.command.v1.ClearChargingProfileRequest\x1a7.ocppapi.ocpp16.command.v1.ClearChargingProfileResponse\x12o\n" +
+	"\fDataTransfer\x12..ocppapi.ocpp16.command.v1.DataTransferRequest\x1a/.ocppapi.ocpp16.command.v1.DataTransferResponse\x12\x87\x01\n" +
+	"\x14GetCompositeSchedule\x126.ocppapi.ocpp16.command.v1.GetCompositeScheduleRequest\x1a7.ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse\x12{\n" +
 	"\x10GetConfiguration\x122.ocppapi.ocpp16.command.v1.GetConfigurationRequest\x1a3.ocppapi.ocpp16.command.v1.GetConfigurationResponse\x12u\n" +
 	"\x0eGetDiagnostics\x120.ocppapi.ocpp16.command.v1.GetDiagnosticsRequest\x1a1.ocppapi.ocpp16.command.v1.GetDiagnosticsResponse\x12\x84\x01\n" +
 	"\x13GetLocalListVersion\x125.ocppapi.ocpp16.command.v1.GetLocalListVersionRequest\x1a6.ocppapi.ocpp16.command.v1.GetLocalListVersionResponse\x12\x8d\x01\n" +
@@ -4519,7 +5132,8 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\n" +
 	"ReserveNow\x12,.ocppapi.ocpp16.command.v1.ReserveNowRequest\x1a-.ocppapi.ocpp16.command.v1.ReserveNowResponse\x12Z\n" +
 	"\x05Reset\x12'.ocppapi.ocpp16.command.v1.ResetRequest\x1a(.ocppapi.ocpp16.command.v1.ResetResponse\x12r\n" +
-	"\rSendLocalList\x12/.ocppapi.ocpp16.command.v1.SendLocalListRequest\x1a0.ocppapi.ocpp16.command.v1.SendLocalListResponse\x12u\n" +
+	"\rSendLocalList\x12/.ocppapi.ocpp16.command.v1.SendLocalListRequest\x1a0.ocppapi.ocpp16.command.v1.SendLocalListResponse\x12\x81\x01\n" +
+	"\x12SetChargingProfile\x124.ocppapi.ocpp16.command.v1.SetChargingProfileRequest\x1a5.ocppapi.ocpp16.command.v1.SetChargingProfileResponse\x12u\n" +
 	"\x0eTriggerMessage\x120.ocppapi.ocpp16.command.v1.TriggerMessageRequest\x1a1.ocppapi.ocpp16.command.v1.TriggerMessageResponse\x12x\n" +
 	"\x0fUnlockConnector\x121.ocppapi.ocpp16.command.v1.UnlockConnectorRequest\x1a2.ocppapi.ocpp16.command.v1.UnlockConnectorResponse\x12u\n" +
 	"\x0eUpdateFirmware\x120.ocppapi.ocpp16.command.v1.UpdateFirmwareRequest\x1a1.ocppapi.ocpp16.command.v1.UpdateFirmwareResponse\x12~\n" +
@@ -4541,173 +5155,199 @@ func file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 22)
-var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 25)
+var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 54)
 var file_ocppapi_ocpp16_command_v1_command_proto_goTypes = []any{
 	(AvailabilityType)(0),                      // 0: ocppapi.ocpp16.command.v1.AvailabilityType
 	(AvailabilityStatus)(0),                    // 1: ocppapi.ocpp16.command.v1.AvailabilityStatus
 	(ConfigurationStatus)(0),                   // 2: ocppapi.ocpp16.command.v1.ConfigurationStatus
 	(ClearCacheStatus)(0),                      // 3: ocppapi.ocpp16.command.v1.ClearCacheStatus
-	(RemoteStartStopStatus)(0),                 // 4: ocppapi.ocpp16.command.v1.RemoteStartStopStatus
-	(ResetType)(0),                             // 5: ocppapi.ocpp16.command.v1.ResetType
-	(ResetStatus)(0),                           // 6: ocppapi.ocpp16.command.v1.ResetStatus
-	(UnlockStatus)(0),                          // 7: ocppapi.ocpp16.command.v1.UnlockStatus
-	(CancelReservationStatus)(0),               // 8: ocppapi.ocpp16.command.v1.CancelReservationStatus
-	(ReservationStatus)(0),                     // 9: ocppapi.ocpp16.command.v1.ReservationStatus
-	(UpdateType)(0),                            // 10: ocppapi.ocpp16.command.v1.UpdateType
-	(UpdateStatus)(0),                          // 11: ocppapi.ocpp16.command.v1.UpdateStatus
-	(MessageTrigger)(0),                        // 12: ocppapi.ocpp16.command.v1.MessageTrigger
-	(TriggerMessageStatus)(0),                  // 13: ocppapi.ocpp16.command.v1.TriggerMessageStatus
-	(CertificateUseEnumType)(0),                // 14: ocppapi.ocpp16.command.v1.CertificateUseEnumType
-	(HashAlgorithmEnumType)(0),                 // 15: ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
-	(DeleteCertificateStatusEnumType)(0),       // 16: ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
-	(GetInstalledCertificateStatusEnumType)(0), // 17: ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
-	(LogEnumType)(0),                           // 18: ocppapi.ocpp16.command.v1.LogEnumType
-	(LogStatusEnumType)(0),                     // 19: ocppapi.ocpp16.command.v1.LogStatusEnumType
-	(CertificateStatusEnumType)(0),             // 20: ocppapi.ocpp16.command.v1.CertificateStatusEnumType
-	(UpdateFirmwareStatusEnumType)(0),          // 21: ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
-	(*CallError)(nil),                          // 22: ocppapi.ocpp16.command.v1.CallError
-	(*ChangeAvailabilityRequest)(nil),          // 23: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	(*ChangeAvailabilityResponse)(nil),         // 24: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	(*ChangeConfigurationRequest)(nil),         // 25: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	(*ChangeConfigurationResponse)(nil),        // 26: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	(*ClearCacheRequest)(nil),                  // 27: ocppapi.ocpp16.command.v1.ClearCacheRequest
-	(*ClearCacheResponse)(nil),                 // 28: ocppapi.ocpp16.command.v1.ClearCacheResponse
-	(*DataTransferRequest)(nil),                // 29: ocppapi.ocpp16.command.v1.DataTransferRequest
-	(*DataTransferResponse)(nil),               // 30: ocppapi.ocpp16.command.v1.DataTransferResponse
-	(*GetConfigurationRequest)(nil),            // 31: ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	(*KeyValue)(nil),                           // 32: ocppapi.ocpp16.command.v1.KeyValue
-	(*GetConfigurationResponse)(nil),           // 33: ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	(*RemoteStartTransactionRequest)(nil),      // 34: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	(*RemoteStartTransactionResponse)(nil),     // 35: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	(*RemoteStopTransactionRequest)(nil),       // 36: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	(*RemoteStopTransactionResponse)(nil),      // 37: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	(*ResetRequest)(nil),                       // 38: ocppapi.ocpp16.command.v1.ResetRequest
-	(*ResetResponse)(nil),                      // 39: ocppapi.ocpp16.command.v1.ResetResponse
-	(*UnlockConnectorRequest)(nil),             // 40: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	(*UnlockConnectorResponse)(nil),            // 41: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	(*CancelReservationRequest)(nil),           // 42: ocppapi.ocpp16.command.v1.CancelReservationRequest
-	(*CancelReservationResponse)(nil),          // 43: ocppapi.ocpp16.command.v1.CancelReservationResponse
-	(*GetDiagnosticsRequest)(nil),              // 44: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
-	(*GetDiagnosticsResponse)(nil),             // 45: ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
-	(*GetLocalListVersionRequest)(nil),         // 46: ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
-	(*GetLocalListVersionResponse)(nil),        // 47: ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
-	(*ReserveNowRequest)(nil),                  // 48: ocppapi.ocpp16.command.v1.ReserveNowRequest
-	(*ReserveNowResponse)(nil),                 // 49: ocppapi.ocpp16.command.v1.ReserveNowResponse
-	(*AuthorizationData)(nil),                  // 50: ocppapi.ocpp16.command.v1.AuthorizationData
-	(*SendLocalListRequest)(nil),               // 51: ocppapi.ocpp16.command.v1.SendLocalListRequest
-	(*SendLocalListResponse)(nil),              // 52: ocppapi.ocpp16.command.v1.SendLocalListResponse
-	(*TriggerMessageRequest)(nil),              // 53: ocppapi.ocpp16.command.v1.TriggerMessageRequest
-	(*TriggerMessageResponse)(nil),             // 54: ocppapi.ocpp16.command.v1.TriggerMessageResponse
-	(*UpdateFirmwareRequest)(nil),              // 55: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
-	(*UpdateFirmwareResponse)(nil),             // 56: ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
-	(*CertificateHashDataType)(nil),            // 57: ocppapi.ocpp16.command.v1.CertificateHashDataType
-	(*DeleteCertificateRequest)(nil),           // 58: ocppapi.ocpp16.command.v1.DeleteCertificateRequest
-	(*DeleteCertificateResponse)(nil),          // 59: ocppapi.ocpp16.command.v1.DeleteCertificateResponse
-	(*GetInstalledCertificateIdsRequest)(nil),  // 60: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
-	(*GetInstalledCertificateIdsResponse)(nil), // 61: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
-	(*LogParametersType)(nil),                  // 62: ocppapi.ocpp16.command.v1.LogParametersType
-	(*GetLogRequest)(nil),                      // 63: ocppapi.ocpp16.command.v1.GetLogRequest
-	(*GetLogResponse)(nil),                     // 64: ocppapi.ocpp16.command.v1.GetLogResponse
-	(*InstallCertificateRequest)(nil),          // 65: ocppapi.ocpp16.command.v1.InstallCertificateRequest
-	(*InstallCertificateResponse)(nil),         // 66: ocppapi.ocpp16.command.v1.InstallCertificateResponse
-	(*FirmwareType)(nil),                       // 67: ocppapi.ocpp16.command.v1.FirmwareType
-	(*SignedUpdateFirmwareRequest)(nil),        // 68: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
-	(*SignedUpdateFirmwareResponse)(nil),       // 69: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
-	(types.DataTransferStatus)(0),              // 70: ocppapi.ocpp16.types.v1.DataTransferStatus
-	(*types.ChargingProfile)(nil),              // 71: ocppapi.ocpp16.types.v1.ChargingProfile
-	(*timestamppb.Timestamp)(nil),              // 72: google.protobuf.Timestamp
-	(*types.IdTagInfo)(nil),                    // 73: ocppapi.ocpp16.types.v1.IdTagInfo
+	(ClearChargingProfileStatus)(0),            // 4: ocppapi.ocpp16.command.v1.ClearChargingProfileStatus
+	(GetCompositeScheduleStatus)(0),            // 5: ocppapi.ocpp16.command.v1.GetCompositeScheduleStatus
+	(RemoteStartStopStatus)(0),                 // 6: ocppapi.ocpp16.command.v1.RemoteStartStopStatus
+	(ResetType)(0),                             // 7: ocppapi.ocpp16.command.v1.ResetType
+	(ResetStatus)(0),                           // 8: ocppapi.ocpp16.command.v1.ResetStatus
+	(UnlockStatus)(0),                          // 9: ocppapi.ocpp16.command.v1.UnlockStatus
+	(CancelReservationStatus)(0),               // 10: ocppapi.ocpp16.command.v1.CancelReservationStatus
+	(ReservationStatus)(0),                     // 11: ocppapi.ocpp16.command.v1.ReservationStatus
+	(UpdateType)(0),                            // 12: ocppapi.ocpp16.command.v1.UpdateType
+	(UpdateStatus)(0),                          // 13: ocppapi.ocpp16.command.v1.UpdateStatus
+	(ChargingProfileStatus)(0),                 // 14: ocppapi.ocpp16.command.v1.ChargingProfileStatus
+	(MessageTrigger)(0),                        // 15: ocppapi.ocpp16.command.v1.MessageTrigger
+	(TriggerMessageStatus)(0),                  // 16: ocppapi.ocpp16.command.v1.TriggerMessageStatus
+	(CertificateUseEnumType)(0),                // 17: ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	(HashAlgorithmEnumType)(0),                 // 18: ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
+	(DeleteCertificateStatusEnumType)(0),       // 19: ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
+	(GetInstalledCertificateStatusEnumType)(0), // 20: ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
+	(LogEnumType)(0),                           // 21: ocppapi.ocpp16.command.v1.LogEnumType
+	(LogStatusEnumType)(0),                     // 22: ocppapi.ocpp16.command.v1.LogStatusEnumType
+	(CertificateStatusEnumType)(0),             // 23: ocppapi.ocpp16.command.v1.CertificateStatusEnumType
+	(UpdateFirmwareStatusEnumType)(0),          // 24: ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
+	(*CallError)(nil),                          // 25: ocppapi.ocpp16.command.v1.CallError
+	(*ChangeAvailabilityRequest)(nil),          // 26: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	(*ChangeAvailabilityResponse)(nil),         // 27: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	(*ChangeConfigurationRequest)(nil),         // 28: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	(*ChangeConfigurationResponse)(nil),        // 29: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	(*ClearCacheRequest)(nil),                  // 30: ocppapi.ocpp16.command.v1.ClearCacheRequest
+	(*ClearCacheResponse)(nil),                 // 31: ocppapi.ocpp16.command.v1.ClearCacheResponse
+	(*ClearChargingProfileRequest)(nil),        // 32: ocppapi.ocpp16.command.v1.ClearChargingProfileRequest
+	(*ClearChargingProfileResponse)(nil),       // 33: ocppapi.ocpp16.command.v1.ClearChargingProfileResponse
+	(*DataTransferRequest)(nil),                // 34: ocppapi.ocpp16.command.v1.DataTransferRequest
+	(*DataTransferResponse)(nil),               // 35: ocppapi.ocpp16.command.v1.DataTransferResponse
+	(*GetCompositeScheduleRequest)(nil),        // 36: ocppapi.ocpp16.command.v1.GetCompositeScheduleRequest
+	(*GetCompositeScheduleResponse)(nil),       // 37: ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse
+	(*GetConfigurationRequest)(nil),            // 38: ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	(*KeyValue)(nil),                           // 39: ocppapi.ocpp16.command.v1.KeyValue
+	(*GetConfigurationResponse)(nil),           // 40: ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	(*RemoteStartTransactionRequest)(nil),      // 41: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	(*RemoteStartTransactionResponse)(nil),     // 42: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	(*RemoteStopTransactionRequest)(nil),       // 43: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	(*RemoteStopTransactionResponse)(nil),      // 44: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	(*ResetRequest)(nil),                       // 45: ocppapi.ocpp16.command.v1.ResetRequest
+	(*ResetResponse)(nil),                      // 46: ocppapi.ocpp16.command.v1.ResetResponse
+	(*UnlockConnectorRequest)(nil),             // 47: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	(*UnlockConnectorResponse)(nil),            // 48: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	(*CancelReservationRequest)(nil),           // 49: ocppapi.ocpp16.command.v1.CancelReservationRequest
+	(*CancelReservationResponse)(nil),          // 50: ocppapi.ocpp16.command.v1.CancelReservationResponse
+	(*GetDiagnosticsRequest)(nil),              // 51: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	(*GetDiagnosticsResponse)(nil),             // 52: ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	(*GetLocalListVersionRequest)(nil),         // 53: ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	(*GetLocalListVersionResponse)(nil),        // 54: ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	(*ReserveNowRequest)(nil),                  // 55: ocppapi.ocpp16.command.v1.ReserveNowRequest
+	(*ReserveNowResponse)(nil),                 // 56: ocppapi.ocpp16.command.v1.ReserveNowResponse
+	(*AuthorizationData)(nil),                  // 57: ocppapi.ocpp16.command.v1.AuthorizationData
+	(*SendLocalListRequest)(nil),               // 58: ocppapi.ocpp16.command.v1.SendLocalListRequest
+	(*SendLocalListResponse)(nil),              // 59: ocppapi.ocpp16.command.v1.SendLocalListResponse
+	(*SetChargingProfileRequest)(nil),          // 60: ocppapi.ocpp16.command.v1.SetChargingProfileRequest
+	(*SetChargingProfileResponse)(nil),         // 61: ocppapi.ocpp16.command.v1.SetChargingProfileResponse
+	(*TriggerMessageRequest)(nil),              // 62: ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	(*TriggerMessageResponse)(nil),             // 63: ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	(*UpdateFirmwareRequest)(nil),              // 64: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	(*UpdateFirmwareResponse)(nil),             // 65: ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	(*CertificateHashDataType)(nil),            // 66: ocppapi.ocpp16.command.v1.CertificateHashDataType
+	(*DeleteCertificateRequest)(nil),           // 67: ocppapi.ocpp16.command.v1.DeleteCertificateRequest
+	(*DeleteCertificateResponse)(nil),          // 68: ocppapi.ocpp16.command.v1.DeleteCertificateResponse
+	(*GetInstalledCertificateIdsRequest)(nil),  // 69: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
+	(*GetInstalledCertificateIdsResponse)(nil), // 70: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
+	(*LogParametersType)(nil),                  // 71: ocppapi.ocpp16.command.v1.LogParametersType
+	(*GetLogRequest)(nil),                      // 72: ocppapi.ocpp16.command.v1.GetLogRequest
+	(*GetLogResponse)(nil),                     // 73: ocppapi.ocpp16.command.v1.GetLogResponse
+	(*InstallCertificateRequest)(nil),          // 74: ocppapi.ocpp16.command.v1.InstallCertificateRequest
+	(*InstallCertificateResponse)(nil),         // 75: ocppapi.ocpp16.command.v1.InstallCertificateResponse
+	(*FirmwareType)(nil),                       // 76: ocppapi.ocpp16.command.v1.FirmwareType
+	(*SignedUpdateFirmwareRequest)(nil),        // 77: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
+	(*SignedUpdateFirmwareResponse)(nil),       // 78: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
+	(types.ChargingProfilePurposeType)(0),      // 79: ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
+	(types.DataTransferStatus)(0),              // 80: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(types.ChargingRateUnitType)(0),            // 81: ocppapi.ocpp16.types.v1.ChargingRateUnitType
+	(*timestamppb.Timestamp)(nil),              // 82: google.protobuf.Timestamp
+	(*types.ChargingSchedule)(nil),             // 83: ocppapi.ocpp16.types.v1.ChargingSchedule
+	(*types.ChargingProfile)(nil),              // 84: ocppapi.ocpp16.types.v1.ChargingProfile
+	(*types.IdTagInfo)(nil),                    // 85: ocppapi.ocpp16.types.v1.IdTagInfo
 }
 var file_ocppapi_ocpp16_command_v1_command_proto_depIdxs = []int32{
 	0,  // 0: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest.type:type_name -> ocppapi.ocpp16.command.v1.AvailabilityType
 	1,  // 1: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse.status:type_name -> ocppapi.ocpp16.command.v1.AvailabilityStatus
 	2,  // 2: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse.status:type_name -> ocppapi.ocpp16.command.v1.ConfigurationStatus
 	3,  // 3: ocppapi.ocpp16.command.v1.ClearCacheResponse.status:type_name -> ocppapi.ocpp16.command.v1.ClearCacheStatus
-	70, // 4: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
-	32, // 5: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
-	71, // 6: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
-	4,  // 7: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
-	4,  // 8: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
-	5,  // 9: ocppapi.ocpp16.command.v1.ResetRequest.type:type_name -> ocppapi.ocpp16.command.v1.ResetType
-	6,  // 10: ocppapi.ocpp16.command.v1.ResetResponse.status:type_name -> ocppapi.ocpp16.command.v1.ResetStatus
-	7,  // 11: ocppapi.ocpp16.command.v1.UnlockConnectorResponse.status:type_name -> ocppapi.ocpp16.command.v1.UnlockStatus
-	8,  // 12: ocppapi.ocpp16.command.v1.CancelReservationResponse.status:type_name -> ocppapi.ocpp16.command.v1.CancelReservationStatus
-	72, // 13: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.start_time:type_name -> google.protobuf.Timestamp
-	72, // 14: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.stop_time:type_name -> google.protobuf.Timestamp
-	72, // 15: ocppapi.ocpp16.command.v1.ReserveNowRequest.expiry_date:type_name -> google.protobuf.Timestamp
-	9,  // 16: ocppapi.ocpp16.command.v1.ReserveNowResponse.status:type_name -> ocppapi.ocpp16.command.v1.ReservationStatus
-	73, // 17: ocppapi.ocpp16.command.v1.AuthorizationData.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	50, // 18: ocppapi.ocpp16.command.v1.SendLocalListRequest.local_authorization_list:type_name -> ocppapi.ocpp16.command.v1.AuthorizationData
-	10, // 19: ocppapi.ocpp16.command.v1.SendLocalListRequest.update_type:type_name -> ocppapi.ocpp16.command.v1.UpdateType
-	11, // 20: ocppapi.ocpp16.command.v1.SendLocalListResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateStatus
-	12, // 21: ocppapi.ocpp16.command.v1.TriggerMessageRequest.requested_message:type_name -> ocppapi.ocpp16.command.v1.MessageTrigger
-	13, // 22: ocppapi.ocpp16.command.v1.TriggerMessageResponse.status:type_name -> ocppapi.ocpp16.command.v1.TriggerMessageStatus
-	72, // 23: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest.retrieve_date:type_name -> google.protobuf.Timestamp
-	15, // 24: ocppapi.ocpp16.command.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
-	57, // 25: ocppapi.ocpp16.command.v1.DeleteCertificateRequest.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
-	16, // 26: ocppapi.ocpp16.command.v1.DeleteCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
-	14, // 27: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
-	17, // 28: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.status:type_name -> ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
-	57, // 29: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
-	72, // 30: ocppapi.ocpp16.command.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
-	72, // 31: ocppapi.ocpp16.command.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
-	18, // 32: ocppapi.ocpp16.command.v1.GetLogRequest.log_type:type_name -> ocppapi.ocpp16.command.v1.LogEnumType
-	62, // 33: ocppapi.ocpp16.command.v1.GetLogRequest.log:type_name -> ocppapi.ocpp16.command.v1.LogParametersType
-	19, // 34: ocppapi.ocpp16.command.v1.GetLogResponse.status:type_name -> ocppapi.ocpp16.command.v1.LogStatusEnumType
-	14, // 35: ocppapi.ocpp16.command.v1.InstallCertificateRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
-	20, // 36: ocppapi.ocpp16.command.v1.InstallCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.CertificateStatusEnumType
-	72, // 37: ocppapi.ocpp16.command.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
-	72, // 38: ocppapi.ocpp16.command.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
-	67, // 39: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest.firmware:type_name -> ocppapi.ocpp16.command.v1.FirmwareType
-	21, // 40: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
-	42, // 41: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:input_type -> ocppapi.ocpp16.command.v1.CancelReservationRequest
-	23, // 42: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	25, // 43: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	27, // 44: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
-	29, // 45: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
-	31, // 46: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	44, // 47: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:input_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
-	46, // 48: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:input_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
-	34, // 49: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	36, // 50: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	48, // 51: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:input_type -> ocppapi.ocpp16.command.v1.ReserveNowRequest
-	38, // 52: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
-	51, // 53: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:input_type -> ocppapi.ocpp16.command.v1.SendLocalListRequest
-	53, // 54: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:input_type -> ocppapi.ocpp16.command.v1.TriggerMessageRequest
-	40, // 55: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	55, // 56: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
-	58, // 57: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:input_type -> ocppapi.ocpp16.command.v1.DeleteCertificateRequest
-	60, // 58: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:input_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
-	63, // 59: ocppapi.ocpp16.command.v1.CommandService.GetLog:input_type -> ocppapi.ocpp16.command.v1.GetLogRequest
-	65, // 60: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:input_type -> ocppapi.ocpp16.command.v1.InstallCertificateRequest
-	68, // 61: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
-	43, // 62: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:output_type -> ocppapi.ocpp16.command.v1.CancelReservationResponse
-	24, // 63: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	26, // 64: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	28, // 65: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
-	30, // 66: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
-	33, // 67: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	45, // 68: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:output_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
-	47, // 69: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:output_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
-	35, // 70: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	37, // 71: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	49, // 72: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:output_type -> ocppapi.ocpp16.command.v1.ReserveNowResponse
-	39, // 73: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
-	52, // 74: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:output_type -> ocppapi.ocpp16.command.v1.SendLocalListResponse
-	54, // 75: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:output_type -> ocppapi.ocpp16.command.v1.TriggerMessageResponse
-	41, // 76: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	56, // 77: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
-	59, // 78: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:output_type -> ocppapi.ocpp16.command.v1.DeleteCertificateResponse
-	61, // 79: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:output_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
-	64, // 80: ocppapi.ocpp16.command.v1.CommandService.GetLog:output_type -> ocppapi.ocpp16.command.v1.GetLogResponse
-	66, // 81: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:output_type -> ocppapi.ocpp16.command.v1.InstallCertificateResponse
-	69, // 82: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
-	62, // [62:83] is the sub-list for method output_type
-	41, // [41:62] is the sub-list for method input_type
-	41, // [41:41] is the sub-list for extension type_name
-	41, // [41:41] is the sub-list for extension extendee
-	0,  // [0:41] is the sub-list for field type_name
+	79, // 4: ocppapi.ocpp16.command.v1.ClearChargingProfileRequest.charging_profile_purpose:type_name -> ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
+	4,  // 5: ocppapi.ocpp16.command.v1.ClearChargingProfileResponse.status:type_name -> ocppapi.ocpp16.command.v1.ClearChargingProfileStatus
+	80, // 6: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
+	81, // 7: ocppapi.ocpp16.command.v1.GetCompositeScheduleRequest.charging_rate_unit:type_name -> ocppapi.ocpp16.types.v1.ChargingRateUnitType
+	5,  // 8: ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse.status:type_name -> ocppapi.ocpp16.command.v1.GetCompositeScheduleStatus
+	82, // 9: ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse.schedule_start:type_name -> google.protobuf.Timestamp
+	83, // 10: ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse.charging_schedule:type_name -> ocppapi.ocpp16.types.v1.ChargingSchedule
+	39, // 11: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
+	84, // 12: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
+	6,  // 13: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
+	6,  // 14: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
+	7,  // 15: ocppapi.ocpp16.command.v1.ResetRequest.type:type_name -> ocppapi.ocpp16.command.v1.ResetType
+	8,  // 16: ocppapi.ocpp16.command.v1.ResetResponse.status:type_name -> ocppapi.ocpp16.command.v1.ResetStatus
+	9,  // 17: ocppapi.ocpp16.command.v1.UnlockConnectorResponse.status:type_name -> ocppapi.ocpp16.command.v1.UnlockStatus
+	10, // 18: ocppapi.ocpp16.command.v1.CancelReservationResponse.status:type_name -> ocppapi.ocpp16.command.v1.CancelReservationStatus
+	82, // 19: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.start_time:type_name -> google.protobuf.Timestamp
+	82, // 20: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.stop_time:type_name -> google.protobuf.Timestamp
+	82, // 21: ocppapi.ocpp16.command.v1.ReserveNowRequest.expiry_date:type_name -> google.protobuf.Timestamp
+	11, // 22: ocppapi.ocpp16.command.v1.ReserveNowResponse.status:type_name -> ocppapi.ocpp16.command.v1.ReservationStatus
+	85, // 23: ocppapi.ocpp16.command.v1.AuthorizationData.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	57, // 24: ocppapi.ocpp16.command.v1.SendLocalListRequest.local_authorization_list:type_name -> ocppapi.ocpp16.command.v1.AuthorizationData
+	12, // 25: ocppapi.ocpp16.command.v1.SendLocalListRequest.update_type:type_name -> ocppapi.ocpp16.command.v1.UpdateType
+	13, // 26: ocppapi.ocpp16.command.v1.SendLocalListResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateStatus
+	84, // 27: ocppapi.ocpp16.command.v1.SetChargingProfileRequest.cs_charging_profiles:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
+	14, // 28: ocppapi.ocpp16.command.v1.SetChargingProfileResponse.status:type_name -> ocppapi.ocpp16.command.v1.ChargingProfileStatus
+	15, // 29: ocppapi.ocpp16.command.v1.TriggerMessageRequest.requested_message:type_name -> ocppapi.ocpp16.command.v1.MessageTrigger
+	16, // 30: ocppapi.ocpp16.command.v1.TriggerMessageResponse.status:type_name -> ocppapi.ocpp16.command.v1.TriggerMessageStatus
+	82, // 31: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest.retrieve_date:type_name -> google.protobuf.Timestamp
+	18, // 32: ocppapi.ocpp16.command.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
+	66, // 33: ocppapi.ocpp16.command.v1.DeleteCertificateRequest.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
+	19, // 34: ocppapi.ocpp16.command.v1.DeleteCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
+	17, // 35: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	20, // 36: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.status:type_name -> ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
+	66, // 37: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
+	82, // 38: ocppapi.ocpp16.command.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
+	82, // 39: ocppapi.ocpp16.command.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
+	21, // 40: ocppapi.ocpp16.command.v1.GetLogRequest.log_type:type_name -> ocppapi.ocpp16.command.v1.LogEnumType
+	71, // 41: ocppapi.ocpp16.command.v1.GetLogRequest.log:type_name -> ocppapi.ocpp16.command.v1.LogParametersType
+	22, // 42: ocppapi.ocpp16.command.v1.GetLogResponse.status:type_name -> ocppapi.ocpp16.command.v1.LogStatusEnumType
+	17, // 43: ocppapi.ocpp16.command.v1.InstallCertificateRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	23, // 44: ocppapi.ocpp16.command.v1.InstallCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.CertificateStatusEnumType
+	82, // 45: ocppapi.ocpp16.command.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
+	82, // 46: ocppapi.ocpp16.command.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
+	76, // 47: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest.firmware:type_name -> ocppapi.ocpp16.command.v1.FirmwareType
+	24, // 48: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
+	49, // 49: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:input_type -> ocppapi.ocpp16.command.v1.CancelReservationRequest
+	26, // 50: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	28, // 51: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	30, // 52: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
+	32, // 53: ocppapi.ocpp16.command.v1.CommandService.ClearChargingProfile:input_type -> ocppapi.ocpp16.command.v1.ClearChargingProfileRequest
+	34, // 54: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
+	36, // 55: ocppapi.ocpp16.command.v1.CommandService.GetCompositeSchedule:input_type -> ocppapi.ocpp16.command.v1.GetCompositeScheduleRequest
+	38, // 56: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	51, // 57: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:input_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	53, // 58: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:input_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	41, // 59: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	43, // 60: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	55, // 61: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:input_type -> ocppapi.ocpp16.command.v1.ReserveNowRequest
+	45, // 62: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
+	58, // 63: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:input_type -> ocppapi.ocpp16.command.v1.SendLocalListRequest
+	60, // 64: ocppapi.ocpp16.command.v1.CommandService.SetChargingProfile:input_type -> ocppapi.ocpp16.command.v1.SetChargingProfileRequest
+	62, // 65: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:input_type -> ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	47, // 66: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	64, // 67: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	67, // 68: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:input_type -> ocppapi.ocpp16.command.v1.DeleteCertificateRequest
+	69, // 69: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:input_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
+	72, // 70: ocppapi.ocpp16.command.v1.CommandService.GetLog:input_type -> ocppapi.ocpp16.command.v1.GetLogRequest
+	74, // 71: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:input_type -> ocppapi.ocpp16.command.v1.InstallCertificateRequest
+	77, // 72: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
+	50, // 73: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:output_type -> ocppapi.ocpp16.command.v1.CancelReservationResponse
+	27, // 74: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	29, // 75: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	31, // 76: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
+	33, // 77: ocppapi.ocpp16.command.v1.CommandService.ClearChargingProfile:output_type -> ocppapi.ocpp16.command.v1.ClearChargingProfileResponse
+	35, // 78: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
+	37, // 79: ocppapi.ocpp16.command.v1.CommandService.GetCompositeSchedule:output_type -> ocppapi.ocpp16.command.v1.GetCompositeScheduleResponse
+	40, // 80: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	52, // 81: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:output_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	54, // 82: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:output_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	42, // 83: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	44, // 84: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	56, // 85: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:output_type -> ocppapi.ocpp16.command.v1.ReserveNowResponse
+	46, // 86: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
+	59, // 87: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:output_type -> ocppapi.ocpp16.command.v1.SendLocalListResponse
+	61, // 88: ocppapi.ocpp16.command.v1.CommandService.SetChargingProfile:output_type -> ocppapi.ocpp16.command.v1.SetChargingProfileResponse
+	63, // 89: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:output_type -> ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	48, // 90: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	65, // 91: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	68, // 92: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:output_type -> ocppapi.ocpp16.command.v1.DeleteCertificateResponse
+	70, // 93: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:output_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
+	73, // 94: ocppapi.ocpp16.command.v1.CommandService.GetLog:output_type -> ocppapi.ocpp16.command.v1.GetLogResponse
+	75, // 95: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:output_type -> ocppapi.ocpp16.command.v1.InstallCertificateResponse
+	78, // 96: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
+	73, // [73:97] is the sub-list for method output_type
+	49, // [49:73] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp16_command_v1_command_proto_init() }
@@ -4716,24 +5356,26 @@ func file_ocppapi_ocpp16_command_v1_command_proto_init() {
 		return
 	}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[7].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[8].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[9].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[10].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[12].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[22].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[23].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[14].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[16].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42].OneofWrappers = []any{}
-	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[27].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[30].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[48].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[52].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc), len(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc)),
-			NumEnums:      22,
-			NumMessages:   48,
+			NumEnums:      25,
+			NumMessages:   54,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

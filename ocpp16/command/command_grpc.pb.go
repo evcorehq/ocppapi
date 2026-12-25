@@ -23,7 +23,9 @@ const (
 	CommandService_ChangeAvailability_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/ChangeAvailability"
 	CommandService_ChangeConfiguration_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/ChangeConfiguration"
 	CommandService_ClearCache_FullMethodName                 = "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
+	CommandService_ClearChargingProfile_FullMethodName       = "/ocppapi.ocpp16.command.v1.CommandService/ClearChargingProfile"
 	CommandService_DataTransfer_FullMethodName               = "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
+	CommandService_GetCompositeSchedule_FullMethodName       = "/ocppapi.ocpp16.command.v1.CommandService/GetCompositeSchedule"
 	CommandService_GetConfiguration_FullMethodName           = "/ocppapi.ocpp16.command.v1.CommandService/GetConfiguration"
 	CommandService_GetDiagnostics_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/GetDiagnostics"
 	CommandService_GetLocalListVersion_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/GetLocalListVersion"
@@ -32,6 +34,7 @@ const (
 	CommandService_ReserveNow_FullMethodName                 = "/ocppapi.ocpp16.command.v1.CommandService/ReserveNow"
 	CommandService_Reset_FullMethodName                      = "/ocppapi.ocpp16.command.v1.CommandService/Reset"
 	CommandService_SendLocalList_FullMethodName              = "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
+	CommandService_SetChargingProfile_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/SetChargingProfile"
 	CommandService_TriggerMessage_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
 	CommandService_UnlockConnector_FullMethodName            = "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
 	CommandService_UpdateFirmware_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
@@ -52,10 +55,9 @@ const (
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
-// come later. Each request carries the station id and the fields of the
-// operation's .req message. Each response carries the fields of the .conf
-// message that the Charge Point sent.
+// CertificateSigned and ExtendedTriggerMessage come later. Each request
+// carries the station id and the fields of the operation's .req message. Each
+// response carries the fields of the .conf message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -84,10 +86,17 @@ type CommandServiceClient interface {
 	// ClearCache asks the Charge Point to clear its Authorization Cache (OCPP
 	// 1.6, section 5.4).
 	ClearCache(ctx context.Context, in *ClearCacheRequest, opts ...grpc.CallOption) (*ClearCacheResponse, error)
+	// ClearChargingProfile asks the Charge Point to remove charging profiles
+	// (OCPP 1.6, section 5.5): one profile by its id, or each profile that
+	// matches the criteria. A request with no field removes every profile.
+	ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error)
 	// DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,
 	// section 5.6). The engine passes vendorId, messageId and data through
 	// untouched.
 	DataTransfer(ctx context.Context, in *DataTransferRequest, opts ...grpc.CallOption) (*DataTransferResponse, error)
+	// GetCompositeSchedule asks the Charge Point for the schedule that results
+	// from all its charging profiles (OCPP 1.6, section 5.7).
+	GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the Charge Point for the values of configuration
 	// keys (OCPP 1.6, section 5.8).
 	GetConfiguration(ctx context.Context, in *GetConfigurationRequest, opts ...grpc.CallOption) (*GetConfigurationResponse, error)
@@ -113,6 +122,10 @@ type CommandServiceClient interface {
 	// Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
 	// Differential update fails, the CSMS sends the Full list.
 	SendLocalList(ctx context.Context, in *SendLocalListRequest, opts ...grpc.CallOption) (*SendLocalListResponse, error)
+	// SetChargingProfile installs a charging profile in the Charge Point (OCPP
+	// 1.6, section 5.16). The Charge Point keeps the profile; the engine stores
+	// no copy of it.
+	SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error)
 	// TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
 	// section 5.17).
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
@@ -191,10 +204,30 @@ func (c *commandServiceClient) ClearCache(ctx context.Context, in *ClearCacheReq
 	return out, nil
 }
 
+func (c *commandServiceClient) ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClearChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_ClearChargingProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) DataTransfer(ctx context.Context, in *DataTransferRequest, opts ...grpc.CallOption) (*DataTransferResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DataTransferResponse)
 	err := c.cc.Invoke(ctx, CommandService_DataTransfer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCompositeScheduleResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetCompositeSchedule_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -275,6 +308,16 @@ func (c *commandServiceClient) SendLocalList(ctx context.Context, in *SendLocalL
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SendLocalListResponse)
 	err := c.cc.Invoke(ctx, CommandService_SendLocalList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_SetChargingProfile_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -371,10 +414,9 @@ func (c *commandServiceClient) SignedUpdateFirmware(ctx context.Context, in *Sig
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
-// come later. Each request carries the station id and the fields of the
-// operation's .req message. Each response carries the fields of the .conf
-// message that the Charge Point sent.
+// CertificateSigned and ExtendedTriggerMessage come later. Each request
+// carries the station id and the fields of the operation's .req message. Each
+// response carries the fields of the .conf message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -403,10 +445,17 @@ type CommandServiceServer interface {
 	// ClearCache asks the Charge Point to clear its Authorization Cache (OCPP
 	// 1.6, section 5.4).
 	ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error)
+	// ClearChargingProfile asks the Charge Point to remove charging profiles
+	// (OCPP 1.6, section 5.5): one profile by its id, or each profile that
+	// matches the criteria. A request with no field removes every profile.
+	ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error)
 	// DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,
 	// section 5.6). The engine passes vendorId, messageId and data through
 	// untouched.
 	DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error)
+	// GetCompositeSchedule asks the Charge Point for the schedule that results
+	// from all its charging profiles (OCPP 1.6, section 5.7).
+	GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the Charge Point for the values of configuration
 	// keys (OCPP 1.6, section 5.8).
 	GetConfiguration(context.Context, *GetConfigurationRequest) (*GetConfigurationResponse, error)
@@ -432,6 +481,10 @@ type CommandServiceServer interface {
 	// Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
 	// Differential update fails, the CSMS sends the Full list.
 	SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error)
+	// SetChargingProfile installs a charging profile in the Charge Point (OCPP
+	// 1.6, section 5.16). The Charge Point keeps the profile; the engine stores
+	// no copy of it.
+	SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error)
 	// TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
 	// section 5.17).
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
@@ -482,8 +535,14 @@ func (UnimplementedCommandServiceServer) ChangeConfiguration(context.Context, *C
 func (UnimplementedCommandServiceServer) ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearCache not implemented")
 }
+func (UnimplementedCommandServiceServer) ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClearChargingProfile not implemented")
+}
 func (UnimplementedCommandServiceServer) DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DataTransfer not implemented")
+}
+func (UnimplementedCommandServiceServer) GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCompositeSchedule not implemented")
 }
 func (UnimplementedCommandServiceServer) GetConfiguration(context.Context, *GetConfigurationRequest) (*GetConfigurationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConfiguration not implemented")
@@ -508,6 +567,9 @@ func (UnimplementedCommandServiceServer) Reset(context.Context, *ResetRequest) (
 }
 func (UnimplementedCommandServiceServer) SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendLocalList not implemented")
+}
+func (UnimplementedCommandServiceServer) SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetChargingProfile not implemented")
 }
 func (UnimplementedCommandServiceServer) TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method TriggerMessage not implemented")
@@ -626,6 +688,24 @@ func _CommandService_ClearCache_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_ClearChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClearChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ClearChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, req.(*ClearChargingProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_DataTransfer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DataTransferRequest)
 	if err := dec(in); err != nil {
@@ -640,6 +720,24 @@ func _CommandService_DataTransfer_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).DataTransfer(ctx, req.(*DataTransferRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetCompositeSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCompositeScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetCompositeSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, req.(*GetCompositeScheduleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -784,6 +882,24 @@ func _CommandService_SendLocalList_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).SendLocalList(ctx, req.(*SendLocalListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SetChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SetChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, req.(*SetChargingProfileRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -956,8 +1072,16 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_ClearCache_Handler,
 		},
 		{
+			MethodName: "ClearChargingProfile",
+			Handler:    _CommandService_ClearChargingProfile_Handler,
+		},
+		{
 			MethodName: "DataTransfer",
 			Handler:    _CommandService_DataTransfer_Handler,
+		},
+		{
+			MethodName: "GetCompositeSchedule",
+			Handler:    _CommandService_GetCompositeSchedule_Handler,
 		},
 		{
 			MethodName: "GetConfiguration",
@@ -990,6 +1114,10 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendLocalList",
 			Handler:    _CommandService_SendLocalList_Handler,
+		},
+		{
+			MethodName: "SetChargingProfile",
+			Handler:    _CommandService_SetChargingProfile_Handler,
 		},
 		{
 			MethodName: "TriggerMessage",

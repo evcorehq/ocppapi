@@ -38,8 +38,14 @@ http:
     - selector: ocppapi.ocpp16.command.v1.CommandService.ClearCache
       post: "/v1/stations/{station_id}/ocpp16/ClearCache"
       body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ClearChargingProfile
+      post: "/v1/stations/{station_id}/ocpp16/ClearChargingProfile"
+      body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.DataTransfer
       post: "/v1/stations/{station_id}/ocpp16/DataTransfer"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetCompositeSchedule
+      post: "/v1/stations/{station_id}/ocpp16/GetCompositeSchedule"
       body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration
       post: "/v1/stations/{station_id}/ocpp16/GetConfiguration"
@@ -64,6 +70,9 @@ http:
       body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.SendLocalList
       post: "/v1/stations/{station_id}/ocpp16/SendLocalList"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.SetChargingProfile
+      post: "/v1/stations/{station_id}/ocpp16/SetChargingProfile"
       body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage
       post: "/v1/stations/{station_id}/ocpp16/TriggerMessage"
