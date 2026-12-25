@@ -373,7 +373,8 @@ func TestJSONNames_spec(t *testing.T) {
 }
 
 // Each message of the Charge Point that the CSMS learns about is one body of
-// Event, named as the spec names the message.
+// Event, named as the spec names the message. The other bodies tell of the
+// connection and of a refused CALL.
 func TestEvent_bodies(t *testing.T) {
 	t.Parallel()
 
@@ -391,6 +392,7 @@ func TestEvent_bodies(t *testing.T) {
 		"StopTransaction", dataTransfer, "DiagnosticsStatusNotification",
 		firmwareStatus, "SecurityEventNotification",
 		"LogStatusNotification", "SignedFirmwareStatusNotification",
+		"CallRefused",
 	}
 
 	if !slices.Equal(got, want) {

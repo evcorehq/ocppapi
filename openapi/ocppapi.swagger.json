@@ -5707,6 +5707,32 @@
       },
       "description": "BootNotification is BootNotification.req (OCPP 1.6, section 6.3) and the\nstatus and interval of the BootNotification.conf that the engine sent\n(section 6.4)."
     },
+    "ocppapiOcpp16EventsV1CallRefused": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "The Action of the CALL, as the Charge Point sent it. It can be one that\nthe spec does not have."
+        },
+        "uniqueId": {
+          "type": "string",
+          "description": "The UniqueId of the CALL (OCPP-J 1.6, section 4.1.4)."
+        },
+        "errorCode": {
+          "type": "string",
+          "description": "The errorCode of the CALLERROR (OCPP-J 1.6, Table 7), for example\n\"FormationViolation\"."
+        },
+        "errorDescription": {
+          "type": "string",
+          "description": "The errorDescription of the CALLERROR. For a Payload that breaks a rule, it\nnames the field and the rule."
+        },
+        "payload": {
+          "type": "string",
+          "description": "The Payload of the CALL, as the JSON text that the Charge Point sent."
+        }
+      },
+      "description": "CallRefused tells that the engine answered a CALL of the Charge Point with\na CALLERROR (OCPP-J 1.6, section 4.2.3), because the Payload breaks a rule of\nthe spec, or because the engine does not handle the Action. The engine\napplied nothing of the CALL.\n\nThe Charge Point can discard a refused message after its last retry. So the\nPayload is here as it came, for the CSMS to find what the message reported.\nIt breaks the spec: check each value before you use it."
+    },
     "ocppapiOcpp16EventsV1Connected": {
       "type": "object",
       "properties": {
@@ -5825,6 +5851,10 @@
         "signedFirmwareStatusNotification": {
           "$ref": "#/definitions/v1SignedFirmwareStatusNotification",
           "description": "The Charge Point sent SignedFirmwareStatusNotification.req."
+        },
+        "callRefused": {
+          "$ref": "#/definitions/ocppapiOcpp16EventsV1CallRefused",
+          "description": "The engine refused a CALL of the Charge Point."
         }
       },
       "description": "Event is one fact that a Charge Point reported."
@@ -7302,6 +7332,32 @@
       },
       "description": "BootNotification is a BootNotificationRequest and its answer."
     },
+    "ocppapiOcpp201EventsV1CallRefused": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "The Action of the CALL, as the Charging Station sent it. It can be one that\nthe spec does not have."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "The MessageId of the CALL (Part 4, section 4.1.4)."
+        },
+        "errorCode": {
+          "type": "string",
+          "description": "The errorCode of the CALLERROR (Part 4, Table 8), for example\n\"FormatViolation\"."
+        },
+        "errorDescription": {
+          "type": "string",
+          "description": "The errorDescription of the CALLERROR. For a payload that breaks a rule, it\nnames the field and the rule."
+        },
+        "payload": {
+          "type": "string",
+          "description": "The payload of the CALL, as the JSON text that the Charging Station sent."
+        }
+      },
+      "description": "CallRefused tells that the engine answered a CALL of the Charging Station with\na CALLERROR (Part 4, section 4.2.3), because the payload breaks a rule of\nthe spec, or because the engine does not handle the Action. The engine\napplied nothing of the CALL.\n\nThe Charging Station can discard a refused message after its last retry. So the\npayload is here as it came, for the CSMS to find what the message reported.\nIt breaks the spec: check each value before you use it."
+    },
     "ocppapiOcpp201EventsV1Connected": {
       "type": "object",
       "properties": {
@@ -7420,6 +7476,10 @@
         "statusNotification": {
           "$ref": "#/definitions/ocppapiOcpp201MessagesV1StatusNotificationRequest",
           "description": "The Charging Station sent a StatusNotificationRequest."
+        },
+        "callRefused": {
+          "$ref": "#/definitions/ocppapiOcpp201EventsV1CallRefused",
+          "description": "The engine refused a CALL of the Charging Station."
         }
       },
       "description": "Event is one fact that a Charging Station reported."

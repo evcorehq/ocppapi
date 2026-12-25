@@ -22,6 +22,11 @@
 //	SecurityEventNotification        use case A04
 //	StatusNotification               use case G01
 //
+// When the engine refuses a CALL, no event above tells of it. This one does,
+// with the payload as the Charging Station sent it:
+//
+//	CallRefused                      the engine answered with a CALLERROR
+//
 // # Delivery
 //
 // Delivery is at least once. A CSMS that reconnects passes the event_id of

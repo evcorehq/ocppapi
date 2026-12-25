@@ -148,6 +148,7 @@ type Event struct {
 	//	*Event_ReservationStatusUpdate
 	//	*Event_SecurityEventNotification
 	//	*Event_StatusNotification
+	//	*Event_CallRefused
 	Body          isEvent_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -355,6 +356,15 @@ func (x *Event) GetStatusNotification() *messages.StatusNotificationRequest {
 	return nil
 }
 
+func (x *Event) GetCallRefused() *CallRefused {
+	if x != nil {
+		if x, ok := x.Body.(*Event_CallRefused); ok {
+			return x.CallRefused
+		}
+	}
+	return nil
+}
+
 type isEvent_Body interface {
 	isEvent_Body()
 }
@@ -439,6 +449,11 @@ type Event_StatusNotification struct {
 	StatusNotification *messages.StatusNotificationRequest `protobuf:"bytes,19,opt,name=status_notification,json=statusNotification,proto3,oneof"`
 }
 
+type Event_CallRefused struct {
+	// The engine refused a CALL of the Charging Station.
+	CallRefused *CallRefused `protobuf:"bytes,20,opt,name=call_refused,json=callRefused,proto3,oneof"`
+}
+
 func (*Event_Connected) isEvent_Body() {}
 
 func (*Event_Disconnected) isEvent_Body() {}
@@ -470,6 +485,8 @@ func (*Event_ReservationStatusUpdate) isEvent_Body() {}
 func (*Event_SecurityEventNotification) isEvent_Body() {}
 
 func (*Event_StatusNotification) isEvent_Body() {}
+
+func (*Event_CallRefused) isEvent_Body() {}
 
 // Connected tells that the Charging Station opened its WebSocket connection
 // (Part 4, section 3).
@@ -576,6 +593,98 @@ func (x *Disconnected) GetReason() string {
 	return ""
 }
 
+// CallRefused tells that the engine answered a CALL of the Charging Station with
+// a CALLERROR (Part 4, section 4.2.3), because the payload breaks a rule of
+// the spec, or because the engine does not handle the Action. The engine
+// applied nothing of the CALL.
+//
+// The Charging Station can discard a refused message after its last retry. So the
+// payload is here as it came, for the CSMS to find what the message reported.
+// It breaks the spec: check each value before you use it.
+type CallRefused struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Action of the CALL, as the Charging Station sent it. It can be one that
+	// the spec does not have.
+	Action string `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
+	// The MessageId of the CALL (Part 4, section 4.1.4).
+	MessageId string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// The errorCode of the CALLERROR (Part 4, Table 8), for example
+	// "FormatViolation".
+	ErrorCode string `protobuf:"bytes,3,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	// The errorDescription of the CALLERROR. For a payload that breaks a rule, it
+	// names the field and the rule.
+	ErrorDescription string `protobuf:"bytes,4,opt,name=error_description,json=errorDescription,proto3" json:"error_description,omitempty"`
+	// The payload of the CALL, as the JSON text that the Charging Station sent.
+	Payload       string `protobuf:"bytes,5,opt,name=payload,proto3" json:"payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CallRefused) Reset() {
+	*x = CallRefused{}
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CallRefused) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CallRefused) ProtoMessage() {}
+
+func (x *CallRefused) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CallRefused.ProtoReflect.Descriptor instead.
+func (*CallRefused) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CallRefused) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *CallRefused) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *CallRefused) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *CallRefused) GetErrorDescription() string {
+	if x != nil {
+		return x.ErrorDescription
+	}
+	return ""
+}
+
+func (x *CallRefused) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
+}
+
 // BootNotification is a BootNotificationRequest and its answer.
 type BootNotification struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -589,7 +698,7 @@ type BootNotification struct {
 
 func (x *BootNotification) Reset() {
 	*x = BootNotification{}
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[5]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -601,7 +710,7 @@ func (x *BootNotification) String() string {
 func (*BootNotification) ProtoMessage() {}
 
 func (x *BootNotification) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[5]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -614,7 +723,7 @@ func (x *BootNotification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BootNotification.ProtoReflect.Descriptor instead.
 func (*BootNotification) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{5}
+	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *BootNotification) GetRequest() *messages.BootNotificationRequest {
@@ -644,7 +753,7 @@ type DataTransfer struct {
 
 func (x *DataTransfer) Reset() {
 	*x = DataTransfer{}
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[6]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -656,7 +765,7 @@ func (x *DataTransfer) String() string {
 func (*DataTransfer) ProtoMessage() {}
 
 func (x *DataTransfer) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[6]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +778,7 @@ func (x *DataTransfer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataTransfer.ProtoReflect.Descriptor instead.
 func (*DataTransfer) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{6}
+	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DataTransfer) GetRequest() *messages.DataTransferRequest {
@@ -699,7 +808,7 @@ type TransactionEvent struct {
 
 func (x *TransactionEvent) Reset() {
 	*x = TransactionEvent{}
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[7]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -711,7 +820,7 @@ func (x *TransactionEvent) String() string {
 func (*TransactionEvent) ProtoMessage() {}
 
 func (x *TransactionEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[7]
+	mi := &file_ocppapi_ocpp201_events_v1_events_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -724,7 +833,7 @@ func (x *TransactionEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionEvent.ProtoReflect.Descriptor instead.
 func (*TransactionEvent) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *TransactionEvent) GetRequest() *messages.TransactionEventRequest {
@@ -749,7 +858,7 @@ const file_ocppapi_ocpp201_events_v1_events_proto_rawDesc = "" +
 	"\x10SubscribeRequest\x12$\n" +
 	"\x0eafter_event_id\x18\x01 \x01(\tR\fafterEventId\"K\n" +
 	"\x11SubscribeResponse\x126\n" +
-	"\x05event\x18\x01 \x01(\v2 .ocppapi.ocpp201.events.v1.EventR\x05event\"\xf7\r\n" +
+	"\x05event\x18\x01 \x01(\v2 .ocppapi.ocpp201.events.v1.EventR\x05event\"\xc4\x0e\n" +
 	"\x05Event\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x1d\n" +
 	"\n" +
@@ -772,13 +881,22 @@ const file_ocppapi_ocpp201_events_v1_events_proto_rawDesc = "" +
 	"\rnotify_report\x18\x10 \x01(\v20.ocppapi.ocpp201.messages.v1.NotifyReportRequestH\x00R\fnotifyReport\x12y\n" +
 	"\x19reservation_status_update\x18\x11 \x01(\v2;.ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequestH\x00R\x17reservationStatusUpdate\x12\x7f\n" +
 	"\x1bsecurity_event_notification\x18\x12 \x01(\v2=.ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequestH\x00R\x19securityEventNotification\x12i\n" +
-	"\x13status_notification\x18\x13 \x01(\v26.ocppapi.ocpp201.messages.v1.StatusNotificationRequestH\x00R\x12statusNotificationB\x06\n" +
+	"\x13status_notification\x18\x13 \x01(\v26.ocppapi.ocpp201.messages.v1.StatusNotificationRequestH\x00R\x12statusNotification\x12K\n" +
+	"\fcall_refused\x18\x14 \x01(\v2&.ocppapi.ocpp201.events.v1.CallRefusedH\x00R\vcallRefusedB\x06\n" +
 	"\x04body\"-\n" +
 	"\tConnected\x12 \n" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\":\n" +
 	"\fDisconnected\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\rR\x04code\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xb5\x01\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xaa\x01\n" +
+	"\vCallRefused\x12\x16\n" +
+	"\x06action\x18\x01 \x01(\tR\x06action\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x02 \x01(\tR\tmessageId\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\x03 \x01(\tR\terrorCode\x12+\n" +
+	"\x11error_description\x18\x04 \x01(\tR\x10errorDescription\x12\x18\n" +
+	"\apayload\x18\x05 \x01(\tR\apayload\"\xb5\x01\n" +
 	"\x10BootNotification\x12N\n" +
 	"\arequest\x18\x01 \x01(\v24.ocppapi.ocpp201.messages.v1.BootNotificationRequestR\arequest\x12Q\n" +
 	"\bresponse\x18\x02 \x01(\v25.ocppapi.ocpp201.messages.v1.BootNotificationResponseR\bresponse\"\xa9\x01\n" +
@@ -803,67 +921,69 @@ func file_ocppapi_ocpp201_events_v1_events_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp201_events_v1_events_proto_rawDescData
 }
 
-var file_ocppapi_ocpp201_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_ocppapi_ocpp201_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_ocppapi_ocpp201_events_v1_events_proto_goTypes = []any{
 	(*SubscribeRequest)(nil),                           // 0: ocppapi.ocpp201.events.v1.SubscribeRequest
 	(*SubscribeResponse)(nil),                          // 1: ocppapi.ocpp201.events.v1.SubscribeResponse
 	(*Event)(nil),                                      // 2: ocppapi.ocpp201.events.v1.Event
 	(*Connected)(nil),                                  // 3: ocppapi.ocpp201.events.v1.Connected
 	(*Disconnected)(nil),                               // 4: ocppapi.ocpp201.events.v1.Disconnected
-	(*BootNotification)(nil),                           // 5: ocppapi.ocpp201.events.v1.BootNotification
-	(*DataTransfer)(nil),                               // 6: ocppapi.ocpp201.events.v1.DataTransfer
-	(*TransactionEvent)(nil),                           // 7: ocppapi.ocpp201.events.v1.TransactionEvent
-	(*timestamppb.Timestamp)(nil),                      // 8: google.protobuf.Timestamp
-	(*messages.FirmwareStatusNotificationRequest)(nil), // 9: ocppapi.ocpp201.messages.v1.FirmwareStatusNotificationRequest
-	(*messages.LogStatusNotificationRequest)(nil),      // 10: ocppapi.ocpp201.messages.v1.LogStatusNotificationRequest
-	(*messages.MeterValuesRequest)(nil),                // 11: ocppapi.ocpp201.messages.v1.MeterValuesRequest
-	(*messages.NotifyCustomerInformationRequest)(nil),  // 12: ocppapi.ocpp201.messages.v1.NotifyCustomerInformationRequest
-	(*messages.NotifyDisplayMessagesRequest)(nil),      // 13: ocppapi.ocpp201.messages.v1.NotifyDisplayMessagesRequest
-	(*messages.NotifyEventRequest)(nil),                // 14: ocppapi.ocpp201.messages.v1.NotifyEventRequest
-	(*messages.NotifyMonitoringReportRequest)(nil),     // 15: ocppapi.ocpp201.messages.v1.NotifyMonitoringReportRequest
-	(*messages.NotifyReportRequest)(nil),               // 16: ocppapi.ocpp201.messages.v1.NotifyReportRequest
-	(*messages.ReservationStatusUpdateRequest)(nil),    // 17: ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest
-	(*messages.SecurityEventNotificationRequest)(nil),  // 18: ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
-	(*messages.StatusNotificationRequest)(nil),         // 19: ocppapi.ocpp201.messages.v1.StatusNotificationRequest
-	(*messages.BootNotificationRequest)(nil),           // 20: ocppapi.ocpp201.messages.v1.BootNotificationRequest
-	(*messages.BootNotificationResponse)(nil),          // 21: ocppapi.ocpp201.messages.v1.BootNotificationResponse
-	(*messages.DataTransferRequest)(nil),               // 22: ocppapi.ocpp201.messages.v1.DataTransferRequest
-	(*messages.DataTransferResponse)(nil),              // 23: ocppapi.ocpp201.messages.v1.DataTransferResponse
-	(*messages.TransactionEventRequest)(nil),           // 24: ocppapi.ocpp201.messages.v1.TransactionEventRequest
-	(*messages.TransactionEventResponse)(nil),          // 25: ocppapi.ocpp201.messages.v1.TransactionEventResponse
+	(*CallRefused)(nil),                                // 5: ocppapi.ocpp201.events.v1.CallRefused
+	(*BootNotification)(nil),                           // 6: ocppapi.ocpp201.events.v1.BootNotification
+	(*DataTransfer)(nil),                               // 7: ocppapi.ocpp201.events.v1.DataTransfer
+	(*TransactionEvent)(nil),                           // 8: ocppapi.ocpp201.events.v1.TransactionEvent
+	(*timestamppb.Timestamp)(nil),                      // 9: google.protobuf.Timestamp
+	(*messages.FirmwareStatusNotificationRequest)(nil), // 10: ocppapi.ocpp201.messages.v1.FirmwareStatusNotificationRequest
+	(*messages.LogStatusNotificationRequest)(nil),      // 11: ocppapi.ocpp201.messages.v1.LogStatusNotificationRequest
+	(*messages.MeterValuesRequest)(nil),                // 12: ocppapi.ocpp201.messages.v1.MeterValuesRequest
+	(*messages.NotifyCustomerInformationRequest)(nil),  // 13: ocppapi.ocpp201.messages.v1.NotifyCustomerInformationRequest
+	(*messages.NotifyDisplayMessagesRequest)(nil),      // 14: ocppapi.ocpp201.messages.v1.NotifyDisplayMessagesRequest
+	(*messages.NotifyEventRequest)(nil),                // 15: ocppapi.ocpp201.messages.v1.NotifyEventRequest
+	(*messages.NotifyMonitoringReportRequest)(nil),     // 16: ocppapi.ocpp201.messages.v1.NotifyMonitoringReportRequest
+	(*messages.NotifyReportRequest)(nil),               // 17: ocppapi.ocpp201.messages.v1.NotifyReportRequest
+	(*messages.ReservationStatusUpdateRequest)(nil),    // 18: ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest
+	(*messages.SecurityEventNotificationRequest)(nil),  // 19: ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
+	(*messages.StatusNotificationRequest)(nil),         // 20: ocppapi.ocpp201.messages.v1.StatusNotificationRequest
+	(*messages.BootNotificationRequest)(nil),           // 21: ocppapi.ocpp201.messages.v1.BootNotificationRequest
+	(*messages.BootNotificationResponse)(nil),          // 22: ocppapi.ocpp201.messages.v1.BootNotificationResponse
+	(*messages.DataTransferRequest)(nil),               // 23: ocppapi.ocpp201.messages.v1.DataTransferRequest
+	(*messages.DataTransferResponse)(nil),              // 24: ocppapi.ocpp201.messages.v1.DataTransferResponse
+	(*messages.TransactionEventRequest)(nil),           // 25: ocppapi.ocpp201.messages.v1.TransactionEventRequest
+	(*messages.TransactionEventResponse)(nil),          // 26: ocppapi.ocpp201.messages.v1.TransactionEventResponse
 }
 var file_ocppapi_ocpp201_events_v1_events_proto_depIdxs = []int32{
 	2,  // 0: ocppapi.ocpp201.events.v1.SubscribeResponse.event:type_name -> ocppapi.ocpp201.events.v1.Event
-	8,  // 1: ocppapi.ocpp201.events.v1.Event.received_at:type_name -> google.protobuf.Timestamp
+	9,  // 1: ocppapi.ocpp201.events.v1.Event.received_at:type_name -> google.protobuf.Timestamp
 	3,  // 2: ocppapi.ocpp201.events.v1.Event.connected:type_name -> ocppapi.ocpp201.events.v1.Connected
 	4,  // 3: ocppapi.ocpp201.events.v1.Event.disconnected:type_name -> ocppapi.ocpp201.events.v1.Disconnected
-	5,  // 4: ocppapi.ocpp201.events.v1.Event.boot_notification:type_name -> ocppapi.ocpp201.events.v1.BootNotification
-	6,  // 5: ocppapi.ocpp201.events.v1.Event.data_transfer:type_name -> ocppapi.ocpp201.events.v1.DataTransfer
-	7,  // 6: ocppapi.ocpp201.events.v1.Event.transaction_event:type_name -> ocppapi.ocpp201.events.v1.TransactionEvent
-	9,  // 7: ocppapi.ocpp201.events.v1.Event.firmware_status_notification:type_name -> ocppapi.ocpp201.messages.v1.FirmwareStatusNotificationRequest
-	10, // 8: ocppapi.ocpp201.events.v1.Event.log_status_notification:type_name -> ocppapi.ocpp201.messages.v1.LogStatusNotificationRequest
-	11, // 9: ocppapi.ocpp201.events.v1.Event.meter_values:type_name -> ocppapi.ocpp201.messages.v1.MeterValuesRequest
-	12, // 10: ocppapi.ocpp201.events.v1.Event.notify_customer_information:type_name -> ocppapi.ocpp201.messages.v1.NotifyCustomerInformationRequest
-	13, // 11: ocppapi.ocpp201.events.v1.Event.notify_display_messages:type_name -> ocppapi.ocpp201.messages.v1.NotifyDisplayMessagesRequest
-	14, // 12: ocppapi.ocpp201.events.v1.Event.notify_event:type_name -> ocppapi.ocpp201.messages.v1.NotifyEventRequest
-	15, // 13: ocppapi.ocpp201.events.v1.Event.notify_monitoring_report:type_name -> ocppapi.ocpp201.messages.v1.NotifyMonitoringReportRequest
-	16, // 14: ocppapi.ocpp201.events.v1.Event.notify_report:type_name -> ocppapi.ocpp201.messages.v1.NotifyReportRequest
-	17, // 15: ocppapi.ocpp201.events.v1.Event.reservation_status_update:type_name -> ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest
-	18, // 16: ocppapi.ocpp201.events.v1.Event.security_event_notification:type_name -> ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
-	19, // 17: ocppapi.ocpp201.events.v1.Event.status_notification:type_name -> ocppapi.ocpp201.messages.v1.StatusNotificationRequest
-	20, // 18: ocppapi.ocpp201.events.v1.BootNotification.request:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationRequest
-	21, // 19: ocppapi.ocpp201.events.v1.BootNotification.response:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationResponse
-	22, // 20: ocppapi.ocpp201.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp201.messages.v1.DataTransferRequest
-	23, // 21: ocppapi.ocpp201.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp201.messages.v1.DataTransferResponse
-	24, // 22: ocppapi.ocpp201.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventRequest
-	25, // 23: ocppapi.ocpp201.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventResponse
-	0,  // 24: ocppapi.ocpp201.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp201.events.v1.SubscribeRequest
-	1,  // 25: ocppapi.ocpp201.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp201.events.v1.SubscribeResponse
-	25, // [25:26] is the sub-list for method output_type
-	24, // [24:25] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	6,  // 4: ocppapi.ocpp201.events.v1.Event.boot_notification:type_name -> ocppapi.ocpp201.events.v1.BootNotification
+	7,  // 5: ocppapi.ocpp201.events.v1.Event.data_transfer:type_name -> ocppapi.ocpp201.events.v1.DataTransfer
+	8,  // 6: ocppapi.ocpp201.events.v1.Event.transaction_event:type_name -> ocppapi.ocpp201.events.v1.TransactionEvent
+	10, // 7: ocppapi.ocpp201.events.v1.Event.firmware_status_notification:type_name -> ocppapi.ocpp201.messages.v1.FirmwareStatusNotificationRequest
+	11, // 8: ocppapi.ocpp201.events.v1.Event.log_status_notification:type_name -> ocppapi.ocpp201.messages.v1.LogStatusNotificationRequest
+	12, // 9: ocppapi.ocpp201.events.v1.Event.meter_values:type_name -> ocppapi.ocpp201.messages.v1.MeterValuesRequest
+	13, // 10: ocppapi.ocpp201.events.v1.Event.notify_customer_information:type_name -> ocppapi.ocpp201.messages.v1.NotifyCustomerInformationRequest
+	14, // 11: ocppapi.ocpp201.events.v1.Event.notify_display_messages:type_name -> ocppapi.ocpp201.messages.v1.NotifyDisplayMessagesRequest
+	15, // 12: ocppapi.ocpp201.events.v1.Event.notify_event:type_name -> ocppapi.ocpp201.messages.v1.NotifyEventRequest
+	16, // 13: ocppapi.ocpp201.events.v1.Event.notify_monitoring_report:type_name -> ocppapi.ocpp201.messages.v1.NotifyMonitoringReportRequest
+	17, // 14: ocppapi.ocpp201.events.v1.Event.notify_report:type_name -> ocppapi.ocpp201.messages.v1.NotifyReportRequest
+	18, // 15: ocppapi.ocpp201.events.v1.Event.reservation_status_update:type_name -> ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest
+	19, // 16: ocppapi.ocpp201.events.v1.Event.security_event_notification:type_name -> ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
+	20, // 17: ocppapi.ocpp201.events.v1.Event.status_notification:type_name -> ocppapi.ocpp201.messages.v1.StatusNotificationRequest
+	5,  // 18: ocppapi.ocpp201.events.v1.Event.call_refused:type_name -> ocppapi.ocpp201.events.v1.CallRefused
+	21, // 19: ocppapi.ocpp201.events.v1.BootNotification.request:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationRequest
+	22, // 20: ocppapi.ocpp201.events.v1.BootNotification.response:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationResponse
+	23, // 21: ocppapi.ocpp201.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp201.messages.v1.DataTransferRequest
+	24, // 22: ocppapi.ocpp201.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp201.messages.v1.DataTransferResponse
+	25, // 23: ocppapi.ocpp201.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventRequest
+	26, // 24: ocppapi.ocpp201.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventResponse
+	0,  // 25: ocppapi.ocpp201.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp201.events.v1.SubscribeRequest
+	1,  // 26: ocppapi.ocpp201.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp201.events.v1.SubscribeResponse
+	26, // [26:27] is the sub-list for method output_type
+	25, // [25:26] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp201_events_v1_events_proto_init() }
@@ -888,6 +1008,7 @@ func file_ocppapi_ocpp201_events_v1_events_proto_init() {
 		(*Event_ReservationStatusUpdate)(nil),
 		(*Event_SecurityEventNotification)(nil),
 		(*Event_StatusNotification)(nil),
+		(*Event_CallRefused)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -895,7 +1016,7 @@ func file_ocppapi_ocpp201_events_v1_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp201_events_v1_events_proto_rawDesc), len(file_ocppapi_ocpp201_events_v1_events_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

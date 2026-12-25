@@ -23,6 +23,11 @@
 //	LogStatusNotification              use case N01
 //	SignedFirmwareStatusNotification   use case L01
 //
+// When the engine refuses a CALL, no event above tells of it. This one does,
+// with the Payload as the Charge Point sent it:
+//
+//	CallRefused   the engine answered with a CALLERROR
+//
 // # Delivery
 //
 // Delivery is at least once. A CSMS that reconnects passes the event_id of

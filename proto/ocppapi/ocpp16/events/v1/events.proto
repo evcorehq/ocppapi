@@ -82,6 +82,8 @@ message Event {
     LogStatusNotification log_status_notification = 15;
     // The Charge Point sent SignedFirmwareStatusNotification.req.
     SignedFirmwareStatusNotification signed_firmware_status_notification = 16;
+    // The engine refused a CALL of the Charge Point.
+    CallRefused call_refused = 17;
   }
 }
 
@@ -102,6 +104,34 @@ message Disconnected {
 
   // The close reason. Empty when there was none.
   string reason = 2;
+}
+
+// CallRefused tells that the engine answered a CALL of the Charge Point with
+// a CALLERROR (OCPP-J 1.6, section 4.2.3), because the Payload breaks a rule of
+// the spec, or because the engine does not handle the Action. The engine
+// applied nothing of the CALL.
+//
+// The Charge Point can discard a refused message after its last retry. So the
+// Payload is here as it came, for the CSMS to find what the message reported.
+// It breaks the spec: check each value before you use it.
+message CallRefused {
+  // The Action of the CALL, as the Charge Point sent it. It can be one that
+  // the spec does not have.
+  string action = 1;
+
+  // The UniqueId of the CALL (OCPP-J 1.6, section 4.1.4).
+  string unique_id = 2;
+
+  // The errorCode of the CALLERROR (OCPP-J 1.6, Table 7), for example
+  // "FormationViolation".
+  string error_code = 3;
+
+  // The errorDescription of the CALLERROR. For a Payload that breaks a rule, it
+  // names the field and the rule.
+  string error_description = 4;
+
+  // The Payload of the CALL, as the JSON text that the Charge Point sent.
+  string payload = 5;
 }
 
 // BootNotification is BootNotification.req (OCPP 1.6, section 6.3) and the
