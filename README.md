@@ -8,10 +8,8 @@
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
-> **Status:** in development, before v1.0.0. The gateway contract, the
-> Administration API and the OCPP 1.6 Command, Events, Data and Decider APIs
-> are drafted; the other APIs are placeholders. The API can change in any commit.
-> Other repositories pin this module by commit until v1.0.0.
+> **Status:** in development, before v1.0.0. The API can change in any
+> version, so pin the one that you use.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview

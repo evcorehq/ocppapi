@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.1.0] - 2026-12-26
+
+The first release. The API can change in any version before v1.0.0.
+
 ### ⚠ BREAKING CHANGES
 
 - `openapi/ocppapi.swagger.json` has new names for the schemas of OCPP 2.0.1,
