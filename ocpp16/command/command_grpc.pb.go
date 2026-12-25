@@ -19,22 +19,27 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CommandService_CancelReservation_FullMethodName      = "/ocppapi.ocpp16.command.v1.CommandService/CancelReservation"
-	CommandService_ChangeAvailability_FullMethodName     = "/ocppapi.ocpp16.command.v1.CommandService/ChangeAvailability"
-	CommandService_ChangeConfiguration_FullMethodName    = "/ocppapi.ocpp16.command.v1.CommandService/ChangeConfiguration"
-	CommandService_ClearCache_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
-	CommandService_DataTransfer_FullMethodName           = "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
-	CommandService_GetConfiguration_FullMethodName       = "/ocppapi.ocpp16.command.v1.CommandService/GetConfiguration"
-	CommandService_GetDiagnostics_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/GetDiagnostics"
-	CommandService_GetLocalListVersion_FullMethodName    = "/ocppapi.ocpp16.command.v1.CommandService/GetLocalListVersion"
-	CommandService_RemoteStartTransaction_FullMethodName = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStartTransaction"
-	CommandService_RemoteStopTransaction_FullMethodName  = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStopTransaction"
-	CommandService_ReserveNow_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/ReserveNow"
-	CommandService_Reset_FullMethodName                  = "/ocppapi.ocpp16.command.v1.CommandService/Reset"
-	CommandService_SendLocalList_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
-	CommandService_TriggerMessage_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
-	CommandService_UnlockConnector_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
-	CommandService_UpdateFirmware_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
+	CommandService_CancelReservation_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/CancelReservation"
+	CommandService_ChangeAvailability_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/ChangeAvailability"
+	CommandService_ChangeConfiguration_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/ChangeConfiguration"
+	CommandService_ClearCache_FullMethodName                 = "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
+	CommandService_DataTransfer_FullMethodName               = "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
+	CommandService_GetConfiguration_FullMethodName           = "/ocppapi.ocpp16.command.v1.CommandService/GetConfiguration"
+	CommandService_GetDiagnostics_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/GetDiagnostics"
+	CommandService_GetLocalListVersion_FullMethodName        = "/ocppapi.ocpp16.command.v1.CommandService/GetLocalListVersion"
+	CommandService_RemoteStartTransaction_FullMethodName     = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStartTransaction"
+	CommandService_RemoteStopTransaction_FullMethodName      = "/ocppapi.ocpp16.command.v1.CommandService/RemoteStopTransaction"
+	CommandService_ReserveNow_FullMethodName                 = "/ocppapi.ocpp16.command.v1.CommandService/ReserveNow"
+	CommandService_Reset_FullMethodName                      = "/ocppapi.ocpp16.command.v1.CommandService/Reset"
+	CommandService_SendLocalList_FullMethodName              = "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
+	CommandService_TriggerMessage_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
+	CommandService_UnlockConnector_FullMethodName            = "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
+	CommandService_UpdateFirmware_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
+	CommandService_DeleteCertificate_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/DeleteCertificate"
+	CommandService_GetInstalledCertificateIds_FullMethodName = "/ocppapi.ocpp16.command.v1.CommandService/GetInstalledCertificateIds"
+	CommandService_GetLog_FullMethodName                     = "/ocppapi.ocpp16.command.v1.CommandService/GetLog"
+	CommandService_InstallCertificate_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/InstallCertificate"
+	CommandService_SignedUpdateFirmware_FullMethodName       = "/ocppapi.ocpp16.command.v1.CommandService/SignedUpdateFirmware"
 )
 
 // CommandServiceClient is the client API for CommandService service.
@@ -46,9 +51,11 @@ const (
 // Charge Point, and gets the Charge Point's answer back.
 //
 // There is one RPC per operation, named as the spec names the operation. The
-// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
-// the operation's .req message. Each response carries the fields of the
-// .conf message that the Charge Point sent.
+// operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
+// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
+// come later. Each request carries the station id and the fields of the
+// operation's .req message. Each response carries the fields of the .conf
+// message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -116,6 +123,24 @@ type CommandServiceClient interface {
 	// section 5.19). The Charge Point reports its progress with
 	// FirmwareStatusNotification, which the Events API carries.
 	UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error)
+	// DeleteCertificate asks the Charge Point to delete an installed
+	// certificate (OCPP 1.6 Security Whitepaper, use case M04).
+	DeleteCertificate(ctx context.Context, in *DeleteCertificateRequest, opts ...grpc.CallOption) (*DeleteCertificateResponse, error)
+	// GetInstalledCertificateIds asks the Charge Point which root
+	// certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
+	GetInstalledCertificateIds(ctx context.Context, in *GetInstalledCertificateIdsRequest, opts ...grpc.CallOption) (*GetInstalledCertificateIdsResponse, error)
+	// GetLog asks the Charge Point to upload a log file (OCPP 1.6 Security
+	// Whitepaper, use case N01). The Charge Point reports the upload with
+	// LogStatusNotification, which the Events API carries.
+	GetLog(ctx context.Context, in *GetLogRequest, opts ...grpc.CallOption) (*GetLogResponse, error)
+	// InstallCertificate asks the Charge Point to install a root certificate
+	// (OCPP 1.6 Security Whitepaper, use case M05).
+	InstallCertificate(ctx context.Context, in *InstallCertificateRequest, opts ...grpc.CallOption) (*InstallCertificateResponse, error)
+	// SignedUpdateFirmware asks the Charge Point to install firmware that the
+	// manufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The
+	// Charge Point reports its progress with
+	// SignedFirmwareStatusNotification, which the Events API carries.
+	SignedUpdateFirmware(ctx context.Context, in *SignedUpdateFirmwareRequest, opts ...grpc.CallOption) (*SignedUpdateFirmwareResponse, error)
 }
 
 type commandServiceClient struct {
@@ -286,6 +311,56 @@ func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFir
 	return out, nil
 }
 
+func (c *commandServiceClient) DeleteCertificate(ctx context.Context, in *DeleteCertificateRequest, opts ...grpc.CallOption) (*DeleteCertificateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCertificateResponse)
+	err := c.cc.Invoke(ctx, CommandService_DeleteCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetInstalledCertificateIds(ctx context.Context, in *GetInstalledCertificateIdsRequest, opts ...grpc.CallOption) (*GetInstalledCertificateIdsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInstalledCertificateIdsResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetInstalledCertificateIds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetLog(ctx context.Context, in *GetLogRequest, opts ...grpc.CallOption) (*GetLogResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetLogResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetLog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) InstallCertificate(ctx context.Context, in *InstallCertificateRequest, opts ...grpc.CallOption) (*InstallCertificateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InstallCertificateResponse)
+	err := c.cc.Invoke(ctx, CommandService_InstallCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) SignedUpdateFirmware(ctx context.Context, in *SignedUpdateFirmwareRequest, opts ...grpc.CallOption) (*SignedUpdateFirmwareResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SignedUpdateFirmwareResponse)
+	err := c.cc.Invoke(ctx, CommandService_SignedUpdateFirmware_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommandServiceServer is the server API for CommandService service.
 // All implementations must embed UnimplementedCommandServiceServer
 // for forward compatibility.
@@ -295,9 +370,11 @@ func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFir
 // Charge Point, and gets the Charge Point's answer back.
 //
 // There is one RPC per operation, named as the spec names the operation. The
-// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
-// the operation's .req message. Each response carries the fields of the
-// .conf message that the Charge Point sent.
+// operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
+// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
+// come later. Each request carries the station id and the fields of the
+// operation's .req message. Each response carries the fields of the .conf
+// message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -365,6 +442,24 @@ type CommandServiceServer interface {
 	// section 5.19). The Charge Point reports its progress with
 	// FirmwareStatusNotification, which the Events API carries.
 	UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error)
+	// DeleteCertificate asks the Charge Point to delete an installed
+	// certificate (OCPP 1.6 Security Whitepaper, use case M04).
+	DeleteCertificate(context.Context, *DeleteCertificateRequest) (*DeleteCertificateResponse, error)
+	// GetInstalledCertificateIds asks the Charge Point which root
+	// certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
+	GetInstalledCertificateIds(context.Context, *GetInstalledCertificateIdsRequest) (*GetInstalledCertificateIdsResponse, error)
+	// GetLog asks the Charge Point to upload a log file (OCPP 1.6 Security
+	// Whitepaper, use case N01). The Charge Point reports the upload with
+	// LogStatusNotification, which the Events API carries.
+	GetLog(context.Context, *GetLogRequest) (*GetLogResponse, error)
+	// InstallCertificate asks the Charge Point to install a root certificate
+	// (OCPP 1.6 Security Whitepaper, use case M05).
+	InstallCertificate(context.Context, *InstallCertificateRequest) (*InstallCertificateResponse, error)
+	// SignedUpdateFirmware asks the Charge Point to install firmware that the
+	// manufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The
+	// Charge Point reports its progress with
+	// SignedFirmwareStatusNotification, which the Events API carries.
+	SignedUpdateFirmware(context.Context, *SignedUpdateFirmwareRequest) (*SignedUpdateFirmwareResponse, error)
 	mustEmbedUnimplementedCommandServiceServer()
 }
 
@@ -422,6 +517,21 @@ func (UnimplementedCommandServiceServer) UnlockConnector(context.Context, *Unloc
 }
 func (UnimplementedCommandServiceServer) UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateFirmware not implemented")
+}
+func (UnimplementedCommandServiceServer) DeleteCertificate(context.Context, *DeleteCertificateRequest) (*DeleteCertificateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteCertificate not implemented")
+}
+func (UnimplementedCommandServiceServer) GetInstalledCertificateIds(context.Context, *GetInstalledCertificateIdsRequest) (*GetInstalledCertificateIdsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetInstalledCertificateIds not implemented")
+}
+func (UnimplementedCommandServiceServer) GetLog(context.Context, *GetLogRequest) (*GetLogResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLog not implemented")
+}
+func (UnimplementedCommandServiceServer) InstallCertificate(context.Context, *InstallCertificateRequest) (*InstallCertificateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method InstallCertificate not implemented")
+}
+func (UnimplementedCommandServiceServer) SignedUpdateFirmware(context.Context, *SignedUpdateFirmwareRequest) (*SignedUpdateFirmwareResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SignedUpdateFirmware not implemented")
 }
 func (UnimplementedCommandServiceServer) mustEmbedUnimplementedCommandServiceServer() {}
 func (UnimplementedCommandServiceServer) testEmbeddedByValue()                        {}
@@ -732,6 +842,96 @@ func _CommandService_UpdateFirmware_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_DeleteCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCertificateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).DeleteCertificate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_DeleteCertificate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).DeleteCertificate(ctx, req.(*DeleteCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetInstalledCertificateIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInstalledCertificateIdsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetInstalledCertificateIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetInstalledCertificateIds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetInstalledCertificateIds(ctx, req.(*GetInstalledCertificateIdsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetLog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetLogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetLog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetLog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetLog(ctx, req.(*GetLogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_InstallCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InstallCertificateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).InstallCertificate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_InstallCertificate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).InstallCertificate(ctx, req.(*InstallCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_SignedUpdateFirmware_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SignedUpdateFirmwareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SignedUpdateFirmware(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SignedUpdateFirmware_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SignedUpdateFirmware(ctx, req.(*SignedUpdateFirmwareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommandService_ServiceDesc is the grpc.ServiceDesc for CommandService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -802,6 +1002,26 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateFirmware",
 			Handler:    _CommandService_UpdateFirmware_Handler,
+		},
+		{
+			MethodName: "DeleteCertificate",
+			Handler:    _CommandService_DeleteCertificate_Handler,
+		},
+		{
+			MethodName: "GetInstalledCertificateIds",
+			Handler:    _CommandService_GetInstalledCertificateIds_Handler,
+		},
+		{
+			MethodName: "GetLog",
+			Handler:    _CommandService_GetLog_Handler,
+		},
+		{
+			MethodName: "InstallCertificate",
+			Handler:    _CommandService_InstallCertificate_Handler,
+		},
+		{
+			MethodName: "SignedUpdateFirmware",
+			Handler:    _CommandService_SignedUpdateFirmware_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

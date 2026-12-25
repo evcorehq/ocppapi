@@ -17,6 +17,12 @@
 //	DiagnosticsStatusNotification   OCPP 1.6, section 4.4
 //	FirmwareStatusNotification      OCPP 1.6, section 4.5
 //
+// The messages of the OCPP 1.6 Security Whitepaper:
+//
+//	SecurityEventNotification          use case A04
+//	LogStatusNotification              use case N01
+//	SignedFirmwareStatusNotification   use case L01
+//
 // # Delivery
 //
 // Delivery is at least once. A CSMS that reconnects passes the event_id of

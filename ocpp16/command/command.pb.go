@@ -842,6 +842,476 @@ func (TriggerMessageStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{13}
 }
 
+// CertificateUseEnumType is the certificateType in InstallCertificate.req and
+// GetInstalledCertificateIds.req (OCPP 1.6 Security Whitepaper, section 6.4).
+type CertificateUseEnumType int32
+
+const (
+	// Not a spec value.
+	CertificateUseEnumType_CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED CertificateUseEnumType = 0
+	// Root certificate, used by the CA to sign the Central System and Charge
+	// Point certificate.
+	CertificateUseEnumType_CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE CertificateUseEnumType = 1
+	// Root certificate for verification of the Manufacturer certificate.
+	CertificateUseEnumType_CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE CertificateUseEnumType = 2
+)
+
+// Enum value maps for CertificateUseEnumType.
+var (
+	CertificateUseEnumType_name = map[int32]string{
+		0: "CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED",
+		1: "CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE",
+		2: "CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE",
+	}
+	CertificateUseEnumType_value = map[string]int32{
+		"CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED":                     0,
+		"CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE": 1,
+		"CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE":   2,
+	}
+)
+
+func (x CertificateUseEnumType) Enum() *CertificateUseEnumType {
+	p := new(CertificateUseEnumType)
+	*p = x
+	return p
+}
+
+func (x CertificateUseEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CertificateUseEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14].Descriptor()
+}
+
+func (CertificateUseEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[14]
+}
+
+func (x CertificateUseEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CertificateUseEnumType.Descriptor instead.
+func (CertificateUseEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{14}
+}
+
+// HashAlgorithmEnumType is the hashAlgorithm of a CertificateHashDataType
+// (OCPP 1.6 Security Whitepaper, section 6.12).
+type HashAlgorithmEnumType int32
+
+const (
+	// Not a spec value.
+	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED HashAlgorithmEnumType = 0
+	// SHA-256 hash algorithm.
+	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA256 HashAlgorithmEnumType = 1
+	// SHA-384 hash algorithm.
+	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA384 HashAlgorithmEnumType = 2
+	// SHA-512 hash algorithm.
+	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA512 HashAlgorithmEnumType = 3
+)
+
+// Enum value maps for HashAlgorithmEnumType.
+var (
+	HashAlgorithmEnumType_name = map[int32]string{
+		0: "HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED",
+		1: "HASH_ALGORITHM_ENUM_TYPE_SHA256",
+		2: "HASH_ALGORITHM_ENUM_TYPE_SHA384",
+		3: "HASH_ALGORITHM_ENUM_TYPE_SHA512",
+	}
+	HashAlgorithmEnumType_value = map[string]int32{
+		"HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED": 0,
+		"HASH_ALGORITHM_ENUM_TYPE_SHA256":      1,
+		"HASH_ALGORITHM_ENUM_TYPE_SHA384":      2,
+		"HASH_ALGORITHM_ENUM_TYPE_SHA512":      3,
+	}
+)
+
+func (x HashAlgorithmEnumType) Enum() *HashAlgorithmEnumType {
+	p := new(HashAlgorithmEnumType)
+	*p = x
+	return p
+}
+
+func (x HashAlgorithmEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (HashAlgorithmEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15].Descriptor()
+}
+
+func (HashAlgorithmEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[15]
+}
+
+func (x HashAlgorithmEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use HashAlgorithmEnumType.Descriptor instead.
+func (HashAlgorithmEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{15}
+}
+
+// DeleteCertificateStatusEnumType is the status in DeleteCertificate.conf
+// (OCPP 1.6 Security Whitepaper, section 6.7).
+type DeleteCertificateStatusEnumType int32
+
+const (
+	// Not a spec value.
+	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED DeleteCertificateStatusEnumType = 0
+	// Normal successful completion (no errors).
+	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED DeleteCertificateStatusEnumType = 1
+	// Processing failure.
+	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED DeleteCertificateStatusEnumType = 2
+	// Requested resource not found.
+	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND DeleteCertificateStatusEnumType = 3
+)
+
+// Enum value maps for DeleteCertificateStatusEnumType.
+var (
+	DeleteCertificateStatusEnumType_name = map[int32]string{
+		0: "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED",
+		3: "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND",
+	}
+	DeleteCertificateStatusEnumType_value = map[string]int32{
+		"DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED": 0,
+		"DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED":    1,
+		"DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED":      2,
+		"DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND":   3,
+	}
+)
+
+func (x DeleteCertificateStatusEnumType) Enum() *DeleteCertificateStatusEnumType {
+	p := new(DeleteCertificateStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x DeleteCertificateStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DeleteCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16].Descriptor()
+}
+
+func (DeleteCertificateStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[16]
+}
+
+func (x DeleteCertificateStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DeleteCertificateStatusEnumType.Descriptor instead.
+func (DeleteCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{16}
+}
+
+// GetInstalledCertificateStatusEnumType is the status in
+// GetInstalledCertificateIds.conf (OCPP 1.6 Security Whitepaper, section
+// 6.11).
+type GetInstalledCertificateStatusEnumType int32
+
+const (
+	// Not a spec value.
+	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED GetInstalledCertificateStatusEnumType = 0
+	// Normal successful completion (no errors).
+	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED GetInstalledCertificateStatusEnumType = 1
+	// Requested certificate not found.
+	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND GetInstalledCertificateStatusEnumType = 2
+)
+
+// Enum value maps for GetInstalledCertificateStatusEnumType.
+var (
+	GetInstalledCertificateStatusEnumType_name = map[int32]string{
+		0: "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND",
+	}
+	GetInstalledCertificateStatusEnumType_value = map[string]int32{
+		"GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED": 0,
+		"GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED":    1,
+		"GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND":   2,
+	}
+)
+
+func (x GetInstalledCertificateStatusEnumType) Enum() *GetInstalledCertificateStatusEnumType {
+	p := new(GetInstalledCertificateStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x GetInstalledCertificateStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GetInstalledCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17].Descriptor()
+}
+
+func (GetInstalledCertificateStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[17]
+}
+
+func (x GetInstalledCertificateStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GetInstalledCertificateStatusEnumType.Descriptor instead.
+func (GetInstalledCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{17}
+}
+
+// LogEnumType is the logType in GetLog.req (OCPP 1.6 Security Whitepaper,
+// section 6.13).
+type LogEnumType int32
+
+const (
+	// Not a spec value.
+	LogEnumType_LOG_ENUM_TYPE_UNSPECIFIED LogEnumType = 0
+	// This contains the field definition of a diagnostics log file.
+	LogEnumType_LOG_ENUM_TYPE_DIAGNOSTICS_LOG LogEnumType = 1
+	// Sent by the Central System to the Charge Point to request that the
+	// Charge Point uploads the security log.
+	LogEnumType_LOG_ENUM_TYPE_SECURITY_LOG LogEnumType = 2
+)
+
+// Enum value maps for LogEnumType.
+var (
+	LogEnumType_name = map[int32]string{
+		0: "LOG_ENUM_TYPE_UNSPECIFIED",
+		1: "LOG_ENUM_TYPE_DIAGNOSTICS_LOG",
+		2: "LOG_ENUM_TYPE_SECURITY_LOG",
+	}
+	LogEnumType_value = map[string]int32{
+		"LOG_ENUM_TYPE_UNSPECIFIED":     0,
+		"LOG_ENUM_TYPE_DIAGNOSTICS_LOG": 1,
+		"LOG_ENUM_TYPE_SECURITY_LOG":    2,
+	}
+)
+
+func (x LogEnumType) Enum() *LogEnumType {
+	p := new(LogEnumType)
+	*p = x
+	return p
+}
+
+func (x LogEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (LogEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18].Descriptor()
+}
+
+func (LogEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[18]
+}
+
+func (x LogEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use LogEnumType.Descriptor instead.
+func (LogEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{18}
+}
+
+// LogStatusEnumType is the status in GetLog.conf (OCPP 1.6 Security
+// Whitepaper, section 6.15).
+type LogStatusEnumType int32
+
+const (
+	// Not a spec value.
+	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_UNSPECIFIED LogStatusEnumType = 0
+	// Accepted this log upload. This does not mean the log file is uploaded
+	// is successfully, the Charge Point will now start the log file upload.
+	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_ACCEPTED LogStatusEnumType = 1
+	// Log update request rejected.
+	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_REJECTED LogStatusEnumType = 2
+	// Accepted this log upload, but in doing this has canceled an ongoing log
+	// file upload.
+	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED LogStatusEnumType = 3
+)
+
+// Enum value maps for LogStatusEnumType.
+var (
+	LogStatusEnumType_name = map[int32]string{
+		0: "LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "LOG_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "LOG_STATUS_ENUM_TYPE_REJECTED",
+		3: "LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED",
+	}
+	LogStatusEnumType_value = map[string]int32{
+		"LOG_STATUS_ENUM_TYPE_UNSPECIFIED":       0,
+		"LOG_STATUS_ENUM_TYPE_ACCEPTED":          1,
+		"LOG_STATUS_ENUM_TYPE_REJECTED":          2,
+		"LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED": 3,
+	}
+)
+
+func (x LogStatusEnumType) Enum() *LogStatusEnumType {
+	p := new(LogStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x LogStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (LogStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19].Descriptor()
+}
+
+func (LogStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[19]
+}
+
+func (x LogStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use LogStatusEnumType.Descriptor instead.
+func (LogStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{19}
+}
+
+// CertificateStatusEnumType is the status in InstallCertificate.conf (OCPP
+// 1.6 Security Whitepaper, section 6.3).
+type CertificateStatusEnumType int32
+
+const (
+	// Not a spec value.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED CertificateStatusEnumType = 0
+	// The installation of the certificate succeeded.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED CertificateStatusEnumType = 1
+	// The certificate is valid and correct, but there is another reason the
+	// installation did not succeed.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_FAILED CertificateStatusEnumType = 2
+	// The certificate is invalid and/or incorrect OR the CPO tries to install
+	// more certificates than allowed.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_REJECTED CertificateStatusEnumType = 3
+)
+
+// Enum value maps for CertificateStatusEnumType.
+var (
+	CertificateStatusEnumType_name = map[int32]string{
+		0: "CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "CERTIFICATE_STATUS_ENUM_TYPE_FAILED",
+		3: "CERTIFICATE_STATUS_ENUM_TYPE_REJECTED",
+	}
+	CertificateStatusEnumType_value = map[string]int32{
+		"CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED": 0,
+		"CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED":    1,
+		"CERTIFICATE_STATUS_ENUM_TYPE_FAILED":      2,
+		"CERTIFICATE_STATUS_ENUM_TYPE_REJECTED":    3,
+	}
+)
+
+func (x CertificateStatusEnumType) Enum() *CertificateStatusEnumType {
+	p := new(CertificateStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x CertificateStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20].Descriptor()
+}
+
+func (CertificateStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[20]
+}
+
+func (x CertificateStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CertificateStatusEnumType.Descriptor instead.
+func (CertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{20}
+}
+
+// UpdateFirmwareStatusEnumType is the status in SignedUpdateFirmware.conf
+// (OCPP 1.6 Security Whitepaper, section 6.18).
+type UpdateFirmwareStatusEnumType int32
+
+const (
+	// Not a spec value.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED UpdateFirmwareStatusEnumType = 0
+	// Accepted this firmware update request. This does not mean the firmware
+	// update is successful, the Charge Point will now start the firmware
+	// update process.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED UpdateFirmwareStatusEnumType = 1
+	// Firmware update request rejected.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED UpdateFirmwareStatusEnumType = 2
+	// Accepted this firmware update request, but in doing this has canceled
+	// an ongoing firmware update.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED UpdateFirmwareStatusEnumType = 3
+	// The certificate is invalid.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE UpdateFirmwareStatusEnumType = 4
+	// Failure end state. The Firmware Signing certificate has been revoked.
+	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE UpdateFirmwareStatusEnumType = 5
+)
+
+// Enum value maps for UpdateFirmwareStatusEnumType.
+var (
+	UpdateFirmwareStatusEnumType_name = map[int32]string{
+		0: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED",
+		3: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED",
+		4: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE",
+		5: "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE",
+	}
+	UpdateFirmwareStatusEnumType_value = map[string]int32{
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED":         0,
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED":            1,
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED":            2,
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED":   3,
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE": 4,
+		"UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE": 5,
+	}
+)
+
+func (x UpdateFirmwareStatusEnumType) Enum() *UpdateFirmwareStatusEnumType {
+	p := new(UpdateFirmwareStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x UpdateFirmwareStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UpdateFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21].Descriptor()
+}
+
+func (UpdateFirmwareStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_command_v1_command_proto_enumTypes[21]
+}
+
+func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UpdateFirmwareStatusEnumType.Descriptor instead.
+func (UpdateFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{21}
+}
+
 // CallError is the detail of an ABORTED status: the CALLERROR that the
 // Charge Point answered with (OCPP-J 1.6, section 4.2.3).
 type CallError struct {
@@ -2855,6 +3325,859 @@ func (*UpdateFirmwareResponse) Descriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{34}
 }
 
+// CertificateHashDataType identifies a certificate (OCPP 1.6 Security
+// Whitepaper, section 6.1).
+type CertificateHashDataType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Used algorithms for the hashes provided.
+	HashAlgorithm HashAlgorithmEnumType `protobuf:"varint,1,opt,name=hash_algorithm,json=hashAlgorithm,proto3,enum=ocppapi.ocpp16.command.v1.HashAlgorithmEnumType" json:"hash_algorithm,omitempty"`
+	// Required. The hash of the issuer's distinguished name (DN), that must
+	// be calculated over the DER encoding of the issuer's name field in the
+	// certificate being checked. The hash is represented in hexbinary format
+	// (i.e. each byte is represented by 2 hexadecimal digits)
+	// (CiString128Type).
+	IssuerNameHash string `protobuf:"bytes,2,opt,name=issuer_name_hash,json=issuerNameHash,proto3" json:"issuer_name_hash,omitempty"`
+	// Required. The hash of the DER encoded public key: the value (excluding
+	// tag and length) of the subject public key field in the issuer's
+	// certificate. The hash is represented in hexbinary format (i.e. each
+	// byte is represented by 2 hexadecimal digits) (CiString128Type).
+	IssuerKeyHash string `protobuf:"bytes,3,opt,name=issuer_key_hash,json=issuerKeyHash,proto3" json:"issuer_key_hash,omitempty"`
+	// Required. The serial number as a hexadecimal string without leading
+	// zeroes (and without the prefix 0x). For example: the serial number with
+	// decimal value 4095 will be represented as "FFF" (CiString40Type).
+	SerialNumber  string `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CertificateHashDataType) Reset() {
+	*x = CertificateHashDataType{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CertificateHashDataType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CertificateHashDataType) ProtoMessage() {}
+
+func (x *CertificateHashDataType) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CertificateHashDataType.ProtoReflect.Descriptor instead.
+func (*CertificateHashDataType) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CertificateHashDataType) GetHashAlgorithm() HashAlgorithmEnumType {
+	if x != nil {
+		return x.HashAlgorithm
+	}
+	return HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *CertificateHashDataType) GetIssuerNameHash() string {
+	if x != nil {
+		return x.IssuerNameHash
+	}
+	return ""
+}
+
+func (x *CertificateHashDataType) GetIssuerKeyHash() string {
+	if x != nil {
+		return x.IssuerKeyHash
+	}
+	return ""
+}
+
+func (x *CertificateHashDataType) GetSerialNumber() string {
+	if x != nil {
+		return x.SerialNumber
+	}
+	return ""
+}
+
+// DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.3).
+type DeleteCertificateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. Indicates the certificate of which deletion is requested.
+	CertificateHashData *CertificateHashDataType `protobuf:"bytes,2,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *DeleteCertificateRequest) Reset() {
+	*x = DeleteCertificateRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCertificateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCertificateRequest) ProtoMessage() {}
+
+func (x *DeleteCertificateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCertificateRequest.ProtoReflect.Descriptor instead.
+func (*DeleteCertificateRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *DeleteCertificateRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *DeleteCertificateRequest) GetCertificateHashData() *CertificateHashDataType {
+	if x != nil {
+		return x.CertificateHashData
+	}
+	return nil
+}
+
+// DeleteCertificateResponse is DeleteCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.4).
+type DeleteCertificateResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Charge Point indicates if it can process the request.
+	Status        DeleteCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCertificateResponse) Reset() {
+	*x = DeleteCertificateResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCertificateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCertificateResponse) ProtoMessage() {}
+
+func (x *DeleteCertificateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCertificateResponse.ProtoReflect.Descriptor instead.
+func (*DeleteCertificateResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *DeleteCertificateResponse) GetStatus() DeleteCertificateStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
+// GetInstalledCertificateIdsRequest is GetInstalledCertificateIds.req (OCPP
+// 1.6 Security Whitepaper, section 5.7).
+type GetInstalledCertificateIdsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. Indicates the type of certificates requested.
+	CertificateType CertificateUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp16.command.v1.CertificateUseEnumType" json:"certificate_type,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetInstalledCertificateIdsRequest) Reset() {
+	*x = GetInstalledCertificateIdsRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstalledCertificateIdsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstalledCertificateIdsRequest) ProtoMessage() {}
+
+func (x *GetInstalledCertificateIdsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstalledCertificateIdsRequest.ProtoReflect.Descriptor instead.
+func (*GetInstalledCertificateIdsRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *GetInstalledCertificateIdsRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *GetInstalledCertificateIdsRequest) GetCertificateType() CertificateUseEnumType {
+	if x != nil {
+		return x.CertificateType
+	}
+	return CertificateUseEnumType_CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED
+}
+
+// GetInstalledCertificateIdsResponse is GetInstalledCertificateIds.conf (OCPP
+// 1.6 Security Whitepaper, section 5.8).
+type GetInstalledCertificateIdsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Charge Point indicates if it can process the request.
+	Status GetInstalledCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType" json:"status,omitempty"`
+	// Optional. The Charge Point includes the Certificate information for
+	// each available certificate.
+	CertificateHashData []*CertificateHashDataType `protobuf:"bytes,2,rep,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GetInstalledCertificateIdsResponse) Reset() {
+	*x = GetInstalledCertificateIdsResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstalledCertificateIdsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstalledCertificateIdsResponse) ProtoMessage() {}
+
+func (x *GetInstalledCertificateIdsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstalledCertificateIdsResponse.ProtoReflect.Descriptor instead.
+func (*GetInstalledCertificateIdsResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *GetInstalledCertificateIdsResponse) GetStatus() GetInstalledCertificateStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *GetInstalledCertificateIdsResponse) GetCertificateHashData() []*CertificateHashDataType {
+	if x != nil {
+		return x.CertificateHashData
+	}
+	return nil
+}
+
+// LogParametersType is the log in GetLog.req (OCPP 1.6 Security Whitepaper,
+// section 6.14).
+type LogParametersType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The URL of the location at the remote system where the log
+	// should be stored (string[0..512]).
+	RemoteLocation string `protobuf:"bytes,1,opt,name=remote_location,json=remoteLocation,proto3" json:"remote_location,omitempty"`
+	// Optional. This contains the date and time of the oldest logging
+	// information to include in the diagnostics.
+	OldestTimestamp *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=oldest_timestamp,json=oldestTimestamp,proto3" json:"oldest_timestamp,omitempty"`
+	// Optional. This contains the date and time of the latest logging
+	// information to include in the diagnostics.
+	LatestTimestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=latest_timestamp,json=latestTimestamp,proto3" json:"latest_timestamp,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *LogParametersType) Reset() {
+	*x = LogParametersType{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogParametersType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogParametersType) ProtoMessage() {}
+
+func (x *LogParametersType) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogParametersType.ProtoReflect.Descriptor instead.
+func (*LogParametersType) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *LogParametersType) GetRemoteLocation() string {
+	if x != nil {
+		return x.RemoteLocation
+	}
+	return ""
+}
+
+func (x *LogParametersType) GetOldestTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.OldestTimestamp
+	}
+	return nil
+}
+
+func (x *LogParametersType) GetLatestTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LatestTimestamp
+	}
+	return nil
+}
+
+// GetLogRequest is GetLog.req (OCPP 1.6 Security Whitepaper, section 5.9).
+type GetLogRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. This contains the type of log file that the Charge Point
+	// should send.
+	LogType LogEnumType `protobuf:"varint,2,opt,name=log_type,json=logType,proto3,enum=ocppapi.ocpp16.command.v1.LogEnumType" json:"log_type,omitempty"`
+	// Required. The Id of this request.
+	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Optional. This specifies how many times the Charge Point must try to
+	// upload the log before giving up. If this field is not present, it is
+	// left to Charge Point to decide how many times it wants to retry.
+	Retries *int32 `protobuf:"varint,4,opt,name=retries,proto3,oneof" json:"retries,omitempty"`
+	// Optional. The interval in seconds after which a retry may be attempted.
+	// If this field is not present, it is left to Charge Point to decide how
+	// long to wait between attempts.
+	RetryInterval *int32 `protobuf:"varint,5,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`
+	// Required. This field specifies the requested log and the location to
+	// which the log should be sent.
+	Log           *LogParametersType `protobuf:"bytes,6,opt,name=log,proto3" json:"log,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLogRequest) Reset() {
+	*x = GetLogRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLogRequest) ProtoMessage() {}
+
+func (x *GetLogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLogRequest.ProtoReflect.Descriptor instead.
+func (*GetLogRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *GetLogRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *GetLogRequest) GetLogType() LogEnumType {
+	if x != nil {
+		return x.LogType
+	}
+	return LogEnumType_LOG_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *GetLogRequest) GetRequestId() int32 {
+	if x != nil {
+		return x.RequestId
+	}
+	return 0
+}
+
+func (x *GetLogRequest) GetRetries() int32 {
+	if x != nil && x.Retries != nil {
+		return *x.Retries
+	}
+	return 0
+}
+
+func (x *GetLogRequest) GetRetryInterval() int32 {
+	if x != nil && x.RetryInterval != nil {
+		return *x.RetryInterval
+	}
+	return 0
+}
+
+func (x *GetLogRequest) GetLog() *LogParametersType {
+	if x != nil {
+		return x.Log
+	}
+	return nil
+}
+
+// GetLogResponse is GetLog.conf (OCPP 1.6 Security Whitepaper, section 5.10).
+type GetLogResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. This field indicates whether the Charge Point was able to
+	// accept the request.
+	Status LogStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.LogStatusEnumType" json:"status,omitempty"`
+	// Optional. This contains the name of the log file that will be uploaded.
+	// This field is not present when no logging information is available
+	// (string[0..255]).
+	Filename      *string `protobuf:"bytes,2,opt,name=filename,proto3,oneof" json:"filename,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLogResponse) Reset() {
+	*x = GetLogResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLogResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLogResponse) ProtoMessage() {}
+
+func (x *GetLogResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLogResponse.ProtoReflect.Descriptor instead.
+func (*GetLogResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *GetLogResponse) GetStatus() LogStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return LogStatusEnumType_LOG_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *GetLogResponse) GetFilename() string {
+	if x != nil && x.Filename != nil {
+		return *x.Filename
+	}
+	return ""
+}
+
+// InstallCertificateRequest is InstallCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.11).
+type InstallCertificateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. Indicates the certificate type that is sent.
+	CertificateType CertificateUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp16.command.v1.CertificateUseEnumType" json:"certificate_type,omitempty"`
+	// Required. An PEM encoded X.509 certificate (string[0..5500]).
+	Certificate   string `protobuf:"bytes,3,opt,name=certificate,proto3" json:"certificate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InstallCertificateRequest) Reset() {
+	*x = InstallCertificateRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstallCertificateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstallCertificateRequest) ProtoMessage() {}
+
+func (x *InstallCertificateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstallCertificateRequest.ProtoReflect.Descriptor instead.
+func (*InstallCertificateRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *InstallCertificateRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *InstallCertificateRequest) GetCertificateType() CertificateUseEnumType {
+	if x != nil {
+		return x.CertificateType
+	}
+	return CertificateUseEnumType_CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *InstallCertificateRequest) GetCertificate() string {
+	if x != nil {
+		return x.Certificate
+	}
+	return ""
+}
+
+// InstallCertificateResponse is InstallCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.12).
+type InstallCertificateResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Charge Point indicates if installation was successful.
+	Status        CertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.CertificateStatusEnumType" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InstallCertificateResponse) Reset() {
+	*x = InstallCertificateResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstallCertificateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstallCertificateResponse) ProtoMessage() {}
+
+func (x *InstallCertificateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstallCertificateResponse.ProtoReflect.Descriptor instead.
+func (*InstallCertificateResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *InstallCertificateResponse) GetStatus() CertificateStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
+// FirmwareType is the firmware in SignedUpdateFirmware.req (OCPP 1.6 Security
+// Whitepaper, section 6.9).
+type FirmwareType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. URI defining the origin of the firmware (string[0..512]).
+	Location string `protobuf:"bytes,1,opt,name=location,proto3" json:"location,omitempty"`
+	// Required. Date and time at which the firmware shall be retrieved.
+	RetrieveDateTime *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=retrieve_date_time,json=retrieveDateTime,proto3" json:"retrieve_date_time,omitempty"`
+	// Optional. Date and time at which the firmware shall be installed.
+	InstallDateTime *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=install_date_time,json=installDateTime,proto3" json:"install_date_time,omitempty"`
+	// Required. Certificate with which the firmware was signed. PEM encoded
+	// X.509 certificate (string[0..5500]).
+	SigningCertificate string `protobuf:"bytes,4,opt,name=signing_certificate,json=signingCertificate,proto3" json:"signing_certificate,omitempty"`
+	// Required. Base64 encoded firmware signature (string[0..800]).
+	Signature     string `protobuf:"bytes,5,opt,name=signature,proto3" json:"signature,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FirmwareType) Reset() {
+	*x = FirmwareType{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirmwareType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirmwareType) ProtoMessage() {}
+
+func (x *FirmwareType) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirmwareType.ProtoReflect.Descriptor instead.
+func (*FirmwareType) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *FirmwareType) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+func (x *FirmwareType) GetRetrieveDateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RetrieveDateTime
+	}
+	return nil
+}
+
+func (x *FirmwareType) GetInstallDateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.InstallDateTime
+	}
+	return nil
+}
+
+func (x *FirmwareType) GetSigningCertificate() string {
+	if x != nil {
+		return x.SigningCertificate
+	}
+	return ""
+}
+
+func (x *FirmwareType) GetSignature() string {
+	if x != nil {
+		return x.Signature
+	}
+	return ""
+}
+
+// SignedUpdateFirmwareRequest is SignedUpdateFirmware.req (OCPP 1.6 Security
+// Whitepaper, section 5.21).
+type SignedUpdateFirmwareRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Optional. This specifies how many times Charge Point must try to
+	// download the firmware before giving up. If this field is not present,
+	// it is left to Charge Point to decide how many times it wants to retry.
+	Retries *int32 `protobuf:"varint,2,opt,name=retries,proto3,oneof" json:"retries,omitempty"`
+	// Optional. The interval in seconds after which a retry may be attempted.
+	// If this field is not present, it is left to Charge Point to decide how
+	// long to wait between attempts.
+	RetryInterval *int32 `protobuf:"varint,3,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`
+	// Required. The Id of this request.
+	RequestId int32 `protobuf:"varint,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Required. Specifies the firmware to be updated on the Charge Point.
+	Firmware      *FirmwareType `protobuf:"bytes,5,opt,name=firmware,proto3" json:"firmware,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignedUpdateFirmwareRequest) Reset() {
+	*x = SignedUpdateFirmwareRequest{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignedUpdateFirmwareRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignedUpdateFirmwareRequest) ProtoMessage() {}
+
+func (x *SignedUpdateFirmwareRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignedUpdateFirmwareRequest.ProtoReflect.Descriptor instead.
+func (*SignedUpdateFirmwareRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *SignedUpdateFirmwareRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *SignedUpdateFirmwareRequest) GetRetries() int32 {
+	if x != nil && x.Retries != nil {
+		return *x.Retries
+	}
+	return 0
+}
+
+func (x *SignedUpdateFirmwareRequest) GetRetryInterval() int32 {
+	if x != nil && x.RetryInterval != nil {
+		return *x.RetryInterval
+	}
+	return 0
+}
+
+func (x *SignedUpdateFirmwareRequest) GetRequestId() int32 {
+	if x != nil {
+		return x.RequestId
+	}
+	return 0
+}
+
+func (x *SignedUpdateFirmwareRequest) GetFirmware() *FirmwareType {
+	if x != nil {
+		return x.Firmware
+	}
+	return nil
+}
+
+// SignedUpdateFirmwareResponse is SignedUpdateFirmware.conf (OCPP 1.6
+// Security Whitepaper, section 5.22).
+type SignedUpdateFirmwareResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. This field indicates whether the Charge Point was able to
+	// accept the request.
+	Status        UpdateFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignedUpdateFirmwareResponse) Reset() {
+	*x = SignedUpdateFirmwareResponse{}
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignedUpdateFirmwareResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignedUpdateFirmwareResponse) ProtoMessage() {}
+
+func (x *SignedUpdateFirmwareResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignedUpdateFirmwareResponse.ProtoReflect.Descriptor instead.
+func (*SignedUpdateFirmwareResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *SignedUpdateFirmwareResponse) GetStatus() UpdateFirmwareStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
 var File_ocppapi_ocpp16_command_v1_command_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
@@ -3006,7 +4329,71 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\n" +
 	"\b_retriesB\x11\n" +
 	"\x0f_retry_interval\"\x18\n" +
-	"\x16UpdateFirmwareResponse*y\n" +
+	"\x16UpdateFirmwareResponse\"\xe9\x01\n" +
+	"\x17CertificateHashDataType\x12W\n" +
+	"\x0ehash_algorithm\x18\x01 \x01(\x0e20.ocppapi.ocpp16.command.v1.HashAlgorithmEnumTypeR\rhashAlgorithm\x12(\n" +
+	"\x10issuer_name_hash\x18\x02 \x01(\tR\x0eissuerNameHash\x12&\n" +
+	"\x0fissuer_key_hash\x18\x03 \x01(\tR\rissuerKeyHash\x12#\n" +
+	"\rserial_number\x18\x04 \x01(\tR\fserialNumber\"\xa1\x01\n" +
+	"\x18DeleteCertificateRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12f\n" +
+	"\x15certificate_hash_data\x18\x02 \x01(\v22.ocppapi.ocpp16.command.v1.CertificateHashDataTypeR\x13certificateHashData\"o\n" +
+	"\x19DeleteCertificateResponse\x12R\n" +
+	"\x06status\x18\x01 \x01(\x0e2:.ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumTypeR\x06status\"\xa0\x01\n" +
+	"!GetInstalledCertificateIdsRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\\\n" +
+	"\x10certificate_type\x18\x02 \x01(\x0e21.ocppapi.ocpp16.command.v1.CertificateUseEnumTypeR\x0fcertificateType\"\xe6\x01\n" +
+	"\"GetInstalledCertificateIdsResponse\x12X\n" +
+	"\x06status\x18\x01 \x01(\x0e2@.ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumTypeR\x06status\x12f\n" +
+	"\x15certificate_hash_data\x18\x02 \x03(\v22.ocppapi.ocpp16.command.v1.CertificateHashDataTypeR\x13certificateHashData\"\xca\x01\n" +
+	"\x11LogParametersType\x12'\n" +
+	"\x0fremote_location\x18\x01 \x01(\tR\x0eremoteLocation\x12E\n" +
+	"\x10oldest_timestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0foldestTimestamp\x12E\n" +
+	"\x10latest_timestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x0flatestTimestamp\"\xba\x02\n" +
+	"\rGetLogRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12A\n" +
+	"\blog_type\x18\x02 \x01(\x0e2&.ocppapi.ocpp16.command.v1.LogEnumTypeR\alogType\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\x05R\trequestId\x12\x1d\n" +
+	"\aretries\x18\x04 \x01(\x05H\x00R\aretries\x88\x01\x01\x12*\n" +
+	"\x0eretry_interval\x18\x05 \x01(\x05H\x01R\rretryInterval\x88\x01\x01\x12>\n" +
+	"\x03log\x18\x06 \x01(\v2,.ocppapi.ocpp16.command.v1.LogParametersTypeR\x03logB\n" +
+	"\n" +
+	"\b_retriesB\x11\n" +
+	"\x0f_retry_interval\"\x84\x01\n" +
+	"\x0eGetLogResponse\x12D\n" +
+	"\x06status\x18\x01 \x01(\x0e2,.ocppapi.ocpp16.command.v1.LogStatusEnumTypeR\x06status\x12\x1f\n" +
+	"\bfilename\x18\x02 \x01(\tH\x00R\bfilename\x88\x01\x01B\v\n" +
+	"\t_filename\"\xba\x01\n" +
+	"\x19InstallCertificateRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\\\n" +
+	"\x10certificate_type\x18\x02 \x01(\x0e21.ocppapi.ocpp16.command.v1.CertificateUseEnumTypeR\x0fcertificateType\x12 \n" +
+	"\vcertificate\x18\x03 \x01(\tR\vcertificate\"j\n" +
+	"\x1aInstallCertificateResponse\x12L\n" +
+	"\x06status\x18\x01 \x01(\x0e24.ocppapi.ocpp16.command.v1.CertificateStatusEnumTypeR\x06status\"\x8b\x02\n" +
+	"\fFirmwareType\x12\x1a\n" +
+	"\blocation\x18\x01 \x01(\tR\blocation\x12H\n" +
+	"\x12retrieve_date_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x10retrieveDateTime\x12F\n" +
+	"\x11install_date_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x0finstallDateTime\x12/\n" +
+	"\x13signing_certificate\x18\x04 \x01(\tR\x12signingCertificate\x12\x1c\n" +
+	"\tsignature\x18\x05 \x01(\tR\tsignature\"\x8a\x02\n" +
+	"\x1bSignedUpdateFirmwareRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1d\n" +
+	"\aretries\x18\x02 \x01(\x05H\x00R\aretries\x88\x01\x01\x12*\n" +
+	"\x0eretry_interval\x18\x03 \x01(\x05H\x01R\rretryInterval\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x04 \x01(\x05R\trequestId\x12C\n" +
+	"\bfirmware\x18\x05 \x01(\v2'.ocppapi.ocpp16.command.v1.FirmwareTypeR\bfirmwareB\n" +
+	"\n" +
+	"\b_retriesB\x11\n" +
+	"\x0f_retry_interval\"o\n" +
+	"\x1cSignedUpdateFirmwareResponse\x12O\n" +
+	"\x06status\x18\x01 \x01(\x0e27.ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumTypeR\x06status*y\n" +
 	"\x10AvailabilityType\x12!\n" +
 	"\x1dAVAILABILITY_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dAVAILABILITY_TYPE_INOPERATIVE\x10\x01\x12\x1f\n" +
@@ -3077,7 +4464,46 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\"TRIGGER_MESSAGE_STATUS_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fTRIGGER_MESSAGE_STATUS_ACCEPTED\x10\x01\x12#\n" +
 	"\x1fTRIGGER_MESSAGE_STATUS_REJECTED\x10\x02\x12*\n" +
-	"&TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED\x10\x032\xb2\x0f\n" +
+	"&TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED\x10\x03*\xbf\x01\n" +
+	"\x16CertificateUseEnumType\x12)\n" +
+	"%CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED\x10\x00\x12=\n" +
+	"9CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE\x10\x01\x12;\n" +
+	"7CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE\x10\x02*\xb0\x01\n" +
+	"\x15HashAlgorithmEnumType\x12(\n" +
+	"$HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fHASH_ALGORITHM_ENUM_TYPE_SHA256\x10\x01\x12#\n" +
+	"\x1fHASH_ALGORITHM_ENUM_TYPE_SHA384\x10\x02\x12#\n" +
+	"\x1fHASH_ALGORITHM_ENUM_TYPE_SHA512\x10\x03*\xeb\x01\n" +
+	"\x1fDeleteCertificateStatusEnumType\x123\n" +
+	"/DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x120\n" +
+	",DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12.\n" +
+	"*DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED\x10\x02\x121\n" +
+	"-DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND\x10\x03*\xd6\x01\n" +
+	"%GetInstalledCertificateStatusEnumType\x12:\n" +
+	"6GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x127\n" +
+	"3GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x128\n" +
+	"4GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND\x10\x02*o\n" +
+	"\vLogEnumType\x12\x1d\n" +
+	"\x19LOG_ENUM_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dLOG_ENUM_TYPE_DIAGNOSTICS_LOG\x10\x01\x12\x1e\n" +
+	"\x1aLOG_ENUM_TYPE_SECURITY_LOG\x10\x02*\xab\x01\n" +
+	"\x11LogStatusEnumType\x12$\n" +
+	" LOG_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dLOG_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12!\n" +
+	"\x1dLOG_STATUS_ENUM_TYPE_REJECTED\x10\x02\x12*\n" +
+	"&LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED\x10\x03*\xc8\x01\n" +
+	"\x19CertificateStatusEnumType\x12,\n" +
+	"(CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12)\n" +
+	"%CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12'\n" +
+	"#CERTIFICATE_STATUS_ENUM_TYPE_FAILED\x10\x02\x12)\n" +
+	"%CERTIFICATE_STATUS_ENUM_TYPE_REJECTED\x10\x03*\xda\x02\n" +
+	"\x1cUpdateFirmwareStatusEnumType\x120\n" +
+	",UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12-\n" +
+	")UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12-\n" +
+	")UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED\x10\x02\x126\n" +
+	"2UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED\x10\x03\x128\n" +
+	"4UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE\x10\x04\x128\n" +
+	"4UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE\x10\x052\xbb\x14\n" +
 	"\x0eCommandService\x12~\n" +
 	"\x11CancelReservation\x123.ocppapi.ocpp16.command.v1.CancelReservationRequest\x1a4.ocppapi.ocpp16.command.v1.CancelReservationResponse\x12\x81\x01\n" +
 	"\x12ChangeAvailability\x124.ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest\x1a5.ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse\x12\x84\x01\n" +
@@ -3096,7 +4522,12 @@ const file_ocppapi_ocpp16_command_v1_command_proto_rawDesc = "" +
 	"\rSendLocalList\x12/.ocppapi.ocpp16.command.v1.SendLocalListRequest\x1a0.ocppapi.ocpp16.command.v1.SendLocalListResponse\x12u\n" +
 	"\x0eTriggerMessage\x120.ocppapi.ocpp16.command.v1.TriggerMessageRequest\x1a1.ocppapi.ocpp16.command.v1.TriggerMessageResponse\x12x\n" +
 	"\x0fUnlockConnector\x121.ocppapi.ocpp16.command.v1.UnlockConnectorRequest\x1a2.ocppapi.ocpp16.command.v1.UnlockConnectorResponse\x12u\n" +
-	"\x0eUpdateFirmware\x120.ocppapi.ocpp16.command.v1.UpdateFirmwareRequest\x1a1.ocppapi.ocpp16.command.v1.UpdateFirmwareResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/command;commandb\x06proto3"
+	"\x0eUpdateFirmware\x120.ocppapi.ocpp16.command.v1.UpdateFirmwareRequest\x1a1.ocppapi.ocpp16.command.v1.UpdateFirmwareResponse\x12~\n" +
+	"\x11DeleteCertificate\x123.ocppapi.ocpp16.command.v1.DeleteCertificateRequest\x1a4.ocppapi.ocpp16.command.v1.DeleteCertificateResponse\x12\x99\x01\n" +
+	"\x1aGetInstalledCertificateIds\x12<.ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest\x1a=.ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse\x12]\n" +
+	"\x06GetLog\x12(.ocppapi.ocpp16.command.v1.GetLogRequest\x1a).ocppapi.ocpp16.command.v1.GetLogResponse\x12\x81\x01\n" +
+	"\x12InstallCertificate\x124.ocppapi.ocpp16.command.v1.InstallCertificateRequest\x1a5.ocppapi.ocpp16.command.v1.InstallCertificateResponse\x12\x87\x01\n" +
+	"\x14SignedUpdateFirmware\x126.ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest\x1a7.ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/command;commandb\x06proto3"
 
 var (
 	file_ocppapi_ocpp16_command_v1_command_proto_rawDescOnce sync.Once
@@ -3110,125 +4541,173 @@ func file_ocppapi_ocpp16_command_v1_command_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_command_v1_command_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
-var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_ocppapi_ocpp16_command_v1_command_proto_enumTypes = make([]protoimpl.EnumInfo, 22)
+var file_ocppapi_ocpp16_command_v1_command_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
 var file_ocppapi_ocpp16_command_v1_command_proto_goTypes = []any{
-	(AvailabilityType)(0),                  // 0: ocppapi.ocpp16.command.v1.AvailabilityType
-	(AvailabilityStatus)(0),                // 1: ocppapi.ocpp16.command.v1.AvailabilityStatus
-	(ConfigurationStatus)(0),               // 2: ocppapi.ocpp16.command.v1.ConfigurationStatus
-	(ClearCacheStatus)(0),                  // 3: ocppapi.ocpp16.command.v1.ClearCacheStatus
-	(RemoteStartStopStatus)(0),             // 4: ocppapi.ocpp16.command.v1.RemoteStartStopStatus
-	(ResetType)(0),                         // 5: ocppapi.ocpp16.command.v1.ResetType
-	(ResetStatus)(0),                       // 6: ocppapi.ocpp16.command.v1.ResetStatus
-	(UnlockStatus)(0),                      // 7: ocppapi.ocpp16.command.v1.UnlockStatus
-	(CancelReservationStatus)(0),           // 8: ocppapi.ocpp16.command.v1.CancelReservationStatus
-	(ReservationStatus)(0),                 // 9: ocppapi.ocpp16.command.v1.ReservationStatus
-	(UpdateType)(0),                        // 10: ocppapi.ocpp16.command.v1.UpdateType
-	(UpdateStatus)(0),                      // 11: ocppapi.ocpp16.command.v1.UpdateStatus
-	(MessageTrigger)(0),                    // 12: ocppapi.ocpp16.command.v1.MessageTrigger
-	(TriggerMessageStatus)(0),              // 13: ocppapi.ocpp16.command.v1.TriggerMessageStatus
-	(*CallError)(nil),                      // 14: ocppapi.ocpp16.command.v1.CallError
-	(*ChangeAvailabilityRequest)(nil),      // 15: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	(*ChangeAvailabilityResponse)(nil),     // 16: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	(*ChangeConfigurationRequest)(nil),     // 17: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	(*ChangeConfigurationResponse)(nil),    // 18: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	(*ClearCacheRequest)(nil),              // 19: ocppapi.ocpp16.command.v1.ClearCacheRequest
-	(*ClearCacheResponse)(nil),             // 20: ocppapi.ocpp16.command.v1.ClearCacheResponse
-	(*DataTransferRequest)(nil),            // 21: ocppapi.ocpp16.command.v1.DataTransferRequest
-	(*DataTransferResponse)(nil),           // 22: ocppapi.ocpp16.command.v1.DataTransferResponse
-	(*GetConfigurationRequest)(nil),        // 23: ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	(*KeyValue)(nil),                       // 24: ocppapi.ocpp16.command.v1.KeyValue
-	(*GetConfigurationResponse)(nil),       // 25: ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	(*RemoteStartTransactionRequest)(nil),  // 26: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	(*RemoteStartTransactionResponse)(nil), // 27: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	(*RemoteStopTransactionRequest)(nil),   // 28: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	(*RemoteStopTransactionResponse)(nil),  // 29: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	(*ResetRequest)(nil),                   // 30: ocppapi.ocpp16.command.v1.ResetRequest
-	(*ResetResponse)(nil),                  // 31: ocppapi.ocpp16.command.v1.ResetResponse
-	(*UnlockConnectorRequest)(nil),         // 32: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	(*UnlockConnectorResponse)(nil),        // 33: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	(*CancelReservationRequest)(nil),       // 34: ocppapi.ocpp16.command.v1.CancelReservationRequest
-	(*CancelReservationResponse)(nil),      // 35: ocppapi.ocpp16.command.v1.CancelReservationResponse
-	(*GetDiagnosticsRequest)(nil),          // 36: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
-	(*GetDiagnosticsResponse)(nil),         // 37: ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
-	(*GetLocalListVersionRequest)(nil),     // 38: ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
-	(*GetLocalListVersionResponse)(nil),    // 39: ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
-	(*ReserveNowRequest)(nil),              // 40: ocppapi.ocpp16.command.v1.ReserveNowRequest
-	(*ReserveNowResponse)(nil),             // 41: ocppapi.ocpp16.command.v1.ReserveNowResponse
-	(*AuthorizationData)(nil),              // 42: ocppapi.ocpp16.command.v1.AuthorizationData
-	(*SendLocalListRequest)(nil),           // 43: ocppapi.ocpp16.command.v1.SendLocalListRequest
-	(*SendLocalListResponse)(nil),          // 44: ocppapi.ocpp16.command.v1.SendLocalListResponse
-	(*TriggerMessageRequest)(nil),          // 45: ocppapi.ocpp16.command.v1.TriggerMessageRequest
-	(*TriggerMessageResponse)(nil),         // 46: ocppapi.ocpp16.command.v1.TriggerMessageResponse
-	(*UpdateFirmwareRequest)(nil),          // 47: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
-	(*UpdateFirmwareResponse)(nil),         // 48: ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
-	(types.DataTransferStatus)(0),          // 49: ocppapi.ocpp16.types.v1.DataTransferStatus
-	(*types.ChargingProfile)(nil),          // 50: ocppapi.ocpp16.types.v1.ChargingProfile
-	(*timestamppb.Timestamp)(nil),          // 51: google.protobuf.Timestamp
-	(*types.IdTagInfo)(nil),                // 52: ocppapi.ocpp16.types.v1.IdTagInfo
+	(AvailabilityType)(0),                      // 0: ocppapi.ocpp16.command.v1.AvailabilityType
+	(AvailabilityStatus)(0),                    // 1: ocppapi.ocpp16.command.v1.AvailabilityStatus
+	(ConfigurationStatus)(0),                   // 2: ocppapi.ocpp16.command.v1.ConfigurationStatus
+	(ClearCacheStatus)(0),                      // 3: ocppapi.ocpp16.command.v1.ClearCacheStatus
+	(RemoteStartStopStatus)(0),                 // 4: ocppapi.ocpp16.command.v1.RemoteStartStopStatus
+	(ResetType)(0),                             // 5: ocppapi.ocpp16.command.v1.ResetType
+	(ResetStatus)(0),                           // 6: ocppapi.ocpp16.command.v1.ResetStatus
+	(UnlockStatus)(0),                          // 7: ocppapi.ocpp16.command.v1.UnlockStatus
+	(CancelReservationStatus)(0),               // 8: ocppapi.ocpp16.command.v1.CancelReservationStatus
+	(ReservationStatus)(0),                     // 9: ocppapi.ocpp16.command.v1.ReservationStatus
+	(UpdateType)(0),                            // 10: ocppapi.ocpp16.command.v1.UpdateType
+	(UpdateStatus)(0),                          // 11: ocppapi.ocpp16.command.v1.UpdateStatus
+	(MessageTrigger)(0),                        // 12: ocppapi.ocpp16.command.v1.MessageTrigger
+	(TriggerMessageStatus)(0),                  // 13: ocppapi.ocpp16.command.v1.TriggerMessageStatus
+	(CertificateUseEnumType)(0),                // 14: ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	(HashAlgorithmEnumType)(0),                 // 15: ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
+	(DeleteCertificateStatusEnumType)(0),       // 16: ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
+	(GetInstalledCertificateStatusEnumType)(0), // 17: ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
+	(LogEnumType)(0),                           // 18: ocppapi.ocpp16.command.v1.LogEnumType
+	(LogStatusEnumType)(0),                     // 19: ocppapi.ocpp16.command.v1.LogStatusEnumType
+	(CertificateStatusEnumType)(0),             // 20: ocppapi.ocpp16.command.v1.CertificateStatusEnumType
+	(UpdateFirmwareStatusEnumType)(0),          // 21: ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
+	(*CallError)(nil),                          // 22: ocppapi.ocpp16.command.v1.CallError
+	(*ChangeAvailabilityRequest)(nil),          // 23: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	(*ChangeAvailabilityResponse)(nil),         // 24: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	(*ChangeConfigurationRequest)(nil),         // 25: ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	(*ChangeConfigurationResponse)(nil),        // 26: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	(*ClearCacheRequest)(nil),                  // 27: ocppapi.ocpp16.command.v1.ClearCacheRequest
+	(*ClearCacheResponse)(nil),                 // 28: ocppapi.ocpp16.command.v1.ClearCacheResponse
+	(*DataTransferRequest)(nil),                // 29: ocppapi.ocpp16.command.v1.DataTransferRequest
+	(*DataTransferResponse)(nil),               // 30: ocppapi.ocpp16.command.v1.DataTransferResponse
+	(*GetConfigurationRequest)(nil),            // 31: ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	(*KeyValue)(nil),                           // 32: ocppapi.ocpp16.command.v1.KeyValue
+	(*GetConfigurationResponse)(nil),           // 33: ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	(*RemoteStartTransactionRequest)(nil),      // 34: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	(*RemoteStartTransactionResponse)(nil),     // 35: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	(*RemoteStopTransactionRequest)(nil),       // 36: ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	(*RemoteStopTransactionResponse)(nil),      // 37: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	(*ResetRequest)(nil),                       // 38: ocppapi.ocpp16.command.v1.ResetRequest
+	(*ResetResponse)(nil),                      // 39: ocppapi.ocpp16.command.v1.ResetResponse
+	(*UnlockConnectorRequest)(nil),             // 40: ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	(*UnlockConnectorResponse)(nil),            // 41: ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	(*CancelReservationRequest)(nil),           // 42: ocppapi.ocpp16.command.v1.CancelReservationRequest
+	(*CancelReservationResponse)(nil),          // 43: ocppapi.ocpp16.command.v1.CancelReservationResponse
+	(*GetDiagnosticsRequest)(nil),              // 44: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	(*GetDiagnosticsResponse)(nil),             // 45: ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	(*GetLocalListVersionRequest)(nil),         // 46: ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	(*GetLocalListVersionResponse)(nil),        // 47: ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	(*ReserveNowRequest)(nil),                  // 48: ocppapi.ocpp16.command.v1.ReserveNowRequest
+	(*ReserveNowResponse)(nil),                 // 49: ocppapi.ocpp16.command.v1.ReserveNowResponse
+	(*AuthorizationData)(nil),                  // 50: ocppapi.ocpp16.command.v1.AuthorizationData
+	(*SendLocalListRequest)(nil),               // 51: ocppapi.ocpp16.command.v1.SendLocalListRequest
+	(*SendLocalListResponse)(nil),              // 52: ocppapi.ocpp16.command.v1.SendLocalListResponse
+	(*TriggerMessageRequest)(nil),              // 53: ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	(*TriggerMessageResponse)(nil),             // 54: ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	(*UpdateFirmwareRequest)(nil),              // 55: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	(*UpdateFirmwareResponse)(nil),             // 56: ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	(*CertificateHashDataType)(nil),            // 57: ocppapi.ocpp16.command.v1.CertificateHashDataType
+	(*DeleteCertificateRequest)(nil),           // 58: ocppapi.ocpp16.command.v1.DeleteCertificateRequest
+	(*DeleteCertificateResponse)(nil),          // 59: ocppapi.ocpp16.command.v1.DeleteCertificateResponse
+	(*GetInstalledCertificateIdsRequest)(nil),  // 60: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
+	(*GetInstalledCertificateIdsResponse)(nil), // 61: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
+	(*LogParametersType)(nil),                  // 62: ocppapi.ocpp16.command.v1.LogParametersType
+	(*GetLogRequest)(nil),                      // 63: ocppapi.ocpp16.command.v1.GetLogRequest
+	(*GetLogResponse)(nil),                     // 64: ocppapi.ocpp16.command.v1.GetLogResponse
+	(*InstallCertificateRequest)(nil),          // 65: ocppapi.ocpp16.command.v1.InstallCertificateRequest
+	(*InstallCertificateResponse)(nil),         // 66: ocppapi.ocpp16.command.v1.InstallCertificateResponse
+	(*FirmwareType)(nil),                       // 67: ocppapi.ocpp16.command.v1.FirmwareType
+	(*SignedUpdateFirmwareRequest)(nil),        // 68: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
+	(*SignedUpdateFirmwareResponse)(nil),       // 69: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
+	(types.DataTransferStatus)(0),              // 70: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(*types.ChargingProfile)(nil),              // 71: ocppapi.ocpp16.types.v1.ChargingProfile
+	(*timestamppb.Timestamp)(nil),              // 72: google.protobuf.Timestamp
+	(*types.IdTagInfo)(nil),                    // 73: ocppapi.ocpp16.types.v1.IdTagInfo
 }
 var file_ocppapi_ocpp16_command_v1_command_proto_depIdxs = []int32{
 	0,  // 0: ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest.type:type_name -> ocppapi.ocpp16.command.v1.AvailabilityType
 	1,  // 1: ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse.status:type_name -> ocppapi.ocpp16.command.v1.AvailabilityStatus
 	2,  // 2: ocppapi.ocpp16.command.v1.ChangeConfigurationResponse.status:type_name -> ocppapi.ocpp16.command.v1.ConfigurationStatus
 	3,  // 3: ocppapi.ocpp16.command.v1.ClearCacheResponse.status:type_name -> ocppapi.ocpp16.command.v1.ClearCacheStatus
-	49, // 4: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
-	24, // 5: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
-	50, // 6: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
+	70, // 4: ocppapi.ocpp16.command.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
+	32, // 5: ocppapi.ocpp16.command.v1.GetConfigurationResponse.configuration_key:type_name -> ocppapi.ocpp16.command.v1.KeyValue
+	71, // 6: ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest.charging_profile:type_name -> ocppapi.ocpp16.types.v1.ChargingProfile
 	4,  // 7: ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
 	4,  // 8: ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse.status:type_name -> ocppapi.ocpp16.command.v1.RemoteStartStopStatus
 	5,  // 9: ocppapi.ocpp16.command.v1.ResetRequest.type:type_name -> ocppapi.ocpp16.command.v1.ResetType
 	6,  // 10: ocppapi.ocpp16.command.v1.ResetResponse.status:type_name -> ocppapi.ocpp16.command.v1.ResetStatus
 	7,  // 11: ocppapi.ocpp16.command.v1.UnlockConnectorResponse.status:type_name -> ocppapi.ocpp16.command.v1.UnlockStatus
 	8,  // 12: ocppapi.ocpp16.command.v1.CancelReservationResponse.status:type_name -> ocppapi.ocpp16.command.v1.CancelReservationStatus
-	51, // 13: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.start_time:type_name -> google.protobuf.Timestamp
-	51, // 14: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.stop_time:type_name -> google.protobuf.Timestamp
-	51, // 15: ocppapi.ocpp16.command.v1.ReserveNowRequest.expiry_date:type_name -> google.protobuf.Timestamp
+	72, // 13: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.start_time:type_name -> google.protobuf.Timestamp
+	72, // 14: ocppapi.ocpp16.command.v1.GetDiagnosticsRequest.stop_time:type_name -> google.protobuf.Timestamp
+	72, // 15: ocppapi.ocpp16.command.v1.ReserveNowRequest.expiry_date:type_name -> google.protobuf.Timestamp
 	9,  // 16: ocppapi.ocpp16.command.v1.ReserveNowResponse.status:type_name -> ocppapi.ocpp16.command.v1.ReservationStatus
-	52, // 17: ocppapi.ocpp16.command.v1.AuthorizationData.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	42, // 18: ocppapi.ocpp16.command.v1.SendLocalListRequest.local_authorization_list:type_name -> ocppapi.ocpp16.command.v1.AuthorizationData
+	73, // 17: ocppapi.ocpp16.command.v1.AuthorizationData.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	50, // 18: ocppapi.ocpp16.command.v1.SendLocalListRequest.local_authorization_list:type_name -> ocppapi.ocpp16.command.v1.AuthorizationData
 	10, // 19: ocppapi.ocpp16.command.v1.SendLocalListRequest.update_type:type_name -> ocppapi.ocpp16.command.v1.UpdateType
 	11, // 20: ocppapi.ocpp16.command.v1.SendLocalListResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateStatus
 	12, // 21: ocppapi.ocpp16.command.v1.TriggerMessageRequest.requested_message:type_name -> ocppapi.ocpp16.command.v1.MessageTrigger
 	13, // 22: ocppapi.ocpp16.command.v1.TriggerMessageResponse.status:type_name -> ocppapi.ocpp16.command.v1.TriggerMessageStatus
-	51, // 23: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest.retrieve_date:type_name -> google.protobuf.Timestamp
-	34, // 24: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:input_type -> ocppapi.ocpp16.command.v1.CancelReservationRequest
-	15, // 25: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
-	17, // 26: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
-	19, // 27: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
-	21, // 28: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
-	23, // 29: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
-	36, // 30: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:input_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
-	38, // 31: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:input_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
-	26, // 32: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
-	28, // 33: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
-	40, // 34: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:input_type -> ocppapi.ocpp16.command.v1.ReserveNowRequest
-	30, // 35: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
-	43, // 36: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:input_type -> ocppapi.ocpp16.command.v1.SendLocalListRequest
-	45, // 37: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:input_type -> ocppapi.ocpp16.command.v1.TriggerMessageRequest
-	32, // 38: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
-	47, // 39: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
-	35, // 40: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:output_type -> ocppapi.ocpp16.command.v1.CancelReservationResponse
-	16, // 41: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
-	18, // 42: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
-	20, // 43: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
-	22, // 44: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
-	25, // 45: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
-	37, // 46: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:output_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
-	39, // 47: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:output_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
-	27, // 48: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
-	29, // 49: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
-	41, // 50: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:output_type -> ocppapi.ocpp16.command.v1.ReserveNowResponse
-	31, // 51: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
-	44, // 52: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:output_type -> ocppapi.ocpp16.command.v1.SendLocalListResponse
-	46, // 53: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:output_type -> ocppapi.ocpp16.command.v1.TriggerMessageResponse
-	33, // 54: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
-	48, // 55: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
-	40, // [40:56] is the sub-list for method output_type
-	24, // [24:40] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	72, // 23: ocppapi.ocpp16.command.v1.UpdateFirmwareRequest.retrieve_date:type_name -> google.protobuf.Timestamp
+	15, // 24: ocppapi.ocpp16.command.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp16.command.v1.HashAlgorithmEnumType
+	57, // 25: ocppapi.ocpp16.command.v1.DeleteCertificateRequest.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
+	16, // 26: ocppapi.ocpp16.command.v1.DeleteCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.DeleteCertificateStatusEnumType
+	14, // 27: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	17, // 28: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.status:type_name -> ocppapi.ocpp16.command.v1.GetInstalledCertificateStatusEnumType
+	57, // 29: ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse.certificate_hash_data:type_name -> ocppapi.ocpp16.command.v1.CertificateHashDataType
+	72, // 30: ocppapi.ocpp16.command.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
+	72, // 31: ocppapi.ocpp16.command.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
+	18, // 32: ocppapi.ocpp16.command.v1.GetLogRequest.log_type:type_name -> ocppapi.ocpp16.command.v1.LogEnumType
+	62, // 33: ocppapi.ocpp16.command.v1.GetLogRequest.log:type_name -> ocppapi.ocpp16.command.v1.LogParametersType
+	19, // 34: ocppapi.ocpp16.command.v1.GetLogResponse.status:type_name -> ocppapi.ocpp16.command.v1.LogStatusEnumType
+	14, // 35: ocppapi.ocpp16.command.v1.InstallCertificateRequest.certificate_type:type_name -> ocppapi.ocpp16.command.v1.CertificateUseEnumType
+	20, // 36: ocppapi.ocpp16.command.v1.InstallCertificateResponse.status:type_name -> ocppapi.ocpp16.command.v1.CertificateStatusEnumType
+	72, // 37: ocppapi.ocpp16.command.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
+	72, // 38: ocppapi.ocpp16.command.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
+	67, // 39: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest.firmware:type_name -> ocppapi.ocpp16.command.v1.FirmwareType
+	21, // 40: ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse.status:type_name -> ocppapi.ocpp16.command.v1.UpdateFirmwareStatusEnumType
+	42, // 41: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:input_type -> ocppapi.ocpp16.command.v1.CancelReservationRequest
+	23, // 42: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:input_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityRequest
+	25, // 43: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:input_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationRequest
+	27, // 44: ocppapi.ocpp16.command.v1.CommandService.ClearCache:input_type -> ocppapi.ocpp16.command.v1.ClearCacheRequest
+	29, // 45: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:input_type -> ocppapi.ocpp16.command.v1.DataTransferRequest
+	31, // 46: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:input_type -> ocppapi.ocpp16.command.v1.GetConfigurationRequest
+	44, // 47: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:input_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsRequest
+	46, // 48: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:input_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionRequest
+	34, // 49: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionRequest
+	36, // 50: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:input_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionRequest
+	48, // 51: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:input_type -> ocppapi.ocpp16.command.v1.ReserveNowRequest
+	38, // 52: ocppapi.ocpp16.command.v1.CommandService.Reset:input_type -> ocppapi.ocpp16.command.v1.ResetRequest
+	51, // 53: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:input_type -> ocppapi.ocpp16.command.v1.SendLocalListRequest
+	53, // 54: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:input_type -> ocppapi.ocpp16.command.v1.TriggerMessageRequest
+	40, // 55: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:input_type -> ocppapi.ocpp16.command.v1.UnlockConnectorRequest
+	55, // 56: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareRequest
+	58, // 57: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:input_type -> ocppapi.ocpp16.command.v1.DeleteCertificateRequest
+	60, // 58: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:input_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsRequest
+	63, // 59: ocppapi.ocpp16.command.v1.CommandService.GetLog:input_type -> ocppapi.ocpp16.command.v1.GetLogRequest
+	65, // 60: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:input_type -> ocppapi.ocpp16.command.v1.InstallCertificateRequest
+	68, // 61: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:input_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareRequest
+	43, // 62: ocppapi.ocpp16.command.v1.CommandService.CancelReservation:output_type -> ocppapi.ocpp16.command.v1.CancelReservationResponse
+	24, // 63: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability:output_type -> ocppapi.ocpp16.command.v1.ChangeAvailabilityResponse
+	26, // 64: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration:output_type -> ocppapi.ocpp16.command.v1.ChangeConfigurationResponse
+	28, // 65: ocppapi.ocpp16.command.v1.CommandService.ClearCache:output_type -> ocppapi.ocpp16.command.v1.ClearCacheResponse
+	30, // 66: ocppapi.ocpp16.command.v1.CommandService.DataTransfer:output_type -> ocppapi.ocpp16.command.v1.DataTransferResponse
+	33, // 67: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration:output_type -> ocppapi.ocpp16.command.v1.GetConfigurationResponse
+	45, // 68: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics:output_type -> ocppapi.ocpp16.command.v1.GetDiagnosticsResponse
+	47, // 69: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion:output_type -> ocppapi.ocpp16.command.v1.GetLocalListVersionResponse
+	35, // 70: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStartTransactionResponse
+	37, // 71: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction:output_type -> ocppapi.ocpp16.command.v1.RemoteStopTransactionResponse
+	49, // 72: ocppapi.ocpp16.command.v1.CommandService.ReserveNow:output_type -> ocppapi.ocpp16.command.v1.ReserveNowResponse
+	39, // 73: ocppapi.ocpp16.command.v1.CommandService.Reset:output_type -> ocppapi.ocpp16.command.v1.ResetResponse
+	52, // 74: ocppapi.ocpp16.command.v1.CommandService.SendLocalList:output_type -> ocppapi.ocpp16.command.v1.SendLocalListResponse
+	54, // 75: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage:output_type -> ocppapi.ocpp16.command.v1.TriggerMessageResponse
+	41, // 76: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector:output_type -> ocppapi.ocpp16.command.v1.UnlockConnectorResponse
+	56, // 77: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.UpdateFirmwareResponse
+	59, // 78: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate:output_type -> ocppapi.ocpp16.command.v1.DeleteCertificateResponse
+	61, // 79: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds:output_type -> ocppapi.ocpp16.command.v1.GetInstalledCertificateIdsResponse
+	64, // 80: ocppapi.ocpp16.command.v1.CommandService.GetLog:output_type -> ocppapi.ocpp16.command.v1.GetLogResponse
+	66, // 81: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate:output_type -> ocppapi.ocpp16.command.v1.InstallCertificateResponse
+	69, // 82: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware:output_type -> ocppapi.ocpp16.command.v1.SignedUpdateFirmwareResponse
+	62, // [62:83] is the sub-list for method output_type
+	41, // [41:62] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp16_command_v1_command_proto_init() }
@@ -3245,13 +4724,16 @@ func file_ocppapi_ocpp16_command_v1_command_proto_init() {
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[26].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[31].OneofWrappers = []any{}
 	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[33].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[41].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[42].OneofWrappers = []any{}
+	file_ocppapi_ocpp16_command_v1_command_proto_msgTypes[46].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc), len(file_ocppapi_ocpp16_command_v1_command_proto_rawDesc)),
-			NumEnums:      14,
-			NumMessages:   35,
+			NumEnums:      22,
+			NumMessages:   48,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

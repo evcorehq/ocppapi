@@ -12,9 +12,11 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
 // Charge Point, and gets the Charge Point's answer back.
 //
 // There is one RPC per operation, named as the spec names the operation. The
-// operations of the Smart Charging profile come later. Each request carries the station id and the fields of
-// the operation's .req message. Each response carries the fields of the
-// .conf message that the Charge Point sent.
+// operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
+// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
+// come later. Each request carries the station id and the fields of the
+// operation's .req message. Each response carries the fields of the .conf
+// message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -97,6 +99,29 @@ service CommandService {
   // section 5.19). The Charge Point reports its progress with
   // FirmwareStatusNotification, which the Events API carries.
   rpc UpdateFirmware(UpdateFirmwareRequest) returns (UpdateFirmwareResponse);
+
+  // DeleteCertificate asks the Charge Point to delete an installed
+  // certificate (OCPP 1.6 Security Whitepaper, use case M04).
+  rpc DeleteCertificate(DeleteCertificateRequest) returns (DeleteCertificateResponse);
+
+  // GetInstalledCertificateIds asks the Charge Point which root
+  // certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
+  rpc GetInstalledCertificateIds(GetInstalledCertificateIdsRequest) returns (GetInstalledCertificateIdsResponse);
+
+  // GetLog asks the Charge Point to upload a log file (OCPP 1.6 Security
+  // Whitepaper, use case N01). The Charge Point reports the upload with
+  // LogStatusNotification, which the Events API carries.
+  rpc GetLog(GetLogRequest) returns (GetLogResponse);
+
+  // InstallCertificate asks the Charge Point to install a root certificate
+  // (OCPP 1.6 Security Whitepaper, use case M05).
+  rpc InstallCertificate(InstallCertificateRequest) returns (InstallCertificateResponse);
+
+  // SignedUpdateFirmware asks the Charge Point to install firmware that the
+  // manufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The
+  // Charge Point reports its progress with
+  // SignedFirmwareStatusNotification, which the Events API carries.
+  rpc SignedUpdateFirmware(SignedUpdateFirmwareRequest) returns (SignedUpdateFirmwareResponse);
 }
 
 // CallError is the detail of an ABORTED status: the CALLERROR that the
@@ -660,3 +685,304 @@ message UpdateFirmwareRequest {
 // UpdateFirmwareResponse is UpdateFirmware.conf (OCPP 1.6, section 6.56). The
 // .conf has no fields.
 message UpdateFirmwareResponse {}
+
+// CertificateUseEnumType is the certificateType in InstallCertificate.req and
+// GetInstalledCertificateIds.req (OCPP 1.6 Security Whitepaper, section 6.4).
+enum CertificateUseEnumType {
+  // Not a spec value.
+  CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED = 0;
+  // Root certificate, used by the CA to sign the Central System and Charge
+  // Point certificate.
+  CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE = 1;
+  // Root certificate for verification of the Manufacturer certificate.
+  CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE = 2;
+}
+
+// HashAlgorithmEnumType is the hashAlgorithm of a CertificateHashDataType
+// (OCPP 1.6 Security Whitepaper, section 6.12).
+enum HashAlgorithmEnumType {
+  // Not a spec value.
+  HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED = 0;
+  // SHA-256 hash algorithm.
+  HASH_ALGORITHM_ENUM_TYPE_SHA256 = 1;
+  // SHA-384 hash algorithm.
+  HASH_ALGORITHM_ENUM_TYPE_SHA384 = 2;
+  // SHA-512 hash algorithm.
+  HASH_ALGORITHM_ENUM_TYPE_SHA512 = 3;
+}
+
+// CertificateHashDataType identifies a certificate (OCPP 1.6 Security
+// Whitepaper, section 6.1).
+message CertificateHashDataType {
+  // Required. Used algorithms for the hashes provided.
+  HashAlgorithmEnumType hash_algorithm = 1;
+
+  // Required. The hash of the issuer's distinguished name (DN), that must
+  // be calculated over the DER encoding of the issuer's name field in the
+  // certificate being checked. The hash is represented in hexbinary format
+  // (i.e. each byte is represented by 2 hexadecimal digits)
+  // (CiString128Type).
+  string issuer_name_hash = 2;
+
+  // Required. The hash of the DER encoded public key: the value (excluding
+  // tag and length) of the subject public key field in the issuer's
+  // certificate. The hash is represented in hexbinary format (i.e. each
+  // byte is represented by 2 hexadecimal digits) (CiString128Type).
+  string issuer_key_hash = 3;
+
+  // Required. The serial number as a hexadecimal string without leading
+  // zeroes (and without the prefix 0x). For example: the serial number with
+  // decimal value 4095 will be represented as "FFF" (CiString40Type).
+  string serial_number = 4;
+}
+
+// DeleteCertificateStatusEnumType is the status in DeleteCertificate.conf
+// (OCPP 1.6 Security Whitepaper, section 6.7).
+enum DeleteCertificateStatusEnumType {
+  // Not a spec value.
+  DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Normal successful completion (no errors).
+  DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Processing failure.
+  DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2;
+  // Requested resource not found.
+  DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND = 3;
+}
+
+// DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.3).
+message DeleteCertificateRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Indicates the certificate of which deletion is requested.
+  CertificateHashDataType certificate_hash_data = 2;
+}
+
+// DeleteCertificateResponse is DeleteCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.4).
+message DeleteCertificateResponse {
+  // Required. Charge Point indicates if it can process the request.
+  DeleteCertificateStatusEnumType status = 1;
+}
+
+// GetInstalledCertificateStatusEnumType is the status in
+// GetInstalledCertificateIds.conf (OCPP 1.6 Security Whitepaper, section
+// 6.11).
+enum GetInstalledCertificateStatusEnumType {
+  // Not a spec value.
+  GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Normal successful completion (no errors).
+  GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Requested certificate not found.
+  GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND = 2;
+}
+
+// GetInstalledCertificateIdsRequest is GetInstalledCertificateIds.req (OCPP
+// 1.6 Security Whitepaper, section 5.7).
+message GetInstalledCertificateIdsRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Indicates the type of certificates requested.
+  CertificateUseEnumType certificate_type = 2;
+}
+
+// GetInstalledCertificateIdsResponse is GetInstalledCertificateIds.conf (OCPP
+// 1.6 Security Whitepaper, section 5.8).
+message GetInstalledCertificateIdsResponse {
+  // Required. Charge Point indicates if it can process the request.
+  GetInstalledCertificateStatusEnumType status = 1;
+
+  // Optional. The Charge Point includes the Certificate information for
+  // each available certificate.
+  repeated CertificateHashDataType certificate_hash_data = 2;
+}
+
+// LogEnumType is the logType in GetLog.req (OCPP 1.6 Security Whitepaper,
+// section 6.13).
+enum LogEnumType {
+  // Not a spec value.
+  LOG_ENUM_TYPE_UNSPECIFIED = 0;
+  // This contains the field definition of a diagnostics log file.
+  LOG_ENUM_TYPE_DIAGNOSTICS_LOG = 1;
+  // Sent by the Central System to the Charge Point to request that the
+  // Charge Point uploads the security log.
+  LOG_ENUM_TYPE_SECURITY_LOG = 2;
+}
+
+// LogParametersType is the log in GetLog.req (OCPP 1.6 Security Whitepaper,
+// section 6.14).
+message LogParametersType {
+  // Required. The URL of the location at the remote system where the log
+  // should be stored (string[0..512]).
+  string remote_location = 1;
+
+  // Optional. This contains the date and time of the oldest logging
+  // information to include in the diagnostics.
+  google.protobuf.Timestamp oldest_timestamp = 2;
+
+  // Optional. This contains the date and time of the latest logging
+  // information to include in the diagnostics.
+  google.protobuf.Timestamp latest_timestamp = 3;
+}
+
+// LogStatusEnumType is the status in GetLog.conf (OCPP 1.6 Security
+// Whitepaper, section 6.15).
+enum LogStatusEnumType {
+  // Not a spec value.
+  LOG_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted this log upload. This does not mean the log file is uploaded
+  // is successfully, the Charge Point will now start the log file upload.
+  LOG_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Log update request rejected.
+  LOG_STATUS_ENUM_TYPE_REJECTED = 2;
+  // Accepted this log upload, but in doing this has canceled an ongoing log
+  // file upload.
+  LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED = 3;
+}
+
+// GetLogRequest is GetLog.req (OCPP 1.6 Security Whitepaper, section 5.9).
+message GetLogRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. This contains the type of log file that the Charge Point
+  // should send.
+  LogEnumType log_type = 2;
+
+  // Required. The Id of this request.
+  int32 request_id = 3;
+
+  // Optional. This specifies how many times the Charge Point must try to
+  // upload the log before giving up. If this field is not present, it is
+  // left to Charge Point to decide how many times it wants to retry.
+  optional int32 retries = 4;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  // If this field is not present, it is left to Charge Point to decide how
+  // long to wait between attempts.
+  optional int32 retry_interval = 5;
+
+  // Required. This field specifies the requested log and the location to
+  // which the log should be sent.
+  LogParametersType log = 6;
+}
+
+// GetLogResponse is GetLog.conf (OCPP 1.6 Security Whitepaper, section 5.10).
+message GetLogResponse {
+  // Required. This field indicates whether the Charge Point was able to
+  // accept the request.
+  LogStatusEnumType status = 1;
+
+  // Optional. This contains the name of the log file that will be uploaded.
+  // This field is not present when no logging information is available
+  // (string[0..255]).
+  optional string filename = 2;
+}
+
+// CertificateStatusEnumType is the status in InstallCertificate.conf (OCPP
+// 1.6 Security Whitepaper, section 6.3).
+enum CertificateStatusEnumType {
+  // Not a spec value.
+  CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // The installation of the certificate succeeded.
+  CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // The certificate is valid and correct, but there is another reason the
+  // installation did not succeed.
+  CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2;
+  // The certificate is invalid and/or incorrect OR the CPO tries to install
+  // more certificates than allowed.
+  CERTIFICATE_STATUS_ENUM_TYPE_REJECTED = 3;
+}
+
+// InstallCertificateRequest is InstallCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.11).
+message InstallCertificateRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Indicates the certificate type that is sent.
+  CertificateUseEnumType certificate_type = 2;
+
+  // Required. An PEM encoded X.509 certificate (string[0..5500]).
+  string certificate = 3;
+}
+
+// InstallCertificateResponse is InstallCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.12).
+message InstallCertificateResponse {
+  // Required. Charge Point indicates if installation was successful.
+  CertificateStatusEnumType status = 1;
+}
+
+// FirmwareType is the firmware in SignedUpdateFirmware.req (OCPP 1.6 Security
+// Whitepaper, section 6.9).
+message FirmwareType {
+  // Required. URI defining the origin of the firmware (string[0..512]).
+  string location = 1;
+
+  // Required. Date and time at which the firmware shall be retrieved.
+  google.protobuf.Timestamp retrieve_date_time = 2;
+
+  // Optional. Date and time at which the firmware shall be installed.
+  google.protobuf.Timestamp install_date_time = 3;
+
+  // Required. Certificate with which the firmware was signed. PEM encoded
+  // X.509 certificate (string[0..5500]).
+  string signing_certificate = 4;
+
+  // Required. Base64 encoded firmware signature (string[0..800]).
+  string signature = 5;
+}
+
+// UpdateFirmwareStatusEnumType is the status in SignedUpdateFirmware.conf
+// (OCPP 1.6 Security Whitepaper, section 6.18).
+enum UpdateFirmwareStatusEnumType {
+  // Not a spec value.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted this firmware update request. This does not mean the firmware
+  // update is successful, the Charge Point will now start the firmware
+  // update process.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Firmware update request rejected.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED = 2;
+  // Accepted this firmware update request, but in doing this has canceled
+  // an ongoing firmware update.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED = 3;
+  // The certificate is invalid.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE = 4;
+  // Failure end state. The Firmware Signing certificate has been revoked.
+  UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE = 5;
+}
+
+// SignedUpdateFirmwareRequest is SignedUpdateFirmware.req (OCPP 1.6 Security
+// Whitepaper, section 5.21).
+message SignedUpdateFirmwareRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. This specifies how many times Charge Point must try to
+  // download the firmware before giving up. If this field is not present,
+  // it is left to Charge Point to decide how many times it wants to retry.
+  optional int32 retries = 2;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  // If this field is not present, it is left to Charge Point to decide how
+  // long to wait between attempts.
+  optional int32 retry_interval = 3;
+
+  // Required. The Id of this request.
+  int32 request_id = 4;
+
+  // Required. Specifies the firmware to be updated on the Charge Point.
+  FirmwareType firmware = 5;
+}
+
+// SignedUpdateFirmwareResponse is SignedUpdateFirmware.conf (OCPP 1.6
+// Security Whitepaper, section 5.22).
+message SignedUpdateFirmwareResponse {
+  // Required. This field indicates whether the Charge Point was able to
+  // accept the request.
+  UpdateFirmwareStatusEnumType status = 1;
+}
