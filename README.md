@@ -8,9 +8,9 @@
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
-> **Status:** in development, before v1.0.0. The gateway contract and the
-> OCPP 1.6 Command, Events and Decider APIs are drafted; the other APIs are
-> placeholders. The API can change in any commit.
+> **Status:** in development, before v1.0.0. The gateway contract, the
+> Administration API and the OCPP 1.6 Command, Events and Decider APIs are
+> drafted; the other APIs are placeholders. The API can change in any commit.
 > Other repositories pin this module by commit until v1.0.0.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
@@ -48,6 +48,7 @@ milestones build hold only their package comment today.
 | [`ocpp16/types`](ocpp16/types) | OCPP 1.6 data types that those APIs share (chapter 7) | M1 |
 | [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
 | [`admin`](admin) | Administration API | M2 |
+| [`openapi`](openapi) | OpenAPI document of the REST API | M2 |
 | [`ocpp201/...`](ocpp201) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
 | [`ocpp21/...`](ocpp21) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
 
@@ -85,6 +86,36 @@ away, are in
 [ADR 0030](https://github.com/evcorehq/ocpp/blob/main/docs/adr/0030-gateway-link-recovery-and-contract.md)
 of the engine.
 
+## The Administration API
+
+`ocppapi.admin.v1.AdministrationService` manages the stations that may
+connect. The engine serves it, for every OCPP version.
+
+| Operation | What it does |
+| --- | --- |
+| `CreateStation` | Add a station with its security profile and its password. The engine can make the password |
+| `GetStation`, `ListStations` | Read the stations |
+| `SetSecurityProfile` | Change the security profile by hand |
+| `SetAuthorizationKey` | Change the password by hand |
+| `DeleteStation` | Remove a station and everything the engine keeps about it |
+
+The engine keeps only a salted hash of each password, so it returns a
+password once, when it makes it.
+
+## REST
+
+The engine serves the same APIs as REST, through grpc-gateway. The paths are
+in [`proto/http.yaml`](proto/http.yaml):
+
+| Path | API |
+| --- | --- |
+| `/v1/stations`, `/v1/stations/{station_id}`, and below it `/security-profile` and `/authorization-key` | Administration |
+| `POST /v1/stations/{station_id}/ocpp16/{operation}`, for example `.../ocpp16/Reset` | OCPP 1.6 Command |
+| `GET /v1/ocpp16/events` | OCPP 1.6 Events, as a stream of JSON objects |
+
+[`openapi/ocppapi.swagger.json`](openapi/ocppapi.swagger.json) describes
+them (OpenAPI 2.0), and package `openapi` gives it to a program.
+
 ## The OCPP 1.6 APIs
 
 The APIs of OCPP 1.6 use the spec's operation and field names (ADR 0015 in
@@ -93,7 +124,7 @@ REST API reads like the spec.
 
 | Service | Who serves it | Operations |
 | --- | --- | --- |
-| `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts, but Smart Charging: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, TriggerMessage, UnlockConnector, UpdateFirmware |
+| `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts, but Smart Charging, CertificateSigned and ExtendedTriggerMessage: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, DataTransfer, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, TriggerMessage, UnlockConnector, UpdateFirmware, and of the Security Whitepaper DeleteCertificate, GetInstalledCertificateIds, GetLog, InstallCertificate, SignedUpdateFirmware |
 | `ocpp16.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charge Points reported, at least once |
 | `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer: the business answers |
 
@@ -137,8 +168,10 @@ The package examples on pkg.go.dev show the other messages.
 
 ## Change a proto
 
-1. Edit the `.proto` file under [`proto/`](proto).
-2. Run `make proto`. It lints the protos and generates the Go code.
+1. Edit the `.proto` file under [`proto/`](proto). Give a new RPC a path in
+   [`proto/http.yaml`](proto/http.yaml).
+2. Run `make proto`. It lints the protos and generates the Go code and the
+   OpenAPI document.
 3. Commit the proto and the generated code together.
 
 CI runs `make proto-check`: `buf lint`, a check that the generated code is
@@ -153,9 +186,9 @@ modules:
 | --- | --- |
 | `google.golang.org/protobuf` | The runtime of the generated Go code (plan decision D5) |
 | `google.golang.org/grpc` | The runtime of the generated gRPC services (plan decision D5) |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | The runtime of the generated REST code (plan decision D5) |
 
-buf, `protoc-gen-go` and `protoc-gen-go-grpc` are build tools, not
-dependencies.
+buf and the protoc plugins are build tools, not dependencies.
 
 ## Documentation
 

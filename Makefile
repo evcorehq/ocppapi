@@ -15,9 +15,9 @@ SHELL := /bin/bash
 COVER_FLOOR ?= 90
 COVER_FLOOR_CMD ?= 50
 # Packages held to no floor: test helpers, scripts and generated code.
-# gateway and the ocpp16 API packages hold only the code buf generates and
+# gateway, admin and the ocpp16 API packages hold only the code buf generates and
 # their doc.go.
-COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)|/gateway$$|/ocpp16/(types|command|events|decider)$$
+COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)|/gateway$$|/admin$$|/ocpp16/(types|command|events|decider)$$
 # Test tooling from github.com/evcorehq/testkit, at one version.
 TESTKIT_VERSION ?= latest
 COVERFLOOR ?= go run github.com/evcorehq/testkit/cmd/coverfloor@$(TESTKIT_VERSION)
@@ -144,19 +144,24 @@ pkgsite: ## Start a local pkgsite server to browse Go documentation interactivel
 BUF_VERSION ?= v1.76.0
 PROTOC_GEN_GO_VERSION ?= v1.36.12
 PROTOC_GEN_GO_GRPC_VERSION ?= v1.6.2
+# This must match the github.com/grpc-ecosystem/grpc-gateway/v2 version in
+# go.mod.
+GRPC_GATEWAY_VERSION ?= v2.35.0
 PROTO_BIN := $(CURDIR)/bin
 # The git ref that proto-check compares the protos with, for buf breaking.
 # Empty skips that check.
 PROTO_BASE ?=
 
-proto-tools: ## Install buf, protoc-gen-go and protoc-gen-go-grpc, at the pinned versions, into ./bin.
+proto-tools: ## Install buf and the protoc plugins, at the pinned versions, into ./bin.
 	@GOBIN=$(PROTO_BIN) go install github.com/bufbuild/buf/cmd/buf@$(BUF_VERSION)
 	@GOBIN=$(PROTO_BIN) go install google.golang.org/protobuf/cmd/protoc-gen-go@$(PROTOC_GEN_GO_VERSION)
 	@GOBIN=$(PROTO_BIN) go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@$(PROTOC_GEN_GO_GRPC_VERSION)
+	@GOBIN=$(PROTO_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@$(GRPC_GATEWAY_VERSION)
+	@GOBIN=$(PROTO_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@$(GRPC_GATEWAY_VERSION)
 
-proto: proto-tools ## Lint the protos and generate the Go code. Commit the result.
+proto: proto-tools ## Lint the protos and generate the Go code and the OpenAPI document. Commit the result.
 	@PATH="$(PROTO_BIN):$$PATH" buf lint
-	@PATH="$(PROTO_BIN):$$PATH" buf generate
+	@PATH="$(PROTO_BIN):$$PATH" bash scripts/proto-generate.sh
 
 proto-check: proto-tools ## Lint the protos, check the generated code is up to date, and run buf breaking against PROTO_BASE.
 	@PATH="$(PROTO_BIN):$$PATH" bash scripts/proto-check.sh $(PROTO_BASE)

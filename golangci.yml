@@ -85,6 +85,8 @@ linters:
             # The runtime of the generated code (plan decision D5).
             - google.golang.org/grpc
             - google.golang.org/protobuf
+            # The runtime of the generated REST code (plan decision D5).
+            - github.com/grpc-ecosystem/grpc-gateway/v2
   exclusions:
     # Generated code (sqlc, buf, protoc) is not linted.
     generated: lax

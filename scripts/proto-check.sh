@@ -2,12 +2,12 @@
 # Checks the protos under proto/:
 #
 #   1. buf lint passes.
-#   2. The committed Go code is what buf generate writes.
+#   2. The committed code is what proto-generate.sh writes.
 #   3. buf breaking finds no breaking change against a base git ref, given as
 #      the first argument. With no argument, or a base that has no protos
 #      yet, this check is skipped.
 #
-# buf, protoc-gen-go and protoc-gen-go-grpc must be on PATH. make proto-check
+# buf and the protoc plugins must be on PATH. make proto-check
 # installs them at the pinned versions and runs this script.
 set -euo pipefail
 
@@ -20,7 +20,7 @@ fi
 
 buf lint
 
-buf generate
+bash "$(dirname "$0")/proto-generate.sh"
 changes="$(git status --porcelain)"
 if [[ -n "${changes}" ]]; then
   echo "::error::The generated code is not up to date. Run make proto and commit the result."

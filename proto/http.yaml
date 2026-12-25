@@ -1,0 +1,94 @@
+# The REST paths of the APIs. grpc-gateway reads this file when it generates
+# the *.pb.gw.go code and the OpenAPI document, so the protos hold no HTTP
+# option and import nothing from Google.
+#
+# Every path of a station starts with /v1/stations/{station_id}. An operation
+# of an OCPP version adds the version and the operation's name in the spec.
+# The Decider API has no path: the CSMS serves it, over gRPC.
+type: google.api.Service
+config_version: 3
+
+http:
+  rules:
+    - selector: ocppapi.admin.v1.AdministrationService.CreateStation
+      post: "/v1/stations"
+      body: "*"
+    - selector: ocppapi.admin.v1.AdministrationService.ListStations
+      get: "/v1/stations"
+    - selector: ocppapi.admin.v1.AdministrationService.GetStation
+      get: "/v1/stations/{station_id}"
+    - selector: ocppapi.admin.v1.AdministrationService.DeleteStation
+      delete: "/v1/stations/{station_id}"
+    - selector: ocppapi.admin.v1.AdministrationService.SetSecurityProfile
+      put: "/v1/stations/{station_id}/security-profile"
+      body: "*"
+    - selector: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey
+      post: "/v1/stations/{station_id}/authorization-key"
+      body: "*"
+
+    - selector: ocppapi.ocpp16.command.v1.CommandService.CancelReservation
+      post: "/v1/stations/{station_id}/ocpp16/CancelReservation"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ChangeAvailability
+      post: "/v1/stations/{station_id}/ocpp16/ChangeAvailability"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ChangeConfiguration
+      post: "/v1/stations/{station_id}/ocpp16/ChangeConfiguration"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ClearCache
+      post: "/v1/stations/{station_id}/ocpp16/ClearCache"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.DataTransfer
+      post: "/v1/stations/{station_id}/ocpp16/DataTransfer"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetConfiguration
+      post: "/v1/stations/{station_id}/ocpp16/GetConfiguration"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetDiagnostics
+      post: "/v1/stations/{station_id}/ocpp16/GetDiagnostics"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetLocalListVersion
+      post: "/v1/stations/{station_id}/ocpp16/GetLocalListVersion"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.RemoteStartTransaction
+      post: "/v1/stations/{station_id}/ocpp16/RemoteStartTransaction"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.RemoteStopTransaction
+      post: "/v1/stations/{station_id}/ocpp16/RemoteStopTransaction"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ReserveNow
+      post: "/v1/stations/{station_id}/ocpp16/ReserveNow"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.Reset
+      post: "/v1/stations/{station_id}/ocpp16/Reset"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.SendLocalList
+      post: "/v1/stations/{station_id}/ocpp16/SendLocalList"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.TriggerMessage
+      post: "/v1/stations/{station_id}/ocpp16/TriggerMessage"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.UnlockConnector
+      post: "/v1/stations/{station_id}/ocpp16/UnlockConnector"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware
+      post: "/v1/stations/{station_id}/ocpp16/UpdateFirmware"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate
+      post: "/v1/stations/{station_id}/ocpp16/DeleteCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds
+      post: "/v1/stations/{station_id}/ocpp16/GetInstalledCertificateIds"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.GetLog
+      post: "/v1/stations/{station_id}/ocpp16/GetLog"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.InstallCertificate
+      post: "/v1/stations/{station_id}/ocpp16/InstallCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.SignedUpdateFirmware
+      post: "/v1/stations/{station_id}/ocpp16/SignedUpdateFirmware"
+      body: "*"
+
+    - selector: ocppapi.ocpp16.events.v1.EventsService.Subscribe
+      get: "/v1/ocpp16/events"

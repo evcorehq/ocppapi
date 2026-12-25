@@ -1,0 +1,172 @@
+syntax = "proto3";
+
+package ocppapi.admin.v1;
+
+option go_package = "github.com/evcorehq/ocppapi/admin;admin";
+
+// AdministrationService is the Administration API of the engine. It manages
+// the charging stations that may connect, the security profile of each, and
+// the password with which a station authenticates. It does not depend on an
+// OCPP version.
+//
+// The engine refuses the connection of a station that this API has not
+// created.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
+//   - NOT_FOUND: no station has the station id.
+//   - ALREADY_EXISTS: CreateStation got the station id of a station that
+//     exists.
+service AdministrationService {
+  // CreateStation adds a station, so that it may connect.
+  rpc CreateStation(CreateStationRequest) returns (CreateStationResponse);
+
+  // GetStation returns one station.
+  rpc GetStation(GetStationRequest) returns (GetStationResponse);
+
+  // ListStations returns the stations, in pages, ordered by station id.
+  rpc ListStations(ListStationsRequest) returns (ListStationsResponse);
+
+  // SetSecurityProfile changes the security profile of a station by hand,
+  // to any profile. The engine uses it from the next connection on. A
+  // station that changes its own profile after ChangeConfiguration of
+  // SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
+  // Whitepaper, use case A05).
+  rpc SetSecurityProfile(SetSecurityProfileRequest) returns (SetSecurityProfileResponse);
+
+  // SetAuthorizationKey changes the password that the engine accepts from a
+  // station. It does not tell the station: use it for a station whose
+  // password is set by hand. To change the password over OCPP, send
+  // ChangeConfiguration of AuthorizationKey with the Command API: when the
+  // station accepts it, the engine records the new password (OCPP 1.6
+  // Security Whitepaper, use case A01).
+  rpc SetAuthorizationKey(SetAuthorizationKeyRequest) returns (SetAuthorizationKeyResponse);
+
+  // DeleteStation removes a station and everything the engine keeps about
+  // it, such as its transactions and its events. It closes the station's
+  // connection. This cannot be undone. Proposal.
+  rpc DeleteStation(DeleteStationRequest) returns (DeleteStationResponse);
+}
+
+// Station is a charging station that may connect: a Charge Point in OCPP 1.6
+// and a Charging Station in OCPP 2.0.1 and 2.1.
+message Station {
+  // The station identity: the last segment of the connection URL (OCPP-J
+  // 1.6, section 3.1.1). Two ids that differ only in upper and lower case
+  // name the same station.
+  string station_id = 1;
+
+  // The security profile that the station must connect with, 0 to 3 (OCPP
+  // 1.6 Security Whitepaper, section 2.1). 0 means none of the three.
+  int32 security_profile = 2;
+
+  // Whether the engine has a password for the station. The API never returns
+  // the password: the engine keeps only a salted hash (A01.FR.08).
+  bool has_authorization_key = 3;
+
+  // The WebSocket subprotocol of the last connection, for example "ocpp1.6".
+  // Empty until the station connects.
+  string subprotocol = 4;
+
+  // Whether the station is connected now.
+  bool connected = 5;
+}
+
+// CreateStationRequest describes the station to add.
+message CreateStationRequest {
+  // Required. The station identity. It is 1 to 255 characters long and has
+  // no "/".
+  string station_id = 1;
+
+  // The security profile that the station must connect with, 0 to 3. Empty
+  // means 0.
+  int32 security_profile = 2;
+
+  // Optional. The password of the station: 16 to 20 bytes in hexadecimal, so
+  // 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it
+  // is unset and security_profile is 1 or 2, the engine makes one.
+  optional string authorization_key = 3 [debug_redact = true];
+}
+
+// CreateStationResponse returns the station.
+message CreateStationResponse {
+  // The new station.
+  Station station = 1;
+
+  // The password that the engine made, in hexadecimal. The engine returns it
+  // only here, so keep it. Unset when the engine made none.
+  optional string authorization_key = 2 [debug_redact = true];
+}
+
+// GetStationRequest names a station.
+message GetStationRequest {
+  // Required. The station identity.
+  string station_id = 1;
+}
+
+// GetStationResponse returns the station.
+message GetStationResponse {
+  // The station.
+  Station station = 1;
+}
+
+// ListStationsRequest asks for one page of stations.
+message ListStationsRequest {
+  // The largest number of stations to return, up to 1000. 0 means 100.
+  int32 page_size = 1;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 2;
+}
+
+// ListStationsResponse is one page of stations.
+message ListStationsResponse {
+  // The stations of the page, ordered by station id without regard to case.
+  repeated Station stations = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}
+
+// SetSecurityProfileRequest gives the new security profile of a station.
+message SetSecurityProfileRequest {
+  // Required. The station identity.
+  string station_id = 1;
+
+  // The security profile, 0 to 3.
+  int32 security_profile = 2;
+}
+
+// SetSecurityProfileResponse returns the station.
+message SetSecurityProfileResponse {
+  // The station, with the new security profile.
+  Station station = 1;
+}
+
+// SetAuthorizationKeyRequest gives the new password of a station.
+message SetAuthorizationKeyRequest {
+  // Required. The station identity.
+  string station_id = 1;
+
+  // Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40
+  // characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset,
+  // the engine makes one.
+  optional string authorization_key = 2 [debug_redact = true];
+}
+
+// SetAuthorizationKeyResponse returns the password that the engine made.
+message SetAuthorizationKeyResponse {
+  // The password that the engine made, in hexadecimal. The engine returns it
+  // only here, so keep it. Unset when the request gave the password.
+  optional string authorization_key = 1 [debug_redact = true];
+}
+
+// DeleteStationRequest names the station to remove.
+message DeleteStationRequest {
+  // Required. The station identity.
+  string station_id = 1;
+}
+
+// DeleteStationResponse has no fields.
+message DeleteStationResponse {}

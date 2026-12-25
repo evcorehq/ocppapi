@@ -1,0 +1,10 @@
+# The title of the OpenAPI document. protoc-gen-openapiv2 reads this file, so
+# the protos import nothing from grpc-gateway. In a merged document the first
+# file gives the title.
+openapiOptions:
+  file:
+    - file: "ocppapi/admin/v1/admin.proto"
+      option:
+        info:
+          title: "evcore OCPP engine API"
+          version: "v1"
