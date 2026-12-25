@@ -7,6 +7,7 @@
 //	StartTransaction   idTagInfo of the starting idTag (OCPP 1.6, section 4.8)
 //	StopTransaction    idTagInfo of the stopping idTag (OCPP 1.6, section 4.10)
 //	DataTransfer       the answer to vendor data (OCPP 1.6, section 4.3)
+//	SignCertificate    can the CSMS get this certificate signed (OCPP 1.6 Security Whitepaper, use cases A02 and A03)
 //
 // Each request carries the station id and the fields of the .req message,
 // already checked against the spec. Each response carries only the business
@@ -23,6 +24,7 @@
 //	BootNotification                    status Pending, with a retry interval
 //	StartTransaction, StopTransaction   CALLERROR InternalError; the Charge Point retries (OCPP 1.6, section 3.7.1)
 //	Authorize, DataTransfer             CALLERROR InternalError
+//	SignCertificate                     status Rejected (OCPP 1.6 Security Whitepaper, A02.FR.12)
 //
 // The engine never invents a business answer.
 //

@@ -38,7 +38,9 @@ const (
 	CommandService_TriggerMessage_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
 	CommandService_UnlockConnector_FullMethodName            = "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
 	CommandService_UpdateFirmware_FullMethodName             = "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
+	CommandService_CertificateSigned_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/CertificateSigned"
 	CommandService_DeleteCertificate_FullMethodName          = "/ocppapi.ocpp16.command.v1.CommandService/DeleteCertificate"
+	CommandService_ExtendedTriggerMessage_FullMethodName     = "/ocppapi.ocpp16.command.v1.CommandService/ExtendedTriggerMessage"
 	CommandService_GetInstalledCertificateIds_FullMethodName = "/ocppapi.ocpp16.command.v1.CommandService/GetInstalledCertificateIds"
 	CommandService_GetLog_FullMethodName                     = "/ocppapi.ocpp16.command.v1.CommandService/GetLog"
 	CommandService_InstallCertificate_FullMethodName         = "/ocppapi.ocpp16.command.v1.CommandService/InstallCertificate"
@@ -55,9 +57,9 @@ const (
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// CertificateSigned and ExtendedTriggerMessage come later. Each request
-// carries the station id and the fields of the operation's .req message. Each
-// response carries the fields of the .conf message that the Charge Point sent.
+// Each request carries the station id and the fields of the operation's .req
+// message. Each response carries the fields of the .conf message that the
+// Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -136,9 +138,18 @@ type CommandServiceClient interface {
 	// section 5.19). The Charge Point reports its progress with
 	// FirmwareStatusNotification, which the Events API carries.
 	UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error)
+	// CertificateSigned gives the Charge Point the certificate that a
+	// Certificate Authority signed for it (OCPP 1.6 Security Whitepaper, use
+	// cases A02 and A03). The CSMS sends it after it answered Accepted to
+	// SignCertificate in the Decider API. The engine signs nothing.
+	CertificateSigned(ctx context.Context, in *CertificateSignedRequest, opts ...grpc.CallOption) (*CertificateSignedResponse, error)
 	// DeleteCertificate asks the Charge Point to delete an installed
 	// certificate (OCPP 1.6 Security Whitepaper, use case M04).
 	DeleteCertificate(ctx context.Context, in *DeleteCertificateRequest, opts ...grpc.CallOption) (*DeleteCertificateResponse, error)
+	// ExtendedTriggerMessage asks the Charge Point to send a message now (OCPP
+	// 1.6 Security Whitepaper, section 5.5). SignChargePointCertificate makes
+	// it renew its certificate (use case A02).
+	ExtendedTriggerMessage(ctx context.Context, in *ExtendedTriggerMessageRequest, opts ...grpc.CallOption) (*ExtendedTriggerMessageResponse, error)
 	// GetInstalledCertificateIds asks the Charge Point which root
 	// certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
 	GetInstalledCertificateIds(ctx context.Context, in *GetInstalledCertificateIdsRequest, opts ...grpc.CallOption) (*GetInstalledCertificateIdsResponse, error)
@@ -354,10 +365,30 @@ func (c *commandServiceClient) UpdateFirmware(ctx context.Context, in *UpdateFir
 	return out, nil
 }
 
+func (c *commandServiceClient) CertificateSigned(ctx context.Context, in *CertificateSignedRequest, opts ...grpc.CallOption) (*CertificateSignedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CertificateSignedResponse)
+	err := c.cc.Invoke(ctx, CommandService_CertificateSigned_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) DeleteCertificate(ctx context.Context, in *DeleteCertificateRequest, opts ...grpc.CallOption) (*DeleteCertificateResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteCertificateResponse)
 	err := c.cc.Invoke(ctx, CommandService_DeleteCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) ExtendedTriggerMessage(ctx context.Context, in *ExtendedTriggerMessageRequest, opts ...grpc.CallOption) (*ExtendedTriggerMessageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExtendedTriggerMessageResponse)
+	err := c.cc.Invoke(ctx, CommandService_ExtendedTriggerMessage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -414,9 +445,9 @@ func (c *commandServiceClient) SignedUpdateFirmware(ctx context.Context, in *Sig
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// CertificateSigned and ExtendedTriggerMessage come later. Each request
-// carries the station id and the fields of the operation's .req message. Each
-// response carries the fields of the .conf message that the Charge Point sent.
+// Each request carries the station id and the fields of the operation's .req
+// message. Each response carries the fields of the .conf message that the
+// Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -495,9 +526,18 @@ type CommandServiceServer interface {
 	// section 5.19). The Charge Point reports its progress with
 	// FirmwareStatusNotification, which the Events API carries.
 	UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error)
+	// CertificateSigned gives the Charge Point the certificate that a
+	// Certificate Authority signed for it (OCPP 1.6 Security Whitepaper, use
+	// cases A02 and A03). The CSMS sends it after it answered Accepted to
+	// SignCertificate in the Decider API. The engine signs nothing.
+	CertificateSigned(context.Context, *CertificateSignedRequest) (*CertificateSignedResponse, error)
 	// DeleteCertificate asks the Charge Point to delete an installed
 	// certificate (OCPP 1.6 Security Whitepaper, use case M04).
 	DeleteCertificate(context.Context, *DeleteCertificateRequest) (*DeleteCertificateResponse, error)
+	// ExtendedTriggerMessage asks the Charge Point to send a message now (OCPP
+	// 1.6 Security Whitepaper, section 5.5). SignChargePointCertificate makes
+	// it renew its certificate (use case A02).
+	ExtendedTriggerMessage(context.Context, *ExtendedTriggerMessageRequest) (*ExtendedTriggerMessageResponse, error)
 	// GetInstalledCertificateIds asks the Charge Point which root
 	// certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
 	GetInstalledCertificateIds(context.Context, *GetInstalledCertificateIdsRequest) (*GetInstalledCertificateIdsResponse, error)
@@ -580,8 +620,14 @@ func (UnimplementedCommandServiceServer) UnlockConnector(context.Context, *Unloc
 func (UnimplementedCommandServiceServer) UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateFirmware not implemented")
 }
+func (UnimplementedCommandServiceServer) CertificateSigned(context.Context, *CertificateSignedRequest) (*CertificateSignedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CertificateSigned not implemented")
+}
 func (UnimplementedCommandServiceServer) DeleteCertificate(context.Context, *DeleteCertificateRequest) (*DeleteCertificateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteCertificate not implemented")
+}
+func (UnimplementedCommandServiceServer) ExtendedTriggerMessage(context.Context, *ExtendedTriggerMessageRequest) (*ExtendedTriggerMessageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExtendedTriggerMessage not implemented")
 }
 func (UnimplementedCommandServiceServer) GetInstalledCertificateIds(context.Context, *GetInstalledCertificateIdsRequest) (*GetInstalledCertificateIdsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetInstalledCertificateIds not implemented")
@@ -958,6 +1004,24 @@ func _CommandService_UpdateFirmware_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_CertificateSigned_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CertificateSignedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).CertificateSigned(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_CertificateSigned_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).CertificateSigned(ctx, req.(*CertificateSignedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_DeleteCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteCertificateRequest)
 	if err := dec(in); err != nil {
@@ -972,6 +1036,24 @@ func _CommandService_DeleteCertificate_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).DeleteCertificate(ctx, req.(*DeleteCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_ExtendedTriggerMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExtendedTriggerMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ExtendedTriggerMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ExtendedTriggerMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ExtendedTriggerMessage(ctx, req.(*ExtendedTriggerMessageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1132,8 +1214,16 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_UpdateFirmware_Handler,
 		},
 		{
+			MethodName: "CertificateSigned",
+			Handler:    _CommandService_CertificateSigned_Handler,
+		},
+		{
 			MethodName: "DeleteCertificate",
 			Handler:    _CommandService_DeleteCertificate_Handler,
+		},
+		{
+			MethodName: "ExtendedTriggerMessage",
+			Handler:    _CommandService_ExtendedTriggerMessage_Handler,
 		},
 		{
 			MethodName: "GetInstalledCertificateIds",

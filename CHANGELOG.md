@@ -10,15 +10,22 @@ with the section names of Conventional Changelog. The project follows
 
 ### ⚠ BREAKING CHANGES
 
-- `ocpp16/command.CommandServiceClient` has fifteen new methods, one for each
+- `ocpp16/command.CommandServiceClient` has seventeen new methods, one for each
   new RPC. Code that implements this interface, such as a test double, must
   add them. A server that embeds `UnimplementedCommandServiceServer` does
   not change.
 - `admin.AdministrationServiceClient` has the new method
   SetCertificateSubject. Code that implements this interface must add it.
+- `ocpp16/decider.DeciderServiceClient` has the new method SignCertificate, in
+  the same way. A CSMS that embeds `UnimplementedDeciderServiceServer` does
+  not change: the engine then answers Rejected to the Charge Point.
 
 ### Features
 
+- Certificate renewal of OCPP 1.6 (Security Whitepaper, use cases A02 and
+  A03): the Command API has CertificateSigned and ExtendedTriggerMessage, and
+  the Decider API has SignCertificate. The Command API now has every operation
+  of the whitepaper.
 - Administration API: a station has a `CertificateSubject`, the serial number
   and the organization that its certificate must hold in security profile 3.
   CreateStation takes it and SetCertificateSubject changes it.

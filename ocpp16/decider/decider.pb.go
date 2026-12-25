@@ -23,6 +23,60 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// GenericStatusEnumType is the status in SignCertificate.conf (OCPP 1.6
+// Security Whitepaper, section 6.10).
+type GenericStatusEnumType int32
+
+const (
+	// Not a spec value.
+	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED GenericStatusEnumType = 0
+	// Request has been accepted and will be executed.
+	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_ACCEPTED GenericStatusEnumType = 1
+	// Request has not been accepted and will not be executed.
+	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_REJECTED GenericStatusEnumType = 2
+)
+
+// Enum value maps for GenericStatusEnumType.
+var (
+	GenericStatusEnumType_name = map[int32]string{
+		0: "GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "GENERIC_STATUS_ENUM_TYPE_ACCEPTED",
+		2: "GENERIC_STATUS_ENUM_TYPE_REJECTED",
+	}
+	GenericStatusEnumType_value = map[string]int32{
+		"GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED": 0,
+		"GENERIC_STATUS_ENUM_TYPE_ACCEPTED":    1,
+		"GENERIC_STATUS_ENUM_TYPE_REJECTED":    2,
+	}
+)
+
+func (x GenericStatusEnumType) Enum() *GenericStatusEnumType {
+	p := new(GenericStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x GenericStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GenericStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_decider_v1_decider_proto_enumTypes[0].Descriptor()
+}
+
+func (GenericStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_decider_v1_decider_proto_enumTypes[0]
+}
+
+func (x GenericStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GenericStatusEnumType.Descriptor instead.
+func (GenericStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescGZIP(), []int{0}
+}
+
 // BootNotificationRequest is BootNotification.req (OCPP 1.6, section 6.3).
 type BootNotificationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -738,6 +792,111 @@ func (x *DataTransferResponse) GetData() string {
 	return ""
 }
 
+// SignCertificateRequest is SignCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.17).
+type SignCertificateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. The public key of the Charge Point in form of a Certificate
+	// Signing Request (RFC 2986), PEM encoded. At most 5500 characters. The
+	// engine passes it through untouched and does not check what it holds.
+	Csr           string `protobuf:"bytes,2,opt,name=csr,proto3" json:"csr,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignCertificateRequest) Reset() {
+	*x = SignCertificateRequest{}
+	mi := &file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignCertificateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignCertificateRequest) ProtoMessage() {}
+
+func (x *SignCertificateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignCertificateRequest.ProtoReflect.Descriptor instead.
+func (*SignCertificateRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SignCertificateRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *SignCertificateRequest) GetCsr() string {
+	if x != nil {
+		return x.Csr
+	}
+	return ""
+}
+
+// SignCertificateResponse is SignCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.18).
+type SignCertificateResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Specifies whether the Central System can process the request.
+	Status        GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.decider.v1.GenericStatusEnumType" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignCertificateResponse) Reset() {
+	*x = SignCertificateResponse{}
+	mi := &file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignCertificateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignCertificateResponse) ProtoMessage() {}
+
+func (x *SignCertificateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignCertificateResponse.ProtoReflect.Descriptor instead.
+func (*SignCertificateResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *SignCertificateResponse) GetStatus() GenericStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
 var File_ocppapi_ocpp16_decider_v1_decider_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp16_decider_v1_decider_proto_rawDesc = "" +
@@ -809,13 +968,24 @@ const file_ocppapi_ocpp16_decider_v1_decider_proto_rawDesc = "" +
 	"\x14DataTransferResponse\x12C\n" +
 	"\x06status\x18\x01 \x01(\x0e2+.ocppapi.ocpp16.types.v1.DataTransferStatusR\x06status\x12\x17\n" +
 	"\x04data\x18\x02 \x01(\tH\x00R\x04data\x88\x01\x01B\a\n" +
-	"\x05_data2\xdd\x04\n" +
+	"\x05_data\"I\n" +
+	"\x16SignCertificateRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12\x10\n" +
+	"\x03csr\x18\x02 \x01(\tR\x03csr\"c\n" +
+	"\x17SignCertificateResponse\x12H\n" +
+	"\x06status\x18\x01 \x01(\x0e20.ocppapi.ocpp16.decider.v1.GenericStatusEnumTypeR\x06status*\x8f\x01\n" +
+	"\x15GenericStatusEnumType\x12(\n" +
+	"$GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12%\n" +
+	"!GENERIC_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12%\n" +
+	"!GENERIC_STATUS_ENUM_TYPE_REJECTED\x10\x022\xd7\x05\n" +
 	"\x0eDeciderService\x12{\n" +
 	"\x10BootNotification\x122.ocppapi.ocpp16.decider.v1.BootNotificationRequest\x1a3.ocppapi.ocpp16.decider.v1.BootNotificationResponse\x12f\n" +
 	"\tAuthorize\x12+.ocppapi.ocpp16.decider.v1.AuthorizeRequest\x1a,.ocppapi.ocpp16.decider.v1.AuthorizeResponse\x12{\n" +
 	"\x10StartTransaction\x122.ocppapi.ocpp16.decider.v1.StartTransactionRequest\x1a3.ocppapi.ocpp16.decider.v1.StartTransactionResponse\x12x\n" +
 	"\x0fStopTransaction\x121.ocppapi.ocpp16.decider.v1.StopTransactionRequest\x1a2.ocppapi.ocpp16.decider.v1.StopTransactionResponse\x12o\n" +
-	"\fDataTransfer\x12..ocppapi.ocpp16.decider.v1.DataTransferRequest\x1a/.ocppapi.ocpp16.decider.v1.DataTransferResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/decider;deciderb\x06proto3"
+	"\fDataTransfer\x12..ocppapi.ocpp16.decider.v1.DataTransferRequest\x1a/.ocppapi.ocpp16.decider.v1.DataTransferResponse\x12x\n" +
+	"\x0fSignCertificate\x121.ocppapi.ocpp16.decider.v1.SignCertificateRequest\x1a2.ocppapi.ocpp16.decider.v1.SignCertificateResponseB4Z2github.com/evcorehq/ocppapi/ocpp16/decider;deciderb\x06proto3"
 
 var (
 	file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescOnce sync.Once
@@ -829,50 +999,57 @@ func file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_decider_v1_decider_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_ocppapi_ocpp16_decider_v1_decider_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_ocppapi_ocpp16_decider_v1_decider_proto_goTypes = []any{
-	(*BootNotificationRequest)(nil),  // 0: ocppapi.ocpp16.decider.v1.BootNotificationRequest
-	(*BootNotificationResponse)(nil), // 1: ocppapi.ocpp16.decider.v1.BootNotificationResponse
-	(*AuthorizeRequest)(nil),         // 2: ocppapi.ocpp16.decider.v1.AuthorizeRequest
-	(*AuthorizeResponse)(nil),        // 3: ocppapi.ocpp16.decider.v1.AuthorizeResponse
-	(*StartTransactionRequest)(nil),  // 4: ocppapi.ocpp16.decider.v1.StartTransactionRequest
-	(*StartTransactionResponse)(nil), // 5: ocppapi.ocpp16.decider.v1.StartTransactionResponse
-	(*StopTransactionRequest)(nil),   // 6: ocppapi.ocpp16.decider.v1.StopTransactionRequest
-	(*StopTransactionResponse)(nil),  // 7: ocppapi.ocpp16.decider.v1.StopTransactionResponse
-	(*DataTransferRequest)(nil),      // 8: ocppapi.ocpp16.decider.v1.DataTransferRequest
-	(*DataTransferResponse)(nil),     // 9: ocppapi.ocpp16.decider.v1.DataTransferResponse
-	(types.RegistrationStatus)(0),    // 10: ocppapi.ocpp16.types.v1.RegistrationStatus
-	(*types.IdTagInfo)(nil),          // 11: ocppapi.ocpp16.types.v1.IdTagInfo
-	(*timestamppb.Timestamp)(nil),    // 12: google.protobuf.Timestamp
-	(types.Reason)(0),                // 13: ocppapi.ocpp16.types.v1.Reason
-	(*types.MeterValue)(nil),         // 14: ocppapi.ocpp16.types.v1.MeterValue
-	(types.DataTransferStatus)(0),    // 15: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(GenericStatusEnumType)(0),       // 0: ocppapi.ocpp16.decider.v1.GenericStatusEnumType
+	(*BootNotificationRequest)(nil),  // 1: ocppapi.ocpp16.decider.v1.BootNotificationRequest
+	(*BootNotificationResponse)(nil), // 2: ocppapi.ocpp16.decider.v1.BootNotificationResponse
+	(*AuthorizeRequest)(nil),         // 3: ocppapi.ocpp16.decider.v1.AuthorizeRequest
+	(*AuthorizeResponse)(nil),        // 4: ocppapi.ocpp16.decider.v1.AuthorizeResponse
+	(*StartTransactionRequest)(nil),  // 5: ocppapi.ocpp16.decider.v1.StartTransactionRequest
+	(*StartTransactionResponse)(nil), // 6: ocppapi.ocpp16.decider.v1.StartTransactionResponse
+	(*StopTransactionRequest)(nil),   // 7: ocppapi.ocpp16.decider.v1.StopTransactionRequest
+	(*StopTransactionResponse)(nil),  // 8: ocppapi.ocpp16.decider.v1.StopTransactionResponse
+	(*DataTransferRequest)(nil),      // 9: ocppapi.ocpp16.decider.v1.DataTransferRequest
+	(*DataTransferResponse)(nil),     // 10: ocppapi.ocpp16.decider.v1.DataTransferResponse
+	(*SignCertificateRequest)(nil),   // 11: ocppapi.ocpp16.decider.v1.SignCertificateRequest
+	(*SignCertificateResponse)(nil),  // 12: ocppapi.ocpp16.decider.v1.SignCertificateResponse
+	(types.RegistrationStatus)(0),    // 13: ocppapi.ocpp16.types.v1.RegistrationStatus
+	(*types.IdTagInfo)(nil),          // 14: ocppapi.ocpp16.types.v1.IdTagInfo
+	(*timestamppb.Timestamp)(nil),    // 15: google.protobuf.Timestamp
+	(types.Reason)(0),                // 16: ocppapi.ocpp16.types.v1.Reason
+	(*types.MeterValue)(nil),         // 17: ocppapi.ocpp16.types.v1.MeterValue
+	(types.DataTransferStatus)(0),    // 18: ocppapi.ocpp16.types.v1.DataTransferStatus
 }
 var file_ocppapi_ocpp16_decider_v1_decider_proto_depIdxs = []int32{
-	10, // 0: ocppapi.ocpp16.decider.v1.BootNotificationResponse.status:type_name -> ocppapi.ocpp16.types.v1.RegistrationStatus
-	11, // 1: ocppapi.ocpp16.decider.v1.AuthorizeResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	12, // 2: ocppapi.ocpp16.decider.v1.StartTransactionRequest.timestamp:type_name -> google.protobuf.Timestamp
-	11, // 3: ocppapi.ocpp16.decider.v1.StartTransactionResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	12, // 4: ocppapi.ocpp16.decider.v1.StopTransactionRequest.timestamp:type_name -> google.protobuf.Timestamp
-	13, // 5: ocppapi.ocpp16.decider.v1.StopTransactionRequest.reason:type_name -> ocppapi.ocpp16.types.v1.Reason
-	14, // 6: ocppapi.ocpp16.decider.v1.StopTransactionRequest.transaction_data:type_name -> ocppapi.ocpp16.types.v1.MeterValue
-	11, // 7: ocppapi.ocpp16.decider.v1.StopTransactionResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
-	15, // 8: ocppapi.ocpp16.decider.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
-	0,  // 9: ocppapi.ocpp16.decider.v1.DeciderService.BootNotification:input_type -> ocppapi.ocpp16.decider.v1.BootNotificationRequest
-	2,  // 10: ocppapi.ocpp16.decider.v1.DeciderService.Authorize:input_type -> ocppapi.ocpp16.decider.v1.AuthorizeRequest
-	4,  // 11: ocppapi.ocpp16.decider.v1.DeciderService.StartTransaction:input_type -> ocppapi.ocpp16.decider.v1.StartTransactionRequest
-	6,  // 12: ocppapi.ocpp16.decider.v1.DeciderService.StopTransaction:input_type -> ocppapi.ocpp16.decider.v1.StopTransactionRequest
-	8,  // 13: ocppapi.ocpp16.decider.v1.DeciderService.DataTransfer:input_type -> ocppapi.ocpp16.decider.v1.DataTransferRequest
-	1,  // 14: ocppapi.ocpp16.decider.v1.DeciderService.BootNotification:output_type -> ocppapi.ocpp16.decider.v1.BootNotificationResponse
-	3,  // 15: ocppapi.ocpp16.decider.v1.DeciderService.Authorize:output_type -> ocppapi.ocpp16.decider.v1.AuthorizeResponse
-	5,  // 16: ocppapi.ocpp16.decider.v1.DeciderService.StartTransaction:output_type -> ocppapi.ocpp16.decider.v1.StartTransactionResponse
-	7,  // 17: ocppapi.ocpp16.decider.v1.DeciderService.StopTransaction:output_type -> ocppapi.ocpp16.decider.v1.StopTransactionResponse
-	9,  // 18: ocppapi.ocpp16.decider.v1.DeciderService.DataTransfer:output_type -> ocppapi.ocpp16.decider.v1.DataTransferResponse
-	14, // [14:19] is the sub-list for method output_type
-	9,  // [9:14] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	13, // 0: ocppapi.ocpp16.decider.v1.BootNotificationResponse.status:type_name -> ocppapi.ocpp16.types.v1.RegistrationStatus
+	14, // 1: ocppapi.ocpp16.decider.v1.AuthorizeResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	15, // 2: ocppapi.ocpp16.decider.v1.StartTransactionRequest.timestamp:type_name -> google.protobuf.Timestamp
+	14, // 3: ocppapi.ocpp16.decider.v1.StartTransactionResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	15, // 4: ocppapi.ocpp16.decider.v1.StopTransactionRequest.timestamp:type_name -> google.protobuf.Timestamp
+	16, // 5: ocppapi.ocpp16.decider.v1.StopTransactionRequest.reason:type_name -> ocppapi.ocpp16.types.v1.Reason
+	17, // 6: ocppapi.ocpp16.decider.v1.StopTransactionRequest.transaction_data:type_name -> ocppapi.ocpp16.types.v1.MeterValue
+	14, // 7: ocppapi.ocpp16.decider.v1.StopTransactionResponse.id_tag_info:type_name -> ocppapi.ocpp16.types.v1.IdTagInfo
+	18, // 8: ocppapi.ocpp16.decider.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp16.types.v1.DataTransferStatus
+	0,  // 9: ocppapi.ocpp16.decider.v1.SignCertificateResponse.status:type_name -> ocppapi.ocpp16.decider.v1.GenericStatusEnumType
+	1,  // 10: ocppapi.ocpp16.decider.v1.DeciderService.BootNotification:input_type -> ocppapi.ocpp16.decider.v1.BootNotificationRequest
+	3,  // 11: ocppapi.ocpp16.decider.v1.DeciderService.Authorize:input_type -> ocppapi.ocpp16.decider.v1.AuthorizeRequest
+	5,  // 12: ocppapi.ocpp16.decider.v1.DeciderService.StartTransaction:input_type -> ocppapi.ocpp16.decider.v1.StartTransactionRequest
+	7,  // 13: ocppapi.ocpp16.decider.v1.DeciderService.StopTransaction:input_type -> ocppapi.ocpp16.decider.v1.StopTransactionRequest
+	9,  // 14: ocppapi.ocpp16.decider.v1.DeciderService.DataTransfer:input_type -> ocppapi.ocpp16.decider.v1.DataTransferRequest
+	11, // 15: ocppapi.ocpp16.decider.v1.DeciderService.SignCertificate:input_type -> ocppapi.ocpp16.decider.v1.SignCertificateRequest
+	2,  // 16: ocppapi.ocpp16.decider.v1.DeciderService.BootNotification:output_type -> ocppapi.ocpp16.decider.v1.BootNotificationResponse
+	4,  // 17: ocppapi.ocpp16.decider.v1.DeciderService.Authorize:output_type -> ocppapi.ocpp16.decider.v1.AuthorizeResponse
+	6,  // 18: ocppapi.ocpp16.decider.v1.DeciderService.StartTransaction:output_type -> ocppapi.ocpp16.decider.v1.StartTransactionResponse
+	8,  // 19: ocppapi.ocpp16.decider.v1.DeciderService.StopTransaction:output_type -> ocppapi.ocpp16.decider.v1.StopTransactionResponse
+	10, // 20: ocppapi.ocpp16.decider.v1.DeciderService.DataTransfer:output_type -> ocppapi.ocpp16.decider.v1.DataTransferResponse
+	12, // 21: ocppapi.ocpp16.decider.v1.DeciderService.SignCertificate:output_type -> ocppapi.ocpp16.decider.v1.SignCertificateResponse
+	16, // [16:22] is the sub-list for method output_type
+	10, // [10:16] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp16_decider_v1_decider_proto_init() }
@@ -889,13 +1066,14 @@ func file_ocppapi_ocpp16_decider_v1_decider_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_decider_v1_decider_proto_rawDesc), len(file_ocppapi_ocpp16_decider_v1_decider_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   10,
+			NumEnums:      1,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_ocppapi_ocpp16_decider_v1_decider_proto_goTypes,
 		DependencyIndexes: file_ocppapi_ocpp16_decider_v1_decider_proto_depIdxs,
+		EnumInfos:         file_ocppapi_ocpp16_decider_v1_decider_proto_enumTypes,
 		MessageInfos:      file_ocppapi_ocpp16_decider_v1_decider_proto_msgTypes,
 	}.Build()
 	File_ocppapi_ocpp16_decider_v1_decider_proto = out.File

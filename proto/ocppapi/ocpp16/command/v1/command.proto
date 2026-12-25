@@ -13,9 +13,9 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// CertificateSigned and ExtendedTriggerMessage come later. Each request
-// carries the station id and the fields of the operation's .req message. Each
-// response carries the fields of the .conf message that the Charge Point sent.
+// Each request carries the station id and the fields of the operation's .req
+// message. Each response carries the fields of the .conf message that the
+// Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -113,9 +113,20 @@ service CommandService {
   // FirmwareStatusNotification, which the Events API carries.
   rpc UpdateFirmware(UpdateFirmwareRequest) returns (UpdateFirmwareResponse);
 
+  // CertificateSigned gives the Charge Point the certificate that a
+  // Certificate Authority signed for it (OCPP 1.6 Security Whitepaper, use
+  // cases A02 and A03). The CSMS sends it after it answered Accepted to
+  // SignCertificate in the Decider API. The engine signs nothing.
+  rpc CertificateSigned(CertificateSignedRequest) returns (CertificateSignedResponse);
+
   // DeleteCertificate asks the Charge Point to delete an installed
   // certificate (OCPP 1.6 Security Whitepaper, use case M04).
   rpc DeleteCertificate(DeleteCertificateRequest) returns (DeleteCertificateResponse);
+
+  // ExtendedTriggerMessage asks the Charge Point to send a message now (OCPP
+  // 1.6 Security Whitepaper, section 5.5). SignChargePointCertificate makes
+  // it renew its certificate (use case A02).
+  rpc ExtendedTriggerMessage(ExtendedTriggerMessageRequest) returns (ExtendedTriggerMessageResponse);
 
   // GetInstalledCertificateIds asks the Charge Point which root
   // certificates it has (OCPP 1.6 Security Whitepaper, use case M03).
@@ -870,6 +881,97 @@ message CertificateHashDataType {
   // zeroes (and without the prefix 0x). For example: the serial number with
   // decimal value 4095 will be represented as "FFF" (CiString40Type).
   string serial_number = 4;
+}
+
+// CertificateSignedStatusEnumType is the status in CertificateSigned.conf
+// (OCPP 1.6 Security Whitepaper, section 6.2).
+enum CertificateSignedStatusEnumType {
+  // Not a spec value.
+  CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Signed certificate is valid.
+  CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Signed certificate is invalid.
+  CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_REJECTED = 2;
+}
+
+// CertificateSignedRequest is CertificateSigned.req (OCPP 1.6 Security
+// Whitepaper, section 5.1).
+message CertificateSignedRequest {
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The signed PEM encoded X.509 certificates. This can also
+  // contain the necessary sub CA certificates. At most 10000 characters. The
+  // configuration key CertificateSignedMaxSize of the Charge Point can set a
+  // lower limit.
+  string certificate_chain = 2;
+}
+
+// CertificateSignedResponse is CertificateSigned.conf (OCPP 1.6 Security
+// Whitepaper, section 5.2).
+message CertificateSignedResponse {
+  // Required. Returns whether certificate signing has been accepted,
+  // otherwise rejected.
+  CertificateSignedStatusEnumType status = 1;
+}
+
+// MessageTriggerEnumType is the requestedMessage in ExtendedTriggerMessage.req
+// (OCPP 1.6 Security Whitepaper, section 6.16).
+enum MessageTriggerEnumType {
+  // Not a spec value.
+  MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED = 0;
+  // To trigger BootNotification.req.
+  MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION = 1;
+  // To trigger LogStatusNotification.req.
+  MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION = 2;
+  // To trigger SignedFirmwareStatusNotification.req (So the status of the
+  // secure firmware update introduced in this document).
+  MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION = 3;
+  // To trigger Heartbeat.req.
+  MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT = 4;
+  // To trigger MeterValues.req.
+  MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES = 5;
+  // To trigger a SignCertificate.req with certificateType:
+  // ChargePointCertificate.
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGE_POINT_CERTIFICATE = 6;
+  // To trigger StatusNotification.req.
+  MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION = 7;
+}
+
+// TriggerMessageStatusEnumType is the status in ExtendedTriggerMessage.conf
+// (OCPP 1.6 Security Whitepaper, section 6.17).
+enum TriggerMessageStatusEnumType {
+  // Not a spec value.
+  TRIGGER_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Requested message will be sent.
+  TRIGGER_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Requested message will not be sent.
+  TRIGGER_MESSAGE_STATUS_ENUM_TYPE_REJECTED = 2;
+  // Requested message cannot be sent because it is either not implemented or
+  // unknown.
+  TRIGGER_MESSAGE_STATUS_ENUM_TYPE_NOT_IMPLEMENTED = 3;
+}
+
+// ExtendedTriggerMessageRequest is ExtendedTriggerMessage.req (OCPP 1.6
+// Security Whitepaper, section 5.5).
+message ExtendedTriggerMessageRequest {
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Type of the message to be triggered.
+  MessageTriggerEnumType requested_message = 2;
+
+  // Optional. Only filled in when request applies to a specific connector.
+  // Greater than 0.
+  optional int32 connector_id = 3;
+}
+
+// ExtendedTriggerMessageResponse is ExtendedTriggerMessage.conf (OCPP 1.6
+// Security Whitepaper, section 5.6).
+message ExtendedTriggerMessageResponse {
+  // Required. Indicates whether the Charge Point will send the requested
+  // notification or not.
+  TriggerMessageStatusEnumType status = 1;
 }
 
 // DeleteCertificateStatusEnumType is the status in DeleteCertificate.conf

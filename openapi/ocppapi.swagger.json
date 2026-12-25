@@ -11,7 +11,7 @@
     },
     {
       "name": "CommandService",
-      "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nCertificateSigned and ExtendedTriggerMessage come later. Each request\ncarries the station id and the fields of the operation's .req message. Each\nresponse carries the fields of the .conf message that the Charge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
+      "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nEach request carries the station id and the fields of the operation's .req\nmessage. Each response carries the fields of the .conf message that the\nCharge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
     },
     {
       "name": "EventsService",
@@ -357,6 +357,46 @@
         ]
       }
     },
+    "/v1/stations/{stationId}/ocpp16/CertificateSigned": {
+      "post": {
+        "summary": "CertificateSigned gives the Charge Point the certificate that a\nCertificate Authority signed for it (OCPP 1.6 Security Whitepaper, use\ncases A02 and A03). The CSMS sends it after it answered Accepted to\nSignCertificate in the Decider API. The engine signs nothing.",
+        "operationId": "CommandService_CertificateSigned",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CertificateSignedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceCertificateSignedBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
     "/v1/stations/{stationId}/ocpp16/ChangeAvailability": {
       "post": {
         "summary": "ChangeAvailability asks the Charge Point to change the availability of\na connector or of the whole Charge Point (OCPP 1.6, section 5.2).",
@@ -589,6 +629,46 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/CommandServiceDeleteCertificateBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/ExtendedTriggerMessage": {
+      "post": {
+        "summary": "ExtendedTriggerMessage asks the Charge Point to send a message now (OCPP\n1.6 Security Whitepaper, section 5.5). SignChargePointCertificate makes\nit renew its certificate (use case A02).",
+        "operationId": "CommandService_ExtendedTriggerMessage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ExtendedTriggerMessageResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceExtendedTriggerMessageBody"
             }
           }
         ],
@@ -1438,6 +1518,16 @@
       },
       "description": "CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5)."
     },
+    "CommandServiceCertificateSignedBody": {
+      "type": "object",
+      "properties": {
+        "certificateChain": {
+          "type": "string",
+          "description": "Required. The signed PEM encoded X.509 certificates. This can also\ncontain the necessary sub CA certificates. At most 10000 characters. The\nconfiguration key CertificateSignedMaxSize of the Charge Point can set a\nlower limit."
+        }
+      },
+      "description": "CertificateSignedRequest is CertificateSigned.req (OCPP 1.6 Security\nWhitepaper, section 5.1)."
+    },
     "CommandServiceChangeAvailabilityBody": {
       "type": "object",
       "properties": {
@@ -1505,6 +1595,21 @@
         }
       },
       "description": "DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security\nWhitepaper, section 5.3)."
+    },
+    "CommandServiceExtendedTriggerMessageBody": {
+      "type": "object",
+      "properties": {
+        "requestedMessage": {
+          "$ref": "#/definitions/v1MessageTriggerEnumType",
+          "description": "Required. Type of the message to be triggered."
+        },
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Only filled in when request applies to a specific connector.\nGreater than 0."
+        }
+      },
+      "description": "ExtendedTriggerMessageRequest is ExtendedTriggerMessage.req (OCPP 1.6\nSecurity Whitepaper, section 5.5)."
     },
     "CommandServiceGetCompositeScheduleBody": {
       "type": "object",
@@ -2133,6 +2238,26 @@
       },
       "description": "CertificateHashDataType identifies a certificate (OCPP 1.6 Security\nWhitepaper, section 6.1)."
     },
+    "v1CertificateSignedResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1CertificateSignedStatusEnumType",
+          "description": "Required. Returns whether certificate signing has been accepted,\notherwise rejected."
+        }
+      },
+      "description": "CertificateSignedResponse is CertificateSigned.conf (OCPP 1.6 Security\nWhitepaper, section 5.2)."
+    },
+    "v1CertificateSignedStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_ACCEPTED",
+        "CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_REJECTED"
+      ],
+      "default": "CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "CertificateSignedStatusEnumType is the status in CertificateSigned.conf\n(OCPP 1.6 Security Whitepaper, section 6.2).\n\n - CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_ACCEPTED: Signed certificate is valid.\n - CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_REJECTED: Signed certificate is invalid."
+    },
     "v1CertificateStatusEnumType": {
       "type": "string",
       "enum": [
@@ -2683,6 +2808,16 @@
       },
       "description": "Event is one fact that a Charge Point reported."
     },
+    "v1ExtendedTriggerMessageResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1TriggerMessageStatusEnumType",
+          "description": "Required. Indicates whether the Charge Point will send the requested\nnotification or not."
+        }
+      },
+      "description": "ExtendedTriggerMessageResponse is ExtendedTriggerMessage.conf (OCPP 1.6\nSecurity Whitepaper, section 5.6)."
+    },
     "v1FirmwareStatus": {
       "type": "string",
       "enum": [
@@ -3112,6 +3247,21 @@
       ],
       "default": "MESSAGE_TRIGGER_UNSPECIFIED",
       "description": "MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,\nsection 7.32).\n\n - MESSAGE_TRIGGER_UNSPECIFIED: Not a spec value.\n - MESSAGE_TRIGGER_BOOT_NOTIFICATION: To trigger a BootNotification request.\n - MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION: To trigger a DiagnosticsStatusNotification request.\n - MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION: To trigger a FirmwareStatusNotification request.\n - MESSAGE_TRIGGER_HEARTBEAT: To trigger a Heartbeat request.\n - MESSAGE_TRIGGER_METER_VALUES: To trigger a MeterValues request.\n - MESSAGE_TRIGGER_STATUS_NOTIFICATION: To trigger a StatusNotification request."
+    },
+    "v1MessageTriggerEnumType": {
+      "type": "string",
+      "enum": [
+        "MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED",
+        "MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION",
+        "MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION",
+        "MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION",
+        "MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT",
+        "MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES",
+        "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGE_POINT_CERTIFICATE",
+        "MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION"
+      ],
+      "default": "MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED",
+      "description": "MessageTriggerEnumType is the requestedMessage in ExtendedTriggerMessage.req\n(OCPP 1.6 Security Whitepaper, section 6.16).\n\n - MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION: To trigger BootNotification.req.\n - MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION: To trigger LogStatusNotification.req.\n - MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION: To trigger SignedFirmwareStatusNotification.req (So the status of the\nsecure firmware update introduced in this document).\n - MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT: To trigger Heartbeat.req.\n - MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES: To trigger MeterValues.req.\n - MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGE_POINT_CERTIFICATE: To trigger a SignCertificate.req with certificateType:\nChargePointCertificate.\n - MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION: To trigger StatusNotification.req."
     },
     "v1MeterValue": {
       "type": "object",
@@ -3604,6 +3754,17 @@
       ],
       "default": "TRIGGER_MESSAGE_STATUS_UNSPECIFIED",
       "description": "TriggerMessageStatus is the status in TriggerMessage.conf (OCPP 1.6,\nsection 7.44).\n\n - TRIGGER_MESSAGE_STATUS_UNSPECIFIED: Not a spec value.\n - TRIGGER_MESSAGE_STATUS_ACCEPTED: Requested notification will be sent.\n - TRIGGER_MESSAGE_STATUS_REJECTED: Requested notification will not be sent.\n - TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED: Requested notification cannot be sent because it is either not\nimplemented or unknown."
+    },
+    "v1TriggerMessageStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "TRIGGER_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "TRIGGER_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED",
+        "TRIGGER_MESSAGE_STATUS_ENUM_TYPE_REJECTED",
+        "TRIGGER_MESSAGE_STATUS_ENUM_TYPE_NOT_IMPLEMENTED"
+      ],
+      "default": "TRIGGER_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "TriggerMessageStatusEnumType is the status in ExtendedTriggerMessage.conf\n(OCPP 1.6 Security Whitepaper, section 6.17).\n\n - TRIGGER_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - TRIGGER_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED: Requested message will be sent.\n - TRIGGER_MESSAGE_STATUS_ENUM_TYPE_REJECTED: Requested message will not be sent.\n - TRIGGER_MESSAGE_STATUS_ENUM_TYPE_NOT_IMPLEMENTED: Requested message cannot be sent because it is either not implemented or\nunknown."
     },
     "v1UnitOfMeasure": {
       "type": "string",
