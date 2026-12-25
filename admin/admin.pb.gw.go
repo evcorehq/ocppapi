@@ -259,6 +259,63 @@ func local_request_AdministrationService_SetAuthorizationKey_0(ctx context.Conte
 	return msg, metadata, err
 }
 
+func request_AdministrationService_SetCertificateSubject_0(ctx context.Context, marshaler runtime.Marshaler, client AdministrationServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq SetCertificateSubjectRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	dec := marshaler.NewDecoder(req.Body)
+	if err := dec.Decode(&protoReq.CertificateSubject); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
+		if _, err := td.Token(); !errors.Is(err, io.EOF) {
+			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
+		}
+	}
+	val, ok := pathParams["station_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "station_id")
+	}
+	protoReq.StationId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "station_id", err)
+	}
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	msg, err := client.SetCertificateSubject(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_AdministrationService_SetCertificateSubject_0(ctx context.Context, marshaler runtime.Marshaler, server AdministrationServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq SetCertificateSubjectRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	dec := marshaler.NewDecoder(req.Body)
+	if err := dec.Decode(&protoReq.CertificateSubject); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
+		if _, err := td.Token(); !errors.Is(err, io.EOF) {
+			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
+		}
+	}
+	val, ok := pathParams["station_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "station_id")
+	}
+	protoReq.StationId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "station_id", err)
+	}
+	msg, err := server.SetCertificateSubject(ctx, &protoReq)
+	return msg, metadata, err
+}
+
 func request_AdministrationService_DeleteStation_0(ctx context.Context, marshaler runtime.Marshaler, client AdministrationServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
 		protoReq DeleteStationRequest
@@ -403,6 +460,26 @@ func RegisterAdministrationServiceHandlerServer(ctx context.Context, mux *runtim
 			return
 		}
 		forward_AdministrationService_SetAuthorizationKey_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodPut, pattern_AdministrationService_SetCertificateSubject_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/ocppapi.admin.v1.AdministrationService/SetCertificateSubject", runtime.WithHTTPPathPattern("/v1/stations/{station_id}/certificate-subject"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_AdministrationService_SetCertificateSubject_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_AdministrationService_SetCertificateSubject_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 	mux.Handle(http.MethodDelete, pattern_AdministrationService_DeleteStation_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
@@ -549,6 +626,23 @@ func RegisterAdministrationServiceHandlerClient(ctx context.Context, mux *runtim
 		}
 		forward_AdministrationService_SetAuthorizationKey_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPut, pattern_AdministrationService_SetCertificateSubject_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/ocppapi.admin.v1.AdministrationService/SetCertificateSubject", runtime.WithHTTPPathPattern("/v1/stations/{station_id}/certificate-subject"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_AdministrationService_SetCertificateSubject_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_AdministrationService_SetCertificateSubject_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	mux.Handle(http.MethodDelete, pattern_AdministrationService_DeleteStation_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
@@ -570,19 +664,21 @@ func RegisterAdministrationServiceHandlerClient(ctx context.Context, mux *runtim
 }
 
 var (
-	pattern_AdministrationService_CreateStation_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "stations"}, ""))
-	pattern_AdministrationService_GetStation_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "stations", "station_id"}, ""))
-	pattern_AdministrationService_ListStations_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "stations"}, ""))
-	pattern_AdministrationService_SetSecurityProfile_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "stations", "station_id", "security-profile"}, ""))
-	pattern_AdministrationService_SetAuthorizationKey_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "stations", "station_id", "authorization-key"}, ""))
-	pattern_AdministrationService_DeleteStation_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "stations", "station_id"}, ""))
+	pattern_AdministrationService_CreateStation_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "stations"}, ""))
+	pattern_AdministrationService_GetStation_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "stations", "station_id"}, ""))
+	pattern_AdministrationService_ListStations_0          = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "stations"}, ""))
+	pattern_AdministrationService_SetSecurityProfile_0    = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "stations", "station_id", "security-profile"}, ""))
+	pattern_AdministrationService_SetAuthorizationKey_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "stations", "station_id", "authorization-key"}, ""))
+	pattern_AdministrationService_SetCertificateSubject_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2, 2, 3}, []string{"v1", "stations", "station_id", "certificate-subject"}, ""))
+	pattern_AdministrationService_DeleteStation_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 1, 0, 4, 1, 5, 2}, []string{"v1", "stations", "station_id"}, ""))
 )
 
 var (
-	forward_AdministrationService_CreateStation_0       = runtime.ForwardResponseMessage
-	forward_AdministrationService_GetStation_0          = runtime.ForwardResponseMessage
-	forward_AdministrationService_ListStations_0        = runtime.ForwardResponseMessage
-	forward_AdministrationService_SetSecurityProfile_0  = runtime.ForwardResponseMessage
-	forward_AdministrationService_SetAuthorizationKey_0 = runtime.ForwardResponseMessage
-	forward_AdministrationService_DeleteStation_0       = runtime.ForwardResponseMessage
+	forward_AdministrationService_CreateStation_0         = runtime.ForwardResponseMessage
+	forward_AdministrationService_GetStation_0            = runtime.ForwardResponseMessage
+	forward_AdministrationService_ListStations_0          = runtime.ForwardResponseMessage
+	forward_AdministrationService_SetSecurityProfile_0    = runtime.ForwardResponseMessage
+	forward_AdministrationService_SetAuthorizationKey_0   = runtime.ForwardResponseMessage
+	forward_AdministrationService_SetCertificateSubject_0 = runtime.ForwardResponseMessage
+	forward_AdministrationService_DeleteStation_0         = runtime.ForwardResponseMessage
 )

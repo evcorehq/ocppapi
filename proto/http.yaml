@@ -25,6 +25,9 @@ http:
     - selector: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey
       post: "/v1/stations/{station_id}/authorization-key"
       body: "*"
+    - selector: ocppapi.admin.v1.AdministrationService.SetCertificateSubject
+      put: "/v1/stations/{station_id}/certificate-subject"
+      body: "certificate_subject"
 
     - selector: ocppapi.ocpp16.command.v1.CommandService.CancelReservation
       post: "/v1/stations/{station_id}/ocpp16/CancelReservation"

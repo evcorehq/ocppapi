@@ -25,7 +25,7 @@ func TestAdministrationService_operations(t *testing.T) {
 
 	want := []string{
 		"CreateStation", "GetStation", "ListStations", "SetSecurityProfile",
-		"SetAuthorizationKey", "DeleteStation",
+		"SetAuthorizationKey", "SetCertificateSubject", "DeleteStation",
 	}
 
 	if !slices.Equal(got, want) {

@@ -7,7 +7,7 @@
   "tags": [
     {
       "name": "AdministrationService",
-      "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nthe password with which a station authenticates. It does not depend on an\nOCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists."
+      "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nwhat a station authenticates with: a password, or the subject of its\ncertificate. It does not depend on an OCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists.\n  - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station\n    without a certificate subject."
     },
     {
       "name": "CommandService",
@@ -236,6 +236,47 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/AdministrationServiceSetAuthorizationKeyBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/certificate-subject": {
+      "put": {
+        "summary": "SetCertificateSubject changes what the certificate of a station must\nhold in its subject field, for security profile 3 (OCPP 1.6 Security\nWhitepaper, A00.FR.404 and A00.FR.405). The engine uses it from the next\nconnection on. Call it before a station goes to profile 3.",
+        "operationId": "AdministrationService_SetCertificateSubject",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SetCertificateSubjectResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The station identity.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "certificateSubject",
+            "description": "Required. What the certificate of the station must hold.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CertificateSubject"
             }
           }
         ],
@@ -1325,7 +1366,7 @@
     },
     "/v1/stations/{stationId}/security-profile": {
       "put": {
-        "summary": "SetSecurityProfile changes the security profile of a station by hand,\nto any profile. The engine uses it from the next connection on. A\nstation that changes its own profile after ChangeConfiguration of\nSecurityProfile needs no call: the engine records it (OCPP 1.6 Security\nWhitepaper, use case A05).",
+        "summary": "SetSecurityProfile changes the security profile of a station by hand,\nto any profile. The engine uses it from the next connection on. Profile\n3 needs a certificate subject: call SetCertificateSubject first. A\nstation that changes its own profile after ChangeConfiguration of\nSecurityProfile needs no call: the engine records it (OCPP 1.6 Security\nWhitepaper, use case A05).",
         "operationId": "AdministrationService_SetSecurityProfile",
         "responses": {
           "200": {
@@ -2103,6 +2144,20 @@
       "default": "CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "CertificateStatusEnumType is the status in InstallCertificate.conf (OCPP\n1.6 Security Whitepaper, section 6.3).\n\n - CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED: The installation of the certificate succeeded.\n - CERTIFICATE_STATUS_ENUM_TYPE_FAILED: The certificate is valid and correct, but there is another reason the\ninstallation did not succeed.\n - CERTIFICATE_STATUS_ENUM_TYPE_REJECTED: The certificate is invalid and/or incorrect OR the CPO tries to install\nmore certificates than allowed."
     },
+    "v1CertificateSubject": {
+      "type": "object",
+      "properties": {
+        "serialNumber": {
+          "type": "string",
+          "description": "Required. The unique serial number of the station, which the manufacturer\ngives it (A00.FR.429). It is the commonName (CN) of the certificate\n(A00.FR.405), so it is 1 to 64 characters long."
+        },
+        "organizationName": {
+          "type": "string",
+          "description": "Required. The name of the CPO, or of an organization that the CPO\ntrusts. It is an organizationName (O) of the certificate (A00.FR.404), so\nit is 1 to 64 characters long."
+        }
+      },
+      "description": "CertificateSubject is what the certificate of a station must hold in its\nsubject field, in security profile 3 (OCPP 1.6 Security Whitepaper, section\n2.5). The engine compares the values letter by letter."
+    },
     "v1CertificateUseEnumType": {
       "type": "string",
       "enum": [
@@ -2461,6 +2516,10 @@
         "authorizationKey": {
           "type": "string",
           "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so\n32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it\nis unset and security_profile is 1 or 2, the engine makes one."
+        },
+        "certificateSubject": {
+          "$ref": "#/definitions/v1CertificateSubject",
+          "description": "What the certificate of the station must hold. Required when\nsecurity_profile is 3, and optional for a station that goes to profile 3\nlater."
         }
       },
       "description": "CreateStationRequest describes the station to add."
@@ -3327,6 +3386,16 @@
       },
       "description": "SetAuthorizationKeyResponse returns the password that the engine made."
     },
+    "v1SetCertificateSubjectResponse": {
+      "type": "object",
+      "properties": {
+        "station": {
+          "$ref": "#/definitions/v1Station",
+          "description": "The station, with the new certificate subject."
+        }
+      },
+      "description": "SetCertificateSubjectResponse returns the station."
+    },
     "v1SetChargingProfileResponse": {
       "type": "object",
       "properties": {
@@ -3434,6 +3503,10 @@
         "connected": {
           "type": "boolean",
           "description": "Whether the station is connected now."
+        },
+        "certificateSubject": {
+          "$ref": "#/definitions/v1CertificateSubject",
+          "description": "What the certificate of the station must hold, in security profile 3.\nUnset when the engine has none."
         }
       },
       "description": "Station is a charging station that may connect: a Charge Point in OCPP 1.6\nand a Charging Station in OCPP 2.0.1 and 2.1."

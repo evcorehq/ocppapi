@@ -19,12 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AdministrationService_CreateStation_FullMethodName       = "/ocppapi.admin.v1.AdministrationService/CreateStation"
-	AdministrationService_GetStation_FullMethodName          = "/ocppapi.admin.v1.AdministrationService/GetStation"
-	AdministrationService_ListStations_FullMethodName        = "/ocppapi.admin.v1.AdministrationService/ListStations"
-	AdministrationService_SetSecurityProfile_FullMethodName  = "/ocppapi.admin.v1.AdministrationService/SetSecurityProfile"
-	AdministrationService_SetAuthorizationKey_FullMethodName = "/ocppapi.admin.v1.AdministrationService/SetAuthorizationKey"
-	AdministrationService_DeleteStation_FullMethodName       = "/ocppapi.admin.v1.AdministrationService/DeleteStation"
+	AdministrationService_CreateStation_FullMethodName         = "/ocppapi.admin.v1.AdministrationService/CreateStation"
+	AdministrationService_GetStation_FullMethodName            = "/ocppapi.admin.v1.AdministrationService/GetStation"
+	AdministrationService_ListStations_FullMethodName          = "/ocppapi.admin.v1.AdministrationService/ListStations"
+	AdministrationService_SetSecurityProfile_FullMethodName    = "/ocppapi.admin.v1.AdministrationService/SetSecurityProfile"
+	AdministrationService_SetAuthorizationKey_FullMethodName   = "/ocppapi.admin.v1.AdministrationService/SetAuthorizationKey"
+	AdministrationService_SetCertificateSubject_FullMethodName = "/ocppapi.admin.v1.AdministrationService/SetCertificateSubject"
+	AdministrationService_DeleteStation_FullMethodName         = "/ocppapi.admin.v1.AdministrationService/DeleteStation"
 )
 
 // AdministrationServiceClient is the client API for AdministrationService service.
@@ -33,8 +34,8 @@ const (
 //
 // AdministrationService is the Administration API of the engine. It manages
 // the charging stations that may connect, the security profile of each, and
-// the password with which a station authenticates. It does not depend on an
-// OCPP version.
+// what a station authenticates with: a password, or the subject of its
+// certificate. It does not depend on an OCPP version.
 //
 // The engine refuses the connection of a station that this API has not
 // created.
@@ -45,6 +46,8 @@ const (
 //   - NOT_FOUND: no station has the station id.
 //   - ALREADY_EXISTS: CreateStation got the station id of a station that
 //     exists.
+//   - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station
+//     without a certificate subject.
 type AdministrationServiceClient interface {
 	// CreateStation adds a station, so that it may connect.
 	CreateStation(ctx context.Context, in *CreateStationRequest, opts ...grpc.CallOption) (*CreateStationResponse, error)
@@ -53,7 +56,8 @@ type AdministrationServiceClient interface {
 	// ListStations returns the stations, in pages, ordered by station id.
 	ListStations(ctx context.Context, in *ListStationsRequest, opts ...grpc.CallOption) (*ListStationsResponse, error)
 	// SetSecurityProfile changes the security profile of a station by hand,
-	// to any profile. The engine uses it from the next connection on. A
+	// to any profile. The engine uses it from the next connection on. Profile
+	// 3 needs a certificate subject: call SetCertificateSubject first. A
 	// station that changes its own profile after ChangeConfiguration of
 	// SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
 	// Whitepaper, use case A05).
@@ -65,6 +69,11 @@ type AdministrationServiceClient interface {
 	// station accepts it, the engine records the new password (OCPP 1.6
 	// Security Whitepaper, use case A01).
 	SetAuthorizationKey(ctx context.Context, in *SetAuthorizationKeyRequest, opts ...grpc.CallOption) (*SetAuthorizationKeyResponse, error)
+	// SetCertificateSubject changes what the certificate of a station must
+	// hold in its subject field, for security profile 3 (OCPP 1.6 Security
+	// Whitepaper, A00.FR.404 and A00.FR.405). The engine uses it from the next
+	// connection on. Call it before a station goes to profile 3.
+	SetCertificateSubject(ctx context.Context, in *SetCertificateSubjectRequest, opts ...grpc.CallOption) (*SetCertificateSubjectResponse, error)
 	// DeleteStation closes the connection of a station and removes the
 	// station. Its transactions, meter values and events stay, without the
 	// identity of the station and without personal data such as idTags and
@@ -130,6 +139,16 @@ func (c *administrationServiceClient) SetAuthorizationKey(ctx context.Context, i
 	return out, nil
 }
 
+func (c *administrationServiceClient) SetCertificateSubject(ctx context.Context, in *SetCertificateSubjectRequest, opts ...grpc.CallOption) (*SetCertificateSubjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetCertificateSubjectResponse)
+	err := c.cc.Invoke(ctx, AdministrationService_SetCertificateSubject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *administrationServiceClient) DeleteStation(ctx context.Context, in *DeleteStationRequest, opts ...grpc.CallOption) (*DeleteStationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteStationResponse)
@@ -146,8 +165,8 @@ func (c *administrationServiceClient) DeleteStation(ctx context.Context, in *Del
 //
 // AdministrationService is the Administration API of the engine. It manages
 // the charging stations that may connect, the security profile of each, and
-// the password with which a station authenticates. It does not depend on an
-// OCPP version.
+// what a station authenticates with: a password, or the subject of its
+// certificate. It does not depend on an OCPP version.
 //
 // The engine refuses the connection of a station that this API has not
 // created.
@@ -158,6 +177,8 @@ func (c *administrationServiceClient) DeleteStation(ctx context.Context, in *Del
 //   - NOT_FOUND: no station has the station id.
 //   - ALREADY_EXISTS: CreateStation got the station id of a station that
 //     exists.
+//   - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station
+//     without a certificate subject.
 type AdministrationServiceServer interface {
 	// CreateStation adds a station, so that it may connect.
 	CreateStation(context.Context, *CreateStationRequest) (*CreateStationResponse, error)
@@ -166,7 +187,8 @@ type AdministrationServiceServer interface {
 	// ListStations returns the stations, in pages, ordered by station id.
 	ListStations(context.Context, *ListStationsRequest) (*ListStationsResponse, error)
 	// SetSecurityProfile changes the security profile of a station by hand,
-	// to any profile. The engine uses it from the next connection on. A
+	// to any profile. The engine uses it from the next connection on. Profile
+	// 3 needs a certificate subject: call SetCertificateSubject first. A
 	// station that changes its own profile after ChangeConfiguration of
 	// SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
 	// Whitepaper, use case A05).
@@ -178,6 +200,11 @@ type AdministrationServiceServer interface {
 	// station accepts it, the engine records the new password (OCPP 1.6
 	// Security Whitepaper, use case A01).
 	SetAuthorizationKey(context.Context, *SetAuthorizationKeyRequest) (*SetAuthorizationKeyResponse, error)
+	// SetCertificateSubject changes what the certificate of a station must
+	// hold in its subject field, for security profile 3 (OCPP 1.6 Security
+	// Whitepaper, A00.FR.404 and A00.FR.405). The engine uses it from the next
+	// connection on. Call it before a station goes to profile 3.
+	SetCertificateSubject(context.Context, *SetCertificateSubjectRequest) (*SetCertificateSubjectResponse, error)
 	// DeleteStation closes the connection of a station and removes the
 	// station. Its transactions, meter values and events stay, without the
 	// identity of the station and without personal data such as idTags and
@@ -207,6 +234,9 @@ func (UnimplementedAdministrationServiceServer) SetSecurityProfile(context.Conte
 }
 func (UnimplementedAdministrationServiceServer) SetAuthorizationKey(context.Context, *SetAuthorizationKeyRequest) (*SetAuthorizationKeyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetAuthorizationKey not implemented")
+}
+func (UnimplementedAdministrationServiceServer) SetCertificateSubject(context.Context, *SetCertificateSubjectRequest) (*SetCertificateSubjectResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetCertificateSubject not implemented")
 }
 func (UnimplementedAdministrationServiceServer) DeleteStation(context.Context, *DeleteStationRequest) (*DeleteStationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteStation not implemented")
@@ -322,6 +352,24 @@ func _AdministrationService_SetAuthorizationKey_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdministrationService_SetCertificateSubject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetCertificateSubjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdministrationServiceServer).SetCertificateSubject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdministrationService_SetCertificateSubject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdministrationServiceServer).SetCertificateSubject(ctx, req.(*SetCertificateSubjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdministrationService_DeleteStation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteStationRequest)
 	if err := dec(in); err != nil {
@@ -366,6 +414,10 @@ var AdministrationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetAuthorizationKey",
 			Handler:    _AdministrationService_SetAuthorizationKey_Handler,
+		},
+		{
+			MethodName: "SetCertificateSubject",
+			Handler:    _AdministrationService_SetCertificateSubject_Handler,
 		},
 		{
 			MethodName: "DeleteStation",
