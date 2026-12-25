@@ -293,7 +293,7 @@ func (x *Connector) GetMeterValue() *types.MeterValue {
 	return nil
 }
 
-// Transaction is one transaction (OCPP 1.6, section 3.5).
+// Transaction is one transaction (OCPP 1.6, section 3.6).
 type Transaction struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The transaction id that the engine issued.

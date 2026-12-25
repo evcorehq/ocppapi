@@ -3254,7 +3254,7 @@
           "description": "The meter values of the transaction, in the order that the engine\nreceived them. ListTransactions leaves them out."
         }
       },
-      "description": "Transaction is one transaction (OCPP 1.6, section 3.5)."
+      "description": "Transaction is one transaction (OCPP 1.6, section 3.6)."
     },
     "v1TriggerMessageResponse": {
       "type": "object",

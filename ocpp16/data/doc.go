@@ -4,7 +4,7 @@
 //	GetChargePoint     the last BootNotification (OCPP 1.6, section 4.2) and,
 //	                   for each connector, the last StatusNotification
 //	                   (section 4.9) and meter value (section 4.7)
-//	GetTransaction     one transaction (section 3.5), with its meter values
+//	GetTransaction     one transaction (section 3.6), with its meter values
 //	ListTransactions   the transactions of a Charge Point, the newest first
 //
 // The API changes nothing and sends nothing to a Charge Point. To follow the

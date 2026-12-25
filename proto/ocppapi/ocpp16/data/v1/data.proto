@@ -98,7 +98,7 @@ message Connector {
   ocppapi.ocpp16.types.v1.MeterValue meter_value = 4;
 }
 
-// Transaction is one transaction (OCPP 1.6, section 3.5).
+// Transaction is one transaction (OCPP 1.6, section 3.6).
 message Transaction {
   // The transaction id that the engine issued.
   int32 transaction_id = 1;
