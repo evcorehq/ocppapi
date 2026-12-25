@@ -8,6 +8,15 @@
 //	SignCertificate    can the CSMS get this certificate signed (A02 and A03)
 //	TransactionEvent   the status of the idToken, and the cost (block E)
 //
+//	Get15118EVCertificate      a contract certificate for an EV (M01 and M02)
+//	GetCertificateStatus       the OCSP status of a certificate (M06)
+//	NotifyEVChargingNeeds      will the CSMS send a charging profile (K15, K17 to K19)
+//	NotifyEVChargingSchedule   is the schedule of the EV within the limits (K15)
+//	NotifySettlement           the receipt of a payment (C21)
+//	OpenPeriodicEventStream    does the CSMS accept the stream (N11)
+//	PullDynamicScheduleUpdate  the limits of a dynamic charging profile (K28)
+//	VatNumberValidation        is the VAT number valid (C18)
+//
 // Each request carries the station id and the request that the Charging
 // Station sent, already checked against the spec. Each response carries the
 // answer. The engine fills currentTime of the BootNotificationResponse.
@@ -23,7 +32,12 @@
 //	SignCertificate                      status Rejected (A02.FR.12)
 //	TransactionEvent without an idToken  an empty TransactionEventResponse
 //	TransactionEvent with an idToken     CALLERROR InternalError; the Charging Station sends it again (E13)
-//	Authorize, DataTransfer              CALLERROR InternalError
+//	GetCertificateStatus                 status Failed (M06.FR.04)
+//	NotifyEVChargingNeeds                status Rejected, or NoChargingProfile for ISO 15118-20
+//	NotifySettlement                     an empty NotifySettlementResponse
+//	OpenPeriodicEventStream              status Rejected (N11.FR.05)
+//	PullDynamicScheduleUpdate            status Rejected
+//	Every other message                  CALLERROR InternalError
 //
 // The engine never invents a business answer.
 //

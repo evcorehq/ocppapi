@@ -10,8 +10,9 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp21/decider;decider";
 // DeciderService is the Decider API of OCPP 2.1. The CSMS implements it,
 // and the engine calls it for the business answers of the CSMS: whether a
 // Charging Station is accepted, whether an idToken may charge, what a
-// transaction costs, what to answer to a DataTransfer, and whether a
-// certificate will be signed (ADR 0016 in evcorehq/ocpp).
+// transaction costs, what to answer to a DataTransfer, whether a certificate
+// will be signed, and the answers for payments, charging schedules, ISO 15118
+// certificates and event streams (ADR 0016 in evcorehq/ocpp).
 //
 // Each request carries the station id and the request that the Charging
 // Station sent, already checked against the spec. Each response carries the
@@ -29,7 +30,16 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp21/decider;decider";
 //     because every field of it is optional.
 //   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
 //     The Charging Station sends a TransactionEvent again (E13).
-//   - DataTransfer: CALLERROR InternalError.
+//   - GetCertificateStatus: status Failed (M06.FR.04).
+//   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
+//     NoChargingProfile when the request has a controlMode, which only
+//     ISO 15118-20 has (K18.FR.04 and K19.FR.04).
+//   - NotifySettlement: an empty NotifySettlementResponse, because every field
+//     of it is optional.
+//   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
+//   - PullDynamicScheduleUpdate: status Rejected.
+//   - DataTransfer, Get15118EVCertificate, NotifyEVChargingSchedule,
+//     VatNumberValidation: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -46,6 +56,35 @@ service DeciderService {
   // UnknownVendorId.
   rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
 
+  // Get15118EVCertificate answers a request of an EV for a contract
+  // certificate (use cases M01 and M02), with the response of the contract
+  // certificate pool.
+  rpc Get15118EVCertificate(Get15118EVCertificateRequest) returns (Get15118EVCertificateResponse);
+
+  // GetCertificateStatus gives the OCSP status of a certificate (use case M06).
+  rpc GetCertificateStatus(GetCertificateStatusRequest) returns (GetCertificateStatusResponse);
+
+  // NotifyEVChargingNeeds tells whether the CSMS will send a charging profile
+  // for the needs of the EV (use cases K15 and K17 to K19), and whether it
+  // allows the requested energy transfer (use case Q01). The CSMS sends the
+  // charging profile afterwards, with SetChargingProfile of the Command API.
+  rpc NotifyEVChargingNeeds(NotifyEVChargingNeedsRequest) returns (NotifyEVChargingNeedsResponse);
+
+  // NotifyEVChargingSchedule tells whether the charging schedule of the EV is
+  // within the limits of the CSMS (K15.FR.11 and K15.FR.12).
+  rpc NotifyEVChargingSchedule(NotifyEVChargingScheduleRequest) returns (NotifyEVChargingScheduleResponse);
+
+  // NotifySettlement gives the receipt for a settled payment (use case C21).
+  rpc NotifySettlement(NotifySettlementRequest) returns (NotifySettlementResponse);
+
+  // OpenPeriodicEventStream decides whether the CSMS accepts a periodic event
+  // stream (use case N11). The Events API has the data of the stream.
+  rpc OpenPeriodicEventStream(OpenPeriodicEventStreamRequest) returns (OpenPeriodicEventStreamResponse);
+
+  // PullDynamicScheduleUpdate gives the current limits of a dynamic charging
+  // profile (use case K28).
+  rpc PullDynamicScheduleUpdate(PullDynamicScheduleUpdateRequest) returns (PullDynamicScheduleUpdateResponse);
+
   // SignCertificate takes the Certificate Signing Request of the Charging
   // Station (use cases A02 and A03). The CSMS answers at once whether it can
   // process the request, and has a Certificate Authority sign it afterwards
@@ -57,6 +96,9 @@ service DeciderService {
   // the status of its idToken, and the cost of the transaction. The engine
   // calls it for every TransactionEventRequest.
   rpc TransactionEvent(TransactionEventRequest) returns (TransactionEventResponse);
+
+  // VatNumberValidation validates the VAT number of an EV Driver (C18.FR.09).
+  rpc VatNumberValidation(VatNumberValidationRequest) returns (VatNumberValidationResponse);
 }
 
 // AuthorizeRequest asks for the answer to an AuthorizeRequest of the spec.
@@ -116,6 +158,124 @@ message DataTransferResponse {
   ocppapi.ocpp21.messages.v1.DataTransferResponse response = 1;
 }
 
+// Get15118EVCertificateRequest asks for the answer to a
+// Get15118EVCertificateRequest of the spec.
+message Get15118EVCertificateRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.Get15118EVCertificateRequest request = 2;
+}
+
+// Get15118EVCertificateResponse gives the answer to a
+// Get15118EVCertificateRequest.
+message Get15118EVCertificateResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse response = 1;
+}
+
+// GetCertificateStatusRequest asks for the answer to a
+// GetCertificateStatusRequest of the spec.
+message GetCertificateStatusRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.GetCertificateStatusRequest request = 2;
+}
+
+// GetCertificateStatusResponse gives the answer to a
+// GetCertificateStatusRequest.
+message GetCertificateStatusResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse response = 1;
+}
+
+// NotifyEVChargingNeedsRequest asks for the answer to a
+// NotifyEVChargingNeedsRequest of the spec.
+message NotifyEVChargingNeedsRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest request = 2;
+}
+
+// NotifyEVChargingNeedsResponse gives the answer to a
+// NotifyEVChargingNeedsRequest.
+message NotifyEVChargingNeedsResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse response = 1;
+}
+
+// NotifyEVChargingScheduleRequest asks for the answer to a
+// NotifyEVChargingScheduleRequest of the spec.
+message NotifyEVChargingScheduleRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest request = 2;
+}
+
+// NotifyEVChargingScheduleResponse gives the answer to a
+// NotifyEVChargingScheduleRequest.
+message NotifyEVChargingScheduleResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse response = 1;
+}
+
+// NotifySettlementRequest asks for the answer to a NotifySettlementRequest of
+// the spec.
+message NotifySettlementRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.NotifySettlementRequest request = 2;
+}
+
+// NotifySettlementResponse gives the answer to a NotifySettlementRequest.
+message NotifySettlementResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.NotifySettlementResponse response = 1;
+}
+
+// OpenPeriodicEventStreamRequest asks for the answer to an
+// OpenPeriodicEventStreamRequest of the spec.
+message OpenPeriodicEventStreamRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest request = 2;
+}
+
+// OpenPeriodicEventStreamResponse gives the answer to an
+// OpenPeriodicEventStreamRequest.
+message OpenPeriodicEventStreamResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse response = 1;
+}
+
+// PullDynamicScheduleUpdateRequest asks for the answer to a
+// PullDynamicScheduleUpdateRequest of the spec.
+message PullDynamicScheduleUpdateRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateRequest request = 2;
+}
+
+// PullDynamicScheduleUpdateResponse gives the answer to a
+// PullDynamicScheduleUpdateRequest.
+message PullDynamicScheduleUpdateResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse response = 1;
+}
+
 // SignCertificateRequest asks for the answer to a SignCertificateRequest of
 // the spec.
 message SignCertificateRequest {
@@ -147,4 +307,21 @@ message TransactionEventResponse {
   // Required. The answer for the Charging Station. It needs an idTokenInfo
   // when the request has an idToken (E01.FR.12).
   ocppapi.ocpp21.messages.v1.TransactionEventResponse response = 1;
+}
+
+// VatNumberValidationRequest asks for the answer to a
+// VatNumberValidationRequest of the spec.
+message VatNumberValidationRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.VatNumberValidationRequest request = 2;
+}
+
+// VatNumberValidationResponse gives the answer to a
+// VatNumberValidationRequest.
+message VatNumberValidationResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.VatNumberValidationResponse response = 1;
 }

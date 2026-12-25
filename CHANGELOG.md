@@ -10,6 +10,10 @@ with the section names of Conventional Changelog. The project follows
 
 ### ⚠ BREAKING CHANGES
 
+- `ocpp21/command.CommandServiceClient` has eighteen new methods and
+  `ocpp21/decider.DeciderServiceClient` has eight. Code that implements these
+  interfaces must add them. A server that embeds the `Unimplemented` type does
+  not change.
 - `openapi/ocppapi.swagger.json` has new names for the schemas of OCPP 2.0.1,
   for example `ocppapiOcpp201TypesV1IdTokenType` instead of `v1IdTokenType`,
   because OCPP 2.1 has types with the same names. A client generated from the
@@ -26,6 +30,11 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- APIs of OCPP 2.1: the messages for tariffs and payments, periodic event
+  streams, battery swap, smart charging, ISO 15118, bidirectional power transfer
+  and DER control. The Command API has 18 new RPCs, the Decider API has 8, and the
+  Events API has 14 new events. `NotifyPeriodicEventStream` is the event of a
+  SEND message, so it has no answer.
 - Events APIs of OCPP 1.6 and 2.0.1: the event `CallRefused`. It tells the CSMS
   that the engine answered a CALL with a CALLERROR, with the Action, the
   errorCode, the errorDescription and the payload as the station sent it.

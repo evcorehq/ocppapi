@@ -21,6 +21,23 @@
 //	ReservationStatusUpdate          functional block H
 //	SecurityEventNotification        use case A04
 //	StatusNotification               use case G01
+//	BatterySwap                      use cases S01 to S03
+//	ClearedChargingLimit             use case K13
+//	ClosePeriodicEventStream         use case N13
+//	NotifyChargingLimit              use cases K12 and K14
+//	NotifyDERAlarm                   use case R05
+//	NotifyDERStartStop               use case R04
+//	NotifyEVChargingNeeds            use cases K15 and K17 to K19, with the answer
+//	NotifyEVChargingSchedule         use cases K15 to K19, with the answer
+//	NotifyPeriodicEventStream        use case N11, the data of a stream
+//	NotifyPriorityCharging           use case K21
+//	NotifySettlement                 use case C21, with the answer
+//	OpenPeriodicEventStream          use case N11, with the answer
+//	ReportChargingProfiles           use case K09
+//	ReportDERControl                 use case R04
+//
+// NotifyPeriodicEventStream is a SEND message, so it has no answer (Part 4,
+// section 4.2.4).
 //
 // # Delivery
 //
