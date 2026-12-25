@@ -190,15 +190,20 @@ type CreateStationRequest struct {
 	// means 0.
 	SecurityProfile int32 `protobuf:"varint,2,opt,name=security_profile,json=securityProfile,proto3" json:"security_profile,omitempty"`
 	// Optional. The password of the station: 16 to 20 bytes in hexadecimal, so
-	// 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it
-	// is unset and security_profile is 1 or 2, the engine makes one.
+	// 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the
+	// request has no password and security_profile is 1 or 2, the engine makes
+	// an authorization_key.
 	AuthorizationKey *string `protobuf:"bytes,3,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
 	// What the certificate of the station must hold. Required when
 	// security_profile is 3, and optional for a station that goes to profile 3
 	// later.
 	CertificateSubject *CertificateSubject `protobuf:"bytes,4,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Optional. The password of an OCPP 2.0.1 station, in place of
+	// authorization_key: a text of 16 to 64 characters, which the station sends
+	// as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+	BasicAuthPassword *string `protobuf:"bytes,5,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CreateStationRequest) Reset() {
@@ -257,6 +262,13 @@ func (x *CreateStationRequest) GetCertificateSubject() *CertificateSubject {
 		return x.CertificateSubject
 	}
 	return nil
+}
+
+func (x *CreateStationRequest) GetBasicAuthPassword() string {
+	if x != nil && x.BasicAuthPassword != nil {
+		return *x.BasicAuthPassword
+	}
+	return ""
 }
 
 // CreateStationResponse returns the station.
@@ -624,11 +636,15 @@ type SetAuthorizationKeyRequest struct {
 	// Required. The station identity.
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40
-	// characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset,
-	// the engine makes one.
+	// characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request
+	// has no password, the engine makes an authorization_key.
 	AuthorizationKey *string `protobuf:"bytes,2,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Optional. The new password of an OCPP 2.0.1 station, in place of
+	// authorization_key: a text of 16 to 64 characters, which the station sends
+	// as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+	BasicAuthPassword *string `protobuf:"bytes,3,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SetAuthorizationKeyRequest) Reset() {
@@ -671,6 +687,13 @@ func (x *SetAuthorizationKeyRequest) GetStationId() string {
 func (x *SetAuthorizationKeyRequest) GetAuthorizationKey() string {
 	if x != nil && x.AuthorizationKey != nil {
 		return *x.AuthorizationKey
+	}
+	return ""
+}
+
+func (x *SetAuthorizationKeyRequest) GetBasicAuthPassword() string {
+	if x != nil && x.BasicAuthPassword != nil {
+		return *x.BasicAuthPassword
 	}
 	return ""
 }
@@ -922,14 +945,16 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"\x13certificate_subject\x18\x06 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubject\"f\n" +
 	"\x12CertificateSubject\x12#\n" +
 	"\rserial_number\x18\x01 \x01(\tR\fserialNumber\x12+\n" +
-	"\x11organization_name\x18\x02 \x01(\tR\x10organizationName\"\x84\x02\n" +
+	"\x11organization_name\x18\x02 \x01(\tR\x10organizationName\"\xd6\x02\n" +
 	"\x14CreateStationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12)\n" +
 	"\x10security_profile\x18\x02 \x01(\x05R\x0fsecurityProfile\x125\n" +
 	"\x11authorization_key\x18\x03 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x12U\n" +
-	"\x13certificate_subject\x18\x04 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubjectB\x14\n" +
-	"\x12_authorization_key\"\x99\x01\n" +
+	"\x13certificate_subject\x18\x04 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubject\x128\n" +
+	"\x13basic_auth_password\x18\x05 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
+	"\x12_authorization_keyB\x16\n" +
+	"\x14_basic_auth_password\"\x99\x01\n" +
 	"\x15CreateStationResponse\x123\n" +
 	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\x125\n" +
 	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
@@ -951,12 +976,14 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12)\n" +
 	"\x10security_profile\x18\x02 \x01(\x05R\x0fsecurityProfile\"Q\n" +
 	"\x1aSetSecurityProfileResponse\x123\n" +
-	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\"\x88\x01\n" +
+	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\"\xda\x01\n" +
 	"\x1aSetAuthorizationKeyRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x125\n" +
-	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
-	"\x12_authorization_key\"j\n" +
+	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x128\n" +
+	"\x13basic_auth_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
+	"\x12_authorization_keyB\x16\n" +
+	"\x14_basic_auth_password\"j\n" +
 	"\x1bSetAuthorizationKeyResponse\x125\n" +
 	"\x11authorization_key\x18\x01 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
 	"\x12_authorization_key\"\x94\x01\n" +

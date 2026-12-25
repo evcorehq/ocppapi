@@ -3057,7 +3057,11 @@
       "properties": {
         "authorizationKey": {
           "type": "string",
-          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40\ncharacters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset,\nthe engine makes one."
+          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40\ncharacters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request\nhas no password, the engine makes an authorization_key."
+        },
+        "basicAuthPassword": {
+          "type": "string",
+          "description": "Optional. The new password of an OCPP 2.0.1 station, in place of\nauthorization_key: a text of 16 to 64 characters, which the station sends\nas it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong."
         }
       },
       "description": "SetAuthorizationKeyRequest gives the new password of a station."
@@ -6978,11 +6982,15 @@
         },
         "authorizationKey": {
           "type": "string",
-          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so\n32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it\nis unset and security_profile is 1 or 2, the engine makes one."
+          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so\n32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the\nrequest has no password and security_profile is 1 or 2, the engine makes\nan authorization_key."
         },
         "certificateSubject": {
           "$ref": "#/definitions/v1CertificateSubject",
           "description": "What the certificate of the station must hold. Required when\nsecurity_profile is 3, and optional for a station that goes to profile 3\nlater."
+        },
+        "basicAuthPassword": {
+          "type": "string",
+          "description": "Optional. The password of an OCPP 2.0.1 station, in place of\nauthorization_key: a text of 16 to 64 characters, which the station sends\nas it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong."
         }
       },
       "description": "CreateStationRequest describes the station to add."

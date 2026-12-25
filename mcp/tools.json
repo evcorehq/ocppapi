@@ -7,7 +7,11 @@
       "properties": {
         "authorizationKey": {
           "type": "string",
-          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset and security_profile is 1 or 2, the engine makes one."
+          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request has no password and security_profile is 1 or 2, the engine makes an authorization_key."
+        },
+        "basicAuthPassword": {
+          "type": "string",
+          "description": "Optional. The password of an OCPP 2.0.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong."
         },
         "certificateSubject": {
           "type": "object",
@@ -115,7 +119,11 @@
       "properties": {
         "authorizationKey": {
           "type": "string",
-          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset, the engine makes one."
+          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request has no password, the engine makes an authorization_key."
+        },
+        "basicAuthPassword": {
+          "type": "string",
+          "description": "Optional. The new password of an OCPP 2.0.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong."
         },
         "stationId": {
           "type": "string",
