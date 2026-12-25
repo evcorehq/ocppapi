@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package ocppapi.ocpp201.events.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp201/messages/v1/messages.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp201/events;events";
+
+// EventsService is the Events API of OCPP 2.0.1. The CSMS calls Subscribe and
+// gets what the Charging Stations reported, as events, in the order the
+// engine stored them.
+//
+// Each event carries the request as the Charging Station sent it, and the
+// answer that the engine sent back where the answer says something. The
+// engine stores an event in the same step as the state change (outbox), so no
+// reported fact is lost.
+//
+// Delivery is at least once. A CSMS that reconnects passes the id of the last
+// event it handled, and the engine sends every event after it. The CSMS can
+// see an event twice and must apply it only once, by its event_id.
+service EventsService {
+  // Subscribe streams the events after SubscribeRequest.after_event_id, in
+  // order, then every new event as it happens. The stream ends only when the
+  // CSMS cancels it or the engine stops.
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}
+
+// SubscribeRequest starts an event stream.
+message SubscribeRequest {
+  // The event_id of the last event the CSMS handled. The stream starts with
+  // the event after it. Empty starts with the oldest event the engine keeps.
+  // The engine keeps every event.
+  string after_event_id = 1;
+}
+
+// SubscribeResponse carries one event of the stream.
+message SubscribeResponse {
+  // The event.
+  Event event = 1;
+}
+
+// Event is one fact that a Charging Station reported.
+message Event {
+  // The id of the event. Unique and opaque. The CSMS passes it back in
+  // SubscribeRequest.after_event_id, and uses it to apply an event only once.
+  string event_id = 1;
+
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 2;
+
+  // When the engine received the message. The time the Charging Station gave,
+  // where the spec has one, is in the body.
+  google.protobuf.Timestamp received_at = 3;
+
+  // The event itself.
+  oneof body {
+    // The Charging Station connected.
+    Connected connected = 4;
+    // The Charging Station's connection closed.
+    Disconnected disconnected = 5;
+    // The Charging Station sent a BootNotificationRequest.
+    BootNotification boot_notification = 6;
+    // The Charging Station sent a DataTransferRequest.
+    DataTransfer data_transfer = 7;
+    // The Charging Station sent a TransactionEventRequest.
+    TransactionEvent transaction_event = 8;
+    // The Charging Station sent a FirmwareStatusNotificationRequest.
+    ocppapi.ocpp201.messages.v1.FirmwareStatusNotificationRequest firmware_status_notification = 9;
+    // The Charging Station sent a LogStatusNotificationRequest.
+    ocppapi.ocpp201.messages.v1.LogStatusNotificationRequest log_status_notification = 10;
+    // The Charging Station sent a MeterValuesRequest.
+    ocppapi.ocpp201.messages.v1.MeterValuesRequest meter_values = 11;
+    // The Charging Station sent a NotifyCustomerInformationRequest.
+    ocppapi.ocpp201.messages.v1.NotifyCustomerInformationRequest notify_customer_information = 12;
+    // The Charging Station sent a NotifyDisplayMessagesRequest.
+    ocppapi.ocpp201.messages.v1.NotifyDisplayMessagesRequest notify_display_messages = 13;
+    // The Charging Station sent a NotifyEventRequest.
+    ocppapi.ocpp201.messages.v1.NotifyEventRequest notify_event = 14;
+    // The Charging Station sent a NotifyMonitoringReportRequest.
+    ocppapi.ocpp201.messages.v1.NotifyMonitoringReportRequest notify_monitoring_report = 15;
+    // The Charging Station sent a NotifyReportRequest.
+    ocppapi.ocpp201.messages.v1.NotifyReportRequest notify_report = 16;
+    // The Charging Station sent a ReservationStatusUpdateRequest.
+    ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest reservation_status_update = 17;
+    // The Charging Station sent a SecurityEventNotificationRequest.
+    ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest security_event_notification = 18;
+    // The Charging Station sent a StatusNotificationRequest.
+    ocppapi.ocpp201.messages.v1.StatusNotificationRequest status_notification = 19;
+  }
+}
+
+// Connected tells that the Charging Station opened its WebSocket connection
+// (Part 4, section 3).
+message Connected {
+  // The subprotocol agreed in the handshake, "ocpp2.0.1" (Part 4, section
+  // 3.1.2).
+  string subprotocol = 1;
+}
+
+// Disconnected tells that the Charging Station's WebSocket connection closed.
+message Disconnected {
+  // The WebSocket close code (RFC 6455, section 7.4), for example 1000 for a
+  // normal closure, or 1006 when the connection dropped without a close
+  // frame.
+  uint32 code = 1;
+
+  // The close reason. Empty when there was none.
+  string reason = 2;
+}
+
+// BootNotification is a BootNotificationRequest and its answer.
+message BootNotification {
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.BootNotificationRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp201.messages.v1.BootNotificationResponse response = 2;
+}
+
+// DataTransfer is a DataTransferRequest and its answer.
+message DataTransfer {
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.DataTransferRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp201.messages.v1.DataTransferResponse response = 2;
+}
+
+// TransactionEvent is a TransactionEventRequest and its answer.
+message TransactionEvent {
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.TransactionEventRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp201.messages.v1.TransactionEventResponse response = 2;
+}

@@ -1,0 +1,156 @@
+syntax = "proto3";
+
+package ocppapi.ocpp201.data.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp201/messages/v1/messages.proto";
+import "ocppapi/ocpp201/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp201/data;data";
+
+// DataService is the Data API of OCPP 2.0.1. The CSMS calls it to read the
+// protocol state that the Charging Stations reported and the engine stored:
+// the last boot, the last status of each connector, the device model and the
+// transactions. It changes nothing and sends nothing to a Charging Station.
+//
+// The Administration API tells whether a Charging Station is connected.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
+//   - NOT_FOUND: the engine has no state for the station id, or no
+//     transaction with the transaction id.
+service DataService {
+  // GetChargingStation returns what a Charging Station reported last: its
+  // boot, the status of each connector and the meter values of each EVSE.
+  rpc GetChargingStation(GetChargingStationRequest) returns (GetChargingStationResponse);
+
+  // GetTransaction returns one transaction, with all its events.
+  rpc GetTransaction(GetTransactionRequest) returns (GetTransactionResponse);
+
+  // ListTransactions returns the transactions of a Charging Station with
+  // their first and last event only, in pages, the newest first.
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+
+  // ListVariables returns the device model of a Charging Station (use case
+  // B07): the components and variables it reported, in pages.
+  rpc ListVariables(ListVariablesRequest) returns (ListVariablesResponse);
+}
+
+// ChargingStation is what a Charging Station reported last.
+message ChargingStation {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // The status in the last BootNotificationResponse that the engine sent.
+  // UNSPECIFIED before the first one.
+  ocppapi.ocpp201.types.v1.RegistrationStatusEnumType registration_status = 2;
+
+  // The last BootNotificationRequest. Unset before the first one.
+  ocppapi.ocpp201.messages.v1.BootNotificationRequest boot_notification = 3;
+
+  // The connectors that the Charging Station reported, ordered by EVSE and
+  // connector.
+  repeated Connector connectors = 4;
+
+  // The newest MeterValuesRequest of each EVSE, ordered by EVSE. EVSE 0 is
+  // the main power meter.
+  repeated ocppapi.ocpp201.messages.v1.MeterValuesRequest meter_values = 5;
+}
+
+// Connector is what the Charging Station reported last about one connector.
+message Connector {
+  // The last StatusNotificationRequest of the connector.
+  ocppapi.ocpp201.messages.v1.StatusNotificationRequest status_notification = 1;
+
+  // When the engine received status_notification.
+  google.protobuf.Timestamp received_at = 2;
+}
+
+// Transaction is one transaction (functional block E).
+message Transaction {
+  // The transaction id that the Charging Station gave.
+  string transaction_id = 1;
+
+  // The event with eventType Started. Unset when the engine has not received
+  // it.
+  ocppapi.ocpp201.messages.v1.TransactionEventRequest started = 2;
+
+  // The event with eventType Ended. Unset while the transaction runs.
+  ocppapi.ocpp201.messages.v1.TransactionEventRequest ended = 3;
+
+  // The events with eventType Updated, ordered by seqNo. ListTransactions
+  // leaves them out.
+  repeated ocppapi.ocpp201.messages.v1.TransactionEventRequest updated = 4;
+}
+
+// GetChargingStationRequest names a Charging Station.
+message GetChargingStationRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+}
+
+// GetChargingStationResponse returns the Charging Station.
+message GetChargingStationResponse {
+  // The Charging Station.
+  ChargingStation charging_station = 1;
+}
+
+// GetTransactionRequest names a transaction of a Charging Station.
+message GetTransactionRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // Required. The transaction id that the Charging Station gave.
+  string transaction_id = 2;
+}
+
+// GetTransactionResponse returns the transaction.
+message GetTransactionResponse {
+  // The transaction.
+  Transaction transaction = 1;
+}
+
+// ListTransactionsRequest asks for one page of transactions.
+message ListTransactionsRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // The largest number of transactions to return, up to 1000. 0 means 100.
+  int32 page_size = 2;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 3;
+}
+
+// ListTransactionsResponse is one page of transactions.
+message ListTransactionsResponse {
+  // The transactions of the page, the one the engine heard of last first.
+  // Empty when the Charging Station has none.
+  repeated Transaction transactions = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}
+
+// ListVariablesRequest asks for one page of the device model.
+message ListVariablesRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // The largest number of variables to return, up to 1000. 0 means 100.
+  int32 page_size = 2;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 3;
+}
+
+// ListVariablesResponse is one page of the device model.
+message ListVariablesResponse {
+  // The variables of the page, ordered by component and variable. Each one
+  // holds the attributes that the Charging Station reported last.
+  repeated ocppapi.ocpp201.types.v1.ReportDataType variables = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}

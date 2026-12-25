@@ -50,7 +50,8 @@ milestones build hold only their package comment today.
 | [`admin`](admin) | Administration API | M2 |
 | [`openapi`](openapi) | OpenAPI document of the REST API | M2 |
 | [`mcp`](mcp) | MCP tool definitions of the Administration, Command and Data APIs | M2 |
-| [`ocpp201/...`](ocpp201) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
+| [`ocpp201/command`](ocpp201/command), [`ocpp201/events`](ocpp201/events), [`ocpp201/data`](ocpp201/data), [`ocpp201/decider`](ocpp201/decider) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
+| [`ocpp201/messages`](ocpp201/messages), [`ocpp201/types`](ocpp201/types) | OCPP 2.0.1 messages that a Charging Station starts, and datatypes | M4 |
 | [`ocpp21/...`](ocpp21) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
 
 The REST code, the OpenAPI document and the MCP tool definitions are
@@ -115,6 +116,9 @@ in [`proto/http.yaml`](proto/http.yaml):
 | `POST /v1/stations/{station_id}/ocpp16/{operation}`, for example `.../ocpp16/Reset` | OCPP 1.6 Command |
 | `GET /v1/stations/{station_id}/ocpp16`, and below it `/transactions` and `/transactions/{transaction_id}` | OCPP 1.6 Data |
 | `GET /v1/ocpp16/events` | OCPP 1.6 Events, as a stream of JSON objects |
+| `POST /v1/stations/{station_id}/ocpp201/{message}`, for example `.../ocpp201/Reset` | OCPP 2.0.1 Command |
+| `GET /v1/stations/{station_id}/ocpp201`, and below it `/variables`, `/transactions` and `/transactions/{transaction_id}` | OCPP 2.0.1 Data |
+| `GET /v1/ocpp201/events` | OCPP 2.0.1 Events, as a stream of JSON objects |
 
 [`openapi/ocppapi.swagger.json`](openapi/ocppapi.swagger.json) describes
 them (OpenAPI 2.0), and package `openapi` gives it to a program.
@@ -147,6 +151,23 @@ A decimal of the spec is a string, never a float. A dateTime is a
 `google.protobuf.Timestamp`. The zero value of every enum is `UNSPECIFIED`,
 which is never a spec value. The engine checks every value against the spec
 with `ocpp16types` and `ocpp16messages`; the protos describe shape only.
+
+## The OCPP 2.0.1 APIs
+
+The APIs of OCPP 2.0.1 follow the same rules. They cover the messages of the
+certification profiles Core and Advanced Security. A test compares every
+message, field and enumeration with the JSON schemas of the spec (Part 3).
+
+| Service | Who serves it | Operations |
+| --- | --- | --- |
+| `ocpp201.command.v1.CommandService` | The engine | One RPC per message that the CSMS starts, for example GetBaseReport, RequestStartTransaction and SetVariables |
+| `ocpp201.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charging Stations reported, at least once |
+| `ocpp201.data.v1.DataService` | The engine | GetChargingStation, GetTransaction, ListTransactions, ListVariables: the last boot, the last status of each connector, the device model and the transactions |
+| `ocpp201.decider.v1.DeciderService` | The CSMS | Authorize, BootNotification, DataTransfer, SignCertificate, TransactionEvent: the business answers |
+
+Two options of `ocpp201/types` tie the protos to the JSON of the spec:
+`spec_value` holds the spec value of an enum value, and `encoding` marks a
+string that holds a decimal or JSON text.
 
 ## Requirements
 
