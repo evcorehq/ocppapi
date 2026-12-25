@@ -52,7 +52,8 @@ milestones build hold only their package comment today.
 | [`mcp`](mcp) | MCP tool definitions of the Administration, Command and Data APIs | M2 |
 | [`ocpp201/command`](ocpp201/command), [`ocpp201/events`](ocpp201/events), [`ocpp201/data`](ocpp201/data), [`ocpp201/decider`](ocpp201/decider) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
 | [`ocpp201/messages`](ocpp201/messages), [`ocpp201/types`](ocpp201/types) | OCPP 2.0.1 messages that a Charging Station starts, and datatypes | M4 |
-| [`ocpp21/...`](ocpp21) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
+| [`ocpp21/command`](ocpp21/command), [`ocpp21/events`](ocpp21/events), [`ocpp21/data`](ocpp21/data), [`ocpp21/decider`](ocpp21/decider) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
+| [`ocpp21/messages`](ocpp21/messages), [`ocpp21/types`](ocpp21/types) | OCPP 2.1 messages that a Charging Station starts, and datatypes | M5 |
 
 The REST code, the OpenAPI document and the MCP tool definitions are
 generated from the same protos, so they cannot drift apart from the gRPC API.
@@ -119,6 +120,9 @@ in [`proto/http.yaml`](proto/http.yaml):
 | `POST /v1/stations/{station_id}/ocpp201/{message}`, for example `.../ocpp201/Reset` | OCPP 2.0.1 Command |
 | `GET /v1/stations/{station_id}/ocpp201`, and below it `/variables`, `/transactions` and `/transactions/{transaction_id}` | OCPP 2.0.1 Data |
 | `GET /v1/ocpp201/events` | OCPP 2.0.1 Events, as a stream of JSON objects |
+| `POST /v1/stations/{station_id}/ocpp21/{message}`, for example `.../ocpp21/Reset` | OCPP 2.1 Command |
+| `GET /v1/stations/{station_id}/ocpp21`, and below it `/variables`, `/transactions` and `/transactions/{transaction_id}` | OCPP 2.1 Data |
+| `GET /v1/ocpp21/events` | OCPP 2.1 Events, as a stream of JSON objects |
 
 [`openapi/ocppapi.swagger.json`](openapi/ocppapi.swagger.json) describes
 them (OpenAPI 2.0), and package `openapi` gives it to a program.
@@ -168,6 +172,16 @@ message, field and enumeration with the JSON schemas of the spec (Part 3).
 Two options of `ocpp201/types` tie the protos to the JSON of the spec:
 `spec_value` holds the spec value of an enum value, and `encoding` marks a
 string that holds a decimal or JSON text.
+
+## The OCPP 2.1 APIs
+
+The APIs of OCPP 2.1 (`ocpp21/...`) have the same services and the same rules
+as those of OCPP 2.0.1. Today they cover the messages that OCPP 2.0.1 uses in
+Core and Advanced Security, with the fields that OCPP 2.1 adds. The messages
+that are new in OCPP 2.1 are not there yet.
+
+An enumeration that OCPP 2.1 opens to other values, such as the type of an
+idToken, is a string. The packages share no type with `ocpp201/...`.
 
 ## Requirements
 

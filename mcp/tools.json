@@ -4433,5 +4433,3662 @@
     },
     "readOnly": true,
     "method": "/ocppapi.ocpp201.data.v1.DataService/ListVariables"
+  },
+  {
+    "name": "ocpp21_CancelReservation",
+    "description": "CancelReservation sends CancelReservationRequest to the Charging Station (Messages, section 1.6).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "reservationId": {
+          "type": "integer",
+          "description": "Required. Id of the reservation to cancel."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/CancelReservation"
+  },
+  {
+    "name": "ocpp21_CertificateSigned",
+    "description": "CertificateSigned sends CertificateSignedRequest to the Charging Station (Messages, section 1.7).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateChain": {
+          "type": "string",
+          "description": "Required. The signed PEM encoded X.509 certificate. This SHALL also contain the necessary sub CA certificates, when applicable. The order of the bundle follows the certificate chain, starting from the leaf certificate. The Configuration Variable MaxCertificateChainSize can be used to limit the maximum size of this field. At most 10000 characters."
+        },
+        "certificateType": {
+          "type": "string",
+          "description": "Optional. Indicates the type of the signed certificate that is returned. When omitted the certificate is used for both the 15118 connection (if implemented) and the Charging Station to CSMS connection. This field is required when a typeOfCertificate was included in the SignCertificateRequest that requested this certificate to be signed AND both the 15118 connection and the Charging Station connection are implemented.",
+          "enum": [
+            "CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE",
+            "CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE",
+            "CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G20_CERTIFICATE"
+          ]
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Optional. (2.1) RequestId to correlate this message with the SignCertificateRequest."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateChain"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/CertificateSigned"
+  },
+  {
+    "name": "ocpp21_ChangeAvailability",
+    "description": "ChangeAvailability sends ChangeAvailabilityRequest to the Charging Station (Messages, section 1.8).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evse": {
+          "type": "object",
+          "description": "Optional. Electric Vehicle Supply Equipment.",
+          "properties": {
+            "connectorId": {
+              "type": "integer",
+              "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "id": {
+              "type": "integer",
+              "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "operationalStatus": {
+          "type": "string",
+          "description": "Required. This contains the type of availability change that the Charging Station should perform.",
+          "enum": [
+            "OPERATIONAL_STATUS_ENUM_TYPE_INOPERATIVE",
+            "OPERATIONAL_STATUS_ENUM_TYPE_OPERATIVE"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "operationalStatus"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/ChangeAvailability"
+  },
+  {
+    "name": "ocpp21_ClearCache",
+    "description": "ClearCache sends ClearCacheRequest to the Charging Station (Messages, section 1.10).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/ClearCache"
+  },
+  {
+    "name": "ocpp21_ClearDisplayMessage",
+    "description": "ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station (Messages, section 1.13).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Required. Id of the message that SHALL be removed from the Charging Station."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/ClearDisplayMessage"
+  },
+  {
+    "name": "ocpp21_ClearVariableMonitoring",
+    "description": "ClearVariableMonitoring sends ClearVariableMonitoringRequest to the Charging Station (Messages, section 1.16).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "id": {
+          "type": "array",
+          "description": "Required. List of the monitors to be cleared, identified by there Id.",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/ClearVariableMonitoring"
+  },
+  {
+    "name": "ocpp21_CostUpdated",
+    "description": "CostUpdated sends CostUpdatedRequest to the Charging Station (Messages, section 1.18).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "totalCost": {
+          "type": "string",
+          "description": "Required. Current total cost, based on the information known by the CSMS, of the transaction including taxes. In the currency configured with the configuration Variable: [configkey-currency, Currency]. The decimal text, for example \"16.5\"."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Required. Transaction Id of the transaction the current cost are asked for. At most 36 characters."
+        }
+      },
+      "required": [
+        "stationId",
+        "totalCost",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/CostUpdated"
+  },
+  {
+    "name": "ocpp21_CustomerInformation",
+    "description": "CustomerInformation sends CustomerInformationRequest to the Charging Station (Messages, section 1.19).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clear": {
+          "type": "boolean",
+          "description": "Required. Flag indicating whether the Charging Station should clear all information about the customer referred to."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "customerCertificate": {
+          "type": "object",
+          "description": "Optional.",
+          "properties": {
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "hashAlgorithm": {
+              "type": "string",
+              "description": "Required. Used algorithms for the hashes provided.",
+              "enum": [
+                "HASH_ALGORITHM_ENUM_TYPE_SHA256",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA384",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA512"
+              ]
+            },
+            "issuerKeyHash": {
+              "type": "string",
+              "description": "Required. The hash of the DER encoded public key: the value (excluding tag and length) of the subject public key field in the issuer’s certificate. At most 128 characters."
+            },
+            "issuerNameHash": {
+              "type": "string",
+              "description": "Required. The hash of the issuer’s distinguished name (DN), that must be calculated over the DER encoding of the issuer’s name field in the certificate being checked. At most 128 characters."
+            },
+            "serialNumber": {
+              "type": "string",
+              "description": "Required. The string representation of the hexadecimal value of the serial number without the prefix \"0x\" and without leading zeroes. At most 40 characters."
+            }
+          },
+          "required": [
+            "hashAlgorithm",
+            "issuerNameHash",
+            "issuerKeyHash",
+            "serialNumber"
+          ],
+          "additionalProperties": false
+        },
+        "customerIdentifier": {
+          "type": "string",
+          "description": "Optional. A (e.g. vendor specific) identifier of the customer this request refers to. This field contains a custom identifier other than IdToken and Certificate. One of the possible identifiers (customerIdentifier, customerIdToken or customerCertificate) should be in the request message. At most 64 characters."
+        },
+        "idToken": {
+          "type": "object",
+          "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+          "properties": {
+            "additionalInfo": {
+              "type": "array",
+              "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "additionalIdToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "additionalIdToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "idToken": {
+              "type": "string",
+              "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+            },
+            "type": {
+              "type": "string",
+              "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+            }
+          },
+          "required": [
+            "idToken",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "report": {
+          "type": "boolean",
+          "description": "Required. Flag indicating whether the Charging Station should return NotifyCustomerInformationRequest messages containing information about the customer referred to."
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of the request."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId",
+        "report",
+        "clear"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/CustomerInformation"
+  },
+  {
+    "name": "ocpp21_DataTransfer",
+    "description": "DataTransfer sends DataTransferRequest to the Charging Station (Messages, section 1.20).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "data": {
+          "type": "string",
+          "description": "Optional. Data without specified length or format. This needs to be decided by both parties (Open to implementation). Any JSON value, as JSON text."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Optional. May be used to indicate a specific message or implementation. At most 50 characters."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Required. This identifies the Vendor specific implementation. At most 255 characters."
+        }
+      },
+      "required": [
+        "stationId",
+        "vendorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/DataTransfer"
+  },
+  {
+    "name": "ocpp21_DeleteCertificate",
+    "description": "DeleteCertificate sends DeleteCertificateRequest to the Charging Station (Messages, section 1.21).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateHashData": {
+          "type": "object",
+          "description": "Required.",
+          "properties": {
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "hashAlgorithm": {
+              "type": "string",
+              "description": "Required. Used algorithms for the hashes provided.",
+              "enum": [
+                "HASH_ALGORITHM_ENUM_TYPE_SHA256",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA384",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA512"
+              ]
+            },
+            "issuerKeyHash": {
+              "type": "string",
+              "description": "Required. The hash of the DER encoded public key: the value (excluding tag and length) of the subject public key field in the issuer’s certificate. At most 128 characters."
+            },
+            "issuerNameHash": {
+              "type": "string",
+              "description": "Required. The hash of the issuer’s distinguished name (DN), that must be calculated over the DER encoding of the issuer’s name field in the certificate being checked. At most 128 characters."
+            },
+            "serialNumber": {
+              "type": "string",
+              "description": "Required. The string representation of the hexadecimal value of the serial number without the prefix \"0x\" and without leading zeroes. At most 40 characters."
+            }
+          },
+          "required": [
+            "hashAlgorithm",
+            "issuerNameHash",
+            "issuerKeyHash",
+            "serialNumber"
+          ],
+          "additionalProperties": false
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateHashData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/DeleteCertificate"
+  },
+  {
+    "name": "ocpp21_GetBaseReport",
+    "description": "GetBaseReport sends GetBaseReportRequest to the Charging Station (Messages, section 1.24).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "reportBase": {
+          "type": "string",
+          "description": "Required. This field specifies the report base.",
+          "enum": [
+            "REPORT_BASE_ENUM_TYPE_CONFIGURATION_INVENTORY",
+            "REPORT_BASE_ENUM_TYPE_FULL_INVENTORY",
+            "REPORT_BASE_ENUM_TYPE_SUMMARY_INVENTORY"
+          ]
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of the request."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId",
+        "reportBase"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetBaseReport"
+  },
+  {
+    "name": "ocpp21_GetDisplayMessages",
+    "description": "GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station (Messages, section 1.30).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "id": {
+          "type": "array",
+          "description": "Optional. If provided the Charging Station shall return Display Messages of the given ids. This field SHALL NOT contain more ids than set in NumberOfDisplayMessages.maxLimit.",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "priority": {
+          "type": "string",
+          "description": "Optional. With what priority should this message be shown.",
+          "enum": [
+            "MESSAGE_PRIORITY_ENUM_TYPE_ALWAYS_FRONT",
+            "MESSAGE_PRIORITY_ENUM_TYPE_IN_FRONT",
+            "MESSAGE_PRIORITY_ENUM_TYPE_NORMAL_CYCLE"
+          ]
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of this request."
+        },
+        "state": {
+          "type": "string",
+          "description": "Optional. During what state should this message be shown. When omitted this message should be shown in any state of the Charging Station.",
+          "enum": [
+            "MESSAGE_STATE_ENUM_TYPE_CHARGING",
+            "MESSAGE_STATE_ENUM_TYPE_FAULTED",
+            "MESSAGE_STATE_ENUM_TYPE_IDLE",
+            "MESSAGE_STATE_ENUM_TYPE_UNAVAILABLE",
+            "MESSAGE_STATE_ENUM_TYPE_SUSPENDED",
+            "MESSAGE_STATE_ENUM_TYPE_DISCHARGING"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetDisplayMessages"
+  },
+  {
+    "name": "ocpp21_GetInstalledCertificateIds",
+    "description": "GetInstalledCertificateIds sends GetInstalledCertificateIdsRequest to the Charging Station (Messages, section 1.31).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateType": {
+          "type": "array",
+          "description": "Optional. Indicates the type of certificates requested. When omitted, all certificate types are requested.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE",
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE",
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE",
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN",
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE",
+              "GET_CERTIFICATE_ID_USE_ENUM_TYPE_OEM_ROOT_CERTIFICATE"
+            ]
+          }
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetInstalledCertificateIds"
+  },
+  {
+    "name": "ocpp21_GetLocalListVersion",
+    "description": "GetLocalListVersion sends GetLocalListVersionRequest to the Charging Station (Messages, section 1.32).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetLocalListVersion"
+  },
+  {
+    "name": "ocpp21_GetLog",
+    "description": "GetLog sends GetLogRequest to the Charging Station (Messages, section 1.33).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "log": {
+          "type": "object",
+          "description": "Required. Generic class for the configuration of logging entries.",
+          "properties": {
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "latestTimestamp": {
+              "type": "string",
+              "description": "Optional. This contains the date and time of the latest logging information to include in the diagnostics.",
+              "format": "date-time"
+            },
+            "oldestTimestamp": {
+              "type": "string",
+              "description": "Optional. This contains the date and time of the oldest logging information to include in the diagnostics.",
+              "format": "date-time"
+            },
+            "remoteLocation": {
+              "type": "string",
+              "description": "Required. The URL of the location at the remote system where the log should be stored. At most 2000 characters."
+            }
+          },
+          "required": [
+            "remoteLocation"
+          ],
+          "additionalProperties": false
+        },
+        "logType": {
+          "type": "string",
+          "description": "Required. This contains the type of log file that the Charging Station should send.",
+          "enum": [
+            "LOG_ENUM_TYPE_DIAGNOSTICS_LOG",
+            "LOG_ENUM_TYPE_SECURITY_LOG",
+            "LOG_ENUM_TYPE_DATA_COLLECTOR_LOG"
+          ]
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of this request."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. This specifies how many times the Charging Station must retry to upload the log before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "log",
+        "logType",
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetLog"
+  },
+  {
+    "name": "ocpp21_GetMonitoringReport",
+    "description": "GetMonitoringReport sends GetMonitoringReportRequest to the Charging Station (Messages, section 1.34).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "componentVariable": {
+          "type": "array",
+          "description": "Optional. Class to report components, variables and variable attributes and characteristics.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "type": "object",
+                "description": "Required. A physical or logical component.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evse": {
+                    "type": "object",
+                    "description": "Optional. Electric Vehicle Supply Equipment.",
+                    "properties": {
+                      "connectorId": {
+                        "type": "integer",
+                        "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "variable": {
+                "type": "object",
+                "description": "Optional. Reference key to a component-variable.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the variable exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the variable. Name should be taken from the list of standardized variable names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "component"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "monitoringCriteria": {
+          "type": "array",
+          "description": "Optional. This field contains criteria for components for which a monitoring report is requested. At most 3 items.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "MONITORING_CRITERION_ENUM_TYPE_THRESHOLD_MONITORING",
+              "MONITORING_CRITERION_ENUM_TYPE_DELTA_MONITORING",
+              "MONITORING_CRITERION_ENUM_TYPE_PERIODIC_MONITORING"
+            ]
+          }
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of the request."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetMonitoringReport"
+  },
+  {
+    "name": "ocpp21_GetReport",
+    "description": "GetReport sends GetReportRequest to the Charging Station (Messages, section 1.36).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "componentCriteria": {
+          "type": "array",
+          "description": "Optional. This field contains criteria for components for which a report is requested. At most 4 items.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "COMPONENT_CRITERION_ENUM_TYPE_ACTIVE",
+              "COMPONENT_CRITERION_ENUM_TYPE_AVAILABLE",
+              "COMPONENT_CRITERION_ENUM_TYPE_ENABLED",
+              "COMPONENT_CRITERION_ENUM_TYPE_PROBLEM"
+            ]
+          }
+        },
+        "componentVariable": {
+          "type": "array",
+          "description": "Optional. Class to report components, variables and variable attributes and characteristics.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "type": "object",
+                "description": "Required. A physical or logical component.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evse": {
+                    "type": "object",
+                    "description": "Optional. Electric Vehicle Supply Equipment.",
+                    "properties": {
+                      "connectorId": {
+                        "type": "integer",
+                        "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "variable": {
+                "type": "object",
+                "description": "Optional. Reference key to a component-variable.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the variable exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the variable. Name should be taken from the list of standardized variable names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "component"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of the request."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetReport"
+  },
+  {
+    "name": "ocpp21_GetTransactionStatus",
+    "description": "GetTransactionStatus sends GetTransactionStatusRequest to the Charging Station (Messages, section 1.38).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Optional. The Id of the transaction for which the status is requested. At most 36 characters."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetTransactionStatus"
+  },
+  {
+    "name": "ocpp21_GetVariables",
+    "description": "GetVariables sends GetVariablesRequest to the Charging Station (Messages, section 1.39).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "getVariableData": {
+          "type": "array",
+          "description": "Required. Class to hold parameters for GetVariables request.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attributeType": {
+                "type": "string",
+                "description": "Optional. Attribute type for which value is requested. When absent, default Actual is assumed.",
+                "enum": [
+                  "ATTRIBUTE_ENUM_TYPE_ACTUAL",
+                  "ATTRIBUTE_ENUM_TYPE_TARGET",
+                  "ATTRIBUTE_ENUM_TYPE_MIN_SET",
+                  "ATTRIBUTE_ENUM_TYPE_MAX_SET"
+                ]
+              },
+              "component": {
+                "type": "object",
+                "description": "Required. A physical or logical component.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evse": {
+                    "type": "object",
+                    "description": "Optional. Electric Vehicle Supply Equipment.",
+                    "properties": {
+                      "connectorId": {
+                        "type": "integer",
+                        "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "variable": {
+                "type": "object",
+                "description": "Required. Reference key to a component-variable.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the variable exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the variable. Name should be taken from the list of standardized variable names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "component",
+              "variable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "getVariableData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/GetVariables"
+  },
+  {
+    "name": "ocpp21_InstallCertificate",
+    "description": "InstallCertificate sends InstallCertificateRequest to the Charging Station (Messages, section 1.41).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificate": {
+          "type": "string",
+          "description": "Required. A PEM encoded X.509 certificate. At most 10000 characters."
+        },
+        "certificateType": {
+          "type": "string",
+          "description": "Required. Indicates the certificate type that is sent.",
+          "enum": [
+            "INSTALL_CERTIFICATE_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE",
+            "INSTALL_CERTIFICATE_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE",
+            "INSTALL_CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE",
+            "INSTALL_CERTIFICATE_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE",
+            "INSTALL_CERTIFICATE_USE_ENUM_TYPE_OEM_ROOT_CERTIFICATE"
+          ]
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateType",
+        "certificate"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/InstallCertificate"
+  },
+  {
+    "name": "ocpp21_RequestStartTransaction",
+    "description": "RequestStartTransaction sends RequestStartTransactionRequest to the Charging Station (Messages, section 1.66).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfile": {
+          "type": "object",
+          "description": "Optional. A ChargingProfile consists of 1 to 3 ChargingSchedules with a list of ChargingSchedulePeriods, describing the amount of power or current that can be delivered per time interval. image::images/ChargingProfile-Simple.png[].",
+          "properties": {
+            "chargingProfileKind": {
+              "type": "string",
+              "description": "Required. Indicates the kind of schedule.",
+              "enum": [
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_ABSOLUTE",
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_RECURRING",
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_RELATIVE",
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_DYNAMIC"
+              ]
+            },
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Required. Defines the purpose of the schedule transferred by this profile.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_PRIORITY_CHARGING",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_LOCAL_GENERATION"
+              ]
+            },
+            "chargingSchedule": {
+              "type": "array",
+              "description": "Required. Charging schedule structure defines a list of charging periods, as used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When used in a NotifyEVChargingScheduleRequest only _duration_ and _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'. + An ISO 15118-20 session may provide either an _absolutePriceSchedule_ or a _priceLevelSchedule_. An ISO 15118-2 session can only provide a_salesTariff_ element. The field _digestValue_ is used when price schedule or sales tariff are signed. image::images/ChargingSchedule-Simple.png[]. At most 3 items.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "absolutePriceSchedule": {
+                    "type": "object",
+                    "description": "Optional. The AbsolutePriceScheduleType is modeled after the same type that is defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for ISO 15118-20) does not change the digest and therefore does not invalidate the signature. image::images/AbsolutePriceSchedule-Simple.png[].",
+                    "properties": {
+                      "additionalSelectedServices": {
+                        "type": "array",
+                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 5 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "serviceFee": {
+                              "type": "object",
+                              "description": "Required. Part of ISO 15118-20 price schedule.",
+                              "properties": {
+                                "customData": {
+                                  "type": "string",
+                                  "description": "Optional. A CustomDataType, as JSON text."
+                                },
+                                "exponent": {
+                                  "type": "integer",
+                                  "description": "Required. The exponent to base 10 (dec)"
+                                },
+                                "value": {
+                                  "type": "integer",
+                                  "description": "Required. Value which shall be multiplied."
+                                }
+                              },
+                              "required": [
+                                "exponent",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "serviceName": {
+                              "type": "string",
+                              "description": "Required. Human readable string to identify this service. At most 80 characters."
+                            }
+                          },
+                          "required": [
+                            "serviceFee",
+                            "serviceName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "currency": {
+                        "type": "string",
+                        "description": "Required. Currency according to ISO 4217. At most 3 characters."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "Required. String that indicates what language is used for the human readable strings in the price schedule. Based on ISO 639. At most 8 characters."
+                      },
+                      "maximumCost": {
+                        "type": "object",
+                        "description": "Optional. Part of ISO 15118-20 price schedule.",
+                        "properties": {
+                          "customData": {
+                            "type": "string",
+                            "description": "Optional. A CustomDataType, as JSON text."
+                          },
+                          "exponent": {
+                            "type": "integer",
+                            "description": "Required. The exponent to base 10 (dec)"
+                          },
+                          "value": {
+                            "type": "integer",
+                            "description": "Required. Value which shall be multiplied."
+                          }
+                        },
+                        "required": [
+                          "exponent",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minimumCost": {
+                        "type": "object",
+                        "description": "Optional. Part of ISO 15118-20 price schedule.",
+                        "properties": {
+                          "customData": {
+                            "type": "string",
+                            "description": "Optional. A CustomDataType, as JSON text."
+                          },
+                          "exponent": {
+                            "type": "integer",
+                            "description": "Required. The exponent to base 10 (dec)"
+                          },
+                          "value": {
+                            "type": "integer",
+                            "description": "Required. Value which shall be multiplied."
+                          }
+                        },
+                        "required": [
+                          "exponent",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "overstayRuleList": {
+                        "type": "object",
+                        "description": "Optional. Part of ISO 15118-20 price schedule.",
+                        "properties": {
+                          "customData": {
+                            "type": "string",
+                            "description": "Optional. A CustomDataType, as JSON text."
+                          },
+                          "overstayPowerThreshold": {
+                            "type": "object",
+                            "description": "Optional. Part of ISO 15118-20 price schedule.",
+                            "properties": {
+                              "customData": {
+                                "type": "string",
+                                "description": "Optional. A CustomDataType, as JSON text."
+                              },
+                              "exponent": {
+                                "type": "integer",
+                                "description": "Required. The exponent to base 10 (dec)"
+                              },
+                              "value": {
+                                "type": "integer",
+                                "description": "Required. Value which shall be multiplied."
+                              }
+                            },
+                            "required": [
+                              "exponent",
+                              "value"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "overstayRule": {
+                            "type": "array",
+                            "description": "Required. Part of ISO 15118-20 price schedule. At most 5 items.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "customData": {
+                                  "type": "string",
+                                  "description": "Optional. A CustomDataType, as JSON text."
+                                },
+                                "overstayFee": {
+                                  "type": "object",
+                                  "description": "Required. Part of ISO 15118-20 price schedule.",
+                                  "properties": {
+                                    "customData": {
+                                      "type": "string",
+                                      "description": "Optional. A CustomDataType, as JSON text."
+                                    },
+                                    "exponent": {
+                                      "type": "integer",
+                                      "description": "Required. The exponent to base 10 (dec)"
+                                    },
+                                    "value": {
+                                      "type": "integer",
+                                      "description": "Required. Value which shall be multiplied."
+                                    }
+                                  },
+                                  "required": [
+                                    "exponent",
+                                    "value"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "overstayFeePeriod": {
+                                  "type": "integer",
+                                  "description": "Required. Time till overstay will be reapplied."
+                                },
+                                "overstayRuleDescription": {
+                                  "type": "string",
+                                  "description": "Optional. Human readable string to identify the overstay rule. At most 32 characters."
+                                },
+                                "startTime": {
+                                  "type": "integer",
+                                  "description": "Required. Time in seconds after trigger of the parent Overstay Rules for this particular fee to apply."
+                                }
+                              },
+                              "required": [
+                                "overstayFee",
+                                "startTime",
+                                "overstayFeePeriod"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "overstayTimeThreshold": {
+                            "type": "integer",
+                            "description": "Optional. Time till overstay is applied in seconds."
+                          }
+                        },
+                        "required": [
+                          "overstayRule"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "priceAlgorithm": {
+                        "type": "string",
+                        "description": "Required. A string in URN notation which shall uniquely identify an algorithm that defines how to compute an energy fee sum for a specific power profile based on the EnergyFee information from the PriceRule elements. At most 2000 characters."
+                      },
+                      "priceRuleStacks": {
+                        "type": "array",
+                        "description": "Required. Part of ISO 15118-20 price schedule. At most 1024 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "duration": {
+                              "type": "integer",
+                              "description": "Required. Duration of the stack of price rules. he amount of seconds that define the duration of the given PriceRule(s)."
+                            },
+                            "priceRule": {
+                              "type": "array",
+                              "description": "Required. Part of ISO 15118-20 price schedule. At most 8 items.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "carbonDioxideEmission": {
+                                    "type": "integer",
+                                    "description": "Optional. Number of grams of CO2 per kWh."
+                                  },
+                                  "customData": {
+                                    "type": "string",
+                                    "description": "Optional. A CustomDataType, as JSON text."
+                                  },
+                                  "energyFee": {
+                                    "type": "object",
+                                    "description": "Required. Part of ISO 15118-20 price schedule.",
+                                    "properties": {
+                                      "customData": {
+                                        "type": "string",
+                                        "description": "Optional. A CustomDataType, as JSON text."
+                                      },
+                                      "exponent": {
+                                        "type": "integer",
+                                        "description": "Required. The exponent to base 10 (dec)"
+                                      },
+                                      "value": {
+                                        "type": "integer",
+                                        "description": "Required. Value which shall be multiplied."
+                                      }
+                                    },
+                                    "required": [
+                                      "exponent",
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "parkingFee": {
+                                    "type": "object",
+                                    "description": "Optional. Part of ISO 15118-20 price schedule.",
+                                    "properties": {
+                                      "customData": {
+                                        "type": "string",
+                                        "description": "Optional. A CustomDataType, as JSON text."
+                                      },
+                                      "exponent": {
+                                        "type": "integer",
+                                        "description": "Required. The exponent to base 10 (dec)"
+                                      },
+                                      "value": {
+                                        "type": "integer",
+                                        "description": "Required. Value which shall be multiplied."
+                                      }
+                                    },
+                                    "required": [
+                                      "exponent",
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "parkingFeePeriod": {
+                                    "type": "integer",
+                                    "description": "Optional. The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session. ."
+                                  },
+                                  "powerRangeStart": {
+                                    "type": "object",
+                                    "description": "Required. Part of ISO 15118-20 price schedule.",
+                                    "properties": {
+                                      "customData": {
+                                        "type": "string",
+                                        "description": "Optional. A CustomDataType, as JSON text."
+                                      },
+                                      "exponent": {
+                                        "type": "integer",
+                                        "description": "Required. The exponent to base 10 (dec)"
+                                      },
+                                      "value": {
+                                        "type": "integer",
+                                        "description": "Required. Value which shall be multiplied."
+                                      }
+                                    },
+                                    "required": [
+                                      "exponent",
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "renewableGenerationPercentage": {
+                                    "type": "integer",
+                                    "description": "Optional. Percentage of the power that is created by renewable resources."
+                                  }
+                                },
+                                "required": [
+                                  "energyFee",
+                                  "powerRangeStart"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "duration",
+                            "priceRule"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "priceScheduleDescription": {
+                        "type": "string",
+                        "description": "Optional. Description of the price schedule. At most 160 characters."
+                      },
+                      "priceScheduleID": {
+                        "type": "integer",
+                        "description": "Required. Unique ID of price schedule."
+                      },
+                      "taxRules": {
+                        "type": "array",
+                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 10 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "appliesToEnergyFee": {
+                              "type": "boolean",
+                              "description": "Required. Indicates whether this tax applies to Energy Fees."
+                            },
+                            "appliesToMinimumMaximumCost": {
+                              "type": "boolean",
+                              "description": "Required. Indicates whether this tax applies to Minimum/Maximum Cost."
+                            },
+                            "appliesToOverstayFee": {
+                              "type": "boolean",
+                              "description": "Required. Indicates whether this tax applies to Overstay Fees."
+                            },
+                            "appliesToParkingFee": {
+                              "type": "boolean",
+                              "description": "Required. Indicates whether this tax applies to Parking Fees."
+                            },
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "taxIncludedInPrice": {
+                              "type": "boolean",
+                              "description": "Optional. Indicates whether the tax is included in any price or not."
+                            },
+                            "taxRate": {
+                              "type": "object",
+                              "description": "Required. Part of ISO 15118-20 price schedule.",
+                              "properties": {
+                                "customData": {
+                                  "type": "string",
+                                  "description": "Optional. A CustomDataType, as JSON text."
+                                },
+                                "exponent": {
+                                  "type": "integer",
+                                  "description": "Required. The exponent to base 10 (dec)"
+                                },
+                                "value": {
+                                  "type": "integer",
+                                  "description": "Required. Value which shall be multiplied."
+                                }
+                              },
+                              "required": [
+                                "exponent",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "taxRuleID": {
+                              "type": "integer",
+                              "description": "Required. Id for the tax rule."
+                            },
+                            "taxRuleName": {
+                              "type": "string",
+                              "description": "Optional. Human readable string to identify the tax rule. At most 100 characters."
+                            }
+                          },
+                          "required": [
+                            "taxRuleID",
+                            "appliesToEnergyFee",
+                            "appliesToParkingFee",
+                            "appliesToOverstayFee",
+                            "appliesToMinimumMaximumCost",
+                            "taxRate"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "timeAnchor": {
+                        "type": "string",
+                        "description": "Required. Starting point of price schedule.",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "timeAnchor",
+                      "priceScheduleID",
+                      "currency",
+                      "language",
+                      "priceAlgorithm",
+                      "priceRuleStacks"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "chargingRateUnit": {
+                    "type": "string",
+                    "description": "Required. The unit of measure in which limits and setpoints are expressed.",
+                    "enum": [
+                      "CHARGING_RATE_UNIT_ENUM_TYPE_W",
+                      "CHARGING_RATE_UNIT_ENUM_TYPE_A"
+                    ]
+                  },
+                  "chargingSchedulePeriod": {
+                    "type": "array",
+                    "description": "Required. Charging schedule period structure defines a time period in a charging schedule. It is used in: CompositeScheduleType and in ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant. At most 1024 items.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "customData": {
+                          "type": "string",
+                          "description": "Optional. A CustomDataType, as JSON text."
+                        },
+                        "dischargeLimit": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Limit in _chargingRateUnit_ that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with _setpoint_, which can be positive and negative. + For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                        },
+                        "dischargeLimit_L2": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Limit in _chargingRateUnit_ on phase L2 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                        },
+                        "dischargeLimit_L3": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Limit in _chargingRateUnit_ on phase L3 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                        },
+                        "evseSleep": {
+                          "type": "boolean",
+                          "description": "Optional. (2.1) If true, the EVSE must turn off power electronics/modules associated with this transaction. Default value when absent is false."
+                        },
+                        "limit": {
+                          "type": "string",
+                          "description": "Optional. Optional only when not required by the _operationMode_, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. + Charging rate limit during the schedule period, in the applicable _chargingRateUnit_. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. When using _chargingRateUnit_ = `W`, this field represents the sum of the power of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                        },
+                        "limit_L2": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable _chargingRateUnit_. The decimal text, for example \"16.5\"."
+                        },
+                        "limit_L3": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable _chargingRateUnit_. The decimal text, for example \"16.5\"."
+                        },
+                        "numberPhases": {
+                          "type": "integer",
+                          "description": "Optional. The number of phases that can be used for charging. + For a DC EVSE this field should be omitted. + For an AC EVSE a default value of _numberPhases_ = 3 will be assumed if the field is absent."
+                        },
+                        "operationMode": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Charging operation mode to use during this time interval. When absent defaults to `ChargingOnly`.",
+                          "enum": [
+                            "OPERATION_MODE_ENUM_TYPE_IDLE",
+                            "OPERATION_MODE_ENUM_TYPE_CHARGING_ONLY",
+                            "OPERATION_MODE_ENUM_TYPE_CENTRAL_SETPOINT",
+                            "OPERATION_MODE_ENUM_TYPE_EXTERNAL_SETPOINT",
+                            "OPERATION_MODE_ENUM_TYPE_EXTERNAL_LIMITS",
+                            "OPERATION_MODE_ENUM_TYPE_CENTRAL_FREQUENCY",
+                            "OPERATION_MODE_ENUM_TYPE_LOCAL_FREQUENCY",
+                            "OPERATION_MODE_ENUM_TYPE_LOCAL_LOAD_BALANCING"
+                          ]
+                        },
+                        "phaseToUse": {
+                          "type": "integer",
+                          "description": "Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable of switching the phase connected to the EV, i.e. ACPhaseSwitchingSupported is defined and true. It’s not allowed unless both conditions above are true. If both conditions are true, and phaseToUse is omitted, the Charging Station / EVSE will make the selection on its own."
+                        },
+                        "preconditioningRequest": {
+                          "type": "boolean",
+                          "description": "Optional. (2.1) If true, the EV should attempt to keep the BMS preconditioned for this time interval."
+                        },
+                        "setpoint": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow as close as possible. Use negative values for discharging. + When a limit and/or _dischargeLimit_ are given the overshoot when following _setpoint_ must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                        },
+                        "setpointReactive": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in _chargingRateUnit_ that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. + This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                        },
+                        "setpointReactive_L2": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in _chargingRateUnit_ that the EV should follow on phase L2 as closely as possible. The decimal text, for example \"16.5\"."
+                        },
+                        "setpointReactive_L3": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in _chargingRateUnit_ that the EV should follow on phase L3 as closely as possible. The decimal text, for example \"16.5\"."
+                        },
+                        "setpoint_L2": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow on phase L2 as close as possible. The decimal text, for example \"16.5\"."
+                        },
+                        "setpoint_L3": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow on phase L3 as close as possible. The decimal text, for example \"16.5\"."
+                        },
+                        "startPeriod": {
+                          "type": "integer",
+                          "description": "Required. Start of the period, in seconds from the start of schedule. The value of StartPeriod also defines the stop time of the previous period."
+                        },
+                        "v2xBaseline": {
+                          "type": "string",
+                          "description": "Optional. (2.1) Power value that, when present, is used as a baseline on top of which values from _v2xFreqWattCurve_ and _v2xSignalWattCurve_ are added. The decimal text, for example \"16.5\"."
+                        },
+                        "v2xFreqWattCurve": {
+                          "type": "array",
+                          "description": "Optional. (2.1) A point of a frequency-watt curve. At most 20 items.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "customData": {
+                                "type": "string",
+                                "description": "Optional. A CustomDataType, as JSON text."
+                              },
+                              "frequency": {
+                                "type": "string",
+                                "description": "Required. Net frequency in Hz. The decimal text, for example \"16.5\"."
+                              },
+                              "power": {
+                                "type": "string",
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                              }
+                            },
+                            "required": [
+                              "frequency",
+                              "power"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "v2xSignalWattCurve": {
+                          "type": "array",
+                          "description": "Optional. (2.1) A point of a signal-watt curve. At most 20 items.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "customData": {
+                                "type": "string",
+                                "description": "Optional. A CustomDataType, as JSON text."
+                              },
+                              "power": {
+                                "type": "string",
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                              },
+                              "signal": {
+                                "type": "integer",
+                                "description": "Required. Signal value from an AFRRSignalRequest."
+                              }
+                            },
+                            "required": [
+                              "signal",
+                              "power"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "startPeriod"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "digestValue": {
+                    "type": "string",
+                    "description": "Optional. (2.1) Base64 encoded hash (SHA256 for ISO 15118-2, SHA512 for ISO 15118-20) of the EXI price schedule element. Used in signature. At most 88 characters."
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "description": "Optional. Duration of the charging schedule in seconds. If the duration is left empty, the last period will continue indefinitely or until end of the transaction in case startSchedule is absent."
+                  },
+                  "id": {
+                    "type": "integer",
+                    "description": "Required."
+                  },
+                  "limitAtSoC": {
+                    "type": "object",
+                    "description": "Optional.",
+                    "properties": {
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "limit": {
+                        "type": "string",
+                        "description": "Required. Charging rate limit beyond the SoC value. The unit is defined by _chargingSchedule.chargingRateUnit_. The decimal text, for example \"16.5\"."
+                      },
+                      "soc": {
+                        "type": "integer",
+                        "description": "Required. The SoC value beyond which the charging rate limit should be applied."
+                      }
+                    },
+                    "required": [
+                      "soc",
+                      "limit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minChargingRate": {
+                    "type": "string",
+                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates. The decimal text, for example \"16.5\"."
+                  },
+                  "powerTolerance": {
+                    "type": "string",
+                    "description": "Optional. (2.1) Power tolerance when following EVPowerProfile. The decimal text, for example \"16.5\"."
+                  },
+                  "priceLevelSchedule": {
+                    "type": "object",
+                    "description": "Optional. The PriceLevelScheduleType is modeled after the same type that is defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for ISO 15118-20) does not change the digest and therefore does not invalidate the signature.",
+                    "properties": {
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "numberOfPriceLevels": {
+                        "type": "integer",
+                        "description": "Required. Defines the overall number of distinct price level elements used across all PriceLevelSchedules."
+                      },
+                      "priceLevelScheduleEntries": {
+                        "type": "array",
+                        "description": "Required. Part of ISO 15118-20 price schedule. At most 100 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "duration": {
+                              "type": "integer",
+                              "description": "Required. The amount of seconds that define the duration of this given PriceLevelScheduleEntry."
+                            },
+                            "priceLevel": {
+                              "type": "integer",
+                              "description": "Required. Defines the price level of this PriceLevelScheduleEntry (referring to NumberOfPriceLevels). Small values for the PriceLevel represent a cheaper PriceLevelScheduleEntry. Large values for the PriceLevel represent a more expensive PriceLevelScheduleEntry."
+                            }
+                          },
+                          "required": [
+                            "duration",
+                            "priceLevel"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "priceScheduleDescription": {
+                        "type": "string",
+                        "description": "Optional. Description of the price schedule. At most 32 characters."
+                      },
+                      "priceScheduleId": {
+                        "type": "integer",
+                        "description": "Required. Unique ID of this price schedule."
+                      },
+                      "timeAnchor": {
+                        "type": "string",
+                        "description": "Required. Starting point of this price schedule.",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "priceLevelScheduleEntries",
+                      "timeAnchor",
+                      "priceScheduleId",
+                      "numberOfPriceLevels"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "randomizedDelay": {
+                    "type": "integer",
+                    "description": "Optional. (2.1) Defaults to 0. When _randomizedDelay_ not equals zero, then the start of each ChargingSchedulePeriodType is delayed by a randomly chosen number of seconds between 0 and _randomizedDelay_. Only allowed for TxProfile and TxDefaultProfile."
+                  },
+                  "salesTariff": {
+                    "type": "object",
+                    "description": "Optional. A SalesTariff provided by a Mobility Operator (EMSP) . NOTE: This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.",
+                    "properties": {
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. SalesTariff identifier used to identify one sales tariff. An SAID remains a unique identifier for one schedule throughout a charging session."
+                      },
+                      "numEPriceLevels": {
+                        "type": "integer",
+                        "description": "Optional. Defines the overall number of distinct price levels used across all provided SalesTariff elements."
+                      },
+                      "salesTariffDescription": {
+                        "type": "string",
+                        "description": "Optional. A human readable title/short description of the sales tariff e.g. for HMI display purposes. At most 32 characters."
+                      },
+                      "salesTariffEntry": {
+                        "type": "array",
+                        "description": "Required. At most 1024 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "consumptionCost": {
+                              "type": "array",
+                              "description": "Optional. At most 3 items.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "cost": {
+                                    "type": "array",
+                                    "description": "Required. At most 3 items.",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "amount": {
+                                          "type": "integer",
+                                          "description": "Required. The estimated or actual cost per kWh."
+                                        },
+                                        "amountMultiplier": {
+                                          "type": "integer",
+                                          "description": "Optional. Values: -3..3, The amountMultiplier defines the exponent to base 10 (dec). The final value is determined by: amount * 10 ^ amountMultiplier."
+                                        },
+                                        "costKind": {
+                                          "type": "string",
+                                          "description": "Required. The kind of cost referred to in the message element amount.",
+                                          "enum": [
+                                            "COST_KIND_ENUM_TYPE_CARBON_DIOXIDE_EMISSION",
+                                            "COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE",
+                                            "COST_KIND_ENUM_TYPE_RENEWABLE_GENERATION_PERCENTAGE"
+                                          ]
+                                        },
+                                        "customData": {
+                                          "type": "string",
+                                          "description": "Optional. A CustomDataType, as JSON text."
+                                        }
+                                      },
+                                      "required": [
+                                        "costKind",
+                                        "amount"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "customData": {
+                                    "type": "string",
+                                    "description": "Optional. A CustomDataType, as JSON text."
+                                  },
+                                  "startValue": {
+                                    "type": "string",
+                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval. The decimal text, for example \"16.5\"."
+                                  }
+                                },
+                                "required": [
+                                  "startValue",
+                                  "cost"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "ePriceLevel": {
+                              "type": "integer",
+                              "description": "Optional. Defines the price level of this SalesTariffEntry (referring to NumEPriceLevels). Small values for the EPriceLevel represent a cheaper TariffEntry. Large values for the EPriceLevel represent a more expensive TariffEntry."
+                            },
+                            "relativeTimeInterval": {
+                              "type": "object",
+                              "description": "Required.",
+                              "properties": {
+                                "customData": {
+                                  "type": "string",
+                                  "description": "Optional. A CustomDataType, as JSON text."
+                                },
+                                "duration": {
+                                  "type": "integer",
+                                  "description": "Optional. Duration of the interval, in seconds."
+                                },
+                                "start": {
+                                  "type": "integer",
+                                  "description": "Required. Start of the interval, in seconds from NOW."
+                                }
+                              },
+                              "required": [
+                                "start"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "relativeTimeInterval"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "salesTariffEntry"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "signatureId": {
+                    "type": "integer",
+                    "description": "Optional. (2.1) Id of this element for referencing in a signature."
+                  },
+                  "startSchedule": {
+                    "type": "string",
+                    "description": "Optional. Starting point of an absolute schedule or recurring schedule.",
+                    "format": "date-time"
+                  },
+                  "useLocalTime": {
+                    "type": "boolean",
+                    "description": "Optional. (2.1) Defaults to false. When true, disregard time zone offset in dateTime fields of _ChargingScheduleType_ and use unqualified local time at Charging Station instead. This allows the same `Absolute` or `Recurring` charging profile to be used in both summer and winter time."
+                  }
+                },
+                "required": [
+                  "id",
+                  "chargingRateUnit",
+                  "chargingSchedulePeriod"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "dynUpdateInterval": {
+              "type": "integer",
+              "description": "Optional. (2.1) Interval in seconds after receipt of last update, when to request a profile update by sending a PullDynamicScheduleUpdateRequest message. A value of 0 or no value means that no update interval applies. + Only relevant in a dynamic charging profile."
+            },
+            "dynUpdateTime": {
+              "type": "string",
+              "description": "Optional. (2.1) Time at which limits or setpoints in this charging profile were last updated by a PullDynamicScheduleUpdateRequest or UpdateDynamicScheduleRequest or by an external actor. + Only relevant in a dynamic charging profile.",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "integer",
+              "description": "Required. Id of ChargingProfile. Unique within charging station. Id can have a negative value. This is useful to distinguish charging profiles from an external actor (external constraints) from charging profiles received from CSMS."
+            },
+            "invalidAfterOfflineDuration": {
+              "type": "boolean",
+              "description": "Optional. (2.1) When set to true this charging profile will not be valid anymore after being offline for more than _maxOfflineDuration_. + When absent defaults to false."
+            },
+            "maxOfflineDuration": {
+              "type": "integer",
+              "description": "Optional. (2.1) Period in seconds that this charging profile remains valid after the Charging Station has gone offline. After this period the charging profile becomes invalid for as long as it is offline and the Charging Station reverts back to a valid profile with a lower stack level. If _invalidAfterOfflineDuration_ is true, then this charging profile will become permanently invalid. A value of 0 means that the charging profile is immediately invalid while offline. When the field is absent, then no timeout applies and the charging profile remains valid when offline."
+            },
+            "priceScheduleSignature": {
+              "type": "string",
+              "description": "Optional. (2.1) ISO 15118-20 signature for all price schedules in _chargingSchedules_. + Note: for 256-bit elliptic curves (like secp256k1) the ECDSA signature is 512 bits (64 bytes) and for 521-bit curves (like secp521r1) the signature is 1042 bits. This equals 131 bytes, which can be encoded as base64 in 176 bytes. At most 256 characters."
+            },
+            "recurrencyKind": {
+              "type": "string",
+              "description": "Optional. Indicates the start point of a recurrence.",
+              "enum": [
+                "RECURRENCY_KIND_ENUM_TYPE_DAILY",
+                "RECURRENCY_KIND_ENUM_TYPE_WEEKLY"
+              ]
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Required. Value determining level in hierarchy stack of profiles. Higher values have precedence over lower values. Lowest level is 0."
+            },
+            "transactionId": {
+              "type": "string",
+              "description": "Optional. SHALL only be included if ChargingProfilePurpose is set to TxProfile in a SetChargingProfileRequest. The transactionId is used to match the profile to a specific transaction. At most 36 characters."
+            },
+            "validFrom": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile starts to be valid. If absent, the profile is valid as soon as it is received by the Charging Station.",
+              "format": "date-time"
+            },
+            "validTo": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile stops to be valid. If absent, the profile is valid until it is replaced by another profile.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "stackLevel",
+            "chargingProfilePurpose",
+            "chargingProfileKind",
+            "chargingSchedule"
+          ],
+          "additionalProperties": false
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Optional. Number of the EVSE on which to start the transaction. EvseId SHALL be 0."
+        },
+        "groupIdToken": {
+          "type": "object",
+          "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+          "properties": {
+            "additionalInfo": {
+              "type": "array",
+              "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "additionalIdToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "additionalIdToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "idToken": {
+              "type": "string",
+              "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+            },
+            "type": {
+              "type": "string",
+              "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+            }
+          },
+          "required": [
+            "idToken",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "idToken": {
+          "type": "object",
+          "description": "Required. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+          "properties": {
+            "additionalInfo": {
+              "type": "array",
+              "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "additionalIdToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "additionalIdToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "idToken": {
+              "type": "string",
+              "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+            },
+            "type": {
+              "type": "string",
+              "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+            }
+          },
+          "required": [
+            "idToken",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "remoteStartId": {
+          "type": "integer",
+          "description": "Required. Id given by the server to this start request. The Charging Station will return this in the transactioneventrequest, TransactionEventRequest, letting the server know which transaction was started for this request. Use to start a transaction."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "idToken",
+        "remoteStartId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/RequestStartTransaction"
+  },
+  {
+    "name": "ocpp21_RequestStopTransaction",
+    "description": "RequestStopTransaction sends RequestStopTransactionRequest to the Charging Station (Messages, section 1.67).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Required. The identifier of the transaction which the Charging Station is requested to stop. At most 36 characters."
+        }
+      },
+      "required": [
+        "stationId",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/RequestStopTransaction"
+  },
+  {
+    "name": "ocpp21_ReserveNow",
+    "description": "ReserveNow sends ReserveNowRequest to the Charging Station (Messages, section 1.69).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorType": {
+          "type": "string",
+          "description": "Optional. This field specifies the connector type. Values defined in Appendix as ConnectorEnumStringType. At most 20 characters."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Optional. This contains ID of the evse to be reserved."
+        },
+        "expiryDateTime": {
+          "type": "string",
+          "description": "Required. Date and time at which the reservation expires.",
+          "format": "date-time"
+        },
+        "groupIdToken": {
+          "type": "object",
+          "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+          "properties": {
+            "additionalInfo": {
+              "type": "array",
+              "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "additionalIdToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "additionalIdToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "idToken": {
+              "type": "string",
+              "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+            },
+            "type": {
+              "type": "string",
+              "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+            }
+          },
+          "required": [
+            "idToken",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "id": {
+          "type": "integer",
+          "description": "Required. Id of reservation."
+        },
+        "idToken": {
+          "type": "object",
+          "description": "Required. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+          "properties": {
+            "additionalInfo": {
+              "type": "array",
+              "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "additionalIdToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "additionalIdToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "idToken": {
+              "type": "string",
+              "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+            },
+            "type": {
+              "type": "string",
+              "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+            }
+          },
+          "required": [
+            "idToken",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "id",
+        "expiryDateTime",
+        "idToken"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/ReserveNow"
+  },
+  {
+    "name": "ocpp21_Reset",
+    "description": "Reset sends ResetRequest to the Charging Station (Messages, section 1.70).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Optional. This contains the ID of a specific EVSE that needs to be reset, instead of the entire Charging Station."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Required. This contains the type of reset that the Charging Station or EVSE should perform.",
+          "enum": [
+            "RESET_ENUM_TYPE_IMMEDIATE",
+            "RESET_ENUM_TYPE_ON_IDLE",
+            "RESET_ENUM_TYPE_IMMEDIATE_AND_RESUME"
+          ]
+        }
+      },
+      "required": [
+        "stationId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/Reset"
+  },
+  {
+    "name": "ocpp21_SendLocalList",
+    "description": "SendLocalList sends SendLocalListRequest to the Charging Station (Messages, section 1.72).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "localAuthorizationList": {
+          "type": "array",
+          "description": "Optional. Contains the identifier to use for authorization.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "idToken": {
+                "type": "object",
+                "description": "Required. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+                "properties": {
+                  "additionalInfo": {
+                    "type": "array",
+                    "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "additionalIdToken": {
+                          "type": "string",
+                          "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                        },
+                        "customData": {
+                          "type": "string",
+                          "description": "Optional. A CustomDataType, as JSON text."
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                        }
+                      },
+                      "required": [
+                        "additionalIdToken",
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "idToken": {
+                    "type": "string",
+                    "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+                  }
+                },
+                "required": [
+                  "idToken",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "idTokenInfo": {
+                "type": "object",
+                "description": "Optional. Contains status information about an identifier. It is advised to not stop charging for a token that expires during charging, as ExpiryDate is only used for caching purposes. If ExpiryDate is not given, the status has no end date.",
+                "properties": {
+                  "cacheExpiryDateTime": {
+                    "type": "string",
+                    "description": "Optional. Date and Time after which the token must be considered invalid.",
+                    "format": "date-time"
+                  },
+                  "chargingPriority": {
+                    "type": "integer",
+                    "description": "Optional. Priority from a business point of view. Default priority is 0, The range is from -9 to 9. Higher values indicate a higher priority. The chargingPriority in TransactionEventResponse overrules this one."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evseId": {
+                    "type": "array",
+                    "description": "Optional. Only used when the IdToken is only valid for one or more specific EVSEs, not for the entire Charging Station.",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "groupIdToken": {
+                    "type": "object",
+                    "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+                    "properties": {
+                      "additionalInfo": {
+                        "type": "array",
+                        "description": "Optional. Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "additionalIdToken": {
+                              "type": "string",
+                              "description": "Required. (2.1) This field specifies the additional IdToken. At most 255 characters."
+                            },
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "Required. _additionalInfo_ can be used to send extra information to CSMS in addition to the regular authorization with _IdToken_. _AdditionalInfo_ contains one or more custom _types_, which need to be agreed upon by all parties involved. When the _type_ is not supported, the CSMS/Charging Station MAY ignore the _additionalInfo_. At most 50 characters."
+                            }
+                          },
+                          "required": [
+                            "additionalIdToken",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "idToken": {
+                        "type": "string",
+                        "description": "Required. (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID. At most 255 characters."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Required. (2.1) Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType. At most 20 characters."
+                      }
+                    },
+                    "required": [
+                      "idToken",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "language1": {
+                    "type": "string",
+                    "description": "Optional. Preferred user interface language of identifier user. Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8 characters."
+                  },
+                  "language2": {
+                    "type": "string",
+                    "description": "Optional. Second preferred user interface language of identifier user. Don’t use when language1 is omitted, has to be different from language1. Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8 characters."
+                  },
+                  "personalMessage": {
+                    "type": "object",
+                    "description": "Optional. Contains message details, for a message to be displayed on a Charging Station.",
+                    "properties": {
+                      "content": {
+                        "type": "string",
+                        "description": "Required. (2.1) Required. Message contents. + Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "format": {
+                        "type": "string",
+                        "description": "Required. Format of the message.",
+                        "enum": [
+                          "MESSAGE_FORMAT_ENUM_TYPE_ASCII",
+                          "MESSAGE_FORMAT_ENUM_TYPE_HTML",
+                          "MESSAGE_FORMAT_ENUM_TYPE_URI",
+                          "MESSAGE_FORMAT_ENUM_TYPE_UTF8",
+                          "MESSAGE_FORMAT_ENUM_TYPE_QRCODE"
+                        ]
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "Optional. Message language identifier. Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8 characters."
+                      }
+                    },
+                    "required": [
+                      "format",
+                      "content"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Required. Current status of the ID Token.",
+                    "enum": [
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_INVALID",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_NO_CREDIT",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_NOT_ALLOWED_TYPE_EVSE",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_LOCATION",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_TIME",
+                      "AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "idToken"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "updateType": {
+          "type": "string",
+          "description": "Required. This contains the type of update (full or differential) of this request.",
+          "enum": [
+            "UPDATE_ENUM_TYPE_DIFFERENTIAL",
+            "UPDATE_ENUM_TYPE_FULL"
+          ]
+        },
+        "versionNumber": {
+          "type": "integer",
+          "description": "Required. In case of a full update this is the version number of the full list. In case of a differential update it is the version number of the list after the update has been applied."
+        }
+      },
+      "required": [
+        "stationId",
+        "versionNumber",
+        "updateType"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SendLocalList"
+  },
+  {
+    "name": "ocpp21_SetDisplayMessage",
+    "description": "SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station (Messages, section 1.76).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "message": {
+          "type": "object",
+          "description": "Required. Contains message details, for a message to be displayed on a Charging Station.",
+          "properties": {
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "display": {
+              "type": "object",
+              "description": "Optional. A physical or logical component.",
+              "properties": {
+                "customData": {
+                  "type": "string",
+                  "description": "Optional. A CustomDataType, as JSON text."
+                },
+                "evse": {
+                  "type": "object",
+                  "description": "Optional. Electric Vehicle Supply Equipment.",
+                  "properties": {
+                    "connectorId": {
+                      "type": "integer",
+                      "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                    },
+                    "customData": {
+                      "type": "string",
+                      "description": "Optional. A CustomDataType, as JSON text."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "instance": {
+                  "type": "string",
+                  "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "endDateTime": {
+              "type": "string",
+              "description": "Optional. Until what date-time should this message be shown, after this date/time this message SHALL be removed.",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "integer",
+              "description": "Required. Unique id within an exchange context. It is defined within the OCPP context as a positive Integer value (greater or equal to zero)."
+            },
+            "message": {
+              "type": "object",
+              "description": "Required. Contains message details, for a message to be displayed on a Charging Station.",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "description": "Required. (2.1) Required. Message contents. + Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                },
+                "customData": {
+                  "type": "string",
+                  "description": "Optional. A CustomDataType, as JSON text."
+                },
+                "format": {
+                  "type": "string",
+                  "description": "Required. Format of the message.",
+                  "enum": [
+                    "MESSAGE_FORMAT_ENUM_TYPE_ASCII",
+                    "MESSAGE_FORMAT_ENUM_TYPE_HTML",
+                    "MESSAGE_FORMAT_ENUM_TYPE_URI",
+                    "MESSAGE_FORMAT_ENUM_TYPE_UTF8",
+                    "MESSAGE_FORMAT_ENUM_TYPE_QRCODE"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "description": "Optional. Message language identifier. Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8 characters."
+                }
+              },
+              "required": [
+                "format",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "messageExtra": {
+              "type": "array",
+              "description": "Optional. Contains message details, for a message to be displayed on a Charging Station. At most 4 items.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Required. (2.1) Required. Message contents. + Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "Required. Format of the message.",
+                    "enum": [
+                      "MESSAGE_FORMAT_ENUM_TYPE_ASCII",
+                      "MESSAGE_FORMAT_ENUM_TYPE_HTML",
+                      "MESSAGE_FORMAT_ENUM_TYPE_URI",
+                      "MESSAGE_FORMAT_ENUM_TYPE_UTF8",
+                      "MESSAGE_FORMAT_ENUM_TYPE_QRCODE"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Optional. Message language identifier. Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8 characters."
+                  }
+                },
+                "required": [
+                  "format",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "priority": {
+              "type": "string",
+              "description": "Required. With what priority should this message be shown.",
+              "enum": [
+                "MESSAGE_PRIORITY_ENUM_TYPE_ALWAYS_FRONT",
+                "MESSAGE_PRIORITY_ENUM_TYPE_IN_FRONT",
+                "MESSAGE_PRIORITY_ENUM_TYPE_NORMAL_CYCLE"
+              ]
+            },
+            "startDateTime": {
+              "type": "string",
+              "description": "Optional. From what date-time should this message be shown. If omitted: directly.",
+              "format": "date-time"
+            },
+            "state": {
+              "type": "string",
+              "description": "Optional. During what state should this message be shown. When omitted this message should be shown in any state of the Charging Station.",
+              "enum": [
+                "MESSAGE_STATE_ENUM_TYPE_CHARGING",
+                "MESSAGE_STATE_ENUM_TYPE_FAULTED",
+                "MESSAGE_STATE_ENUM_TYPE_IDLE",
+                "MESSAGE_STATE_ENUM_TYPE_UNAVAILABLE",
+                "MESSAGE_STATE_ENUM_TYPE_SUSPENDED",
+                "MESSAGE_STATE_ENUM_TYPE_DISCHARGING"
+              ]
+            },
+            "transactionId": {
+              "type": "string",
+              "description": "Optional. During which transaction shall this message be shown. Message SHALL be removed by the Charging Station after transaction has ended. At most 36 characters."
+            }
+          },
+          "required": [
+            "id",
+            "priority",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetDisplayMessage"
+  },
+  {
+    "name": "ocpp21_SetMonitoringBase",
+    "description": "SetMonitoringBase sends SetMonitoringBaseRequest to the Charging Station (Messages, section 1.77).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "monitoringBase": {
+          "type": "string",
+          "description": "Required. Specify which monitoring base will be set.",
+          "enum": [
+            "MONITORING_BASE_ENUM_TYPE_ALL",
+            "MONITORING_BASE_ENUM_TYPE_FACTORY_DEFAULT",
+            "MONITORING_BASE_ENUM_TYPE_HARD_WIRED_ONLY"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "monitoringBase"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringBase"
+  },
+  {
+    "name": "ocpp21_SetMonitoringLevel",
+    "description": "SetMonitoringLevel sends SetMonitoringLevelRequest to the Charging Station (Messages, section 1.78).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "severity": {
+          "type": "integer",
+          "description": "Required. The Charging Station SHALL only report events with a severity number lower than or equal to this severity. The severity range is 0-9, with 0 as the highest and 9 as the lowest severity level. The severity levels have the following meaning: + *0-Danger* + Indicates lives are potentially in danger. Urgent attention is needed and action should be taken immediately. + *1-Hardware Failure* + Indicates that the Charging Station is unable to continue regular operations due to Hardware issues. Action is required. + *2-System Failure* + Indicates that the Charging Station is unable to continue regular operations due to software or minor hardware issues. Action is required. + *3-Critical* + Indicates a critical error. Action is required. + *4-Error* + Indicates a non-urgent error. Action is required. + *5-Alert* + Indicates an alert event. Default severity for any type of monitoring event. + *6-Warning* + Indicates a warning event. Action may be required. + *7-Notice* + Indicates an unusual event. No immediate action is required. + *8-Informational* + Indicates a regular operational event. May be used for reporting, measuring throughput, etc. No action is required. + *9-Debug* + Indicates information useful to developers for debugging, not useful during operations."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetMonitoringLevel"
+  },
+  {
+    "name": "ocpp21_SetNetworkProfile",
+    "description": "SetNetworkProfile sends SetNetworkProfileRequest to the Charging Station (Messages, section 1.79).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "configurationSlot": {
+          "type": "integer",
+          "description": "Required. Slot in which the configuration should be stored."
+        },
+        "connectionData": {
+          "type": "object",
+          "description": "Required. The NetworkConnectionProfile defines the functional and technical parameters of a communication link.",
+          "properties": {
+            "apn": {
+              "type": "object",
+              "description": "Optional. Collection of configuration data needed to make a data-connection over a cellular network. NOTE: When asking a GSM modem to dial in, it is possible to specify which mobile operator should be used. This can be done with the mobile country code (MCC) in combination with a mobile network code (MNC). Example: If your preferred network is Vodafone Netherlands, the MCC=204 and the MNC=04 which means the key PreferredNetwork = 20404 Some modems allows to specify a preferred network, which means, if this network is not available, a different network is used. If you specify UseOnlyPreferredNetwork and this network is not available, the modem will not dial in.",
+              "properties": {
+                "apn": {
+                  "type": "string",
+                  "description": "Required. The Access Point Name as an URL. At most 2000 characters."
+                },
+                "apnAuthentication": {
+                  "type": "string",
+                  "description": "Required. Authentication method.",
+                  "enum": [
+                    "APN_AUTHENTICATION_ENUM_TYPE_PAP",
+                    "APN_AUTHENTICATION_ENUM_TYPE_CHAP",
+                    "APN_AUTHENTICATION_ENUM_TYPE_NONE",
+                    "APN_AUTHENTICATION_ENUM_TYPE_AUTO"
+                  ]
+                },
+                "apnPassword": {
+                  "type": "string",
+                  "description": "Optional. (2.1) APN Password. At most 64 characters."
+                },
+                "apnUserName": {
+                  "type": "string",
+                  "description": "Optional. APN username. At most 50 characters."
+                },
+                "customData": {
+                  "type": "string",
+                  "description": "Optional. A CustomDataType, as JSON text."
+                },
+                "preferredNetwork": {
+                  "type": "string",
+                  "description": "Optional. Preferred network, written as MCC and MNC concatenated. See note. At most 6 characters."
+                },
+                "simPin": {
+                  "type": "integer",
+                  "description": "Optional. SIM card pin code."
+                },
+                "useOnlyPreferredNetwork": {
+                  "type": "boolean",
+                  "description": "Optional. Default: false. Use only the preferred Network, do not dial in when not available. See Note."
+                }
+              },
+              "required": [
+                "apn",
+                "apnAuthentication"
+              ],
+              "additionalProperties": false
+            },
+            "basicAuthPassword": {
+              "type": "string",
+              "description": "Optional. (2.1) BasicAuthPassword to use for security profile 1 or 2. At most 64 characters."
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "identity": {
+              "type": "string",
+              "description": "Optional. (2.1) Charging Station identity to be used as the basic authentication username. At most 48 characters."
+            },
+            "messageTimeout": {
+              "type": "integer",
+              "description": "Required. Duration in seconds before a message send by the Charging Station via this network connection times-out. The best setting depends on the underlying network and response times of the CSMS. If you are looking for a some guideline: use 30 seconds as a starting point."
+            },
+            "ocppCsmsUrl": {
+              "type": "string",
+              "description": "Required. URL of the CSMS(s) that this Charging Station communicates with, without the Charging Station identity part. + The SecurityCtrlr.Identity field is appended to _ocppCsmsUrl_ to provide the full websocket URL. At most 2000 characters."
+            },
+            "ocppInterface": {
+              "type": "string",
+              "description": "Required. Applicable Network Interface. Charging Station is allowed to use a different network interface to connect if the given one does not work.",
+              "enum": [
+                "OCPP_INTERFACE_ENUM_TYPE_WIRED0",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRED1",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRED2",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRED3",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRELESS0",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRELESS1",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRELESS2",
+                "OCPP_INTERFACE_ENUM_TYPE_WIRELESS3",
+                "OCPP_INTERFACE_ENUM_TYPE_ANY"
+              ]
+            },
+            "ocppTransport": {
+              "type": "string",
+              "description": "Required. Defines the transport protocol (e.g. SOAP or JSON). Note: SOAP is not supported in OCPP 2.x, but is supported by earlier versions of OCPP.",
+              "enum": [
+                "OCPP_TRANSPORT_ENUM_TYPE_SOAP",
+                "OCPP_TRANSPORT_ENUM_TYPE_JSON"
+              ]
+            },
+            "ocppVersion": {
+              "type": "string",
+              "description": "Optional. (2.1) This field is ignored, since the OCPP version to use is determined during the websocket handshake. The field is only kept for backwards compatibility with the OCPP 2.0.1 JSON schema.",
+              "enum": [
+                "OCPP_VERSION_ENUM_TYPE_OCPP12",
+                "OCPP_VERSION_ENUM_TYPE_OCPP15",
+                "OCPP_VERSION_ENUM_TYPE_OCPP16",
+                "OCPP_VERSION_ENUM_TYPE_OCPP20",
+                "OCPP_VERSION_ENUM_TYPE_OCPP201",
+                "OCPP_VERSION_ENUM_TYPE_OCPP21"
+              ]
+            },
+            "securityProfile": {
+              "type": "integer",
+              "description": "Required. This field specifies the security profile used when connecting to the CSMS with this NetworkConnectionProfile."
+            },
+            "vpn": {
+              "type": "object",
+              "description": "Optional. VPN Configuration settings.",
+              "properties": {
+                "customData": {
+                  "type": "string",
+                  "description": "Optional. A CustomDataType, as JSON text."
+                },
+                "group": {
+                  "type": "string",
+                  "description": "Optional. VPN group. At most 50 characters."
+                },
+                "key": {
+                  "type": "string",
+                  "description": "Required. VPN shared secret. At most 255 characters."
+                },
+                "password": {
+                  "type": "string",
+                  "description": "Required. (2.1) VPN Password. At most 64 characters."
+                },
+                "server": {
+                  "type": "string",
+                  "description": "Required. VPN Server Address. At most 2000 characters."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Required. Type of VPN.",
+                  "enum": [
+                    "VPN_ENUM_TYPE_IK_EV2",
+                    "VPN_ENUM_TYPE_IP_SEC",
+                    "VPN_ENUM_TYPE_L2_TP",
+                    "VPN_ENUM_TYPE_PPTP"
+                  ]
+                },
+                "user": {
+                  "type": "string",
+                  "description": "Required. VPN User. At most 50 characters."
+                }
+              },
+              "required": [
+                "server",
+                "user",
+                "password",
+                "key",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ocppInterface",
+            "ocppTransport",
+            "messageTimeout",
+            "ocppCsmsUrl",
+            "securityProfile"
+          ],
+          "additionalProperties": false
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "configurationSlot",
+        "connectionData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetNetworkProfile"
+  },
+  {
+    "name": "ocpp21_SetVariableMonitoring",
+    "description": "SetVariableMonitoring sends SetVariableMonitoringRequest to the Charging Station (Messages, section 1.80).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "setMonitoringData": {
+          "type": "array",
+          "description": "Required. Class to hold parameters of SetVariableMonitoring request.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "type": "object",
+                "description": "Required. A physical or logical component.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evse": {
+                    "type": "object",
+                    "description": "Optional. Electric Vehicle Supply Equipment.",
+                    "properties": {
+                      "connectorId": {
+                        "type": "integer",
+                        "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "id": {
+                "type": "integer",
+                "description": "Optional. An id SHALL only be given to replace an existing monitor. The Charging Station handles the generation of id's for new monitors."
+              },
+              "periodicEventStream": {
+                "type": "object",
+                "description": "Optional.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "description": "Optional. Time in seconds after which stream data is sent."
+                  },
+                  "values": {
+                    "type": "integer",
+                    "description": "Optional. Number of items to be sent together in stream."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "severity": {
+                "type": "integer",
+                "description": "Required. The severity that will be assigned to an event that is triggered by this monitor. The severity range is 0-9, with 0 as the highest and 9 as the lowest severity level. The severity levels have the following meaning: + *0-Danger* + Indicates lives are potentially in danger. Urgent attention is needed and action should be taken immediately. + *1-Hardware Failure* + Indicates that the Charging Station is unable to continue regular operations due to Hardware issues. Action is required. + *2-System Failure* + Indicates that the Charging Station is unable to continue regular operations due to software or minor hardware issues. Action is required. + *3-Critical* + Indicates a critical error. Action is required. + *4-Error* + Indicates a non-urgent error. Action is required. + *5-Alert* + Indicates an alert event. Default severity for any type of monitoring event. + *6-Warning* + Indicates a warning event. Action may be required. + *7-Notice* + Indicates an unusual event. No immediate action is required. + *8-Informational* + Indicates a regular operational event. May be used for reporting, measuring throughput, etc. No action is required. + *9-Debug* + Indicates information useful to developers for debugging, not useful during operations."
+              },
+              "transaction": {
+                "type": "boolean",
+                "description": "Optional. Monitor only active when a transaction is ongoing on a component relevant to this transaction. Default = false."
+              },
+              "type": {
+                "type": "string",
+                "description": "Required. The type of this monitor, e.g. a threshold, delta or periodic monitor.",
+                "enum": [
+                  "MONITOR_ENUM_TYPE_UPPER_THRESHOLD",
+                  "MONITOR_ENUM_TYPE_LOWER_THRESHOLD",
+                  "MONITOR_ENUM_TYPE_DELTA",
+                  "MONITOR_ENUM_TYPE_PERIODIC",
+                  "MONITOR_ENUM_TYPE_PERIODIC_CLOCK_ALIGNED",
+                  "MONITOR_ENUM_TYPE_TARGET_DELTA",
+                  "MONITOR_ENUM_TYPE_TARGET_DELTA_RELATIVE"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "description": "Required. Value for threshold or delta monitoring. For Periodic or PeriodicClockAligned this is the interval in seconds. The decimal text, for example \"16.5\"."
+              },
+              "variable": {
+                "type": "object",
+                "description": "Required. Reference key to a component-variable.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the variable exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the variable. Name should be taken from the list of standardized variable names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "value",
+              "type",
+              "severity",
+              "component",
+              "variable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "setMonitoringData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetVariableMonitoring"
+  },
+  {
+    "name": "ocpp21_SetVariables",
+    "description": "SetVariables sends SetVariablesRequest to the Charging Station (Messages, section 1.81).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "setVariableData": {
+          "type": "array",
+          "description": "Required.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attributeType": {
+                "type": "string",
+                "description": "Optional. Attribute type for which value is requested. When absent, default Actual is assumed.",
+                "enum": [
+                  "ATTRIBUTE_ENUM_TYPE_ACTUAL",
+                  "ATTRIBUTE_ENUM_TYPE_TARGET",
+                  "ATTRIBUTE_ENUM_TYPE_MIN_SET",
+                  "ATTRIBUTE_ENUM_TYPE_MAX_SET"
+                ]
+              },
+              "attributeValue": {
+                "type": "string",
+                "description": "Required. Value to be assigned to attribute of variable. This value is allowed to be an empty string (\"\"). The Configuration Variable ConfigurationValueSize can be used to limit SetVariableData.attributeValue and VariableCharacteristics.valuesList. The max size of these values will always remain equal. At most 2500 characters."
+              },
+              "component": {
+                "type": "object",
+                "description": "Required. A physical or logical component.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "evse": {
+                    "type": "object",
+                    "description": "Optional. Electric Vehicle Supply Equipment.",
+                    "properties": {
+                      "connectorId": {
+                        "type": "integer",
+                        "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+                      },
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the component exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the component. Name should be taken from the list of standardized component names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "customData": {
+                "type": "string",
+                "description": "Optional. A CustomDataType, as JSON text."
+              },
+              "variable": {
+                "type": "object",
+                "description": "Required. Reference key to a component-variable.",
+                "properties": {
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "instance": {
+                    "type": "string",
+                    "description": "Optional. Name of instance in case the variable exists as multiple instances. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Required. Name of the variable. Name should be taken from the list of standardized variable names whenever possible. Case Insensitive. strongly advised to use Camel Case. At most 50 characters."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "attributeValue",
+              "component",
+              "variable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "setVariableData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/SetVariables"
+  },
+  {
+    "name": "ocpp21_TriggerMessage",
+    "description": "TriggerMessage sends TriggerMessageRequest to the Charging Station (Messages, section 1.85).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "customTrigger": {
+          "type": "string",
+          "description": "Optional. (2.1) When _requestedMessage_ = `CustomTrigger` this will trigger sending the corresponding message in field _customTrigger_, if supported by Charging Station. At most 50 characters."
+        },
+        "evse": {
+          "type": "object",
+          "description": "Optional. Electric Vehicle Supply Equipment.",
+          "properties": {
+            "connectorId": {
+              "type": "integer",
+              "description": "Optional. An id to designate a specific connector (on an EVSE) by connector index number."
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "id": {
+              "type": "integer",
+              "description": "Required. EVSE Identifier. This contains a number ( 0) designating an EVSE of the Charging Station."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "requestedMessage": {
+          "type": "string",
+          "description": "Required. Type of message to be triggered.",
+          "enum": [
+            "MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT",
+            "MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES",
+            "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGING_STATION_CERTIFICATE",
+            "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G_CERTIFICATE",
+            "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G20_CERTIFICATE",
+            "MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_TRANSACTION_EVENT",
+            "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_COMBINED_CERTIFICATE",
+            "MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestedMessage"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/TriggerMessage"
+  },
+  {
+    "name": "ocpp21_UnlockConnector",
+    "description": "UnlockConnector sends UnlockConnectorRequest to the Charging Station (Messages, section 1.86).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. This contains the identifier of the connector that needs to be unlocked."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Required. This contains the identifier of the EVSE for which a connector needs to be unlocked."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "evseId",
+        "connectorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/UnlockConnector"
+  },
+  {
+    "name": "ocpp21_UpdateFirmware",
+    "description": "UpdateFirmware sends UpdateFirmwareRequest to the Charging Station (Messages, section 1.89).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "firmware": {
+          "type": "object",
+          "description": "Required. Represents a copy of the firmware that can be loaded/updated on the Charging Station.",
+          "properties": {
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "installDateTime": {
+              "type": "string",
+              "description": "Optional. Date and time at which the firmware shall be installed.",
+              "format": "date-time"
+            },
+            "location": {
+              "type": "string",
+              "description": "Required. URI defining the origin of the firmware. At most 2000 characters."
+            },
+            "retrieveDateTime": {
+              "type": "string",
+              "description": "Required. Date and time at which the firmware shall be retrieved.",
+              "format": "date-time"
+            },
+            "signature": {
+              "type": "string",
+              "description": "Optional. Base64 encoded firmware signature. At most 800 characters."
+            },
+            "signingCertificate": {
+              "type": "string",
+              "description": "Optional. Certificate with which the firmware was signed. PEM encoded X.509 certificate. At most 5500 characters."
+            }
+          },
+          "required": [
+            "location",
+            "retrieveDateTime"
+          ],
+          "additionalProperties": false
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of this request."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. This specifies how many times Charging Station must retry to download the firmware before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId",
+        "firmware"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp21.command.v1.CommandService/UpdateFirmware"
+  },
+  {
+    "name": "ocpp21_GetChargingStation",
+    "description": "GetChargingStation returns what a Charging Station reported last: its boot, the status of each connector and the meter values of each EVSE.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp21.data.v1.DataService/GetChargingStation"
+  },
+  {
+    "name": "ocpp21_GetTransaction",
+    "description": "GetTransaction returns one transaction, with all its events.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Required. The transaction id that the Charging Station gave."
+        }
+      },
+      "required": [
+        "stationId",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp21.data.v1.DataService/GetTransaction"
+  },
+  {
+    "name": "ocpp21_ListTransactions",
+    "description": "ListTransactions returns the transactions of a Charging Station with their first and last event only, in pages, the newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "description": "The largest number of transactions to return, up to 1000. 0 means 100."
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next_page_token of the page before. Empty means the first page."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp21.data.v1.DataService/ListTransactions"
+  },
+  {
+    "name": "ocpp21_ListVariables",
+    "description": "ListVariables returns the device model of a Charging Station (use case B07): the components and variables it reported, in pages.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "description": "The largest number of variables to return, up to 1000. 0 means 100."
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next_page_token of the page before. Empty means the first page."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp21.data.v1.DataService/ListVariables"
   }
 ]

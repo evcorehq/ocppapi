@@ -234,6 +234,6 @@ CI runs the same commands. Run `make check` before pushing.
   `google.golang.org/protobuf` on generated types.
 - Benchmarks and race tests: none. No hot path of section 7.3 and no shared
   state.
-- Gaps: `admin`, `ocpp16/data`, `ocpp201/...` and `ocpp21/...` have no
-  code yet; when hand-written code lands there, it is
-  held to 90%.
+- Gaps: none. `ocpp201/...` and `ocpp21/...` hold only generated code; a
+  functional test compares it with the JSON schemas of the spec. When
+  hand-written code lands there, it is held to 90%.

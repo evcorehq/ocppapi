@@ -10,6 +10,10 @@ with the section names of Conventional Changelog. The project follows
 
 ### ⚠ BREAKING CHANGES
 
+- `openapi/ocppapi.swagger.json` has new names for the schemas of OCPP 2.0.1,
+  for example `ocppapiOcpp201TypesV1IdTokenType` instead of `v1IdTokenType`,
+  because OCPP 2.1 has types with the same names. A client generated from the
+  document gets new type names. The paths and the JSON do not change.
 - `ocpp16/command.CommandServiceClient` has seventeen new methods, one for each
   new RPC. Code that implements this interface, such as a test double, must
   add them. A server that embeds `UnimplementedCommandServiceServer` does
@@ -22,6 +26,11 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- Add the APIs of OCPP 2.1 for the messages that OCPP 2.0.1 uses in Core and
+  Advanced Security: `ocpp21/command`, `ocpp21/events`, `ocpp21/data` and
+  `ocpp21/decider`, over gRPC, REST and MCP. `ocpp21/messages` and
+  `ocpp21/types` hold the messages and datatypes that they share. An
+  enumeration that OCPP 2.1 opens to other values is a string.
 - Add the APIs of OCPP 2.0.1 for the certification profiles Core and Advanced
   Security: `ocpp201/command`, `ocpp201/events`, `ocpp201/data` and
   `ocpp201/decider`, over gRPC, REST and MCP. `ocpp201/messages` and
