@@ -4,7 +4,8 @@
 // Point's answer back as typed data.
 //
 // There is one RPC per operation, named as the spec names it (decision D4,
-// ADR 0015 in evcorehq/ocpp). The Smart Charging operations come later:
+// ADR 0015 in evcorehq/ocpp). The Smart Charging operations,
+// CertificateSigned and ExtendedTriggerMessage come later:
 //
 //	CancelReservation        OCPP 1.6, section 5.1
 //	ChangeAvailability       OCPP 1.6, section 5.2
@@ -23,6 +24,14 @@
 //	UnlockConnector          OCPP 1.6, section 5.18
 //	UpdateFirmware           OCPP 1.6, section 5.19
 //
+// The operations of the OCPP 1.6 Security Whitepaper:
+//
+//	DeleteCertificate            use case M04
+//	GetInstalledCertificateIds   use case M03
+//	GetLog                       use case N01
+//	InstallCertificate           use case M05
+//	SignedUpdateFirmware         use case L01
+//
 // Each request carries the station id and the fields of the .req message.
 // Each response carries the fields of the .conf message.
 //
@@ -37,6 +46,12 @@
 //   - DeadlineExceeded: the Charge Point sent no answer in time.
 //   - Aborted: the Charge Point answered with a CALLERROR (OCPP-J 1.6,
 //     section 4.2.3). The status carries a [CallError] detail. Proposal.
+//
+// # REST
+//
+// [RegisterCommandServiceHandler] adds the REST paths to a grpc-gateway mux:
+// POST /v1/stations/{station_id}/ocpp16/ and the name of the operation, with
+// the other fields in the body.
 //
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from proto/ocppapi/ocpp16/command/v1/command.proto.

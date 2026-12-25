@@ -31,9 +31,14 @@ const (
 	// Spec values that several enumerations share.
 	accepted = "Accepted"
 	rejected = "Rejected"
+	failed   = "Failed"
+	idle     = "Idle"
 	// Names that several operations or enumerations share.
 	stationID        = "stationId"
 	location         = "location"
+	requestID        = "requestId"
+	retries          = "retries"
+	retryInterval    = "retryInterval"
 	dataTransfer     = "DataTransfer"
 	notSupported     = "NotSupported"
 	bootNotification = "BootNotification"
@@ -58,8 +63,9 @@ func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
 }
 
 // The Command API has one RPC per operation that the Central System initiates
-// (OCPP 1.6, chapter 5), named as the spec names it. The operations of the
-// Smart Charging profile are not there yet.
+// (OCPP 1.6, chapter 5, then the Security Whitepaper, chapter 5), named as the
+// spec names it. The operations of the Smart Charging profile,
+// CertificateSigned and ExtendedTriggerMessage are not there yet.
 func TestCommandService_operations(t *testing.T) {
 	t.Parallel()
 
@@ -81,6 +87,11 @@ func TestCommandService_operations(t *testing.T) {
 		"TriggerMessage",
 		"UnlockConnector",
 		"UpdateFirmware",
+		"DeleteCertificate",
+		"GetInstalledCertificateIds",
+		"GetLog",
+		"InstallCertificate",
+		"SignedUpdateFirmware",
 	}
 
 	if !slices.Equal(got, want) {
@@ -179,16 +190,58 @@ func commandFields() []specFields {
 		{
 			new(command.GetDiagnosticsRequest),
 			[]string{
-				stationID, location, "retries", "retryInterval",
+				stationID, location, retries, retryInterval,
 				"startTime", "stopTime",
 			},
 		},
 		{
 			new(command.UpdateFirmwareRequest),
 			[]string{
-				stationID, location, "retries", "retrieveDate",
-				"retryInterval",
+				stationID, location, retries, "retrieveDate",
+				retryInterval,
 			},
+		},
+	}
+}
+
+// securityFields lists messages of the Security Whitepaper (chapters 5 and 6).
+func securityFields() []specFields {
+	return []specFields{
+		{
+			new(command.GetLogRequest),
+			[]string{
+				stationID, "logType", requestID, retries, retryInterval, "log",
+			},
+		},
+		{
+			new(command.LogParametersType),
+			[]string{"remoteLocation", "oldestTimestamp", "latestTimestamp"},
+		},
+		{
+			new(command.SignedUpdateFirmwareRequest),
+			[]string{stationID, retries, retryInterval, requestID, "firmware"},
+		},
+		{
+			new(command.FirmwareType),
+			[]string{
+				location, "retrieveDateTime", "installDateTime",
+				"signingCertificate", "signature",
+			},
+		},
+		{
+			new(command.CertificateHashDataType),
+			[]string{
+				"hashAlgorithm", "issuerNameHash", "issuerKeyHash",
+				"serialNumber",
+			},
+		},
+		{
+			new(events.SecurityEventNotification),
+			[]string{"type", "timestamp", "techInfo"},
+		},
+		{
+			new(events.SignedFirmwareStatusNotification),
+			[]string{"status", requestID},
 		},
 	}
 }
@@ -232,7 +285,9 @@ func sharedFields() []specFields {
 func TestJSONNames_spec(t *testing.T) {
 	t.Parallel()
 
-	for _, test := range slices.Concat(commandFields(), sharedFields()) {
+	for _, test := range slices.Concat(
+		commandFields(), securityFields(), sharedFields(),
+	) {
 		desc := test.message.ProtoReflect().Descriptor()
 		fields := desc.Fields()
 		got := make([]string, fields.Len())
@@ -264,7 +319,8 @@ func TestEvent_bodies(t *testing.T) {
 		"Connected", "Disconnected", bootNotification,
 		"StatusNotification", "StartTransaction", "MeterValues",
 		"StopTransaction", dataTransfer, "DiagnosticsStatusNotification",
-		"FirmwareStatusNotification",
+		"FirmwareStatusNotification", "SecurityEventNotification",
+		"LogStatusNotification", "SignedFirmwareStatusNotification",
 	}
 
 	if !slices.Equal(got, want) {
@@ -426,7 +482,7 @@ func commandEnums() []specEnum {
 			"Differential", "Full",
 		}},
 		{commandEnum("UpdateStatus"), []string{ // 7.47
-			accepted, "Failed", notSupported, "VersionMismatch",
+			accepted, failed, notSupported, "VersionMismatch",
 		}},
 		{commandEnum("MessageTrigger"), []string{ // 7.32
 			bootNotification, "DiagnosticsStatusNotification",
@@ -439,16 +495,62 @@ func commandEnums() []specEnum {
 	}
 }
 
+// securityEnums lists the enumerations of the Security Whitepaper (chapter
+// 6).
+func securityEnums() []specEnum {
+	enums := events.File_ocppapi_ocpp16_events_v1_events_proto.Enums()
+
+	return []specEnum{
+		{commandEnum("CertificateStatusEnumType"), []string{ // 6.3
+			accepted, failed, rejected,
+		}},
+		{commandEnum("CertificateUseEnumType"), []string{ // 6.4
+			"CentralSystemRootCertificate", "ManufacturerRootCertificate",
+		}},
+		{commandEnum("DeleteCertificateStatusEnumType"), []string{ // 6.7
+			accepted, failed, "NotFound",
+		}},
+		{enums.ByName("FirmwareStatusEnumType"), []string{ // 6.8
+			"Downloaded", "DownloadFailed", "Downloading",
+			"DownloadScheduled", "DownloadPaused", idle,
+			"InstallationFailed", "Installing", "Installed",
+			"InstallRebooting", "InstallScheduled",
+			"InstallVerificationFailed", "InvalidSignature",
+			"SignatureVerified",
+		}},
+		{commandEnum("GetInstalledCertificateStatusEnumType"), []string{
+			accepted, "NotFound", // 6.11
+		}},
+		{commandEnum("HashAlgorithmEnumType"), []string{ // 6.12
+			"SHA256", "SHA384", "SHA512",
+		}},
+		{commandEnum("LogEnumType"), []string{ // 6.13
+			"DiagnosticsLog", "SecurityLog",
+		}},
+		{commandEnum("LogStatusEnumType"), []string{ // 6.15
+			accepted, rejected, "AcceptedCanceled",
+		}},
+		{commandEnum("UpdateFirmwareStatusEnumType"), []string{ // 6.18
+			accepted, rejected, "AcceptedCanceled", "InvalidCertificate",
+			"RevokedCertificate",
+		}},
+		{enums.ByName("UploadLogStatusEnumType"), []string{ // 6.19
+			"BadMessage", idle, "NotSupportedOperation",
+			"PermissionDenied", "Uploaded", "UploadFailure", "Uploading",
+		}},
+	}
+}
+
 // eventsEnums lists the enumerations of package events (OCPP 1.6, chapter 7).
 func eventsEnums() []specEnum {
 	enums := events.File_ocppapi_ocpp16_events_v1_events_proto.Enums()
 
 	return []specEnum{
 		{enums.ByName("DiagnosticsStatus"), []string{ // 7.24
-			"Idle", "Uploaded", "UploadFailed", "Uploading",
+			idle, "Uploaded", "UploadFailed", "Uploading",
 		}},
 		{enums.ByName("FirmwareStatus"), []string{ // 7.25
-			"Downloaded", "DownloadFailed", "Downloading", "Idle",
+			"Downloaded", "DownloadFailed", "Downloading", idle,
 			"InstallationFailed", "Installing", "Installed",
 		}},
 	}
@@ -487,7 +589,9 @@ func checkEnum(t *testing.T, entry specEnum) {
 func TestEnums_specValues(t *testing.T) {
 	t.Parallel()
 
-	enums := slices.Concat(typesEnums(), commandEnums(), eventsEnums())
+	enums := slices.Concat(
+		typesEnums(), commandEnums(), eventsEnums(), securityEnums(),
+	)
 
 	for _, entry := range enums {
 		if entry.enum == nil {

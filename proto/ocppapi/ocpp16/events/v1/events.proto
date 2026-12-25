@@ -76,6 +76,12 @@ message Event {
     DiagnosticsStatusNotification diagnostics_status_notification = 12;
     // The Charge Point sent FirmwareStatusNotification.req.
     FirmwareStatusNotification firmware_status_notification = 13;
+    // The Charge Point sent SecurityEventNotification.req.
+    SecurityEventNotification security_event_notification = 14;
+    // The Charge Point sent LogStatusNotification.req.
+    LogStatusNotification log_status_notification = 15;
+    // The Charge Point sent SignedFirmwareStatusNotification.req.
+    SignedFirmwareStatusNotification signed_firmware_status_notification = 16;
   }
 }
 
@@ -297,4 +303,112 @@ enum FirmwareStatus {
 message FirmwareStatusNotification {
   // Required. The progress status of the firmware installation.
   FirmwareStatus status = 1;
+}
+
+// SecurityEventNotification is SecurityEventNotification.req (OCPP 1.6
+// Security Whitepaper, section 5.15).
+message SecurityEventNotification {
+  // Required. Type of the security event (See list of currently known
+  // security events) (string[50]).
+  string type = 1;
+
+  // Required. Date and time at which the event occurred.
+  google.protobuf.Timestamp timestamp = 2;
+
+  // Optional. Additional information about the occurred security event
+  // (string[0..255]).
+  optional string tech_info = 3;
+}
+
+// UploadLogStatusEnumType is the status in a LogStatusNotification (OCPP 1.6
+// Security Whitepaper, section 6.19).
+enum UploadLogStatusEnumType {
+  // Not a spec value.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // A badly formatted packet or other protocol incompatibility was
+  // detected.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE = 1;
+  // The Charge Point is not uploading a log file. Idle SHALL only be used
+  // when the message was triggered by a ExtendedTriggerMessage.req.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE = 2;
+  // The server does not support the operation.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION = 3;
+  // Insufficient permissions to perform the operation.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED = 4;
+  // File has been uploaded successfully.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED = 5;
+  // Failed to upload the requested file.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE = 6;
+  // File is being uploaded.
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING = 7;
+}
+
+// LogStatusNotification is LogStatusNotification.req (OCPP 1.6 Security
+// Whitepaper, section 5.13).
+message LogStatusNotification {
+  // Required. This contains the status of the log upload.
+  UploadLogStatusEnumType status = 1;
+
+  // Optional. The request id that was provided in the GetLog.req that
+  // started this log upload.
+  optional int32 request_id = 2;
+}
+
+// FirmwareStatusEnumType is the status in a SignedFirmwareStatusNotification
+// (OCPP 1.6 Security Whitepaper, section 6.8).
+enum FirmwareStatusEnumType {
+  // Not a spec value.
+  FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Intermediate state. New firmware has been downloaded by Charge Point.
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED = 1;
+  // Failure end state. Charge Point failed to download firmware.
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED = 2;
+  // Intermediate state. Firmware is being downloaded.
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING = 3;
+  // Intermediate state. Downloading of new firmware has been scheduled.
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED = 4;
+  // Intermediate state. Downloading has been paused.
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED = 5;
+  // Charge Point is not performing firmware update related tasks. Status
+  // Idle SHALL only be used as in a SignedFirmwareStatusNotification.req
+  // that was triggered by ExtendedTriggerMessage.req.
+  FIRMWARE_STATUS_ENUM_TYPE_IDLE = 6;
+  // Failure end state. Installation of new firmware has failed.
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED = 7;
+  // Intermediate state. Firmware is being installed.
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLING = 8;
+  // Successful end state. New firmware has successfully been installed in
+  // Charge Point.
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLED = 9;
+  // Intermediate state. Charge Point is about to reboot to activate new
+  // firmware. This status MAY be omitted if a reboot is an integral part of
+  // the installation and cannot be reported separately.
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING = 10;
+  // Intermediate state. Installation of the downloaded firmware is
+  // scheduled to take place on installDateTime given in
+  // SignedUpdateFirmware.req.
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED = 11;
+  // Failure end state. Verification of the new firmware (e.g. using a
+  // checksum or some other means) has failed and installation will not
+  // proceed. (Final failure state).
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED = 12;
+  // Failure end state. The firmware signature is not valid.
+  FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE = 13;
+  // Intermediate state. Provide signature successfully verified.
+  FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED = 14;
+}
+
+// SignedFirmwareStatusNotification is SignedFirmwareStatusNotification.req
+// (OCPP 1.6 Security Whitepaper, section 5.19).
+message SignedFirmwareStatusNotification {
+  // Required. This contains the progress status of the firmware
+  // installation.
+  FirmwareStatusEnumType status = 1;
+
+  // Optional. The request id that was provided in the
+  // SignedUpdateFirmware.req that started this firmware update. This field
+  // is mandatory, unless the message was triggered by a TriggerMessage.req
+  // or the ExtendedTriggerMessage.req AND there is no firmware update
+  // ongoing.
+  optional int32 request_id = 2;
 }
