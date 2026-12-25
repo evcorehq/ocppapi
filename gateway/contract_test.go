@@ -24,6 +24,8 @@ const (
 	connectionIDField protoreflect.FieldNumber = 2
 	gatewayIDField    protoreflect.FieldNumber = 6
 	subprotocolField  protoreflect.FieldNumber = 7
+	gatewayTraceField protoreflect.FieldNumber = 8
+	coreTraceField    protoreflect.FieldNumber = 7
 )
 
 // message returns the descriptor of the named message of the contract.
@@ -152,6 +154,22 @@ func TestGatewayMessage_subprotocol(t *testing.T) {
 	if got != "subprotocol" {
 		t.Errorf("GatewayMessage field %d = %q, want subprotocol",
 			subprotocolField, got)
+	}
+}
+
+// Both envelopes carry the trace context, so a trace crosses the queue in both
+// directions.
+func TestEnvelopes_traceparent(t *testing.T) {
+	t.Parallel()
+
+	for name, number := range map[protoreflect.Name]protoreflect.FieldNumber{
+		gatewayMessage: gatewayTraceField,
+		coreMessage:    coreTraceField,
+	} {
+		got := fieldName(t, name, number)
+		if got != "traceparent" {
+			t.Errorf("%s field %d = %q, want traceparent", name, number, got)
+		}
 	}
 }
 

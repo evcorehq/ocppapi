@@ -73,7 +73,9 @@ A `GatewayMessage` carries one message from the gateway to the core, and a
 the connection id and the gateway node id. A `GatewayMessage` also carries
 the agreed subprotocol, so a core with no record for a station can rebuild
 the link from any message. A message for a connection other than the
-station's current one is dropped. Each gateway node also writes a
+station's current one is dropped. Both can also carry a `traceparent` (W3C
+Trace Context), so one trace follows a message through both programs. Each
+gateway node also writes a
 `NodeHeartbeat` every 10 seconds. Connection ids and boot ids are UUIDs of
 version 7.
 

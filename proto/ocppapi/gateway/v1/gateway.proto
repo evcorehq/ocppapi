@@ -79,6 +79,15 @@ message GatewayMessage {
   // subprotocol (1002), and on the Closed that follows a Connect that got no
   // ConnectResult in time (503). After a Refused the gateway sends no Closed.
   string subprotocol = 7;
+
+  // The trace context of this message, in the format of the traceparent
+  // header (W3C Trace Context section 3.2), for example
+  // "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01". The core
+  // continues that trace, so one trace shows the message in both programs.
+  // Empty or invalid: the core starts a new trace. It never changes how the
+  // core handles the message. A value that a station sends in a request
+  // header never goes here.
+  string traceparent = 8;
 }
 
 // CoreMessage is one message from the core to the gateway node that holds a
@@ -104,6 +113,10 @@ message CoreMessage {
   // The gateway node that must take this message: the gateway_id of the
   // GatewayMessages of this connection. The queue routes on it.
   string gateway_id = 6;
+
+  // The trace context of this message, as in GatewayMessage.traceparent. The
+  // gateway continues that trace. Empty or invalid: it starts a new one.
+  string traceparent = 7;
 }
 
 // Connect tells the core that a station asks to open a WebSocket. The gateway

@@ -28,6 +28,7 @@ func Example_connect() {
 		StationId:    "CP001",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
 		GatewayId:    gatewayNode,
+		Traceparent:  "",
 		Subprotocol:  "",
 		Body: &gateway.GatewayMessage_Connect{
 			Connect: &gateway.Connect{
@@ -66,6 +67,7 @@ func Example_accept() {
 		StationId:    "CP002",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f61",
 		GatewayId:    gatewayNode,
+		Traceparent:  "",
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Accepted{
@@ -86,6 +88,7 @@ func Example_refuse() {
 		StationId:    "UNKNOWN",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f62",
 		GatewayId:    gatewayNode,
+		Traceparent:  "",
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Refused{
@@ -108,6 +111,7 @@ func Example_frame() {
 		StationId:    "CP004",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f63",
 		GatewayId:    gatewayNode,
+		Traceparent:  "",
 		Subprotocol:  ocpp16,
 		Body: &gateway.GatewayMessage_Frame{
 			Frame: &gateway.Frame{

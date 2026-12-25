@@ -22,6 +22,10 @@
 // record for a station rebuilds the link from any message. A message for a
 // connection other than the station's current one is dropped.
 //
+// Both can carry a traceparent, the W3C trace context of the message, so one
+// trace follows it through both programs. It is optional and never changes how
+// a message is handled.
+//
 // Each gateway node also writes a [NodeHeartbeat] every 10 seconds. A node
 // silent for 30 seconds is gone, and a new boot id means that it restarted.
 //
