@@ -17,6 +17,11 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- Add the Data API of OCPP 1.6: `ocpp16/data` (proto
+  `ocppapi.ocpp16.data.v1`) with `DataService`: GetChargePoint,
+  GetTransaction and ListTransactions, over gRPC and REST.
+- Add package `mcp`: the MCP tool definitions of the Administration API and
+  of the OCPP 1.6 Command and Data APIs, generated from the protos.
 - Add the Administration API: `admin` (proto `ocppapi.admin.v1`) with
   `AdministrationService`: CreateStation, GetStation, ListStations,
   SetSecurityProfile, SetAuthorizationKey and DeleteStation.

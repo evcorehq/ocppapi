@@ -1,0 +1,184 @@
+syntax = "proto3";
+
+package ocppapi.ocpp16.data.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp16/events/v1/events.proto";
+import "ocppapi/ocpp16/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp16/data;data";
+
+// DataService is the Data API of OCPP 1.6. The CSMS calls it to read the
+// protocol state that the Charge Points reported and the engine stored: the
+// last boot, the last status of each connector and the transactions. It
+// changes nothing and sends nothing to a Charge Point.
+//
+// The Administration API tells whether a Charge Point is connected.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
+//   - NOT_FOUND: the engine has no state for the station id, or no
+//     transaction with the transaction id.
+service DataService {
+  // GetChargePoint returns what a Charge Point reported last: its boot, and
+  // the status and the meter value of each connector.
+  rpc GetChargePoint(GetChargePointRequest) returns (GetChargePointResponse);
+
+  // GetTransaction returns one transaction, with its meter values.
+  rpc GetTransaction(GetTransactionRequest) returns (GetTransactionResponse);
+
+  // ListTransactions returns the transactions of a Charge Point without
+  // their meter values, in pages, the newest first.
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+}
+
+// ChargePoint is what a Charge Point reported last.
+message ChargePoint {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // The status in the last BootNotification.conf that the engine sent.
+  // UNSPECIFIED before the first one.
+  ocppapi.ocpp16.types.v1.RegistrationStatus registration_status = 2;
+
+  // The last BootNotification.req of the Charge Point. Unset before the
+  // first one.
+  BootNotification boot_notification = 3;
+
+  // The connectors that the Charge Point reported, ordered by connector_id.
+  repeated Connector connectors = 4;
+}
+
+// BootNotification is BootNotification.req (OCPP 1.6, section 6.3).
+message BootNotification {
+  // Optional. The serial number of the Charge Box (CiString25).
+  optional string charge_box_serial_number = 1;
+
+  // Required. The model of the Charge Point (CiString20).
+  string charge_point_model = 2;
+
+  // Optional. The serial number of the Charge Point (CiString25).
+  optional string charge_point_serial_number = 3;
+
+  // Required. The vendor of the Charge Point (CiString20).
+  string charge_point_vendor = 4;
+
+  // Optional. The firmware version of the Charge Point (CiString50).
+  optional string firmware_version = 5;
+
+  // Optional. The ICCID of the modem's SIM card (CiString20).
+  optional string iccid = 6;
+
+  // Optional. The IMSI of the modem's SIM card (CiString20).
+  optional string imsi = 7;
+
+  // Optional. The serial number of the main electrical meter (CiString25).
+  optional string meter_serial_number = 8;
+
+  // Optional. The type of the main electrical meter (CiString25).
+  optional string meter_type = 9;
+}
+
+// Connector is what the Charge Point reported last about one connector.
+message Connector {
+  // The connector. 0 means the main controller of the Charge Point, and the
+  // main energy meter in meter_value.
+  int32 connector_id = 1;
+
+  // The last StatusNotification.req of the connector. Unset when the Charge
+  // Point sent none.
+  ocppapi.ocpp16.events.v1.StatusNotification status_notification = 2;
+
+  // When the engine received status_notification.
+  google.protobuf.Timestamp status_received_at = 3;
+
+  // The newest meter value of the connector outside a transaction. Unset
+  // when the Charge Point sent none.
+  ocppapi.ocpp16.types.v1.MeterValue meter_value = 4;
+}
+
+// Transaction is one transaction (OCPP 1.6, section 3.5).
+message Transaction {
+  // The transaction id that the engine issued.
+  int32 transaction_id = 1;
+
+  // The start: StartTransaction.req and the answer of the engine.
+  ocppapi.ocpp16.events.v1.StartTransaction start_transaction = 2;
+
+  // The stop. Unset while the transaction runs.
+  StopTransaction stop_transaction = 3;
+
+  // The meter values of the transaction, in the order that the engine
+  // received them. ListTransactions leaves them out.
+  repeated ocppapi.ocpp16.types.v1.MeterValue meter_value = 4;
+}
+
+// StopTransaction is StopTransaction.req (OCPP 1.6, section 6.49).
+message StopTransaction {
+  // Optional. The identifier that requested to stop the transaction
+  // (CiString20).
+  optional string id_tag = 1;
+
+  // Required. The meter value in Wh at the end of the transaction.
+  int32 meter_stop = 2;
+
+  // Required. When the transaction stopped.
+  google.protobuf.Timestamp timestamp = 3;
+
+  // Optional. Why the transaction stopped.
+  ocppapi.ocpp16.types.v1.Reason reason = 4;
+
+  // Optional. Meter values for billing purposes. ListTransactions leaves
+  // them out.
+  repeated ocppapi.ocpp16.types.v1.MeterValue transaction_data = 5;
+}
+
+// GetChargePointRequest names a Charge Point.
+message GetChargePointRequest {
+  // Required. The Charge Point identity.
+  string station_id = 1;
+}
+
+// GetChargePointResponse returns the Charge Point.
+message GetChargePointResponse {
+  // The Charge Point.
+  ChargePoint charge_point = 1;
+}
+
+// GetTransactionRequest names a transaction of a Charge Point.
+message GetTransactionRequest {
+  // Required. The Charge Point identity.
+  string station_id = 1;
+
+  // Required. The transaction id that the engine issued.
+  int32 transaction_id = 2;
+}
+
+// GetTransactionResponse returns the transaction.
+message GetTransactionResponse {
+  // The transaction.
+  Transaction transaction = 1;
+}
+
+// ListTransactionsRequest asks for one page of transactions.
+message ListTransactionsRequest {
+  // Required. The Charge Point identity.
+  string station_id = 1;
+
+  // The largest number of transactions to return, up to 1000. 0 means 100.
+  int32 page_size = 2;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 3;
+}
+
+// ListTransactionsResponse is one page of transactions.
+message ListTransactionsResponse {
+  // The transactions of the page, the highest transaction id first. Empty
+  // when the Charge Point has none.
+  repeated Transaction transactions = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}

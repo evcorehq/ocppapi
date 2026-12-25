@@ -13,8 +13,11 @@ import (
 	"github.com/evcorehq/ocppapi/openapi"
 )
 
-// get is the HTTP method GET in the document.
-const get = "get"
+// The HTTP methods in the document.
+const (
+	get  = "get"
+	post = "post"
+)
 
 // document is the part of the OpenAPI document that the tests read.
 type document struct {
@@ -44,18 +47,27 @@ func TestDocument_title(t *testing.T) {
 	}
 }
 
-// The Administration API has the usual REST methods on a station.
+// The Administration API has the usual REST methods on a station. The Data
+// and Events APIs only read.
 func TestDocument_stations(t *testing.T) {
 	t.Parallel()
+
+	const (
+		chargePoint  = "/v1/stations/{stationId}/ocpp16"
+		transactions = chargePoint + "/transactions"
+	)
 
 	paths := read(t).Paths
 
 	for path, want := range map[string][]string{
-		"/v1/stations":                               {get, "post"},
+		"/v1/stations":                               {get, post},
 		"/v1/stations/{stationId}":                   {"delete", get},
 		"/v1/stations/{stationId}/security-profile":  {"put"},
-		"/v1/stations/{stationId}/authorization-key": {"post"},
+		"/v1/stations/{stationId}/authorization-key": {post},
 		"/v1/ocpp16/events":                          {get},
+		chargePoint:                                  {get},
+		transactions:                                 {get},
+		transactions + "/{transactionId}":            {get},
 	} {
 		got := slices.Sorted(maps.Keys(paths[path]))
 		if !slices.Equal(got, want) {
@@ -73,8 +85,9 @@ func TestDocument_ocpp16Operations(t *testing.T) {
 
 	var got []string
 
-	for path := range read(t).Paths {
-		if name, found := strings.CutPrefix(path, prefix); found {
+	for path, methods := range read(t).Paths {
+		name, found := strings.CutPrefix(path, prefix)
+		if _, isPost := methods[post]; found && isPost {
 			got = append(got, name)
 		}
 	}

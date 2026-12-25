@@ -1,0 +1,1098 @@
+[
+  {
+    "name": "CreateStation",
+    "description": "CreateStation adds a station, so that it may connect.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "authorizationKey": {
+          "type": "string",
+          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset and security_profile is 1 or 2, the engine makes one."
+        },
+        "securityProfile": {
+          "type": "integer",
+          "description": "The security profile that the station must connect with, 0 to 3. Empty means 0."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity. It is 1 to 255 characters long and has no \"/\"."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.AdministrationService/CreateStation"
+  },
+  {
+    "name": "GetStation",
+    "description": "GetStation returns one station.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.admin.v1.AdministrationService/GetStation"
+  },
+  {
+    "name": "ListStations",
+    "description": "ListStations returns the stations, in pages, ordered by station id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "description": "The largest number of stations to return, up to 1000. 0 means 100."
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next_page_token of the page before. Empty means the first page."
+        }
+      },
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.admin.v1.AdministrationService/ListStations"
+  },
+  {
+    "name": "SetSecurityProfile",
+    "description": "SetSecurityProfile changes the security profile of a station by hand, to any profile. The engine uses it from the next connection on. A station that changes its own profile after ChangeConfiguration of SecurityProfile needs no call: the engine records it (OCPP 1.6 Security Whitepaper, use case A05).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "securityProfile": {
+          "type": "integer",
+          "description": "The security profile, 0 to 3."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.AdministrationService/SetSecurityProfile"
+  },
+  {
+    "name": "SetAuthorizationKey",
+    "description": "SetAuthorizationKey changes the password that the engine accepts from a station. It does not tell the station: use it for a station whose password is set by hand. To change the password over OCPP, send ChangeConfiguration of AuthorizationKey with the Command API: when the station accepts it, the engine records the new password (OCPP 1.6 Security Whitepaper, use case A01).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "authorizationKey": {
+          "type": "string",
+          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset, the engine makes one."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.AdministrationService/SetAuthorizationKey"
+  },
+  {
+    "name": "DeleteStation",
+    "description": "DeleteStation removes a station and everything the engine keeps about it, such as its transactions and its events. It closes the station's connection. This cannot be undone. Proposal.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.AdministrationService/DeleteStation"
+  },
+  {
+    "name": "ocpp16_CancelReservation",
+    "description": "CancelReservation asks the Charge Point to cancel a reservation (OCPP 1.6, section 5.1).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "integer",
+          "description": "Required. Id of the reservation to cancel."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/CancelReservation"
+  },
+  {
+    "name": "ocpp16_ChangeAvailability",
+    "description": "ChangeAvailability asks the Charge Point to change the availability of a connector or of the whole Charge Point (OCPP 1.6, section 5.2).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. The id of the connector. 0 means the Charge Point and all connectors."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Required. The type of availability change.",
+          "enum": [
+            "AVAILABILITY_TYPE_INOPERATIVE",
+            "AVAILABILITY_TYPE_OPERATIVE"
+          ]
+        }
+      },
+      "required": [
+        "stationId",
+        "connectorId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ChangeAvailability"
+  },
+  {
+    "name": "ocpp16_ChangeConfiguration",
+    "description": "ChangeConfiguration asks the Charge Point to change a configuration key (OCPP 1.6, section 5.3).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Required. The name of the configuration setting to change (CiString50)."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "value": {
+          "type": "string",
+          "description": "Required. The new value (CiString500)."
+        }
+      },
+      "required": [
+        "stationId",
+        "key",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ChangeConfiguration"
+  },
+  {
+    "name": "ocpp16_ClearCache",
+    "description": "ClearCache asks the Charge Point to clear its Authorization Cache (OCPP 1.6, section 5.4).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
+  },
+  {
+    "name": "ocpp16_DataTransfer",
+    "description": "DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6, section 5.6). The engine passes vendorId, messageId and data through untouched.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "description": "Optional. Data without specified length or format, passed through untouched."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Optional. Additional identification field (CiString50)."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Required. Identifies the vendor-specific implementation (CiString255)."
+        }
+      },
+      "required": [
+        "stationId",
+        "vendorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
+  },
+  {
+    "name": "ocpp16_GetConfiguration",
+    "description": "GetConfiguration asks the Charge Point for the values of configuration keys (OCPP 1.6, section 5.8).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "array",
+          "description": "Optional. The keys to get (each a CiString50). Empty asks for every key.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetConfiguration"
+  },
+  {
+    "name": "ocpp16_GetDiagnostics",
+    "description": "GetDiagnostics asks the Charge Point to upload its diagnostics to a location (OCPP 1.6, section 5.9). The Charge Point reports the upload with DiagnosticsStatusNotification, which the Events API carries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "Required. The location (directory) where the diagnostics file shall be uploaded to (anyURI)."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. How many times the Charge Point must retry to upload the diagnostics before giving up (errata v4.0, item 3.50)."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Optional. The date and time of the oldest logging information to include.",
+          "format": "date-time"
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "stopTime": {
+          "type": "string",
+          "description": "Optional. The date and time of the latest logging information to include.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "stationId",
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetDiagnostics"
+  },
+  {
+    "name": "ocpp16_GetLocalListVersion",
+    "description": "GetLocalListVersion asks the Charge Point for the version of its Local Authorization List (OCPP 1.6, section 5.10).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetLocalListVersion"
+  },
+  {
+    "name": "ocpp16_RemoteStartTransaction",
+    "description": "RemoteStartTransaction asks the Charge Point to start a transaction (OCPP 1.6, section 5.11).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfile": {
+          "type": "object",
+          "description": "Optional. Charging profile to be used by the Charge Point for the requested transaction. Its purpose must be TxProfile.",
+          "properties": {
+            "chargingProfileId": {
+              "type": "integer",
+              "description": "Required. Unique identifier for this profile."
+            },
+            "chargingProfileKind": {
+              "type": "string",
+              "description": "Required. Indicates the kind of schedule.",
+              "enum": [
+                "CHARGING_PROFILE_KIND_TYPE_ABSOLUTE",
+                "CHARGING_PROFILE_KIND_TYPE_RECURRING",
+                "CHARGING_PROFILE_KIND_TYPE_RELATIVE"
+              ]
+            },
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Required. Defines the purpose of the schedule.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE"
+              ]
+            },
+            "chargingSchedule": {
+              "type": "object",
+              "description": "Required. Contains limits for the available power or current over time.",
+              "properties": {
+                "chargingRateUnit": {
+                  "type": "string",
+                  "description": "Required. The unit of measure Limit is expressed in.",
+                  "enum": [
+                    "CHARGING_RATE_UNIT_TYPE_W",
+                    "CHARGING_RATE_UNIT_TYPE_A"
+                  ]
+                },
+                "chargingSchedulePeriod": {
+                  "type": "array",
+                  "description": "Required. List of ChargingSchedulePeriod elements, at least one.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "limit": {
+                        "type": "string",
+                        "description": "Required. Charging rate limit during the schedule period, a decimal with at most one digit after the point, for example \"32.0\"."
+                      },
+                      "numberPhases": {
+                        "type": "integer",
+                        "description": "Optional. The number of phases that can be used for charging."
+                      },
+                      "startPeriod": {
+                        "type": "integer",
+                        "description": "Required. Start of the period, in seconds from the start of schedule."
+                      }
+                    },
+                    "required": [
+                      "startPeriod",
+                      "limit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "duration": {
+                  "type": "integer",
+                  "description": "Optional. Duration of the charging schedule in seconds."
+                },
+                "minChargingRate": {
+                  "type": "string",
+                  "description": "Optional. Minimum charging rate supported by the electric vehicle, a decimal with at most one digit after the point, for example \"8.1\"."
+                },
+                "startSchedule": {
+                  "type": "string",
+                  "description": "Optional. Starting point of an absolute schedule.",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "chargingRateUnit",
+                "chargingSchedulePeriod"
+              ],
+              "additionalProperties": false
+            },
+            "recurrencyKind": {
+              "type": "string",
+              "description": "Optional. Indicates the start point of a recurrence.",
+              "enum": [
+                "RECURRENCY_KIND_TYPE_DAILY",
+                "RECURRENCY_KIND_TYPE_WEEKLY"
+              ]
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Required. Value determining level in hierarchy stack of profiles."
+            },
+            "transactionId": {
+              "type": "integer",
+              "description": "Optional. Only valid if chargingProfilePurpose is TxProfile."
+            },
+            "validFrom": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile starts to be valid.",
+              "format": "date-time"
+            },
+            "validTo": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile stops to be valid.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "chargingProfileId",
+            "stackLevel",
+            "chargingProfilePurpose",
+            "chargingProfileKind",
+            "chargingSchedule"
+          ],
+          "additionalProperties": false
+        },
+        "connectorId": {
+          "type": "integer",
+          "description": "Optional. Number of the connector on which to start the transaction. Greater than 0."
+        },
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier that the Charge Point must use to start the transaction (IdToken, CiString20)."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "idTag"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/RemoteStartTransaction"
+  },
+  {
+    "name": "ocpp16_RemoteStopTransaction",
+    "description": "RemoteStopTransaction asks the Charge Point to stop a transaction (OCPP 1.6, section 5.12).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "transactionId": {
+          "type": "integer",
+          "description": "Required. The identifier of the transaction to stop."
+        }
+      },
+      "required": [
+        "stationId",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/RemoteStopTransaction"
+  },
+  {
+    "name": "ocpp16_ReserveNow",
+    "description": "ReserveNow asks the Charge Point to reserve a connector for an idTag (OCPP 1.6, section 5.13).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. The id of the connector to be reserved. 0 means that the reservation is not for a specific connector."
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Required. The date and time when the reservation ends.",
+          "format": "date-time"
+        },
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier for which the Charge Point has to reserve a connector (IdToken, CiString20)."
+        },
+        "parentIdTag": {
+          "type": "string",
+          "description": "Optional. The parent idTag (IdToken, CiString20)."
+        },
+        "reservationId": {
+          "type": "integer",
+          "description": "Required. Unique id for this reservation."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "connectorId",
+        "expiryDate",
+        "idTag",
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ReserveNow"
+  },
+  {
+    "name": "ocpp16_Reset",
+    "description": "Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Required. The type of reset.",
+          "enum": [
+            "RESET_TYPE_HARD",
+            "RESET_TYPE_SOFT"
+          ]
+        }
+      },
+      "required": [
+        "stationId",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/Reset"
+  },
+  {
+    "name": "ocpp16_SendLocalList",
+    "description": "SendLocalList sends a Local Authorization List, or changes to it, to the Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a Differential update fails, the CSMS sends the Full list.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "listVersion": {
+          "type": "integer",
+          "description": "Required. The version of the list after the update. Not 0 or -1 (errata v4.0, item 3.52)."
+        },
+        "localAuthorizationList": {
+          "type": "array",
+          "description": "Optional. The new list of a Full update, or the changes of a Differential update. Each idTag appears once.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "idTag": {
+                "type": "string",
+                "description": "Required. The identifier to which this authorization applies (IdToken, CiString20)."
+              },
+              "idTagInfo": {
+                "type": "object",
+                "description": "Optional, required when the update is Full. In a Differential update an entry with it is added or updated, and an entry without it is deleted from the list.",
+                "properties": {
+                  "expiryDate": {
+                    "type": "string",
+                    "description": "Optional. The date at which idTag should be removed from the Authorization Cache.",
+                    "format": "date-time"
+                  },
+                  "parentIdTag": {
+                    "type": "string",
+                    "description": "Optional. The parent-identifier, an IdToken (CiString20)."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Required. Whether the idTag has been accepted or not by the Central System.",
+                    "enum": [
+                      "AUTHORIZATION_STATUS_ACCEPTED",
+                      "AUTHORIZATION_STATUS_BLOCKED",
+                      "AUTHORIZATION_STATUS_EXPIRED",
+                      "AUTHORIZATION_STATUS_INVALID",
+                      "AUTHORIZATION_STATUS_CONCURRENT_TX"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "idTag"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "updateType": {
+          "type": "string",
+          "description": "Required. The type of update.",
+          "enum": [
+            "UPDATE_TYPE_DIFFERENTIAL",
+            "UPDATE_TYPE_FULL"
+          ]
+        }
+      },
+      "required": [
+        "stationId",
+        "listVersion",
+        "updateType"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
+  },
+  {
+    "name": "ocpp16_TriggerMessage",
+    "description": "TriggerMessage asks the Charge Point to send a message now (OCPP 1.6, section 5.17).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Optional. The connector to which the request applies. Greater than 0."
+        },
+        "requestedMessage": {
+          "type": "string",
+          "description": "Required. The message that the Charge Point should send.",
+          "enum": [
+            "MESSAGE_TRIGGER_BOOT_NOTIFICATION",
+            "MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_HEARTBEAT",
+            "MESSAGE_TRIGGER_METER_VALUES",
+            "MESSAGE_TRIGGER_STATUS_NOTIFICATION"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestedMessage"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/TriggerMessage"
+  },
+  {
+    "name": "ocpp16_UnlockConnector",
+    "description": "UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6, section 5.18).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. The connector to unlock. Greater than 0."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "connectorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/UnlockConnector"
+  },
+  {
+    "name": "ocpp16_UpdateFirmware",
+    "description": "UpdateFirmware asks the Charge Point to install new firmware (OCPP 1.6, section 5.19). The Charge Point reports its progress with FirmwareStatusNotification, which the Events API carries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "Required. The location from which to retrieve the firmware (anyURI)."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. How many times the Charge Point must try to download the firmware before giving up."
+        },
+        "retrieveDate": {
+          "type": "string",
+          "description": "Required. The date and time after which the Charge Point is allowed to retrieve the (new) firmware.",
+          "format": "date-time"
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "location",
+        "retrieveDate"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
+  },
+  {
+    "name": "ocpp16_DeleteCertificate",
+    "description": "DeleteCertificate asks the Charge Point to delete an installed certificate (OCPP 1.6 Security Whitepaper, use case M04).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateHashData": {
+          "type": "object",
+          "description": "Required. Indicates the certificate of which deletion is requested.",
+          "properties": {
+            "hashAlgorithm": {
+              "type": "string",
+              "description": "Required. Used algorithms for the hashes provided.",
+              "enum": [
+                "HASH_ALGORITHM_ENUM_TYPE_SHA256",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA384",
+                "HASH_ALGORITHM_ENUM_TYPE_SHA512"
+              ]
+            },
+            "issuerKeyHash": {
+              "type": "string",
+              "description": "Required. The hash of the DER encoded public key: the value (excluding tag and length) of the subject public key field in the issuer's certificate. The hash is represented in hexbinary format (i.e. each byte is represented by 2 hexadecimal digits) (CiString128Type)."
+            },
+            "issuerNameHash": {
+              "type": "string",
+              "description": "Required. The hash of the issuer's distinguished name (DN), that must be calculated over the DER encoding of the issuer's name field in the certificate being checked. The hash is represented in hexbinary format (i.e. each byte is represented by 2 hexadecimal digits) (CiString128Type)."
+            },
+            "serialNumber": {
+              "type": "string",
+              "description": "Required. The serial number as a hexadecimal string without leading zeroes (and without the prefix 0x). For example: the serial number with decimal value 4095 will be represented as \"FFF\" (CiString40Type)."
+            }
+          },
+          "required": [
+            "hashAlgorithm",
+            "issuerNameHash",
+            "issuerKeyHash",
+            "serialNumber"
+          ],
+          "additionalProperties": false
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateHashData"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/DeleteCertificate"
+  },
+  {
+    "name": "ocpp16_GetInstalledCertificateIds",
+    "description": "GetInstalledCertificateIds asks the Charge Point which root certificates it has (OCPP 1.6 Security Whitepaper, use case M03).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateType": {
+          "type": "string",
+          "description": "Required. Indicates the type of certificates requested.",
+          "enum": [
+            "CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE",
+            "CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateType"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetInstalledCertificateIds"
+  },
+  {
+    "name": "ocpp16_GetLog",
+    "description": "GetLog asks the Charge Point to upload a log file (OCPP 1.6 Security Whitepaper, use case N01). The Charge Point reports the upload with LogStatusNotification, which the Events API carries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "log": {
+          "type": "object",
+          "description": "Required. This field specifies the requested log and the location to which the log should be sent.",
+          "properties": {
+            "latestTimestamp": {
+              "type": "string",
+              "description": "Optional. This contains the date and time of the latest logging information to include in the diagnostics.",
+              "format": "date-time"
+            },
+            "oldestTimestamp": {
+              "type": "string",
+              "description": "Optional. This contains the date and time of the oldest logging information to include in the diagnostics.",
+              "format": "date-time"
+            },
+            "remoteLocation": {
+              "type": "string",
+              "description": "Required. The URL of the location at the remote system where the log should be stored (string[0..512])."
+            }
+          },
+          "required": [
+            "remoteLocation"
+          ],
+          "additionalProperties": false
+        },
+        "logType": {
+          "type": "string",
+          "description": "Required. This contains the type of log file that the Charge Point should send.",
+          "enum": [
+            "LOG_ENUM_TYPE_DIAGNOSTICS_LOG",
+            "LOG_ENUM_TYPE_SECURITY_LOG"
+          ]
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of this request."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. This specifies how many times the Charge Point must try to upload the log before giving up. If this field is not present, it is left to Charge Point to decide how many times it wants to retry."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charge Point to decide how long to wait between attempts."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "logType",
+        "requestId",
+        "log"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetLog"
+  },
+  {
+    "name": "ocpp16_InstallCertificate",
+    "description": "InstallCertificate asks the Charge Point to install a root certificate (OCPP 1.6 Security Whitepaper, use case M05).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificate": {
+          "type": "string",
+          "description": "Required. An PEM encoded X.509 certificate (string[0..5500])."
+        },
+        "certificateType": {
+          "type": "string",
+          "description": "Required. Indicates the certificate type that is sent.",
+          "enum": [
+            "CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE",
+            "CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateType",
+        "certificate"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/InstallCertificate"
+  },
+  {
+    "name": "ocpp16_SignedUpdateFirmware",
+    "description": "SignedUpdateFirmware asks the Charge Point to install firmware that the manufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The Charge Point reports its progress with SignedFirmwareStatusNotification, which the Events API carries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "firmware": {
+          "type": "object",
+          "description": "Required. Specifies the firmware to be updated on the Charge Point.",
+          "properties": {
+            "installDateTime": {
+              "type": "string",
+              "description": "Optional. Date and time at which the firmware shall be installed.",
+              "format": "date-time"
+            },
+            "location": {
+              "type": "string",
+              "description": "Required. URI defining the origin of the firmware (string[0..512])."
+            },
+            "retrieveDateTime": {
+              "type": "string",
+              "description": "Required. Date and time at which the firmware shall be retrieved.",
+              "format": "date-time"
+            },
+            "signature": {
+              "type": "string",
+              "description": "Required. Base64 encoded firmware signature (string[0..800])."
+            },
+            "signingCertificate": {
+              "type": "string",
+              "description": "Required. Certificate with which the firmware was signed. PEM encoded X.509 certificate (string[0..5500])."
+            }
+          },
+          "required": [
+            "location",
+            "retrieveDateTime",
+            "signingCertificate",
+            "signature"
+          ],
+          "additionalProperties": false
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of this request."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. This specifies how many times Charge Point must try to download the firmware before giving up. If this field is not present, it is left to Charge Point to decide how many times it wants to retry."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charge Point to decide how long to wait between attempts."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId",
+        "firmware"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/SignedUpdateFirmware"
+  },
+  {
+    "name": "ocpp16_GetChargePoint",
+    "description": "GetChargePoint returns what a Charge Point reported last: its boot, and the status and the meter value of each connector.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp16.data.v1.DataService/GetChargePoint"
+  },
+  {
+    "name": "ocpp16_GetTransaction",
+    "description": "GetTransaction returns one transaction, with its meter values.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity."
+        },
+        "transactionId": {
+          "type": "integer",
+          "description": "Required. The transaction id that the engine issued."
+        }
+      },
+      "required": [
+        "stationId",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp16.data.v1.DataService/GetTransaction"
+  },
+  {
+    "name": "ocpp16_ListTransactions",
+    "description": "ListTransactions returns the transactions of a Charge Point without their meter values, in pages, the newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "description": "The largest number of transactions to return, up to 1000. 0 means 100."
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next_page_token of the page before. Empty means the first page."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.ocpp16.data.v1.DataService/ListTransactions"
+  }
+]
