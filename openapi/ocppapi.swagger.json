@@ -11,7 +11,7 @@
     },
     {
       "name": "CommandService",
-      "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nThe Smart Charging operations, CertificateSigned and ExtendedTriggerMessage\ncome later. Each request carries the station id and the fields of the\noperation's .req message. Each response carries the fields of the .conf\nmessage that the Charge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
+      "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nCertificateSigned and ExtendedTriggerMessage come later. Each request\ncarries the station id and the fields of the operation's .req message. Each\nresponse carries the fields of the .conf message that the Charge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
     },
     {
       "name": "EventsService",
@@ -436,6 +436,46 @@
         ]
       }
     },
+    "/v1/stations/{stationId}/ocpp16/ClearChargingProfile": {
+      "post": {
+        "summary": "ClearChargingProfile asks the Charge Point to remove charging profiles\n(OCPP 1.6, section 5.5): one profile by its id, or each profile that\nmatches the criteria. A request with no field removes every profile.",
+        "operationId": "CommandService_ClearChargingProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ClearChargingProfileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceClearChargingProfileBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
     "/v1/stations/{stationId}/ocpp16/DataTransfer": {
       "post": {
         "summary": "DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,\nsection 5.6). The engine passes vendorId, messageId and data through\nuntouched.",
@@ -508,6 +548,46 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/CommandServiceDeleteCertificateBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetCompositeSchedule": {
+      "post": {
+        "summary": "GetCompositeSchedule asks the Charge Point for the schedule that results\nfrom all its charging profiles (OCPP 1.6, section 5.7).",
+        "operationId": "CommandService_GetCompositeSchedule",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetCompositeScheduleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetCompositeScheduleBody"
             }
           }
         ],
@@ -956,6 +1036,46 @@
         ]
       }
     },
+    "/v1/stations/{stationId}/ocpp16/SetChargingProfile": {
+      "post": {
+        "summary": "SetChargingProfile installs a charging profile in the Charge Point (OCPP\n1.6, section 5.16). The Charge Point keeps the profile; the engine stores\nno copy of it.",
+        "operationId": "CommandService_SetChargingProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SetChargingProfileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceSetChargingProfileBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
     "/v1/stations/{stationId}/ocpp16/SignedUpdateFirmware": {
       "post": {
         "summary": "SignedUpdateFirmware asks the Charge Point to install firmware that the\nmanufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The\nCharge Point reports its progress with\nSignedFirmwareStatusNotification, which the Events API carries.",
@@ -1310,6 +1430,31 @@
       "type": "object",
       "description": "ClearCacheRequest is ClearCache.req (OCPP 1.6, section 6.11). The .req has\nno fields."
     },
+    "CommandServiceClearChargingProfileBody": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The id of the charging profile to clear. With it, the Charge\nPoint ignores the other fields."
+        },
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The connector for which to clear charging profiles. 0 means the\ncharging profile for the overall Charge Point."
+        },
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/v1ChargingProfilePurposeType",
+          "description": "Optional. The purpose of the charging profiles to clear."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The stackLevel for which to clear charging profiles."
+        }
+      },
+      "description": "ClearChargingProfileRequest is ClearChargingProfile.req (OCPP 1.6, section\n6.13). Without id, the Charge Point removes the profiles that match all the\ngiven criteria (errata v4.0, item 3.26)."
+    },
     "CommandServiceDeleteCertificateBody": {
       "type": "object",
       "properties": {
@@ -1319,6 +1464,26 @@
         }
       },
       "description": "DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security\nWhitepaper, section 5.3)."
+    },
+    "CommandServiceGetCompositeScheduleBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector for which the schedule is requested. 0 asks for\nthe expected consumption of the grid connection."
+        },
+        "duration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The length of the requested schedule, in seconds."
+        },
+        "chargingRateUnit": {
+          "$ref": "#/definitions/v1ChargingRateUnitType",
+          "description": "Optional. Forces a power or current profile."
+        }
+      },
+      "description": "GetCompositeScheduleRequest is GetCompositeSchedule.req (OCPP 1.6, section\n6.21)."
     },
     "CommandServiceGetConfigurationBody": {
       "type": "object",
@@ -1511,6 +1676,21 @@
         }
       },
       "description": "SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41)."
+    },
+    "CommandServiceSetChargingProfileBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector to which the charging profile applies. With 0, a\nChargePointMaxProfile limits the whole Charge Point, and a\nTxDefaultProfile applies to new transactions on every connector (errata\nv4.0, item 3.53)."
+        },
+        "csChargingProfiles": {
+          "$ref": "#/definitions/v1ChargingProfile",
+          "description": "Required. The charging profile to set at the Charge Point. A TxProfile\nneeds the id of its transaction (section 5.16)."
+        }
+      },
+      "description": "SetChargingProfileRequest is SetChargingProfile.req (OCPP 1.6, section\n6.43)."
     },
     "CommandServiceSignedUpdateFirmwareBody": {
       "type": "object",
@@ -2089,6 +2269,17 @@
       "default": "CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED",
       "description": "ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,\nsection 7.10).\n\n - CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE: ChargePointMaxProfile.\n - CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE: TxDefaultProfile.\n - CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE: TxProfile."
     },
+    "v1ChargingProfileStatus": {
+      "type": "string",
+      "enum": [
+        "CHARGING_PROFILE_STATUS_UNSPECIFIED",
+        "CHARGING_PROFILE_STATUS_ACCEPTED",
+        "CHARGING_PROFILE_STATUS_REJECTED",
+        "CHARGING_PROFILE_STATUS_NOT_SUPPORTED"
+      ],
+      "default": "CHARGING_PROFILE_STATUS_UNSPECIFIED",
+      "description": "ChargingProfileStatus is the status in SetChargingProfile.conf (OCPP 1.6,\nsection 7.11).\n\n - CHARGING_PROFILE_STATUS_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - CHARGING_PROFILE_STATUS_REJECTED: Request has not been accepted and will not be executed.\n - CHARGING_PROFILE_STATUS_NOT_SUPPORTED: The Charge Point does not support the request."
+    },
     "v1ChargingRateUnitType": {
       "type": "string",
       "enum": [
@@ -2170,6 +2361,26 @@
       ],
       "default": "CLEAR_CACHE_STATUS_UNSPECIFIED",
       "description": "ClearCacheStatus is the status in ClearCache.conf (OCPP 1.6, section 7.20).\n\n - CLEAR_CACHE_STATUS_UNSPECIFIED: Not a spec value.\n - CLEAR_CACHE_STATUS_ACCEPTED: Command has been executed.\n - CLEAR_CACHE_STATUS_REJECTED: Command has not been executed."
+    },
+    "v1ClearChargingProfileResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ClearChargingProfileStatus",
+          "description": "Required. Whether the Charge Point was able to execute the request."
+        }
+      },
+      "description": "ClearChargingProfileResponse is ClearChargingProfile.conf (OCPP 1.6,\nsection 6.14)."
+    },
+    "v1ClearChargingProfileStatus": {
+      "type": "string",
+      "enum": [
+        "CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED",
+        "CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED",
+        "CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN"
+      ],
+      "default": "CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED",
+      "description": "ClearChargingProfileStatus is the status in ClearChargingProfile.conf (OCPP\n1.6, section 7.21).\n\n - CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED: Not a spec value.\n - CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN: No charging profiles were found matching the request."
     },
     "v1CommandServiceDataTransferBody": {
       "type": "object",
@@ -2497,6 +2708,40 @@
         }
       },
       "description": "GetChargePointResponse returns the Charge Point."
+    },
+    "v1GetCompositeScheduleResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1GetCompositeScheduleStatus",
+          "description": "Required. Whether the Charge Point was able to process the request."
+        },
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The connector to which the charging schedule applies."
+        },
+        "scheduleStart": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. The point in time to which the periods of the charging schedule\nare relative."
+        },
+        "chargingSchedule": {
+          "$ref": "#/definitions/v1ChargingSchedule",
+          "description": "Optional. The planned composite charging schedule: the energy consumption\nover time."
+        }
+      },
+      "description": "GetCompositeScheduleResponse is GetCompositeSchedule.conf (OCPP 1.6,\nsection 6.22)."
+    },
+    "v1GetCompositeScheduleStatus": {
+      "type": "string",
+      "enum": [
+        "GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED",
+        "GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED",
+        "GET_COMPOSITE_SCHEDULE_STATUS_REJECTED"
+      ],
+      "default": "GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED",
+      "description": "GetCompositeScheduleStatus is the status in GetCompositeSchedule.conf (OCPP\n1.6, section 7.26).\n\n - GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED: Not a spec value.\n - GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - GET_COMPOSITE_SCHEDULE_STATUS_REJECTED: Request has not been accepted and will not be executed."
     },
     "v1GetConfigurationResponse": {
       "type": "object",
@@ -3081,6 +3326,16 @@
         }
       },
       "description": "SetAuthorizationKeyResponse returns the password that the engine made."
+    },
+    "v1SetChargingProfileResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ChargingProfileStatus",
+          "description": "Required. Whether the Charge Point accepts the charging profile."
+        }
+      },
+      "description": "SetChargingProfileResponse is SetChargingProfile.conf (OCPP 1.6, section\n6.44)."
     },
     "v1SetSecurityProfileResponse": {
       "type": "object",

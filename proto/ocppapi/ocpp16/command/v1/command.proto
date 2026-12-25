@@ -13,10 +13,9 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/command;command";
 //
 // There is one RPC per operation, named as the spec names the operation. The
 // operations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.
-// The Smart Charging operations, CertificateSigned and ExtendedTriggerMessage
-// come later. Each request carries the station id and the fields of the
-// operation's .req message. Each response carries the fields of the .conf
-// message that the Charge Point sent.
+// CertificateSigned and ExtendedTriggerMessage come later. Each request
+// carries the station id and the fields of the operation's .req message. Each
+// response carries the fields of the .conf message that the Charge Point sent.
 //
 // The engine builds the .req with the constructors of ocpp16messages, so it
 // checks every field against the spec before anything goes on the wire.
@@ -49,10 +48,19 @@ service CommandService {
   // 1.6, section 5.4).
   rpc ClearCache(ClearCacheRequest) returns (ClearCacheResponse);
 
+  // ClearChargingProfile asks the Charge Point to remove charging profiles
+  // (OCPP 1.6, section 5.5): one profile by its id, or each profile that
+  // matches the criteria. A request with no field removes every profile.
+  rpc ClearChargingProfile(ClearChargingProfileRequest) returns (ClearChargingProfileResponse);
+
   // DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,
   // section 5.6). The engine passes vendorId, messageId and data through
   // untouched.
   rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+
+  // GetCompositeSchedule asks the Charge Point for the schedule that results
+  // from all its charging profiles (OCPP 1.6, section 5.7).
+  rpc GetCompositeSchedule(GetCompositeScheduleRequest) returns (GetCompositeScheduleResponse);
 
   // GetConfiguration asks the Charge Point for the values of configuration
   // keys (OCPP 1.6, section 5.8).
@@ -86,6 +94,11 @@ service CommandService {
   // Charge Point (OCPP 1.6, section 5.15). The engine sends it once: when a
   // Differential update fails, the CSMS sends the Full list.
   rpc SendLocalList(SendLocalListRequest) returns (SendLocalListResponse);
+
+  // SetChargingProfile installs a charging profile in the Charge Point (OCPP
+  // 1.6, section 5.16). The Charge Point keeps the profile; the engine stores
+  // no copy of it.
+  rpc SetChargingProfile(SetChargingProfileRequest) returns (SetChargingProfileResponse);
 
   // TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,
   // section 5.17).
@@ -244,6 +257,46 @@ message ClearCacheResponse {
   ClearCacheStatus status = 1;
 }
 
+// ClearChargingProfileStatus is the status in ClearChargingProfile.conf (OCPP
+// 1.6, section 7.21).
+enum ClearChargingProfileStatus {
+  // Not a spec value.
+  CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED = 0;
+  // Request has been accepted and will be executed.
+  CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED = 1;
+  // No charging profiles were found matching the request.
+  CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN = 2;
+}
+
+// ClearChargingProfileRequest is ClearChargingProfile.req (OCPP 1.6, section
+// 6.13). Without id, the Charge Point removes the profiles that match all the
+// given criteria (errata v4.0, item 3.26).
+message ClearChargingProfileRequest {
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The id of the charging profile to clear. With it, the Charge
+  // Point ignores the other fields.
+  optional int32 id = 2;
+
+  // Optional. The connector for which to clear charging profiles. 0 means the
+  // charging profile for the overall Charge Point.
+  optional int32 connector_id = 3;
+
+  // Optional. The purpose of the charging profiles to clear.
+  ocppapi.ocpp16.types.v1.ChargingProfilePurposeType charging_profile_purpose = 4;
+
+  // Optional. The stackLevel for which to clear charging profiles.
+  optional int32 stack_level = 5;
+}
+
+// ClearChargingProfileResponse is ClearChargingProfile.conf (OCPP 1.6,
+// section 6.14).
+message ClearChargingProfileResponse {
+  // Required. Whether the Charge Point was able to execute the request.
+  ClearChargingProfileStatus status = 1;
+}
+
 // DataTransferRequest is DataTransfer.req sent by the Central System (OCPP
 // 1.6, section 6.15).
 message DataTransferRequest {
@@ -269,6 +322,52 @@ message DataTransferResponse {
 
   // Optional. Data in response to the request, passed through untouched.
   optional string data = 2;
+}
+
+// GetCompositeScheduleStatus is the status in GetCompositeSchedule.conf (OCPP
+// 1.6, section 7.26).
+enum GetCompositeScheduleStatus {
+  // Not a spec value.
+  GET_COMPOSITE_SCHEDULE_STATUS_UNSPECIFIED = 0;
+  // Request has been accepted and will be executed.
+  GET_COMPOSITE_SCHEDULE_STATUS_ACCEPTED = 1;
+  // Request has not been accepted and will not be executed.
+  GET_COMPOSITE_SCHEDULE_STATUS_REJECTED = 2;
+}
+
+// GetCompositeScheduleRequest is GetCompositeSchedule.req (OCPP 1.6, section
+// 6.21).
+message GetCompositeScheduleRequest {
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The connector for which the schedule is requested. 0 asks for
+  // the expected consumption of the grid connection.
+  int32 connector_id = 2;
+
+  // Required. The length of the requested schedule, in seconds.
+  int32 duration = 3;
+
+  // Optional. Forces a power or current profile.
+  ocppapi.ocpp16.types.v1.ChargingRateUnitType charging_rate_unit = 4;
+}
+
+// GetCompositeScheduleResponse is GetCompositeSchedule.conf (OCPP 1.6,
+// section 6.22).
+message GetCompositeScheduleResponse {
+  // Required. Whether the Charge Point was able to process the request.
+  GetCompositeScheduleStatus status = 1;
+
+  // Optional. The connector to which the charging schedule applies.
+  optional int32 connector_id = 2;
+
+  // Optional. The point in time to which the periods of the charging schedule
+  // are relative.
+  google.protobuf.Timestamp schedule_start = 3;
+
+  // Optional. The planned composite charging schedule: the energy consumption
+  // over time.
+  ocppapi.ocpp16.types.v1.ChargingSchedule charging_schedule = 4;
 }
 
 // GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
@@ -609,6 +708,43 @@ message SendLocalListRequest {
 message SendLocalListResponse {
   // Required. Whether the Charge Point received and applied the update.
   UpdateStatus status = 1;
+}
+
+// ChargingProfileStatus is the status in SetChargingProfile.conf (OCPP 1.6,
+// section 7.11).
+enum ChargingProfileStatus {
+  // Not a spec value.
+  CHARGING_PROFILE_STATUS_UNSPECIFIED = 0;
+  // Request has been accepted and will be executed.
+  CHARGING_PROFILE_STATUS_ACCEPTED = 1;
+  // Request has not been accepted and will not be executed.
+  CHARGING_PROFILE_STATUS_REJECTED = 2;
+  // The Charge Point does not support the request.
+  CHARGING_PROFILE_STATUS_NOT_SUPPORTED = 3;
+}
+
+// SetChargingProfileRequest is SetChargingProfile.req (OCPP 1.6, section
+// 6.43).
+message SetChargingProfileRequest {
+  // Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The connector to which the charging profile applies. With 0, a
+  // ChargePointMaxProfile limits the whole Charge Point, and a
+  // TxDefaultProfile applies to new transactions on every connector (errata
+  // v4.0, item 3.53).
+  int32 connector_id = 2;
+
+  // Required. The charging profile to set at the Charge Point. A TxProfile
+  // needs the id of its transaction (section 5.16).
+  ocppapi.ocpp16.types.v1.ChargingProfile cs_charging_profiles = 3;
+}
+
+// SetChargingProfileResponse is SetChargingProfile.conf (OCPP 1.6, section
+// 6.44).
+message SetChargingProfileResponse {
+  // Required. Whether the Charge Point accepts the charging profile.
+  ChargingProfileStatus status = 1;
 }
 
 // MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,

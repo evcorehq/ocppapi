@@ -36,6 +36,8 @@ const (
 	idle     = "Idle"
 	// Names that several operations or enumerations share.
 	stationID        = "stationId"
+	connectorID      = "connectorId"
+	statusField      = "status"
 	location         = "location"
 	idTag            = "idTag"
 	requestID        = "requestId"
@@ -66,8 +68,8 @@ func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
 
 // The Command API has one RPC per operation that the Central System initiates
 // (OCPP 1.6, chapter 5, then the Security Whitepaper, chapter 5), named as the
-// spec names it. The operations of the Smart Charging profile,
-// CertificateSigned and ExtendedTriggerMessage are not there yet.
+// spec names it. CertificateSigned and ExtendedTriggerMessage are not there
+// yet.
 func TestCommandService_operations(t *testing.T) {
 	t.Parallel()
 
@@ -77,7 +79,9 @@ func TestCommandService_operations(t *testing.T) {
 		"ChangeAvailability",
 		"ChangeConfiguration",
 		"ClearCache",
+		"ClearChargingProfile",
 		dataTransfer,
+		"GetCompositeSchedule",
 		"GetConfiguration",
 		"GetDiagnostics",
 		"GetLocalListVersion",
@@ -86,6 +90,7 @@ func TestCommandService_operations(t *testing.T) {
 		"ReserveNow",
 		"Reset",
 		"SendLocalList",
+		"SetChargingProfile",
 		"TriggerMessage",
 		"UnlockConnector",
 		"UpdateFirmware",
@@ -173,13 +178,36 @@ type specFields struct {
 func commandFields() []specFields {
 	return []specFields{
 		{
+			new(command.ClearChargingProfileRequest),
+			[]string{
+				stationID, "id", connectorID, "chargingProfilePurpose",
+				"stackLevel",
+			},
+		},
+		{
+			new(command.GetCompositeScheduleRequest),
+			[]string{
+				stationID, connectorID, "duration", "chargingRateUnit",
+			},
+		},
+		{
+			new(command.GetCompositeScheduleResponse),
+			[]string{
+				statusField, connectorID, "scheduleStart", "chargingSchedule",
+			},
+		},
+		{
+			new(command.SetChargingProfileRequest),
+			[]string{stationID, connectorID, "csChargingProfiles"},
+		},
+		{
 			new(command.RemoteStartTransactionRequest),
-			[]string{stationID, "connectorId", idTag, "chargingProfile"},
+			[]string{stationID, connectorID, idTag, "chargingProfile"},
 		},
 		{
 			new(command.ReserveNowRequest),
 			[]string{
-				stationID, "connectorId", "expiryDate", idTag,
+				stationID, connectorID, "expiryDate", idTag,
 				"parentIdTag", "reservationId",
 			},
 		},
@@ -244,7 +272,7 @@ func securityFields() []specFields {
 		},
 		{
 			new(events.SignedFirmwareStatusNotification),
-			[]string{"status", requestID},
+			[]string{statusField, requestID},
 		},
 	}
 }
@@ -285,7 +313,7 @@ func sharedFields() []specFields {
 		},
 		{
 			new(types.IdTagInfo),
-			[]string{"expiryDate", "parentIdTag", "status"},
+			[]string{"expiryDate", "parentIdTag", statusField},
 		},
 		{
 			new(types.ChargingProfile),
@@ -486,6 +514,15 @@ func commandEnums() []specEnum {
 		}},
 		{commandEnum("ClearCacheStatus"), []string{ // 7.20
 			accepted, rejected,
+		}},
+		{commandEnum("ClearChargingProfileStatus"), []string{ // 7.21
+			accepted, "Unknown",
+		}},
+		{commandEnum("GetCompositeScheduleStatus"), []string{ // 7.26
+			accepted, rejected,
+		}},
+		{commandEnum("ChargingProfileStatus"), []string{ // 7.11
+			accepted, rejected, notSupported,
 		}},
 		{commandEnum("RemoteStartStopStatus"), []string{ // 7.39
 			accepted, rejected,

@@ -4,14 +4,16 @@
 // Point's answer back as typed data.
 //
 // There is one RPC per operation, named as the spec names it (decision D4,
-// ADR 0015 in evcorehq/ocpp). The Smart Charging operations,
-// CertificateSigned and ExtendedTriggerMessage come later:
+// ADR 0015 in evcorehq/ocpp). CertificateSigned and ExtendedTriggerMessage
+// come later:
 //
 //	CancelReservation        OCPP 1.6, section 5.1
 //	ChangeAvailability       OCPP 1.6, section 5.2
 //	ChangeConfiguration      OCPP 1.6, section 5.3
 //	ClearCache               OCPP 1.6, section 5.4
+//	ClearChargingProfile     OCPP 1.6, section 5.5
 //	DataTransfer             OCPP 1.6, section 5.6
+//	GetCompositeSchedule     OCPP 1.6, section 5.7
 //	GetConfiguration         OCPP 1.6, section 5.8
 //	GetDiagnostics           OCPP 1.6, section 5.9
 //	GetLocalListVersion      OCPP 1.6, section 5.10
@@ -20,6 +22,7 @@
 //	ReserveNow               OCPP 1.6, section 5.13
 //	Reset                    OCPP 1.6, section 5.14
 //	SendLocalList            OCPP 1.6, section 5.15
+//	SetChargingProfile       OCPP 1.6, section 5.16
 //	TriggerMessage           OCPP 1.6, section 5.17
 //	UnlockConnector          OCPP 1.6, section 5.18
 //	UpdateFirmware           OCPP 1.6, section 5.19

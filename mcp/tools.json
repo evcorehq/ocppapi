@@ -236,6 +236,46 @@
     "method": "/ocppapi.ocpp16.command.v1.CommandService/ClearCache"
   },
   {
+    "name": "ocpp16_ClearChargingProfile",
+    "description": "ClearChargingProfile asks the Charge Point to remove charging profiles (OCPP 1.6, section 5.5): one profile by its id, or each profile that matches the criteria. A request with no field removes every profile.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfilePurpose": {
+          "type": "string",
+          "description": "Optional. The purpose of the charging profiles to clear.",
+          "enum": [
+            "CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE",
+            "CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE",
+            "CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE"
+          ]
+        },
+        "connectorId": {
+          "type": "integer",
+          "description": "Optional. The connector for which to clear charging profiles. 0 means the charging profile for the overall Charge Point."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Optional. The id of the charging profile to clear. With it, the Charge Point ignores the other fields."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "description": "Optional. The stackLevel for which to clear charging profiles."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ClearChargingProfile"
+  },
+  {
     "name": "ocpp16_DataTransfer",
     "description": "DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6, section 5.6). The engine passes vendorId, messageId and data through untouched.",
     "inputSchema": {
@@ -266,6 +306,43 @@
     },
     "readOnly": false,
     "method": "/ocppapi.ocpp16.command.v1.CommandService/DataTransfer"
+  },
+  {
+    "name": "ocpp16_GetCompositeSchedule",
+    "description": "GetCompositeSchedule asks the Charge Point for the schedule that results from all its charging profiles (OCPP 1.6, section 5.7).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingRateUnit": {
+          "type": "string",
+          "description": "Optional. Forces a power or current profile.",
+          "enum": [
+            "CHARGING_RATE_UNIT_TYPE_W",
+            "CHARGING_RATE_UNIT_TYPE_A"
+          ]
+        },
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. The connector for which the schedule is requested. 0 asks for the expected consumption of the grid connection."
+        },
+        "duration": {
+          "type": "integer",
+          "description": "Required. The length of the requested schedule, in seconds."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "connectorId",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/GetCompositeSchedule"
   },
   {
     "name": "ocpp16_GetConfiguration",
@@ -677,6 +754,151 @@
     },
     "readOnly": false,
     "method": "/ocppapi.ocpp16.command.v1.CommandService/SendLocalList"
+  },
+  {
+    "name": "ocpp16_SetChargingProfile",
+    "description": "SetChargingProfile installs a charging profile in the Charge Point (OCPP 1.6, section 5.16). The Charge Point keeps the profile; the engine stores no copy of it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Required. The connector to which the charging profile applies. With 0, a ChargePointMaxProfile limits the whole Charge Point, and a TxDefaultProfile applies to new transactions on every connector (errata v4.0, item 3.53)."
+        },
+        "csChargingProfiles": {
+          "type": "object",
+          "description": "Required. The charging profile to set at the Charge Point. A TxProfile needs the id of its transaction (section 5.16).",
+          "properties": {
+            "chargingProfileId": {
+              "type": "integer",
+              "description": "Required. Unique identifier for this profile."
+            },
+            "chargingProfileKind": {
+              "type": "string",
+              "description": "Required. Indicates the kind of schedule.",
+              "enum": [
+                "CHARGING_PROFILE_KIND_TYPE_ABSOLUTE",
+                "CHARGING_PROFILE_KIND_TYPE_RECURRING",
+                "CHARGING_PROFILE_KIND_TYPE_RELATIVE"
+              ]
+            },
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Required. Defines the purpose of the schedule.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE"
+              ]
+            },
+            "chargingSchedule": {
+              "type": "object",
+              "description": "Required. Contains limits for the available power or current over time.",
+              "properties": {
+                "chargingRateUnit": {
+                  "type": "string",
+                  "description": "Required. The unit of measure Limit is expressed in.",
+                  "enum": [
+                    "CHARGING_RATE_UNIT_TYPE_W",
+                    "CHARGING_RATE_UNIT_TYPE_A"
+                  ]
+                },
+                "chargingSchedulePeriod": {
+                  "type": "array",
+                  "description": "Required. List of ChargingSchedulePeriod elements, at least one.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "limit": {
+                        "type": "string",
+                        "description": "Required. Charging rate limit during the schedule period, a decimal with at most one digit after the point, for example \"32.0\"."
+                      },
+                      "numberPhases": {
+                        "type": "integer",
+                        "description": "Optional. The number of phases that can be used for charging."
+                      },
+                      "startPeriod": {
+                        "type": "integer",
+                        "description": "Required. Start of the period, in seconds from the start of schedule."
+                      }
+                    },
+                    "required": [
+                      "startPeriod",
+                      "limit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "duration": {
+                  "type": "integer",
+                  "description": "Optional. Duration of the charging schedule in seconds."
+                },
+                "minChargingRate": {
+                  "type": "string",
+                  "description": "Optional. Minimum charging rate supported by the electric vehicle, a decimal with at most one digit after the point, for example \"8.1\"."
+                },
+                "startSchedule": {
+                  "type": "string",
+                  "description": "Optional. Starting point of an absolute schedule.",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "chargingRateUnit",
+                "chargingSchedulePeriod"
+              ],
+              "additionalProperties": false
+            },
+            "recurrencyKind": {
+              "type": "string",
+              "description": "Optional. Indicates the start point of a recurrence.",
+              "enum": [
+                "RECURRENCY_KIND_TYPE_DAILY",
+                "RECURRENCY_KIND_TYPE_WEEKLY"
+              ]
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Required. Value determining level in hierarchy stack of profiles."
+            },
+            "transactionId": {
+              "type": "integer",
+              "description": "Optional. Only valid if chargingProfilePurpose is TxProfile."
+            },
+            "validFrom": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile starts to be valid.",
+              "format": "date-time"
+            },
+            "validTo": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile stops to be valid.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "chargingProfileId",
+            "stackLevel",
+            "chargingProfilePurpose",
+            "chargingProfileKind",
+            "chargingSchedule"
+          ],
+          "additionalProperties": false
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "connectorId",
+        "csChargingProfiles"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/SetChargingProfile"
   },
   {
     "name": "ocpp16_TriggerMessage",
