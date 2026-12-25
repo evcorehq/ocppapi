@@ -15,7 +15,7 @@ with the section names of Conventional Changelog. The project follows
   add them. A server that embeds `UnimplementedCommandServiceServer` does
   not change.
 - `admin.AdministrationServiceClient` has the new method
-  SetCertificateSubject, in the same way.
+  SetCertificateSubject. Code that implements this interface must add it.
 
 ### Features
 
