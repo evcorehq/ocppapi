@@ -1,0 +1,3078 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "evcore OCPP engine API",
+    "version": "v1"
+  },
+  "tags": [
+    {
+      "name": "AdministrationService",
+      "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nthe password with which a station authenticates. It does not depend on an\nOCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists."
+    },
+    {
+      "name": "CommandService",
+      "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nThe Smart Charging operations, CertificateSigned and ExtendedTriggerMessage\ncome later. Each request carries the station id and the fields of the\noperation's .req message. Each response carries the fields of the .conf\nmessage that the Charge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
+    },
+    {
+      "name": "EventsService",
+      "description": "EventsService is the Events API of OCPP 1.6. The CSMS calls Subscribe and\ngets what the Charge Points reported, as events, in the order the engine\nstored them.\n\nEach event carries the fields of the .req message that the Charge Point\nsent, as the Charge Point sent them, and the answer that the engine sent\nback where there is one. The engine stores an event in the same step as\nthe state change (outbox), so no reported fact is lost.\n\nDelivery is at least once. A CSMS that reconnects passes the id of the\nlast event it handled, and the engine sends every event after it. The CSMS\ncan see an event twice and must apply it only once, by its event_id."
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/ocpp16/events": {
+      "get": {
+        "summary": "Subscribe streams the events after SubscribeRequest.after_event_id, in\norder, then every new event as it happens. The stream ends only when\nthe CSMS cancels it or the engine stops.",
+        "operationId": "EventsService_Subscribe",
+        "responses": {
+          "200": {
+            "description": "A successful response.(streaming responses)",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/definitions/v1SubscribeResponse"
+                },
+                "error": {
+                  "$ref": "#/definitions/rpcStatus"
+                }
+              },
+              "title": "Stream result of v1SubscribeResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "afterEventId",
+            "description": "The event_id of the last event the CSMS handled. The stream starts with\nthe event after it. Empty starts with the oldest event the engine keeps.\nProposal: how long the engine keeps events is left to M2.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "EventsService"
+        ]
+      }
+    },
+    "/v1/stations": {
+      "get": {
+        "summary": "ListStations returns the stations, in pages, ordered by station id.",
+        "operationId": "AdministrationService_ListStations",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListStationsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pageSize",
+            "description": "The largest number of stations to return, up to 1000. 0 means 100.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "The next_page_token of the page before. Empty means the first page.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      },
+      "post": {
+        "summary": "CreateStation adds a station, so that it may connect.",
+        "operationId": "AdministrationService_CreateStation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CreateStationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "CreateStationRequest describes the station to add.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateStationRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}": {
+      "get": {
+        "summary": "GetStation returns one station.",
+        "operationId": "AdministrationService_GetStation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetStationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The station identity.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      },
+      "delete": {
+        "summary": "DeleteStation removes a station and everything the engine keeps about\nit, such as its transactions and its events. It closes the station's\nconnection. This cannot be undone. Proposal.",
+        "operationId": "AdministrationService_DeleteStation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeleteStationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The station identity.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/authorization-key": {
+      "post": {
+        "summary": "SetAuthorizationKey changes the password that the engine accepts from a\nstation. It does not tell the station: use it for a station whose\npassword is set by hand. To change the password over OCPP, send\nChangeConfiguration of AuthorizationKey with the Command API: when the\nstation accepts it, the engine records the new password (OCPP 1.6\nSecurity Whitepaper, use case A01).",
+        "operationId": "AdministrationService_SetAuthorizationKey",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SetAuthorizationKeyResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The station identity.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AdministrationServiceSetAuthorizationKeyBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/CancelReservation": {
+      "post": {
+        "summary": "CancelReservation asks the Charge Point to cancel a reservation (OCPP\n1.6, section 5.1).",
+        "operationId": "CommandService_CancelReservation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CancelReservationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceCancelReservationBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/ChangeAvailability": {
+      "post": {
+        "summary": "ChangeAvailability asks the Charge Point to change the availability of\na connector or of the whole Charge Point (OCPP 1.6, section 5.2).",
+        "operationId": "CommandService_ChangeAvailability",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ChangeAvailabilityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceChangeAvailabilityBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/ChangeConfiguration": {
+      "post": {
+        "summary": "ChangeConfiguration asks the Charge Point to change a configuration key\n(OCPP 1.6, section 5.3).",
+        "operationId": "CommandService_ChangeConfiguration",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ChangeConfigurationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceChangeConfigurationBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/ClearCache": {
+      "post": {
+        "summary": "ClearCache asks the Charge Point to clear its Authorization Cache (OCPP\n1.6, section 5.4).",
+        "operationId": "CommandService_ClearCache",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ClearCacheResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceClearCacheBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/DataTransfer": {
+      "post": {
+        "summary": "DataTransfer sends vendor-specific data to the Charge Point (OCPP 1.6,\nsection 5.6). The engine passes vendorId, messageId and data through\nuntouched.",
+        "operationId": "CommandService_DataTransfer",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ocpp16CommandV1DataTransferResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CommandServiceDataTransferBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/DeleteCertificate": {
+      "post": {
+        "summary": "DeleteCertificate asks the Charge Point to delete an installed\ncertificate (OCPP 1.6 Security Whitepaper, use case M04).",
+        "operationId": "CommandService_DeleteCertificate",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeleteCertificateResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceDeleteCertificateBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetConfiguration": {
+      "post": {
+        "summary": "GetConfiguration asks the Charge Point for the values of configuration\nkeys (OCPP 1.6, section 5.8).",
+        "operationId": "CommandService_GetConfiguration",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetConfigurationResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetConfigurationBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetDiagnostics": {
+      "post": {
+        "summary": "GetDiagnostics asks the Charge Point to upload its diagnostics to a\nlocation (OCPP 1.6, section 5.9). The Charge Point reports the upload\nwith DiagnosticsStatusNotification, which the Events API carries.",
+        "operationId": "CommandService_GetDiagnostics",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetDiagnosticsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetDiagnosticsBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetInstalledCertificateIds": {
+      "post": {
+        "summary": "GetInstalledCertificateIds asks the Charge Point which root\ncertificates it has (OCPP 1.6 Security Whitepaper, use case M03).",
+        "operationId": "CommandService_GetInstalledCertificateIds",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetInstalledCertificateIdsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetInstalledCertificateIdsBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetLocalListVersion": {
+      "post": {
+        "summary": "GetLocalListVersion asks the Charge Point for the version of its Local\nAuthorization List (OCPP 1.6, section 5.10).",
+        "operationId": "CommandService_GetLocalListVersion",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetLocalListVersionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetLocalListVersionBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/GetLog": {
+      "post": {
+        "summary": "GetLog asks the Charge Point to upload a log file (OCPP 1.6 Security\nWhitepaper, use case N01). The Charge Point reports the upload with\nLogStatusNotification, which the Events API carries.",
+        "operationId": "CommandService_GetLog",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetLogResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceGetLogBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/InstallCertificate": {
+      "post": {
+        "summary": "InstallCertificate asks the Charge Point to install a root certificate\n(OCPP 1.6 Security Whitepaper, use case M05).",
+        "operationId": "CommandService_InstallCertificate",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1InstallCertificateResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceInstallCertificateBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/RemoteStartTransaction": {
+      "post": {
+        "summary": "RemoteStartTransaction asks the Charge Point to start a transaction\n(OCPP 1.6, section 5.11).",
+        "operationId": "CommandService_RemoteStartTransaction",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RemoteStartTransactionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceRemoteStartTransactionBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/RemoteStopTransaction": {
+      "post": {
+        "summary": "RemoteStopTransaction asks the Charge Point to stop a transaction (OCPP\n1.6, section 5.12).",
+        "operationId": "CommandService_RemoteStopTransaction",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RemoteStopTransactionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceRemoteStopTransactionBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/ReserveNow": {
+      "post": {
+        "summary": "ReserveNow asks the Charge Point to reserve a connector for an idTag\n(OCPP 1.6, section 5.13).",
+        "operationId": "CommandService_ReserveNow",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ReserveNowResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceReserveNowBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/Reset": {
+      "post": {
+        "summary": "Reset asks the Charge Point to reset itself (OCPP 1.6, section 5.14).",
+        "operationId": "CommandService_Reset",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ResetResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceResetBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/SendLocalList": {
+      "post": {
+        "summary": "SendLocalList sends a Local Authorization List, or changes to it, to the\nCharge Point (OCPP 1.6, section 5.15). The engine sends it once: when a\nDifferential update fails, the CSMS sends the Full list.",
+        "operationId": "CommandService_SendLocalList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SendLocalListResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceSendLocalListBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/SignedUpdateFirmware": {
+      "post": {
+        "summary": "SignedUpdateFirmware asks the Charge Point to install firmware that the\nmanufacturer signed (OCPP 1.6 Security Whitepaper, use case L01). The\nCharge Point reports its progress with\nSignedFirmwareStatusNotification, which the Events API carries.",
+        "operationId": "CommandService_SignedUpdateFirmware",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SignedUpdateFirmwareResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceSignedUpdateFirmwareBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/TriggerMessage": {
+      "post": {
+        "summary": "TriggerMessage asks the Charge Point to send a message now (OCPP 1.6,\nsection 5.17).",
+        "operationId": "CommandService_TriggerMessage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1TriggerMessageResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceTriggerMessageBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/UnlockConnector": {
+      "post": {
+        "summary": "UnlockConnector asks the Charge Point to unlock a connector (OCPP 1.6,\nsection 5.18).",
+        "operationId": "CommandService_UnlockConnector",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1UnlockConnectorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceUnlockConnectorBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp16/UpdateFirmware": {
+      "post": {
+        "summary": "UpdateFirmware asks the Charge Point to install new firmware (OCPP 1.6,\nsection 5.19). The Charge Point reports its progress with\nFirmwareStatusNotification, which the Events API carries.",
+        "operationId": "CommandService_UpdateFirmware",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1UpdateFirmwareResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CommandServiceUpdateFirmwareBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/security-profile": {
+      "put": {
+        "summary": "SetSecurityProfile changes the security profile of a station by hand,\nto any profile. The engine uses it from the next connection on. A\nstation that changes its own profile after ChangeConfiguration of\nSecurityProfile needs no call: the engine records it (OCPP 1.6 Security\nWhitepaper, use case A05).",
+        "operationId": "AdministrationService_SetSecurityProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SetSecurityProfileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The station identity.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AdministrationServiceSetSecurityProfileBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdministrationService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AdministrationServiceSetAuthorizationKeyBody": {
+      "type": "object",
+      "properties": {
+        "authorizationKey": {
+          "type": "string",
+          "description": "Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40\ncharacters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset,\nthe engine makes one."
+        }
+      },
+      "description": "SetAuthorizationKeyRequest gives the new password of a station."
+    },
+    "AdministrationServiceSetSecurityProfileBody": {
+      "type": "object",
+      "properties": {
+        "securityProfile": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The security profile, 0 to 3."
+        }
+      },
+      "description": "SetSecurityProfileRequest gives the new security profile of a station."
+    },
+    "CommandServiceCancelReservationBody": {
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Id of the reservation to cancel."
+        }
+      },
+      "description": "CancelReservationRequest is CancelReservation.req (OCPP 1.6, section 6.5)."
+    },
+    "CommandServiceChangeAvailabilityBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The id of the connector. 0 means the Charge Point and all\nconnectors."
+        },
+        "type": {
+          "$ref": "#/definitions/v1AvailabilityType",
+          "description": "Required. The type of availability change."
+        }
+      },
+      "description": "ChangeAvailabilityRequest is ChangeAvailability.req (OCPP 1.6, section\n6.7)."
+    },
+    "CommandServiceChangeConfigurationBody": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Required. The name of the configuration setting to change (CiString50)."
+        },
+        "value": {
+          "type": "string",
+          "description": "Required. The new value (CiString500)."
+        }
+      },
+      "description": "ChangeConfigurationRequest is ChangeConfiguration.req (OCPP 1.6, section\n6.9)."
+    },
+    "CommandServiceClearCacheBody": {
+      "type": "object",
+      "description": "ClearCacheRequest is ClearCache.req (OCPP 1.6, section 6.11). The .req has\nno fields."
+    },
+    "CommandServiceDeleteCertificateBody": {
+      "type": "object",
+      "properties": {
+        "certificateHashData": {
+          "$ref": "#/definitions/v1CertificateHashDataType",
+          "description": "Required. Indicates the certificate of which deletion is requested."
+        }
+      },
+      "description": "DeleteCertificateRequest is DeleteCertificate.req (OCPP 1.6 Security\nWhitepaper, section 5.3)."
+    },
+    "CommandServiceGetConfigurationBody": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. The keys to get (each a CiString50). Empty asks for every key."
+        }
+      },
+      "description": "GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23)."
+    },
+    "CommandServiceGetDiagnosticsBody": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "Required. The location (directory) where the diagnostics file shall be\nuploaded to (anyURI)."
+        },
+        "retries": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. How many times the Charge Point must retry to upload the\ndiagnostics before giving up (errata v4.0, item 3.50)."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The interval in seconds after which a retry may be attempted."
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. The date and time of the oldest logging information to\ninclude."
+        },
+        "stopTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. The date and time of the latest logging information to\ninclude."
+        }
+      },
+      "description": "GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25)."
+    },
+    "CommandServiceGetInstalledCertificateIdsBody": {
+      "type": "object",
+      "properties": {
+        "certificateType": {
+          "$ref": "#/definitions/v1CertificateUseEnumType",
+          "description": "Required. Indicates the type of certificates requested."
+        }
+      },
+      "description": "GetInstalledCertificateIdsRequest is GetInstalledCertificateIds.req (OCPP\n1.6 Security Whitepaper, section 5.7)."
+    },
+    "CommandServiceGetLocalListVersionBody": {
+      "type": "object",
+      "description": "GetLocalListVersionRequest is GetLocalListVersion.req (OCPP 1.6, section\n6.27). The .req has no fields."
+    },
+    "CommandServiceGetLogBody": {
+      "type": "object",
+      "properties": {
+        "logType": {
+          "$ref": "#/definitions/v1LogEnumType",
+          "description": "Required. This contains the type of log file that the Charge Point\nshould send."
+        },
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The Id of this request."
+        },
+        "retries": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. This specifies how many times the Charge Point must try to\nupload the log before giving up. If this field is not present, it is\nleft to Charge Point to decide how many times it wants to retry."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The interval in seconds after which a retry may be attempted.\nIf this field is not present, it is left to Charge Point to decide how\nlong to wait between attempts."
+        },
+        "log": {
+          "$ref": "#/definitions/v1LogParametersType",
+          "description": "Required. This field specifies the requested log and the location to\nwhich the log should be sent."
+        }
+      },
+      "description": "GetLogRequest is GetLog.req (OCPP 1.6 Security Whitepaper, section 5.9)."
+    },
+    "CommandServiceInstallCertificateBody": {
+      "type": "object",
+      "properties": {
+        "certificateType": {
+          "$ref": "#/definitions/v1CertificateUseEnumType",
+          "description": "Required. Indicates the certificate type that is sent."
+        },
+        "certificate": {
+          "type": "string",
+          "description": "Required. An PEM encoded X.509 certificate (string[0..5500])."
+        }
+      },
+      "description": "InstallCertificateRequest is InstallCertificate.req (OCPP 1.6 Security\nWhitepaper, section 5.11)."
+    },
+    "CommandServiceRemoteStartTransactionBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Number of the connector on which to start the transaction.\nGreater than 0."
+        },
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier that the Charge Point must use to start the\ntransaction (IdToken, CiString20)."
+        },
+        "chargingProfile": {
+          "$ref": "#/definitions/v1ChargingProfile",
+          "description": "Optional. Charging profile to be used by the Charge Point for the\nrequested transaction. Its purpose must be TxProfile."
+        }
+      },
+      "description": "RemoteStartTransactionRequest is RemoteStartTransaction.req (OCPP 1.6,\nsection 6.33)."
+    },
+    "CommandServiceRemoteStopTransactionBody": {
+      "type": "object",
+      "properties": {
+        "transactionId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The identifier of the transaction to stop."
+        }
+      },
+      "description": "RemoteStopTransactionRequest is RemoteStopTransaction.req (OCPP 1.6,\nsection 6.35)."
+    },
+    "CommandServiceReserveNowBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The id of the connector to be reserved. 0 means that the\nreservation is not for a specific connector."
+        },
+        "expiryDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. The date and time when the reservation ends."
+        },
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier for which the Charge Point has to reserve a\nconnector (IdToken, CiString20)."
+        },
+        "parentIdTag": {
+          "type": "string",
+          "description": "Optional. The parent idTag (IdToken, CiString20)."
+        },
+        "reservationId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Unique id for this reservation."
+        }
+      },
+      "description": "ReserveNowRequest is ReserveNow.req (OCPP 1.6, section 6.37)."
+    },
+    "CommandServiceResetBody": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/v1ResetType",
+          "description": "Required. The type of reset."
+        }
+      },
+      "description": "ResetRequest is Reset.req (OCPP 1.6, section 6.39)."
+    },
+    "CommandServiceSendLocalListBody": {
+      "type": "object",
+      "properties": {
+        "listVersion": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The version of the list after the update. Not 0 or -1 (errata\nv4.0, item 3.52)."
+        },
+        "localAuthorizationList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1AuthorizationData"
+          },
+          "description": "Optional. The new list of a Full update, or the changes of a\nDifferential update. Each idTag appears once."
+        },
+        "updateType": {
+          "$ref": "#/definitions/v1UpdateType",
+          "description": "Required. The type of update."
+        }
+      },
+      "description": "SendLocalListRequest is SendLocalList.req (OCPP 1.6, section 6.41)."
+    },
+    "CommandServiceSignedUpdateFirmwareBody": {
+      "type": "object",
+      "properties": {
+        "retries": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. This specifies how many times Charge Point must try to\ndownload the firmware before giving up. If this field is not present,\nit is left to Charge Point to decide how many times it wants to retry."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The interval in seconds after which a retry may be attempted.\nIf this field is not present, it is left to Charge Point to decide how\nlong to wait between attempts."
+        },
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The Id of this request."
+        },
+        "firmware": {
+          "$ref": "#/definitions/v1FirmwareType",
+          "description": "Required. Specifies the firmware to be updated on the Charge Point."
+        }
+      },
+      "description": "SignedUpdateFirmwareRequest is SignedUpdateFirmware.req (OCPP 1.6 Security\nWhitepaper, section 5.21)."
+    },
+    "CommandServiceTriggerMessageBody": {
+      "type": "object",
+      "properties": {
+        "requestedMessage": {
+          "$ref": "#/definitions/v1MessageTrigger",
+          "description": "Required. The message that the Charge Point should send."
+        },
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The connector to which the request applies. Greater than 0."
+        }
+      },
+      "description": "TriggerMessageRequest is TriggerMessage.req (OCPP 1.6, section 6.51)."
+    },
+    "CommandServiceUnlockConnectorBody": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector to unlock. Greater than 0."
+        }
+      },
+      "description": "UnlockConnectorRequest is UnlockConnector.req (OCPP 1.6, section 6.53)."
+    },
+    "CommandServiceUpdateFirmwareBody": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "Required. The location from which to retrieve the firmware (anyURI)."
+        },
+        "retries": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. How many times the Charge Point must try to download the\nfirmware before giving up."
+        },
+        "retrieveDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. The date and time after which the Charge Point is allowed to\nretrieve the (new) firmware."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The interval in seconds after which a retry may be attempted."
+        }
+      },
+      "description": "UpdateFirmwareRequest is UpdateFirmware.req (OCPP 1.6, section 6.55)."
+    },
+    "eventsV1DataTransfer": {
+      "type": "object",
+      "properties": {
+        "vendorId": {
+          "type": "string",
+          "description": "Required. Identifies the vendor-specific implementation (CiString255)."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Optional. Additional identification field (CiString50)."
+        },
+        "data": {
+          "type": "string",
+          "description": "Optional. The data the Charge Point sent."
+        },
+        "status": {
+          "$ref": "#/definitions/v1DataTransferStatus",
+          "description": "The status that the engine answered. UNSPECIFIED when the engine\nanswered with a CALLERROR because the Decider gave no answer."
+        },
+        "responseData": {
+          "type": "string",
+          "description": "Optional. The data that the engine answered."
+        }
+      },
+      "description": "DataTransfer is DataTransfer.req sent by the Charge Point (OCPP 1.6,\nsection 6.15) and the DataTransfer.conf that the engine sent (section\n6.16). The data passes through untouched."
+    },
+    "ocpp16CommandV1DataTransferResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1DataTransferStatus",
+          "description": "Required. The success or failure of the data transfer."
+        },
+        "data": {
+          "type": "string",
+          "description": "Optional. Data in response to the request, passed through untouched."
+        }
+      },
+      "description": "DataTransferResponse is DataTransfer.conf sent by the Charge Point (OCPP\n1.6, section 6.16)."
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1AuthorizationData": {
+      "type": "object",
+      "properties": {
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier to which this authorization applies (IdToken,\nCiString20)."
+        },
+        "idTagInfo": {
+          "$ref": "#/definitions/v1IdTagInfo",
+          "description": "Optional, required when the update is Full. In a Differential update an\nentry with it is added or updated, and an entry without it is deleted\nfrom the list."
+        }
+      },
+      "description": "AuthorizationData is one entry of a Local Authorization List update (OCPP\n1.6, section 7.1)."
+    },
+    "v1AuthorizationStatus": {
+      "type": "string",
+      "enum": [
+        "AUTHORIZATION_STATUS_UNSPECIFIED",
+        "AUTHORIZATION_STATUS_ACCEPTED",
+        "AUTHORIZATION_STATUS_BLOCKED",
+        "AUTHORIZATION_STATUS_EXPIRED",
+        "AUTHORIZATION_STATUS_INVALID",
+        "AUTHORIZATION_STATUS_CONCURRENT_TX"
+      ],
+      "default": "AUTHORIZATION_STATUS_UNSPECIFIED",
+      "description": "AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).\n\n - AUTHORIZATION_STATUS_UNSPECIFIED: Not a spec value.\n - AUTHORIZATION_STATUS_ACCEPTED: Identifier is allowed for charging.\n - AUTHORIZATION_STATUS_BLOCKED: Identifier has been blocked. Not allowed for charging.\n - AUTHORIZATION_STATUS_EXPIRED: Identifier has expired. Not allowed for charging.\n - AUTHORIZATION_STATUS_INVALID: Identifier is unknown. Not allowed for charging.\n - AUTHORIZATION_STATUS_CONCURRENT_TX: Identifier is already involved in another transaction and multiple\ntransactions are not allowed."
+    },
+    "v1AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "AVAILABILITY_STATUS_UNSPECIFIED",
+        "AVAILABILITY_STATUS_ACCEPTED",
+        "AVAILABILITY_STATUS_REJECTED",
+        "AVAILABILITY_STATUS_SCHEDULED"
+      ],
+      "default": "AVAILABILITY_STATUS_UNSPECIFIED",
+      "description": "AvailabilityStatus is the status in ChangeAvailability.conf (OCPP 1.6,\nsection 7.3).\n\n - AVAILABILITY_STATUS_UNSPECIFIED: Not a spec value.\n - AVAILABILITY_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - AVAILABILITY_STATUS_REJECTED: Request has not been accepted and will not be executed.\n - AVAILABILITY_STATUS_SCHEDULED: Request has been accepted and will be executed when transaction(s) in\nprogress have finished."
+    },
+    "v1AvailabilityType": {
+      "type": "string",
+      "enum": [
+        "AVAILABILITY_TYPE_UNSPECIFIED",
+        "AVAILABILITY_TYPE_INOPERATIVE",
+        "AVAILABILITY_TYPE_OPERATIVE"
+      ],
+      "default": "AVAILABILITY_TYPE_UNSPECIFIED",
+      "description": "AvailabilityType is the type in ChangeAvailability.req (OCPP 1.6, section\n7.4).\n\n - AVAILABILITY_TYPE_UNSPECIFIED: Not a spec value.\n - AVAILABILITY_TYPE_INOPERATIVE: Inoperative: charging not possible.\n - AVAILABILITY_TYPE_OPERATIVE: Operative: charging possible."
+    },
+    "v1BootNotification": {
+      "type": "object",
+      "properties": {
+        "chargeBoxSerialNumber": {
+          "type": "string",
+          "description": "Optional. The serial number of the Charge Box (CiString25)."
+        },
+        "chargePointModel": {
+          "type": "string",
+          "description": "Required. The model of the Charge Point (CiString20)."
+        },
+        "chargePointSerialNumber": {
+          "type": "string",
+          "description": "Optional. The serial number of the Charge Point (CiString25)."
+        },
+        "chargePointVendor": {
+          "type": "string",
+          "description": "Required. The vendor of the Charge Point (CiString20)."
+        },
+        "firmwareVersion": {
+          "type": "string",
+          "description": "Optional. The firmware version of the Charge Point (CiString50)."
+        },
+        "iccid": {
+          "type": "string",
+          "description": "Optional. The ICCID of the modem's SIM card (CiString20)."
+        },
+        "imsi": {
+          "type": "string",
+          "description": "Optional. The IMSI of the modem's SIM card (CiString20)."
+        },
+        "meterSerialNumber": {
+          "type": "string",
+          "description": "Optional. The serial number of the main electrical meter (CiString25)."
+        },
+        "meterType": {
+          "type": "string",
+          "description": "Optional. The type of the main electrical meter (CiString25)."
+        },
+        "status": {
+          "$ref": "#/definitions/v1RegistrationStatus",
+          "description": "The status that the engine answered."
+        },
+        "interval": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The interval in seconds that the engine answered."
+        }
+      },
+      "description": "BootNotification is BootNotification.req (OCPP 1.6, section 6.3) and the\nstatus and interval of the BootNotification.conf that the engine sent\n(section 6.4)."
+    },
+    "v1CancelReservationResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1CancelReservationStatus",
+          "description": "Required. The success or failure of the cancelling."
+        }
+      },
+      "description": "CancelReservationResponse is CancelReservation.conf (OCPP 1.6, section\n6.6)."
+    },
+    "v1CancelReservationStatus": {
+      "type": "string",
+      "enum": [
+        "CANCEL_RESERVATION_STATUS_UNSPECIFIED",
+        "CANCEL_RESERVATION_STATUS_ACCEPTED",
+        "CANCEL_RESERVATION_STATUS_REJECTED"
+      ],
+      "default": "CANCEL_RESERVATION_STATUS_UNSPECIFIED",
+      "description": "CancelReservationStatus is the status in CancelReservation.conf (OCPP 1.6,\nsection 7.5).\n\n - CANCEL_RESERVATION_STATUS_UNSPECIFIED: Not a spec value.\n - CANCEL_RESERVATION_STATUS_ACCEPTED: Reservation for the identifier has been cancelled.\n - CANCEL_RESERVATION_STATUS_REJECTED: Reservation could not be cancelled, because there is no reservation\nactive for the identifier."
+    },
+    "v1CertificateHashDataType": {
+      "type": "object",
+      "properties": {
+        "hashAlgorithm": {
+          "$ref": "#/definitions/v1HashAlgorithmEnumType",
+          "description": "Required. Used algorithms for the hashes provided."
+        },
+        "issuerNameHash": {
+          "type": "string",
+          "description": "Required. The hash of the issuer's distinguished name (DN), that must\nbe calculated over the DER encoding of the issuer's name field in the\ncertificate being checked. The hash is represented in hexbinary format\n(i.e. each byte is represented by 2 hexadecimal digits)\n(CiString128Type)."
+        },
+        "issuerKeyHash": {
+          "type": "string",
+          "description": "Required. The hash of the DER encoded public key: the value (excluding\ntag and length) of the subject public key field in the issuer's\ncertificate. The hash is represented in hexbinary format (i.e. each\nbyte is represented by 2 hexadecimal digits) (CiString128Type)."
+        },
+        "serialNumber": {
+          "type": "string",
+          "description": "Required. The serial number as a hexadecimal string without leading\nzeroes (and without the prefix 0x). For example: the serial number with\ndecimal value 4095 will be represented as \"FFF\" (CiString40Type)."
+        }
+      },
+      "description": "CertificateHashDataType identifies a certificate (OCPP 1.6 Security\nWhitepaper, section 6.1)."
+    },
+    "v1CertificateStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+        "CERTIFICATE_STATUS_ENUM_TYPE_FAILED",
+        "CERTIFICATE_STATUS_ENUM_TYPE_REJECTED"
+      ],
+      "default": "CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "CertificateStatusEnumType is the status in InstallCertificate.conf (OCPP\n1.6 Security Whitepaper, section 6.3).\n\n - CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED: The installation of the certificate succeeded.\n - CERTIFICATE_STATUS_ENUM_TYPE_FAILED: The certificate is valid and correct, but there is another reason the\ninstallation did not succeed.\n - CERTIFICATE_STATUS_ENUM_TYPE_REJECTED: The certificate is invalid and/or incorrect OR the CPO tries to install\nmore certificates than allowed."
+    },
+    "v1CertificateUseEnumType": {
+      "type": "string",
+      "enum": [
+        "CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED",
+        "CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE",
+        "CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE"
+      ],
+      "default": "CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED",
+      "description": "CertificateUseEnumType is the certificateType in InstallCertificate.req and\nGetInstalledCertificateIds.req (OCPP 1.6 Security Whitepaper, section 6.4).\n\n - CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_USE_ENUM_TYPE_CENTRAL_SYSTEM_ROOT_CERTIFICATE: Root certificate, used by the CA to sign the Central System and Charge\nPoint certificate.\n - CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE: Root certificate for verification of the Manufacturer certificate."
+    },
+    "v1ChangeAvailabilityResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1AvailabilityStatus",
+          "description": "Required. Whether the Charge Point can perform the change."
+        }
+      },
+      "description": "ChangeAvailabilityResponse is ChangeAvailability.conf (OCPP 1.6, section\n6.8)."
+    },
+    "v1ChangeConfigurationResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ConfigurationStatus",
+          "description": "Required. Whether the Charge Point was able to change the setting."
+        }
+      },
+      "description": "ChangeConfigurationResponse is ChangeConfiguration.conf (OCPP 1.6, section\n6.10)."
+    },
+    "v1ChargePointErrorCode": {
+      "type": "string",
+      "enum": [
+        "CHARGE_POINT_ERROR_CODE_UNSPECIFIED",
+        "CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR",
+        "CHARGE_POINT_ERROR_CODE_GROUND_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE",
+        "CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR",
+        "CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT",
+        "CHARGE_POINT_ERROR_CODE_NO_ERROR",
+        "CHARGE_POINT_ERROR_CODE_OTHER_ERROR",
+        "CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE",
+        "CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_READER_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_RESET_FAILURE",
+        "CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE",
+        "CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL"
+      ],
+      "default": "CHARGE_POINT_ERROR_CODE_UNSPECIFIED",
+      "description": "ChargePointErrorCode is the error code in a StatusNotification (OCPP 1.6,\nsection 7.6).\n\n - CHARGE_POINT_ERROR_CODE_UNSPECIFIED: Not a spec value.\n - CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE: ConnectorLockFailure.\n - CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR: EVCommunicationError.\n - CHARGE_POINT_ERROR_CODE_GROUND_FAILURE: GroundFailure.\n - CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE: HighTemperature.\n - CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR: InternalError.\n - CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT: LocalListConflict.\n - CHARGE_POINT_ERROR_CODE_NO_ERROR: NoError.\n - CHARGE_POINT_ERROR_CODE_OTHER_ERROR: OtherError.\n - CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE: OverCurrentFailure.\n - CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE: OverVoltage.\n - CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE: PowerMeterFailure.\n - CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE: PowerSwitchFailure.\n - CHARGE_POINT_ERROR_CODE_READER_FAILURE: ReaderFailure.\n - CHARGE_POINT_ERROR_CODE_RESET_FAILURE: ResetFailure.\n - CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE: UnderVoltage.\n - CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL: WeakSignal."
+    },
+    "v1ChargePointStatus": {
+      "type": "string",
+      "enum": [
+        "CHARGE_POINT_STATUS_UNSPECIFIED",
+        "CHARGE_POINT_STATUS_AVAILABLE",
+        "CHARGE_POINT_STATUS_PREPARING",
+        "CHARGE_POINT_STATUS_CHARGING",
+        "CHARGE_POINT_STATUS_SUSPENDED_EVSE",
+        "CHARGE_POINT_STATUS_SUSPENDED_EV",
+        "CHARGE_POINT_STATUS_FINISHING",
+        "CHARGE_POINT_STATUS_RESERVED",
+        "CHARGE_POINT_STATUS_UNAVAILABLE",
+        "CHARGE_POINT_STATUS_FAULTED"
+      ],
+      "default": "CHARGE_POINT_STATUS_UNSPECIFIED",
+      "description": "ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section\n7.7).\n\n - CHARGE_POINT_STATUS_UNSPECIFIED: Not a spec value.\n - CHARGE_POINT_STATUS_AVAILABLE: Available.\n - CHARGE_POINT_STATUS_PREPARING: Preparing.\n - CHARGE_POINT_STATUS_CHARGING: Charging.\n - CHARGE_POINT_STATUS_SUSPENDED_EVSE: SuspendedEVSE.\n - CHARGE_POINT_STATUS_SUSPENDED_EV: SuspendedEV.\n - CHARGE_POINT_STATUS_FINISHING: Finishing.\n - CHARGE_POINT_STATUS_RESERVED: Reserved.\n - CHARGE_POINT_STATUS_UNAVAILABLE: Unavailable.\n - CHARGE_POINT_STATUS_FAULTED: Faulted."
+    },
+    "v1ChargingProfile": {
+      "type": "object",
+      "properties": {
+        "chargingProfileId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Unique identifier for this profile."
+        },
+        "transactionId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Only valid if chargingProfilePurpose is TxProfile."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Value determining level in hierarchy stack of profiles."
+        },
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/v1ChargingProfilePurposeType",
+          "description": "Required. Defines the purpose of the schedule."
+        },
+        "chargingProfileKind": {
+          "$ref": "#/definitions/v1ChargingProfileKindType",
+          "description": "Required. Indicates the kind of schedule."
+        },
+        "recurrencyKind": {
+          "$ref": "#/definitions/v1RecurrencyKindType",
+          "description": "Optional. Indicates the start point of a recurrence."
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Point in time at which the profile starts to be valid."
+        },
+        "validTo": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Point in time at which the profile stops to be valid."
+        },
+        "chargingSchedule": {
+          "$ref": "#/definitions/v1ChargingSchedule",
+          "description": "Required. Contains limits for the available power or current over time."
+        }
+      },
+      "description": "ChargingProfile is a charging profile (OCPP 1.6, section 7.8)."
+    },
+    "v1ChargingProfileKindType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED",
+        "CHARGING_PROFILE_KIND_TYPE_ABSOLUTE",
+        "CHARGING_PROFILE_KIND_TYPE_RECURRING",
+        "CHARGING_PROFILE_KIND_TYPE_RELATIVE"
+      ],
+      "default": "CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED",
+      "description": "ChargingProfileKindType is the kind of a ChargingProfile (OCPP 1.6,\nsection 7.9).\n\n - CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_KIND_TYPE_ABSOLUTE: Absolute.\n - CHARGING_PROFILE_KIND_TYPE_RECURRING: Recurring.\n - CHARGING_PROFILE_KIND_TYPE_RELATIVE: Relative."
+    },
+    "v1ChargingProfilePurposeType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED",
+        "CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE",
+        "CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE",
+        "CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE"
+      ],
+      "default": "CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED",
+      "description": "ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,\nsection 7.10).\n\n - CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE: ChargePointMaxProfile.\n - CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE: TxDefaultProfile.\n - CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE: TxProfile."
+    },
+    "v1ChargingRateUnitType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_RATE_UNIT_TYPE_UNSPECIFIED",
+        "CHARGING_RATE_UNIT_TYPE_W",
+        "CHARGING_RATE_UNIT_TYPE_A"
+      ],
+      "default": "CHARGING_RATE_UNIT_TYPE_UNSPECIFIED",
+      "description": "ChargingRateUnitType is the unit of a ChargingSchedule (OCPP 1.6, section\n7.12).\n\n - CHARGING_RATE_UNIT_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_RATE_UNIT_TYPE_W: W: Watts (power).\n - CHARGING_RATE_UNIT_TYPE_A: A: Amperes (current)."
+    },
+    "v1ChargingSchedule": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Duration of the charging schedule in seconds."
+        },
+        "startSchedule": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Starting point of an absolute schedule."
+        },
+        "chargingRateUnit": {
+          "$ref": "#/definitions/v1ChargingRateUnitType",
+          "description": "Required. The unit of measure Limit is expressed in."
+        },
+        "chargingSchedulePeriod": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ChargingSchedulePeriod"
+          },
+          "description": "Required. List of ChargingSchedulePeriod elements, at least one."
+        },
+        "minChargingRate": {
+          "type": "string",
+          "description": "Optional. Minimum charging rate supported by the electric vehicle, a\ndecimal with at most one digit after the point, for example \"8.1\"."
+        }
+      },
+      "description": "ChargingSchedule is a charging schedule (OCPP 1.6, section 7.13)."
+    },
+    "v1ChargingSchedulePeriod": {
+      "type": "object",
+      "properties": {
+        "startPeriod": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Start of the period, in seconds from the start of schedule."
+        },
+        "limit": {
+          "type": "string",
+          "description": "Required. Charging rate limit during the schedule period, a decimal with\nat most one digit after the point, for example \"32.0\"."
+        },
+        "numberPhases": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The number of phases that can be used for charging."
+        }
+      },
+      "description": "ChargingSchedulePeriod is one period of a ChargingSchedule (OCPP 1.6,\nsection 7.14)."
+    },
+    "v1ClearCacheResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ClearCacheStatus",
+          "description": "Required. Whether the Charge Point executed the command."
+        }
+      },
+      "description": "ClearCacheResponse is ClearCache.conf (OCPP 1.6, section 6.12)."
+    },
+    "v1ClearCacheStatus": {
+      "type": "string",
+      "enum": [
+        "CLEAR_CACHE_STATUS_UNSPECIFIED",
+        "CLEAR_CACHE_STATUS_ACCEPTED",
+        "CLEAR_CACHE_STATUS_REJECTED"
+      ],
+      "default": "CLEAR_CACHE_STATUS_UNSPECIFIED",
+      "description": "ClearCacheStatus is the status in ClearCache.conf (OCPP 1.6, section 7.20).\n\n - CLEAR_CACHE_STATUS_UNSPECIFIED: Not a spec value.\n - CLEAR_CACHE_STATUS_ACCEPTED: Command has been executed.\n - CLEAR_CACHE_STATUS_REJECTED: Command has not been executed."
+    },
+    "v1CommandServiceDataTransferBody": {
+      "type": "object",
+      "properties": {
+        "vendorId": {
+          "type": "string",
+          "description": "Required. Identifies the vendor-specific implementation (CiString255)."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Optional. Additional identification field (CiString50)."
+        },
+        "data": {
+          "type": "string",
+          "description": "Optional. Data without specified length or format, passed through\nuntouched."
+        }
+      },
+      "description": "DataTransferRequest is DataTransfer.req sent by the Central System (OCPP\n1.6, section 6.15)."
+    },
+    "v1ConfigurationStatus": {
+      "type": "string",
+      "enum": [
+        "CONFIGURATION_STATUS_UNSPECIFIED",
+        "CONFIGURATION_STATUS_ACCEPTED",
+        "CONFIGURATION_STATUS_REJECTED",
+        "CONFIGURATION_STATUS_REBOOT_REQUIRED",
+        "CONFIGURATION_STATUS_NOT_SUPPORTED"
+      ],
+      "default": "CONFIGURATION_STATUS_UNSPECIFIED",
+      "description": "ConfigurationStatus is the status in ChangeConfiguration.conf (OCPP 1.6,\nsection 7.22).\n\n - CONFIGURATION_STATUS_UNSPECIFIED: Not a spec value.\n - CONFIGURATION_STATUS_ACCEPTED: Configuration key is supported and setting has been changed.\n - CONFIGURATION_STATUS_REJECTED: Configuration key is supported, but setting could not be changed.\n - CONFIGURATION_STATUS_REBOOT_REQUIRED: Configuration key is supported and setting has been changed, but change\nwill be available after reboot.\n - CONFIGURATION_STATUS_NOT_SUPPORTED: Configuration key is not supported."
+    },
+    "v1Connected": {
+      "type": "object",
+      "properties": {
+        "subprotocol": {
+          "type": "string",
+          "description": "The subprotocol agreed in the handshake, for example \"ocpp1.6\"\n(OCPP-J 1.6, section 3.2)."
+        }
+      },
+      "description": "Connected tells that the Charge Point opened its WebSocket connection\n(OCPP-J 1.6, section 3)."
+    },
+    "v1CreateStationRequest": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity. It is 1 to 255 characters long and has\nno \"/\"."
+        },
+        "securityProfile": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The security profile that the station must connect with, 0 to 3. Empty\nmeans 0."
+        },
+        "authorizationKey": {
+          "type": "string",
+          "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so\n32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it\nis unset and security_profile is 1 or 2, the engine makes one."
+        }
+      },
+      "description": "CreateStationRequest describes the station to add."
+    },
+    "v1CreateStationResponse": {
+      "type": "object",
+      "properties": {
+        "station": {
+          "$ref": "#/definitions/v1Station",
+          "description": "The new station."
+        },
+        "authorizationKey": {
+          "type": "string",
+          "description": "The password that the engine made, in hexadecimal. The engine returns it\nonly here, so keep it. Unset when the engine made none."
+        }
+      },
+      "description": "CreateStationResponse returns the station."
+    },
+    "v1DataTransferStatus": {
+      "type": "string",
+      "enum": [
+        "DATA_TRANSFER_STATUS_UNSPECIFIED",
+        "DATA_TRANSFER_STATUS_ACCEPTED",
+        "DATA_TRANSFER_STATUS_REJECTED",
+        "DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID",
+        "DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID"
+      ],
+      "default": "DATA_TRANSFER_STATUS_UNSPECIFIED",
+      "description": "DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section\n7.23).\n\n - DATA_TRANSFER_STATUS_UNSPECIFIED: Not a spec value.\n - DATA_TRANSFER_STATUS_ACCEPTED: Message has been accepted.\n - DATA_TRANSFER_STATUS_REJECTED: Message has been rejected.\n - DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID: Message could not be interpreted due to unknown messageId string.\n - DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID: Message could not be interpreted due to unknown vendorId string."
+    },
+    "v1DeleteCertificateResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1DeleteCertificateStatusEnumType",
+          "description": "Required. Charge Point indicates if it can process the request."
+        }
+      },
+      "description": "DeleteCertificateResponse is DeleteCertificate.conf (OCPP 1.6 Security\nWhitepaper, section 5.4)."
+    },
+    "v1DeleteCertificateStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+        "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED",
+        "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND"
+      ],
+      "default": "DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "DeleteCertificateStatusEnumType is the status in DeleteCertificate.conf\n(OCPP 1.6 Security Whitepaper, section 6.7).\n\n - DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED: Normal successful completion (no errors).\n - DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED: Processing failure.\n - DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND: Requested resource not found."
+    },
+    "v1DeleteStationResponse": {
+      "type": "object",
+      "description": "DeleteStationResponse has no fields."
+    },
+    "v1DiagnosticsStatus": {
+      "type": "string",
+      "enum": [
+        "DIAGNOSTICS_STATUS_UNSPECIFIED",
+        "DIAGNOSTICS_STATUS_IDLE",
+        "DIAGNOSTICS_STATUS_UPLOADED",
+        "DIAGNOSTICS_STATUS_UPLOAD_FAILED",
+        "DIAGNOSTICS_STATUS_UPLOADING"
+      ],
+      "default": "DIAGNOSTICS_STATUS_UNSPECIFIED",
+      "description": "DiagnosticsStatus is the status in a DiagnosticsStatusNotification (OCPP\n1.6, section 7.24).\n\n - DIAGNOSTICS_STATUS_UNSPECIFIED: Not a spec value.\n - DIAGNOSTICS_STATUS_IDLE: Charge Point is not performing diagnostics related tasks. Only sent after\na TriggerMessage.\n - DIAGNOSTICS_STATUS_UPLOADED: Diagnostics information has been uploaded.\n - DIAGNOSTICS_STATUS_UPLOAD_FAILED: Uploading of diagnostics failed.\n - DIAGNOSTICS_STATUS_UPLOADING: File is being uploaded."
+    },
+    "v1DiagnosticsStatusNotification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1DiagnosticsStatus",
+          "description": "Required. The status of the diagnostics upload."
+        }
+      },
+      "description": "DiagnosticsStatusNotification is DiagnosticsStatusNotification.req (OCPP\n1.6, section 6.17)."
+    },
+    "v1Disconnected": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The WebSocket close code (RFC 6455, section 7.4), for example 1000 for\na normal closure, or 1006 when the connection dropped without a close\nframe."
+        },
+        "reason": {
+          "type": "string",
+          "description": "The close reason. Empty when there was none."
+        }
+      },
+      "description": "Disconnected tells that the Charge Point's WebSocket connection closed."
+    },
+    "v1Event": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "description": "The id of the event. Unique and opaque. The CSMS passes it back in\nSubscribeRequest.after_event_id, and uses it to apply an event only\nonce."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the engine received the message. The time the Charge Point gave,\nwhere the spec has one, is in the body."
+        },
+        "connected": {
+          "$ref": "#/definitions/v1Connected",
+          "description": "The Charge Point connected."
+        },
+        "disconnected": {
+          "$ref": "#/definitions/v1Disconnected",
+          "description": "The Charge Point's connection closed."
+        },
+        "bootNotification": {
+          "$ref": "#/definitions/v1BootNotification",
+          "description": "The Charge Point sent BootNotification.req."
+        },
+        "statusNotification": {
+          "$ref": "#/definitions/v1StatusNotification",
+          "description": "The Charge Point sent StatusNotification.req."
+        },
+        "startTransaction": {
+          "$ref": "#/definitions/v1StartTransaction",
+          "description": "The Charge Point sent StartTransaction.req."
+        },
+        "meterValues": {
+          "$ref": "#/definitions/v1MeterValues",
+          "description": "The Charge Point sent MeterValues.req."
+        },
+        "stopTransaction": {
+          "$ref": "#/definitions/v1StopTransaction",
+          "description": "The Charge Point sent StopTransaction.req."
+        },
+        "dataTransfer": {
+          "$ref": "#/definitions/eventsV1DataTransfer",
+          "description": "The Charge Point sent DataTransfer.req."
+        },
+        "diagnosticsStatusNotification": {
+          "$ref": "#/definitions/v1DiagnosticsStatusNotification",
+          "description": "The Charge Point sent DiagnosticsStatusNotification.req."
+        },
+        "firmwareStatusNotification": {
+          "$ref": "#/definitions/v1FirmwareStatusNotification",
+          "description": "The Charge Point sent FirmwareStatusNotification.req."
+        },
+        "securityEventNotification": {
+          "$ref": "#/definitions/v1SecurityEventNotification",
+          "description": "The Charge Point sent SecurityEventNotification.req."
+        },
+        "logStatusNotification": {
+          "$ref": "#/definitions/v1LogStatusNotification",
+          "description": "The Charge Point sent LogStatusNotification.req."
+        },
+        "signedFirmwareStatusNotification": {
+          "$ref": "#/definitions/v1SignedFirmwareStatusNotification",
+          "description": "The Charge Point sent SignedFirmwareStatusNotification.req."
+        }
+      },
+      "description": "Event is one fact that a Charge Point reported."
+    },
+    "v1FirmwareStatus": {
+      "type": "string",
+      "enum": [
+        "FIRMWARE_STATUS_UNSPECIFIED",
+        "FIRMWARE_STATUS_DOWNLOADED",
+        "FIRMWARE_STATUS_DOWNLOAD_FAILED",
+        "FIRMWARE_STATUS_DOWNLOADING",
+        "FIRMWARE_STATUS_IDLE",
+        "FIRMWARE_STATUS_INSTALLATION_FAILED",
+        "FIRMWARE_STATUS_INSTALLING",
+        "FIRMWARE_STATUS_INSTALLED"
+      ],
+      "default": "FIRMWARE_STATUS_UNSPECIFIED",
+      "description": "FirmwareStatus is the status in a FirmwareStatusNotification (OCPP 1.6,\nsection 7.25).\n\n - FIRMWARE_STATUS_UNSPECIFIED: Not a spec value.\n - FIRMWARE_STATUS_DOWNLOADED: New firmware has been downloaded by Charge Point.\n - FIRMWARE_STATUS_DOWNLOAD_FAILED: Charge point failed to download firmware.\n - FIRMWARE_STATUS_DOWNLOADING: Firmware is being downloaded.\n - FIRMWARE_STATUS_IDLE: Charge Point is not performing firmware update related tasks. Only sent\nafter a TriggerMessage.\n - FIRMWARE_STATUS_INSTALLATION_FAILED: Installation of new firmware has failed.\n - FIRMWARE_STATUS_INSTALLING: Firmware is being installed.\n - FIRMWARE_STATUS_INSTALLED: New firmware has successfully been installed in charge point."
+    },
+    "v1FirmwareStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED",
+        "FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED",
+        "FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING",
+        "FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED",
+        "FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED",
+        "FIRMWARE_STATUS_ENUM_TYPE_IDLE",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALLING",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALLED",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED",
+        "FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED",
+        "FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE",
+        "FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED"
+      ],
+      "default": "FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "FirmwareStatusEnumType is the status in a SignedFirmwareStatusNotification\n(OCPP 1.6 Security Whitepaper, section 6.8).\n\n - FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED: Intermediate state. New firmware has been downloaded by Charge Point.\n - FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED: Failure end state. Charge Point failed to download firmware.\n - FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING: Intermediate state. Firmware is being downloaded.\n - FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED: Intermediate state. Downloading of new firmware has been scheduled.\n - FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED: Intermediate state. Downloading has been paused.\n - FIRMWARE_STATUS_ENUM_TYPE_IDLE: Charge Point is not performing firmware update related tasks. Status\nIdle SHALL only be used as in a SignedFirmwareStatusNotification.req\nthat was triggered by ExtendedTriggerMessage.req.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED: Failure end state. Installation of new firmware has failed.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALLING: Intermediate state. Firmware is being installed.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALLED: Successful end state. New firmware has successfully been installed in\nCharge Point.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING: Intermediate state. Charge Point is about to reboot to activate new\nfirmware. This status MAY be omitted if a reboot is an integral part of\nthe installation and cannot be reported separately.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED: Intermediate state. Installation of the downloaded firmware is\nscheduled to take place on installDateTime given in\nSignedUpdateFirmware.req.\n - FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED: Failure end state. Verification of the new firmware (e.g. using a\nchecksum or some other means) has failed and installation will not\nproceed. (Final failure state).\n - FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE: Failure end state. The firmware signature is not valid.\n - FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED: Intermediate state. Provide signature successfully verified."
+    },
+    "v1FirmwareStatusNotification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1FirmwareStatus",
+          "description": "Required. The progress status of the firmware installation."
+        }
+      },
+      "description": "FirmwareStatusNotification is FirmwareStatusNotification.req (OCPP 1.6,\nsection 6.19)."
+    },
+    "v1FirmwareType": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "Required. URI defining the origin of the firmware (string[0..512])."
+        },
+        "retrieveDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Date and time at which the firmware shall be retrieved."
+        },
+        "installDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Date and time at which the firmware shall be installed."
+        },
+        "signingCertificate": {
+          "type": "string",
+          "description": "Required. Certificate with which the firmware was signed. PEM encoded\nX.509 certificate (string[0..5500])."
+        },
+        "signature": {
+          "type": "string",
+          "description": "Required. Base64 encoded firmware signature (string[0..800])."
+        }
+      },
+      "description": "FirmwareType is the firmware in SignedUpdateFirmware.req (OCPP 1.6 Security\nWhitepaper, section 6.9)."
+    },
+    "v1GetConfigurationResponse": {
+      "type": "object",
+      "properties": {
+        "configurationKey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1KeyValue"
+          },
+          "description": "Optional. The requested, known configuration keys."
+        },
+        "unknownKey": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. The requested keys that are unknown (each a CiString50)."
+        }
+      },
+      "description": "GetConfigurationResponse is GetConfiguration.conf (OCPP 1.6, section\n6.24)."
+    },
+    "v1GetDiagnosticsResponse": {
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "description": "Optional. The name of the file that will be uploaded (CiString255). Not\nsent when no diagnostic information is available."
+        }
+      },
+      "description": "GetDiagnosticsResponse is GetDiagnostics.conf (OCPP 1.6, section 6.26)."
+    },
+    "v1GetInstalledCertificateIdsResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1GetInstalledCertificateStatusEnumType",
+          "description": "Required. Charge Point indicates if it can process the request."
+        },
+        "certificateHashData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1CertificateHashDataType"
+          },
+          "description": "Optional. The Charge Point includes the Certificate information for\neach available certificate."
+        }
+      },
+      "description": "GetInstalledCertificateIdsResponse is GetInstalledCertificateIds.conf (OCPP\n1.6 Security Whitepaper, section 5.8)."
+    },
+    "v1GetInstalledCertificateStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED",
+        "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND"
+      ],
+      "default": "GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "GetInstalledCertificateStatusEnumType is the status in\nGetInstalledCertificateIds.conf (OCPP 1.6 Security Whitepaper, section\n6.11).\n\n - GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED: Normal successful completion (no errors).\n - GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND: Requested certificate not found."
+    },
+    "v1GetLocalListVersionResponse": {
+      "type": "object",
+      "properties": {
+        "listVersion": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The version of the list. 0 means that the list is empty, and\n-1 that the Charge Point does not support Local Authorization Lists\n(section 5.10)."
+        }
+      },
+      "description": "GetLocalListVersionResponse is GetLocalListVersion.conf (OCPP 1.6, section\n6.28)."
+    },
+    "v1GetLogResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1LogStatusEnumType",
+          "description": "Required. This field indicates whether the Charge Point was able to\naccept the request."
+        },
+        "filename": {
+          "type": "string",
+          "description": "Optional. This contains the name of the log file that will be uploaded.\nThis field is not present when no logging information is available\n(string[0..255])."
+        }
+      },
+      "description": "GetLogResponse is GetLog.conf (OCPP 1.6 Security Whitepaper, section 5.10)."
+    },
+    "v1GetStationResponse": {
+      "type": "object",
+      "properties": {
+        "station": {
+          "$ref": "#/definitions/v1Station",
+          "description": "The station."
+        }
+      },
+      "description": "GetStationResponse returns the station."
+    },
+    "v1HashAlgorithmEnumType": {
+      "type": "string",
+      "enum": [
+        "HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED",
+        "HASH_ALGORITHM_ENUM_TYPE_SHA256",
+        "HASH_ALGORITHM_ENUM_TYPE_SHA384",
+        "HASH_ALGORITHM_ENUM_TYPE_SHA512"
+      ],
+      "default": "HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED",
+      "description": "HashAlgorithmEnumType is the hashAlgorithm of a CertificateHashDataType\n(OCPP 1.6 Security Whitepaper, section 6.12).\n\n - HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - HASH_ALGORITHM_ENUM_TYPE_SHA256: SHA-256 hash algorithm.\n - HASH_ALGORITHM_ENUM_TYPE_SHA384: SHA-384 hash algorithm.\n - HASH_ALGORITHM_ENUM_TYPE_SHA512: SHA-512 hash algorithm."
+    },
+    "v1IdTagInfo": {
+      "type": "object",
+      "properties": {
+        "expiryDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. The date at which idTag should be removed from the\nAuthorization Cache."
+        },
+        "parentIdTag": {
+          "type": "string",
+          "description": "Optional. The parent-identifier, an IdToken (CiString20)."
+        },
+        "status": {
+          "$ref": "#/definitions/v1AuthorizationStatus",
+          "description": "Required. Whether the idTag has been accepted or not by the Central\nSystem."
+        }
+      },
+      "description": "IdTagInfo contains status information about an identifier (OCPP 1.6,\nsection 7.27)."
+    },
+    "v1InstallCertificateResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1CertificateStatusEnumType",
+          "description": "Required. Charge Point indicates if installation was successful."
+        }
+      },
+      "description": "InstallCertificateResponse is InstallCertificate.conf (OCPP 1.6 Security\nWhitepaper, section 5.12)."
+    },
+    "v1KeyValue": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Required. The name of the key (CiString50)."
+        },
+        "readonly": {
+          "type": "boolean",
+          "description": "Required. False if the value can be set with ChangeConfiguration."
+        },
+        "value": {
+          "type": "string",
+          "description": "Optional. The value of the key (CiString500). Not sent when the key is\nknown but its value is not set."
+        }
+      },
+      "description": "KeyValue is one configuration key in GetConfiguration.conf (OCPP 1.6,\nsection 7.29)."
+    },
+    "v1ListStationsResponse": {
+      "type": "object",
+      "properties": {
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Station"
+          },
+          "description": "The stations of the page, ordered by station id without regard to case."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "The page_token of the next page. Empty on the last page."
+        }
+      },
+      "description": "ListStationsResponse is one page of stations."
+    },
+    "v1Location": {
+      "type": "string",
+      "enum": [
+        "LOCATION_UNSPECIFIED",
+        "LOCATION_BODY",
+        "LOCATION_CABLE",
+        "LOCATION_EV",
+        "LOCATION_INLET",
+        "LOCATION_OUTLET"
+      ],
+      "default": "LOCATION_UNSPECIFIED",
+      "description": "Location is the location of a SampledValue (OCPP 1.6, section 7.30).\n\n - LOCATION_UNSPECIFIED: Not a spec value.\n - LOCATION_BODY: Body.\n - LOCATION_CABLE: Cable.\n - LOCATION_EV: EV.\n - LOCATION_INLET: Inlet.\n - LOCATION_OUTLET: Outlet."
+    },
+    "v1LogEnumType": {
+      "type": "string",
+      "enum": [
+        "LOG_ENUM_TYPE_UNSPECIFIED",
+        "LOG_ENUM_TYPE_DIAGNOSTICS_LOG",
+        "LOG_ENUM_TYPE_SECURITY_LOG"
+      ],
+      "default": "LOG_ENUM_TYPE_UNSPECIFIED",
+      "description": "LogEnumType is the logType in GetLog.req (OCPP 1.6 Security Whitepaper,\nsection 6.13).\n\n - LOG_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - LOG_ENUM_TYPE_DIAGNOSTICS_LOG: This contains the field definition of a diagnostics log file.\n - LOG_ENUM_TYPE_SECURITY_LOG: Sent by the Central System to the Charge Point to request that the\nCharge Point uploads the security log."
+    },
+    "v1LogParametersType": {
+      "type": "object",
+      "properties": {
+        "remoteLocation": {
+          "type": "string",
+          "description": "Required. The URL of the location at the remote system where the log\nshould be stored (string[0..512])."
+        },
+        "oldestTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. This contains the date and time of the oldest logging\ninformation to include in the diagnostics."
+        },
+        "latestTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. This contains the date and time of the latest logging\ninformation to include in the diagnostics."
+        }
+      },
+      "description": "LogParametersType is the log in GetLog.req (OCPP 1.6 Security Whitepaper,\nsection 6.14)."
+    },
+    "v1LogStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "LOG_STATUS_ENUM_TYPE_ACCEPTED",
+        "LOG_STATUS_ENUM_TYPE_REJECTED",
+        "LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED"
+      ],
+      "default": "LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "LogStatusEnumType is the status in GetLog.conf (OCPP 1.6 Security\nWhitepaper, section 6.15).\n\n - LOG_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - LOG_STATUS_ENUM_TYPE_ACCEPTED: Accepted this log upload. This does not mean the log file is uploaded\nis successfully, the Charge Point will now start the log file upload.\n - LOG_STATUS_ENUM_TYPE_REJECTED: Log update request rejected.\n - LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED: Accepted this log upload, but in doing this has canceled an ongoing log\nfile upload."
+    },
+    "v1LogStatusNotification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1UploadLogStatusEnumType",
+          "description": "Required. This contains the status of the log upload."
+        },
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The request id that was provided in the GetLog.req that\nstarted this log upload."
+        }
+      },
+      "description": "LogStatusNotification is LogStatusNotification.req (OCPP 1.6 Security\nWhitepaper, section 5.13)."
+    },
+    "v1Measurand": {
+      "type": "string",
+      "enum": [
+        "MEASURAND_UNSPECIFIED",
+        "MEASURAND_CURRENT_EXPORT",
+        "MEASURAND_CURRENT_IMPORT",
+        "MEASURAND_CURRENT_OFFERED",
+        "MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER",
+        "MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER",
+        "MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER",
+        "MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER",
+        "MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL",
+        "MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL",
+        "MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL",
+        "MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL",
+        "MEASURAND_FREQUENCY",
+        "MEASURAND_POWER_ACTIVE_EXPORT",
+        "MEASURAND_POWER_ACTIVE_IMPORT",
+        "MEASURAND_POWER_FACTOR",
+        "MEASURAND_POWER_OFFERED",
+        "MEASURAND_POWER_REACTIVE_EXPORT",
+        "MEASURAND_POWER_REACTIVE_IMPORT",
+        "MEASURAND_RPM",
+        "MEASURAND_SOC",
+        "MEASURAND_TEMPERATURE",
+        "MEASURAND_VOLTAGE"
+      ],
+      "default": "MEASURAND_UNSPECIFIED",
+      "description": "Measurand is the measured quantity of a SampledValue (OCPP 1.6, section\n7.31).\n\n - MEASURAND_UNSPECIFIED: Not a spec value.\n - MEASURAND_CURRENT_EXPORT: Current.Export.\n - MEASURAND_CURRENT_IMPORT: Current.Import.\n - MEASURAND_CURRENT_OFFERED: Current.Offered.\n - MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER: Energy.Active.Export.Register.\n - MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER: Energy.Active.Import.Register.\n - MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER: Energy.Reactive.Export.Register.\n - MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER: Energy.Reactive.Import.Register.\n - MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL: Energy.Active.Export.Interval.\n - MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL: Energy.Active.Import.Interval.\n - MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL: Energy.Reactive.Export.Interval.\n - MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL: Energy.Reactive.Import.Interval.\n - MEASURAND_FREQUENCY: Frequency.\n - MEASURAND_POWER_ACTIVE_EXPORT: Power.Active.Export.\n - MEASURAND_POWER_ACTIVE_IMPORT: Power.Active.Import.\n - MEASURAND_POWER_FACTOR: Power.Factor.\n - MEASURAND_POWER_OFFERED: Power.Offered.\n - MEASURAND_POWER_REACTIVE_EXPORT: Power.Reactive.Export.\n - MEASURAND_POWER_REACTIVE_IMPORT: Power.Reactive.Import.\n - MEASURAND_RPM: RPM.\n - MEASURAND_SOC: SoC.\n - MEASURAND_TEMPERATURE: Temperature.\n - MEASURAND_VOLTAGE: Voltage."
+    },
+    "v1MessageTrigger": {
+      "type": "string",
+      "enum": [
+        "MESSAGE_TRIGGER_UNSPECIFIED",
+        "MESSAGE_TRIGGER_BOOT_NOTIFICATION",
+        "MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION",
+        "MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION",
+        "MESSAGE_TRIGGER_HEARTBEAT",
+        "MESSAGE_TRIGGER_METER_VALUES",
+        "MESSAGE_TRIGGER_STATUS_NOTIFICATION"
+      ],
+      "default": "MESSAGE_TRIGGER_UNSPECIFIED",
+      "description": "MessageTrigger is the requestedMessage in TriggerMessage.req (OCPP 1.6,\nsection 7.32).\n\n - MESSAGE_TRIGGER_UNSPECIFIED: Not a spec value.\n - MESSAGE_TRIGGER_BOOT_NOTIFICATION: To trigger a BootNotification request.\n - MESSAGE_TRIGGER_DIAGNOSTICS_STATUS_NOTIFICATION: To trigger a DiagnosticsStatusNotification request.\n - MESSAGE_TRIGGER_FIRMWARE_STATUS_NOTIFICATION: To trigger a FirmwareStatusNotification request.\n - MESSAGE_TRIGGER_HEARTBEAT: To trigger a Heartbeat request.\n - MESSAGE_TRIGGER_METER_VALUES: To trigger a MeterValues request.\n - MESSAGE_TRIGGER_STATUS_NOTIFICATION: To trigger a StatusNotification request."
+    },
+    "v1MeterValue": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Timestamp for measured value(s)."
+        },
+        "sampledValue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1SampledValue"
+          },
+          "description": "Required. One or more measured values."
+        }
+      },
+      "description": "MeterValue is a collection of sampled values taken at the same point in\ntime (OCPP 1.6, section 7.33)."
+    },
+    "v1MeterValues": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector. 0 means the main energy meter of the Charge\nPoint."
+        },
+        "transactionId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The transaction these values belong to."
+        },
+        "meterValue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1MeterValue"
+          },
+          "description": "Required. The sampled meter values, each with a timestamp."
+        }
+      },
+      "description": "MeterValues is MeterValues.req (OCPP 1.6, section 6.31)."
+    },
+    "v1Phase": {
+      "type": "string",
+      "enum": [
+        "PHASE_UNSPECIFIED",
+        "PHASE_L1",
+        "PHASE_L2",
+        "PHASE_L3",
+        "PHASE_N",
+        "PHASE_L1_N",
+        "PHASE_L2_N",
+        "PHASE_L3_N",
+        "PHASE_L1_L2",
+        "PHASE_L2_L3",
+        "PHASE_L3_L1"
+      ],
+      "default": "PHASE_UNSPECIFIED",
+      "description": "Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).\n\n - PHASE_UNSPECIFIED: Not a spec value.\n - PHASE_L1: L1.\n - PHASE_L2: L2.\n - PHASE_L3: L3.\n - PHASE_N: N.\n - PHASE_L1_N: L1-N.\n - PHASE_L2_N: L2-N.\n - PHASE_L3_N: L3-N.\n - PHASE_L1_L2: L1-L2.\n - PHASE_L2_L3: L2-L3.\n - PHASE_L3_L1: L3-L1."
+    },
+    "v1ReadingContext": {
+      "type": "string",
+      "enum": [
+        "READING_CONTEXT_UNSPECIFIED",
+        "READING_CONTEXT_INTERRUPTION_BEGIN",
+        "READING_CONTEXT_INTERRUPTION_END",
+        "READING_CONTEXT_OTHER",
+        "READING_CONTEXT_SAMPLE_CLOCK",
+        "READING_CONTEXT_SAMPLE_PERIODIC",
+        "READING_CONTEXT_TRANSACTION_BEGIN",
+        "READING_CONTEXT_TRANSACTION_END",
+        "READING_CONTEXT_TRIGGER"
+      ],
+      "default": "READING_CONTEXT_UNSPECIFIED",
+      "description": "ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).\n\n - READING_CONTEXT_UNSPECIFIED: Not a spec value.\n - READING_CONTEXT_INTERRUPTION_BEGIN: Interruption.Begin.\n - READING_CONTEXT_INTERRUPTION_END: Interruption.End.\n - READING_CONTEXT_OTHER: Other.\n - READING_CONTEXT_SAMPLE_CLOCK: Sample.Clock.\n - READING_CONTEXT_SAMPLE_PERIODIC: Sample.Periodic.\n - READING_CONTEXT_TRANSACTION_BEGIN: Transaction.Begin.\n - READING_CONTEXT_TRANSACTION_END: Transaction.End.\n - READING_CONTEXT_TRIGGER: Trigger."
+    },
+    "v1Reason": {
+      "type": "string",
+      "enum": [
+        "REASON_UNSPECIFIED",
+        "REASON_DE_AUTHORIZED",
+        "REASON_EMERGENCY_STOP",
+        "REASON_EV_DISCONNECTED",
+        "REASON_HARD_RESET",
+        "REASON_LOCAL",
+        "REASON_OTHER",
+        "REASON_POWER_LOSS",
+        "REASON_REBOOT",
+        "REASON_REMOTE",
+        "REASON_SOFT_RESET",
+        "REASON_UNLOCK_COMMAND"
+      ],
+      "default": "REASON_UNSPECIFIED",
+      "description": "Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).\n\n - REASON_UNSPECIFIED: Not a spec value.\n - REASON_DE_AUTHORIZED: DeAuthorized.\n - REASON_EMERGENCY_STOP: EmergencyStop.\n - REASON_EV_DISCONNECTED: EVDisconnected.\n - REASON_HARD_RESET: HardReset.\n - REASON_LOCAL: Local.\n - REASON_OTHER: Other.\n - REASON_POWER_LOSS: PowerLoss.\n - REASON_REBOOT: Reboot.\n - REASON_REMOTE: Remote.\n - REASON_SOFT_RESET: SoftReset.\n - REASON_UNLOCK_COMMAND: UnlockCommand."
+    },
+    "v1RecurrencyKindType": {
+      "type": "string",
+      "enum": [
+        "RECURRENCY_KIND_TYPE_UNSPECIFIED",
+        "RECURRENCY_KIND_TYPE_DAILY",
+        "RECURRENCY_KIND_TYPE_WEEKLY"
+      ],
+      "default": "RECURRENCY_KIND_TYPE_UNSPECIFIED",
+      "description": "RecurrencyKindType is the recurrency of a Recurring ChargingProfile (OCPP\n1.6, section 7.37).\n\n - RECURRENCY_KIND_TYPE_UNSPECIFIED: Not a spec value.\n - RECURRENCY_KIND_TYPE_DAILY: Daily.\n - RECURRENCY_KIND_TYPE_WEEKLY: Weekly."
+    },
+    "v1RegistrationStatus": {
+      "type": "string",
+      "enum": [
+        "REGISTRATION_STATUS_UNSPECIFIED",
+        "REGISTRATION_STATUS_ACCEPTED",
+        "REGISTRATION_STATUS_PENDING",
+        "REGISTRATION_STATUS_REJECTED"
+      ],
+      "default": "REGISTRATION_STATUS_UNSPECIFIED",
+      "description": "RegistrationStatus is the status in BootNotification.conf (OCPP 1.6,\nsection 7.38).\n\n - REGISTRATION_STATUS_UNSPECIFIED: Not a spec value.\n - REGISTRATION_STATUS_ACCEPTED: Charge point is accepted by Central System.\n - REGISTRATION_STATUS_PENDING: Central System is not yet ready to accept the Charge Point. Central\nSystem may send messages to retrieve information or prepare the Charge\nPoint.\n - REGISTRATION_STATUS_REJECTED: Charge point is not accepted by Central System. This may happen when\nthe Charge Point id is not known by Central System."
+    },
+    "v1RemoteStartStopStatus": {
+      "type": "string",
+      "enum": [
+        "REMOTE_START_STOP_STATUS_UNSPECIFIED",
+        "REMOTE_START_STOP_STATUS_ACCEPTED",
+        "REMOTE_START_STOP_STATUS_REJECTED"
+      ],
+      "default": "REMOTE_START_STOP_STATUS_UNSPECIFIED",
+      "description": "RemoteStartStopStatus is the status in RemoteStartTransaction.conf and\nRemoteStopTransaction.conf (OCPP 1.6, section 7.39).\n\n - REMOTE_START_STOP_STATUS_UNSPECIFIED: Not a spec value.\n - REMOTE_START_STOP_STATUS_ACCEPTED: Command will be executed.\n - REMOTE_START_STOP_STATUS_REJECTED: Command will not be executed."
+    },
+    "v1RemoteStartTransactionResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1RemoteStartStopStatus",
+          "description": "Required. Whether the Charge Point accepts the request."
+        }
+      },
+      "description": "RemoteStartTransactionResponse is RemoteStartTransaction.conf (OCPP 1.6,\nsection 6.34)."
+    },
+    "v1RemoteStopTransactionResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1RemoteStartStopStatus",
+          "description": "Required. Whether the Charge Point accepts the request."
+        }
+      },
+      "description": "RemoteStopTransactionResponse is RemoteStopTransaction.conf (OCPP 1.6,\nsection 6.36)."
+    },
+    "v1ReservationStatus": {
+      "type": "string",
+      "enum": [
+        "RESERVATION_STATUS_UNSPECIFIED",
+        "RESERVATION_STATUS_ACCEPTED",
+        "RESERVATION_STATUS_FAULTED",
+        "RESERVATION_STATUS_OCCUPIED",
+        "RESERVATION_STATUS_REJECTED",
+        "RESERVATION_STATUS_UNAVAILABLE"
+      ],
+      "default": "RESERVATION_STATUS_UNSPECIFIED",
+      "description": "ReservationStatus is the status in ReserveNow.conf (OCPP 1.6, section\n7.40).\n\n - RESERVATION_STATUS_UNSPECIFIED: Not a spec value.\n - RESERVATION_STATUS_ACCEPTED: Reservation has been made.\n - RESERVATION_STATUS_FAULTED: Reservation has not been made, because connectors or specified connector\nare in a faulted state.\n - RESERVATION_STATUS_OCCUPIED: Reservation has not been made. All connectors or the specified connector\nare occupied.\n - RESERVATION_STATUS_REJECTED: Reservation has not been made. Charge Point is not configured to accept\nreservations.\n - RESERVATION_STATUS_UNAVAILABLE: Reservation has not been made, because connectors or specified connector\nare in an unavailable state."
+    },
+    "v1ReserveNowResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ReservationStatus",
+          "description": "Required. The success or failure of the reservation."
+        }
+      },
+      "description": "ReserveNowResponse is ReserveNow.conf (OCPP 1.6, section 6.38)."
+    },
+    "v1ResetResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1ResetStatus",
+          "description": "Required. Whether the Charge Point accepts the reset."
+        }
+      },
+      "description": "ResetResponse is Reset.conf (OCPP 1.6, section 6.40)."
+    },
+    "v1ResetStatus": {
+      "type": "string",
+      "enum": [
+        "RESET_STATUS_UNSPECIFIED",
+        "RESET_STATUS_ACCEPTED",
+        "RESET_STATUS_REJECTED"
+      ],
+      "default": "RESET_STATUS_UNSPECIFIED",
+      "description": "ResetStatus is the status in Reset.conf (OCPP 1.6, section 7.41).\n\n - RESET_STATUS_UNSPECIFIED: Not a spec value.\n - RESET_STATUS_ACCEPTED: Command will be executed.\n - RESET_STATUS_REJECTED: Command will not be executed."
+    },
+    "v1ResetType": {
+      "type": "string",
+      "enum": [
+        "RESET_TYPE_UNSPECIFIED",
+        "RESET_TYPE_HARD",
+        "RESET_TYPE_SOFT"
+      ],
+      "default": "RESET_TYPE_UNSPECIFIED",
+      "description": "ResetType is the type in Reset.req (OCPP 1.6, section 7.42).\n\n - RESET_TYPE_UNSPECIFIED: Not a spec value.\n - RESET_TYPE_HARD: Hard: restart all hardware, the Charge Point need not stop\ntransactions gracefully first.\n - RESET_TYPE_SOFT: Soft: stop ongoing transactions gracefully and restart the application."
+    },
+    "v1SampledValue": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "Required. Value as a \"Raw\" (decimal) number or \"SignedData\", as the\nstation sent it, byte for byte."
+        },
+        "context": {
+          "$ref": "#/definitions/v1ReadingContext",
+          "description": "Optional. Type of detail value: start, end or sample. The spec default\nis Sample.Periodic."
+        },
+        "format": {
+          "$ref": "#/definitions/v1ValueFormat",
+          "description": "Optional. Raw or signed data. The spec default is Raw."
+        },
+        "measurand": {
+          "$ref": "#/definitions/v1Measurand",
+          "description": "Optional. Type of measurement. The spec default is\nEnergy.Active.Import.Register."
+        },
+        "phase": {
+          "$ref": "#/definitions/v1Phase",
+          "description": "Optional. Indicates how the measured value is to be interpreted."
+        },
+        "location": {
+          "$ref": "#/definitions/v1Location",
+          "description": "Optional. Indicates where the measured value has been sampled."
+        },
+        "unit": {
+          "$ref": "#/definitions/v1UnitOfMeasure",
+          "description": "Optional. Unit of the value. The spec default is Wh."
+        }
+      },
+      "description": "SampledValue is a single value of a MeterValue (OCPP 1.6, section 7.43)."
+    },
+    "v1SecurityEventNotification": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Required. Type of the security event (See list of currently known\nsecurity events) (string[50])."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Date and time at which the event occurred."
+        },
+        "techInfo": {
+          "type": "string",
+          "description": "Optional. Additional information about the occurred security event\n(string[0..255])."
+        }
+      },
+      "description": "SecurityEventNotification is SecurityEventNotification.req (OCPP 1.6\nSecurity Whitepaper, section 5.15)."
+    },
+    "v1SendLocalListResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1UpdateStatus",
+          "description": "Required. Whether the Charge Point received and applied the update."
+        }
+      },
+      "description": "SendLocalListResponse is SendLocalList.conf (OCPP 1.6, section 6.42)."
+    },
+    "v1SetAuthorizationKeyResponse": {
+      "type": "object",
+      "properties": {
+        "authorizationKey": {
+          "type": "string",
+          "description": "The password that the engine made, in hexadecimal. The engine returns it\nonly here, so keep it. Unset when the request gave the password."
+        }
+      },
+      "description": "SetAuthorizationKeyResponse returns the password that the engine made."
+    },
+    "v1SetSecurityProfileResponse": {
+      "type": "object",
+      "properties": {
+        "station": {
+          "$ref": "#/definitions/v1Station",
+          "description": "The station, with the new security profile."
+        }
+      },
+      "description": "SetSecurityProfileResponse returns the station."
+    },
+    "v1SignedFirmwareStatusNotification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1FirmwareStatusEnumType",
+          "description": "Required. This contains the progress status of the firmware\ninstallation."
+        },
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The request id that was provided in the\nSignedUpdateFirmware.req that started this firmware update. This field\nis mandatory, unless the message was triggered by a TriggerMessage.req\nor the ExtendedTriggerMessage.req AND there is no firmware update\nongoing."
+        }
+      },
+      "description": "SignedFirmwareStatusNotification is SignedFirmwareStatusNotification.req\n(OCPP 1.6 Security Whitepaper, section 5.19)."
+    },
+    "v1SignedUpdateFirmwareResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1UpdateFirmwareStatusEnumType",
+          "description": "Required. This field indicates whether the Charge Point was able to\naccept the request."
+        }
+      },
+      "description": "SignedUpdateFirmwareResponse is SignedUpdateFirmware.conf (OCPP 1.6\nSecurity Whitepaper, section 5.22)."
+    },
+    "v1StartTransaction": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector on which the transaction started."
+        },
+        "idTag": {
+          "type": "string",
+          "description": "Required. The identifier for which the transaction started (CiString20)."
+        },
+        "meterStart": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The meter value in Wh at the start of the transaction."
+        },
+        "reservationId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The reservation that this transaction ends."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. When the transaction started."
+        },
+        "transactionId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The transaction id that the engine issued."
+        },
+        "idTagInfo": {
+          "$ref": "#/definitions/v1IdTagInfo",
+          "description": "The idTagInfo that the engine answered."
+        }
+      },
+      "description": "StartTransaction is StartTransaction.req (OCPP 1.6, section 6.45) and the\nStartTransaction.conf that the engine sent (section 6.46)."
+    },
+    "v1Station": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string",
+          "description": "The station identity: the last segment of the connection URL (OCPP-J\n1.6, section 3.1.1). Two ids that differ only in upper and lower case\nname the same station."
+        },
+        "securityProfile": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The security profile that the station must connect with, 0 to 3 (OCPP\n1.6 Security Whitepaper, section 2.1). 0 means none of the three."
+        },
+        "hasAuthorizationKey": {
+          "type": "boolean",
+          "description": "Whether the engine has a password for the station. The API never returns\nthe password: the engine keeps only a salted hash (A01.FR.08)."
+        },
+        "subprotocol": {
+          "type": "string",
+          "description": "The WebSocket subprotocol of the last connection, for example \"ocpp1.6\".\nEmpty until the station connects."
+        },
+        "connected": {
+          "type": "boolean",
+          "description": "Whether the station is connected now."
+        }
+      },
+      "description": "Station is a charging station that may connect: a Charge Point in OCPP 1.6\nand a Charging Station in OCPP 2.0.1 and 2.1."
+    },
+    "v1StatusNotification": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The connector. 0 means the main controller of the Charge\nPoint."
+        },
+        "errorCode": {
+          "$ref": "#/definitions/v1ChargePointErrorCode",
+          "description": "Required. The error code reported by the Charge Point."
+        },
+        "info": {
+          "type": "string",
+          "description": "Optional. Additional free format information (CiString50)."
+        },
+        "status": {
+          "$ref": "#/definitions/v1ChargePointStatus",
+          "description": "Required. The current status of the connector or Charge Point."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. The time the status was reported by the Charge Point."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Optional. The vendor-specific implementation (CiString255)."
+        },
+        "vendorErrorCode": {
+          "type": "string",
+          "description": "Optional. The vendor-specific error code (CiString50)."
+        }
+      },
+      "description": "StatusNotification is StatusNotification.req (OCPP 1.6, section 6.47),\nstored as reported."
+    },
+    "v1StopTransaction": {
+      "type": "object",
+      "properties": {
+        "idTag": {
+          "type": "string",
+          "description": "Optional. The identifier that requested to stop the transaction\n(CiString20)."
+        },
+        "meterStop": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The meter value in Wh at the end of the transaction."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. When the transaction stopped."
+        },
+        "transactionId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The transaction that stopped."
+        },
+        "reason": {
+          "$ref": "#/definitions/v1Reason",
+          "description": "Optional. Why the transaction stopped."
+        },
+        "transactionData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1MeterValue"
+          },
+          "description": "Optional. Meter values for billing purposes."
+        },
+        "idTagInfo": {
+          "$ref": "#/definitions/v1IdTagInfo",
+          "description": "The idTagInfo that the engine answered. Unset when it sent none."
+        }
+      },
+      "description": "StopTransaction is StopTransaction.req (OCPP 1.6, section 6.49) and the\nidTagInfo of the StopTransaction.conf that the engine sent (section 6.50)."
+    },
+    "v1SubscribeResponse": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/v1Event",
+          "description": "The event."
+        }
+      },
+      "description": "SubscribeResponse carries one event of the stream."
+    },
+    "v1TriggerMessageResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1TriggerMessageStatus",
+          "description": "Required. Whether the Charge Point will send the requested message."
+        }
+      },
+      "description": "TriggerMessageResponse is TriggerMessage.conf (OCPP 1.6, section 6.52)."
+    },
+    "v1TriggerMessageStatus": {
+      "type": "string",
+      "enum": [
+        "TRIGGER_MESSAGE_STATUS_UNSPECIFIED",
+        "TRIGGER_MESSAGE_STATUS_ACCEPTED",
+        "TRIGGER_MESSAGE_STATUS_REJECTED",
+        "TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED"
+      ],
+      "default": "TRIGGER_MESSAGE_STATUS_UNSPECIFIED",
+      "description": "TriggerMessageStatus is the status in TriggerMessage.conf (OCPP 1.6,\nsection 7.44).\n\n - TRIGGER_MESSAGE_STATUS_UNSPECIFIED: Not a spec value.\n - TRIGGER_MESSAGE_STATUS_ACCEPTED: Requested notification will be sent.\n - TRIGGER_MESSAGE_STATUS_REJECTED: Requested notification will not be sent.\n - TRIGGER_MESSAGE_STATUS_NOT_IMPLEMENTED: Requested notification cannot be sent because it is either not\nimplemented or unknown."
+    },
+    "v1UnitOfMeasure": {
+      "type": "string",
+      "enum": [
+        "UNIT_OF_MEASURE_UNSPECIFIED",
+        "UNIT_OF_MEASURE_WH",
+        "UNIT_OF_MEASURE_KWH",
+        "UNIT_OF_MEASURE_VARH",
+        "UNIT_OF_MEASURE_KVARH",
+        "UNIT_OF_MEASURE_W",
+        "UNIT_OF_MEASURE_KW",
+        "UNIT_OF_MEASURE_VA",
+        "UNIT_OF_MEASURE_KVA",
+        "UNIT_OF_MEASURE_VAR",
+        "UNIT_OF_MEASURE_KVAR",
+        "UNIT_OF_MEASURE_A",
+        "UNIT_OF_MEASURE_V",
+        "UNIT_OF_MEASURE_CELSIUS",
+        "UNIT_OF_MEASURE_FAHRENHEIT",
+        "UNIT_OF_MEASURE_K",
+        "UNIT_OF_MEASURE_PERCENT"
+      ],
+      "default": "UNIT_OF_MEASURE_UNSPECIFIED",
+      "description": "UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).\n\n - UNIT_OF_MEASURE_UNSPECIFIED: Not a spec value.\n - UNIT_OF_MEASURE_WH: Wh.\n - UNIT_OF_MEASURE_KWH: kWh.\n - UNIT_OF_MEASURE_VARH: varh.\n - UNIT_OF_MEASURE_KVARH: kvarh.\n - UNIT_OF_MEASURE_W: W.\n - UNIT_OF_MEASURE_KW: kW.\n - UNIT_OF_MEASURE_VA: VA.\n - UNIT_OF_MEASURE_KVA: kVA.\n - UNIT_OF_MEASURE_VAR: var.\n - UNIT_OF_MEASURE_KVAR: kvar.\n - UNIT_OF_MEASURE_A: A.\n - UNIT_OF_MEASURE_V: V.\n - UNIT_OF_MEASURE_CELSIUS: Celsius.\n - UNIT_OF_MEASURE_FAHRENHEIT: Fahrenheit.\n - UNIT_OF_MEASURE_K: K.\n - UNIT_OF_MEASURE_PERCENT: Percent."
+    },
+    "v1UnlockConnectorResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/v1UnlockStatus",
+          "description": "Required. Whether the Charge Point unlocked the connector."
+        }
+      },
+      "description": "UnlockConnectorResponse is UnlockConnector.conf (OCPP 1.6, section 6.54)."
+    },
+    "v1UnlockStatus": {
+      "type": "string",
+      "enum": [
+        "UNLOCK_STATUS_UNSPECIFIED",
+        "UNLOCK_STATUS_UNLOCKED",
+        "UNLOCK_STATUS_UNLOCK_FAILED",
+        "UNLOCK_STATUS_NOT_SUPPORTED"
+      ],
+      "default": "UNLOCK_STATUS_UNSPECIFIED",
+      "description": "UnlockStatus is the status in UnlockConnector.conf (OCPP 1.6, section\n7.46).\n\n - UNLOCK_STATUS_UNSPECIFIED: Not a spec value.\n - UNLOCK_STATUS_UNLOCKED: Connector has successfully been unlocked.\n - UNLOCK_STATUS_UNLOCK_FAILED: Failed to unlock the connector.\n - UNLOCK_STATUS_NOT_SUPPORTED: Charge Point has no connector lock."
+    },
+    "v1UpdateFirmwareResponse": {
+      "type": "object",
+      "description": "UpdateFirmwareResponse is UpdateFirmware.conf (OCPP 1.6, section 6.56). The\n.conf has no fields."
+    },
+    "v1UpdateFirmwareStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED",
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED",
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED",
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE",
+        "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE"
+      ],
+      "default": "UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "UpdateFirmwareStatusEnumType is the status in SignedUpdateFirmware.conf\n(OCPP 1.6 Security Whitepaper, section 6.18).\n\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED: Accepted this firmware update request. This does not mean the firmware\nupdate is successful, the Charge Point will now start the firmware\nupdate process.\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED: Firmware update request rejected.\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED: Accepted this firmware update request, but in doing this has canceled\nan ongoing firmware update.\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE: The certificate is invalid.\n - UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE: Failure end state. The Firmware Signing certificate has been revoked."
+    },
+    "v1UpdateStatus": {
+      "type": "string",
+      "enum": [
+        "UPDATE_STATUS_UNSPECIFIED",
+        "UPDATE_STATUS_ACCEPTED",
+        "UPDATE_STATUS_FAILED",
+        "UPDATE_STATUS_NOT_SUPPORTED",
+        "UPDATE_STATUS_VERSION_MISMATCH"
+      ],
+      "default": "UPDATE_STATUS_UNSPECIFIED",
+      "description": "UpdateStatus is the status in SendLocalList.conf (OCPP 1.6, section 7.47).\n\n - UPDATE_STATUS_UNSPECIFIED: Not a spec value.\n - UPDATE_STATUS_ACCEPTED: Local Authorization List successfully updated.\n - UPDATE_STATUS_FAILED: Failed to update the Local Authorization List.\n - UPDATE_STATUS_NOT_SUPPORTED: Update of Local Authorization List is not supported by Charge Point.\n - UPDATE_STATUS_VERSION_MISMATCH: Version number in the request for a differential update is less or equal\nthen version number of current list."
+    },
+    "v1UpdateType": {
+      "type": "string",
+      "enum": [
+        "UPDATE_TYPE_UNSPECIFIED",
+        "UPDATE_TYPE_DIFFERENTIAL",
+        "UPDATE_TYPE_FULL"
+      ],
+      "default": "UPDATE_TYPE_UNSPECIFIED",
+      "description": "UpdateType is the updateType in SendLocalList.req (OCPP 1.6, section 7.48).\n\n - UPDATE_TYPE_UNSPECIFIED: Not a spec value.\n - UPDATE_TYPE_DIFFERENTIAL: The current Local Authorization List must be updated with the values in\nthis message.\n - UPDATE_TYPE_FULL: The current Local Authorization List must be replaced by the values in\nthis message."
+    },
+    "v1UploadLogStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE",
+        "UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING"
+      ],
+      "default": "UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "UploadLogStatusEnumType is the status in a LogStatusNotification (OCPP 1.6\nSecurity Whitepaper, section 6.19).\n\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE: A badly formatted packet or other protocol incompatibility was\ndetected.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE: The Charge Point is not uploading a log file. Idle SHALL only be used\nwhen the message was triggered by a ExtendedTriggerMessage.req.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION: The server does not support the operation.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED: Insufficient permissions to perform the operation.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED: File has been uploaded successfully.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE: Failed to upload the requested file.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING: File is being uploaded."
+    },
+    "v1ValueFormat": {
+      "type": "string",
+      "enum": [
+        "VALUE_FORMAT_UNSPECIFIED",
+        "VALUE_FORMAT_RAW",
+        "VALUE_FORMAT_SIGNED_DATA"
+      ],
+      "default": "VALUE_FORMAT_UNSPECIFIED",
+      "description": "ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).\n\n - VALUE_FORMAT_UNSPECIFIED: Not a spec value.\n - VALUE_FORMAT_RAW: Raw: data is to be interpreted as integer/decimal numeric data.\n - VALUE_FORMAT_SIGNED_DATA: SignedData: data is represented as a signed binary data block."
+    }
+  }
+}

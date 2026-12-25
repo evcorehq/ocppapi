@@ -10,13 +10,24 @@ with the section names of Conventional Changelog. The project follows
 
 ### ⚠ BREAKING CHANGES
 
-- `ocpp16/command.CommandServiceClient` has seven new methods, one for each
+- `ocpp16/command.CommandServiceClient` has twelve new methods, one for each
   new RPC. Code that implements this interface, such as a test double, must
   add them. A server that embeds `UnimplementedCommandServiceServer` does
   not change.
 
 ### Features
 
+- Add the Administration API: `admin` (proto `ocppapi.admin.v1`) with
+  `AdministrationService`: CreateStation, GetStation, ListStations,
+  SetSecurityProfile, SetAuthorizationKey and DeleteStation.
+- Add REST for the Administration API and the OCPP 1.6 Command and Events
+  APIs: the grpc-gateway code (`Register...Handler`), and package `openapi`
+  with the OpenAPI document. `proto/http.yaml` holds the paths.
+- Command API of OCPP 1.6: add the operations DeleteCertificate,
+  GetInstalledCertificateIds, GetLog, InstallCertificate and
+  SignedUpdateFirmware of the Security Whitepaper, with their types.
+- Events API of OCPP 1.6: add the events SecurityEventNotification,
+  LogStatusNotification and SignedFirmwareStatusNotification.
 - Command API of OCPP 1.6: add CancelReservation, GetDiagnostics,
   GetLocalListVersion, ReserveNow, SendLocalList, TriggerMessage and
   UpdateFirmware, with their types. The service now has every operation of

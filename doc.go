@@ -7,8 +7,9 @@
 //
 // Each contract is its own package: the gateway contract, which joins the
 // OCPP-J gateway to the core; the Administration API; and the Command,
-// Events, Data and Decider APIs of each OCPP version. This root package holds
-// no code.
+// Events, Data and Decider APIs of each OCPP version. Package openapi holds
+// the OpenAPI document of the same APIs over REST. This root package holds no
+// code.
 //
 // The protos live under proto/ in the repository. The Go code is generated
 // with buf and committed, so a consumer needs no code generator.

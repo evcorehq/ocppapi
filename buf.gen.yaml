@@ -14,3 +14,24 @@ plugins:
     out: .
     opt:
       - module=github.com/evcorehq/ocppapi
+  # REST: a reverse proxy for each service that proto/http.yaml gives a path.
+  # The strategy "all" shows the plugin every service at once: it refuses a
+  # path of a service that it does not see.
+  - local: protoc-gen-grpc-gateway
+    out: .
+    strategy: all
+    opt:
+      - module=github.com/evcorehq/ocppapi
+      - grpc_api_configuration=proto/http.yaml
+  # The OpenAPI document of the REST API, for all services in one file.
+  # The CSMS serves the Decider API, over gRPC only, so it is not there.
+  - local: protoc-gen-openapiv2
+    out: openapi
+    strategy: all
+    exclude_types:
+      - ocppapi.ocpp16.decider.v1.DeciderService
+    opt:
+      - openapi_configuration=proto/openapi.yaml
+      - grpc_api_configuration=proto/http.yaml
+      - allow_merge=true
+      - merge_file_name=ocppapi
