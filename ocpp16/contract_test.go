@@ -35,17 +35,20 @@ const (
 	failed   = "Failed"
 	idle     = "Idle"
 	// Names that several operations or enumerations share.
-	stationID        = "stationId"
-	connectorID      = "connectorId"
-	statusField      = "status"
-	location         = "location"
-	idTag            = "idTag"
-	requestID        = "requestId"
-	retries          = "retries"
-	retryInterval    = "retryInterval"
-	dataTransfer     = "DataTransfer"
-	notSupported     = "NotSupported"
-	bootNotification = "BootNotification"
+	stationID          = "stationId"
+	connectorID        = "connectorId"
+	statusField        = "status"
+	location           = "location"
+	idTag              = "idTag"
+	requestID          = "requestId"
+	retries            = "retries"
+	retryInterval      = "retryInterval"
+	dataTransfer       = "DataTransfer"
+	notSupported       = "NotSupported"
+	bootNotification   = "BootNotification"
+	firmwareStatus     = "FirmwareStatusNotification"
+	statusNotification = "StatusNotification"
+	meterValues        = "MeterValues"
 )
 
 // methods returns the RPC names of the only service of a proto file.
@@ -68,8 +71,7 @@ func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
 
 // The Command API has one RPC per operation that the Central System initiates
 // (OCPP 1.6, chapter 5, then the Security Whitepaper, chapter 5), named as the
-// spec names it. CertificateSigned and ExtendedTriggerMessage are not there
-// yet.
+// spec names it.
 func TestCommandService_operations(t *testing.T) {
 	t.Parallel()
 
@@ -94,7 +96,9 @@ func TestCommandService_operations(t *testing.T) {
 		"TriggerMessage",
 		"UnlockConnector",
 		"UpdateFirmware",
+		"CertificateSigned",
 		"DeleteCertificate",
+		"ExtendedTriggerMessage",
 		"GetInstalledCertificateIds",
 		"GetLog",
 		"InstallCertificate",
@@ -118,6 +122,7 @@ func TestDeciderService_operations(t *testing.T) {
 		"StartTransaction",
 		"StopTransaction",
 		dataTransfer,
+		"SignCertificate",
 	}
 
 	if !slices.Equal(got, want) {
@@ -238,6 +243,18 @@ func commandFields() []specFields {
 // securityFields lists messages of the Security Whitepaper (chapters 5 and 6).
 func securityFields() []specFields {
 	return []specFields{
+		{
+			new(command.CertificateSignedRequest),
+			[]string{stationID, "certificateChain"},
+		},
+		{
+			new(command.ExtendedTriggerMessageRequest),
+			[]string{stationID, "requestedMessage", connectorID},
+		},
+		{
+			new(decider.SignCertificateRequest),
+			[]string{stationID, "csr"},
+		},
 		{
 			new(command.GetLogRequest),
 			[]string{
@@ -370,9 +387,9 @@ func TestEvent_bodies(t *testing.T) {
 
 	want := []string{
 		"Connected", "Disconnected", bootNotification,
-		"StatusNotification", "StartTransaction", "MeterValues",
+		statusNotification, "StartTransaction", meterValues,
 		"StopTransaction", dataTransfer, "DiagnosticsStatusNotification",
-		"FirmwareStatusNotification", "SecurityEventNotification",
+		firmwareStatus, "SecurityEventNotification",
 		"LogStatusNotification", "SignedFirmwareStatusNotification",
 	}
 
@@ -548,8 +565,8 @@ func commandEnums() []specEnum {
 		}},
 		{commandEnum("MessageTrigger"), []string{ // 7.32
 			bootNotification, "DiagnosticsStatusNotification",
-			"FirmwareStatusNotification", "Heartbeat", "MeterValues",
-			"StatusNotification",
+			firmwareStatus, "Heartbeat", meterValues,
+			statusNotification,
 		}},
 		{commandEnum("TriggerMessageStatus"), []string{ // 7.44
 			accepted, rejected, "NotImplemented",
@@ -562,7 +579,22 @@ func commandEnums() []specEnum {
 func securityEnums() []specEnum {
 	enums := events.File_ocppapi_ocpp16_events_v1_events_proto.Enums()
 
+	generic := decider.File_ocppapi_ocpp16_decider_v1_decider_proto.Enums().
+		ByName("GenericStatusEnumType")
+
 	return []specEnum{
+		{commandEnum("CertificateSignedStatusEnumType"), []string{ // 6.2
+			accepted, rejected,
+		}},
+		{generic, []string{accepted, rejected}}, // 6.10
+		{commandEnum("MessageTriggerEnumType"), []string{ // 6.16
+			bootNotification, "LogStatusNotification",
+			firmwareStatus, "Heartbeat", meterValues,
+			"SignChargePointCertificate", statusNotification,
+		}},
+		{commandEnum("TriggerMessageStatusEnumType"), []string{ // 6.17
+			accepted, rejected, "NotImplemented",
+		}},
 		{commandEnum("CertificateStatusEnumType"), []string{ // 6.3
 			accepted, failed, rejected,
 		}},

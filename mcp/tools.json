@@ -1057,6 +1057,30 @@
     "method": "/ocppapi.ocpp16.command.v1.CommandService/UpdateFirmware"
   },
   {
+    "name": "ocpp16_CertificateSigned",
+    "description": "CertificateSigned gives the Charge Point the certificate that a Certificate Authority signed for it (OCPP 1.6 Security Whitepaper, use cases A02 and A03). The CSMS sends it after it answered Accepted to SignCertificate in the Decider API. The engine signs nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateChain": {
+          "type": "string",
+          "description": "Required. The signed PEM encoded X.509 certificates. This can also contain the necessary sub CA certificates. At most 10000 characters. The configuration key CertificateSignedMaxSize of the Charge Point can set a lower limit."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateChain"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/CertificateSigned"
+  },
+  {
     "name": "ocpp16_DeleteCertificate",
     "description": "DeleteCertificate asks the Charge Point to delete an installed certificate (OCPP 1.6 Security Whitepaper, use case M04).",
     "inputSchema": {
@@ -1109,6 +1133,43 @@
     },
     "readOnly": false,
     "method": "/ocppapi.ocpp16.command.v1.CommandService/DeleteCertificate"
+  },
+  {
+    "name": "ocpp16_ExtendedTriggerMessage",
+    "description": "ExtendedTriggerMessage asks the Charge Point to send a message now (OCPP 1.6 Security Whitepaper, section 5.5). SignChargePointCertificate makes it renew its certificate (use case A02).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connectorId": {
+          "type": "integer",
+          "description": "Optional. Only filled in when request applies to a specific connector. Greater than 0."
+        },
+        "requestedMessage": {
+          "type": "string",
+          "description": "Required. Type of the message to be triggered.",
+          "enum": [
+            "MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION",
+            "MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT",
+            "MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES",
+            "MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGE_POINT_CERTIFICATE",
+            "MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION"
+          ]
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestedMessage"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp16.command.v1.CommandService/ExtendedTriggerMessage"
   },
   {
     "name": "ocpp16_GetInstalledCertificateIds",

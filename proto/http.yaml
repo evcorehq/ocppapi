@@ -86,8 +86,14 @@ http:
     - selector: ocppapi.ocpp16.command.v1.CommandService.UpdateFirmware
       post: "/v1/stations/{station_id}/ocpp16/UpdateFirmware"
       body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.CertificateSigned
+      post: "/v1/stations/{station_id}/ocpp16/CertificateSigned"
+      body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.DeleteCertificate
       post: "/v1/stations/{station_id}/ocpp16/DeleteCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp16.command.v1.CommandService.ExtendedTriggerMessage
+      post: "/v1/stations/{station_id}/ocpp16/ExtendedTriggerMessage"
       body: "*"
     - selector: ocppapi.ocpp16.command.v1.CommandService.GetInstalledCertificateIds
       post: "/v1/stations/{station_id}/ocpp16/GetInstalledCertificateIds"

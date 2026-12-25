@@ -24,6 +24,7 @@ const (
 	DeciderService_StartTransaction_FullMethodName = "/ocppapi.ocpp16.decider.v1.DeciderService/StartTransaction"
 	DeciderService_StopTransaction_FullMethodName  = "/ocppapi.ocpp16.decider.v1.DeciderService/StopTransaction"
 	DeciderService_DataTransfer_FullMethodName     = "/ocppapi.ocpp16.decider.v1.DeciderService/DataTransfer"
+	DeciderService_SignCertificate_FullMethodName  = "/ocppapi.ocpp16.decider.v1.DeciderService/SignCertificate"
 )
 
 // DeciderServiceClient is the client API for DeciderService service.
@@ -32,8 +33,9 @@ const (
 //
 // DeciderService is the Decider API of OCPP 1.6. The CSMS implements it,
 // and the engine calls it for the business answers of the Central System:
-// whether a Charge Point is accepted, whether an idTag may charge, and what
-// to answer to a DataTransfer (ADR 0016 in evcorehq/ocpp).
+// whether a Charge Point is accepted, whether an idTag may charge, what to
+// answer to a DataTransfer, and whether a certificate will be signed (ADR 0016
+// in evcorehq/ocpp).
 //
 // Each request carries the station id and the fields of the .req message
 // that the Charge Point sent, already checked against the spec. Each response
@@ -52,6 +54,8 @@ const (
 //   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
 //     Point retries (OCPP 1.6, section 3.7.1).
 //   - Authorize, DataTransfer: CALLERROR InternalError.
+//   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
+//     A02.FR.12).
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -73,6 +77,12 @@ type DeciderServiceClient interface {
 	// through untouched in both directions. A CSMS that does not know the
 	// vendorId answers status UnknownVendorId.
 	DataTransfer(ctx context.Context, in *DataTransferRequest, opts ...grpc.CallOption) (*DataTransferResponse, error)
+	// SignCertificate takes the Certificate Signing Request of the Charge Point
+	// (OCPP 1.6 Security Whitepaper, use cases A02 and A03). The CSMS answers
+	// at once whether it can process the request, and has a Certificate
+	// Authority sign it afterwards (A02.FR.04). Then it sends the certificate
+	// with CertificateSigned of the Command API.
+	SignCertificate(ctx context.Context, in *SignCertificateRequest, opts ...grpc.CallOption) (*SignCertificateResponse, error)
 }
 
 type deciderServiceClient struct {
@@ -133,14 +143,25 @@ func (c *deciderServiceClient) DataTransfer(ctx context.Context, in *DataTransfe
 	return out, nil
 }
 
+func (c *deciderServiceClient) SignCertificate(ctx context.Context, in *SignCertificateRequest, opts ...grpc.CallOption) (*SignCertificateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SignCertificateResponse)
+	err := c.cc.Invoke(ctx, DeciderService_SignCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DeciderServiceServer is the server API for DeciderService service.
 // All implementations must embed UnimplementedDeciderServiceServer
 // for forward compatibility.
 //
 // DeciderService is the Decider API of OCPP 1.6. The CSMS implements it,
 // and the engine calls it for the business answers of the Central System:
-// whether a Charge Point is accepted, whether an idTag may charge, and what
-// to answer to a DataTransfer (ADR 0016 in evcorehq/ocpp).
+// whether a Charge Point is accepted, whether an idTag may charge, what to
+// answer to a DataTransfer, and whether a certificate will be signed (ADR 0016
+// in evcorehq/ocpp).
 //
 // Each request carries the station id and the fields of the .req message
 // that the Charge Point sent, already checked against the spec. Each response
@@ -159,6 +180,8 @@ func (c *deciderServiceClient) DataTransfer(ctx context.Context, in *DataTransfe
 //   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
 //     Point retries (OCPP 1.6, section 3.7.1).
 //   - Authorize, DataTransfer: CALLERROR InternalError.
+//   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
+//     A02.FR.12).
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -180,6 +203,12 @@ type DeciderServiceServer interface {
 	// through untouched in both directions. A CSMS that does not know the
 	// vendorId answers status UnknownVendorId.
 	DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error)
+	// SignCertificate takes the Certificate Signing Request of the Charge Point
+	// (OCPP 1.6 Security Whitepaper, use cases A02 and A03). The CSMS answers
+	// at once whether it can process the request, and has a Certificate
+	// Authority sign it afterwards (A02.FR.04). Then it sends the certificate
+	// with CertificateSigned of the Command API.
+	SignCertificate(context.Context, *SignCertificateRequest) (*SignCertificateResponse, error)
 	mustEmbedUnimplementedDeciderServiceServer()
 }
 
@@ -204,6 +233,9 @@ func (UnimplementedDeciderServiceServer) StopTransaction(context.Context, *StopT
 }
 func (UnimplementedDeciderServiceServer) DataTransfer(context.Context, *DataTransferRequest) (*DataTransferResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DataTransfer not implemented")
+}
+func (UnimplementedDeciderServiceServer) SignCertificate(context.Context, *SignCertificateRequest) (*SignCertificateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SignCertificate not implemented")
 }
 func (UnimplementedDeciderServiceServer) mustEmbedUnimplementedDeciderServiceServer() {}
 func (UnimplementedDeciderServiceServer) testEmbeddedByValue()                        {}
@@ -316,6 +348,24 @@ func _DeciderService_DataTransfer_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DeciderService_SignCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SignCertificateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).SignCertificate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_SignCertificate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).SignCertificate(ctx, req.(*SignCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DeciderService_ServiceDesc is the grpc.ServiceDesc for DeciderService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +392,10 @@ var DeciderService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DataTransfer",
 			Handler:    _DeciderService_DataTransfer_Handler,
+		},
+		{
+			MethodName: "SignCertificate",
+			Handler:    _DeciderService_SignCertificate_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

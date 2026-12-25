@@ -9,8 +9,9 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/decider;decider";
 
 // DeciderService is the Decider API of OCPP 1.6. The CSMS implements it,
 // and the engine calls it for the business answers of the Central System:
-// whether a Charge Point is accepted, whether an idTag may charge, and what
-// to answer to a DataTransfer (ADR 0016 in evcorehq/ocpp).
+// whether a Charge Point is accepted, whether an idTag may charge, what to
+// answer to a DataTransfer, and whether a certificate will be signed (ADR 0016
+// in evcorehq/ocpp).
 //
 // Each request carries the station id and the fields of the .req message
 // that the Charge Point sent, already checked against the spec. Each response
@@ -29,6 +30,8 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/decider;decider";
 //   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
 //     Point retries (OCPP 1.6, section 3.7.1).
 //   - Authorize, DataTransfer: CALLERROR InternalError.
+//   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
+//     A02.FR.12).
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -54,6 +57,13 @@ service DeciderService {
   // through untouched in both directions. A CSMS that does not know the
   // vendorId answers status UnknownVendorId.
   rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+
+  // SignCertificate takes the Certificate Signing Request of the Charge Point
+  // (OCPP 1.6 Security Whitepaper, use cases A02 and A03). The CSMS answers
+  // at once whether it can process the request, and has a Certificate
+  // Authority sign it afterwards (A02.FR.04). Then it sends the certificate
+  // with CertificateSigned of the Command API.
+  rpc SignCertificate(SignCertificateRequest) returns (SignCertificateResponse);
 }
 
 // BootNotificationRequest is BootNotification.req (OCPP 1.6, section 6.3).
@@ -213,4 +223,34 @@ message DataTransferResponse {
   // Optional. Data in response to the request, sent to the Charge Point
   // untouched.
   optional string data = 2;
+}
+
+// GenericStatusEnumType is the status in SignCertificate.conf (OCPP 1.6
+// Security Whitepaper, section 6.10).
+enum GenericStatusEnumType {
+  // Not a spec value.
+  GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Request has been accepted and will be executed.
+  GENERIC_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  // Request has not been accepted and will not be executed.
+  GENERIC_STATUS_ENUM_TYPE_REJECTED = 2;
+}
+
+// SignCertificateRequest is SignCertificate.req (OCPP 1.6 Security
+// Whitepaper, section 5.17).
+message SignCertificateRequest {
+  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The public key of the Charge Point in form of a Certificate
+  // Signing Request (RFC 2986), PEM encoded. At most 5500 characters. The
+  // engine passes it through untouched and does not check what it holds.
+  string csr = 2;
+}
+
+// SignCertificateResponse is SignCertificate.conf (OCPP 1.6 Security
+// Whitepaper, section 5.18).
+message SignCertificateResponse {
+  // Required. Specifies whether the Central System can process the request.
+  GenericStatusEnumType status = 1;
 }

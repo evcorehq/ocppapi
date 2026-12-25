@@ -138,10 +138,10 @@ REST API reads like the spec.
 
 | Service | Who serves it | Operations |
 | --- | --- | --- |
-| `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts, but CertificateSigned and ExtendedTriggerMessage: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, ClearChargingProfile, DataTransfer, GetCompositeSchedule, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, SetChargingProfile, TriggerMessage, UnlockConnector, UpdateFirmware, and of the Security Whitepaper DeleteCertificate, GetInstalledCertificateIds, GetLog, InstallCertificate, SignedUpdateFirmware |
+| `ocpp16.command.v1.CommandService` | The engine | One RPC per operation that the Central System starts: CancelReservation, ChangeAvailability, ChangeConfiguration, ClearCache, ClearChargingProfile, DataTransfer, GetCompositeSchedule, GetConfiguration, GetDiagnostics, GetLocalListVersion, RemoteStartTransaction, RemoteStopTransaction, ReserveNow, Reset, SendLocalList, SetChargingProfile, TriggerMessage, UnlockConnector, UpdateFirmware, and of the Security Whitepaper CertificateSigned, DeleteCertificate, ExtendedTriggerMessage, GetInstalledCertificateIds, GetLog, InstallCertificate, SignedUpdateFirmware |
 | `ocpp16.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charge Points reported, at least once |
 | `ocpp16.data.v1.DataService` | The engine | GetChargePoint, GetTransaction, ListTransactions: the last boot, the last status and meter value of each connector, and the transactions |
-| `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer: the business answers |
+| `ocpp16.decider.v1.DeciderService` | The CSMS | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer, SignCertificate: the business answers |
 
 A decimal of the spec is a string, never a float. A dateTime is a
 `google.protobuf.Timestamp`. The zero value of every enum is `UNSPECIFIED`,

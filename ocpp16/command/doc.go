@@ -4,8 +4,7 @@
 // Point's answer back as typed data.
 //
 // There is one RPC per operation, named as the spec names it (decision D4,
-// ADR 0015 in evcorehq/ocpp). CertificateSigned and ExtendedTriggerMessage
-// come later:
+// ADR 0015 in evcorehq/ocpp):
 //
 //	CancelReservation        OCPP 1.6, section 5.1
 //	ChangeAvailability       OCPP 1.6, section 5.2
@@ -29,7 +28,9 @@
 //
 // The operations of the OCPP 1.6 Security Whitepaper:
 //
+//	CertificateSigned            use cases A02 and A03
 //	DeleteCertificate            use case M04
+//	ExtendedTriggerMessage       section 5.5
 //	GetInstalledCertificateIds   use case M03
 //	GetLog                       use case N01
 //	InstallCertificate           use case M05
