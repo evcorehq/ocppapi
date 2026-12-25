@@ -14,11 +14,19 @@ import (
 	"github.com/evcorehq/ocppapi/ocpp16/data"
 	command201 "github.com/evcorehq/ocppapi/ocpp201/command"
 	data201 "github.com/evcorehq/ocppapi/ocpp201/data"
+	command21 "github.com/evcorehq/ocppapi/ocpp21/command"
+	data21 "github.com/evcorehq/ocppapi/ocpp21/data"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // notFound is the index of an element that a slice does not have.
 const notFound = -1
+
+// The names of the services of each OCPP version.
+const (
+	commandService = "CommandService"
+	dataService    = "DataService"
+)
 
 // schema is the part of a JSON Schema that the tests read.
 type schema struct {
@@ -69,13 +77,17 @@ func services() map[protoreflect.ServiceDescriptor]string {
 		admin.File_ocppapi_admin_v1_admin_proto.Services().
 			ByName("AdministrationService"): "",
 		command.File_ocppapi_ocpp16_command_v1_command_proto.Services().
-			ByName("CommandService"): "ocpp16_",
+			ByName(commandService): "ocpp16_",
 		data.File_ocppapi_ocpp16_data_v1_data_proto.Services().
-			ByName("DataService"): "ocpp16_",
+			ByName(dataService): "ocpp16_",
 		command201.File_ocppapi_ocpp201_command_v1_command_proto.Services().
-			ByName("CommandService"): "ocpp201_",
+			ByName(commandService): "ocpp201_",
 		data201.File_ocppapi_ocpp201_data_v1_data_proto.Services().
-			ByName("DataService"): "ocpp201_",
+			ByName(dataService): "ocpp201_",
+		command21.File_ocppapi_ocpp21_command_v1_command_proto.Services().
+			ByName(commandService): "ocpp21_",
+		data21.File_ocppapi_ocpp21_data_v1_data_proto.Services().
+			ByName(dataService): "ocpp21_",
 	}
 }
 
@@ -219,6 +231,8 @@ func TestTools_readOnly(t *testing.T) {
 		"ocpp16_GetTransaction", "ocpp16_ListTransactions",
 		"ocpp201_GetChargingStation", "ocpp201_GetTransaction",
 		"ocpp201_ListTransactions", "ocpp201_ListVariables",
+		"ocpp21_GetChargingStation", "ocpp21_GetTransaction",
+		"ocpp21_ListTransactions", "ocpp21_ListVariables",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("read-only tools = %v, want %v", got, want)

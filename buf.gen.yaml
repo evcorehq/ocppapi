@@ -31,6 +31,7 @@ plugins:
     exclude_types:
       - ocppapi.ocpp16.decider.v1.DeciderService
       - ocppapi.ocpp201.decider.v1.DeciderService
+      - ocppapi.ocpp21.decider.v1.DeciderService
     opt:
       - openapi_configuration=proto/openapi.yaml
       - grpc_api_configuration=proto/http.yaml
@@ -43,3 +44,4 @@ plugins:
     exclude_types:
       - ocppapi.ocpp16.decider.v1.DeciderService
       - ocppapi.ocpp201.decider.v1.DeciderService
+      - ocppapi.ocpp21.decider.v1.DeciderService
