@@ -117,3 +117,118 @@ http:
       get: "/v1/stations/{station_id}/ocpp16/transactions"
     - selector: ocppapi.ocpp16.data.v1.DataService.GetTransaction
       get: "/v1/stations/{station_id}/ocpp16/transactions/{transaction_id}"
+
+    - selector: ocppapi.ocpp201.command.v1.CommandService.CancelReservation
+      post: "/v1/stations/{station_id}/ocpp201/CancelReservation"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.CertificateSigned
+      post: "/v1/stations/{station_id}/ocpp201/CertificateSigned"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ChangeAvailability
+      post: "/v1/stations/{station_id}/ocpp201/ChangeAvailability"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ClearCache
+      post: "/v1/stations/{station_id}/ocpp201/ClearCache"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ClearDisplayMessage
+      post: "/v1/stations/{station_id}/ocpp201/ClearDisplayMessage"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ClearVariableMonitoring
+      post: "/v1/stations/{station_id}/ocpp201/ClearVariableMonitoring"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.CostUpdated
+      post: "/v1/stations/{station_id}/ocpp201/CostUpdated"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.CustomerInformation
+      post: "/v1/stations/{station_id}/ocpp201/CustomerInformation"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.DataTransfer
+      post: "/v1/stations/{station_id}/ocpp201/DataTransfer"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.DeleteCertificate
+      post: "/v1/stations/{station_id}/ocpp201/DeleteCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetBaseReport
+      post: "/v1/stations/{station_id}/ocpp201/GetBaseReport"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetDisplayMessages
+      post: "/v1/stations/{station_id}/ocpp201/GetDisplayMessages"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetInstalledCertificateIds
+      post: "/v1/stations/{station_id}/ocpp201/GetInstalledCertificateIds"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetLocalListVersion
+      post: "/v1/stations/{station_id}/ocpp201/GetLocalListVersion"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetLog
+      post: "/v1/stations/{station_id}/ocpp201/GetLog"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetMonitoringReport
+      post: "/v1/stations/{station_id}/ocpp201/GetMonitoringReport"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetReport
+      post: "/v1/stations/{station_id}/ocpp201/GetReport"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetTransactionStatus
+      post: "/v1/stations/{station_id}/ocpp201/GetTransactionStatus"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetVariables
+      post: "/v1/stations/{station_id}/ocpp201/GetVariables"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.InstallCertificate
+      post: "/v1/stations/{station_id}/ocpp201/InstallCertificate"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.RequestStartTransaction
+      post: "/v1/stations/{station_id}/ocpp201/RequestStartTransaction"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.RequestStopTransaction
+      post: "/v1/stations/{station_id}/ocpp201/RequestStopTransaction"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ReserveNow
+      post: "/v1/stations/{station_id}/ocpp201/ReserveNow"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.Reset
+      post: "/v1/stations/{station_id}/ocpp201/Reset"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SendLocalList
+      post: "/v1/stations/{station_id}/ocpp201/SendLocalList"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetDisplayMessage
+      post: "/v1/stations/{station_id}/ocpp201/SetDisplayMessage"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetMonitoringBase
+      post: "/v1/stations/{station_id}/ocpp201/SetMonitoringBase"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetMonitoringLevel
+      post: "/v1/stations/{station_id}/ocpp201/SetMonitoringLevel"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetNetworkProfile
+      post: "/v1/stations/{station_id}/ocpp201/SetNetworkProfile"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetVariableMonitoring
+      post: "/v1/stations/{station_id}/ocpp201/SetVariableMonitoring"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetVariables
+      post: "/v1/stations/{station_id}/ocpp201/SetVariables"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.TriggerMessage
+      post: "/v1/stations/{station_id}/ocpp201/TriggerMessage"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.UnlockConnector
+      post: "/v1/stations/{station_id}/ocpp201/UnlockConnector"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.UpdateFirmware
+      post: "/v1/stations/{station_id}/ocpp201/UpdateFirmware"
+      body: "*"
+
+    - selector: ocppapi.ocpp201.events.v1.EventsService.Subscribe
+      get: "/v1/ocpp201/events"
+
+    - selector: ocppapi.ocpp201.data.v1.DataService.GetChargingStation
+      get: "/v1/stations/{station_id}/ocpp201"
+    - selector: ocppapi.ocpp201.data.v1.DataService.ListTransactions
+      get: "/v1/stations/{station_id}/ocpp201/transactions"
+    - selector: ocppapi.ocpp201.data.v1.DataService.GetTransaction
+      get: "/v1/stations/{station_id}/ocpp201/transactions/{transaction_id}"
+    - selector: ocppapi.ocpp201.data.v1.DataService.ListVariables
+      get: "/v1/stations/{station_id}/ocpp201/variables"

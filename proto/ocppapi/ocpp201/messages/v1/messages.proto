@@ -1,0 +1,565 @@
+syntax = "proto3";
+
+package ocppapi.ocpp201.messages.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp201/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp201/messages;messages";
+
+// The messages of OCPP 2.0.1 that a Charging Station starts (Edition 4, Part
+// 2, Messages), with their answers. The Data, Decider and Events APIs share
+// them. The messages that the CSMS starts are in the Command API.
+//
+// The names and the encoding rules are those of
+// ocppapi/ocpp201/types/v1/types.proto.
+
+// AuthorizeRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.1).
+message AuthorizeRequest {
+  // Required. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp201.types.v1.IdTokenType id_token = 1;
+
+  // Optional. The X.509 certificated presented by EV and encoded in PEM
+  // format. At most 5500 characters.
+  optional string certificate = 2;
+
+  // Optional. At most 4 items.
+  repeated ocppapi.ocpp201.types.v1.OCSPRequestDataType iso15118_certificate_hash_data = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// AuthorizeResponse is the answer of the CSMS (OCPP 2.0.1 Part 2, Messages,
+// section 1.1).
+message AuthorizeResponse {
+  // Required. Contains status information about an identifier. It is advised
+  // to not stop charging for a token that expires during charging, as
+  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
+  // the status has no end date.
+  ocppapi.ocpp201.types.v1.IdTokenInfoType id_token_info = 1;
+
+  // Optional. Certificate status information. - if all certificates are
+  // valid: return 'Accepted'. - if one of the certificates was revoked,
+  // return 'CertificateRevoked'.
+  ocppapi.ocpp201.types.v1.AuthorizeCertificateStatusEnumType certificate_status = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// BootNotificationRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.2).
+message BootNotificationRequest {
+  // Required. The physical system where an Electrical Vehicle (EV) can be
+  // charged.
+  ocppapi.ocpp201.types.v1.ChargingStationType charging_station = 1;
+
+  // Required. This contains the reason for sending this message to the CSMS.
+  ocppapi.ocpp201.types.v1.BootReasonEnumType reason = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// BootNotificationResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.2).
+message BootNotificationResponse {
+  // Required. This contains the CSMS’s current time.
+  google.protobuf.Timestamp current_time = 1;
+
+  // Required. When cmn_registrationstatusenumtype,Status is Accepted, this
+  // contains the heartbeat interval in seconds. If the CSMS returns something
+  // other than Accepted, the value of the interval field indicates the
+  // minimum wait time before sending a next BootNotification request.
+  int32 interval = 2;
+
+  // Required. This contains whether the Charging Station has been registered
+  // within the CSMS.
+  ocppapi.ocpp201.types.v1.RegistrationStatusEnumType status = 3;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// DataTransferRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.13).
+message DataTransferRequest {
+  // Optional. May be used to indicate a specific message or implementation.
+  // At most 50 characters.
+  optional string message_id = 1;
+
+  // Optional. Data without specified length or format. This needs to be
+  // decided by both parties (Open to implementation). Any JSON value, as JSON
+  // text.
+  optional string data = 2 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+
+  // Required. This identifies the Vendor specific implementation. At most 255
+  // characters.
+  string vendor_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// DataTransferResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.13).
+message DataTransferResponse {
+  // Required. This indicates the success or failure of the data transfer.
+  ocppapi.ocpp201.types.v1.DataTransferStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. Data without specified length or format, in response to
+  // request. Any JSON value, as JSON text.
+  optional string data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// FirmwareStatusNotificationRequest is sent by the Charging Station (OCPP
+// 2.0.1 Part 2, Messages, section 1.15).
+message FirmwareStatusNotificationRequest {
+  // Required. This contains the progress status of the firmware installation.
+  ocppapi.ocpp201.types.v1.FirmwareStatusEnumType status = 1;
+
+  // Optional. The request id that was provided in the UpdateFirmwareRequest
+  // that started this firmware update. This field is mandatory, unless the
+  // message was triggered by a TriggerMessageRequest AND there is no firmware
+  // update ongoing.
+  optional int32 request_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// FirmwareStatusNotificationResponse is the answer of the CSMS (OCPP 2.0.1
+// Part 2, Messages, section 1.15).
+message FirmwareStatusNotificationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// HeartbeatRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.29).
+message HeartbeatRequest {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// HeartbeatResponse is the answer of the CSMS (OCPP 2.0.1 Part 2, Messages,
+// section 1.29).
+message HeartbeatResponse {
+  // Required. Contains the current time of the CSMS.
+  google.protobuf.Timestamp current_time = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// LogStatusNotificationRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.31).
+message LogStatusNotificationRequest {
+  // Required. This contains the status of the log upload.
+  ocppapi.ocpp201.types.v1.UploadLogStatusEnumType status = 1;
+
+  // Optional. The request id that was provided in GetLogRequest that started
+  // this log upload. This field is mandatory, unless the message was
+  // triggered by a TriggerMessageRequest AND there is no log upload ongoing.
+  optional int32 request_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// LogStatusNotificationResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.31).
+message LogStatusNotificationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// MeterValuesRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.32).
+message MeterValuesRequest {
+  // Required. This contains a number (0) designating an EVSE of the Charging
+  // Station. ‘0’ (zero) is used to designate the main power meter.
+  int32 evse_id = 1;
+
+  // Required. Collection of one or more sampled values in MeterValuesRequest
+  // and TransactionEvent. All sampled values in a MeterValue are sampled at
+  // the same point in time.
+  repeated ocppapi.ocpp201.types.v1.MeterValueType meter_value = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// MeterValuesResponse is the answer of the CSMS (OCPP 2.0.1 Part 2, Messages,
+// section 1.32).
+message MeterValuesResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyCustomerInformationRequest is sent by the Charging Station (OCPP
+// 2.0.1 Part 2, Messages, section 1.34).
+message NotifyCustomerInformationRequest {
+  // Required. (Part of) the requested data. No format specified in which the
+  // data is returned. Should be human readable. At most 512 characters.
+  string data = 1;
+
+  // Optional. “to be continued” indicator. Indicates whether another part of
+  // the monitoringData follows in an upcoming notifyMonitoringReportRequest
+  // message. Default value when omitted is false.
+  optional bool tbc = 2;
+
+  // Required. Sequence number of this message. First message starts at 0.
+  int32 seq_no = 3;
+
+  // Required. Timestamp of the moment this message was generated at the
+  // Charging Station.
+  google.protobuf.Timestamp generated_at = 4;
+
+  // Required. The Id of the request.
+  int32 request_id = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyCustomerInformationResponse is the answer of the CSMS (OCPP 2.0.1
+// Part 2, Messages, section 1.34).
+message NotifyCustomerInformationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyDisplayMessagesRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.35).
+message NotifyDisplayMessagesRequest {
+  // Optional. Contains message details, for a message to be displayed on a
+  // Charging Station.
+  repeated ocppapi.ocpp201.types.v1.MessageInfoType message_info = 1;
+
+  // Required. The id of the
+  // getdisplaymessagesrequest,GetDisplayMessagesRequest that requested this
+  // message.
+  int32 request_id = 2;
+
+  // Optional. "to be continued" indicator. Indicates whether another part of
+  // the report follows in an upcoming NotifyDisplayMessagesRequest message.
+  // Default value when omitted is false.
+  optional bool tbc = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyDisplayMessagesResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.35).
+message NotifyDisplayMessagesResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEventRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.38).
+message NotifyEventRequest {
+  // Required. Timestamp of the moment this message was generated at the
+  // Charging Station.
+  google.protobuf.Timestamp generated_at = 1;
+
+  // Optional. “to be continued” indicator. Indicates whether another part of
+  // the report follows in an upcoming notifyEventRequest message. Default
+  // value when omitted is false.
+  optional bool tbc = 2;
+
+  // Required. Sequence number of this message. First message starts at 0.
+  int32 seq_no = 3;
+
+  // Required. Class to report an event notification for a component-variable.
+  repeated ocppapi.ocpp201.types.v1.EventDataType event_data = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEventResponse is the answer of the CSMS (OCPP 2.0.1 Part 2, Messages,
+// section 1.38).
+message NotifyEventResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyMonitoringReportRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.39).
+message NotifyMonitoringReportRequest {
+  // Optional. Class to hold parameters of SetVariableMonitoring request.
+  repeated ocppapi.ocpp201.types.v1.MonitoringDataType monitor = 1;
+
+  // Required. The id of the GetMonitoringRequest that requested this report.
+  int32 request_id = 2;
+
+  // Optional. “to be continued” indicator. Indicates whether another part of
+  // the monitoringData follows in an upcoming notifyMonitoringReportRequest
+  // message. Default value when omitted is false.
+  optional bool tbc = 3;
+
+  // Required. Sequence number of this message. First message starts at 0.
+  int32 seq_no = 4;
+
+  // Required. Timestamp of the moment this message was generated at the
+  // Charging Station.
+  google.protobuf.Timestamp generated_at = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyMonitoringReportResponse is the answer of the CSMS (OCPP 2.0.1 Part
+// 2, Messages, section 1.39).
+message NotifyMonitoringReportResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyReportRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.40).
+message NotifyReportRequest {
+  // Required. The id of the GetReportRequest or GetBaseReportRequest that
+  // requested this report.
+  int32 request_id = 1;
+
+  // Required. Timestamp of the moment this message was generated at the
+  // Charging Station.
+  google.protobuf.Timestamp generated_at = 2;
+
+  // Optional. Class to report components, variables and variable attributes
+  // and characteristics.
+  repeated ocppapi.ocpp201.types.v1.ReportDataType report_data = 3;
+
+  // Optional. “to be continued” indicator. Indicates whether another part of
+  // the report follows in an upcoming notifyReportRequest message. Default
+  // value when omitted is false.
+  optional bool tbc = 4;
+
+  // Required. Sequence number of this message. First message starts at 0.
+  int32 seq_no = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyReportResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.40).
+message NotifyReportResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ReservationStatusUpdateRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.46).
+message ReservationStatusUpdateRequest {
+  // Required. The ID of the reservation.
+  int32 reservation_id = 1;
+
+  // Required. The updated reservation status.
+  ocppapi.ocpp201.types.v1.ReservationUpdateStatusEnumType reservation_update_status = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ReservationStatusUpdateResponse is the answer of the CSMS (OCPP 2.0.1 Part
+// 2, Messages, section 1.46).
+message ReservationStatusUpdateResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SecurityEventNotificationRequest is sent by the Charging Station (OCPP
+// 2.0.1 Part 2, Messages, section 1.49).
+message SecurityEventNotificationRequest {
+  // Required. Type of the security event. This value should be taken from the
+  // Security events list. At most 50 characters.
+  string type = 1;
+
+  // Required. Date and time at which the event occurred.
+  google.protobuf.Timestamp timestamp = 2;
+
+  // Optional. Additional information about the occurred security event. At
+  // most 255 characters.
+  optional string tech_info = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SecurityEventNotificationResponse is the answer of the CSMS (OCPP 2.0.1
+// Part 2, Messages, section 1.49).
+message SecurityEventNotificationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SignCertificateRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.58).
+message SignCertificateRequest {
+  // Required. The Charging Station SHALL send the public key in form of a
+  // Certificate Signing Request (CSR) as described in RFC 2986 [22] and then
+  // PEM encoded, using the signcertificaterequest,SignCertificateRequest
+  // message. At most 5500 characters.
+  string csr = 1;
+
+  // Optional. Indicates the type of the signed certificate that is returned.
+  // When omitted the certificate is used for both the 15118 connection (if
+  // implemented) and the Charging Station to CSMS connection. This field is
+  // required when a typeOfCertificate was included in the
+  // signcertificaterequest,SignCertificateRequest that requested this
+  // certificate to be signed AND both the 15118 connection and the Charging
+  // Station connection are implemented.
+  ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType certificate_type = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SignCertificateResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.58).
+message SignCertificateResponse {
+  // Required. Indicates whether the request was accepted.
+  ocppapi.ocpp201.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// StatusNotificationRequest is sent by the Charging Station (OCPP 2.0.1 Part
+// 2, Messages, section 1.59).
+message StatusNotificationRequest {
+  // Required. The time for which the status is reported. If absent time of
+  // receipt of the message will be assumed.
+  google.protobuf.Timestamp timestamp = 1;
+
+  // Required. This contains the current status of the Connector.
+  ocppapi.ocpp201.types.v1.ConnectorStatusEnumType connector_status = 2;
+
+  // Required. The id of the EVSE to which the connector belongs for which the
+  // the status is reported.
+  int32 evse_id = 3;
+
+  // Required. The id of the connector within the EVSE for which the status is
+  // reported.
+  int32 connector_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// StatusNotificationResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.59).
+message StatusNotificationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// TransactionEventRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
+// Messages, section 1.60).
+message TransactionEventRequest {
+  // Required. This contains the type of this event. The first
+  // TransactionEvent of a transaction SHALL contain: "Started" The last
+  // TransactionEvent of a transaction SHALL contain: "Ended" All others SHALL
+  // contain: "Updated".
+  ocppapi.ocpp201.types.v1.TransactionEventEnumType event_type = 1;
+
+  // Optional. Collection of one or more sampled values in MeterValuesRequest
+  // and TransactionEvent. All sampled values in a MeterValue are sampled at
+  // the same point in time.
+  repeated ocppapi.ocpp201.types.v1.MeterValueType meter_value = 2;
+
+  // Required. The date and time at which this transaction event occurred.
+  google.protobuf.Timestamp timestamp = 3;
+
+  // Required. Reason the Charging Station sends this message to the CSMS.
+  ocppapi.ocpp201.types.v1.TriggerReasonEnumType trigger_reason = 4;
+
+  // Required. Incremental sequence number, helps with determining if all
+  // messages of a transaction have been received.
+  int32 seq_no = 5;
+
+  // Optional. Indication that this transaction event happened when the
+  // Charging Station was offline. Default = false, meaning: the event
+  // occurred when the Charging Station was online.
+  optional bool offline = 6;
+
+  // Optional. If the Charging Station is able to report the number of phases
+  // used, then it SHALL provide it. When omitted the CSMS may be able to
+  // determine the number of phases used via device management.
+  optional int32 number_of_phases_used = 7;
+
+  // Optional. The maximum current of the connected cable in Ampere (A).
+  optional int32 cable_max_current = 8;
+
+  // Optional. This contains the Id of the reservation that terminates as a
+  // result of this transaction.
+  optional int32 reservation_id = 9;
+
+  // Required.
+  ocppapi.ocpp201.types.v1.TransactionType transaction_info = 10;
+
+  // Optional. Electric Vehicle Supply Equipment.
+  ocppapi.ocpp201.types.v1.EVSEType evse = 11;
+
+  // Optional. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp201.types.v1.IdTokenType id_token = 12;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 13 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// TransactionEventResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.60).
+message TransactionEventResponse {
+  // Optional. SHALL only be sent when charging has ended. Final total cost of
+  // this transaction, including taxes. In the currency configured with the
+  // Configuration Variable: configkey-currency,`Currency`. When omitted, the
+  // transaction was NOT free. To indicate a free transaction, the CSMS SHALL
+  // send 0.00. The decimal text, for example "16.5".
+  optional string total_cost = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_DECIMAL];
+
+  // Optional. Priority from a business point of view. Default priority is 0,
+  // The range is from -9 to 9. Higher values indicate a higher priority. The
+  // chargingPriority in transactioneventresponse,TransactionEventResponse is
+  // temporarily, so it may not be set in the
+  // cmn_idtokeninfotype,IdTokenInfoType afterwards. Also the chargingPriority
+  // in transactioneventresponse,TransactionEventResponse overrules the one in
+  // cmn_idtokeninfotype,IdTokenInfoType.
+  optional int32 charging_priority = 2;
+
+  // Optional. Contains status information about an identifier. It is advised
+  // to not stop charging for a token that expires during charging, as
+  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
+  // the status has no end date.
+  ocppapi.ocpp201.types.v1.IdTokenInfoType id_token_info = 3;
+
+  // Optional. Contains message details, for a message to be displayed on a
+  // Charging Station.
+  ocppapi.ocpp201.types.v1.MessageContentType updated_personal_message = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}

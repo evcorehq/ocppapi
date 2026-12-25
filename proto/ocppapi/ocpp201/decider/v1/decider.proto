@@ -1,0 +1,150 @@
+syntax = "proto3";
+
+package ocppapi.ocpp201.decider.v1;
+
+import "ocppapi/ocpp201/messages/v1/messages.proto";
+import "ocppapi/ocpp201/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/ocpp201/decider;decider";
+
+// DeciderService is the Decider API of OCPP 2.0.1. The CSMS implements it,
+// and the engine calls it for the business answers of the CSMS: whether a
+// Charging Station is accepted, whether an idToken may charge, what a
+// transaction costs, what to answer to a DataTransfer, and whether a
+// certificate will be signed (ADR 0016 in evcorehq/ocpp).
+//
+// Each request carries the station id and the request that the Charging
+// Station sent, already checked against the spec. Each response carries the
+// answer for the Charging Station.
+//
+// The engine calls with a deadline below the Charging Station's own timeout.
+// When the Decider does not answer in time, answers with an error, or is not
+// set, the engine sends the answer the spec defines for that message, and
+// CALLERROR InternalError where the spec defines none (ADR 0017 in
+// evcorehq/ocpp):
+//
+//   - BootNotification: status Pending with a retry interval.
+//   - SignCertificate: status Rejected (A02.FR.12).
+//   - TransactionEvent without an idToken: an empty TransactionEventResponse,
+//     because every field of it is optional.
+//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
+//     The Charging Station sends a TransactionEvent again (E13).
+//   - DataTransfer: CALLERROR InternalError.
+//
+// The engine checks every answer against the spec. An answer that breaks a
+// rule of the spec counts as no answer, and the engine sends the fallback.
+service DeciderService {
+  // Authorize decides whether an idToken may charge (functional block C).
+  rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);
+
+  // BootNotification decides whether the CSMS accepts the Charging Station
+  // (use cases B01 to B03).
+  rpc BootNotification(BootNotificationRequest) returns (BootNotificationResponse);
+
+  // DataTransfer answers vendor-specific data from the Charging Station (use
+  // case P02). A CSMS that does not know the vendorId answers status
+  // UnknownVendorId.
+  rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+
+  // SignCertificate takes the Certificate Signing Request of the Charging
+  // Station (use cases A02 and A03). The CSMS answers at once whether it can
+  // process the request, and has a Certificate Authority sign it afterwards
+  // (A02.FR.04). Then it sends the certificate with CertificateSigned of the
+  // Command API.
+  rpc SignCertificate(SignCertificateRequest) returns (SignCertificateResponse);
+
+  // TransactionEvent answers an event of a transaction (functional block E):
+  // the status of its idToken, and the cost of the transaction. The engine
+  // calls it for every TransactionEventRequest.
+  rpc TransactionEvent(TransactionEventRequest) returns (TransactionEventResponse);
+}
+
+// AuthorizeRequest asks for the answer to an AuthorizeRequest of the spec.
+message AuthorizeRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.AuthorizeRequest request = 2;
+}
+
+// AuthorizeResponse gives the answer to an AuthorizeRequest.
+message AuthorizeResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp201.messages.v1.AuthorizeResponse response = 1;
+}
+
+// BootNotificationRequest asks for the answer to a BootNotificationRequest of
+// the spec.
+message BootNotificationRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.BootNotificationRequest request = 2;
+}
+
+// BootNotificationResponse gives the business part of a
+// BootNotificationResponse of the spec. The engine adds currentTime from its
+// own clock.
+message BootNotificationResponse {
+  // Required. Whether the Charging Station has been registered.
+  ocppapi.ocpp201.types.v1.RegistrationStatusEnumType status = 1;
+
+  // Required. When status is Accepted, the heartbeat interval in seconds.
+  // Otherwise the minimum wait in seconds before the Charging Station sends
+  // the next BootNotificationRequest.
+  int32 interval = 2;
+
+  // Optional. More information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 3;
+}
+
+// DataTransferRequest asks for the answer to a DataTransferRequest of the
+// spec.
+message DataTransferRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.DataTransferRequest request = 2;
+}
+
+// DataTransferResponse gives the answer to a DataTransferRequest.
+message DataTransferResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp201.messages.v1.DataTransferResponse response = 1;
+}
+
+// SignCertificateRequest asks for the answer to a SignCertificateRequest of
+// the spec.
+message SignCertificateRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.SignCertificateRequest request = 2;
+}
+
+// SignCertificateResponse gives the answer to a SignCertificateRequest.
+message SignCertificateResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp201.messages.v1.SignCertificateResponse response = 1;
+}
+
+// TransactionEventRequest asks for the answer to a TransactionEventRequest of
+// the spec.
+message TransactionEventRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.TransactionEventRequest request = 2;
+}
+
+// TransactionEventResponse gives the answer to a TransactionEventRequest.
+message TransactionEventResponse {
+  // Required. The answer for the Charging Station. It needs an idTokenInfo
+  // when the request has an idToken (E01.FR.12).
+  ocppapi.ocpp201.messages.v1.TransactionEventResponse response = 1;
+}

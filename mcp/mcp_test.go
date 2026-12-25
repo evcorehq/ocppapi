@@ -12,6 +12,8 @@ import (
 	"github.com/evcorehq/ocppapi/mcp"
 	"github.com/evcorehq/ocppapi/ocpp16/command"
 	"github.com/evcorehq/ocppapi/ocpp16/data"
+	command201 "github.com/evcorehq/ocppapi/ocpp201/command"
+	data201 "github.com/evcorehq/ocppapi/ocpp201/data"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
@@ -70,6 +72,10 @@ func services() map[protoreflect.ServiceDescriptor]string {
 			ByName("CommandService"): "ocpp16_",
 		data.File_ocppapi_ocpp16_data_v1_data_proto.Services().
 			ByName("DataService"): "ocpp16_",
+		command201.File_ocppapi_ocpp201_command_v1_command_proto.Services().
+			ByName("CommandService"): "ocpp201_",
+		data201.File_ocppapi_ocpp201_data_v1_data_proto.Services().
+			ByName("DataService"): "ocpp201_",
 	}
 }
 
@@ -211,6 +217,8 @@ func TestTools_readOnly(t *testing.T) {
 	want := []string{
 		"GetStation", "ListStations", "ocpp16_GetChargePoint",
 		"ocpp16_GetTransaction", "ocpp16_ListTransactions",
+		"ocpp201_GetChargingStation", "ocpp201_GetTransaction",
+		"ocpp201_ListTransactions", "ocpp201_ListVariables",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("read-only tools = %v, want %v", got, want)
