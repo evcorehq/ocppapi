@@ -98,7 +98,7 @@ connect. The engine serves it, for every OCPP version.
 | `GetStation`, `ListStations` | Read the stations |
 | `SetSecurityProfile` | Change the security profile by hand |
 | `SetAuthorizationKey` | Change the password by hand |
-| `DeleteStation` | Remove a station and everything the engine keeps about it |
+| `DeleteStation` | Remove a station; its history stays, without personal data |
 
 The engine keeps only a salted hash of each password, so it returns a
 password once, when it makes it.

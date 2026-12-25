@@ -65,9 +65,10 @@ type AdministrationServiceClient interface {
 	// station accepts it, the engine records the new password (OCPP 1.6
 	// Security Whitepaper, use case A01).
 	SetAuthorizationKey(ctx context.Context, in *SetAuthorizationKeyRequest, opts ...grpc.CallOption) (*SetAuthorizationKeyResponse, error)
-	// DeleteStation removes a station and everything the engine keeps about
-	// it, such as its transactions and its events. It closes the station's
-	// connection. This cannot be undone. Proposal.
+	// DeleteStation closes the connection of a station and removes the
+	// station. Its transactions, meter values and events stay, without the
+	// identity of the station and without personal data such as idTags and
+	// serial numbers. This cannot be undone. The identity is free again.
 	DeleteStation(ctx context.Context, in *DeleteStationRequest, opts ...grpc.CallOption) (*DeleteStationResponse, error)
 }
 
@@ -177,9 +178,10 @@ type AdministrationServiceServer interface {
 	// station accepts it, the engine records the new password (OCPP 1.6
 	// Security Whitepaper, use case A01).
 	SetAuthorizationKey(context.Context, *SetAuthorizationKeyRequest) (*SetAuthorizationKeyResponse, error)
-	// DeleteStation removes a station and everything the engine keeps about
-	// it, such as its transactions and its events. It closes the station's
-	// connection. This cannot be undone. Proposal.
+	// DeleteStation closes the connection of a station and removes the
+	// station. Its transactions, meter values and events stay, without the
+	// identity of the station and without personal data such as idTags and
+	// serial numbers. This cannot be undone. The identity is free again.
 	DeleteStation(context.Context, *DeleteStationRequest) (*DeleteStationResponse, error)
 	mustEmbedUnimplementedAdministrationServiceServer()
 }

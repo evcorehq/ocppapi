@@ -353,7 +353,7 @@ type SubscribeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The event_id of the last event the CSMS handled. The stream starts with
 	// the event after it. Empty starts with the oldest event the engine keeps.
-	// Proposal: how long the engine keeps events is left to M2.
+	// The engine keeps every event.
 	AfterEventId  string `protobuf:"bytes,1,opt,name=after_event_id,json=afterEventId,proto3" json:"after_event_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -30,7 +30,7 @@ service EventsService {
 message SubscribeRequest {
   // The event_id of the last event the CSMS handled. The stream starts with
   // the event after it. Empty starts with the oldest event the engine keeps.
-  // Proposal: how long the engine keeps events is left to M2.
+  // The engine keeps every event.
   string after_event_id = 1;
 }
 

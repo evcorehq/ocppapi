@@ -59,7 +59,7 @@
         "parameters": [
           {
             "name": "afterEventId",
-            "description": "The event_id of the last event the CSMS handled. The stream starts with\nthe event after it. Empty starts with the oldest event the engine keeps.\nProposal: how long the engine keeps events is left to M2.",
+            "description": "The event_id of the last event the CSMS handled. The stream starts with\nthe event after it. Empty starts with the oldest event the engine keeps.\nThe engine keeps every event.",
             "in": "query",
             "required": false,
             "type": "string"
@@ -174,7 +174,7 @@
         ]
       },
       "delete": {
-        "summary": "DeleteStation removes a station and everything the engine keeps about\nit, such as its transactions and its events. It closes the station's\nconnection. This cannot be undone. Proposal.",
+        "summary": "DeleteStation closes the connection of a station and removes the\nstation. Its transactions, meter values and events stay, without the\nidentity of the station and without personal data such as idTags and\nserial numbers. This cannot be undone. The identity is free again.",
         "operationId": "AdministrationService_DeleteStation",
         "responses": {
           "200": {

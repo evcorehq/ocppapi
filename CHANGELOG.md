@@ -24,7 +24,8 @@ with the section names of Conventional Changelog. The project follows
   of the OCPP 1.6 Command and Data APIs, generated from the protos.
 - Add the Administration API: `admin` (proto `ocppapi.admin.v1`) with
   `AdministrationService`: CreateStation, GetStation, ListStations,
-  SetSecurityProfile, SetAuthorizationKey and DeleteStation.
+  SetSecurityProfile, SetAuthorizationKey and DeleteStation. DeleteStation
+  keeps an anonymous history of the station.
 - Add REST for the Administration API and the OCPP 1.6 Command and Events
   APIs: the grpc-gateway code (`Register...Handler`), and package `openapi`
   with the OpenAPI document. `proto/http.yaml` holds the paths.
