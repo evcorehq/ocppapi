@@ -3,14 +3,21 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"testing"
 
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/types/descriptorpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 	"google.golang.org/protobuf/types/pluginpb"
 )
+
+// testFile is the proto file of the run.
+const testFile = "example.proto"
 
 // run is a run of the plugin for a service with a unary RPC and a stream. The
 // verbs are the type of the only field of the request and its comment.
@@ -20,6 +27,7 @@ proto_file {
   name: "example.proto"
   package: "ocppapi.ocpp21.data.v1"
   syntax: "proto3"
+  dependency: "google/protobuf/timestamp.proto"
   options { go_package: "example.com/data;data" }
   message_type {
     name: "Request"
@@ -27,6 +35,38 @@ proto_file {
       name: "station_id" json_name: "stationId" number: 1
       label: LABEL_OPTIONAL type: %s
     }
+  }
+  message_type {
+    name: "Values"
+    field {
+      name: "kind" json_name: "kind" number: 1
+      label: LABEL_OPTIONAL type: TYPE_ENUM
+      type_name: ".ocppapi.ocpp21.data.v1.Kind"
+    }
+    field {
+      name: "count" json_name: "count" number: 2
+      label: LABEL_OPTIONAL type: TYPE_INT32
+    }
+    field {
+      name: "is_open" json_name: "isOpen" number: 3
+      label: LABEL_OPTIONAL type: TYPE_BOOL
+    }
+    field {
+      name: "at" json_name: "at" number: 4
+      label: LABEL_OPTIONAL type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+    }
+    field {
+      name: "parts" json_name: "parts" number: 5
+      label: LABEL_REPEATED type: TYPE_MESSAGE
+      type_name: ".ocppapi.ocpp21.data.v1.Empty"
+    }
+  }
+  message_type { name: "Empty" }
+  enum_type {
+    name: "Kind"
+    value { name: "KIND_UNSPECIFIED" number: 0 }
+    value { name: "KIND_A" number: 1 }
   }
   service {
     name: "DataService"
@@ -57,6 +97,15 @@ func plugin(t *testing.T, fieldType, comment string) *protogen.Plugin {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	request.ProtoFile = append(
+		[]*descriptorpb.FileDescriptorProto{
+			protodesc.ToFileDescriptorProto(
+				timestamppb.File_google_protobuf_timestamp_proto,
+			),
+		},
+		request.GetProtoFile()...,
+	)
 
 	var options protogen.Options
 
@@ -108,6 +157,36 @@ func TestGenerate(t *testing.T) {
 			t.Errorf("%s = %s, want %s",
 				file.GetName(), file.GetContent(), want)
 		}
+	}
+}
+
+// The schema of a message has the type that the JSON mapping of protobuf
+// gives each field. UNSPECIFIED is no value of an enumeration.
+func TestMessageSchema(t *testing.T) {
+	t.Parallel()
+
+	const want = `{"type":"object","properties":{` +
+		`"at":{"type":"string","format":"date-time"},` +
+		`"count":{"type":"integer"},` +
+		`"isOpen":{"type":"boolean"},` +
+		`"kind":{"type":"string","enum":["KIND_A"]},` +
+		`"parts":{"type":"array","items":` +
+		`{"type":"object","additionalProperties":false}}` +
+		`},"additionalProperties":false}`
+
+	// values is the index of the message Values in the file.
+	const values = 1
+
+	file := plugin(t, "TYPE_STRING", "").FilesByPath[testFile]
+
+	result, err := messageSchema(file.Messages[values])
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := json.Marshal(result)
+	if err != nil || string(got) != want {
+		t.Errorf("schema = %s, %v, want %s", got, err, want)
 	}
 }
 
