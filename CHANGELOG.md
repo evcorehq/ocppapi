@@ -14,9 +14,14 @@ with the section names of Conventional Changelog. The project follows
   new RPC. Code that implements this interface, such as a test double, must
   add them. A server that embeds `UnimplementedCommandServiceServer` does
   not change.
+- `admin.AdministrationServiceClient` has the new method
+  SetCertificateSubject. Code that implements this interface must add it.
 
 ### Features
 
+- Administration API: a station has a `CertificateSubject`, the serial number
+  and the organization that its certificate must hold in security profile 3.
+  CreateStation takes it and SetCertificateSubject changes it.
 - Command API of OCPP 1.6: add the Smart Charging operations
   ClearChargingProfile, GetCompositeSchedule and SetChargingProfile, with
   their types. The service now has every operation of chapter 5.

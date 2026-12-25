@@ -39,9 +39,12 @@ type Station struct {
 	// Empty until the station connects.
 	Subprotocol string `protobuf:"bytes,4,opt,name=subprotocol,proto3" json:"subprotocol,omitempty"`
 	// Whether the station is connected now.
-	Connected     bool `protobuf:"varint,5,opt,name=connected,proto3" json:"connected,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Connected bool `protobuf:"varint,5,opt,name=connected,proto3" json:"connected,omitempty"`
+	// What the certificate of the station must hold, in security profile 3.
+	// Unset when the engine has none.
+	CertificateSubject *CertificateSubject `protobuf:"bytes,6,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Station) Reset() {
@@ -109,6 +112,74 @@ func (x *Station) GetConnected() bool {
 	return false
 }
 
+func (x *Station) GetCertificateSubject() *CertificateSubject {
+	if x != nil {
+		return x.CertificateSubject
+	}
+	return nil
+}
+
+// CertificateSubject is what the certificate of a station must hold in its
+// subject field, in security profile 3 (OCPP 1.6 Security Whitepaper, section
+// 2.5). The engine compares the values letter by letter.
+type CertificateSubject struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The unique serial number of the station, which the manufacturer
+	// gives it (A00.FR.429). It is the commonName (CN) of the certificate
+	// (A00.FR.405), so it is 1 to 64 characters long.
+	SerialNumber string `protobuf:"bytes,1,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
+	// Required. The name of the CPO, or of an organization that the CPO
+	// trusts. It is an organizationName (O) of the certificate (A00.FR.404), so
+	// it is 1 to 64 characters long.
+	OrganizationName string `protobuf:"bytes,2,opt,name=organization_name,json=organizationName,proto3" json:"organization_name,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CertificateSubject) Reset() {
+	*x = CertificateSubject{}
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CertificateSubject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CertificateSubject) ProtoMessage() {}
+
+func (x *CertificateSubject) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CertificateSubject.ProtoReflect.Descriptor instead.
+func (*CertificateSubject) Descriptor() ([]byte, []int) {
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *CertificateSubject) GetSerialNumber() string {
+	if x != nil {
+		return x.SerialNumber
+	}
+	return ""
+}
+
+func (x *CertificateSubject) GetOrganizationName() string {
+	if x != nil {
+		return x.OrganizationName
+	}
+	return ""
+}
+
 // CreateStationRequest describes the station to add.
 type CreateStationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -122,13 +193,17 @@ type CreateStationRequest struct {
 	// 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it
 	// is unset and security_profile is 1 or 2, the engine makes one.
 	AuthorizationKey *string `protobuf:"bytes,3,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// What the certificate of the station must hold. Required when
+	// security_profile is 3, and optional for a station that goes to profile 3
+	// later.
+	CertificateSubject *CertificateSubject `protobuf:"bytes,4,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CreateStationRequest) Reset() {
 	*x = CreateStationRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[1]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -140,7 +215,7 @@ func (x *CreateStationRequest) String() string {
 func (*CreateStationRequest) ProtoMessage() {}
 
 func (x *CreateStationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[1]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -153,7 +228,7 @@ func (x *CreateStationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStationRequest.ProtoReflect.Descriptor instead.
 func (*CreateStationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{1}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *CreateStationRequest) GetStationId() string {
@@ -177,6 +252,13 @@ func (x *CreateStationRequest) GetAuthorizationKey() string {
 	return ""
 }
 
+func (x *CreateStationRequest) GetCertificateSubject() *CertificateSubject {
+	if x != nil {
+		return x.CertificateSubject
+	}
+	return nil
+}
+
 // CreateStationResponse returns the station.
 type CreateStationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -191,7 +273,7 @@ type CreateStationResponse struct {
 
 func (x *CreateStationResponse) Reset() {
 	*x = CreateStationResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[2]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -203,7 +285,7 @@ func (x *CreateStationResponse) String() string {
 func (*CreateStationResponse) ProtoMessage() {}
 
 func (x *CreateStationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[2]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -216,7 +298,7 @@ func (x *CreateStationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStationResponse.ProtoReflect.Descriptor instead.
 func (*CreateStationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{2}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateStationResponse) GetStation() *Station {
@@ -244,7 +326,7 @@ type GetStationRequest struct {
 
 func (x *GetStationRequest) Reset() {
 	*x = GetStationRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[3]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -256,7 +338,7 @@ func (x *GetStationRequest) String() string {
 func (*GetStationRequest) ProtoMessage() {}
 
 func (x *GetStationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[3]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -269,7 +351,7 @@ func (x *GetStationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStationRequest.ProtoReflect.Descriptor instead.
 func (*GetStationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{3}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetStationRequest) GetStationId() string {
@@ -290,7 +372,7 @@ type GetStationResponse struct {
 
 func (x *GetStationResponse) Reset() {
 	*x = GetStationResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[4]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -302,7 +384,7 @@ func (x *GetStationResponse) String() string {
 func (*GetStationResponse) ProtoMessage() {}
 
 func (x *GetStationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[4]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -315,7 +397,7 @@ func (x *GetStationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStationResponse.ProtoReflect.Descriptor instead.
 func (*GetStationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{4}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetStationResponse) GetStation() *Station {
@@ -338,7 +420,7 @@ type ListStationsRequest struct {
 
 func (x *ListStationsRequest) Reset() {
 	*x = ListStationsRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[5]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -350,7 +432,7 @@ func (x *ListStationsRequest) String() string {
 func (*ListStationsRequest) ProtoMessage() {}
 
 func (x *ListStationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[5]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -363,7 +445,7 @@ func (x *ListStationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStationsRequest.ProtoReflect.Descriptor instead.
 func (*ListStationsRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{5}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListStationsRequest) GetPageSize() int32 {
@@ -393,7 +475,7 @@ type ListStationsResponse struct {
 
 func (x *ListStationsResponse) Reset() {
 	*x = ListStationsResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[6]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -405,7 +487,7 @@ func (x *ListStationsResponse) String() string {
 func (*ListStationsResponse) ProtoMessage() {}
 
 func (x *ListStationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[6]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -418,7 +500,7 @@ func (x *ListStationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStationsResponse.ProtoReflect.Descriptor instead.
 func (*ListStationsResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{6}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListStationsResponse) GetStations() []*Station {
@@ -448,7 +530,7 @@ type SetSecurityProfileRequest struct {
 
 func (x *SetSecurityProfileRequest) Reset() {
 	*x = SetSecurityProfileRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[7]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -460,7 +542,7 @@ func (x *SetSecurityProfileRequest) String() string {
 func (*SetSecurityProfileRequest) ProtoMessage() {}
 
 func (x *SetSecurityProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[7]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -473,7 +555,7 @@ func (x *SetSecurityProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSecurityProfileRequest.ProtoReflect.Descriptor instead.
 func (*SetSecurityProfileRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SetSecurityProfileRequest) GetStationId() string {
@@ -501,7 +583,7 @@ type SetSecurityProfileResponse struct {
 
 func (x *SetSecurityProfileResponse) Reset() {
 	*x = SetSecurityProfileResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[8]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +595,7 @@ func (x *SetSecurityProfileResponse) String() string {
 func (*SetSecurityProfileResponse) ProtoMessage() {}
 
 func (x *SetSecurityProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[8]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -526,7 +608,7 @@ func (x *SetSecurityProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSecurityProfileResponse.ProtoReflect.Descriptor instead.
 func (*SetSecurityProfileResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{8}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SetSecurityProfileResponse) GetStation() *Station {
@@ -551,7 +633,7 @@ type SetAuthorizationKeyRequest struct {
 
 func (x *SetAuthorizationKeyRequest) Reset() {
 	*x = SetAuthorizationKeyRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[9]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -563,7 +645,7 @@ func (x *SetAuthorizationKeyRequest) String() string {
 func (*SetAuthorizationKeyRequest) ProtoMessage() {}
 
 func (x *SetAuthorizationKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[9]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -576,7 +658,7 @@ func (x *SetAuthorizationKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAuthorizationKeyRequest.ProtoReflect.Descriptor instead.
 func (*SetAuthorizationKeyRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{9}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *SetAuthorizationKeyRequest) GetStationId() string {
@@ -605,7 +687,7 @@ type SetAuthorizationKeyResponse struct {
 
 func (x *SetAuthorizationKeyResponse) Reset() {
 	*x = SetAuthorizationKeyResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[10]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -617,7 +699,7 @@ func (x *SetAuthorizationKeyResponse) String() string {
 func (*SetAuthorizationKeyResponse) ProtoMessage() {}
 
 func (x *SetAuthorizationKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[10]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -630,7 +712,7 @@ func (x *SetAuthorizationKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAuthorizationKeyResponse.ProtoReflect.Descriptor instead.
 func (*SetAuthorizationKeyResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *SetAuthorizationKeyResponse) GetAuthorizationKey() string {
@@ -638,6 +720,108 @@ func (x *SetAuthorizationKeyResponse) GetAuthorizationKey() string {
 		return *x.AuthorizationKey
 	}
 	return ""
+}
+
+// SetCertificateSubjectRequest gives the new certificate subject of a
+// station.
+type SetCertificateSubjectRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The station identity.
+	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
+	// Required. What the certificate of the station must hold.
+	CertificateSubject *CertificateSubject `protobuf:"bytes,2,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *SetCertificateSubjectRequest) Reset() {
+	*x = SetCertificateSubjectRequest{}
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetCertificateSubjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetCertificateSubjectRequest) ProtoMessage() {}
+
+func (x *SetCertificateSubjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetCertificateSubjectRequest.ProtoReflect.Descriptor instead.
+func (*SetCertificateSubjectRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SetCertificateSubjectRequest) GetStationId() string {
+	if x != nil {
+		return x.StationId
+	}
+	return ""
+}
+
+func (x *SetCertificateSubjectRequest) GetCertificateSubject() *CertificateSubject {
+	if x != nil {
+		return x.CertificateSubject
+	}
+	return nil
+}
+
+// SetCertificateSubjectResponse returns the station.
+type SetCertificateSubjectResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The station, with the new certificate subject.
+	Station       *Station `protobuf:"bytes,1,opt,name=station,proto3" json:"station,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetCertificateSubjectResponse) Reset() {
+	*x = SetCertificateSubjectResponse{}
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetCertificateSubjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetCertificateSubjectResponse) ProtoMessage() {}
+
+func (x *SetCertificateSubjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetCertificateSubjectResponse.ProtoReflect.Descriptor instead.
+func (*SetCertificateSubjectResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *SetCertificateSubjectResponse) GetStation() *Station {
+	if x != nil {
+		return x.Station
+	}
+	return nil
 }
 
 // DeleteStationRequest names the station to remove.
@@ -651,7 +835,7 @@ type DeleteStationRequest struct {
 
 func (x *DeleteStationRequest) Reset() {
 	*x = DeleteStationRequest{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[11]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -663,7 +847,7 @@ func (x *DeleteStationRequest) String() string {
 func (*DeleteStationRequest) ProtoMessage() {}
 
 func (x *DeleteStationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[11]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -676,7 +860,7 @@ func (x *DeleteStationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteStationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DeleteStationRequest) GetStationId() string {
@@ -695,7 +879,7 @@ type DeleteStationResponse struct {
 
 func (x *DeleteStationResponse) Reset() {
 	*x = DeleteStationResponse{}
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[12]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -707,7 +891,7 @@ func (x *DeleteStationResponse) String() string {
 func (*DeleteStationResponse) ProtoMessage() {}
 
 func (x *DeleteStationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[12]
+	mi := &file_ocppapi_admin_v1_admin_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -720,26 +904,31 @@ func (x *DeleteStationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteStationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_admin_v1_admin_proto_rawDescGZIP(), []int{15}
 }
 
 var File_ocppapi_admin_v1_admin_proto protoreflect.FileDescriptor
 
 const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"\n" +
-	"\x1cocppapi/admin/v1/admin.proto\x12\x10ocppapi.admin.v1\"\xc7\x01\n" +
+	"\x1cocppapi/admin/v1/admin.proto\x12\x10ocppapi.admin.v1\"\x9e\x02\n" +
 	"\aStation\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12)\n" +
 	"\x10security_profile\x18\x02 \x01(\x05R\x0fsecurityProfile\x122\n" +
 	"\x15has_authorization_key\x18\x03 \x01(\bR\x13hasAuthorizationKey\x12 \n" +
 	"\vsubprotocol\x18\x04 \x01(\tR\vsubprotocol\x12\x1c\n" +
-	"\tconnected\x18\x05 \x01(\bR\tconnected\"\xad\x01\n" +
+	"\tconnected\x18\x05 \x01(\bR\tconnected\x12U\n" +
+	"\x13certificate_subject\x18\x06 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubject\"f\n" +
+	"\x12CertificateSubject\x12#\n" +
+	"\rserial_number\x18\x01 \x01(\tR\fserialNumber\x12+\n" +
+	"\x11organization_name\x18\x02 \x01(\tR\x10organizationName\"\x84\x02\n" +
 	"\x14CreateStationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12)\n" +
 	"\x10security_profile\x18\x02 \x01(\x05R\x0fsecurityProfile\x125\n" +
-	"\x11authorization_key\x18\x03 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
+	"\x11authorization_key\x18\x03 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x12U\n" +
+	"\x13certificate_subject\x18\x04 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubjectB\x14\n" +
 	"\x12_authorization_key\"\x99\x01\n" +
 	"\x15CreateStationResponse\x123\n" +
 	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\x125\n" +
@@ -770,18 +959,25 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"\x12_authorization_key\"j\n" +
 	"\x1bSetAuthorizationKeyResponse\x125\n" +
 	"\x11authorization_key\x18\x01 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
-	"\x12_authorization_key\"5\n" +
+	"\x12_authorization_key\"\x94\x01\n" +
+	"\x1cSetCertificateSubjectRequest\x12\x1d\n" +
+	"\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12U\n" +
+	"\x13certificate_subject\x18\x02 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubject\"T\n" +
+	"\x1dSetCertificateSubjectResponse\x123\n" +
+	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\"5\n" +
 	"\x14DeleteStationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\"\x17\n" +
-	"\x15DeleteStationResponse2\xf8\x04\n" +
+	"\x15DeleteStationResponse2\xf2\x05\n" +
 	"\x15AdministrationService\x12`\n" +
 	"\rCreateStation\x12&.ocppapi.admin.v1.CreateStationRequest\x1a'.ocppapi.admin.v1.CreateStationResponse\x12W\n" +
 	"\n" +
 	"GetStation\x12#.ocppapi.admin.v1.GetStationRequest\x1a$.ocppapi.admin.v1.GetStationResponse\x12]\n" +
 	"\fListStations\x12%.ocppapi.admin.v1.ListStationsRequest\x1a&.ocppapi.admin.v1.ListStationsResponse\x12o\n" +
 	"\x12SetSecurityProfile\x12+.ocppapi.admin.v1.SetSecurityProfileRequest\x1a,.ocppapi.admin.v1.SetSecurityProfileResponse\x12r\n" +
-	"\x13SetAuthorizationKey\x12,.ocppapi.admin.v1.SetAuthorizationKeyRequest\x1a-.ocppapi.admin.v1.SetAuthorizationKeyResponse\x12`\n" +
+	"\x13SetAuthorizationKey\x12,.ocppapi.admin.v1.SetAuthorizationKeyRequest\x1a-.ocppapi.admin.v1.SetAuthorizationKeyResponse\x12x\n" +
+	"\x15SetCertificateSubject\x12..ocppapi.admin.v1.SetCertificateSubjectRequest\x1a/.ocppapi.admin.v1.SetCertificateSubjectResponse\x12`\n" +
 	"\rDeleteStation\x12&.ocppapi.admin.v1.DeleteStationRequest\x1a'.ocppapi.admin.v1.DeleteStationResponseB)Z'github.com/evcorehq/ocppapi/admin;adminb\x06proto3"
 
 var (
@@ -796,44 +992,53 @@ func file_ocppapi_admin_v1_admin_proto_rawDescGZIP() []byte {
 	return file_ocppapi_admin_v1_admin_proto_rawDescData
 }
 
-var file_ocppapi_admin_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_ocppapi_admin_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_ocppapi_admin_v1_admin_proto_goTypes = []any{
-	(*Station)(nil),                     // 0: ocppapi.admin.v1.Station
-	(*CreateStationRequest)(nil),        // 1: ocppapi.admin.v1.CreateStationRequest
-	(*CreateStationResponse)(nil),       // 2: ocppapi.admin.v1.CreateStationResponse
-	(*GetStationRequest)(nil),           // 3: ocppapi.admin.v1.GetStationRequest
-	(*GetStationResponse)(nil),          // 4: ocppapi.admin.v1.GetStationResponse
-	(*ListStationsRequest)(nil),         // 5: ocppapi.admin.v1.ListStationsRequest
-	(*ListStationsResponse)(nil),        // 6: ocppapi.admin.v1.ListStationsResponse
-	(*SetSecurityProfileRequest)(nil),   // 7: ocppapi.admin.v1.SetSecurityProfileRequest
-	(*SetSecurityProfileResponse)(nil),  // 8: ocppapi.admin.v1.SetSecurityProfileResponse
-	(*SetAuthorizationKeyRequest)(nil),  // 9: ocppapi.admin.v1.SetAuthorizationKeyRequest
-	(*SetAuthorizationKeyResponse)(nil), // 10: ocppapi.admin.v1.SetAuthorizationKeyResponse
-	(*DeleteStationRequest)(nil),        // 11: ocppapi.admin.v1.DeleteStationRequest
-	(*DeleteStationResponse)(nil),       // 12: ocppapi.admin.v1.DeleteStationResponse
+	(*Station)(nil),                       // 0: ocppapi.admin.v1.Station
+	(*CertificateSubject)(nil),            // 1: ocppapi.admin.v1.CertificateSubject
+	(*CreateStationRequest)(nil),          // 2: ocppapi.admin.v1.CreateStationRequest
+	(*CreateStationResponse)(nil),         // 3: ocppapi.admin.v1.CreateStationResponse
+	(*GetStationRequest)(nil),             // 4: ocppapi.admin.v1.GetStationRequest
+	(*GetStationResponse)(nil),            // 5: ocppapi.admin.v1.GetStationResponse
+	(*ListStationsRequest)(nil),           // 6: ocppapi.admin.v1.ListStationsRequest
+	(*ListStationsResponse)(nil),          // 7: ocppapi.admin.v1.ListStationsResponse
+	(*SetSecurityProfileRequest)(nil),     // 8: ocppapi.admin.v1.SetSecurityProfileRequest
+	(*SetSecurityProfileResponse)(nil),    // 9: ocppapi.admin.v1.SetSecurityProfileResponse
+	(*SetAuthorizationKeyRequest)(nil),    // 10: ocppapi.admin.v1.SetAuthorizationKeyRequest
+	(*SetAuthorizationKeyResponse)(nil),   // 11: ocppapi.admin.v1.SetAuthorizationKeyResponse
+	(*SetCertificateSubjectRequest)(nil),  // 12: ocppapi.admin.v1.SetCertificateSubjectRequest
+	(*SetCertificateSubjectResponse)(nil), // 13: ocppapi.admin.v1.SetCertificateSubjectResponse
+	(*DeleteStationRequest)(nil),          // 14: ocppapi.admin.v1.DeleteStationRequest
+	(*DeleteStationResponse)(nil),         // 15: ocppapi.admin.v1.DeleteStationResponse
 }
 var file_ocppapi_admin_v1_admin_proto_depIdxs = []int32{
-	0,  // 0: ocppapi.admin.v1.CreateStationResponse.station:type_name -> ocppapi.admin.v1.Station
-	0,  // 1: ocppapi.admin.v1.GetStationResponse.station:type_name -> ocppapi.admin.v1.Station
-	0,  // 2: ocppapi.admin.v1.ListStationsResponse.stations:type_name -> ocppapi.admin.v1.Station
-	0,  // 3: ocppapi.admin.v1.SetSecurityProfileResponse.station:type_name -> ocppapi.admin.v1.Station
-	1,  // 4: ocppapi.admin.v1.AdministrationService.CreateStation:input_type -> ocppapi.admin.v1.CreateStationRequest
-	3,  // 5: ocppapi.admin.v1.AdministrationService.GetStation:input_type -> ocppapi.admin.v1.GetStationRequest
-	5,  // 6: ocppapi.admin.v1.AdministrationService.ListStations:input_type -> ocppapi.admin.v1.ListStationsRequest
-	7,  // 7: ocppapi.admin.v1.AdministrationService.SetSecurityProfile:input_type -> ocppapi.admin.v1.SetSecurityProfileRequest
-	9,  // 8: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey:input_type -> ocppapi.admin.v1.SetAuthorizationKeyRequest
-	11, // 9: ocppapi.admin.v1.AdministrationService.DeleteStation:input_type -> ocppapi.admin.v1.DeleteStationRequest
-	2,  // 10: ocppapi.admin.v1.AdministrationService.CreateStation:output_type -> ocppapi.admin.v1.CreateStationResponse
-	4,  // 11: ocppapi.admin.v1.AdministrationService.GetStation:output_type -> ocppapi.admin.v1.GetStationResponse
-	6,  // 12: ocppapi.admin.v1.AdministrationService.ListStations:output_type -> ocppapi.admin.v1.ListStationsResponse
-	8,  // 13: ocppapi.admin.v1.AdministrationService.SetSecurityProfile:output_type -> ocppapi.admin.v1.SetSecurityProfileResponse
-	10, // 14: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey:output_type -> ocppapi.admin.v1.SetAuthorizationKeyResponse
-	12, // 15: ocppapi.admin.v1.AdministrationService.DeleteStation:output_type -> ocppapi.admin.v1.DeleteStationResponse
-	10, // [10:16] is the sub-list for method output_type
-	4,  // [4:10] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	1,  // 0: ocppapi.admin.v1.Station.certificate_subject:type_name -> ocppapi.admin.v1.CertificateSubject
+	1,  // 1: ocppapi.admin.v1.CreateStationRequest.certificate_subject:type_name -> ocppapi.admin.v1.CertificateSubject
+	0,  // 2: ocppapi.admin.v1.CreateStationResponse.station:type_name -> ocppapi.admin.v1.Station
+	0,  // 3: ocppapi.admin.v1.GetStationResponse.station:type_name -> ocppapi.admin.v1.Station
+	0,  // 4: ocppapi.admin.v1.ListStationsResponse.stations:type_name -> ocppapi.admin.v1.Station
+	0,  // 5: ocppapi.admin.v1.SetSecurityProfileResponse.station:type_name -> ocppapi.admin.v1.Station
+	1,  // 6: ocppapi.admin.v1.SetCertificateSubjectRequest.certificate_subject:type_name -> ocppapi.admin.v1.CertificateSubject
+	0,  // 7: ocppapi.admin.v1.SetCertificateSubjectResponse.station:type_name -> ocppapi.admin.v1.Station
+	2,  // 8: ocppapi.admin.v1.AdministrationService.CreateStation:input_type -> ocppapi.admin.v1.CreateStationRequest
+	4,  // 9: ocppapi.admin.v1.AdministrationService.GetStation:input_type -> ocppapi.admin.v1.GetStationRequest
+	6,  // 10: ocppapi.admin.v1.AdministrationService.ListStations:input_type -> ocppapi.admin.v1.ListStationsRequest
+	8,  // 11: ocppapi.admin.v1.AdministrationService.SetSecurityProfile:input_type -> ocppapi.admin.v1.SetSecurityProfileRequest
+	10, // 12: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey:input_type -> ocppapi.admin.v1.SetAuthorizationKeyRequest
+	12, // 13: ocppapi.admin.v1.AdministrationService.SetCertificateSubject:input_type -> ocppapi.admin.v1.SetCertificateSubjectRequest
+	14, // 14: ocppapi.admin.v1.AdministrationService.DeleteStation:input_type -> ocppapi.admin.v1.DeleteStationRequest
+	3,  // 15: ocppapi.admin.v1.AdministrationService.CreateStation:output_type -> ocppapi.admin.v1.CreateStationResponse
+	5,  // 16: ocppapi.admin.v1.AdministrationService.GetStation:output_type -> ocppapi.admin.v1.GetStationResponse
+	7,  // 17: ocppapi.admin.v1.AdministrationService.ListStations:output_type -> ocppapi.admin.v1.ListStationsResponse
+	9,  // 18: ocppapi.admin.v1.AdministrationService.SetSecurityProfile:output_type -> ocppapi.admin.v1.SetSecurityProfileResponse
+	11, // 19: ocppapi.admin.v1.AdministrationService.SetAuthorizationKey:output_type -> ocppapi.admin.v1.SetAuthorizationKeyResponse
+	13, // 20: ocppapi.admin.v1.AdministrationService.SetCertificateSubject:output_type -> ocppapi.admin.v1.SetCertificateSubjectResponse
+	15, // 21: ocppapi.admin.v1.AdministrationService.DeleteStation:output_type -> ocppapi.admin.v1.DeleteStationResponse
+	15, // [15:22] is the sub-list for method output_type
+	8,  // [8:15] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_admin_v1_admin_proto_init() }
@@ -841,17 +1046,17 @@ func file_ocppapi_admin_v1_admin_proto_init() {
 	if File_ocppapi_admin_v1_admin_proto != nil {
 		return
 	}
-	file_ocppapi_admin_v1_admin_proto_msgTypes[1].OneofWrappers = []any{}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[2].OneofWrappers = []any{}
-	file_ocppapi_admin_v1_admin_proto_msgTypes[9].OneofWrappers = []any{}
+	file_ocppapi_admin_v1_admin_proto_msgTypes[3].OneofWrappers = []any{}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[10].OneofWrappers = []any{}
+	file_ocppapi_admin_v1_admin_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_admin_v1_admin_proto_rawDesc), len(file_ocppapi_admin_v1_admin_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

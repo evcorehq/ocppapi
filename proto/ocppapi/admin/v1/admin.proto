@@ -6,8 +6,8 @@ option go_package = "github.com/evcorehq/ocppapi/admin;admin";
 
 // AdministrationService is the Administration API of the engine. It manages
 // the charging stations that may connect, the security profile of each, and
-// the password with which a station authenticates. It does not depend on an
-// OCPP version.
+// what a station authenticates with: a password, or the subject of its
+// certificate. It does not depend on an OCPP version.
 //
 // The engine refuses the connection of a station that this API has not
 // created.
@@ -18,6 +18,8 @@ option go_package = "github.com/evcorehq/ocppapi/admin;admin";
 //   - NOT_FOUND: no station has the station id.
 //   - ALREADY_EXISTS: CreateStation got the station id of a station that
 //     exists.
+//   - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station
+//     without a certificate subject.
 service AdministrationService {
   // CreateStation adds a station, so that it may connect.
   rpc CreateStation(CreateStationRequest) returns (CreateStationResponse);
@@ -29,7 +31,8 @@ service AdministrationService {
   rpc ListStations(ListStationsRequest) returns (ListStationsResponse);
 
   // SetSecurityProfile changes the security profile of a station by hand,
-  // to any profile. The engine uses it from the next connection on. A
+  // to any profile. The engine uses it from the next connection on. Profile
+  // 3 needs a certificate subject: call SetCertificateSubject first. A
   // station that changes its own profile after ChangeConfiguration of
   // SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
   // Whitepaper, use case A05).
@@ -42,6 +45,12 @@ service AdministrationService {
   // station accepts it, the engine records the new password (OCPP 1.6
   // Security Whitepaper, use case A01).
   rpc SetAuthorizationKey(SetAuthorizationKeyRequest) returns (SetAuthorizationKeyResponse);
+
+  // SetCertificateSubject changes what the certificate of a station must
+  // hold in its subject field, for security profile 3 (OCPP 1.6 Security
+  // Whitepaper, A00.FR.404 and A00.FR.405). The engine uses it from the next
+  // connection on. Call it before a station goes to profile 3.
+  rpc SetCertificateSubject(SetCertificateSubjectRequest) returns (SetCertificateSubjectResponse);
 
   // DeleteStation closes the connection of a station and removes the
   // station. Its transactions, meter values and events stay, without the
@@ -72,6 +81,25 @@ message Station {
 
   // Whether the station is connected now.
   bool connected = 5;
+
+  // What the certificate of the station must hold, in security profile 3.
+  // Unset when the engine has none.
+  CertificateSubject certificate_subject = 6;
+}
+
+// CertificateSubject is what the certificate of a station must hold in its
+// subject field, in security profile 3 (OCPP 1.6 Security Whitepaper, section
+// 2.5). The engine compares the values letter by letter.
+message CertificateSubject {
+  // Required. The unique serial number of the station, which the manufacturer
+  // gives it (A00.FR.429). It is the commonName (CN) of the certificate
+  // (A00.FR.405), so it is 1 to 64 characters long.
+  string serial_number = 1;
+
+  // Required. The name of the CPO, or of an organization that the CPO
+  // trusts. It is an organizationName (O) of the certificate (A00.FR.404), so
+  // it is 1 to 64 characters long.
+  string organization_name = 2;
 }
 
 // CreateStationRequest describes the station to add.
@@ -88,6 +116,11 @@ message CreateStationRequest {
   // 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it
   // is unset and security_profile is 1 or 2, the engine makes one.
   optional string authorization_key = 3 [debug_redact = true];
+
+  // What the certificate of the station must hold. Required when
+  // security_profile is 3, and optional for a station that goes to profile 3
+  // later.
+  CertificateSubject certificate_subject = 4;
 }
 
 // CreateStationResponse returns the station.
@@ -161,6 +194,22 @@ message SetAuthorizationKeyResponse {
   // The password that the engine made, in hexadecimal. The engine returns it
   // only here, so keep it. Unset when the request gave the password.
   optional string authorization_key = 1 [debug_redact = true];
+}
+
+// SetCertificateSubjectRequest gives the new certificate subject of a
+// station.
+message SetCertificateSubjectRequest {
+  // Required. The station identity.
+  string station_id = 1;
+
+  // Required. What the certificate of the station must hold.
+  CertificateSubject certificate_subject = 2;
+}
+
+// SetCertificateSubjectResponse returns the station.
+message SetCertificateSubjectResponse {
+  // The station, with the new certificate subject.
+  Station station = 1;
 }
 
 // DeleteStationRequest names the station to remove.

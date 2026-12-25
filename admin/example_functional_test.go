@@ -33,6 +33,7 @@ func (engine) CreateStation(
 			HasAuthorizationKey: true,
 			Subprotocol:         "",
 			Connected:           false,
+			CertificateSubject:  request.GetCertificateSubject(),
 		},
 		AuthorizationKey: new("000102030405060708090A0B0C0D0E0F"),
 	}, nil

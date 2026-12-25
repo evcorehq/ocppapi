@@ -98,6 +98,7 @@ connect. The engine serves it, for every OCPP version.
 | `GetStation`, `ListStations` | Read the stations |
 | `SetSecurityProfile` | Change the security profile by hand |
 | `SetAuthorizationKey` | Change the password by hand |
+| `SetCertificateSubject` | Change the serial number and the organization that the certificate of a station must hold, for security profile 3 |
 | `DeleteStation` | Remove a station; its history stays, without personal data |
 
 The engine keeps only a salted hash of each password, so it returns a
@@ -110,7 +111,7 @@ in [`proto/http.yaml`](proto/http.yaml):
 
 | Path | API |
 | --- | --- |
-| `/v1/stations`, `/v1/stations/{station_id}`, and below it `/security-profile` and `/authorization-key` | Administration |
+| `/v1/stations`, `/v1/stations/{station_id}`, and below it `/security-profile`, `/authorization-key` and `/certificate-subject` | Administration |
 | `POST /v1/stations/{station_id}/ocpp16/{operation}`, for example `.../ocpp16/Reset` | OCPP 1.6 Command |
 | `GET /v1/stations/{station_id}/ocpp16`, and below it `/transactions` and `/transactions/{transaction_id}` | OCPP 1.6 Data |
 | `GET /v1/ocpp16/events` | OCPP 1.6 Events, as a stream of JSON objects |

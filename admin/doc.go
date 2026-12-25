@@ -1,13 +1,14 @@
 // Package admin is the Administration API of the evcore OCPP engine. It
 // manages the charging stations that may connect, the security profile of
-// each, and the password with which a station authenticates. It does not
-// depend on an OCPP version.
+// each, and what a station authenticates with: a password, or the subject of
+// its certificate. It does not depend on an OCPP version.
 //
 //	CreateStation          add a station, so that it may connect
 //	GetStation             read one station
 //	ListStations           read the stations, in pages
 //	SetSecurityProfile     change the security profile by hand
 //	SetAuthorizationKey    change the password by hand
+//	SetCertificateSubject  change what the station certificate must hold
 //	DeleteStation          remove a station, keep an anonymous history
 //
 // # Passwords
@@ -17,6 +18,14 @@
 // keeps a salted hash, so it can return a password only in the response that
 // makes it. Do not log these messages.
 //
+// # Certificates
+//
+// In security profile 3 a station authenticates with its certificate. The
+// engine compares two values of the subject field with the
+// [CertificateSubject] of the station: the commonName is the serial number
+// of the station (A00.FR.405), and an organizationName is the CPO, or an
+// organization that the CPO trusts (A00.FR.404).
+//
 // # Errors
 //
 // The engine answers with these gRPC status codes:
@@ -24,6 +33,8 @@
 //   - InvalidArgument: a field breaks a rule that its comment gives.
 //   - NotFound: no station has the station id.
 //   - AlreadyExists: CreateStation got the id of a station that exists.
+//   - FailedPrecondition: SetSecurityProfile got profile 3 for a station
+//     without a certificate subject.
 //
 // # REST
 //

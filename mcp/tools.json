@@ -9,6 +9,25 @@
           "type": "string",
           "description": "Optional. The password of the station: 16 to 20 bytes in hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When it is unset and security_profile is 1 or 2, the engine makes one."
         },
+        "certificateSubject": {
+          "type": "object",
+          "description": "What the certificate of the station must hold. Required when security_profile is 3, and optional for a station that goes to profile 3 later.",
+          "properties": {
+            "organizationName": {
+              "type": "string",
+              "description": "Required. The name of the CPO, or of an organization that the CPO trusts. It is an organizationName (O) of the certificate (A00.FR.404), so it is 1 to 64 characters long."
+            },
+            "serialNumber": {
+              "type": "string",
+              "description": "Required. The unique serial number of the station, which the manufacturer gives it (A00.FR.429). It is the commonName (CN) of the certificate (A00.FR.405), so it is 1 to 64 characters long."
+            }
+          },
+          "required": [
+            "serialNumber",
+            "organizationName"
+          ],
+          "additionalProperties": false
+        },
         "securityProfile": {
           "type": "integer",
           "description": "The security profile that the station must connect with, 0 to 3. Empty means 0."
@@ -67,7 +86,7 @@
   },
   {
     "name": "SetSecurityProfile",
-    "description": "SetSecurityProfile changes the security profile of a station by hand, to any profile. The engine uses it from the next connection on. A station that changes its own profile after ChangeConfiguration of SecurityProfile needs no call: the engine records it (OCPP 1.6 Security Whitepaper, use case A05).",
+    "description": "SetSecurityProfile changes the security profile of a station by hand, to any profile. The engine uses it from the next connection on. Profile 3 needs a certificate subject: call SetCertificateSubject first. A station that changes its own profile after ChangeConfiguration of SecurityProfile needs no call: the engine records it (OCPP 1.6 Security Whitepaper, use case A05).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -110,6 +129,45 @@
     },
     "readOnly": false,
     "method": "/ocppapi.admin.v1.AdministrationService/SetAuthorizationKey"
+  },
+  {
+    "name": "SetCertificateSubject",
+    "description": "SetCertificateSubject changes what the certificate of a station must hold in its subject field, for security profile 3 (OCPP 1.6 Security Whitepaper, A00.FR.404 and A00.FR.405). The engine uses it from the next connection on. Call it before a station goes to profile 3.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certificateSubject": {
+          "type": "object",
+          "description": "Required. What the certificate of the station must hold.",
+          "properties": {
+            "organizationName": {
+              "type": "string",
+              "description": "Required. The name of the CPO, or of an organization that the CPO trusts. It is an organizationName (O) of the certificate (A00.FR.404), so it is 1 to 64 characters long."
+            },
+            "serialNumber": {
+              "type": "string",
+              "description": "Required. The unique serial number of the station, which the manufacturer gives it (A00.FR.429). It is the commonName (CN) of the certificate (A00.FR.405), so it is 1 to 64 characters long."
+            }
+          },
+          "required": [
+            "serialNumber",
+            "organizationName"
+          ],
+          "additionalProperties": false
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The station identity."
+        }
+      },
+      "required": [
+        "stationId",
+        "certificateSubject"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.AdministrationService/SetCertificateSubject"
   },
   {
     "name": "DeleteStation",
