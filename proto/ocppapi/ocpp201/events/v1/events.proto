@@ -87,6 +87,8 @@ message Event {
     ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest security_event_notification = 18;
     // The Charging Station sent a StatusNotificationRequest.
     ocppapi.ocpp201.messages.v1.StatusNotificationRequest status_notification = 19;
+    // The engine refused a CALL of the Charging Station.
+    CallRefused call_refused = 20;
   }
 }
 
@@ -107,6 +109,34 @@ message Disconnected {
 
   // The close reason. Empty when there was none.
   string reason = 2;
+}
+
+// CallRefused tells that the engine answered a CALL of the Charging Station with
+// a CALLERROR (Part 4, section 4.2.3), because the payload breaks a rule of
+// the spec, or because the engine does not handle the Action. The engine
+// applied nothing of the CALL.
+//
+// The Charging Station can discard a refused message after its last retry. So the
+// payload is here as it came, for the CSMS to find what the message reported.
+// It breaks the spec: check each value before you use it.
+message CallRefused {
+  // The Action of the CALL, as the Charging Station sent it. It can be one that
+  // the spec does not have.
+  string action = 1;
+
+  // The MessageId of the CALL (Part 4, section 4.1.4).
+  string message_id = 2;
+
+  // The errorCode of the CALLERROR (Part 4, Table 8), for example
+  // "FormatViolation".
+  string error_code = 3;
+
+  // The errorDescription of the CALLERROR. For a payload that breaks a rule, it
+  // names the field and the rule.
+  string error_description = 4;
+
+  // The payload of the CALL, as the JSON text that the Charging Station sent.
+  string payload = 5;
 }
 
 // BootNotification is a BootNotificationRequest and its answer.

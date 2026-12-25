@@ -315,7 +315,8 @@ func TestRequests_stationID(t *testing.T) {
 
 // The CSMS learns of every message that a Charging Station starts from the
 // Events API, except the ones that report nothing: Heartbeat, and Authorize
-// and SignCertificate, which only ask the Decider.
+// and SignCertificate, which only ask the Decider. The other bodies tell of the
+// connection and of a refused CALL.
 func TestEvent_bodies(t *testing.T) {
 	t.Parallel()
 
@@ -330,7 +331,7 @@ func TestEvent_bodies(t *testing.T) {
 		)
 	}
 
-	want := []string{"Connected", "Disconnected"}
+	want := []string{"Connected", "Disconnected", "CallRefused"}
 
 	list := messages.File_ocppapi_ocpp201_messages_v1_messages_proto.Messages()
 	for index := range list.Len() {
