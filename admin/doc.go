@@ -8,7 +8,7 @@
 //	ListStations           read the stations, in pages
 //	SetSecurityProfile     change the security profile by hand
 //	SetAuthorizationKey    change the password by hand
-//	DeleteStation          remove a station and its data
+//	DeleteStation          remove a station, keep an anonymous history
 //
 // # Passwords
 //

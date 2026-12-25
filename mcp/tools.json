@@ -113,7 +113,7 @@
   },
   {
     "name": "DeleteStation",
-    "description": "DeleteStation removes a station and everything the engine keeps about it, such as its transactions and its events. It closes the station's connection. This cannot be undone. Proposal.",
+    "description": "DeleteStation closes the connection of a station and removes the station. Its transactions, meter values and events stay, without the identity of the station and without personal data such as idTags and serial numbers. This cannot be undone. The identity is free again.",
     "inputSchema": {
       "type": "object",
       "properties": {
