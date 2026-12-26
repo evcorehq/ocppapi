@@ -17,8 +17,9 @@
 //
 // A [GatewayMessage] carries one message from the gateway to the core. A
 // [CoreMessage] carries one message from the core to the gateway. Both carry
-// the station id, the connection id and the gateway node id. A
-// GatewayMessage also carries the agreed subprotocol, so a core that has no
+// the slug of the operator, the station id, the connection id and the gateway
+// node id. The slug is needed because a station id is unique only for one
+// operator. An empty slug means the operator "default". A GatewayMessage also carries the agreed subprotocol, so a core that has no
 // record for a station rebuilds the link from any message. A message for a
 // connection other than the station's current one is dropped.
 //
@@ -32,8 +33,8 @@
 // # Transport
 //
 // The contract does not name a transport. The messages travel through a
-// queue, keyed by station id: PostgreSQL by default, NATS JetStream or Kafka
-// by setting. The queue adapters are not in this package. Encode a message
+// queue, keyed by operator slug and station id: PostgreSQL by default, NATS
+// JetStream or Kafka by setting. The queue adapters are not in this package. Encode a message
 // with [google.golang.org/protobuf/proto.Marshal] and decode it with
 // [google.golang.org/protobuf/proto.Unmarshal].
 //

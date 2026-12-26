@@ -16,6 +16,8 @@ import (
 // The HTTP methods in the document.
 const (
 	get  = "get"
+	put  = "put"
+	del  = "delete"
 	post = "post"
 )
 
@@ -61,9 +63,14 @@ func TestDocument_stations(t *testing.T) {
 
 	for path, want := range map[string][]string{
 		"/v1/stations":                               {get, post},
-		"/v1/stations/{stationId}":                   {"delete", get},
-		"/v1/stations/{stationId}/security-profile":  {"put"},
+		"/v1/stations/{stationId}":                   {del, get},
+		"/v1/stations/{stationId}/security-profile":  {put},
 		"/v1/stations/{stationId}/authorization-key": {post},
+		"/v1/operators":                              {get, post},
+		"/v1/operators/{operatorId}":                 {del, get},
+		"/v1/operators/{operatorId}/name":            {put},
+		"/v1/operators/{operatorId}/decider":         {put},
+		"/v1/operators/{operatorId}/token":           {post},
 		"/v1/ocpp16/events":                          {get},
 		chargePoint:                                  {get},
 		transactions:                                 {get},

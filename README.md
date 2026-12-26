@@ -69,20 +69,20 @@ through six messages, three in each direction:
 | `Closed`: the socket closed | `Close`: close the socket |
 
 A `GatewayMessage` carries one message from the gateway to the core, and a
-`CoreMessage` one from the core to the gateway. Both carry the station id,
-the connection id and the gateway node id. A `GatewayMessage` also carries
-the agreed subprotocol, so a core with no record for a station can rebuild
-the link from any message. A message for a connection other than the
-station's current one is dropped. Both can also carry a `traceparent` (W3C
-Trace Context), so one trace follows a message through both programs. Each
-gateway node also writes a
+`CoreMessage` one from the core to the gateway. Both carry the slug of the
+operator, the station id, the connection id and the gateway node id. A
+`GatewayMessage` also carries the agreed subprotocol, so a core with no record
+for a station can rebuild the link from any message. A message for a
+connection other than the station's current one is dropped. Both can also
+carry a `traceparent` (W3C Trace Context), so one trace follows a message
+through both programs. Each gateway node also writes a
 `NodeHeartbeat` every 10 seconds. Connection ids and boot ids are UUIDs of
 version 7.
 
 The contract names no transport. The messages travel through a queue, keyed
-by station id: PostgreSQL by default, NATS JetStream or Kafka by setting.
-Delivery is at least once, so a receiver applies a repeated message only
-once. The proto is
+by operator slug and station id: PostgreSQL by default, NATS JetStream or
+Kafka by setting. Delivery is at least once, so a receiver applies a repeated
+message only once. The proto is
 [`proto/ocppapi/gateway/v1/gateway.proto`](proto/ocppapi/gateway/v1/gateway.proto).
 The rules of the link, including what happens when the core or the queue is
 away, are in
@@ -106,6 +106,22 @@ connect. The engine serves it, for every OCPP version.
 The engine keeps only a salted hash of each password, so it returns a
 password once, when it makes it.
 
+`ocppapi.admin.v1.OperatorService` manages the operators, the companies that
+run the stations
+([ADR 0040](https://github.com/evcorehq/ocpp/blob/main/docs/adr/0040-operators.md)
+of the engine). Only the API token of the default operator may call it.
+
+| Operation | What it does |
+| --- | --- |
+| `CreateOperator` | Add an operator with its name, its slug and its Decider. The engine makes its API token |
+| `GetOperator`, `ListOperators` | Read the operators |
+| `RenameOperator` | Change the name; the slug stays |
+| `SetOperatorDecider` | Change the address of the Decider |
+| `ReplaceOperatorToken` | Make a new API token; the old one stops working |
+| `DeleteOperator` | Remove an operator without stations |
+
+The engine keeps only a hash of each token, so it returns a token once.
+
 ## REST
 
 The engine serves the same APIs as REST, through grpc-gateway. The paths are
@@ -114,6 +130,7 @@ in [`proto/http.yaml`](proto/http.yaml):
 | Path | API |
 | --- | --- |
 | `/v1/stations`, `/v1/stations/{station_id}`, and below it `/security-profile`, `/authorization-key` and `/certificate-subject` | Administration |
+| `/v1/operators`, `/v1/operators/{operator_id}`, and below it `/name`, `/decider` and `/token` | Administration, operators |
 | `POST /v1/stations/{station_id}/ocpp16/{operation}`, for example `.../ocpp16/Reset` | OCPP 1.6 Command |
 | `GET /v1/stations/{station_id}/ocpp16`, and below it `/transactions` and `/transactions/{transaction_id}` | OCPP 1.6 Data |
 | `GET /v1/ocpp16/events` | OCPP 1.6 Events, as a stream of JSON objects |

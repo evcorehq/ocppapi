@@ -1,0 +1,183 @@
+syntax = "proto3";
+
+package ocppapi.admin.v1;
+
+option go_package = "github.com/evcorehq/ocppapi/admin;admin";
+
+// OperatorService manages the operators of the engine: the companies that run
+// the stations. Every station belongs to one operator, and its station id is
+// unique for that operator.
+//
+// The engine always has the operator with the slug "default". An engine that
+// serves one company needs no other operator, and no call of this service.
+//
+// Only the API token of the default operator may call this service. The token
+// of an operator selects that operator in every other API, so no other request
+// names an operator.
+//
+// The stations of an operator connect to the subdomain that is its slug:
+// wss://{slug}.{domain}/{station_id}, where the domain is a setting of the
+// gateway. The stations of the default operator connect to any host name
+// outside that domain, or to any host name when the setting is empty.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
+//   - PERMISSION_DENIED: the API token is not the one of the default operator.
+//   - NOT_FOUND: no operator has the operator id.
+//   - ALREADY_EXISTS: CreateOperator got a slug, or a name that gives a slug,
+//     that another operator has.
+//   - FAILED_PRECONDITION: a call would delete the default operator, or change
+//     its token or its Decider, which are settings of the engine. Or
+//     DeleteOperator got an operator that still has stations.
+service OperatorService {
+  // CreateOperator adds an operator and makes its API token.
+  rpc CreateOperator(CreateOperatorRequest) returns (CreateOperatorResponse);
+
+  // GetOperator returns one operator.
+  rpc GetOperator(GetOperatorRequest) returns (GetOperatorResponse);
+
+  // ListOperators returns the operators, in pages, ordered by slug.
+  rpc ListOperators(ListOperatorsRequest) returns (ListOperatorsResponse);
+
+  // RenameOperator changes the name of an operator. The slug stays, because the
+  // stations have it in their URL.
+  rpc RenameOperator(RenameOperatorRequest) returns (RenameOperatorResponse);
+
+  // SetOperatorDecider changes the address of the Decider of an operator. The
+  // engine uses it from the next message of a station on.
+  rpc SetOperatorDecider(SetOperatorDeciderRequest) returns (SetOperatorDeciderResponse);
+
+  // ReplaceOperatorToken makes a new API token for an operator. The old token
+  // stops working at once.
+  rpc ReplaceOperatorToken(ReplaceOperatorTokenRequest) returns (ReplaceOperatorTokenResponse);
+
+  // DeleteOperator removes an operator without stations, and the anonymous
+  // history of the stations that it had. This cannot be undone.
+  rpc DeleteOperator(DeleteOperatorRequest) returns (DeleteOperatorResponse);
+}
+
+// Operator is a company that runs stations.
+message Operator {
+  // The operator id: a UUID that the engine makes. It never changes.
+  string operator_id = 1;
+
+  // The name of the operator, for people, for example "Energía Sur S.L.".
+  string name = 2;
+
+  // The form of the name that is valid in a host name, for example
+  // "energia-sur-s-l". It is unique and never changes.
+  string slug = 3;
+
+  // The address of the Decider service of the operator's CSMS. Empty: the
+  // engine gives the fallback answers of the spec.
+  string decider_address = 4;
+}
+
+// CreateOperatorRequest describes the operator to add.
+message CreateOperatorRequest {
+  // Required. The name of the operator. It is 1 to 255 characters long.
+  string name = 1;
+
+  // Optional. The slug of the operator, one label of a host name: 1 to 63
+  // lowercase letters a to z, digits and hyphens. It starts and ends with a
+  // letter or a digit, and does not have hyphens at both the third and the
+  // fourth place. Empty: the engine makes it from the name. A name without a
+  // letter or digit that a slug can hold needs a slug here.
+  string slug = 2;
+
+  // Optional. The address of the Decider service, as host:port.
+  string decider_address = 3;
+}
+
+// CreateOperatorResponse returns the operator and its API token.
+message CreateOperatorResponse {
+  // The new operator.
+  Operator operator = 1;
+
+  // The API token of the operator. The engine returns it only here, so keep
+  // it: the engine stores only a hash.
+  string api_token = 2 [debug_redact = true];
+}
+
+// GetOperatorRequest names an operator.
+message GetOperatorRequest {
+  // Required. The operator id.
+  string operator_id = 1;
+}
+
+// GetOperatorResponse returns the operator.
+message GetOperatorResponse {
+  // The operator.
+  Operator operator = 1;
+}
+
+// ListOperatorsRequest asks for one page of operators.
+message ListOperatorsRequest {
+  // The largest number of operators to return, up to 1000. 0 means 100.
+  int32 page_size = 1;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 2;
+}
+
+// ListOperatorsResponse is one page of operators.
+message ListOperatorsResponse {
+  // The operators of the page, ordered by slug.
+  repeated Operator operators = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}
+
+// RenameOperatorRequest gives the new name of an operator.
+message RenameOperatorRequest {
+  // Required. The operator id.
+  string operator_id = 1;
+
+  // Required. The new name. It is 1 to 255 characters long.
+  string name = 2;
+}
+
+// RenameOperatorResponse returns the operator.
+message RenameOperatorResponse {
+  // The operator, with the new name.
+  Operator operator = 1;
+}
+
+// SetOperatorDeciderRequest gives the new Decider address of an operator.
+message SetOperatorDeciderRequest {
+  // Required. The operator id.
+  string operator_id = 1;
+
+  // The address of the Decider service, as host:port. Empty: the engine gives
+  // the fallback answers of the spec.
+  string decider_address = 2;
+}
+
+// SetOperatorDeciderResponse returns the operator.
+message SetOperatorDeciderResponse {
+  // The operator, with the new address.
+  Operator operator = 1;
+}
+
+// ReplaceOperatorTokenRequest names the operator that gets a new API token.
+message ReplaceOperatorTokenRequest {
+  // Required. The operator id.
+  string operator_id = 1;
+}
+
+// ReplaceOperatorTokenResponse returns the new API token.
+message ReplaceOperatorTokenResponse {
+  // The new API token. The engine returns it only here, so keep it.
+  string api_token = 1 [debug_redact = true];
+}
+
+// DeleteOperatorRequest names the operator to remove.
+message DeleteOperatorRequest {
+  // Required. The operator id.
+  string operator_id = 1;
+}
+
+// DeleteOperatorResponse has no fields.
+message DeleteOperatorResponse {}

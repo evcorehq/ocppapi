@@ -26,6 +26,8 @@ const (
 	subprotocolField  protoreflect.FieldNumber = 7
 	gatewayTraceField protoreflect.FieldNumber = 8
 	coreTraceField    protoreflect.FieldNumber = 7
+	gatewaySlugField  protoreflect.FieldNumber = 9
+	coreSlugField     protoreflect.FieldNumber = 8
 )
 
 // message returns the descriptor of the named message of the contract.
@@ -169,6 +171,22 @@ func TestEnvelopes_traceparent(t *testing.T) {
 		got := fieldName(t, name, number)
 		if got != "traceparent" {
 			t.Errorf("%s field %d = %q, want traceparent", name, number, got)
+		}
+	}
+}
+
+// Both envelopes name the operator, because a station id is unique only for
+// one operator.
+func TestEnvelopes_operatorSlug(t *testing.T) {
+	t.Parallel()
+
+	for name, number := range map[protoreflect.Name]protoreflect.FieldNumber{
+		gatewayMessage: gatewaySlugField,
+		coreMessage:    coreSlugField,
+	} {
+		got := fieldName(t, name, number)
+		if got != "operator_slug" {
+			t.Errorf("%s field %d = %q, want operator_slug", name, number, got)
 		}
 	}
 }
