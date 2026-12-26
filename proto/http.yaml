@@ -130,6 +130,9 @@ http:
     - selector: ocppapi.ocpp201.command.v1.CommandService.ClearCache
       post: "/v1/stations/{station_id}/ocpp201/ClearCache"
       body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.ClearChargingProfile
+      post: "/v1/stations/{station_id}/ocpp201/ClearChargingProfile"
+      body: "*"
     - selector: ocppapi.ocpp201.command.v1.CommandService.ClearDisplayMessage
       post: "/v1/stations/{station_id}/ocpp201/ClearDisplayMessage"
       body: "*"
@@ -150,6 +153,12 @@ http:
       body: "*"
     - selector: ocppapi.ocpp201.command.v1.CommandService.GetBaseReport
       post: "/v1/stations/{station_id}/ocpp201/GetBaseReport"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetChargingProfiles
+      post: "/v1/stations/{station_id}/ocpp201/GetChargingProfiles"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.GetCompositeSchedule
+      post: "/v1/stations/{station_id}/ocpp201/GetCompositeSchedule"
       body: "*"
     - selector: ocppapi.ocpp201.command.v1.CommandService.GetDisplayMessages
       post: "/v1/stations/{station_id}/ocpp201/GetDisplayMessages"
@@ -192,6 +201,9 @@ http:
       body: "*"
     - selector: ocppapi.ocpp201.command.v1.CommandService.SendLocalList
       post: "/v1/stations/{station_id}/ocpp201/SendLocalList"
+      body: "*"
+    - selector: ocppapi.ocpp201.command.v1.CommandService.SetChargingProfile
+      post: "/v1/stations/{station_id}/ocpp201/SetChargingProfile"
       body: "*"
     - selector: ocppapi.ocpp201.command.v1.CommandService.SetDisplayMessage
       post: "/v1/stations/{station_id}/ocpp201/SetDisplayMessage"

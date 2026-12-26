@@ -21,6 +21,9 @@
 //	ReservationStatusUpdate          functional block H
 //	SecurityEventNotification        use case A04
 //	StatusNotification               use case G01
+//	ClearedChargingLimit             use case K13
+//	NotifyChargingLimit              use cases K12 and K14
+//	ReportChargingProfiles           use case K09
 //
 // When the engine refuses a CALL, no event above tells of it. This one does,
 // with the payload as the Charging Station sent it:

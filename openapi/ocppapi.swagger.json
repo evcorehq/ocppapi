@@ -1718,6 +1718,46 @@
         ]
       }
     },
+    "/v1/stations/{stationId}/ocpp201/ClearChargingProfile": {
+      "post": {
+        "summary": "ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station\n(Messages, section 1.7).",
+        "operationId": "CommandService_ClearChargingProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1ClearChargingProfileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceClearChargingProfileBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
     "/v1/stations/{stationId}/ocpp201/ClearDisplayMessage": {
       "post": {
         "summary": "ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station\n(Messages, section 1.8).",
@@ -1990,6 +2030,86 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceGetBaseReportBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp201/GetChargingProfiles": {
+      "post": {
+        "summary": "GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station\n(Messages, section 1.19).",
+        "operationId": "CommandService_GetChargingProfiles",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1GetChargingProfilesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceGetChargingProfilesBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp201/GetCompositeSchedule": {
+      "post": {
+        "summary": "GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station\n(Messages, section 1.20).",
+        "operationId": "CommandService_GetCompositeSchedule",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1GetCompositeScheduleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceGetCompositeScheduleBody"
             }
           }
         ],
@@ -2550,6 +2670,46 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceSendLocalListBody"
+            }
+          }
+        ],
+        "tags": [
+          "CommandService"
+        ]
+      }
+    },
+    "/v1/stations/{stationId}/ocpp201/SetChargingProfile": {
+      "post": {
+        "summary": "SetChargingProfile sends SetChargingProfileRequest to the Charging Station\n(Messages, section 1.51).",
+        "operationId": "CommandService_SetChargingProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1SetChargingProfileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationId",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ocppapiOcpp201CommandV1CommandServiceSetChargingProfileBody"
             }
           }
         ],
@@ -3771,7 +3931,7 @@
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetChargingProfilesResponse"
+              "$ref": "#/definitions/ocppapiOcpp21CommandV1GetChargingProfilesResponse"
             }
           },
           "default": {
@@ -3794,7 +3954,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/CommandServiceGetChargingProfilesBody"
+              "$ref": "#/definitions/ocppapiOcpp21CommandV1CommandServiceGetChargingProfilesBody"
             }
           }
         ],
@@ -5492,30 +5652,6 @@
         }
       },
       "description": "ExtendedTriggerMessageRequest is ExtendedTriggerMessage.req (OCPP 1.6\nSecurity Whitepaper, section 5.5)."
-    },
-    "CommandServiceGetChargingProfilesBody": {
-      "type": "object",
-      "properties": {
-        "requestId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required. Reference identification that is to be used by the Charging\nStation in the reportchargingprofilesrequest,\nReportChargingProfilesRequest when provided."
-        },
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. For which EVSE installed charging profiles SHALL be reported.\nIf 0, only charging profiles installed on the Charging Station itself\n(the grid connection) SHALL be reported. If omitted, all installed\ncharging profiles SHALL be reported. + Reported charging profiles SHALL\nmatch the criteria in field _chargingProfile_."
-        },
-        "chargingProfile": {
-          "$ref": "#/definitions/v1ChargingProfileCriterionType",
-          "description": "Required. A ChargingProfileCriterionType is a filter for charging\nprofiles to be selected by a GetChargingProfilesRequest."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "GetChargingProfilesRequest is the request of GetChargingProfiles (OCPP 2.1\nPart 2, Messages, section 1.27)."
     },
     "CommandServiceGetConfigurationBody": {
       "type": "object",
@@ -7231,6 +7367,24 @@
       },
       "description": "ClearCacheResponse is the answer of the Charging Station."
     },
+    "ocppapiOcpp201CommandV1ClearChargingProfileResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ClearChargingProfileStatusEnumType",
+          "description": "Required. Indicates if the Charging Station was able to execute the\nrequest."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearChargingProfileResponse is the answer of the Charging Station."
+    },
     "ocppapiOcpp201CommandV1ClearDisplayMessageResponse": {
       "type": "object",
       "properties": {
@@ -7327,6 +7481,25 @@
         }
       },
       "description": "ClearCacheRequest is the request of ClearCache (OCPP 2.0.1 Part 2,\nMessages, section 1.6)."
+    },
+    "ocppapiOcpp201CommandV1CommandServiceClearChargingProfileBody": {
+      "type": "object",
+      "properties": {
+        "chargingProfileId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The Id of the charging profile to clear."
+        },
+        "chargingProfileCriteria": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ClearChargingProfileType",
+          "description": "Optional. A ChargingProfile consists of a ChargingSchedule, describing\nthe amount of power or current that can be delivered per time interval."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearChargingProfileRequest is the request of ClearChargingProfile (OCPP\n2.0.1 Part 2, Messages, section 1.7)."
     },
     "ocppapiOcpp201CommandV1CommandServiceClearDisplayMessageBody": {
       "type": "object",
@@ -7468,6 +7641,54 @@
         }
       },
       "description": "GetBaseReportRequest is the request of GetBaseReport (OCPP 2.0.1 Part 2,\nMessages, section 1.17)."
+    },
+    "ocppapiOcpp201CommandV1CommandServiceGetChargingProfilesBody": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Reference identification that is to be used by the Charging\nStation in the reportchargingprofilesrequest,\nReportChargingProfilesRequest when provided."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. For which EVSE installed charging profiles SHALL be reported.\nIf 0, only charging profiles installed on the Charging Station itself\n(the grid connection) SHALL be reported. If omitted, all installed\ncharging profiles SHALL be reported."
+        },
+        "chargingProfile": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfileCriterionType",
+          "description": "Required. A ChargingProfile consists of ChargingSchedule, describing the\namount of power or current that can be delivered per time interval."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetChargingProfilesRequest is the request of GetChargingProfiles (OCPP\n2.0.1 Part 2, Messages, section 1.19)."
+    },
+    "ocppapiOcpp201CommandV1CommandServiceGetCompositeScheduleBody": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Length of the requested schedule in seconds."
+        },
+        "chargingRateUnit": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingRateUnitEnumType",
+          "description": "Optional. The unit of measure Limit is expressed in."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The ID of the EVSE for which the schedule is requested. When\nevseid=0, the Charging Station will calculate the expected consumption\nfor the grid connection."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetCompositeScheduleRequest is the request of GetCompositeSchedule (OCPP\n2.0.1 Part 2, Messages, section 1.20)."
     },
     "ocppapiOcpp201CommandV1CommandServiceGetDisplayMessagesBody": {
       "type": "object",
@@ -7799,6 +8020,25 @@
       },
       "description": "SendLocalListRequest is the request of SendLocalList (OCPP 2.0.1 Part 2,\nMessages, section 1.50)."
     },
+    "ocppapiOcpp201CommandV1CommandServiceSetChargingProfileBody": {
+      "type": "object",
+      "properties": {
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each\nindividual evse. For ChargingStationMaxProfile and\nChargingStationExternalConstraints an evseId=0 contains an overal limit\nfor the whole Charging Station."
+        },
+        "chargingProfile": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfileType",
+          "description": "Required. A ChargingProfile consists of ChargingSchedule, describing the\namount of power or current that can be delivered per time interval."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "SetChargingProfileRequest is the request of SetChargingProfile (OCPP 2.0.1\nPart 2, Messages, section 1.51)."
+    },
     "ocppapiOcpp201CommandV1CommandServiceSetDisplayMessageBody": {
       "type": "object",
       "properties": {
@@ -8049,6 +8289,46 @@
         }
       },
       "description": "GetBaseReportResponse is the answer of the Charging Station."
+    },
+    "ocppapiOcpp201CommandV1GetChargingProfilesResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1GetChargingProfileStatusEnumType",
+          "description": "Required. This indicates whether the Charging Station is able to process\nthis request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetChargingProfilesResponse is the answer of the Charging Station."
+    },
+    "ocppapiOcpp201CommandV1GetCompositeScheduleResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1GenericStatusEnumType",
+          "description": "Required. Indicates whether the request was accepted."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "schedule": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1CompositeScheduleType",
+          "description": "Optional."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetCompositeScheduleResponse is the answer of the Charging Station."
     },
     "ocppapiOcpp201CommandV1GetDisplayMessagesResponse": {
       "type": "object",
@@ -8314,6 +8594,24 @@
         }
       },
       "description": "SendLocalListResponse is the answer of the Charging Station."
+    },
+    "ocppapiOcpp201CommandV1SetChargingProfileResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfileStatusEnumType",
+          "description": "Required. Returns whether the Charging Station has been able to process\nthe message successfully. This does not guarantee the schedule will be\nfollowed to the letter. There might be other constraints the Charging\nStation may need to take into account."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "SetChargingProfileResponse is the answer of the Charging Station."
     },
     "ocppapiOcpp201CommandV1SetDisplayMessageResponse": {
       "type": "object",
@@ -8770,6 +9068,18 @@
         "callRefused": {
           "$ref": "#/definitions/ocppapiOcpp201EventsV1CallRefused",
           "description": "The engine refused a CALL of the Charging Station."
+        },
+        "clearedChargingLimit": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1ClearedChargingLimitRequest",
+          "description": "The Charging Station sent a ClearedChargingLimitRequest."
+        },
+        "notifyChargingLimit": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1NotifyChargingLimitRequest",
+          "description": "The Charging Station sent a NotifyChargingLimitRequest."
+        },
+        "reportChargingProfiles": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1ReportChargingProfilesRequest",
+          "description": "The Charging Station sent a ReportChargingProfilesRequest."
         }
       },
       "description": "Event is one fact that a Charging Station reported."
@@ -8843,6 +9153,25 @@
         }
       },
       "description": "BootNotificationResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,\nMessages, section 1.2)."
+    },
+    "ocppapiOcpp201MessagesV1ClearedChargingLimitRequest": {
+      "type": "object",
+      "properties": {
+        "chargingLimitSource": {
+          "$ref": "#/definitions/v1ChargingLimitSourceEnumType",
+          "description": "Required. Represents the source of the charging limit."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. EVSE Identifier."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearedChargingLimitRequest is sent by the Charging Station (OCPP 2.0.1\nPart 2, Messages, section 1.9)."
     },
     "ocppapiOcpp201MessagesV1DataTransferRequest": {
       "type": "object",
@@ -8948,6 +9277,33 @@
         }
       },
       "description": "MeterValuesRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,\nMessages, section 1.32)."
+    },
+    "ocppapiOcpp201MessagesV1NotifyChargingLimitRequest": {
+      "type": "object",
+      "properties": {
+        "chargingSchedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingScheduleType"
+          },
+          "description": "Optional. Charging schedule structure defines a list of charging periods,\nas used in: GetCompositeSchedule.conf and ChargingProfile."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The charging schedule contained in this notification applies to\nan EVSE. evseId must be 0."
+        },
+        "chargingLimit": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingLimitType",
+          "description": "Required."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyChargingLimitRequest is sent by the Charging Station (OCPP 2.0.1 Part\n2, Messages, section 1.33)."
     },
     "ocppapiOcpp201MessagesV1NotifyCustomerInformationRequest": {
       "type": "object",
@@ -9114,6 +9470,42 @@
         }
       },
       "description": "NotifyReportRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,\nMessages, section 1.40)."
+    },
+    "ocppapiOcpp201MessagesV1ReportChargingProfilesRequest": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Id used to match the getchargingprofilesrequest,\nGetChargingProfilesRequest message with the resulting\nReportChargingProfilesRequest messages. When the CSMS provided a\nrequestId in the getchargingprofilesrequest, GetChargingProfilesRequest,\nthis field SHALL contain the same value."
+        },
+        "chargingLimitSource": {
+          "$ref": "#/definitions/v1ChargingLimitSourceEnumType",
+          "description": "Required. Represents the source of the charging limit."
+        },
+        "chargingProfile": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfileType"
+          },
+          "description": "Required. A ChargingProfile consists of ChargingSchedule, describing the\namount of power or current that can be delivered per time interval."
+        },
+        "tbc": {
+          "type": "boolean",
+          "description": "Optional. To Be Continued. Default value when omitted: false. false\nindicates that there are no further messages as part of this report."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The evse to which the charging profile applies. If evseId = 0,\nthe message contains an overall limit for the Charging Station."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ReportChargingProfilesRequest is sent by the Charging Station (OCPP 2.0.1\nPart 2, Messages, section 1.43)."
     },
     "ocppapiOcpp201MessagesV1ReservationStatusUpdateRequest": {
       "type": "object",
@@ -9507,6 +9899,58 @@
       "default": "CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "ChangeAvailabilityStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.10). This indicates whether the Charging Station is\nable to perform the availability change.\n\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_SCHEDULED: Scheduled."
     },
+    "ocppapiOcpp201TypesV1ChargingLimitType": {
+      "type": "object",
+      "properties": {
+        "chargingLimitSource": {
+          "$ref": "#/definitions/v1ChargingLimitSourceEnumType",
+          "description": "Required. Represents the source of the charging limit."
+        },
+        "isGridCritical": {
+          "type": "boolean",
+          "description": "Optional. Indicates whether the charging limit is critical for the grid."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingLimitType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.7)."
+    },
+    "ocppapiOcpp201TypesV1ChargingProfileCriterionType": {
+      "type": "object",
+      "properties": {
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfilePurposeEnumType",
+          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Value determining level in hierarchy stack of profiles. Higher\nvalues have precedence over lower values. Lowest level is 0."
+        },
+        "chargingProfileId": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": "Optional. List of all the chargingProfileIds requested. Any\nChargingProfile that matches one of these profiles will be reported. If\nomitted, the Charging Station SHALL not filter on chargingProfileId. This\nfield SHALL NOT contain more ids than set in\nconfigkey-charging-profile-entries,ChargingProfileEntries.maxLimit."
+        },
+        "chargingLimitSource": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/v1ChargingLimitSourceEnumType"
+          },
+          "description": "Optional. For which charging limit sources, charging profiles SHALL be\nreported. If omitted, the Charging Station SHALL not filter on\nchargingLimitSource. At most 4 items."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingProfileCriterionType is a class (OCPP 2.0.1 Part 2, Datatypes,\nsection 2.9). A ChargingProfile consists of ChargingSchedule, describing\nthe amount of power or current that can be delivered per time interval."
+    },
     "ocppapiOcpp201TypesV1ChargingProfileKindEnumType": {
       "type": "string",
       "enum": [
@@ -9529,6 +9973,16 @@
       ],
       "default": "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED",
       "description": "ChargingProfilePurposeEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.13). Defines the purpose of the schedule transferred\nby this profile.\n\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS: ChargingStationExternalConstraints.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE: ChargingStationMaxProfile.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE: TxDefaultProfile.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE: TxProfile."
+    },
+    "ocppapiOcpp201TypesV1ChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED"
+      ],
+      "default": "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "ChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.14). Returns whether the Charging Station has been\nable to process the message successfully. This does not guarantee the\nschedule will be followed to the letter. There might be other constraints\nthe Charging Station may need to take into account.\n\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED: Rejected."
     },
     "ocppapiOcpp201TypesV1ChargingProfileType": {
       "type": "object",
@@ -9721,6 +10175,40 @@
       "default": "CLEAR_CACHE_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "ClearCacheStatusEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,\nsection 3.17). Accepted if the Charging Station has executed the request,\notherwise rejected.\n\n - CLEAR_CACHE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CLEAR_CACHE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CLEAR_CACHE_STATUS_ENUM_TYPE_REJECTED: Rejected."
     },
+    "ocppapiOcpp201TypesV1ClearChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN"
+      ],
+      "default": "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "ClearChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.18). Indicates if the Charging Station was able to\nexecute the request.\n\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN: Unknown."
+    },
+    "ocppapiOcpp201TypesV1ClearChargingProfileType": {
+      "type": "object",
+      "properties": {
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Specifies the id of the EVSE for which to clear charging\nprofiles. An evseId of zero (0) specifies the charging profile for the\noverall Charging Station. Absence of this parameter means the clearing\napplies to all charging profiles that match the other criteria in the\nrequest."
+        },
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingProfilePurposeEnumType",
+          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Specifies the stackLevel for which charging profiles will be\ncleared, if they meet the other criteria in the request."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearChargingProfileType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.14). A ChargingProfile consists of a ChargingSchedule, describing the\namount of power or current that can be delivered per time interval."
+    },
     "ocppapiOcpp201TypesV1ClearMessageStatusEnumType": {
       "type": "string",
       "enum": [
@@ -9816,6 +10304,43 @@
         }
       },
       "description": "ComponentVariableType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.17). Class to report components, variables and variable attributes and\ncharacteristics."
+    },
+    "ocppapiOcpp201TypesV1CompositeScheduleType": {
+      "type": "object",
+      "properties": {
+        "chargingSchedulePeriod": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingSchedulePeriodType"
+          },
+          "description": "Required. Charging schedule period structure defines a time period in a\ncharging schedule."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The ID of the EVSE for which the schedule is requested. When\nevseid=0, the Charging Station calculated the expected consumption for\nthe grid connection."
+        },
+        "duration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Duration of the schedule in seconds."
+        },
+        "scheduleStart": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Date and time at which the schedule becomes active. All time\nmeasurements within the schedule are relative to this timestamp."
+        },
+        "chargingRateUnit": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingRateUnitEnumType",
+          "description": "Required. The unit of measure Limit is expressed in."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "CompositeScheduleType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.18)."
     },
     "ocppapiOcpp201TypesV1ConnectorStatusEnumType": {
       "type": "string",
@@ -10148,6 +10673,16 @@
       ],
       "default": "GET_CERTIFICATE_ID_USE_ENUM_TYPE_UNSPECIFIED",
       "description": "GetCertificateIdUseEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.36).\n\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE: V2GRootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE: MORootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE: CSMSRootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN: V2GCertificateChain.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE: ManufacturerRootCertificate."
+    },
+    "ocppapiOcpp201TypesV1GetChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES"
+      ],
+      "default": "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "GetChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.38). This indicates whether the Charging Station is\nable to process this request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages.\n\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES: NoProfiles."
     },
     "ocppapiOcpp201TypesV1GetDisplayMessagesStatusEnumType": {
       "type": "string",
@@ -11676,7 +12211,7 @@
       "type": "object",
       "properties": {
         "status": {
-          "$ref": "#/definitions/v1ClearChargingProfileStatusEnumType",
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ClearChargingProfileStatusEnumType",
           "description": "Required. Indicates if the Charging Station was able to execute the\nrequest."
         },
         "statusInfo": {
@@ -11801,7 +12336,7 @@
           "description": "Optional. The Id of the charging profile to clear."
         },
         "chargingProfileCriteria": {
-          "$ref": "#/definitions/v1ClearChargingProfileType",
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ClearChargingProfileType",
           "description": "Optional. A ClearChargingProfileType is a filter for charging profiles to\nbe cleared by ClearChargingProfileRequest."
         },
         "customData": {
@@ -11951,6 +12486,30 @@
         }
       },
       "description": "GetBaseReportRequest is the request of GetBaseReport (OCPP 2.1 Part 2,\nMessages, section 1.24)."
+    },
+    "ocppapiOcpp21CommandV1CommandServiceGetChargingProfilesBody": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Reference identification that is to be used by the Charging\nStation in the reportchargingprofilesrequest,\nReportChargingProfilesRequest when provided."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. For which EVSE installed charging profiles SHALL be reported.\nIf 0, only charging profiles installed on the Charging Station itself\n(the grid connection) SHALL be reported. If omitted, all installed\ncharging profiles SHALL be reported. + Reported charging profiles SHALL\nmatch the criteria in field _chargingProfile_."
+        },
+        "chargingProfile": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfileCriterionType",
+          "description": "Required. A ChargingProfileCriterionType is a filter for charging\nprofiles to be selected by a GetChargingProfilesRequest."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetChargingProfilesRequest is the request of GetChargingProfiles (OCPP 2.1\nPart 2, Messages, section 1.27)."
     },
     "ocppapiOcpp21CommandV1CommandServiceGetCompositeScheduleBody": {
       "type": "object",
@@ -12580,6 +13139,24 @@
       },
       "description": "GetBaseReportResponse is the answer of the Charging Station."
     },
+    "ocppapiOcpp21CommandV1GetChargingProfilesResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1GetChargingProfileStatusEnumType",
+          "description": "Required. This indicates whether the Charging Station is able to process\nthis request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "GetChargingProfilesResponse is the answer of the Charging Station."
+    },
     "ocppapiOcpp21CommandV1GetCompositeScheduleResponse": {
       "type": "object",
       "properties": {
@@ -12592,7 +13169,7 @@
           "description": "Optional. Element providing more information about the status."
         },
         "schedule": {
-          "$ref": "#/definitions/v1CompositeScheduleType",
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1CompositeScheduleType",
           "description": "Optional."
         },
         "customData": {
@@ -12871,7 +13448,7 @@
       "type": "object",
       "properties": {
         "status": {
-          "$ref": "#/definitions/v1ChargingProfileStatusEnumType",
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfileStatusEnumType",
           "description": "Required. Returns whether message was processed successfully."
         },
         "statusInfo": {
@@ -13316,7 +13893,7 @@
           "description": "The Charging Station sent a BatterySwapRequest."
         },
         "clearedChargingLimit": {
-          "$ref": "#/definitions/v1ClearedChargingLimitRequest",
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1ClearedChargingLimitRequest",
           "description": "The Charging Station sent a ClearedChargingLimitRequest."
         },
         "closePeriodicEventStream": {
@@ -13324,7 +13901,7 @@
           "description": "The Charging Station sent a ClosePeriodicEventStreamRequest."
         },
         "notifyChargingLimit": {
-          "$ref": "#/definitions/v1NotifyChargingLimitRequest",
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1NotifyChargingLimitRequest",
           "description": "The Charging Station sent a NotifyChargingLimitRequest."
         },
         "notifyDerAlarm": {
@@ -13356,7 +13933,7 @@
           "description": "The Charging Station sent an OpenPeriodicEventStreamRequest."
         },
         "reportChargingProfiles": {
-          "$ref": "#/definitions/v1ReportChargingProfilesRequest",
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1ReportChargingProfilesRequest",
           "description": "The Charging Station sent a ReportChargingProfilesRequest."
         },
         "reportDerControl": {
@@ -13439,6 +14016,25 @@
         }
       },
       "description": "BootNotificationResponse is the answer of the CSMS (OCPP 2.1 Part 2,\nMessages, section 1.5)."
+    },
+    "ocppapiOcpp21MessagesV1ClearedChargingLimitRequest": {
+      "type": "object",
+      "properties": {
+        "chargingLimitSource": {
+          "type": "string",
+          "description": "Required. Source of the charging limit. Allowed values defined in\nAppendix as ChargingLimitSourceEnumStringType. At most 20 characters."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. EVSE Identifier."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearedChargingLimitRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.14)."
     },
     "ocppapiOcpp21MessagesV1DataTransferRequest": {
       "type": "object",
@@ -13552,6 +14148,33 @@
         }
       },
       "description": "MeterValuesRequest is sent by the Charging Station (OCPP 2.1 Part 2,\nMessages, section 1.43)."
+    },
+    "ocppapiOcpp21MessagesV1NotifyChargingLimitRequest": {
+      "type": "object",
+      "properties": {
+        "chargingSchedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingScheduleType"
+          },
+          "description": "Optional. Charging schedule structure defines a list of charging periods,\nas used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When\nused in a NotifyEVChargingScheduleRequest only _duration_ and\n_chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.\n+ An ISO 15118-20 session may provide either an _absolutePriceSchedule_\nor a _priceLevelSchedule_. An ISO 15118-2 session can only provide\na_salesTariff_ element. The field _digestValue_ is used when price\nschedule or sales tariff are signed.\nimage::images/ChargingSchedule-Simple.png[]."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The EVSE to which the charging limit is set. If absent or when\nzero, it applies to the entire Charging Station."
+        },
+        "chargingLimit": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingLimitType",
+          "description": "Required."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyChargingLimitRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.45)."
     },
     "ocppapiOcpp21MessagesV1NotifyCustomerInformationRequest": {
       "type": "object",
@@ -13718,6 +14341,42 @@
         }
       },
       "description": "NotifyReportRequest is sent by the Charging Station (OCPP 2.1 Part 2,\nMessages, section 1.56)."
+    },
+    "ocppapiOcpp21MessagesV1ReportChargingProfilesRequest": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Id used to match the getchargingprofilesrequest,\nGetChargingProfilesRequest message with the resulting\nReportChargingProfilesRequest messages. When the CSMS provided a\nrequestId in the getchargingprofilesrequest, GetChargingProfilesRequest,\nthis field SHALL contain the same value."
+        },
+        "chargingLimitSource": {
+          "type": "string",
+          "description": "Required. Source that has installed this charging profile. Values defined\nin Appendix as ChargingLimitSourceEnumStringType. At most 20 characters."
+        },
+        "chargingProfile": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfileType"
+          },
+          "description": "Required. A ChargingProfile consists of 1 to 3 ChargingSchedules with a\nlist of ChargingSchedulePeriods, describing the amount of power or\ncurrent that can be delivered per time interval.\nimage::images/ChargingProfile-Simple.png[]."
+        },
+        "tbc": {
+          "type": "boolean",
+          "description": "Optional. To Be Continued. Default value when omitted: false. false\nindicates that there are no further messages as part of this report."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The evse to which the charging profile applies. If evseId = 0,\nthe message contains an overall limit for the Charging Station."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ReportChargingProfilesRequest is sent by the Charging Station (OCPP 2.1\nPart 2, Messages, section 1.63)."
     },
     "ocppapiOcpp21MessagesV1ReservationStatusUpdateRequest": {
       "type": "object",
@@ -14136,6 +14795,62 @@
       "default": "CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "ChangeAvailabilityStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.13). This indicates whether the Charging Station is\nable to perform the availability change.\n\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_SCHEDULED: Scheduled."
     },
+    "ocppapiOcpp21TypesV1ChargingLimitType": {
+      "type": "object",
+      "properties": {
+        "chargingLimitSource": {
+          "type": "string",
+          "description": "Required. Represents the source of the charging limit. Values defined in\nappendix as ChargingLimitSourceEnumStringType. At most 20 characters."
+        },
+        "isLocalGeneration": {
+          "type": "boolean",
+          "description": "Optional. (2.1) True when the reported limit concerns local generation\nthat is providing extra capacity, instead of a limitation."
+        },
+        "isGridCritical": {
+          "type": "boolean",
+          "description": "Optional. Indicates whether the charging limit is critical for the grid."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingLimitType is a class (OCPP 2.1 Part 2, Datatypes, section 2.13)."
+    },
+    "ocppapiOcpp21TypesV1ChargingProfileCriterionType": {
+      "type": "object",
+      "properties": {
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfilePurposeEnumType",
+          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Value determining level in hierarchy stack of profiles. Higher\nvalues have precedence over lower values. Lowest level is 0."
+        },
+        "chargingProfileId": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": "Optional. List of all the chargingProfileIds requested. Any\nChargingProfile that matches one of these profiles will be reported. If\nomitted, the Charging Station SHALL not filter on chargingProfileId. This\nfield SHALL NOT contain more ids than set in\nChargingProfileEntries.maxLimit."
+        },
+        "chargingLimitSource": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. For which charging limit sources, charging profiles SHALL be\nreported. If omitted, the Charging Station SHALL not filter on\nchargingLimitSource. Values defined in Appendix as\nChargingLimitSourceEnumStringType. At most 4 items. At most 20\ncharacters."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingProfileCriterionType is a class (OCPP 2.1 Part 2, Datatypes,\nsection 2.16). A ChargingProfileCriterionType is a filter for charging\nprofiles to be selected by a GetChargingProfilesRequest."
+    },
     "ocppapiOcpp21TypesV1ChargingProfileKindEnumType": {
       "type": "string",
       "enum": [
@@ -14161,6 +14876,16 @@
       ],
       "default": "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED",
       "description": "ChargingProfilePurposeEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.15). Defines the purpose of the schedule transferred\nby this profile.\n\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS: ChargingStationExternalConstraints.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE: ChargingStationMaxProfile.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE: TxDefaultProfile.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE: TxProfile.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_PRIORITY_CHARGING: PriorityCharging.\n - CHARGING_PROFILE_PURPOSE_ENUM_TYPE_LOCAL_GENERATION: LocalGeneration."
+    },
+    "ocppapiOcpp21TypesV1ChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED"
+      ],
+      "default": "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "ChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.16). Returns whether message was processed\nsuccessfully.\n\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED: Rejected."
     },
     "ocppapiOcpp21TypesV1ChargingProfileType": {
       "type": "object",
@@ -14486,6 +15211,40 @@
       "default": "CLEAR_CACHE_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "ClearCacheStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.19). Accepted if the Charging Station has executed the request,\notherwise rejected.\n\n - CLEAR_CACHE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CLEAR_CACHE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CLEAR_CACHE_STATUS_ENUM_TYPE_REJECTED: Rejected."
     },
+    "ocppapiOcpp21TypesV1ClearChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN"
+      ],
+      "default": "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "ClearChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.20). Indicates if the Charging Station was able to\nexecute the request.\n\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN: Unknown."
+    },
+    "ocppapiOcpp21TypesV1ClearChargingProfileType": {
+      "type": "object",
+      "properties": {
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Specifies the id of the EVSE for which to clear charging\nprofiles. An evseId of zero (0) specifies the charging profile for the\noverall Charging Station. Absence of this parameter means the clearing\napplies to all charging profiles that match the other criteria in the\nrequest."
+        },
+        "chargingProfilePurpose": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfilePurposeEnumType",
+          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
+        },
+        "stackLevel": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Specifies the stackLevel for which charging profiles will be\ncleared, if they meet the other criteria in the request."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ClearChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.22). A ClearChargingProfileType is a filter for charging profiles to be\ncleared by ClearChargingProfileRequest."
+    },
     "ocppapiOcpp21TypesV1ClearMessageStatusEnumType": {
       "type": "string",
       "enum": [
@@ -14582,6 +15341,43 @@
         }
       },
       "description": "ComponentVariableType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.26). Class to report components, variables and variable attributes and\ncharacteristics."
+    },
+    "ocppapiOcpp21TypesV1CompositeScheduleType": {
+      "type": "object",
+      "properties": {
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required."
+        },
+        "duration": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required."
+        },
+        "scheduleStart": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required."
+        },
+        "chargingRateUnit": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingRateUnitEnumType",
+          "description": "Required. The unit of measure in which limits and setpoints are\nexpressed."
+        },
+        "chargingSchedulePeriod": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingSchedulePeriodType"
+          },
+          "description": "Required. Charging schedule period structure defines a time period in a\ncharging schedule. It is used in: CompositeScheduleType and in\nChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only\n_startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "CompositeScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.27)."
     },
     "ocppapiOcpp21TypesV1ConnectorStatusEnumType": {
       "type": "string",
@@ -14921,6 +15717,16 @@
       ],
       "default": "GET_CERTIFICATE_ID_USE_ENUM_TYPE_UNSPECIFIED",
       "description": "GetCertificateIdUseEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.44).\n\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE: V2GRootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE: MORootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE: CSMSRootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN: V2GCertificateChain.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE: ManufacturerRootCertificate.\n - GET_CERTIFICATE_ID_USE_ENUM_TYPE_OEM_ROOT_CERTIFICATE: OEMRootCertificate."
+    },
+    "ocppapiOcpp21TypesV1GetChargingProfileStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
+        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES"
+      ],
+      "default": "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "GetChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.46). This indicates whether the Charging Station is\nable to process this request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages.\n\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES: NoProfiles."
     },
     "ocppapiOcpp21TypesV1GetDisplayMessagesStatusEnumType": {
       "type": "string",
@@ -16948,27 +17754,17 @@
       "default": "CHARGE_POINT_STATUS_UNSPECIFIED",
       "description": "ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section\n7.7).\n\n - CHARGE_POINT_STATUS_UNSPECIFIED: Not a spec value.\n - CHARGE_POINT_STATUS_AVAILABLE: Available.\n - CHARGE_POINT_STATUS_PREPARING: Preparing.\n - CHARGE_POINT_STATUS_CHARGING: Charging.\n - CHARGE_POINT_STATUS_SUSPENDED_EVSE: SuspendedEVSE.\n - CHARGE_POINT_STATUS_SUSPENDED_EV: SuspendedEV.\n - CHARGE_POINT_STATUS_FINISHING: Finishing.\n - CHARGE_POINT_STATUS_RESERVED: Reserved.\n - CHARGE_POINT_STATUS_UNAVAILABLE: Unavailable.\n - CHARGE_POINT_STATUS_FAULTED: Faulted."
     },
-    "v1ChargingLimitType": {
-      "type": "object",
-      "properties": {
-        "chargingLimitSource": {
-          "type": "string",
-          "description": "Required. Represents the source of the charging limit. Values defined in\nappendix as ChargingLimitSourceEnumStringType. At most 20 characters."
-        },
-        "isLocalGeneration": {
-          "type": "boolean",
-          "description": "Optional. (2.1) True when the reported limit concerns local generation\nthat is providing extra capacity, instead of a limitation."
-        },
-        "isGridCritical": {
-          "type": "boolean",
-          "description": "Optional. Indicates whether the charging limit is critical for the grid."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ChargingLimitType is a class (OCPP 2.1 Part 2, Datatypes, section 2.13)."
+    "v1ChargingLimitSourceEnumType": {
+      "type": "string",
+      "enum": [
+        "CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED",
+        "CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS",
+        "CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER",
+        "CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO",
+        "CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO"
+      ],
+      "default": "CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED",
+      "description": "ChargingLimitSourceEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.11). Represents the source of the charging limit.\n\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS: EMS.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER: Other.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO: SO.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO: CSO."
     },
     "v1ChargingNeedsType": {
       "type": "object",
@@ -17098,40 +17894,6 @@
       },
       "description": "ChargingProfile is a charging profile (OCPP 1.6, section 7.8)."
     },
-    "v1ChargingProfileCriterionType": {
-      "type": "object",
-      "properties": {
-        "chargingProfilePurpose": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfilePurposeEnumType",
-          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
-        },
-        "stackLevel": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Value determining level in hierarchy stack of profiles. Higher\nvalues have precedence over lower values. Lowest level is 0."
-        },
-        "chargingProfileId": {
-          "type": "array",
-          "items": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "description": "Optional. List of all the chargingProfileIds requested. Any\nChargingProfile that matches one of these profiles will be reported. If\nomitted, the Charging Station SHALL not filter on chargingProfileId. This\nfield SHALL NOT contain more ids than set in\nChargingProfileEntries.maxLimit."
-        },
-        "chargingLimitSource": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Optional. For which charging limit sources, charging profiles SHALL be\nreported. If omitted, the Charging Station SHALL not filter on\nchargingLimitSource. Values defined in Appendix as\nChargingLimitSourceEnumStringType. At most 4 items. At most 20\ncharacters."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ChargingProfileCriterionType is a class (OCPP 2.1 Part 2, Datatypes,\nsection 2.16). A ChargingProfileCriterionType is a filter for charging\nprofiles to be selected by a GetChargingProfilesRequest."
-    },
     "v1ChargingProfileKindType": {
       "type": "string",
       "enum": [
@@ -17164,16 +17926,6 @@
       ],
       "default": "CHARGING_PROFILE_STATUS_UNSPECIFIED",
       "description": "ChargingProfileStatus is the status in SetChargingProfile.conf (OCPP 1.6,\nsection 7.11).\n\n - CHARGING_PROFILE_STATUS_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - CHARGING_PROFILE_STATUS_REJECTED: Request has not been accepted and will not be executed.\n - CHARGING_PROFILE_STATUS_NOT_SUPPORTED: The Charge Point does not support the request."
-    },
-    "v1ChargingProfileStatusEnumType": {
-      "type": "string",
-      "enum": [
-        "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-        "CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
-        "CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED"
-      ],
-      "default": "CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-      "description": "ChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.16). Returns whether message was processed\nsuccessfully.\n\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED: Rejected."
     },
     "v1ChargingRateUnitType": {
       "type": "string",
@@ -17315,40 +18067,6 @@
       "default": "CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED",
       "description": "ClearChargingProfileStatus is the status in ClearChargingProfile.conf (OCPP\n1.6, section 7.21).\n\n - CLEAR_CHARGING_PROFILE_STATUS_UNSPECIFIED: Not a spec value.\n - CLEAR_CHARGING_PROFILE_STATUS_ACCEPTED: Request has been accepted and will be executed.\n - CLEAR_CHARGING_PROFILE_STATUS_UNKNOWN: No charging profiles were found matching the request."
     },
-    "v1ClearChargingProfileStatusEnumType": {
-      "type": "string",
-      "enum": [
-        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
-        "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN"
-      ],
-      "default": "CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-      "description": "ClearChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.20). Indicates if the Charging Station was able to\nexecute the request.\n\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN: Unknown."
-    },
-    "v1ClearChargingProfileType": {
-      "type": "object",
-      "properties": {
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Specifies the id of the EVSE for which to clear charging\nprofiles. An evseId of zero (0) specifies the charging profile for the\noverall Charging Station. Absence of this parameter means the clearing\napplies to all charging profiles that match the other criteria in the\nrequest."
-        },
-        "chargingProfilePurpose": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfilePurposeEnumType",
-          "description": "Optional. Defines the purpose of the schedule transferred by this\nprofile."
-        },
-        "stackLevel": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Specifies the stackLevel for which charging profiles will be\ncleared, if they meet the other criteria in the request."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ClearChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.22). A ClearChargingProfileType is a filter for charging profiles to be\ncleared by ClearChargingProfileRequest."
-    },
     "v1ClearDERControlResponse": {
       "type": "object",
       "properties": {
@@ -17407,25 +18125,6 @@
       },
       "description": "ClearTariffsResultType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.24)."
     },
-    "v1ClearedChargingLimitRequest": {
-      "type": "object",
-      "properties": {
-        "chargingLimitSource": {
-          "type": "string",
-          "description": "Required. Source of the charging limit. Allowed values defined in\nAppendix as ChargingLimitSourceEnumStringType. At most 20 characters."
-        },
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. EVSE Identifier."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ClearedChargingLimitRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.14)."
-    },
     "v1ClosePeriodicEventStreamRequest": {
       "type": "object",
       "properties": {
@@ -17440,43 +18139,6 @@
         }
       },
       "description": "ClosePeriodicEventStreamRequest is sent by the Charging Station (OCPP 2.1\nPart 2, Messages, section 1.17)."
-    },
-    "v1CompositeScheduleType": {
-      "type": "object",
-      "properties": {
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required."
-        },
-        "duration": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required."
-        },
-        "scheduleStart": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Required."
-        },
-        "chargingRateUnit": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingRateUnitEnumType",
-          "description": "Required. The unit of measure in which limits and setpoints are\nexpressed."
-        },
-        "chargingSchedulePeriod": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingSchedulePeriodType"
-          },
-          "description": "Required. Charging schedule period structure defines a time period in a\ncharging schedule. It is used in: CompositeScheduleType and in\nChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only\n_startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "CompositeScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.27)."
     },
     "v1ConfigurationStatus": {
       "type": "string",
@@ -18550,34 +19212,6 @@
       },
       "description": "GetChargePointResponse returns the Charge Point."
     },
-    "v1GetChargingProfileStatusEnumType": {
-      "type": "string",
-      "enum": [
-        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED",
-        "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES"
-      ],
-      "default": "GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED",
-      "description": "GetChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.46). This indicates whether the Charging Station is\nable to process this request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages.\n\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES: NoProfiles."
-    },
-    "v1GetChargingProfilesResponse": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "$ref": "#/definitions/v1GetChargingProfileStatusEnumType",
-          "description": "Required. This indicates whether the Charging Station is able to process\nthis request and will send reportchargingprofilesrequest,\nReportChargingProfilesRequest messages."
-        },
-        "statusInfo": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
-          "description": "Optional. Element providing more information about the status."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "GetChargingProfilesResponse is the answer of the Charging Station."
-    },
     "v1GetCompositeScheduleStatus": {
       "type": "string",
       "enum": [
@@ -19088,33 +19722,6 @@
       ],
       "default": "NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "NotifyAllowedEnergyTransferStatusEnumType is an enumeration (OCPP 2.1 Part\n2, Datatypes, section 3.69).\n\n - NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_REJECTED: Rejected."
-    },
-    "v1NotifyChargingLimitRequest": {
-      "type": "object",
-      "properties": {
-        "chargingSchedule": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingScheduleType"
-          },
-          "description": "Optional. Charging schedule structure defines a list of charging periods,\nas used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When\nused in a NotifyEVChargingScheduleRequest only _duration_ and\n_chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.\n+ An ISO 15118-20 session may provide either an _absolutePriceSchedule_\nor a _priceLevelSchedule_. An ISO 15118-2 session can only provide\na_salesTariff_ element. The field _digestValue_ is used when price\nschedule or sales tariff are signed.\nimage::images/ChargingSchedule-Simple.png[]."
-        },
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. The EVSE to which the charging limit is set. If absent or when\nzero, it applies to the entire Charging Station."
-        },
-        "chargingLimit": {
-          "$ref": "#/definitions/v1ChargingLimitType",
-          "description": "Required."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "NotifyChargingLimitRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.45)."
     },
     "v1NotifyDERAlarmRequest": {
       "type": "object",
@@ -19720,42 +20327,6 @@
         }
       },
       "description": "RemoteStopTransactionResponse is RemoteStopTransaction.conf (OCPP 1.6,\nsection 6.36)."
-    },
-    "v1ReportChargingProfilesRequest": {
-      "type": "object",
-      "properties": {
-        "requestId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required. Id used to match the getchargingprofilesrequest,\nGetChargingProfilesRequest message with the resulting\nReportChargingProfilesRequest messages. When the CSMS provided a\nrequestId in the getchargingprofilesrequest, GetChargingProfilesRequest,\nthis field SHALL contain the same value."
-        },
-        "chargingLimitSource": {
-          "type": "string",
-          "description": "Required. Source that has installed this charging profile. Values defined\nin Appendix as ChargingLimitSourceEnumStringType. At most 20 characters."
-        },
-        "chargingProfile": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfileType"
-          },
-          "description": "Required. A ChargingProfile consists of 1 to 3 ChargingSchedules with a\nlist of ChargingSchedulePeriods, describing the amount of power or\ncurrent that can be delivered per time interval.\nimage::images/ChargingProfile-Simple.png[]."
-        },
-        "tbc": {
-          "type": "boolean",
-          "description": "Optional. To Be Continued. Default value when omitted: false. false\nindicates that there are no further messages as part of this report."
-        },
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required. The evse to which the charging profile applies. If evseId = 0,\nthe message contains an overall limit for the Charging Station."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ReportChargingProfilesRequest is sent by the Charging Station (OCPP 2.1\nPart 2, Messages, section 1.63)."
     },
     "v1ReportDERControlRequest": {
       "type": "object",
@@ -20843,7 +21414,7 @@
       "type": "object",
       "properties": {
         "status": {
-          "$ref": "#/definitions/v1ChargingProfileStatusEnumType",
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingProfileStatusEnumType",
           "description": "Required. Returns whether message was processed successfully."
         },
         "statusInfo": {

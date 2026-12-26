@@ -48,6 +48,10 @@ service CommandService {
   // (Messages, section 1.6).
   rpc ClearCache(ClearCacheRequest) returns (ClearCacheResponse);
 
+  // ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station
+  // (Messages, section 1.7).
+  rpc ClearChargingProfile(ClearChargingProfileRequest) returns (ClearChargingProfileResponse);
+
   // ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station
   // (Messages, section 1.8).
   rpc ClearDisplayMessage(ClearDisplayMessageRequest) returns (ClearDisplayMessageResponse);
@@ -75,6 +79,14 @@ service CommandService {
   // GetBaseReport sends GetBaseReportRequest to the Charging Station
   // (Messages, section 1.17).
   rpc GetBaseReport(GetBaseReportRequest) returns (GetBaseReportResponse);
+
+  // GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station
+  // (Messages, section 1.19).
+  rpc GetChargingProfiles(GetChargingProfilesRequest) returns (GetChargingProfilesResponse);
+
+  // GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station
+  // (Messages, section 1.20).
+  rpc GetCompositeSchedule(GetCompositeScheduleRequest) returns (GetCompositeScheduleResponse);
 
   // GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station
   // (Messages, section 1.21).
@@ -131,6 +143,10 @@ service CommandService {
   // SendLocalList sends SendLocalListRequest to the Charging Station
   // (Messages, section 1.50).
   rpc SendLocalList(SendLocalListRequest) returns (SendLocalListResponse);
+
+  // SetChargingProfile sends SetChargingProfileRequest to the Charging Station
+  // (Messages, section 1.51).
+  rpc SetChargingProfile(SetChargingProfileRequest) returns (SetChargingProfileResponse);
 
   // SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station
   // (Messages, section 1.52).
@@ -293,6 +309,36 @@ message ClearCacheResponse {
   // Required. Accepted if the Charging Station has executed the request,
   // otherwise rejected.
   ocppapi.ocpp201.types.v1.ClearCacheStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearChargingProfileRequest is the request of ClearChargingProfile (OCPP
+// 2.0.1 Part 2, Messages, section 1.7).
+message ClearChargingProfileRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The Id of the charging profile to clear.
+  optional int32 charging_profile_id = 2;
+
+  // Optional. A ChargingProfile consists of a ChargingSchedule, describing
+  // the amount of power or current that can be delivered per time interval.
+  ocppapi.ocpp201.types.v1.ClearChargingProfileType charging_profile_criteria = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearChargingProfileResponse is the answer of the Charging Station.
+message ClearChargingProfileResponse {
+  // Required. Indicates if the Charging Station was able to execute the
+  // request.
+  ocppapi.ocpp201.types.v1.ClearChargingProfileStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
@@ -516,6 +562,81 @@ message GetBaseReportResponse {
 
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetChargingProfilesRequest is the request of GetChargingProfiles (OCPP
+// 2.0.1 Part 2, Messages, section 1.19).
+message GetChargingProfilesRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Reference identification that is to be used by the Charging
+  // Station in the reportchargingprofilesrequest,
+  // ReportChargingProfilesRequest when provided.
+  int32 request_id = 2;
+
+  // Optional. For which EVSE installed charging profiles SHALL be reported.
+  // If 0, only charging profiles installed on the Charging Station itself
+  // (the grid connection) SHALL be reported. If omitted, all installed
+  // charging profiles SHALL be reported.
+  optional int32 evse_id = 3;
+
+  // Required. A ChargingProfile consists of ChargingSchedule, describing the
+  // amount of power or current that can be delivered per time interval.
+  ocppapi.ocpp201.types.v1.ChargingProfileCriterionType charging_profile = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetChargingProfilesResponse is the answer of the Charging Station.
+message GetChargingProfilesResponse {
+  // Required. This indicates whether the Charging Station is able to process
+  // this request and will send reportchargingprofilesrequest,
+  // ReportChargingProfilesRequest messages.
+  ocppapi.ocpp201.types.v1.GetChargingProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCompositeScheduleRequest is the request of GetCompositeSchedule (OCPP
+// 2.0.1 Part 2, Messages, section 1.20).
+message GetCompositeScheduleRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Length of the requested schedule in seconds.
+  int32 duration = 2;
+
+  // Optional. The unit of measure Limit is expressed in.
+  ocppapi.ocpp201.types.v1.ChargingRateUnitEnumType charging_rate_unit = 3;
+
+  // Required. The ID of the EVSE for which the schedule is requested. When
+  // evseid=0, the Charging Station will calculate the expected consumption
+  // for the grid connection.
+  int32 evse_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCompositeScheduleResponse is the answer of the Charging Station.
+message GetCompositeScheduleResponse {
+  // Required. Indicates whether the request was accepted.
+  ocppapi.ocpp201.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional.
+  ocppapi.ocpp201.types.v1.CompositeScheduleType schedule = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }
 
 // GetDisplayMessagesRequest is the request of GetDisplayMessages (OCPP 2.0.1
@@ -980,6 +1101,41 @@ message SendLocalListResponse {
   // Required. This indicates whether the Charging Station has successfully
   // received and applied the update of the Local Authorization List.
   ocppapi.ocpp201.types.v1.SendLocalListStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetChargingProfileRequest is the request of SetChargingProfile (OCPP 2.0.1
+// Part 2, Messages, section 1.51).
+message SetChargingProfileRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. For TxDefaultProfile an evseId=0 applies the profile to each
+  // individual evse. For ChargingStationMaxProfile and
+  // ChargingStationExternalConstraints an evseId=0 contains an overal limit
+  // for the whole Charging Station.
+  int32 evse_id = 2;
+
+  // Required. A ChargingProfile consists of ChargingSchedule, describing the
+  // amount of power or current that can be delivered per time interval.
+  ocppapi.ocpp201.types.v1.ChargingProfileType charging_profile = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetChargingProfileResponse is the answer of the Charging Station.
+message SetChargingProfileResponse {
+  // Required. Returns whether the Charging Station has been able to process
+  // the message successfully. This does not guarantee the schedule will be
+  // followed to the letter. There might be other constraints the Charging
+  // Station may need to take into account.
+  ocppapi.ocpp201.types.v1.ChargingProfileStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;

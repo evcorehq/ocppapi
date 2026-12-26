@@ -10,6 +10,7 @@
 //	CertificateSigned           Messages, section 1.4
 //	ChangeAvailability          Messages, section 1.5
 //	ClearCache                  Messages, section 1.6
+//	ClearChargingProfile        Messages, section 1.7
 //	ClearDisplayMessage         Messages, section 1.8
 //	ClearVariableMonitoring     Messages, section 1.10
 //	CostUpdated                 Messages, section 1.11
@@ -17,6 +18,8 @@
 //	DataTransfer                Messages, section 1.13
 //	DeleteCertificate           Messages, section 1.14
 //	GetBaseReport               Messages, section 1.17
+//	GetChargingProfiles         Messages, section 1.19
+//	GetCompositeSchedule        Messages, section 1.20
 //	GetDisplayMessages          Messages, section 1.21
 //	GetInstalledCertificateIds  Messages, section 1.22
 //	GetLocalListVersion         Messages, section 1.23
@@ -31,6 +34,7 @@
 //	ReserveNow                  Messages, section 1.47
 //	Reset                       Messages, section 1.48
 //	SendLocalList               Messages, section 1.50
+//	SetChargingProfile          Messages, section 1.51
 //	SetDisplayMessage           Messages, section 1.52
 //	SetMonitoringBase           Messages, section 1.53
 //	SetMonitoringLevel          Messages, section 1.54

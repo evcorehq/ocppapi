@@ -89,6 +89,12 @@ message Event {
     ocppapi.ocpp201.messages.v1.StatusNotificationRequest status_notification = 19;
     // The engine refused a CALL of the Charging Station.
     CallRefused call_refused = 20;
+    // The Charging Station sent a ClearedChargingLimitRequest.
+    ocppapi.ocpp201.messages.v1.ClearedChargingLimitRequest cleared_charging_limit = 21;
+    // The Charging Station sent a NotifyChargingLimitRequest.
+    ocppapi.ocpp201.messages.v1.NotifyChargingLimitRequest notify_charging_limit = 22;
+    // The Charging Station sent a ReportChargingProfilesRequest.
+    ocppapi.ocpp201.messages.v1.ReportChargingProfilesRequest report_charging_profiles = 23;
   }
 }
 
