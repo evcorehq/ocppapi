@@ -227,17 +227,16 @@ type CertificateSignedRequest struct {
 	// Required. The signed PEM encoded X.509 certificate. This can also contain
 	// the necessary sub CA certificates. In that case, the order of the bundle
 	// should follow the certificate chain, starting from the leaf certificate.
-	// The Configuration Variable
-	// configkey-max-certificate-chain-size,MaxCertificateChainSize can be used
-	// to limit the maximum size of this field. At most 10000 characters.
+	// The Configuration Variable MaxCertificateChainSize can be used to limit
+	// the maximum size of this field. At most 10000 characters.
 	CertificateChain string `protobuf:"bytes,2,opt,name=certificate_chain,json=certificateChain,proto3" json:"certificate_chain,omitempty"`
 	// Optional. Indicates the type of the signed certificate that is returned.
 	// When omitted the certificate is used for both the 15118 connection (if
 	// implemented) and the Charging Station to CSMS connection. This field is
 	// required when a typeOfCertificate was included in the
-	// signcertificaterequest,SignCertificateRequest that requested this
-	// certificate to be signed AND both the 15118 connection and the Charging
-	// Station connection are implemented.
+	// SignCertificateRequest that requested this certificate to be signed AND
+	// both the 15118 connection and the Charging Station connection are
+	// implemented.
 	CertificateType types.CertificateSigningUseEnumType `protobuf:"varint,3,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType" json:"certificate_type,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2077,7 +2076,7 @@ type GetDisplayMessagesRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. If provided the Charging Station shall return Display Messages
 	// of the given ids. This field SHALL NOT contain more ids than set in
-	// configkey-number-of-display-messages,NumberOfDisplayMessages.maxLimit.
+	// NumberOfDisplayMessages.maxLimit.
 	Id []int32 `protobuf:"varint,2,rep,packed,name=id,proto3" json:"id,omitempty"`
 	// Required. The Id of this request.
 	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -2168,8 +2167,7 @@ func (x *GetDisplayMessagesRequest) GetCustomData() string {
 type GetDisplayMessagesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Indicates if the Charging Station has Display Messages that
-	// match the request criteria in the
-	// getdisplaymessagesrequest,GetDisplayMessagesRequest.
+	// match the request criteria in the GetDisplayMessagesRequest.
 	Status types.GetDisplayMessagesStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GetDisplayMessagesStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`

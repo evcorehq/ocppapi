@@ -561,9 +561,9 @@ func (CertificateSignedStatusEnumType) EnumDescriptor() ([]byte, []int) {
 // is returned. When omitted the certificate is used for both the 15118
 // connection (if implemented) and the Charging Station to CSMS connection.
 // This field is required when a typeOfCertificate was included in the
-// signcertificaterequest,SignCertificateRequest that requested this
-// certificate to be signed AND both the 15118 connection and the Charging
-// Station connection are implemented.
+// SignCertificateRequest that requested this certificate to be signed AND
+// both the 15118 connection and the Charging Station connection are
+// implemented.
 type CertificateSigningUseEnumType int32
 
 const (
@@ -2372,8 +2372,7 @@ func (GetChargingProfileStatusEnumType) EnumDescriptor() ([]byte, []int) {
 
 // GetDisplayMessagesStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
 // Datatypes, section 3.39). Indicates if the Charging Station has Display
-// Messages that match the request criteria in the
-// getdisplaymessagesrequest,GetDisplayMessagesRequest.
+// Messages that match the request criteria in the GetDisplayMessagesRequest.
 type GetDisplayMessagesStatusEnumType int32
 
 const (
@@ -5979,7 +5978,7 @@ type ChargingProfileCriterionType struct {
 	// ChargingProfile that matches one of these profiles will be reported. If
 	// omitted, the Charging Station SHALL not filter on chargingProfileId. This
 	// field SHALL NOT contain more ids than set in
-	// configkey-charging-profile-entries,ChargingProfileEntries.maxLimit.
+	// ChargingProfileEntries.maxLimit.
 	ChargingProfileId []int32 `protobuf:"varint,3,rep,packed,name=charging_profile_id,json=chargingProfileId,proto3" json:"charging_profile_id,omitempty"`
 	// Optional. For which charging limit sources, charging profiles SHALL be
 	// reported. If omitted, the Charging Station SHALL not filter on
@@ -7059,10 +7058,10 @@ type EventDataType struct {
 	// for this event.
 	Cause *int32 `protobuf:"varint,4,opt,name=cause,proto3,oneof" json:"cause,omitempty"`
 	// Required. Actual value (_attributeType_ Actual) of the variable. The
-	// Configuration Variable configkey-reporting-value-size,ReportingValueSize
-	// can be used to limit GetVariableResult.attributeValue,
-	// VariableAttribute.value and EventData.actualValue. The max size of these
-	// values will always remain equal. At most 2500 characters.
+	// Configuration Variable ReportingValueSize can be used to limit
+	// GetVariableResult.attributeValue, VariableAttribute.value and
+	// EventData.actualValue. The max size of these values will always remain
+	// equal. At most 2500 characters.
 	ActualValue string `protobuf:"bytes,5,opt,name=actual_value,json=actualValue,proto3" json:"actual_value,omitempty"`
 	// Optional. Technical (error) code as reported by component. At most 50
 	// characters.
@@ -7469,10 +7468,10 @@ type GetVariableResultType struct {
 	AttributeType AttributeEnumType `protobuf:"varint,3,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Optional. Value of requested attribute type of component-variable. This
 	// field can only be empty when the given status is NOT accepted. The
-	// Configuration Variable configkey-reporting-value-size,ReportingValueSize
-	// can be used to limit GetVariableResult.attributeValue,
-	// VariableAttribute.value and EventData.actualValue. The max size of these
-	// values will always remain equal. At most 2500 characters.
+	// Configuration Variable ReportingValueSize can be used to limit
+	// GetVariableResult.attributeValue, VariableAttribute.value and
+	// EventData.actualValue. The max size of these values will always remain
+	// equal. At most 2500 characters.
 	AttributeValue *string `protobuf:"bytes,4,opt,name=attribute_value,json=attributeValue,proto3,oneof" json:"attribute_value,omitempty"`
 	// Required. A physical or logical component.
 	Component *ComponentType `protobuf:"bytes,5,opt,name=component,proto3" json:"component,omitempty"`
@@ -7576,8 +7575,7 @@ type IdTokenInfoType struct {
 	CacheExpiryDateTime *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=cache_expiry_date_time,json=cacheExpiryDateTime,proto3" json:"cache_expiry_date_time,omitempty"`
 	// Optional. Priority from a business point of view. Default priority is 0,
 	// The range is from -9 to 9. Higher values indicate a higher priority. The
-	// chargingPriority in transactioneventresponse,TransactionEventResponse
-	// overrules this one.
+	// chargingPriority in TransactionEventResponse overrules this one.
 	ChargingPriority *int32 `protobuf:"varint,3,opt,name=charging_priority,json=chargingPriority,proto3,oneof" json:"charging_priority,omitempty"`
 	// Optional. Preferred user interface language of identifier user. Contains
 	// a language code as defined in ref-RFC5646,[RFC5646]. At most 8
@@ -9206,11 +9204,10 @@ type SetVariableDataType struct {
 	// default Actual is assumed.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Value to be assigned to attribute of variable. The
-	// Configuration Variable
-	// configkey-configuration-value-size,ConfigurationValueSize can be used to
-	// limit SetVariableData.attributeValue and
-	// VariableCharacteristics.valueList. The max size of these values will
-	// always remain equal. At most 1000 characters.
+	// Configuration Variable ConfigurationValueSize can be used to limit
+	// SetVariableData.attributeValue and VariableCharacteristics.valueList. The
+	// max size of these values will always remain equal. At most 1000
+	// characters.
 	AttributeValue string `protobuf:"bytes,2,opt,name=attribute_value,json=attributeValue,proto3" json:"attribute_value,omitempty"`
 	// Required. A physical or logical component.
 	Component *ComponentType `protobuf:"bytes,3,opt,name=component,proto3" json:"component,omitempty"`
@@ -9710,11 +9707,10 @@ type VariableAttributeType struct {
 	// default Actual is assumed.
 	Type AttributeEnumType `protobuf:"varint,1,opt,name=type,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"type,omitempty"`
 	// Optional. Value of the attribute. May only be omitted when mutability is
-	// set to 'WriteOnly'. The Configuration Variable
-	// configkey-reporting-value-size,ReportingValueSize can be used to limit
-	// GetVariableResult.attributeValue, VariableAttribute.value and
-	// EventData.actualValue. The max size of these values will always remain
-	// equal. At most 2500 characters.
+	// set to 'WriteOnly'. The Configuration Variable ReportingValueSize can be
+	// used to limit GetVariableResult.attributeValue, VariableAttribute.value
+	// and EventData.actualValue. The max size of these values will always
+	// remain equal. At most 2500 characters.
 	Value *string `protobuf:"bytes,2,opt,name=value,proto3,oneof" json:"value,omitempty"`
 	// Optional. Defines the mutability of this attribute. Default is ReadWrite
 	// when omitted.
@@ -9826,9 +9822,8 @@ type VariableCharacteristicsType struct {
 	// value may be an (unordered) (sub-)set of the reported (CSV) valid values
 	// list. * SequenceList: The (Actual) Variable value may be an ordered
 	// (priority, etc) (sub-)set of the reported (CSV) valid values. This is a
-	// comma separated list. The Configuration Variable
-	// configkey-configuration-value-size,ConfigurationValueSize can be used to
-	// limit SetVariableData.attributeValue and
+	// comma separated list. The Configuration Variable ConfigurationValueSize
+	// can be used to limit SetVariableData.attributeValue and
 	// VariableCharacteristics.valueList. The max size of these values will
 	// always remain equal. At most 1000 characters.
 	ValuesList *string `protobuf:"bytes,5,opt,name=values_list,json=valuesList,proto3,oneof" json:"values_list,omitempty"`

@@ -71,10 +71,10 @@ message BootNotificationResponse {
   // Required. This contains the CSMS’s current time.
   google.protobuf.Timestamp current_time = 1;
 
-  // Required. When cmn_registrationstatusenumtype,Status is Accepted, this
-  // contains the heartbeat interval in seconds. If the CSMS returns something
-  // other than Accepted, the value of the interval field indicates the
-  // minimum wait time before sending a next BootNotification request.
+  // Required. When Status is Accepted, this contains the heartbeat interval
+  // in seconds. If the CSMS returns something other than Accepted, the value
+  // of the interval field indicates the minimum wait time before sending a
+  // next BootNotification request.
   int32 interval = 2;
 
   // Required. This contains whether the Charging Station has been registered
@@ -295,8 +295,7 @@ message NotifyDisplayMessagesRequest {
   // Charging Station.
   repeated ocppapi.ocpp201.types.v1.MessageInfoType message_info = 1;
 
-  // Required. The id of the
-  // getdisplaymessagesrequest,GetDisplayMessagesRequest that requested this
+  // Required. The id of the GetDisplayMessagesRequest that requested this
   // message.
   int32 request_id = 2;
 
@@ -497,17 +496,17 @@ message SecurityEventNotificationResponse {
 message SignCertificateRequest {
   // Required. The Charging Station SHALL send the public key in form of a
   // Certificate Signing Request (CSR) as described in RFC 2986 [22] and then
-  // PEM encoded, using the signcertificaterequest,SignCertificateRequest
-  // message. At most 5500 characters.
+  // PEM encoded, using the SignCertificateRequest message. At most 5500
+  // characters.
   string csr = 1;
 
   // Optional. Indicates the type of the signed certificate that is returned.
   // When omitted the certificate is used for both the 15118 connection (if
   // implemented) and the Charging Station to CSMS connection. This field is
   // required when a typeOfCertificate was included in the
-  // signcertificaterequest,SignCertificateRequest that requested this
-  // certificate to be signed AND both the 15118 connection and the Charging
-  // Station connection are implemented.
+  // SignCertificateRequest that requested this certificate to be signed AND
+  // both the 15118 connection and the Charging Station connection are
+  // implemented.
   ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType certificate_type = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -624,11 +623,9 @@ message TransactionEventResponse {
 
   // Optional. Priority from a business point of view. Default priority is 0,
   // The range is from -9 to 9. Higher values indicate a higher priority. The
-  // chargingPriority in transactioneventresponse,TransactionEventResponse is
-  // temporarily, so it may not be set in the
-  // cmn_idtokeninfotype,IdTokenInfoType afterwards. Also the chargingPriority
-  // in transactioneventresponse,TransactionEventResponse overrules the one in
-  // cmn_idtokeninfotype,IdTokenInfoType.
+  // chargingPriority in TransactionEventResponse is temporarily, so it may
+  // not be set in the IdTokenInfoType afterwards. Also the chargingPriority
+  // in TransactionEventResponse overrules the one in IdTokenInfoType.
   optional int32 charging_priority = 2;
 
   // Optional. Contains status information about an identifier. It is advised
