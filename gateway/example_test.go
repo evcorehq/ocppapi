@@ -19,6 +19,10 @@ const (
 
 	// ocpp16 is the subprotocol of OCPP 1.6J (OCPP-J 1.6 section 3.1.2).
 	ocpp16 = "ocpp1.6"
+
+	// operatorSlug names the operator: its stations connect to the subdomain
+	// energia-sur of the gateway.
+	operatorSlug = "energia-sur"
 )
 
 // A gateway node tells the core that a station asks to connect. The message
@@ -29,6 +33,7 @@ func Example_connect() {
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
 		GatewayId:    gatewayNode,
 		Traceparent:  "",
+		OperatorSlug: operatorSlug,
 		Subprotocol:  "",
 		Body: &gateway.GatewayMessage_Connect{
 			Connect: &gateway.Connect{
@@ -68,6 +73,7 @@ func Example_accept() {
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f61",
 		GatewayId:    gatewayNode,
 		Traceparent:  "",
+		OperatorSlug: operatorSlug,
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Accepted{
@@ -89,6 +95,7 @@ func Example_refuse() {
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f62",
 		GatewayId:    gatewayNode,
 		Traceparent:  "",
+		OperatorSlug: operatorSlug,
 		Body: &gateway.CoreMessage_ConnectResult{
 			ConnectResult: &gateway.ConnectResult{
 				Result: &gateway.ConnectResult_Refused{
@@ -112,6 +119,7 @@ func Example_frame() {
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f63",
 		GatewayId:    gatewayNode,
 		Traceparent:  "",
+		OperatorSlug: operatorSlug,
 		Subprotocol:  ocpp16,
 		Body: &gateway.GatewayMessage_Frame{
 			Frame: &gateway.Frame{

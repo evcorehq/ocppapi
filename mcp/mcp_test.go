@@ -76,6 +76,8 @@ func services() map[protoreflect.ServiceDescriptor]string {
 	return map[protoreflect.ServiceDescriptor]string{
 		admin.File_ocppapi_admin_v1_admin_proto.Services().
 			ByName("AdministrationService"): "",
+		admin.File_ocppapi_admin_v1_operator_proto.Services().
+			ByName("OperatorService"): "",
 		command.File_ocppapi_ocpp16_command_v1_command_proto.Services().
 			ByName(commandService): "ocpp16_",
 		data.File_ocppapi_ocpp16_data_v1_data_proto.Services().
@@ -227,7 +229,8 @@ func TestTools_readOnly(t *testing.T) {
 	slices.Sort(got)
 
 	want := []string{
-		"GetStation", "ListStations", "ocpp16_GetChargePoint",
+		"GetOperator", "GetStation", "ListOperators", "ListStations",
+		"ocpp16_GetChargePoint",
 		"ocpp16_GetTransaction", "ocpp16_ListTransactions",
 		"ocpp201_GetChargingStation", "ocpp201_GetTransaction",
 		"ocpp201_ListTransactions", "ocpp201_ListVariables",

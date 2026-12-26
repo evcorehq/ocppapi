@@ -10,6 +10,10 @@
       "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nwhat a station authenticates with: a password, or the subject of its\ncertificate. It does not depend on an OCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists.\n  - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station\n    without a certificate subject."
     },
     {
+      "name": "OperatorService",
+      "description": "OperatorService manages the operators of the engine: the companies that run\nthe stations. Every station belongs to one operator, and its station id is\nunique for that operator.\n\nThe engine always has the operator with the slug \"default\". An engine that\nserves one company needs no other operator, and no call of this service.\n\nOnly the API token of the default operator may call this service. The token\nof an operator selects that operator in every other API, so no other request\nnames an operator.\n\nThe stations of an operator connect to the subdomain that is its slug:\nwss://{slug}.{domain}/{station_id}, where the domain is a setting of the\ngateway. The stations of the default operator connect to any host name\noutside that domain, or to any host name when the setting is empty.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - PERMISSION_DENIED: the API token is not the one of the default operator.\n  - NOT_FOUND: no operator has the operator id.\n  - ALREADY_EXISTS: CreateOperator got a slug, or a name that gives a slug,\n    that another operator has.\n  - FAILED_PRECONDITION: a call would delete the default operator, or change\n    its token or its Decider, which are settings of the engine. Or\n    DeleteOperator got an operator that still has stations."
+    },
+    {
       "name": "CommandService",
       "description": "CommandService is the Command API of OCPP 1.6. The CSMS calls it to send\nan operation that the Central System initiates (OCPP 1.6, chapter 5) to a\nCharge Point, and gets the Charge Point's answer back.\n\nThere is one RPC per operation, named as the spec names the operation. The\noperations of the OCPP 1.6 Security Whitepaper follow those of chapter 5.\nEach request carries the station id and the fields of the operation's .req\nmessage. Each response carries the fields of the .conf message that the\nCharge Point sent.\n\nThe engine builds the .req with the constructors of ocpp16messages, so it\nchecks every field against the spec before anything goes on the wire.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example\n    an idTag longer than 20 characters. Nothing was sent.\n  - UNAVAILABLE: the Charge Point is not connected. Nothing was sent, and\n    the engine does not keep the command for later. Proposal.\n  - DEADLINE_EXCEEDED: the Charge Point sent no answer in time. The\n    command may or may not have run on the Charge Point.\n  - ABORTED: the Charge Point answered with a CALLERROR (OCPP-J 1.6,\n    section 4.2.3). The status carries a CallError detail with the error\n    code, description and details. Proposal."
     },
@@ -149,6 +153,260 @@
         ],
         "tags": [
           "EventsService"
+        ]
+      }
+    },
+    "/v1/operators": {
+      "get": {
+        "summary": "ListOperators returns the operators, in pages, ordered by slug.",
+        "operationId": "OperatorService_ListOperators",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListOperatorsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pageSize",
+            "description": "The largest number of operators to return, up to 1000. 0 means 100.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "The next_page_token of the page before. Empty means the first page.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      },
+      "post": {
+        "summary": "CreateOperator adds an operator and makes its API token.",
+        "operationId": "OperatorService_CreateOperator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CreateOperatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "CreateOperatorRequest describes the operator to add.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateOperatorRequest"
+            }
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      }
+    },
+    "/v1/operators/{operatorId}": {
+      "get": {
+        "summary": "GetOperator returns one operator.",
+        "operationId": "OperatorService_GetOperator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetOperatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operatorId",
+            "description": "Required. The operator id.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      },
+      "delete": {
+        "summary": "DeleteOperator removes an operator without stations, and the anonymous\nhistory of the stations that it had. This cannot be undone.",
+        "operationId": "OperatorService_DeleteOperator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeleteOperatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operatorId",
+            "description": "Required. The operator id.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      }
+    },
+    "/v1/operators/{operatorId}/decider": {
+      "put": {
+        "summary": "SetOperatorDecider changes the address of the Decider of an operator. The\nengine uses it from the next message of a station on.",
+        "operationId": "OperatorService_SetOperatorDecider",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SetOperatorDeciderResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operatorId",
+            "description": "Required. The operator id.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OperatorServiceSetOperatorDeciderBody"
+            }
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      }
+    },
+    "/v1/operators/{operatorId}/name": {
+      "put": {
+        "summary": "RenameOperator changes the name of an operator. The slug stays, because the\nstations have it in their URL.",
+        "operationId": "OperatorService_RenameOperator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RenameOperatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operatorId",
+            "description": "Required. The operator id.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OperatorServiceRenameOperatorBody"
+            }
+          }
+        ],
+        "tags": [
+          "OperatorService"
+        ]
+      }
+    },
+    "/v1/operators/{operatorId}/token": {
+      "post": {
+        "summary": "ReplaceOperatorToken makes a new API token for an operator. The old token\nstops working at once.",
+        "operationId": "OperatorService_ReplaceOperatorToken",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ReplaceOperatorTokenResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operatorId",
+            "description": "Required. The operator id.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OperatorServiceReplaceOperatorTokenBody"
+            }
+          }
+        ],
+        "tags": [
+          "OperatorService"
         ]
       }
     },
@@ -5952,6 +6210,30 @@
         }
       },
       "description": "UsePriorityChargingRequest is the request of UsePriorityCharging (OCPP 2.1\nPart 2, Messages, section 1.90)."
+    },
+    "OperatorServiceRenameOperatorBody": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Required. The new name. It is 1 to 255 characters long."
+        }
+      },
+      "description": "RenameOperatorRequest gives the new name of an operator."
+    },
+    "OperatorServiceReplaceOperatorTokenBody": {
+      "type": "object",
+      "description": "ReplaceOperatorTokenRequest names the operator that gets a new API token."
+    },
+    "OperatorServiceSetOperatorDeciderBody": {
+      "type": "object",
+      "properties": {
+        "deciderAddress": {
+          "type": "string",
+          "description": "The address of the Decider service, as host:port. Empty: the engine gives\nthe fallback answers of the spec."
+        }
+      },
+      "description": "SetOperatorDeciderRequest gives the new Decider address of an operator."
     },
     "ocpp16CommandV1AuthorizationData": {
       "type": "object",
@@ -18314,6 +18596,38 @@
       },
       "description": "CostDimensionType is a class (OCPP 2.1 Part 2, Datatypes, section 2.31).\nVolume consumed of cost dimension."
     },
+    "v1CreateOperatorRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Required. The name of the operator. It is 1 to 255 characters long."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Optional. The slug of the operator, one label of a host name: 1 to 63\nlowercase letters a to z, digits and hyphens. It starts and ends with a\nletter or a digit, and does not have hyphens at both the third and the\nfourth place. Empty: the engine makes it from the name. A name without a\nletter or digit that a slug can hold needs a slug here."
+        },
+        "deciderAddress": {
+          "type": "string",
+          "description": "Optional. The address of the Decider service, as host:port."
+        }
+      },
+      "description": "CreateOperatorRequest describes the operator to add."
+    },
+    "v1CreateOperatorResponse": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "$ref": "#/definitions/v1Operator",
+          "description": "The new operator."
+        },
+        "apiToken": {
+          "type": "string",
+          "description": "The API token of the operator. The engine returns it only here, so keep\nit: the engine stores only a hash."
+        }
+      },
+      "description": "CreateOperatorResponse returns the operator and its API token."
+    },
     "v1CreateStationRequest": {
       "type": "object",
       "properties": {
@@ -18762,6 +19076,10 @@
       ],
       "default": "DAY_OF_WEEK_ENUM_TYPE_UNSPECIFIED",
       "description": "DayOfWeekEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.31).\n\n - DAY_OF_WEEK_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - DAY_OF_WEEK_ENUM_TYPE_MONDAY: Monday.\n - DAY_OF_WEEK_ENUM_TYPE_TUESDAY: Tuesday.\n - DAY_OF_WEEK_ENUM_TYPE_WEDNESDAY: Wednesday.\n - DAY_OF_WEEK_ENUM_TYPE_THURSDAY: Thursday.\n - DAY_OF_WEEK_ENUM_TYPE_FRIDAY: Friday.\n - DAY_OF_WEEK_ENUM_TYPE_SATURDAY: Saturday.\n - DAY_OF_WEEK_ENUM_TYPE_SUNDAY: Sunday."
+    },
+    "v1DeleteOperatorResponse": {
+      "type": "object",
+      "description": "DeleteOperatorResponse has no fields."
     },
     "v1DeleteStationResponse": {
       "type": "object",
@@ -19301,6 +19619,16 @@
       },
       "description": "GetDiagnosticsResponse is GetDiagnostics.conf (OCPP 1.6, section 6.26)."
     },
+    "v1GetOperatorResponse": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "$ref": "#/definitions/v1Operator",
+          "description": "The operator."
+        }
+      },
+      "description": "GetOperatorResponse returns the operator."
+    },
     "v1GetPeriodicEventStreamResponse": {
       "type": "object",
       "properties": {
@@ -19593,6 +19921,24 @@
         }
       },
       "description": "LimitMaxDischargeType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.64)."
+    },
+    "v1ListOperatorsResponse": {
+      "type": "object",
+      "properties": {
+        "operators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Operator"
+          },
+          "description": "The operators of the page, ordered by slug."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "The page_token of the next page. Empty on the last page."
+        }
+      },
+      "description": "ListOperatorsResponse is one page of operators."
     },
     "v1ListStationsResponse": {
       "type": "object",
@@ -19948,6 +20294,28 @@
       ],
       "default": "OPERATION_MODE_ENUM_TYPE_UNSPECIFIED",
       "description": "OperationModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.75). (2.1) Charging operation mode to use during this time\ninterval. When absent defaults to `ChargingOnly`.\n\n - OPERATION_MODE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - OPERATION_MODE_ENUM_TYPE_IDLE: Idle.\n - OPERATION_MODE_ENUM_TYPE_CHARGING_ONLY: ChargingOnly.\n - OPERATION_MODE_ENUM_TYPE_CENTRAL_SETPOINT: CentralSetpoint.\n - OPERATION_MODE_ENUM_TYPE_EXTERNAL_SETPOINT: ExternalSetpoint.\n - OPERATION_MODE_ENUM_TYPE_EXTERNAL_LIMITS: ExternalLimits.\n - OPERATION_MODE_ENUM_TYPE_CENTRAL_FREQUENCY: CentralFrequency.\n - OPERATION_MODE_ENUM_TYPE_LOCAL_FREQUENCY: LocalFrequency.\n - OPERATION_MODE_ENUM_TYPE_LOCAL_LOAD_BALANCING: LocalLoadBalancing."
+    },
+    "v1Operator": {
+      "type": "object",
+      "properties": {
+        "operatorId": {
+          "type": "string",
+          "description": "The operator id: a UUID that the engine makes. It never changes."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the operator, for people, for example \"Energía Sur S.L.\"."
+        },
+        "slug": {
+          "type": "string",
+          "description": "The form of the name that is valid in a host name, for example\n\"energia-sur-s-l\". It is unique and never changes."
+        },
+        "deciderAddress": {
+          "type": "string",
+          "description": "The address of the Decider service of the operator's CSMS. Empty: the\nengine gives the fallback answers of the spec."
+        }
+      },
+      "description": "Operator is a company that runs stations."
     },
     "v1OverstayRuleListType": {
       "type": "object",
@@ -20358,6 +20726,26 @@
       },
       "description": "RemoteStopTransactionResponse is RemoteStopTransaction.conf (OCPP 1.6,\nsection 6.36)."
     },
+    "v1RenameOperatorResponse": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "$ref": "#/definitions/v1Operator",
+          "description": "The operator, with the new name."
+        }
+      },
+      "description": "RenameOperatorResponse returns the operator."
+    },
+    "v1ReplaceOperatorTokenResponse": {
+      "type": "object",
+      "properties": {
+        "apiToken": {
+          "type": "string",
+          "description": "The new API token. The engine returns it only here, so keep it."
+        }
+      },
+      "description": "ReplaceOperatorTokenResponse returns the new API token."
+    },
     "v1ReportDERControlRequest": {
       "type": "object",
       "properties": {
@@ -20607,6 +20995,16 @@
         }
       },
       "description": "SetDefaultTariffResponse is the answer of the Charging Station."
+    },
+    "v1SetOperatorDeciderResponse": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "$ref": "#/definitions/v1Operator",
+          "description": "The operator, with the new address."
+        }
+      },
+      "description": "SetOperatorDeciderResponse returns the operator."
     },
     "v1SetSecurityProfileResponse": {
       "type": "object",

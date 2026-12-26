@@ -27,7 +27,8 @@ type GatewayMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The charging station identity: the last segment of the WebSocket URL
 	// path, percent-decoded (OCPP-J 1.6 section 3.1.1; OCPP 2.0.1 and 2.1
-	// part 4 section 3.1.1). It is the queue key.
+	// part 4 section 3.1.1). With operator_slug it names the station, and is the
+	// queue key.
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// The socket that this message belongs to: a UUID of version 7. The
 	// gateway gives each socket a new id when the station connects, and never
@@ -58,7 +59,13 @@ type GatewayMessage struct {
 	// Empty or invalid: the core starts a new trace. It never changes how the
 	// core handles the message. A value that a station sends in a request
 	// header never goes here.
-	Traceparent   string `protobuf:"bytes,8,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
+	Traceparent string `protobuf:"bytes,8,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
+	// The slug of the operator of the station: the subdomain of the WebSocket URL
+	// wss://{slug}.{domain}/{station_id}. A host name outside the domain belongs
+	// to the operator "default". The gateway does not check that the operator
+	// exists: the core refuses a Connect of an unknown one with 404. Empty means
+	// "default".
+	OperatorSlug  string `protobuf:"bytes,9,opt,name=operator_slug,json=operatorSlug,proto3" json:"operator_slug,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -162,6 +169,13 @@ func (x *GatewayMessage) GetTraceparent() string {
 	return ""
 }
 
+func (x *GatewayMessage) GetOperatorSlug() string {
+	if x != nil {
+		return x.OperatorSlug
+	}
+	return ""
+}
+
 type isGatewayMessage_Body interface {
 	isGatewayMessage_Body()
 }
@@ -209,7 +223,9 @@ type CoreMessage struct {
 	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	// The trace context of this message, as in GatewayMessage.traceparent. The
 	// gateway continues that trace. Empty or invalid: it starts a new one.
-	Traceparent   string `protobuf:"bytes,7,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
+	Traceparent string `protobuf:"bytes,7,opt,name=traceparent,proto3" json:"traceparent,omitempty"`
+	// The operator of the station, as in GatewayMessage.operator_slug.
+	OperatorSlug  string `protobuf:"bytes,8,opt,name=operator_slug,json=operatorSlug,proto3" json:"operator_slug,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -302,6 +318,13 @@ func (x *CoreMessage) GetGatewayId() string {
 func (x *CoreMessage) GetTraceparent() string {
 	if x != nil {
 		return x.Traceparent
+	}
+	return ""
+}
+
+func (x *CoreMessage) GetOperatorSlug() string {
+	if x != nil {
+		return x.OperatorSlug
 	}
 	return ""
 }
@@ -924,7 +947,7 @@ var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe1\x02\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x86\x03\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -935,8 +958,9 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
 	"\vsubprotocol\x18\a \x01(\tR\vsubprotocol\x12 \n" +
-	"\vtraceparent\x18\b \x01(\tR\vtraceparentB\x06\n" +
-	"\x04body\"\xc9\x02\n" +
+	"\vtraceparent\x18\b \x01(\tR\vtraceparent\x12#\n" +
+	"\roperator_slug\x18\t \x01(\tR\foperatorSlugB\x06\n" +
+	"\x04body\"\xee\x02\n" +
 	"\vCoreMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -946,7 +970,8 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05close\x12\x1d\n" +
 	"\n" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
-	"\vtraceparent\x18\a \x01(\tR\vtraceparentB\x06\n" +
+	"\vtraceparent\x18\a \x01(\tR\vtraceparent\x12#\n" +
+	"\roperator_slug\x18\b \x01(\tR\foperatorSlugB\x06\n" +
 	"\x04body\"\xb9\x01\n" +
 	"\aConnect\x12!\n" +
 	"\n" +

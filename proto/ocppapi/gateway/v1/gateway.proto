@@ -23,18 +23,19 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 //   - Close: core to gateway. Close the socket.
 //
 // The contract does not name a transport. The messages travel through a queue
-// port, keyed by station id: PostgreSQL by default, NATS JetStream or Kafka by
-// setting. A GatewayMessage carries a message from the gateway to the core. A
-// CoreMessage carries a message from the core to the gateway. Every message of
-// one station travels in order, and one core instance serves a station at a
-// time.
+// port, keyed by operator slug and station id: PostgreSQL by default, NATS
+// JetStream or Kafka by setting. A GatewayMessage carries a message from the
+// gateway to the core. A CoreMessage carries a message from the core to the
+// gateway. Every message of one station travels in order, and one core
+// instance serves a station at a time.
 //
 // Delivery is at least once. A receiver can see the same message twice, and
 // must apply it only once.
 //
-// Every GatewayMessage carries the station id, the connection id, the gateway
-// node id and the agreed subprotocol. So a core that has no record for a
-// station rebuilds the link from any message, and needs no re-announcement.
+// Every GatewayMessage carries the operator slug, the station id, the
+// connection id, the gateway node id and the agreed subprotocol. So a core
+// that has no record for a station rebuilds the link from any message, and
+// needs no re-announcement.
 // A message for a connection other than the station's current one is
 // dropped. The newest connection is the one of the latest Connect in the
 // station's queue order.
@@ -50,7 +51,8 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 message GatewayMessage {
   // The charging station identity: the last segment of the WebSocket URL
   // path, percent-decoded (OCPP-J 1.6 section 3.1.1; OCPP 2.0.1 and 2.1
-  // part 4 section 3.1.1). It is the queue key.
+  // part 4 section 3.1.1). With operator_slug it names the station, and is the
+  // queue key.
   string station_id = 1;
 
   // The socket that this message belongs to: a UUID of version 7. The
@@ -88,6 +90,13 @@ message GatewayMessage {
   // core handles the message. A value that a station sends in a request
   // header never goes here.
   string traceparent = 8;
+
+  // The slug of the operator of the station: the subdomain of the WebSocket URL
+  // wss://{slug}.{domain}/{station_id}. A host name outside the domain belongs
+  // to the operator "default". The gateway does not check that the operator
+  // exists: the core refuses a Connect of an unknown one with 404. Empty means
+  // "default".
+  string operator_slug = 9;
 }
 
 // CoreMessage is one message from the core to the gateway node that holds a
@@ -117,6 +126,9 @@ message CoreMessage {
   // The trace context of this message, as in GatewayMessage.traceparent. The
   // gateway continues that trace. Empty or invalid: it starts a new one.
   string traceparent = 7;
+
+  // The operator of the station, as in GatewayMessage.operator_slug.
+  string operator_slug = 8;
 }
 
 // Connect tells the core that a station asks to open a WebSocket. The gateway

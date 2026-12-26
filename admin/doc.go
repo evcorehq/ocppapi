@@ -11,6 +11,17 @@
 //	SetCertificateSubject  change what the station certificate must hold
 //	DeleteStation          remove a station, keep an anonymous history
 //
+// [OperatorServiceServer] manages the operators, the companies that run the
+// stations. A station id is unique for one operator:
+//
+//	CreateOperator         add an operator, and make its API token
+//	GetOperator            read one operator
+//	ListOperators          read the operators, in pages
+//	RenameOperator         change the name; the slug stays
+//	SetOperatorDecider     change the address of the Decider
+//	ReplaceOperatorToken   make a new API token
+//	DeleteOperator         remove an operator without stations
+//
 // # Passwords
 //
 // The password of a station is the AuthorizationKey of the OCPP 1.6 Security
@@ -38,11 +49,13 @@
 //
 // # REST
 //
-// [RegisterAdministrationServiceHandler] adds the REST paths to a
-// grpc-gateway mux. They start with /v1/stations. Package openapi holds the
+// [RegisterAdministrationServiceHandler] and [RegisterOperatorServiceHandler]
+// add the REST paths to a grpc-gateway mux. They start with /v1/stations and
+// /v1/operators. Package openapi holds the
 // document that describes them.
 //
 // The engine serves this API; this package holds the generated code only.
-// The Go code is generated from proto/ocppapi/admin/v1/admin.proto. Do not
-// edit the .pb.go files: change the proto and run "make proto".
+// The Go code is generated from admin.proto and operator.proto in
+// proto/ocppapi/admin/v1. Do not edit the .pb.go files: change the proto and
+// run "make proto".
 package admin

@@ -12,6 +12,12 @@ with the section names of Conventional Changelog. The project follows
 
 - Events API of OCPP 2.1: the event `CallRefused`, as in OCPP 1.6 and 2.0.1. It
   tells the CSMS that the engine answered a CALL with a CALLERROR.
+- Administration API: the new `OperatorService` manages the operators of the
+  engine. An operator has an id, a name, a slug for its host name, a Decider
+  and an API token.
+- Gateway contract: `GatewayMessage` and `CoreMessage` have the new field
+  `operator_slug`, because a station id is unique only for one operator. Empty
+  means the operator `default`.
 
 ### Build System
 

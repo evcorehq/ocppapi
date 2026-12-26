@@ -197,6 +197,157 @@
     "method": "/ocppapi.admin.v1.AdministrationService/DeleteStation"
   },
   {
+    "name": "CreateOperator",
+    "description": "CreateOperator adds an operator and makes its API token.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "deciderAddress": {
+          "type": "string",
+          "description": "Optional. The address of the Decider service, as host:port."
+        },
+        "name": {
+          "type": "string",
+          "description": "Required. The name of the operator. It is 1 to 255 characters long."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Optional. The slug of the operator, one label of a host name: 1 to 63 lowercase letters a to z, digits and hyphens. It starts and ends with a letter or a digit, and does not have hyphens at both the third and the fourth place. Empty: the engine makes it from the name. A name without a letter or digit that a slug can hold needs a slug here."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.OperatorService/CreateOperator"
+  },
+  {
+    "name": "GetOperator",
+    "description": "GetOperator returns one operator.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operatorId": {
+          "type": "string",
+          "description": "Required. The operator id."
+        }
+      },
+      "required": [
+        "operatorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.admin.v1.OperatorService/GetOperator"
+  },
+  {
+    "name": "ListOperators",
+    "description": "ListOperators returns the operators, in pages, ordered by slug.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "description": "The largest number of operators to return, up to 1000. 0 means 100."
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next_page_token of the page before. Empty means the first page."
+        }
+      },
+      "additionalProperties": false
+    },
+    "readOnly": true,
+    "method": "/ocppapi.admin.v1.OperatorService/ListOperators"
+  },
+  {
+    "name": "RenameOperator",
+    "description": "RenameOperator changes the name of an operator. The slug stays, because the stations have it in their URL.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Required. The new name. It is 1 to 255 characters long."
+        },
+        "operatorId": {
+          "type": "string",
+          "description": "Required. The operator id."
+        }
+      },
+      "required": [
+        "operatorId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.OperatorService/RenameOperator"
+  },
+  {
+    "name": "SetOperatorDecider",
+    "description": "SetOperatorDecider changes the address of the Decider of an operator. The engine uses it from the next message of a station on.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "deciderAddress": {
+          "type": "string",
+          "description": "The address of the Decider service, as host:port. Empty: the engine gives the fallback answers of the spec."
+        },
+        "operatorId": {
+          "type": "string",
+          "description": "Required. The operator id."
+        }
+      },
+      "required": [
+        "operatorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.OperatorService/SetOperatorDecider"
+  },
+  {
+    "name": "ReplaceOperatorToken",
+    "description": "ReplaceOperatorToken makes a new API token for an operator. The old token stops working at once.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operatorId": {
+          "type": "string",
+          "description": "Required. The operator id."
+        }
+      },
+      "required": [
+        "operatorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.OperatorService/ReplaceOperatorToken"
+  },
+  {
+    "name": "DeleteOperator",
+    "description": "DeleteOperator removes an operator without stations, and the anonymous history of the stations that it had. This cannot be undone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operatorId": {
+          "type": "string",
+          "description": "Required. The operator id."
+        }
+      },
+      "required": [
+        "operatorId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.admin.v1.OperatorService/DeleteOperator"
+  },
+  {
     "name": "ocpp16_CancelReservation",
     "description": "CancelReservation asks the Charge Point to cancel a reservation (OCPP 1.6, section 5.1).",
     "inputSchema": {

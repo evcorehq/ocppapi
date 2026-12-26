@@ -29,6 +29,25 @@ http:
       put: "/v1/stations/{station_id}/certificate-subject"
       body: "certificate_subject"
 
+    - selector: ocppapi.admin.v1.OperatorService.CreateOperator
+      post: "/v1/operators"
+      body: "*"
+    - selector: ocppapi.admin.v1.OperatorService.ListOperators
+      get: "/v1/operators"
+    - selector: ocppapi.admin.v1.OperatorService.GetOperator
+      get: "/v1/operators/{operator_id}"
+    - selector: ocppapi.admin.v1.OperatorService.DeleteOperator
+      delete: "/v1/operators/{operator_id}"
+    - selector: ocppapi.admin.v1.OperatorService.RenameOperator
+      put: "/v1/operators/{operator_id}/name"
+      body: "*"
+    - selector: ocppapi.admin.v1.OperatorService.SetOperatorDecider
+      put: "/v1/operators/{operator_id}/decider"
+      body: "*"
+    - selector: ocppapi.admin.v1.OperatorService.ReplaceOperatorToken
+      post: "/v1/operators/{operator_id}/token"
+      body: "*"
+
     - selector: ocppapi.ocpp16.command.v1.CommandService.CancelReservation
       post: "/v1/stations/{station_id}/ocpp16/CancelReservation"
       body: "*"
