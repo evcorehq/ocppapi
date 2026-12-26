@@ -233,18 +233,17 @@ message CertificateSignedRequest {
   // Required. The signed PEM encoded X.509 certificate. This can also contain
   // the necessary sub CA certificates. In that case, the order of the bundle
   // should follow the certificate chain, starting from the leaf certificate.
-  // The Configuration Variable
-  // configkey-max-certificate-chain-size,MaxCertificateChainSize can be used
-  // to limit the maximum size of this field. At most 10000 characters.
+  // The Configuration Variable MaxCertificateChainSize can be used to limit
+  // the maximum size of this field. At most 10000 characters.
   string certificate_chain = 2;
 
   // Optional. Indicates the type of the signed certificate that is returned.
   // When omitted the certificate is used for both the 15118 connection (if
   // implemented) and the Charging Station to CSMS connection. This field is
   // required when a typeOfCertificate was included in the
-  // signcertificaterequest,SignCertificateRequest that requested this
-  // certificate to be signed AND both the 15118 connection and the Charging
-  // Station connection are implemented.
+  // SignCertificateRequest that requested this certificate to be signed AND
+  // both the 15118 connection and the Charging Station connection are
+  // implemented.
   ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType certificate_type = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -647,7 +646,7 @@ message GetDisplayMessagesRequest {
 
   // Optional. If provided the Charging Station shall return Display Messages
   // of the given ids. This field SHALL NOT contain more ids than set in
-  // configkey-number-of-display-messages,NumberOfDisplayMessages.maxLimit.
+  // NumberOfDisplayMessages.maxLimit.
   repeated int32 id = 2;
 
   // Required. The Id of this request.
@@ -667,8 +666,7 @@ message GetDisplayMessagesRequest {
 // GetDisplayMessagesResponse is the answer of the Charging Station.
 message GetDisplayMessagesResponse {
   // Required. Indicates if the Charging Station has Display Messages that
-  // match the request criteria in the
-  // getdisplaymessagesrequest,GetDisplayMessagesRequest.
+  // match the request criteria in the GetDisplayMessagesRequest.
   ocppapi.ocpp201.types.v1.GetDisplayMessagesStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.

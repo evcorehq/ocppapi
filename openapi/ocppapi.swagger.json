@@ -7441,11 +7441,11 @@
       "properties": {
         "certificateChain": {
           "type": "string",
-          "description": "Required. The signed PEM encoded X.509 certificate. This can also contain\nthe necessary sub CA certificates. In that case, the order of the bundle\nshould follow the certificate chain, starting from the leaf certificate.\nThe Configuration Variable\nconfigkey-max-certificate-chain-size,MaxCertificateChainSize can be used\nto limit the maximum size of this field. At most 10000 characters."
+          "description": "Required. The signed PEM encoded X.509 certificate. This can also contain\nthe necessary sub CA certificates. In that case, the order of the bundle\nshould follow the certificate chain, starting from the leaf certificate.\nThe Configuration Variable MaxCertificateChainSize can be used to limit\nthe maximum size of this field. At most 10000 characters."
         },
         "certificateType": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1CertificateSigningUseEnumType",
-          "description": "Optional. Indicates the type of the signed certificate that is returned.\nWhen omitted the certificate is used for both the 15118 connection (if\nimplemented) and the Charging Station to CSMS connection. This field is\nrequired when a typeOfCertificate was included in the\nsigncertificaterequest,SignCertificateRequest that requested this\ncertificate to be signed AND both the 15118 connection and the Charging\nStation connection are implemented."
+          "description": "Optional. Indicates the type of the signed certificate that is returned.\nWhen omitted the certificate is used for both the 15118 connection (if\nimplemented) and the Charging Station to CSMS connection. This field is\nrequired when a typeOfCertificate was included in the\nSignCertificateRequest that requested this certificate to be signed AND\nboth the 15118 connection and the Charging Station connection are\nimplemented."
         },
         "customData": {
           "type": "string",
@@ -7699,7 +7699,7 @@
             "type": "integer",
             "format": "int32"
           },
-          "description": "Optional. If provided the Charging Station shall return Display Messages\nof the given ids. This field SHALL NOT contain more ids than set in\nconfigkey-number-of-display-messages,NumberOfDisplayMessages.maxLimit."
+          "description": "Optional. If provided the Charging Station shall return Display Messages\nof the given ids. This field SHALL NOT contain more ids than set in\nNumberOfDisplayMessages.maxLimit."
         },
         "requestId": {
           "type": "integer",
@@ -8335,7 +8335,7 @@
       "properties": {
         "status": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1GetDisplayMessagesStatusEnumType",
-          "description": "Required. Indicates if the Charging Station has Display Messages that\nmatch the request criteria in the\ngetdisplaymessagesrequest,GetDisplayMessagesRequest."
+          "description": "Required. Indicates if the Charging Station has Display Messages that\nmatch the request criteria in the GetDisplayMessagesRequest."
         },
         "statusInfo": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
@@ -9137,7 +9137,7 @@
         "interval": {
           "type": "integer",
           "format": "int32",
-          "description": "Required. When cmn_registrationstatusenumtype,Status is Accepted, this\ncontains the heartbeat interval in seconds. If the CSMS returns something\nother than Accepted, the value of the interval field indicates the\nminimum wait time before sending a next BootNotification request."
+          "description": "Required. When Status is Accepted, this contains the heartbeat interval\nin seconds. If the CSMS returns something other than Accepted, the value\nof the interval field indicates the minimum wait time before sending a\nnext BootNotification request."
         },
         "status": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1RegistrationStatusEnumType",
@@ -9352,7 +9352,7 @@
         "requestId": {
           "type": "integer",
           "format": "int32",
-          "description": "Required. The id of the\ngetdisplaymessagesrequest,GetDisplayMessagesRequest that requested this\nmessage."
+          "description": "Required. The id of the GetDisplayMessagesRequest that requested this\nmessage."
         },
         "tbc": {
           "type": "boolean",
@@ -9655,7 +9655,7 @@
         "chargingPriority": {
           "type": "integer",
           "format": "int32",
-          "description": "Optional. Priority from a business point of view. Default priority is 0,\nThe range is from -9 to 9. Higher values indicate a higher priority. The\nchargingPriority in transactioneventresponse,TransactionEventResponse is\ntemporarily, so it may not be set in the\ncmn_idtokeninfotype,IdTokenInfoType afterwards. Also the chargingPriority\nin transactioneventresponse,TransactionEventResponse overrules the one in\ncmn_idtokeninfotype,IdTokenInfoType."
+          "description": "Optional. Priority from a business point of view. Default priority is 0,\nThe range is from -9 to 9. Higher values indicate a higher priority. The\nchargingPriority in TransactionEventResponse is temporarily, so it may\nnot be set in the IdTokenInfoType afterwards. Also the chargingPriority\nin TransactionEventResponse overrules the one in IdTokenInfoType."
         },
         "idTokenInfo": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1IdTokenInfoType",
@@ -9886,7 +9886,7 @@
         "CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE"
       ],
       "default": "CERTIFICATE_SIGNING_USE_ENUM_TYPE_UNSPECIFIED",
-      "description": "CertificateSigningUseEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.9). Indicates the type of the signed certificate that\nis returned. When omitted the certificate is used for both the 15118\nconnection (if implemented) and the Charging Station to CSMS connection.\nThis field is required when a typeOfCertificate was included in the\nsigncertificaterequest,SignCertificateRequest that requested this\ncertificate to be signed AND both the 15118 connection and the Charging\nStation connection are implemented.\n\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE: ChargingStationCertificate.\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE: V2GCertificate."
+      "description": "CertificateSigningUseEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.9). Indicates the type of the signed certificate that\nis returned. When omitted the certificate is used for both the 15118\nconnection (if implemented) and the Charging Station to CSMS connection.\nThis field is required when a typeOfCertificate was included in the\nSignCertificateRequest that requested this certificate to be signed AND\nboth the 15118 connection and the Charging Station connection are\nimplemented.\n\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE: ChargingStationCertificate.\n - CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE: V2GCertificate."
     },
     "ocppapiOcpp201TypesV1ChangeAvailabilityStatusEnumType": {
       "type": "string",
@@ -9935,7 +9935,7 @@
             "type": "integer",
             "format": "int32"
           },
-          "description": "Optional. List of all the chargingProfileIds requested. Any\nChargingProfile that matches one of these profiles will be reported. If\nomitted, the Charging Station SHALL not filter on chargingProfileId. This\nfield SHALL NOT contain more ids than set in\nconfigkey-charging-profile-entries,ChargingProfileEntries.maxLimit."
+          "description": "Optional. List of all the chargingProfileIds requested. Any\nChargingProfile that matches one of these profiles will be reported. If\nomitted, the Charging Station SHALL not filter on chargingProfileId. This\nfield SHALL NOT contain more ids than set in\nChargingProfileEntries.maxLimit."
         },
         "chargingLimitSource": {
           "type": "array",
@@ -10520,7 +10520,7 @@
         },
         "actualValue": {
           "type": "string",
-          "description": "Required. Actual value (_attributeType_ Actual) of the variable. The\nConfiguration Variable configkey-reporting-value-size,ReportingValueSize\ncan be used to limit GetVariableResult.attributeValue,\nVariableAttribute.value and EventData.actualValue. The max size of these\nvalues will always remain equal. At most 2500 characters."
+          "description": "Required. Actual value (_attributeType_ Actual) of the variable. The\nConfiguration Variable ReportingValueSize can be used to limit\nGetVariableResult.attributeValue, VariableAttribute.value and\nEventData.actualValue. The max size of these values will always remain\nequal. At most 2500 characters."
         },
         "techCode": {
           "type": "string",
@@ -10692,7 +10692,7 @@
         "GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNKNOWN"
       ],
       "default": "GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNSPECIFIED",
-      "description": "GetDisplayMessagesStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.39). Indicates if the Charging Station has Display\nMessages that match the request criteria in the\ngetdisplaymessagesrequest,GetDisplayMessagesRequest.\n\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNKNOWN: Unknown."
+      "description": "GetDisplayMessagesStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.39). Indicates if the Charging Station has Display\nMessages that match the request criteria in the GetDisplayMessagesRequest.\n\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNKNOWN: Unknown."
     },
     "ocppapiOcpp201TypesV1GetInstalledCertificateStatusEnumType": {
       "type": "string",
@@ -10743,7 +10743,7 @@
         },
         "attributeValue": {
           "type": "string",
-          "description": "Optional. Value of requested attribute type of component-variable. This\nfield can only be empty when the given status is NOT accepted. The\nConfiguration Variable configkey-reporting-value-size,ReportingValueSize\ncan be used to limit GetVariableResult.attributeValue,\nVariableAttribute.value and EventData.actualValue. The max size of these\nvalues will always remain equal. At most 2500 characters."
+          "description": "Optional. Value of requested attribute type of component-variable. This\nfield can only be empty when the given status is NOT accepted. The\nConfiguration Variable ReportingValueSize can be used to limit\nGetVariableResult.attributeValue, VariableAttribute.value and\nEventData.actualValue. The max size of these values will always remain\nequal. At most 2500 characters."
         },
         "component": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1ComponentType",
@@ -10799,7 +10799,7 @@
         "chargingPriority": {
           "type": "integer",
           "format": "int32",
-          "description": "Optional. Priority from a business point of view. Default priority is 0,\nThe range is from -9 to 9. Higher values indicate a higher priority. The\nchargingPriority in transactioneventresponse,TransactionEventResponse\noverrules this one."
+          "description": "Optional. Priority from a business point of view. Default priority is 0,\nThe range is from -9 to 9. Higher values indicate a higher priority. The\nchargingPriority in TransactionEventResponse overrules this one."
         },
         "language1": {
           "type": "string",
@@ -11717,7 +11717,7 @@
         },
         "attributeValue": {
           "type": "string",
-          "description": "Required. Value to be assigned to attribute of variable. The\nConfiguration Variable\nconfigkey-configuration-value-size,ConfigurationValueSize can be used to\nlimit SetVariableData.attributeValue and\nVariableCharacteristics.valueList. The max size of these values will\nalways remain equal. At most 1000 characters."
+          "description": "Required. Value to be assigned to attribute of variable. The\nConfiguration Variable ConfigurationValueSize can be used to limit\nSetVariableData.attributeValue and VariableCharacteristics.valueList. The\nmax size of these values will always remain equal. At most 1000\ncharacters."
         },
         "component": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1ComponentType",
@@ -12030,7 +12030,7 @@
         },
         "value": {
           "type": "string",
-          "description": "Optional. Value of the attribute. May only be omitted when mutability is\nset to 'WriteOnly'. The Configuration Variable\nconfigkey-reporting-value-size,ReportingValueSize can be used to limit\nGetVariableResult.attributeValue, VariableAttribute.value and\nEventData.actualValue. The max size of these values will always remain\nequal. At most 2500 characters."
+          "description": "Optional. Value of the attribute. May only be omitted when mutability is\nset to 'WriteOnly'. The Configuration Variable ReportingValueSize can be\nused to limit GetVariableResult.attributeValue, VariableAttribute.value\nand EventData.actualValue. The max size of these values will always\nremain equal. At most 2500 characters."
         },
         "mutability": {
           "$ref": "#/definitions/ocppapiOcpp201TypesV1MutabilityEnumType",
@@ -12072,7 +12072,7 @@
         },
         "valuesList": {
           "type": "string",
-          "description": "Optional. Allowed values when variable is Option/Member/SequenceList. *\nOptionList: The (Actual) Variable value must be a single value from the\nreported (CSV) enumeration list. * MemberList: The (Actual) Variable\nvalue may be an (unordered) (sub-)set of the reported (CSV) valid values\nlist. * SequenceList: The (Actual) Variable value may be an ordered\n(priority, etc) (sub-)set of the reported (CSV) valid values. This is a\ncomma separated list. The Configuration Variable\nconfigkey-configuration-value-size,ConfigurationValueSize can be used to\nlimit SetVariableData.attributeValue and\nVariableCharacteristics.valueList. The max size of these values will\nalways remain equal. At most 1000 characters."
+          "description": "Optional. Allowed values when variable is Option/Member/SequenceList. *\nOptionList: The (Actual) Variable value must be a single value from the\nreported (CSV) enumeration list. * MemberList: The (Actual) Variable\nvalue may be an (unordered) (sub-)set of the reported (CSV) valid values\nlist. * SequenceList: The (Actual) Variable value may be an ordered\n(priority, etc) (sub-)set of the reported (CSV) valid values. This is a\ncomma separated list. The Configuration Variable ConfigurationValueSize\ncan be used to limit SetVariableData.attributeValue and\nVariableCharacteristics.valueList. The max size of these values will\nalways remain equal. At most 1000 characters."
         },
         "supportsMonitoring": {
           "type": "boolean",

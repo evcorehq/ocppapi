@@ -242,10 +242,10 @@ type BootNotificationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This contains the CSMS’s current time.
 	CurrentTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=current_time,json=currentTime,proto3" json:"current_time,omitempty"`
-	// Required. When cmn_registrationstatusenumtype,Status is Accepted, this
-	// contains the heartbeat interval in seconds. If the CSMS returns something
-	// other than Accepted, the value of the interval field indicates the
-	// minimum wait time before sending a next BootNotification request.
+	// Required. When Status is Accepted, this contains the heartbeat interval
+	// in seconds. If the CSMS returns something other than Accepted, the value
+	// of the interval field indicates the minimum wait time before sending a
+	// next BootNotification request.
 	Interval int32 `protobuf:"varint,2,opt,name=interval,proto3" json:"interval,omitempty"`
 	// Required. This contains whether the Charging Station has been registered
 	// within the CSMS.
@@ -1308,8 +1308,7 @@ type NotifyDisplayMessagesRequest struct {
 	// Optional. Contains message details, for a message to be displayed on a
 	// Charging Station.
 	MessageInfo []*types.MessageInfoType `protobuf:"bytes,1,rep,name=message_info,json=messageInfo,proto3" json:"message_info,omitempty"`
-	// Required. The id of the
-	// getdisplaymessagesrequest,GetDisplayMessagesRequest that requested this
+	// Required. The id of the GetDisplayMessagesRequest that requested this
 	// message.
 	RequestId int32 `protobuf:"varint,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	// Optional. "to be continued" indicator. Indicates whether another part of
@@ -2233,16 +2232,16 @@ type SignCertificateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station SHALL send the public key in form of a
 	// Certificate Signing Request (CSR) as described in RFC 2986 [22] and then
-	// PEM encoded, using the signcertificaterequest,SignCertificateRequest
-	// message. At most 5500 characters.
+	// PEM encoded, using the SignCertificateRequest message. At most 5500
+	// characters.
 	Csr string `protobuf:"bytes,1,opt,name=csr,proto3" json:"csr,omitempty"`
 	// Optional. Indicates the type of the signed certificate that is returned.
 	// When omitted the certificate is used for both the 15118 connection (if
 	// implemented) and the Charging Station to CSMS connection. This field is
 	// required when a typeOfCertificate was included in the
-	// signcertificaterequest,SignCertificateRequest that requested this
-	// certificate to be signed AND both the 15118 connection and the Charging
-	// Station connection are implemented.
+	// SignCertificateRequest that requested this certificate to be signed AND
+	// both the 15118 connection and the Charging Station connection are
+	// implemented.
 	CertificateType types.CertificateSigningUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType" json:"certificate_type,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2679,11 +2678,9 @@ type TransactionEventResponse struct {
 	TotalCost *string `protobuf:"bytes,1,opt,name=total_cost,json=totalCost,proto3,oneof" json:"total_cost,omitempty"`
 	// Optional. Priority from a business point of view. Default priority is 0,
 	// The range is from -9 to 9. Higher values indicate a higher priority. The
-	// chargingPriority in transactioneventresponse,TransactionEventResponse is
-	// temporarily, so it may not be set in the
-	// cmn_idtokeninfotype,IdTokenInfoType afterwards. Also the chargingPriority
-	// in transactioneventresponse,TransactionEventResponse overrules the one in
-	// cmn_idtokeninfotype,IdTokenInfoType.
+	// chargingPriority in TransactionEventResponse is temporarily, so it may
+	// not be set in the IdTokenInfoType afterwards. Also the chargingPriority
+	// in TransactionEventResponse overrules the one in IdTokenInfoType.
 	ChargingPriority *int32 `protobuf:"varint,2,opt,name=charging_priority,json=chargingPriority,proto3,oneof" json:"charging_priority,omitempty"`
 	// Optional. Contains status information about an identifier. It is advised
 	// to not stop charging for a token that expires during charging, as
