@@ -13769,6 +13769,32 @@
       },
       "description": "BootNotification is a BootNotificationRequest and its answer."
     },
+    "ocppapiOcpp21EventsV1CallRefused": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "The Action of the CALL, as the Charging Station sent it. It can be one that\nthe spec does not have."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "The MessageId of the CALL (Part 4, section 4.1.4)."
+        },
+        "errorCode": {
+          "type": "string",
+          "description": "The errorCode of the CALLERROR (Part 4, Table 9), for example\n\"FormatViolation\"."
+        },
+        "errorDescription": {
+          "type": "string",
+          "description": "The errorDescription of the CALLERROR. For a payload that breaks a rule, it\nnames the field and the rule."
+        },
+        "payload": {
+          "type": "string",
+          "description": "The payload of the CALL, as the JSON text that the Charging Station sent."
+        }
+      },
+      "description": "CallRefused tells that the engine answered a CALL of the Charging Station with\na CALLERROR (Part 4, section 4.2.3), because the payload breaks a rule of\nthe spec, or because the engine does not handle the Action. The engine\napplied nothing of the CALL.\n\nThe Charging Station can discard a refused message after its last retry. So the\npayload is here as it came, for the CSMS to find what the message reported.\nIt breaks the spec: check each value before you use it."
+    },
     "ocppapiOcpp21EventsV1Connected": {
       "type": "object",
       "properties": {
@@ -13887,6 +13913,10 @@
         "statusNotification": {
           "$ref": "#/definitions/ocppapiOcpp21MessagesV1StatusNotificationRequest",
           "description": "The Charging Station sent a StatusNotificationRequest."
+        },
+        "callRefused": {
+          "$ref": "#/definitions/ocppapiOcpp21EventsV1CallRefused",
+          "description": "The engine refused a CALL of the Charging Station."
         },
         "batterySwap": {
           "$ref": "#/definitions/v1BatterySwapRequest",
