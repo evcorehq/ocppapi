@@ -330,7 +330,7 @@ func TestEvent_bodies(t *testing.T) {
 		)
 	}
 
-	want := []string{"Connected", "Disconnected"}
+	want := []string{"Connected", "Disconnected", "CallRefused"}
 
 	list := messages.File_ocppapi_ocpp21_messages_v1_messages_proto.Messages()
 	for index := range list.Len() {
