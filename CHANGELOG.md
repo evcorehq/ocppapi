@@ -8,25 +8,15 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
-### ⚠ BREAKING CHANGES
-
-- `ocpp201/command.CommandServiceClient` has four new methods, one for each new
-  RPC. Code that implements this interface must add them. A server that embeds
-  `UnimplementedCommandServiceServer` does not change.
-
-### Features
-
-- APIs of OCPP 2.0.1: the messages for smart charging. The Command API has the
-  new RPCs ClearChargingProfile, GetChargingProfiles, GetCompositeSchedule and
-  SetChargingProfile. The Events API has the new events ClearedChargingLimit,
-  NotifyChargingLimit and ReportChargingProfiles.
-
 ## [v0.1.0] - 2026-12-26
 
 The first release. The API can change in any version before v1.0.0.
 
 ### ⚠ BREAKING CHANGES
 
+- `ocpp201/command.CommandServiceClient` has four new methods, one for each new
+  RPC. Code that implements this interface must add them. A server that embeds
+  `UnimplementedCommandServiceServer` does not change.
 - `ocpp21/command.CommandServiceClient` has eighteen new methods and
   `ocpp21/decider.DeciderServiceClient` has eight. Code that implements these
   interfaces must add them. A server that embeds the `Unimplemented` type does
@@ -47,6 +37,10 @@ The first release. The API can change in any version before v1.0.0.
 
 ### Features
 
+- APIs of OCPP 2.0.1: the messages for smart charging. The Command API has the
+  new RPCs ClearChargingProfile, GetChargingProfiles, GetCompositeSchedule and
+  SetChargingProfile. The Events API has the new events ClearedChargingLimit,
+  NotifyChargingLimit and ReportChargingProfiles.
 - APIs of OCPP 2.1: the messages for tariffs and payments, periodic event
   streams, battery swap, smart charging, ISO 15118, bidirectional power transfer
   and DER control. The Command API has 18 new RPCs, the Decider API has 8, and the
@@ -140,6 +134,7 @@ The first release. The API can change in any version before v1.0.0.
 
 ### Build System
 
+- A release tag needs no signature for now.
 - Add bats tests of the release scripts (`scripts/*.bats`, from the shared
   template), the `make test-scripts` target and the CI job "Script tests",
   which the required checks now include.
