@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-26
+
 ### Features
 
 - Events API of OCPP 2.1: the event `CallRefused`, as in OCPP 1.6 and 2.0.1. It
