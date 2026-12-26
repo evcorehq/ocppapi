@@ -159,8 +159,9 @@ with `ocpp16types` and `ocpp16messages`; the protos describe shape only.
 ## The OCPP 2.0.1 APIs
 
 The APIs of OCPP 2.0.1 follow the same rules. They cover the messages of the
-certification profiles Core and Advanced Security. A test compares every
-message, field and enumeration with the JSON schemas of the spec (Part 3).
+certification profiles Core, Advanced Security and Smart Charging, and the
+messages about external charging limits (use cases K12 to K14). A test compares
+every message, field and enumeration with the JSON schemas of the spec (Part 3).
 
 | Service | Who serves it | Operations |
 | --- | --- | --- |

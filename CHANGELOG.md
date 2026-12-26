@@ -8,6 +8,19 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `ocpp201/command.CommandServiceClient` has four new methods, one for each new
+  RPC. Code that implements this interface must add them. A server that embeds
+  `UnimplementedCommandServiceServer` does not change.
+
+### Features
+
+- APIs of OCPP 2.0.1: the messages for smart charging. The Command API has the
+  new RPCs ClearChargingProfile, GetChargingProfiles, GetCompositeSchedule and
+  SetChargingProfile. The Events API has the new events ClearedChargingLimit,
+  NotifyChargingLimit and ReportChargingProfiles.
+
 ## [v0.1.0] - 2026-12-26
 
 The first release. The API can change in any version before v1.0.0.

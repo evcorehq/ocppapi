@@ -165,6 +165,46 @@ message CertificateHashDataType {
   optional string custom_data = 5 [(encoding) = ENCODING_JSON];
 }
 
+// ChargingLimitType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.7).
+message ChargingLimitType {
+  // Required. Represents the source of the charging limit.
+  ChargingLimitSourceEnumType charging_limit_source = 1;
+
+  // Optional. Indicates whether the charging limit is critical for the grid.
+  optional bool is_grid_critical = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(encoding) = ENCODING_JSON];
+}
+
+// ChargingProfileCriterionType is a class (OCPP 2.0.1 Part 2, Datatypes,
+// section 2.9). A ChargingProfile consists of ChargingSchedule, describing
+// the amount of power or current that can be delivered per time interval.
+message ChargingProfileCriterionType {
+  // Optional. Defines the purpose of the schedule transferred by this
+  // profile.
+  ChargingProfilePurposeEnumType charging_profile_purpose = 1;
+
+  // Optional. Value determining level in hierarchy stack of profiles. Higher
+  // values have precedence over lower values. Lowest level is 0.
+  optional int32 stack_level = 2;
+
+  // Optional. List of all the chargingProfileIds requested. Any
+  // ChargingProfile that matches one of these profiles will be reported. If
+  // omitted, the Charging Station SHALL not filter on chargingProfileId. This
+  // field SHALL NOT contain more ids than set in
+  // configkey-charging-profile-entries,ChargingProfileEntries.maxLimit.
+  repeated int32 charging_profile_id = 3;
+
+  // Optional. For which charging limit sources, charging profiles SHALL be
+  // reported. If omitted, the Charging Station SHALL not filter on
+  // chargingLimitSource. At most 4 items.
+  repeated ChargingLimitSourceEnumType charging_limit_source = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(encoding) = ENCODING_JSON];
+}
+
 // ChargingProfileType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.10). A ChargingProfile consists of ChargingSchedule, describing the
 // amount of power or current that can be delivered per time interval.
@@ -304,6 +344,29 @@ message ChargingStationType {
   optional string custom_data = 6 [(encoding) = ENCODING_JSON];
 }
 
+// ClearChargingProfileType is a class (OCPP 2.0.1 Part 2, Datatypes, section
+// 2.14). A ChargingProfile consists of a ChargingSchedule, describing the
+// amount of power or current that can be delivered per time interval.
+message ClearChargingProfileType {
+  // Optional. Specifies the id of the EVSE for which to clear charging
+  // profiles. An evseId of zero (0) specifies the charging profile for the
+  // overall Charging Station. Absence of this parameter means the clearing
+  // applies to all charging profiles that match the other criteria in the
+  // request.
+  optional int32 evse_id = 1;
+
+  // Optional. Defines the purpose of the schedule transferred by this
+  // profile.
+  ChargingProfilePurposeEnumType charging_profile_purpose = 2;
+
+  // Optional. Specifies the stackLevel for which charging profiles will be
+  // cleared, if they meet the other criteria in the request.
+  optional int32 stack_level = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(encoding) = ENCODING_JSON];
+}
+
 // ClearMonitoringResultType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.15).
 message ClearMonitoringResultType {
@@ -353,6 +416,32 @@ message ComponentVariableType {
 
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(encoding) = ENCODING_JSON];
+}
+
+// CompositeScheduleType is a class (OCPP 2.0.1 Part 2, Datatypes, section
+// 2.18).
+message CompositeScheduleType {
+  // Required. Charging schedule period structure defines a time period in a
+  // charging schedule.
+  repeated ChargingSchedulePeriodType charging_schedule_period = 1;
+
+  // Required. The ID of the EVSE for which the schedule is requested. When
+  // evseid=0, the Charging Station calculated the expected consumption for
+  // the grid connection.
+  int32 evse_id = 2;
+
+  // Required. Duration of the schedule in seconds.
+  int32 duration = 3;
+
+  // Required. Date and time at which the schedule becomes active. All time
+  // measurements within the schedule are relative to this timestamp.
+  google.protobuf.Timestamp schedule_start = 4;
+
+  // Required. The unit of measure Limit is expressed in.
+  ChargingRateUnitEnumType charging_rate_unit = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(encoding) = ENCODING_JSON];
 }
 
 // ConsumptionCostType is a class (OCPP 2.0.1 Part 2, Datatypes, section
@@ -1464,6 +1553,21 @@ enum ChangeAvailabilityStatusEnumType {
   CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_SCHEDULED = 3 [(spec_value) = "Scheduled"];
 }
 
+// ChargingLimitSourceEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.11). Represents the source of the charging limit.
+enum ChargingLimitSourceEnumType {
+  // Not a spec value.
+  CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED = 0;
+  // EMS.
+  CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS = 1 [(spec_value) = "EMS"];
+  // Other.
+  CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER = 2 [(spec_value) = "Other"];
+  // SO.
+  CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO = 3 [(spec_value) = "SO"];
+  // CSO.
+  CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO = 4 [(spec_value) = "CSO"];
+}
+
 // ChargingProfileKindEnumType is an enumeration (OCPP 2.0.1 Part 2,
 // Datatypes, section 3.12). Indicates the kind of schedule.
 enum ChargingProfileKindEnumType {
@@ -1491,6 +1595,20 @@ enum ChargingProfilePurposeEnumType {
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE = 3 [(spec_value) = "TxDefaultProfile"];
   // TxProfile.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE = 4 [(spec_value) = "TxProfile"];
+}
+
+// ChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.14). Returns whether the Charging Station has been
+// able to process the message successfully. This does not guarantee the
+// schedule will be followed to the letter. There might be other constraints
+// the Charging Station may need to take into account.
+enum ChargingProfileStatusEnumType {
+  // Not a spec value.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // Rejected.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
 }
 
 // ChargingRateUnitEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
@@ -1531,6 +1649,18 @@ enum ClearCacheStatusEnumType {
   CLEAR_CACHE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
   // Rejected.
   CLEAR_CACHE_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
+}
+
+// ClearChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.18). Indicates if the Charging Station was able to
+// execute the request.
+enum ClearChargingProfileStatusEnumType {
+  // Not a spec value.
+  CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // Unknown.
+  CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN = 2 [(spec_value) = "Unknown"];
 }
 
 // ClearMessageStatusEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
@@ -1847,6 +1977,19 @@ enum GetCertificateIdUseEnumType {
   GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN = 4 [(spec_value) = "V2GCertificateChain"];
   // ManufacturerRootCertificate.
   GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE = 5 [(spec_value) = "ManufacturerRootCertificate"];
+}
+
+// GetChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.38). This indicates whether the Charging Station is
+// able to process this request and will send reportchargingprofilesrequest,
+// ReportChargingProfilesRequest messages.
+enum GetChargingProfileStatusEnumType {
+  // Not a spec value.
+  GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // NoProfiles.
+  GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES = 2 [(spec_value) = "NoProfiles"];
 }
 
 // GetDisplayMessagesStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,

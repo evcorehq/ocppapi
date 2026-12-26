@@ -1586,6 +1586,62 @@
     "method": "/ocppapi.ocpp201.command.v1.CommandService/ClearCache"
   },
   {
+    "name": "ocpp201_ClearChargingProfile",
+    "description": "ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station (Messages, section 1.7).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfileCriteria": {
+          "type": "object",
+          "description": "Optional. A ChargingProfile consists of a ChargingSchedule, describing the amount of power or current that can be delivered per time interval.",
+          "properties": {
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Optional. Defines the purpose of the schedule transferred by this profile.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE"
+              ]
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "evseId": {
+              "type": "integer",
+              "description": "Optional. Specifies the id of the EVSE for which to clear charging profiles. An evseId of zero (0) specifies the charging profile for the overall Charging Station. Absence of this parameter means the clearing applies to all charging profiles that match the other criteria in the request."
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Optional. Specifies the stackLevel for which charging profiles will be cleared, if they meet the other criteria in the request."
+            }
+          },
+          "additionalProperties": false
+        },
+        "chargingProfileId": {
+          "type": "integer",
+          "description": "Optional. The Id of the charging profile to clear."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp201.command.v1.CommandService/ClearChargingProfile"
+  },
+  {
     "name": "ocpp201_ClearDisplayMessage",
     "description": "ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station (Messages, section 1.8).",
     "inputSchema": {
@@ -1951,6 +2007,125 @@
     },
     "readOnly": false,
     "method": "/ocppapi.ocpp201.command.v1.CommandService/GetBaseReport"
+  },
+  {
+    "name": "ocpp201_GetChargingProfiles",
+    "description": "GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station (Messages, section 1.19).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfile": {
+          "type": "object",
+          "description": "Required. A ChargingProfile consists of ChargingSchedule, describing the amount of power or current that can be delivered per time interval.",
+          "properties": {
+            "chargingLimitSource": {
+              "type": "array",
+              "description": "Optional. For which charging limit sources, charging profiles SHALL be reported. If omitted, the Charging Station SHALL not filter on chargingLimitSource. At most 4 items.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS",
+                  "CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER",
+                  "CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO",
+                  "CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO"
+                ]
+              }
+            },
+            "chargingProfileId": {
+              "type": "array",
+              "description": "Optional. List of all the chargingProfileIds requested. Any ChargingProfile that matches one of these profiles will be reported. If omitted, the Charging Station SHALL not filter on chargingProfileId. This field SHALL NOT contain more ids than set in configkey-charging-profile-entries,ChargingProfileEntries.maxLimit.",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Optional. Defines the purpose of the schedule transferred by this profile.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE"
+              ]
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Optional. Value determining level in hierarchy stack of profiles. Higher values have precedence over lower values. Lowest level is 0."
+            }
+          },
+          "additionalProperties": false
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Optional. For which EVSE installed charging profiles SHALL be reported. If 0, only charging profiles installed on the Charging Station itself (the grid connection) SHALL be reported. If omitted, all installed charging profiles SHALL be reported."
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. Reference identification that is to be used by the Charging Station in the reportchargingprofilesrequest, ReportChargingProfilesRequest when provided."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "requestId",
+        "chargingProfile"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp201.command.v1.CommandService/GetChargingProfiles"
+  },
+  {
+    "name": "ocpp201_GetCompositeSchedule",
+    "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station (Messages, section 1.20).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingRateUnit": {
+          "type": "string",
+          "description": "Optional. The unit of measure Limit is expressed in.",
+          "enum": [
+            "CHARGING_RATE_UNIT_ENUM_TYPE_W",
+            "CHARGING_RATE_UNIT_ENUM_TYPE_A"
+          ]
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "duration": {
+          "type": "integer",
+          "description": "Required. Length of the requested schedule in seconds."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Required. The ID of the EVSE for which the schedule is requested. When evseid=0, the Charging Station will calculate the expected consumption for the grid connection."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "duration",
+        "evseId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp201.command.v1.CommandService/GetCompositeSchedule"
   },
   {
     "name": "ocpp201_GetDisplayMessages",
@@ -3501,6 +3676,307 @@
     },
     "readOnly": false,
     "method": "/ocppapi.ocpp201.command.v1.CommandService/SendLocalList"
+  },
+  {
+    "name": "ocpp201_SetChargingProfile",
+    "description": "SetChargingProfile sends SetChargingProfileRequest to the Charging Station (Messages, section 1.51).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chargingProfile": {
+          "type": "object",
+          "description": "Required. A ChargingProfile consists of ChargingSchedule, describing the amount of power or current that can be delivered per time interval.",
+          "properties": {
+            "chargingProfileKind": {
+              "type": "string",
+              "description": "Required. Indicates the kind of schedule.",
+              "enum": [
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_ABSOLUTE",
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_RECURRING",
+                "CHARGING_PROFILE_KIND_ENUM_TYPE_RELATIVE"
+              ]
+            },
+            "chargingProfilePurpose": {
+              "type": "string",
+              "description": "Required. Defines the purpose of the schedule transferred by this profile.",
+              "enum": [
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE",
+                "CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE"
+              ]
+            },
+            "chargingSchedule": {
+              "type": "array",
+              "description": "Required. Charging schedule structure defines a list of charging periods, as used in: GetCompositeSchedule.conf and ChargingProfile. At most 3 items.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "chargingRateUnit": {
+                    "type": "string",
+                    "description": "Required. The unit of measure Limit is expressed in.",
+                    "enum": [
+                      "CHARGING_RATE_UNIT_ENUM_TYPE_W",
+                      "CHARGING_RATE_UNIT_ENUM_TYPE_A"
+                    ]
+                  },
+                  "chargingSchedulePeriod": {
+                    "type": "array",
+                    "description": "Required. Charging schedule period structure defines a time period in a charging schedule. At most 1024 items.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "customData": {
+                          "type": "string",
+                          "description": "Optional. A CustomDataType, as JSON text."
+                        },
+                        "limit": {
+                          "type": "string",
+                          "description": "Required. Charging rate limit during the schedule period, in the applicable chargingRateUnit, for example in Amperes (A) or Watts (W). Accepts at most one digit fraction (e.g. 8.1). The decimal text, for example \"16.5\"."
+                        },
+                        "numberPhases": {
+                          "type": "integer",
+                          "description": "Optional. The number of phases that can be used for charging. If a number of phases is needed, numberPhases=3 will be assumed unless another number is given."
+                        },
+                        "phaseToUse": {
+                          "type": "integer",
+                          "description": "Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable of switching the phase connected to the EV, i.e. ACPhaseSwitchingSupported is defined and true. It’s not allowed unless both conditions above are true. If both conditions are true, and phaseToUse is omitted, the Charging Station / EVSE will make the selection on its own."
+                        },
+                        "startPeriod": {
+                          "type": "integer",
+                          "description": "Required. Start of the period, in seconds from the start of schedule. The value of StartPeriod also defines the stop time of the previous period."
+                        }
+                      },
+                      "required": [
+                        "startPeriod",
+                        "limit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "customData": {
+                    "type": "string",
+                    "description": "Optional. A CustomDataType, as JSON text."
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "description": "Optional. Duration of the charging schedule in seconds. If the duration is left empty, the last period will continue indefinitely or until end of the transaction if chargingProfilePurpose = TxProfile."
+                  },
+                  "id": {
+                    "type": "integer",
+                    "description": "Required. Identifies the ChargingSchedule."
+                  },
+                  "minChargingRate": {
+                    "type": "string",
+                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates. Accepts at most one digit fraction (e.g. 8.1) The decimal text, for example \"16.5\"."
+                  },
+                  "salesTariff": {
+                    "type": "object",
+                    "description": "Optional. NOTE: This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.",
+                    "properties": {
+                      "customData": {
+                        "type": "string",
+                        "description": "Optional. A CustomDataType, as JSON text."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Required. SalesTariff identifier used to identify one sales tariff. An SAID remains a unique identifier for one schedule throughout a charging session."
+                      },
+                      "numEPriceLevels": {
+                        "type": "integer",
+                        "description": "Optional. Defines the overall number of distinct price levels used across all provided SalesTariff elements."
+                      },
+                      "salesTariffDescription": {
+                        "type": "string",
+                        "description": "Optional. A human readable title/short description of the sales tariff e.g. for HMI display purposes. At most 32 characters."
+                      },
+                      "salesTariffEntry": {
+                        "type": "array",
+                        "description": "Required. At most 1024 items.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "consumptionCost": {
+                              "type": "array",
+                              "description": "Optional. At most 3 items.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "cost": {
+                                    "type": "array",
+                                    "description": "Required. At most 3 items.",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "amount": {
+                                          "type": "integer",
+                                          "description": "Required. The estimated or actual cost per kWh."
+                                        },
+                                        "amountMultiplier": {
+                                          "type": "integer",
+                                          "description": "Optional. Values: -3..3, The amountMultiplier defines the exponent to base 10 (dec). The final value is determined by: amount * 10 ^ amountMultiplier."
+                                        },
+                                        "costKind": {
+                                          "type": "string",
+                                          "description": "Required. The kind of cost referred to in the message element amount.",
+                                          "enum": [
+                                            "COST_KIND_ENUM_TYPE_CARBON_DIOXIDE_EMISSION",
+                                            "COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE",
+                                            "COST_KIND_ENUM_TYPE_RENEWABLE_GENERATION_PERCENTAGE"
+                                          ]
+                                        },
+                                        "customData": {
+                                          "type": "string",
+                                          "description": "Optional. A CustomDataType, as JSON text."
+                                        }
+                                      },
+                                      "required": [
+                                        "costKind",
+                                        "amount"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "customData": {
+                                    "type": "string",
+                                    "description": "Optional. A CustomDataType, as JSON text."
+                                  },
+                                  "startValue": {
+                                    "type": "string",
+                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval. The decimal text, for example \"16.5\"."
+                                  }
+                                },
+                                "required": [
+                                  "startValue",
+                                  "cost"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "customData": {
+                              "type": "string",
+                              "description": "Optional. A CustomDataType, as JSON text."
+                            },
+                            "ePriceLevel": {
+                              "type": "integer",
+                              "description": "Optional. Defines the price level of this SalesTariffEntry (referring to NumEPriceLevels). Small values for the EPriceLevel represent a cheaper TariffEntry. Large values for the EPriceLevel represent a more expensive TariffEntry."
+                            },
+                            "relativeTimeInterval": {
+                              "type": "object",
+                              "description": "Required.",
+                              "properties": {
+                                "customData": {
+                                  "type": "string",
+                                  "description": "Optional. A CustomDataType, as JSON text."
+                                },
+                                "duration": {
+                                  "type": "integer",
+                                  "description": "Optional. Duration of the interval, in seconds."
+                                },
+                                "start": {
+                                  "type": "integer",
+                                  "description": "Required. Start of the interval, in seconds from NOW."
+                                }
+                              },
+                              "required": [
+                                "start"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "relativeTimeInterval"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "salesTariffEntry"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "startSchedule": {
+                    "type": "string",
+                    "description": "Optional. Starting point of an absolute schedule. If absent the schedule will be relative to start of charging.",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "chargingRateUnit",
+                  "chargingSchedulePeriod"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "customData": {
+              "type": "string",
+              "description": "Optional. A CustomDataType, as JSON text."
+            },
+            "id": {
+              "type": "integer",
+              "description": "Required. Id of ChargingProfile."
+            },
+            "recurrencyKind": {
+              "type": "string",
+              "description": "Optional. Indicates the start point of a recurrence.",
+              "enum": [
+                "RECURRENCY_KIND_ENUM_TYPE_DAILY",
+                "RECURRENCY_KIND_ENUM_TYPE_WEEKLY"
+              ]
+            },
+            "stackLevel": {
+              "type": "integer",
+              "description": "Required. Value determining level in hierarchy stack of profiles. Higher values have precedence over lower values. Lowest level is 0."
+            },
+            "transactionId": {
+              "type": "string",
+              "description": "Optional. SHALL only be included if ChargingProfilePurpose is set to TxProfile. The transactionId is used to match the profile to a specific transaction. At most 36 characters."
+            },
+            "validFrom": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile starts to be valid. If absent, the profile is valid as soon as it is received by the Charging Station.",
+              "format": "date-time"
+            },
+            "validTo": {
+              "type": "string",
+              "description": "Optional. Point in time at which the profile stops to be valid. If absent, the profile is valid until it is replaced by another profile.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "stackLevel",
+            "chargingProfilePurpose",
+            "chargingProfileKind",
+            "chargingSchedule"
+          ],
+          "additionalProperties": false
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each individual evse. For ChargingStationMaxProfile and ChargingStationExternalConstraints an evseId=0 contains an overal limit for the whole Charging Station."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "evseId",
+        "chargingProfile"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.ocpp201.command.v1.CommandService/SetChargingProfile"
   },
   {
     "name": "ocpp201_SetDisplayMessage",

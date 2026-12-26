@@ -88,6 +88,26 @@ message BootNotificationResponse {
   optional string custom_data = 5 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }
 
+// ClearedChargingLimitRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.9).
+message ClearedChargingLimitRequest {
+  // Required. Represents the source of the charging limit.
+  ocppapi.ocpp201.types.v1.ChargingLimitSourceEnumType charging_limit_source = 1;
+
+  // Optional. EVSE Identifier.
+  optional int32 evse_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearedChargingLimitResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.9).
+message ClearedChargingLimitResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
 // DataTransferRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
 // Messages, section 1.13).
 message DataTransferRequest {
@@ -206,6 +226,31 @@ message MeterValuesRequest {
 // MeterValuesResponse is the answer of the CSMS (OCPP 2.0.1 Part 2, Messages,
 // section 1.32).
 message MeterValuesResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyChargingLimitRequest is sent by the Charging Station (OCPP 2.0.1 Part
+// 2, Messages, section 1.33).
+message NotifyChargingLimitRequest {
+  // Optional. Charging schedule structure defines a list of charging periods,
+  // as used in: GetCompositeSchedule.conf and ChargingProfile.
+  repeated ocppapi.ocpp201.types.v1.ChargingScheduleType charging_schedule = 1;
+
+  // Optional. The charging schedule contained in this notification applies to
+  // an EVSE. evseId must be 0.
+  optional int32 evse_id = 2;
+
+  // Required.
+  ocppapi.ocpp201.types.v1.ChargingLimitType charging_limit = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyChargingLimitResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.33).
+message NotifyChargingLimitResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }
@@ -362,6 +407,42 @@ message NotifyReportRequest {
 // NotifyReportResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
 // Messages, section 1.40).
 message NotifyReportResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ReportChargingProfilesRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.43).
+message ReportChargingProfilesRequest {
+  // Required. Id used to match the getchargingprofilesrequest,
+  // GetChargingProfilesRequest message with the resulting
+  // ReportChargingProfilesRequest messages. When the CSMS provided a
+  // requestId in the getchargingprofilesrequest, GetChargingProfilesRequest,
+  // this field SHALL contain the same value.
+  int32 request_id = 1;
+
+  // Required. Represents the source of the charging limit.
+  ocppapi.ocpp201.types.v1.ChargingLimitSourceEnumType charging_limit_source = 2;
+
+  // Required. A ChargingProfile consists of ChargingSchedule, describing the
+  // amount of power or current that can be delivered per time interval.
+  repeated ocppapi.ocpp201.types.v1.ChargingProfileType charging_profile = 3;
+
+  // Optional. To Be Continued. Default value when omitted: false. false
+  // indicates that there are no further messages as part of this report.
+  optional bool tbc = 4;
+
+  // Required. The evse to which the charging profile applies. If evseId = 0,
+  // the message contains an overall limit for the Charging Station.
+  int32 evse_id = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ReportChargingProfilesResponse is the answer of the CSMS (OCPP 2.0.1 Part
+// 2, Messages, section 1.43).
+message ReportChargingProfilesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }

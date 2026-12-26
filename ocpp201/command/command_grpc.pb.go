@@ -23,6 +23,7 @@ const (
 	CommandService_CertificateSigned_FullMethodName          = "/ocppapi.ocpp201.command.v1.CommandService/CertificateSigned"
 	CommandService_ChangeAvailability_FullMethodName         = "/ocppapi.ocpp201.command.v1.CommandService/ChangeAvailability"
 	CommandService_ClearCache_FullMethodName                 = "/ocppapi.ocpp201.command.v1.CommandService/ClearCache"
+	CommandService_ClearChargingProfile_FullMethodName       = "/ocppapi.ocpp201.command.v1.CommandService/ClearChargingProfile"
 	CommandService_ClearDisplayMessage_FullMethodName        = "/ocppapi.ocpp201.command.v1.CommandService/ClearDisplayMessage"
 	CommandService_ClearVariableMonitoring_FullMethodName    = "/ocppapi.ocpp201.command.v1.CommandService/ClearVariableMonitoring"
 	CommandService_CostUpdated_FullMethodName                = "/ocppapi.ocpp201.command.v1.CommandService/CostUpdated"
@@ -30,6 +31,8 @@ const (
 	CommandService_DataTransfer_FullMethodName               = "/ocppapi.ocpp201.command.v1.CommandService/DataTransfer"
 	CommandService_DeleteCertificate_FullMethodName          = "/ocppapi.ocpp201.command.v1.CommandService/DeleteCertificate"
 	CommandService_GetBaseReport_FullMethodName              = "/ocppapi.ocpp201.command.v1.CommandService/GetBaseReport"
+	CommandService_GetChargingProfiles_FullMethodName        = "/ocppapi.ocpp201.command.v1.CommandService/GetChargingProfiles"
+	CommandService_GetCompositeSchedule_FullMethodName       = "/ocppapi.ocpp201.command.v1.CommandService/GetCompositeSchedule"
 	CommandService_GetDisplayMessages_FullMethodName         = "/ocppapi.ocpp201.command.v1.CommandService/GetDisplayMessages"
 	CommandService_GetInstalledCertificateIds_FullMethodName = "/ocppapi.ocpp201.command.v1.CommandService/GetInstalledCertificateIds"
 	CommandService_GetLocalListVersion_FullMethodName        = "/ocppapi.ocpp201.command.v1.CommandService/GetLocalListVersion"
@@ -44,6 +47,7 @@ const (
 	CommandService_ReserveNow_FullMethodName                 = "/ocppapi.ocpp201.command.v1.CommandService/ReserveNow"
 	CommandService_Reset_FullMethodName                      = "/ocppapi.ocpp201.command.v1.CommandService/Reset"
 	CommandService_SendLocalList_FullMethodName              = "/ocppapi.ocpp201.command.v1.CommandService/SendLocalList"
+	CommandService_SetChargingProfile_FullMethodName         = "/ocppapi.ocpp201.command.v1.CommandService/SetChargingProfile"
 	CommandService_SetDisplayMessage_FullMethodName          = "/ocppapi.ocpp201.command.v1.CommandService/SetDisplayMessage"
 	CommandService_SetMonitoringBase_FullMethodName          = "/ocppapi.ocpp201.command.v1.CommandService/SetMonitoringBase"
 	CommandService_SetMonitoringLevel_FullMethodName         = "/ocppapi.ocpp201.command.v1.CommandService/SetMonitoringLevel"
@@ -96,6 +100,9 @@ type CommandServiceClient interface {
 	// ClearCache sends ClearCacheRequest to the Charging Station
 	// (Messages, section 1.6).
 	ClearCache(ctx context.Context, in *ClearCacheRequest, opts ...grpc.CallOption) (*ClearCacheResponse, error)
+	// ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station
+	// (Messages, section 1.7).
+	ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error)
 	// ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.8).
 	ClearDisplayMessage(ctx context.Context, in *ClearDisplayMessageRequest, opts ...grpc.CallOption) (*ClearDisplayMessageResponse, error)
@@ -117,6 +124,12 @@ type CommandServiceClient interface {
 	// GetBaseReport sends GetBaseReportRequest to the Charging Station
 	// (Messages, section 1.17).
 	GetBaseReport(ctx context.Context, in *GetBaseReportRequest, opts ...grpc.CallOption) (*GetBaseReportResponse, error)
+	// GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station
+	// (Messages, section 1.19).
+	GetChargingProfiles(ctx context.Context, in *GetChargingProfilesRequest, opts ...grpc.CallOption) (*GetChargingProfilesResponse, error)
+	// GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station
+	// (Messages, section 1.20).
+	GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error)
 	// GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station
 	// (Messages, section 1.21).
 	GetDisplayMessages(ctx context.Context, in *GetDisplayMessagesRequest, opts ...grpc.CallOption) (*GetDisplayMessagesResponse, error)
@@ -159,6 +172,9 @@ type CommandServiceClient interface {
 	// SendLocalList sends SendLocalListRequest to the Charging Station
 	// (Messages, section 1.50).
 	SendLocalList(ctx context.Context, in *SendLocalListRequest, opts ...grpc.CallOption) (*SendLocalListResponse, error)
+	// SetChargingProfile sends SetChargingProfileRequest to the Charging Station
+	// (Messages, section 1.51).
+	SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error)
 	// SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.52).
 	SetDisplayMessage(ctx context.Context, in *SetDisplayMessageRequest, opts ...grpc.CallOption) (*SetDisplayMessageResponse, error)
@@ -236,6 +252,16 @@ func (c *commandServiceClient) ClearCache(ctx context.Context, in *ClearCacheReq
 	return out, nil
 }
 
+func (c *commandServiceClient) ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClearChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_ClearChargingProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) ClearDisplayMessage(ctx context.Context, in *ClearDisplayMessageRequest, opts ...grpc.CallOption) (*ClearDisplayMessageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ClearDisplayMessageResponse)
@@ -300,6 +326,26 @@ func (c *commandServiceClient) GetBaseReport(ctx context.Context, in *GetBaseRep
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetBaseReportResponse)
 	err := c.cc.Invoke(ctx, CommandService_GetBaseReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetChargingProfiles(ctx context.Context, in *GetChargingProfilesRequest, opts ...grpc.CallOption) (*GetChargingProfilesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetChargingProfilesResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetChargingProfiles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCompositeScheduleResponse)
+	err := c.cc.Invoke(ctx, CommandService_GetCompositeSchedule_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -446,6 +492,16 @@ func (c *commandServiceClient) SendLocalList(ctx context.Context, in *SendLocalL
 	return out, nil
 }
 
+func (c *commandServiceClient) SetChargingProfile(ctx context.Context, in *SetChargingProfileRequest, opts ...grpc.CallOption) (*SetChargingProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetChargingProfileResponse)
+	err := c.cc.Invoke(ctx, CommandService_SetChargingProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) SetDisplayMessage(ctx context.Context, in *SetDisplayMessageRequest, opts ...grpc.CallOption) (*SetDisplayMessageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetDisplayMessageResponse)
@@ -577,6 +633,9 @@ type CommandServiceServer interface {
 	// ClearCache sends ClearCacheRequest to the Charging Station
 	// (Messages, section 1.6).
 	ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error)
+	// ClearChargingProfile sends ClearChargingProfileRequest to the Charging Station
+	// (Messages, section 1.7).
+	ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error)
 	// ClearDisplayMessage sends ClearDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.8).
 	ClearDisplayMessage(context.Context, *ClearDisplayMessageRequest) (*ClearDisplayMessageResponse, error)
@@ -598,6 +657,12 @@ type CommandServiceServer interface {
 	// GetBaseReport sends GetBaseReportRequest to the Charging Station
 	// (Messages, section 1.17).
 	GetBaseReport(context.Context, *GetBaseReportRequest) (*GetBaseReportResponse, error)
+	// GetChargingProfiles sends GetChargingProfilesRequest to the Charging Station
+	// (Messages, section 1.19).
+	GetChargingProfiles(context.Context, *GetChargingProfilesRequest) (*GetChargingProfilesResponse, error)
+	// GetCompositeSchedule sends GetCompositeScheduleRequest to the Charging Station
+	// (Messages, section 1.20).
+	GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error)
 	// GetDisplayMessages sends GetDisplayMessagesRequest to the Charging Station
 	// (Messages, section 1.21).
 	GetDisplayMessages(context.Context, *GetDisplayMessagesRequest) (*GetDisplayMessagesResponse, error)
@@ -640,6 +705,9 @@ type CommandServiceServer interface {
 	// SendLocalList sends SendLocalListRequest to the Charging Station
 	// (Messages, section 1.50).
 	SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error)
+	// SetChargingProfile sends SetChargingProfileRequest to the Charging Station
+	// (Messages, section 1.51).
+	SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error)
 	// SetDisplayMessage sends SetDisplayMessageRequest to the Charging Station
 	// (Messages, section 1.52).
 	SetDisplayMessage(context.Context, *SetDisplayMessageRequest) (*SetDisplayMessageResponse, error)
@@ -689,6 +757,9 @@ func (UnimplementedCommandServiceServer) ChangeAvailability(context.Context, *Ch
 func (UnimplementedCommandServiceServer) ClearCache(context.Context, *ClearCacheRequest) (*ClearCacheResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearCache not implemented")
 }
+func (UnimplementedCommandServiceServer) ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClearChargingProfile not implemented")
+}
 func (UnimplementedCommandServiceServer) ClearDisplayMessage(context.Context, *ClearDisplayMessageRequest) (*ClearDisplayMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearDisplayMessage not implemented")
 }
@@ -709,6 +780,12 @@ func (UnimplementedCommandServiceServer) DeleteCertificate(context.Context, *Del
 }
 func (UnimplementedCommandServiceServer) GetBaseReport(context.Context, *GetBaseReportRequest) (*GetBaseReportResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetBaseReport not implemented")
+}
+func (UnimplementedCommandServiceServer) GetChargingProfiles(context.Context, *GetChargingProfilesRequest) (*GetChargingProfilesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetChargingProfiles not implemented")
+}
+func (UnimplementedCommandServiceServer) GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCompositeSchedule not implemented")
 }
 func (UnimplementedCommandServiceServer) GetDisplayMessages(context.Context, *GetDisplayMessagesRequest) (*GetDisplayMessagesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDisplayMessages not implemented")
@@ -751,6 +828,9 @@ func (UnimplementedCommandServiceServer) Reset(context.Context, *ResetRequest) (
 }
 func (UnimplementedCommandServiceServer) SendLocalList(context.Context, *SendLocalListRequest) (*SendLocalListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendLocalList not implemented")
+}
+func (UnimplementedCommandServiceServer) SetChargingProfile(context.Context, *SetChargingProfileRequest) (*SetChargingProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetChargingProfile not implemented")
 }
 func (UnimplementedCommandServiceServer) SetDisplayMessage(context.Context, *SetDisplayMessageRequest) (*SetDisplayMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetDisplayMessage not implemented")
@@ -868,6 +948,24 @@ func _CommandService_ClearCache_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).ClearCache(ctx, req.(*ClearCacheRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_ClearChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClearChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_ClearChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).ClearChargingProfile(ctx, req.(*ClearChargingProfileRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -994,6 +1092,42 @@ func _CommandService_GetBaseReport_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CommandServiceServer).GetBaseReport(ctx, req.(*GetBaseReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetChargingProfiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetChargingProfilesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetChargingProfiles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetChargingProfiles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetChargingProfiles(ctx, req.(*GetChargingProfilesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_GetCompositeSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCompositeScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_GetCompositeSchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).GetCompositeSchedule(ctx, req.(*GetCompositeScheduleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1250,6 +1384,24 @@ func _CommandService_SendLocalList_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_SetChargingProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetChargingProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_SetChargingProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).SetChargingProfile(ctx, req.(*SetChargingProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_SetDisplayMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetDisplayMessageRequest)
 	if err := dec(in); err != nil {
@@ -1436,6 +1588,10 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_ClearCache_Handler,
 		},
 		{
+			MethodName: "ClearChargingProfile",
+			Handler:    _CommandService_ClearChargingProfile_Handler,
+		},
+		{
 			MethodName: "ClearDisplayMessage",
 			Handler:    _CommandService_ClearDisplayMessage_Handler,
 		},
@@ -1462,6 +1618,14 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetBaseReport",
 			Handler:    _CommandService_GetBaseReport_Handler,
+		},
+		{
+			MethodName: "GetChargingProfiles",
+			Handler:    _CommandService_GetChargingProfiles_Handler,
+		},
+		{
+			MethodName: "GetCompositeSchedule",
+			Handler:    _CommandService_GetCompositeSchedule_Handler,
 		},
 		{
 			MethodName: "GetDisplayMessages",
@@ -1518,6 +1682,10 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendLocalList",
 			Handler:    _CommandService_SendLocalList_Handler,
+		},
+		{
+			MethodName: "SetChargingProfile",
+			Handler:    _CommandService_SetChargingProfile_Handler,
 		},
 		{
 			MethodName: "SetDisplayMessage",

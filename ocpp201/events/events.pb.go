@@ -149,6 +149,9 @@ type Event struct {
 	//	*Event_SecurityEventNotification
 	//	*Event_StatusNotification
 	//	*Event_CallRefused
+	//	*Event_ClearedChargingLimit
+	//	*Event_NotifyChargingLimit
+	//	*Event_ReportChargingProfiles
 	Body          isEvent_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -365,6 +368,33 @@ func (x *Event) GetCallRefused() *CallRefused {
 	return nil
 }
 
+func (x *Event) GetClearedChargingLimit() *messages.ClearedChargingLimitRequest {
+	if x != nil {
+		if x, ok := x.Body.(*Event_ClearedChargingLimit); ok {
+			return x.ClearedChargingLimit
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetNotifyChargingLimit() *messages.NotifyChargingLimitRequest {
+	if x != nil {
+		if x, ok := x.Body.(*Event_NotifyChargingLimit); ok {
+			return x.NotifyChargingLimit
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetReportChargingProfiles() *messages.ReportChargingProfilesRequest {
+	if x != nil {
+		if x, ok := x.Body.(*Event_ReportChargingProfiles); ok {
+			return x.ReportChargingProfiles
+		}
+	}
+	return nil
+}
+
 type isEvent_Body interface {
 	isEvent_Body()
 }
@@ -454,6 +484,21 @@ type Event_CallRefused struct {
 	CallRefused *CallRefused `protobuf:"bytes,20,opt,name=call_refused,json=callRefused,proto3,oneof"`
 }
 
+type Event_ClearedChargingLimit struct {
+	// The Charging Station sent a ClearedChargingLimitRequest.
+	ClearedChargingLimit *messages.ClearedChargingLimitRequest `protobuf:"bytes,21,opt,name=cleared_charging_limit,json=clearedChargingLimit,proto3,oneof"`
+}
+
+type Event_NotifyChargingLimit struct {
+	// The Charging Station sent a NotifyChargingLimitRequest.
+	NotifyChargingLimit *messages.NotifyChargingLimitRequest `protobuf:"bytes,22,opt,name=notify_charging_limit,json=notifyChargingLimit,proto3,oneof"`
+}
+
+type Event_ReportChargingProfiles struct {
+	// The Charging Station sent a ReportChargingProfilesRequest.
+	ReportChargingProfiles *messages.ReportChargingProfilesRequest `protobuf:"bytes,23,opt,name=report_charging_profiles,json=reportChargingProfiles,proto3,oneof"`
+}
+
 func (*Event_Connected) isEvent_Body() {}
 
 func (*Event_Disconnected) isEvent_Body() {}
@@ -487,6 +532,12 @@ func (*Event_SecurityEventNotification) isEvent_Body() {}
 func (*Event_StatusNotification) isEvent_Body() {}
 
 func (*Event_CallRefused) isEvent_Body() {}
+
+func (*Event_ClearedChargingLimit) isEvent_Body() {}
+
+func (*Event_NotifyChargingLimit) isEvent_Body() {}
+
+func (*Event_ReportChargingProfiles) isEvent_Body() {}
 
 // Connected tells that the Charging Station opened its WebSocket connection
 // (Part 4, section 3).
@@ -858,7 +909,7 @@ const file_ocppapi_ocpp201_events_v1_events_proto_rawDesc = "" +
 	"\x10SubscribeRequest\x12$\n" +
 	"\x0eafter_event_id\x18\x01 \x01(\tR\fafterEventId\"K\n" +
 	"\x11SubscribeResponse\x126\n" +
-	"\x05event\x18\x01 \x01(\v2 .ocppapi.ocpp201.events.v1.EventR\x05event\"\xc4\x0e\n" +
+	"\x05event\x18\x01 \x01(\v2 .ocppapi.ocpp201.events.v1.EventR\x05event\"\x9d\x11\n" +
 	"\x05Event\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x1d\n" +
 	"\n" +
@@ -882,7 +933,10 @@ const file_ocppapi_ocpp201_events_v1_events_proto_rawDesc = "" +
 	"\x19reservation_status_update\x18\x11 \x01(\v2;.ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequestH\x00R\x17reservationStatusUpdate\x12\x7f\n" +
 	"\x1bsecurity_event_notification\x18\x12 \x01(\v2=.ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequestH\x00R\x19securityEventNotification\x12i\n" +
 	"\x13status_notification\x18\x13 \x01(\v26.ocppapi.ocpp201.messages.v1.StatusNotificationRequestH\x00R\x12statusNotification\x12K\n" +
-	"\fcall_refused\x18\x14 \x01(\v2&.ocppapi.ocpp201.events.v1.CallRefusedH\x00R\vcallRefusedB\x06\n" +
+	"\fcall_refused\x18\x14 \x01(\v2&.ocppapi.ocpp201.events.v1.CallRefusedH\x00R\vcallRefused\x12p\n" +
+	"\x16cleared_charging_limit\x18\x15 \x01(\v28.ocppapi.ocpp201.messages.v1.ClearedChargingLimitRequestH\x00R\x14clearedChargingLimit\x12m\n" +
+	"\x15notify_charging_limit\x18\x16 \x01(\v27.ocppapi.ocpp201.messages.v1.NotifyChargingLimitRequestH\x00R\x13notifyChargingLimit\x12v\n" +
+	"\x18report_charging_profiles\x18\x17 \x01(\v2:.ocppapi.ocpp201.messages.v1.ReportChargingProfilesRequestH\x00R\x16reportChargingProfilesB\x06\n" +
 	"\x04body\"-\n" +
 	"\tConnected\x12 \n" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\":\n" +
@@ -944,12 +998,15 @@ var file_ocppapi_ocpp201_events_v1_events_proto_goTypes = []any{
 	(*messages.ReservationStatusUpdateRequest)(nil),    // 18: ocppapi.ocpp201.messages.v1.ReservationStatusUpdateRequest
 	(*messages.SecurityEventNotificationRequest)(nil),  // 19: ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
 	(*messages.StatusNotificationRequest)(nil),         // 20: ocppapi.ocpp201.messages.v1.StatusNotificationRequest
-	(*messages.BootNotificationRequest)(nil),           // 21: ocppapi.ocpp201.messages.v1.BootNotificationRequest
-	(*messages.BootNotificationResponse)(nil),          // 22: ocppapi.ocpp201.messages.v1.BootNotificationResponse
-	(*messages.DataTransferRequest)(nil),               // 23: ocppapi.ocpp201.messages.v1.DataTransferRequest
-	(*messages.DataTransferResponse)(nil),              // 24: ocppapi.ocpp201.messages.v1.DataTransferResponse
-	(*messages.TransactionEventRequest)(nil),           // 25: ocppapi.ocpp201.messages.v1.TransactionEventRequest
-	(*messages.TransactionEventResponse)(nil),          // 26: ocppapi.ocpp201.messages.v1.TransactionEventResponse
+	(*messages.ClearedChargingLimitRequest)(nil),       // 21: ocppapi.ocpp201.messages.v1.ClearedChargingLimitRequest
+	(*messages.NotifyChargingLimitRequest)(nil),        // 22: ocppapi.ocpp201.messages.v1.NotifyChargingLimitRequest
+	(*messages.ReportChargingProfilesRequest)(nil),     // 23: ocppapi.ocpp201.messages.v1.ReportChargingProfilesRequest
+	(*messages.BootNotificationRequest)(nil),           // 24: ocppapi.ocpp201.messages.v1.BootNotificationRequest
+	(*messages.BootNotificationResponse)(nil),          // 25: ocppapi.ocpp201.messages.v1.BootNotificationResponse
+	(*messages.DataTransferRequest)(nil),               // 26: ocppapi.ocpp201.messages.v1.DataTransferRequest
+	(*messages.DataTransferResponse)(nil),              // 27: ocppapi.ocpp201.messages.v1.DataTransferResponse
+	(*messages.TransactionEventRequest)(nil),           // 28: ocppapi.ocpp201.messages.v1.TransactionEventRequest
+	(*messages.TransactionEventResponse)(nil),          // 29: ocppapi.ocpp201.messages.v1.TransactionEventResponse
 }
 var file_ocppapi_ocpp201_events_v1_events_proto_depIdxs = []int32{
 	2,  // 0: ocppapi.ocpp201.events.v1.SubscribeResponse.event:type_name -> ocppapi.ocpp201.events.v1.Event
@@ -971,19 +1028,22 @@ var file_ocppapi_ocpp201_events_v1_events_proto_depIdxs = []int32{
 	19, // 16: ocppapi.ocpp201.events.v1.Event.security_event_notification:type_name -> ocppapi.ocpp201.messages.v1.SecurityEventNotificationRequest
 	20, // 17: ocppapi.ocpp201.events.v1.Event.status_notification:type_name -> ocppapi.ocpp201.messages.v1.StatusNotificationRequest
 	5,  // 18: ocppapi.ocpp201.events.v1.Event.call_refused:type_name -> ocppapi.ocpp201.events.v1.CallRefused
-	21, // 19: ocppapi.ocpp201.events.v1.BootNotification.request:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationRequest
-	22, // 20: ocppapi.ocpp201.events.v1.BootNotification.response:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationResponse
-	23, // 21: ocppapi.ocpp201.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp201.messages.v1.DataTransferRequest
-	24, // 22: ocppapi.ocpp201.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp201.messages.v1.DataTransferResponse
-	25, // 23: ocppapi.ocpp201.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventRequest
-	26, // 24: ocppapi.ocpp201.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventResponse
-	0,  // 25: ocppapi.ocpp201.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp201.events.v1.SubscribeRequest
-	1,  // 26: ocppapi.ocpp201.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp201.events.v1.SubscribeResponse
-	26, // [26:27] is the sub-list for method output_type
-	25, // [25:26] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	21, // 19: ocppapi.ocpp201.events.v1.Event.cleared_charging_limit:type_name -> ocppapi.ocpp201.messages.v1.ClearedChargingLimitRequest
+	22, // 20: ocppapi.ocpp201.events.v1.Event.notify_charging_limit:type_name -> ocppapi.ocpp201.messages.v1.NotifyChargingLimitRequest
+	23, // 21: ocppapi.ocpp201.events.v1.Event.report_charging_profiles:type_name -> ocppapi.ocpp201.messages.v1.ReportChargingProfilesRequest
+	24, // 22: ocppapi.ocpp201.events.v1.BootNotification.request:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationRequest
+	25, // 23: ocppapi.ocpp201.events.v1.BootNotification.response:type_name -> ocppapi.ocpp201.messages.v1.BootNotificationResponse
+	26, // 24: ocppapi.ocpp201.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp201.messages.v1.DataTransferRequest
+	27, // 25: ocppapi.ocpp201.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp201.messages.v1.DataTransferResponse
+	28, // 26: ocppapi.ocpp201.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventRequest
+	29, // 27: ocppapi.ocpp201.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp201.messages.v1.TransactionEventResponse
+	0,  // 28: ocppapi.ocpp201.events.v1.EventsService.Subscribe:input_type -> ocppapi.ocpp201.events.v1.SubscribeRequest
+	1,  // 29: ocppapi.ocpp201.events.v1.EventsService.Subscribe:output_type -> ocppapi.ocpp201.events.v1.SubscribeResponse
+	29, // [29:30] is the sub-list for method output_type
+	28, // [28:29] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp201_events_v1_events_proto_init() }
@@ -1009,6 +1069,9 @@ func file_ocppapi_ocpp201_events_v1_events_proto_init() {
 		(*Event_SecurityEventNotification)(nil),
 		(*Event_StatusNotification)(nil),
 		(*Event_CallRefused)(nil),
+		(*Event_ClearedChargingLimit)(nil),
+		(*Event_NotifyChargingLimit)(nil),
+		(*Event_ReportChargingProfiles)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
