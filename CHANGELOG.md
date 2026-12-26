@@ -13,6 +13,10 @@ with the section names of Conventional Changelog. The project follows
 - Events API of OCPP 2.1: the event `CallRefused`, as in OCPP 1.6 and 2.0.1. It
   tells the CSMS that the engine answered a CALL with a CALLERROR.
 
+### Build System
+
+- A release tag must have a signature of the maintainer again.
+
 ## [v0.1.0] - 2026-12-26
 
 The first release. The API can change in any version before v1.0.0.
