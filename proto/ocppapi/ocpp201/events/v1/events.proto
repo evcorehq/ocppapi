@@ -95,6 +95,10 @@ message Event {
     ocppapi.ocpp201.messages.v1.NotifyChargingLimitRequest notify_charging_limit = 22;
     // The Charging Station sent a ReportChargingProfilesRequest.
     ocppapi.ocpp201.messages.v1.ReportChargingProfilesRequest report_charging_profiles = 23;
+    // The Charging Station sent a NotifyEVChargingNeedsRequest.
+    NotifyEVChargingNeeds notify_ev_charging_needs = 24;
+    // The Charging Station sent a NotifyEVChargingScheduleRequest.
+    NotifyEVChargingSchedule notify_ev_charging_schedule = 25;
   }
 }
 
@@ -161,6 +165,24 @@ message DataTransfer {
 
   // What the engine answered.
   ocppapi.ocpp201.messages.v1.DataTransferResponse response = 2;
+}
+
+// NotifyEVChargingNeeds is a NotifyEVChargingNeedsRequest and its answer.
+message NotifyEVChargingNeeds {
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.NotifyEVChargingNeedsRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp201.messages.v1.NotifyEVChargingNeedsResponse response = 2;
+}
+
+// NotifyEVChargingSchedule is a NotifyEVChargingScheduleRequest and its answer.
+message NotifyEVChargingSchedule {
+  // What the Charging Station sent.
+  ocppapi.ocpp201.messages.v1.NotifyEVChargingScheduleRequest request = 1;
+
+  // What the engine answered.
+  ocppapi.ocpp201.messages.v1.NotifyEVChargingScheduleResponse response = 2;
 }
 
 // TransactionEvent is a TransactionEventRequest and its answer.

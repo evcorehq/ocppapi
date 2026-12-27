@@ -168,6 +168,72 @@ message FirmwareStatusNotificationResponse {
   optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }
 
+// Get15118EVCertificateRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.16).
+message Get15118EVCertificateRequest {
+  // Required. Schema version currently used for the 15118 session between EV
+  // and Charging Station. Needed for parsing of the EXI stream by the CSMS.
+  // At most 50 characters.
+  string iso15118_schema_version = 1;
+
+  // Required. Defines whether certificate needs to be installed or updated.
+  ocppapi.ocpp201.types.v1.CertificateActionEnumType action = 2;
+
+  // Required. Raw CertificateInstallationReq request from EV, Base64 encoded.
+  // At most 5600 characters.
+  string exi_request = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// Get15118EVCertificateResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.16).
+message Get15118EVCertificateResponse {
+  // Required. Indicates whether the message was processed properly.
+  ocppapi.ocpp201.types.v1.Iso15118EVCertificateStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Required. Raw CertificateInstallationRes response for the EV, Base64
+  // encoded. At most 5600 characters.
+  string exi_response = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCertificateStatusRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.18).
+message GetCertificateStatusRequest {
+  // Required.
+  ocppapi.ocpp201.types.v1.OCSPRequestDataType ocsp_request_data = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCertificateStatusResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.18).
+message GetCertificateStatusResponse {
+  // Required. This indicates whether the charging station was able to
+  // retrieve the OCSP certificate status.
+  ocppapi.ocpp201.types.v1.GetCertificateStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. OCSPResponse class as defined in ref-ocpp_security_24, IETF RFC
+  // 6960. DER encoded (as defined in ref-ocpp_security_24, IETF RFC 6960),
+  // and then base64 encoded. MAY only be omitted when status is not Accepted.
+  // At most 5500 characters.
+  optional string ocsp_result = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
 // HeartbeatRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,
 // Messages, section 1.29).
 message HeartbeatRequest {
@@ -313,6 +379,71 @@ message NotifyDisplayMessagesRequest {
 message NotifyDisplayMessagesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEVChargingNeedsRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.36).
+message NotifyEVChargingNeedsRequest {
+  // Optional. Contains the maximum schedule tuples the car supports per
+  // schedule.
+  optional int32 max_schedule_tuples = 1;
+
+  // Required.
+  ocppapi.ocpp201.types.v1.ChargingNeedsType charging_needs = 2;
+
+  // Required. Defines the EVSE and connector to which the EV is connected.
+  // EvseId may not be 0.
+  int32 evse_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEVChargingNeedsResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
+// Messages, section 1.36).
+message NotifyEVChargingNeedsResponse {
+  // Required. Returns whether the CSMS has been able to process the message
+  // successfully. It does not imply that the evChargingNeeds can be met with
+  // the current charging profile.
+  ocppapi.ocpp201.types.v1.NotifyEVChargingNeedsStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEVChargingScheduleRequest is sent by the Charging Station (OCPP 2.0.1
+// Part 2, Messages, section 1.37).
+message NotifyEVChargingScheduleRequest {
+  // Required. Periods contained in the charging profile are relative to this
+  // point in time.
+  google.protobuf.Timestamp time_base = 1;
+
+  // Required. Charging schedule structure defines a list of charging periods,
+  // as used in: GetCompositeSchedule.conf and ChargingProfile.
+  ocppapi.ocpp201.types.v1.ChargingScheduleType charging_schedule = 2;
+
+  // Required. The charging schedule contained in this notification applies to
+  // an EVSE. EvseId must be > 0.
+  int32 evse_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyEVChargingScheduleResponse is the answer of the CSMS (OCPP 2.0.1 Part
+// 2, Messages, section 1.37).
+message NotifyEVChargingScheduleResponse {
+  // Required. Indicates whether the request was accepted.
+  ocppapi.ocpp201.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_JSON];
 }
 
 // NotifyEventRequest is sent by the Charging Station (OCPP 2.0.1 Part 2,

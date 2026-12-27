@@ -32,6 +32,7 @@
 //	SignCertificate                      status Rejected (A02.FR.12)
 //	TransactionEvent without an idToken  an empty TransactionEventResponse
 //	TransactionEvent with an idToken     CALLERROR InternalError; the Charging Station sends it again (E13)
+//	Get15118EVCertificate                status Failed, with an empty exiResponse
 //	GetCertificateStatus                 status Failed (M06.FR.04)
 //	NotifyEVChargingNeeds                status Rejected, or NoChargingProfile for ISO 15118-20
 //	NotifySettlement                     an empty NotifySettlementResponse

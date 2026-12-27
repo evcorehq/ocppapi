@@ -175,17 +175,18 @@ with `ocpp16types` and `ocpp16messages`; the protos describe shape only.
 
 ## The OCPP 2.0.1 APIs
 
-The APIs of OCPP 2.0.1 follow the same rules. They cover the messages of the
-certification profiles Core, Advanced Security and Smart Charging, and the
-messages about external charging limits (use cases K12 to K14). A test compares
-every message, field and enumeration with the JSON schemas of the spec (Part 3).
+The APIs of OCPP 2.0.1 follow the same rules. They cover the messages of every
+certification profile of OCPP 2.0.1: Core, Advanced Security, Smart Charging
+and ISO 15118 Support, and the messages about external charging limits (use
+cases K12 to K14). A test compares every message, field and enumeration with
+the JSON schemas of the spec (Part 3).
 
 | Service | Who serves it | Operations |
 | --- | --- | --- |
 | `ocpp201.command.v1.CommandService` | The engine | One RPC per message that the CSMS starts, for example GetBaseReport, RequestStartTransaction and SetVariables |
 | `ocpp201.events.v1.EventsService` | The engine | `Subscribe`: a stream of what the Charging Stations reported, at least once |
 | `ocpp201.data.v1.DataService` | The engine | GetChargingStation, GetTransaction, ListTransactions, ListVariables: the last boot, the last status of each connector, the device model and the transactions |
-| `ocpp201.decider.v1.DeciderService` | The CSMS | Authorize, BootNotification, DataTransfer, SignCertificate, TransactionEvent: the business answers |
+| `ocpp201.decider.v1.DeciderService` | The CSMS | Authorize, BootNotification, DataTransfer, Get15118EVCertificate, GetCertificateStatus, NotifyEVChargingNeeds, NotifyEVChargingSchedule, SignCertificate, TransactionEvent: the business answers |
 
 Two options of `ocpp201/types` tie the protos to the JSON of the spec:
 `spec_value` holds the spec value of an enum value, and `encoding` marks a

@@ -8,6 +8,25 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `ocpp201/decider.DeciderServiceClient` has four new methods, one for each new
+  RPC. Code that implements this interface must add them. A server that embeds
+  `UnimplementedDeciderServiceServer` does not change.
+
+### Features
+
+- The ISO 15118 messages of OCPP 2.0.1. Decider API: Get15118EVCertificate,
+  GetCertificateStatus, NotifyEVChargingNeeds and NotifyEVChargingSchedule.
+  Events API: NotifyEVChargingNeeds and NotifyEVChargingSchedule, with the
+  answers.
+
+### Documentation
+
+- Decider API of OCPP 2.1: without an answer of the CSMS, the engine answers
+  Get15118EVCertificate with status Failed, not with a CALLERROR (ADR 0017 in
+  evcorehq/ocpp).
+
 ## [v0.2.0] - 2026-12-26
 
 ### Features

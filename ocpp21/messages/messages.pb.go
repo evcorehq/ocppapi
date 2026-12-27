@@ -2492,7 +2492,7 @@ type NotifyEVChargingScheduleRequest struct {
 	// image::images/ChargingSchedule-Simple.png[].
 	ChargingSchedule *types.ChargingScheduleType `protobuf:"bytes,2,opt,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
 	// Required. The charging schedule contained in this notification applies to
-	// an EVSE. EvseId must be 0.
+	// an EVSE. EvseId must be > 0.
 	EvseId int32 `protobuf:"varint,3,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
 	// Optional. (2.1) Id of the _chargingSchedule_ that EV selected from the
 	// provided ChargingProfile.

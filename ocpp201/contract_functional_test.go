@@ -314,9 +314,9 @@ func TestRequests_stationID(t *testing.T) {
 }
 
 // The CSMS learns of every message that a Charging Station starts from the
-// Events API, except the ones that report nothing: Heartbeat, and Authorize
-// and SignCertificate, which only ask the Decider. The other bodies tell of the
-// connection and of a refused CALL.
+// Events API, except the ones that report nothing: Heartbeat, and the messages
+// that only ask the Decider. The other bodies tell of the connection and of a
+// refused CALL.
 func TestEvent_bodies(t *testing.T) {
 	t.Parallel()
 
@@ -339,7 +339,11 @@ func TestEvent_bodies(t *testing.T) {
 			string(list.Get(index).Name()), requestSuffix,
 		)
 		if isRequest && !slices.Contains(
-			[]string{"Authorize", "Heartbeat", "SignCertificate"}, name,
+			[]string{
+				"Authorize", "Get15118EVCertificate", "GetCertificateStatus",
+				"Heartbeat", "SignCertificate",
+			},
+			name,
 		) {
 			want = append(want, name)
 		}

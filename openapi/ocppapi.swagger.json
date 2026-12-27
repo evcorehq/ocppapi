@@ -6016,7 +6016,7 @@
         "allowedEnergyTransfer": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/v1EnergyTransferModeEnumType"
+            "$ref": "#/definitions/ocppapiOcpp21TypesV1EnergyTransferModeEnumType"
           },
           "description": "Required. Modes of energy transfer that are accepted by CSMS."
         },
@@ -6572,104 +6572,6 @@
       ],
       "default": "UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "UploadLogStatusEnumType is the status in a LogStatusNotification (OCPP 1.6\nSecurity Whitepaper, section 6.19).\n\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE: A badly formatted packet or other protocol incompatibility was\ndetected.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE: The Charge Point is not uploading a log file. Idle SHALL only be used\nwhen the message was triggered by a ExtendedTriggerMessage.req.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION: The server does not support the operation.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED: Insufficient permissions to perform the operation.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED: File has been uploaded successfully.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE: Failed to upload the requested file.\n - UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING: File is being uploaded."
-    },
-    "ocpp21MessagesV1NotifyEVChargingNeedsRequest": {
-      "type": "object",
-      "properties": {
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required. Defines the EVSE and connector to which the EV is connected.\nEvseId may not be 0."
-        },
-        "maxScheduleTuples": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Contains the maximum elements the EV supports for: + - ISO\n15118-2: schedule tuples in SASchedule (both Pmax and Tariff). + - ISO\n15118-20: PowerScheduleEntry, PriceRule and PriceLevelScheduleEntries."
-        },
-        "chargingNeeds": {
-          "$ref": "#/definitions/v1ChargingNeedsType",
-          "description": "Required."
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Optional. (2.1) Time when EV charging needs were received. + Field can be\nadded when charging station was offline when charging needs were\nreceived."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "NotifyEVChargingNeedsRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.50)."
-    },
-    "ocpp21MessagesV1NotifyEVChargingNeedsResponse": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "$ref": "#/definitions/v1NotifyEVChargingNeedsStatusEnumType",
-          "description": "Required. Returns whether the CSMS has been able to process the message\nsuccessfully. It does not imply that the evChargingNeeds can be met with\nthe current charging profile."
-        },
-        "statusInfo": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
-          "description": "Optional. Element providing more information about the status."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "NotifyEVChargingNeedsResponse is the answer of the CSMS (OCPP 2.1 Part 2,\nMessages, section 1.50)."
-    },
-    "ocpp21MessagesV1NotifyEVChargingScheduleRequest": {
-      "type": "object",
-      "properties": {
-        "timeBase": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Required. Periods contained in the charging profile are relative to this\npoint in time."
-        },
-        "chargingSchedule": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingScheduleType",
-          "description": "Required. Charging schedule structure defines a list of charging periods,\nas used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When\nused in a NotifyEVChargingScheduleRequest only _duration_ and\n_chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.\n+ An ISO 15118-20 session may provide either an _absolutePriceSchedule_\nor a _priceLevelSchedule_. An ISO 15118-2 session can only provide\na_salesTariff_ element. The field _digestValue_ is used when price\nschedule or sales tariff are signed.\nimage::images/ChargingSchedule-Simple.png[]."
-        },
-        "evseId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Required. The charging schedule contained in this notification applies to\nan EVSE. EvseId must be 0."
-        },
-        "selectedChargingScheduleId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. (2.1) Id of the _chargingSchedule_ that EV selected from the\nprovided ChargingProfile."
-        },
-        "powerToleranceAcceptance": {
-          "type": "boolean",
-          "description": "Optional. (2.1) True when power tolerance is accepted by EV. This value\nis taken from EVPowerProfile.PowerToleranceAcceptance in the ISO 15118-20\nPowerDeliverReq message.."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "NotifyEVChargingScheduleRequest is sent by the Charging Station (OCPP 2.1\nPart 2, Messages, section 1.51)."
-    },
-    "ocpp21MessagesV1NotifyEVChargingScheduleResponse": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1GenericStatusEnumType",
-          "description": "Required. Accepted or rejected the request."
-        },
-        "statusInfo": {
-          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
-          "description": "Optional. Element providing more information about the status."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "NotifyEVChargingScheduleResponse is the answer of the CSMS (OCPP 2.1 Part\n2, Messages, section 1.51)."
     },
     "ocpp21MessagesV1NotifySettlementRequest": {
       "type": "object",
@@ -9362,9 +9264,45 @@
         "reportChargingProfiles": {
           "$ref": "#/definitions/ocppapiOcpp201MessagesV1ReportChargingProfilesRequest",
           "description": "The Charging Station sent a ReportChargingProfilesRequest."
+        },
+        "notifyEvChargingNeeds": {
+          "$ref": "#/definitions/ocppapiOcpp201EventsV1NotifyEVChargingNeeds",
+          "description": "The Charging Station sent a NotifyEVChargingNeedsRequest."
+        },
+        "notifyEvChargingSchedule": {
+          "$ref": "#/definitions/ocppapiOcpp201EventsV1NotifyEVChargingSchedule",
+          "description": "The Charging Station sent a NotifyEVChargingScheduleRequest."
         }
       },
       "description": "Event is one fact that a Charging Station reported."
+    },
+    "ocppapiOcpp201EventsV1NotifyEVChargingNeeds": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1NotifyEVChargingNeedsRequest",
+          "description": "What the Charging Station sent."
+        },
+        "response": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1NotifyEVChargingNeedsResponse",
+          "description": "What the engine answered."
+        }
+      },
+      "description": "NotifyEVChargingNeeds is a NotifyEVChargingNeedsRequest and its answer."
+    },
+    "ocppapiOcpp201EventsV1NotifyEVChargingSchedule": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1NotifyEVChargingScheduleRequest",
+          "description": "What the Charging Station sent."
+        },
+        "response": {
+          "$ref": "#/definitions/ocppapiOcpp201MessagesV1NotifyEVChargingScheduleResponse",
+          "description": "What the engine answered."
+        }
+      },
+      "description": "NotifyEVChargingSchedule is a NotifyEVChargingScheduleRequest and its answer."
     },
     "ocppapiOcpp201EventsV1SubscribeResponse": {
       "type": "object",
@@ -9646,6 +9584,90 @@
         }
       },
       "description": "NotifyDisplayMessagesRequest is sent by the Charging Station (OCPP 2.0.1\nPart 2, Messages, section 1.35)."
+    },
+    "ocppapiOcpp201MessagesV1NotifyEVChargingNeedsRequest": {
+      "type": "object",
+      "properties": {
+        "maxScheduleTuples": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Contains the maximum schedule tuples the car supports per\nschedule."
+        },
+        "chargingNeeds": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingNeedsType",
+          "description": "Required."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Defines the EVSE and connector to which the EV is connected.\nEvseId may not be 0."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingNeedsRequest is sent by the Charging Station (OCPP 2.0.1\nPart 2, Messages, section 1.36)."
+    },
+    "ocppapiOcpp201MessagesV1NotifyEVChargingNeedsResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1NotifyEVChargingNeedsStatusEnumType",
+          "description": "Required. Returns whether the CSMS has been able to process the message\nsuccessfully. It does not imply that the evChargingNeeds can be met with\nthe current charging profile."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingNeedsResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,\nMessages, section 1.36)."
+    },
+    "ocppapiOcpp201MessagesV1NotifyEVChargingScheduleRequest": {
+      "type": "object",
+      "properties": {
+        "timeBase": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Periods contained in the charging profile are relative to this\npoint in time."
+        },
+        "chargingSchedule": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ChargingScheduleType",
+          "description": "Required. Charging schedule structure defines a list of charging periods,\nas used in: GetCompositeSchedule.conf and ChargingProfile."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The charging schedule contained in this notification applies to\nan EVSE. EvseId must be \u003e 0."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingScheduleRequest is sent by the Charging Station (OCPP 2.0.1\nPart 2, Messages, section 1.37)."
+    },
+    "ocppapiOcpp201MessagesV1NotifyEVChargingScheduleResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1GenericStatusEnumType",
+          "description": "Required. Indicates whether the request was accepted."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingScheduleResponse is the answer of the CSMS (OCPP 2.0.1 Part\n2, Messages, section 1.37)."
     },
     "ocppapiOcpp201MessagesV1NotifyEventRequest": {
       "type": "object",
@@ -9954,6 +9976,36 @@
       },
       "description": "TransactionEventResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,\nMessages, section 1.60)."
     },
+    "ocppapiOcpp201TypesV1ACChargingParametersType": {
+      "type": "object",
+      "properties": {
+        "energyAmount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Amount of energy requested (in Wh). This includes energy\nrequired for preconditioning."
+        },
+        "evMinCurrent": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Minimum current (amps) supported by the electric vehicle (per\nphase)."
+        },
+        "evMaxCurrent": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Maximum current (amps) supported by the electric vehicle (per\nphase). Includes cable capacity."
+        },
+        "evMaxVoltage": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Maximum voltage supported by the electric vehicle."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ACChargingParametersType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.1). EV AC charging parameters."
+    },
     "ocppapiOcpp201TypesV1APNAuthenticationEnumType": {
       "type": "string",
       "enum": [
@@ -10198,6 +10250,33 @@
         }
       },
       "description": "ChargingLimitType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.7)."
+    },
+    "ocppapiOcpp201TypesV1ChargingNeedsType": {
+      "type": "object",
+      "properties": {
+        "acChargingParameters": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1ACChargingParametersType",
+          "description": "Optional. EV AC charging parameters."
+        },
+        "dcChargingParameters": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1DCChargingParametersType",
+          "description": "Optional. EV DC charging parameters."
+        },
+        "requestedEnergyTransfer": {
+          "$ref": "#/definitions/ocppapiOcpp201TypesV1EnergyTransferModeEnumType",
+          "description": "Required. Mode of energy transfer requested by the EV."
+        },
+        "departureTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Estimated departure time of the EV."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingNeedsType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.8)."
     },
     "ocppapiOcpp201TypesV1ChargingProfileCriterionType": {
       "type": "object",
@@ -10705,6 +10784,56 @@
       "default": "CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "CustomerInformationStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.25). Indicates whether the request was accepted.\n\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_INVALID: Invalid."
     },
+    "ocppapiOcpp201TypesV1DCChargingParametersType": {
+      "type": "object",
+      "properties": {
+        "evMaxCurrent": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Maximum current (amps) supported by the electric vehicle.\nIncludes cable capacity."
+        },
+        "evMaxVoltage": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Maximum voltage supported by the electric vehicle."
+        },
+        "energyAmount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Amount of energy requested (in Wh). This inludes energy\nrequired for preconditioning."
+        },
+        "evMaxPower": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Maximum power (in W) supported by the electric vehicle.\nRequired for DC charging."
+        },
+        "stateOfCharge": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Optional. Energy available in the battery (in percent of the battery\ncapacity)"
+        },
+        "evEnergyCapacity": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Optional. Capacity of the electric vehicle battery (in Wh)"
+        },
+        "fullSoC": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Optional. Percentage of SoC at which the EV considers the battery fully\ncharged. (possible values: 0 - 100)"
+        },
+        "bulkSoC": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Optional. Percentage of SoC at which the EV considers a fast charging\nprocess to end. (possible values: 0 - 100)"
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "DCChargingParametersType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.21). EV DC charging parameters."
+    },
     "ocppapiOcpp201TypesV1DataEnumType": {
       "type": "string",
       "enum": [
@@ -10777,6 +10906,18 @@
         }
       },
       "description": "EVSEType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.23). Electric\nVehicle Supply Equipment."
+    },
+    "ocppapiOcpp201TypesV1EnergyTransferModeEnumType": {
+      "type": "string",
+      "enum": [
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE"
+      ],
+      "default": "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
+      "description": "EnergyTransferModeEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,\nsection 3.30). Mode of energy transfer requested by the EV.\n\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC: DC.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE: AC_single_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE: AC_two_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE: AC_three_phase."
     },
     "ocppapiOcpp201TypesV1EventDataType": {
       "type": "object",
@@ -11531,6 +11672,17 @@
         }
       },
       "description": "NetworkConnectionProfileType is a class (OCPP 2.0.1 Part 2, Datatypes,\nsection 2.35). The NetworkConnectionProfile defines the functional and\ntechnical parameters of a communication link."
+    },
+    "ocppapiOcpp201TypesV1NotifyEVChargingNeedsStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING"
+      ],
+      "default": "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "NotifyEVChargingNeedsStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.59). Returns whether the CSMS has been able to process\nthe message successfully. It does not imply that the evChargingNeeds can be\nmet with the current charging profile.\n\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING: Processing."
     },
     "ocppapiOcpp201TypesV1OCPPInterfaceEnumType": {
       "type": "string",
@@ -14225,11 +14377,11 @@
           "description": "The Charging Station sent a NotifyDERStartStopRequest."
         },
         "notifyEvChargingNeeds": {
-          "$ref": "#/definitions/v1NotifyEVChargingNeeds",
+          "$ref": "#/definitions/ocppapiOcpp21EventsV1NotifyEVChargingNeeds",
           "description": "The Charging Station sent a NotifyEVChargingNeedsRequest."
         },
         "notifyEvChargingSchedule": {
-          "$ref": "#/definitions/v1NotifyEVChargingSchedule",
+          "$ref": "#/definitions/ocppapiOcpp21EventsV1NotifyEVChargingSchedule",
           "description": "The Charging Station sent a NotifyEVChargingScheduleRequest."
         },
         "notifyPriorityCharging": {
@@ -14258,6 +14410,34 @@
         }
       },
       "description": "Event is one fact that a Charging Station reported."
+    },
+    "ocppapiOcpp21EventsV1NotifyEVChargingNeeds": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1NotifyEVChargingNeedsRequest",
+          "description": "What the Charging Station sent."
+        },
+        "response": {
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1NotifyEVChargingNeedsResponse",
+          "description": "What the engine answered."
+        }
+      },
+      "description": "NotifyEVChargingNeeds is a NotifyEVChargingNeedsRequest and its answer."
+    },
+    "ocppapiOcpp21EventsV1NotifyEVChargingSchedule": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1NotifyEVChargingScheduleRequest",
+          "description": "What the Charging Station sent."
+        },
+        "response": {
+          "$ref": "#/definitions/ocppapiOcpp21MessagesV1NotifyEVChargingScheduleResponse",
+          "description": "What the engine answered."
+        }
+      },
+      "description": "NotifyEVChargingSchedule is a NotifyEVChargingScheduleRequest and its answer."
     },
     "ocppapiOcpp21EventsV1SubscribeResponse": {
       "type": "object",
@@ -14547,6 +14727,104 @@
         }
       },
       "description": "NotifyDisplayMessagesRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.49)."
+    },
+    "ocppapiOcpp21MessagesV1NotifyEVChargingNeedsRequest": {
+      "type": "object",
+      "properties": {
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. Defines the EVSE and connector to which the EV is connected.\nEvseId may not be 0."
+        },
+        "maxScheduleTuples": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Contains the maximum elements the EV supports for: + - ISO\n15118-2: schedule tuples in SASchedule (both Pmax and Tariff). + - ISO\n15118-20: PowerScheduleEntry, PriceRule and PriceLevelScheduleEntries."
+        },
+        "chargingNeeds": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingNeedsType",
+          "description": "Required."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. (2.1) Time when EV charging needs were received. + Field can be\nadded when charging station was offline when charging needs were\nreceived."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingNeedsRequest is sent by the Charging Station (OCPP 2.1 Part\n2, Messages, section 1.50)."
+    },
+    "ocppapiOcpp21MessagesV1NotifyEVChargingNeedsResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1NotifyEVChargingNeedsStatusEnumType",
+          "description": "Required. Returns whether the CSMS has been able to process the message\nsuccessfully. It does not imply that the evChargingNeeds can be met with\nthe current charging profile."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingNeedsResponse is the answer of the CSMS (OCPP 2.1 Part 2,\nMessages, section 1.50)."
+    },
+    "ocppapiOcpp21MessagesV1NotifyEVChargingScheduleRequest": {
+      "type": "object",
+      "properties": {
+        "timeBase": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Required. Periods contained in the charging profile are relative to this\npoint in time."
+        },
+        "chargingSchedule": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ChargingScheduleType",
+          "description": "Required. Charging schedule structure defines a list of charging periods,\nas used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When\nused in a NotifyEVChargingScheduleRequest only _duration_ and\n_chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.\n+ An ISO 15118-20 session may provide either an _absolutePriceSchedule_\nor a _priceLevelSchedule_. An ISO 15118-2 session can only provide\na_salesTariff_ element. The field _digestValue_ is used when price\nschedule or sales tariff are signed.\nimage::images/ChargingSchedule-Simple.png[]."
+        },
+        "evseId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Required. The charging schedule contained in this notification applies to\nan EVSE. EvseId must be \u003e 0."
+        },
+        "selectedChargingScheduleId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. (2.1) Id of the _chargingSchedule_ that EV selected from the\nprovided ChargingProfile."
+        },
+        "powerToleranceAcceptance": {
+          "type": "boolean",
+          "description": "Optional. (2.1) True when power tolerance is accepted by EV. This value\nis taken from EVPowerProfile.PowerToleranceAcceptance in the ISO 15118-20\nPowerDeliverReq message.."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingScheduleRequest is sent by the Charging Station (OCPP 2.1\nPart 2, Messages, section 1.51)."
+    },
+    "ocppapiOcpp21MessagesV1NotifyEVChargingScheduleResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1GenericStatusEnumType",
+          "description": "Required. Accepted or rejected the request."
+        },
+        "statusInfo": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1StatusInfoType",
+          "description": "Optional. Element providing more information about the status."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "NotifyEVChargingScheduleResponse is the answer of the CSMS (OCPP 2.1 Part\n2, Messages, section 1.51)."
     },
     "ocppapiOcpp21MessagesV1NotifyEventRequest": {
       "type": "object",
@@ -14879,6 +15157,32 @@
       },
       "description": "TransactionEventResponse is the answer of the CSMS (OCPP 2.1 Part 2,\nMessages, section 1.84)."
     },
+    "ocppapiOcpp21TypesV1ACChargingParametersType": {
+      "type": "object",
+      "properties": {
+        "energyAmount": {
+          "type": "string",
+          "description": "Required. Amount of energy requested (in Wh). This includes energy\nrequired for preconditioning. Relates to: + *ISO 15118-2*:\nAC_EVChargeParameterType: EAmount + *ISO 15118-20*:\nDynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The\ndecimal text, for example \"16.5\"."
+        },
+        "evMinCurrent": {
+          "type": "string",
+          "description": "Required. Minimum current (amps) supported by the electric vehicle (per\nphase). Relates to: + *ISO 15118-2*: AC_EVChargeParameterType:\nEVMinCurrent. The decimal text, for example \"16.5\"."
+        },
+        "evMaxCurrent": {
+          "type": "string",
+          "description": "Required. Maximum current (amps) supported by the electric vehicle (per\nphase). Includes cable capacity. Relates to: + *ISO 15118-2*:\nAC_EVChargeParameterType: EVMaxCurrent. The decimal text, for example\n\"16.5\"."
+        },
+        "evMaxVoltage": {
+          "type": "string",
+          "description": "Required. Maximum voltage supported by the electric vehicle. Relates to:\n+ *ISO 15118-2*: AC_EVChargeParameterType: EVMaxVoltage. The decimal\ntext, for example \"16.5\"."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ACChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.2). EV AC charging parameters for ISO 15118-2."
+    },
     "ocppapiOcpp21TypesV1APNAuthenticationEnumType": {
       "type": "string",
       "enum": [
@@ -15128,6 +15432,60 @@
         }
       },
       "description": "ChargingLimitType is a class (OCPP 2.1 Part 2, Datatypes, section 2.13)."
+    },
+    "ocppapiOcpp21TypesV1ChargingNeedsType": {
+      "type": "object",
+      "properties": {
+        "acChargingParameters": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1ACChargingParametersType",
+          "description": "Optional. EV AC charging parameters for ISO 15118-2."
+        },
+        "derChargingParameters": {
+          "$ref": "#/definitions/v1DERChargingParametersType",
+          "title": "Optional. (2.1) DERChargingParametersType is used in ChargingNeedsType\nduring an ISO 15118-20 session for AC_BPT_DER to report the inverter\nsettings related to DER control that were agreed between EVSE and EV.\nFields starting with \"ev\" contain values from the EV. Other fields\ncontain a value that is supported by both EV and EVSE.\nDERChargingParametersType type is only relevant in case of an ISO\n15118-20 AC_BPT_DER/AC_DER charging session. NOTE: All these fields have\nvalues greater or equal to zero (i.e. are non-negative)"
+        },
+        "evEnergyOffer": {
+          "$ref": "#/definitions/v1EVEnergyOfferType",
+          "description": "Optional. (2.1) A schedule of the energy amount over time that EV is\nwilling to discharge. A negative value indicates the willingness to\ndischarge under specific conditions, a positive value indicates that the\nEV currently is not able to offer energy to discharge."
+        },
+        "requestedEnergyTransfer": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1EnergyTransferModeEnumType",
+          "description": "Required."
+        },
+        "dcChargingParameters": {
+          "$ref": "#/definitions/ocppapiOcpp21TypesV1DCChargingParametersType",
+          "description": "Optional. EV DC charging parameters for ISO 15118-2."
+        },
+        "v2xChargingParameters": {
+          "$ref": "#/definitions/v1V2XChargingParametersType",
+          "description": "Optional. Charging parameters for ISO 15118-20, also supporting V2X\ncharging/discharging.+ All values are greater or equal to zero, with the\nexception of EVMinEnergyRequest, EVMaxEnergyRequest,\nEVTargetEnergyRequest, EVMinV2XEnergyRequest and EVMaxV2XEnergyRequest."
+        },
+        "availableEnergyTransfer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ocppapiOcpp21TypesV1EnergyTransferModeEnumType"
+          },
+          "description": "Optional. (2.1) Modes of energy transfer that are marked as available by\nEV."
+        },
+        "controlMode": {
+          "$ref": "#/definitions/v1ControlModeEnumType",
+          "title": "Optional. (2.1) Indicates whether EV wants to operate in Dynamic or\nScheduled mode. When absent, Scheduled mode is assumed for backwards\ncompatibility. + *ISO 15118-20:* +\nServiceSelectionReq(SelectedEnergyTransferService)"
+        },
+        "mobilityNeedsMode": {
+          "$ref": "#/definitions/v1MobilityNeedsModeEnumType",
+          "title": "Optional. (2.1) Value of EVCC indicates that EV determines min/target SOC\nand departure time. + A value of EVCC_SECC indicates that charging\nstation or CSMS may also update min/target SOC and departure time. + *ISO\n15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)"
+        },
+        "departureTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional. Estimated departure time of the EV. + *ISO 15118-2:*\nAC/DC_EVChargeParameterType: DepartureTime + *ISO 15118-20:*\nDynamic/Scheduled_SEReqControlModeType: DepartureTIme."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "ChargingNeedsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.14)."
     },
     "ocppapiOcpp21TypesV1ChargingProfileCriterionType": {
       "type": "object",
@@ -15772,6 +16130,51 @@
       "default": "CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_UNSPECIFIED",
       "description": "CustomerInformationStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.28). Indicates whether the request was accepted.\n\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_INVALID: Invalid."
     },
+    "ocppapiOcpp21TypesV1DCChargingParametersType": {
+      "type": "object",
+      "properties": {
+        "evMaxCurrent": {
+          "type": "string",
+          "description": "Required. Maximum current (in A) supported by the electric vehicle.\nIncludes cable capacity. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType:EVMaximumCurrentLimit. The decimal text, for\nexample \"16.5\"."
+        },
+        "evMaxVoltage": {
+          "type": "string",
+          "description": "Required. Maximum voltage supported by the electric vehicle. Relates to:\n+ *ISO 15118-2*: DC_EVChargeParameterType: EVMaximumVoltageLimit. The\ndecimal text, for example \"16.5\"."
+        },
+        "evMaxPower": {
+          "type": "string",
+          "description": "Optional. Maximum power (in W) supported by the electric vehicle.\nRequired for DC charging. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: EVMaximumPowerLimit. The decimal text, for\nexample \"16.5\"."
+        },
+        "evEnergyCapacity": {
+          "type": "string",
+          "description": "Optional. Capacity of the electric vehicle battery (in Wh). Relates to: +\n*ISO 15118-2*: DC_EVChargeParameterType: EVEnergyCapacity. The decimal\ntext, for example \"16.5\"."
+        },
+        "energyAmount": {
+          "type": "string",
+          "description": "Optional. Amount of energy requested (in Wh). This inludes energy\nrequired for preconditioning. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: EVEnergyRequest. The decimal text, for example\n\"16.5\"."
+        },
+        "stateOfCharge": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Energy available in the battery (in percent of the battery\ncapacity) Relates to: + *ISO 15118-2*: DC_EVChargeParameterType:\nDC_EVStatus: EVRESSSOC."
+        },
+        "fullSoC": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Percentage of SoC at which the EV considers the battery fully\ncharged. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: FullSOC."
+        },
+        "bulkSoC": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. Percentage of SoC at which the EV considers a fast charging\nprocess to end. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: BulkSOC."
+        },
+        "customData": {
+          "type": "string",
+          "description": "Optional. A CustomDataType, as JSON text."
+        }
+      },
+      "description": "DCChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.33). EV DC charging parameters for ISO 15118-2."
+    },
     "ocppapiOcpp21TypesV1DataEnumType": {
       "type": "string",
       "enum": [
@@ -15845,6 +16248,25 @@
         }
       },
       "description": "EVSEType is a class (OCPP 2.1 Part 2, Datatypes, section 2.47). Electric\nVehicle Supply Equipment."
+    },
+    "ocppapiOcpp21TypesV1EnergyTransferModeEnumType": {
+      "type": "string",
+      "enum": [
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT_DER",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_DER",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_BPT",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP_BPT",
+        "ENERGY_TRANSFER_MODE_ENUM_TYPE_WPT"
+      ],
+      "default": "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
+      "description": "EnergyTransferModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.37).\n\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE: AC_single_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE: AC_two_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE: AC_three_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC: DC.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT: AC_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT_DER: AC_BPT_DER.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_DER: AC_DER.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_BPT: DC_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP: DC_ACDP.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP_BPT: DC_ACDP_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_WPT: WPT."
     },
     "ocppapiOcpp21TypesV1EventDataType": {
       "type": "object",
@@ -16662,6 +17084,18 @@
         }
       },
       "description": "NetworkConnectionProfileType is a class (OCPP 2.1 Part 2, Datatypes,\nsection 2.71). The NetworkConnectionProfile defines the functional and\ntechnical parameters of a communication link."
+    },
+    "ocppapiOcpp21TypesV1NotifyEVChargingNeedsStatusEnumType": {
+      "type": "string",
+      "enum": [
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING",
+        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_NO_CHARGING_PROFILE"
+      ],
+      "default": "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
+      "description": "NotifyEVChargingNeedsStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.70). Returns whether the CSMS has been able to process\nthe message successfully. It does not imply that the evChargingNeeds can be\nmet with the current charging profile.\n\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING: Processing.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_NO_CHARGING_PROFILE: NoChargingProfile."
     },
     "ocppapiOcpp21TypesV1OCPPInterfaceEnumType": {
       "type": "string",
@@ -17628,32 +18062,6 @@
       "default": "LOCATION_UNSPECIFIED",
       "description": "Location is the location of a SampledValue (OCPP 1.6, section 7.30).\n\n - LOCATION_UNSPECIFIED: Not a spec value.\n - LOCATION_BODY: Body.\n - LOCATION_CABLE: Cable.\n - LOCATION_EV: EV.\n - LOCATION_INLET: Inlet.\n - LOCATION_OUTLET: Outlet."
     },
-    "v1ACChargingParametersType": {
-      "type": "object",
-      "properties": {
-        "energyAmount": {
-          "type": "string",
-          "description": "Required. Amount of energy requested (in Wh). This includes energy\nrequired for preconditioning. Relates to: + *ISO 15118-2*:\nAC_EVChargeParameterType: EAmount + *ISO 15118-20*:\nDynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The\ndecimal text, for example \"16.5\"."
-        },
-        "evMinCurrent": {
-          "type": "string",
-          "description": "Required. Minimum current (amps) supported by the electric vehicle (per\nphase). Relates to: + *ISO 15118-2*: AC_EVChargeParameterType:\nEVMinCurrent. The decimal text, for example \"16.5\"."
-        },
-        "evMaxCurrent": {
-          "type": "string",
-          "description": "Required. Maximum current (amps) supported by the electric vehicle (per\nphase). Includes cable capacity. Relates to: + *ISO 15118-2*:\nAC_EVChargeParameterType: EVMaxCurrent. The decimal text, for example\n\"16.5\"."
-        },
-        "evMaxVoltage": {
-          "type": "string",
-          "description": "Required. Maximum voltage supported by the electric vehicle. Relates to:\n+ *ISO 15118-2*: AC_EVChargeParameterType: EVMaxVoltage. The decimal\ntext, for example \"16.5\"."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ACChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.2). EV AC charging parameters for ISO 15118-2."
-    },
     "v1AFRRSignalResponse": {
       "type": "object",
       "properties": {
@@ -18077,60 +18485,6 @@
       ],
       "default": "CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED",
       "description": "ChargingLimitSourceEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.11). Represents the source of the charging limit.\n\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS: EMS.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER: Other.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO: SO.\n - CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO: CSO."
-    },
-    "v1ChargingNeedsType": {
-      "type": "object",
-      "properties": {
-        "acChargingParameters": {
-          "$ref": "#/definitions/v1ACChargingParametersType",
-          "description": "Optional. EV AC charging parameters for ISO 15118-2."
-        },
-        "derChargingParameters": {
-          "$ref": "#/definitions/v1DERChargingParametersType",
-          "title": "Optional. (2.1) DERChargingParametersType is used in ChargingNeedsType\nduring an ISO 15118-20 session for AC_BPT_DER to report the inverter\nsettings related to DER control that were agreed between EVSE and EV.\nFields starting with \"ev\" contain values from the EV. Other fields\ncontain a value that is supported by both EV and EVSE.\nDERChargingParametersType type is only relevant in case of an ISO\n15118-20 AC_BPT_DER/AC_DER charging session. NOTE: All these fields have\nvalues greater or equal to zero (i.e. are non-negative)"
-        },
-        "evEnergyOffer": {
-          "$ref": "#/definitions/v1EVEnergyOfferType",
-          "description": "Optional. (2.1) A schedule of the energy amount over time that EV is\nwilling to discharge. A negative value indicates the willingness to\ndischarge under specific conditions, a positive value indicates that the\nEV currently is not able to offer energy to discharge."
-        },
-        "requestedEnergyTransfer": {
-          "$ref": "#/definitions/v1EnergyTransferModeEnumType",
-          "description": "Required."
-        },
-        "dcChargingParameters": {
-          "$ref": "#/definitions/v1DCChargingParametersType",
-          "description": "Optional. EV DC charging parameters for ISO 15118-2."
-        },
-        "v2xChargingParameters": {
-          "$ref": "#/definitions/v1V2XChargingParametersType",
-          "description": "Optional. Charging parameters for ISO 15118-20, also supporting V2X\ncharging/discharging.+ All values are greater or equal to zero, with the\nexception of EVMinEnergyRequest, EVMaxEnergyRequest,\nEVTargetEnergyRequest, EVMinV2XEnergyRequest and EVMaxV2XEnergyRequest."
-        },
-        "availableEnergyTransfer": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/v1EnergyTransferModeEnumType"
-          },
-          "description": "Optional. (2.1) Modes of energy transfer that are marked as available by\nEV."
-        },
-        "controlMode": {
-          "$ref": "#/definitions/v1ControlModeEnumType",
-          "title": "Optional. (2.1) Indicates whether EV wants to operate in Dynamic or\nScheduled mode. When absent, Scheduled mode is assumed for backwards\ncompatibility. + *ISO 15118-20:* +\nServiceSelectionReq(SelectedEnergyTransferService)"
-        },
-        "mobilityNeedsMode": {
-          "$ref": "#/definitions/v1MobilityNeedsModeEnumType",
-          "title": "Optional. (2.1) Value of EVCC indicates that EV determines min/target SOC\nand departure time. + A value of EVCC_SECC indicates that charging\nstation or CSMS may also update min/target SOC and departure time. + *ISO\n15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)"
-        },
-        "departureTime": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Optional. Estimated departure time of the EV. + *ISO 15118-2:*\nAC/DC_EVChargeParameterType: DepartureTime + *ISO 15118-20:*\nDynamic/Scheduled_SEReqControlModeType: DepartureTIme."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "ChargingNeedsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.14)."
     },
     "v1ChargingPeriodType": {
       "type": "object",
@@ -18669,51 +19023,6 @@
       },
       "description": "CreateStationResponse returns the station."
     },
-    "v1DCChargingParametersType": {
-      "type": "object",
-      "properties": {
-        "evMaxCurrent": {
-          "type": "string",
-          "description": "Required. Maximum current (in A) supported by the electric vehicle.\nIncludes cable capacity. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType:EVMaximumCurrentLimit. The decimal text, for\nexample \"16.5\"."
-        },
-        "evMaxVoltage": {
-          "type": "string",
-          "description": "Required. Maximum voltage supported by the electric vehicle. Relates to:\n+ *ISO 15118-2*: DC_EVChargeParameterType: EVMaximumVoltageLimit. The\ndecimal text, for example \"16.5\"."
-        },
-        "evMaxPower": {
-          "type": "string",
-          "description": "Optional. Maximum power (in W) supported by the electric vehicle.\nRequired for DC charging. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: EVMaximumPowerLimit. The decimal text, for\nexample \"16.5\"."
-        },
-        "evEnergyCapacity": {
-          "type": "string",
-          "description": "Optional. Capacity of the electric vehicle battery (in Wh). Relates to: +\n*ISO 15118-2*: DC_EVChargeParameterType: EVEnergyCapacity. The decimal\ntext, for example \"16.5\"."
-        },
-        "energyAmount": {
-          "type": "string",
-          "description": "Optional. Amount of energy requested (in Wh). This inludes energy\nrequired for preconditioning. Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: EVEnergyRequest. The decimal text, for example\n\"16.5\"."
-        },
-        "stateOfCharge": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Energy available in the battery (in percent of the battery\ncapacity) Relates to: + *ISO 15118-2*: DC_EVChargeParameterType:\nDC_EVStatus: EVRESSSOC."
-        },
-        "fullSoC": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Percentage of SoC at which the EV considers the battery fully\ncharged. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: FullSOC."
-        },
-        "bulkSoC": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Optional. Percentage of SoC at which the EV considers a fast charging\nprocess to end. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:\nDC_EVChargeParameterType: BulkSOC."
-        },
-        "customData": {
-          "type": "string",
-          "description": "Optional. A CustomDataType, as JSON text."
-        }
-      },
-      "description": "DCChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.33). EV DC charging parameters for ISO 15118-2."
-    },
     "v1DERChargingParametersType": {
       "type": "object",
       "properties": {
@@ -19238,25 +19547,6 @@
         }
       },
       "description": "EVPriceRuleType is a class (OCPP 2.1 Part 2, Datatypes, section 2.46).\n(2.1) An entry in price schedule over time for which EV is willing to\ndischarge."
-    },
-    "v1EnergyTransferModeEnumType": {
-      "type": "string",
-      "enum": [
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT_DER",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_DER",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_BPT",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP_BPT",
-        "ENERGY_TRANSFER_MODE_ENUM_TYPE_WPT"
-      ],
-      "default": "ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED",
-      "description": "EnergyTransferModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.37).\n\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE: AC_single_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE: AC_two_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE: AC_three_phase.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC: DC.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT: AC_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT_DER: AC_BPT_DER.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_DER: AC_DER.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_BPT: DC_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP: DC_ACDP.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP_BPT: DC_ACDP_BPT.\n - ENERGY_TRANSFER_MODE_ENUM_TYPE_WPT: WPT."
     },
     "v1EnterServiceGetType": {
       "type": "object",
@@ -20159,46 +20449,6 @@
         }
       },
       "description": "NotifyDERStartStopRequest is sent by the Charging Station (OCPP 2.1 Part 2,\nMessages, section 1.48)."
-    },
-    "v1NotifyEVChargingNeeds": {
-      "type": "object",
-      "properties": {
-        "request": {
-          "$ref": "#/definitions/ocpp21MessagesV1NotifyEVChargingNeedsRequest",
-          "description": "What the Charging Station sent."
-        },
-        "response": {
-          "$ref": "#/definitions/ocpp21MessagesV1NotifyEVChargingNeedsResponse",
-          "description": "What the engine answered."
-        }
-      },
-      "description": "NotifyEVChargingNeeds is a NotifyEVChargingNeedsRequest and its answer."
-    },
-    "v1NotifyEVChargingNeedsStatusEnumType": {
-      "type": "string",
-      "enum": [
-        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
-        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED",
-        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED",
-        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING",
-        "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_NO_CHARGING_PROFILE"
-      ],
-      "default": "NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED",
-      "description": "NotifyEVChargingNeedsStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.70). Returns whether the CSMS has been able to process\nthe message successfully. It does not imply that the evChargingNeeds can be\nmet with the current charging profile.\n\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED: Not a spec value.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED: Accepted.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED: Rejected.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING: Processing.\n - NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_NO_CHARGING_PROFILE: NoChargingProfile."
-    },
-    "v1NotifyEVChargingSchedule": {
-      "type": "object",
-      "properties": {
-        "request": {
-          "$ref": "#/definitions/ocpp21MessagesV1NotifyEVChargingScheduleRequest",
-          "description": "What the Charging Station sent."
-        },
-        "response": {
-          "$ref": "#/definitions/ocpp21MessagesV1NotifyEVChargingScheduleResponse",
-          "description": "What the engine answered."
-        }
-      },
-      "description": "NotifyEVChargingSchedule is a NotifyEVChargingScheduleRequest and its answer."
     },
     "v1NotifyPeriodicEventStream": {
       "type": "object",
