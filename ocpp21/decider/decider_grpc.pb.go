@@ -61,6 +61,7 @@ const (
 //     because every field of it is optional.
 //   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
 //     The Charging Station sends a TransactionEvent again (E13).
+//   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
 //     NoChargingProfile when the request has a controlMode, which only
@@ -69,8 +70,8 @@ const (
 //     of it is optional.
 //   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
 //   - PullDynamicScheduleUpdate: status Rejected.
-//   - DataTransfer, Get15118EVCertificate, NotifyEVChargingSchedule,
-//     VatNumberValidation: CALLERROR InternalError.
+//   - DataTransfer, NotifyEVChargingSchedule, VatNumberValidation: CALLERROR
+//     InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -285,6 +286,7 @@ func (c *deciderServiceClient) VatNumberValidation(ctx context.Context, in *VatN
 //     because every field of it is optional.
 //   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
 //     The Charging Station sends a TransactionEvent again (E13).
+//   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
 //     NoChargingProfile when the request has a controlMode, which only
@@ -293,8 +295,8 @@ func (c *deciderServiceClient) VatNumberValidation(ctx context.Context, in *VatN
 //     of it is optional.
 //   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
 //   - PullDynamicScheduleUpdate: status Rejected.
-//   - DataTransfer, Get15118EVCertificate, NotifyEVChargingSchedule,
-//     VatNumberValidation: CALLERROR InternalError.
+//   - DataTransfer, NotifyEVChargingSchedule, VatNumberValidation: CALLERROR
+//     InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.

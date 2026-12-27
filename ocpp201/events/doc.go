@@ -24,6 +24,8 @@
 //	ClearedChargingLimit             use case K13
 //	NotifyChargingLimit              use cases K12 and K14
 //	ReportChargingProfiles           use case K09
+//	NotifyEVChargingNeeds            use cases K15 and K17, with the answer
+//	NotifyEVChargingSchedule         use cases K15 to K17, with the answer
 //
 // When the engine refuses a CALL, no event above tells of it. This one does,
 // with the payload as the Charging Station sent it:

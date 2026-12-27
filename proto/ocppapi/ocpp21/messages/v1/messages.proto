@@ -600,7 +600,7 @@ message NotifyEVChargingScheduleRequest {
   ocppapi.ocpp21.types.v1.ChargingScheduleType charging_schedule = 2;
 
   // Required. The charging schedule contained in this notification applies to
-  // an EVSE. EvseId must be 0.
+  // an EVSE. EvseId must be > 0.
   int32 evse_id = 3;
 
   // Optional. (2.1) Id of the _chargingSchedule_ that EV selected from the

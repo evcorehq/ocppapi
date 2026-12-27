@@ -55,6 +55,28 @@ enum Encoding {
   ENCODING_JSON = 2;
 }
 
+// ACChargingParametersType is a class (OCPP 2.0.1 Part 2, Datatypes, section
+// 2.1). EV AC charging parameters.
+message ACChargingParametersType {
+  // Required. Amount of energy requested (in Wh). This includes energy
+  // required for preconditioning.
+  int32 energy_amount = 1;
+
+  // Required. Minimum current (amps) supported by the electric vehicle (per
+  // phase).
+  int32 ev_min_current = 2;
+
+  // Required. Maximum current (amps) supported by the electric vehicle (per
+  // phase). Includes cable capacity.
+  int32 ev_max_current = 3;
+
+  // Required. Maximum voltage supported by the electric vehicle.
+  int32 ev_max_voltage = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(encoding) = ENCODING_JSON];
+}
+
 // AdditionalInfoType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.2).
 // Contains a case insensitive identifier to use for the authorization and the
 // type of authorization to support multiple forms of identifiers.
@@ -175,6 +197,24 @@ message ChargingLimitType {
 
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(encoding) = ENCODING_JSON];
+}
+
+// ChargingNeedsType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.8).
+message ChargingNeedsType {
+  // Optional. EV AC charging parameters.
+  ACChargingParametersType ac_charging_parameters = 1;
+
+  // Optional. EV DC charging parameters.
+  DCChargingParametersType dc_charging_parameters = 2;
+
+  // Required. Mode of energy transfer requested by the EV.
+  EnergyTransferModeEnumType requested_energy_transfer = 3;
+
+  // Optional. Estimated departure time of the EV.
+  google.protobuf.Timestamp departure_time = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(encoding) = ENCODING_JSON];
 }
 
 // ChargingProfileCriterionType is a class (OCPP 2.0.1 Part 2, Datatypes,
@@ -474,6 +514,43 @@ message CostType {
 
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(encoding) = ENCODING_JSON];
+}
+
+// DCChargingParametersType is a class (OCPP 2.0.1 Part 2, Datatypes, section
+// 2.21). EV DC charging parameters.
+message DCChargingParametersType {
+  // Required. Maximum current (amps) supported by the electric vehicle.
+  // Includes cable capacity.
+  int32 ev_max_current = 1;
+
+  // Required. Maximum voltage supported by the electric vehicle.
+  int32 ev_max_voltage = 2;
+
+  // Optional. Amount of energy requested (in Wh). This inludes energy
+  // required for preconditioning.
+  optional int32 energy_amount = 3;
+
+  // Optional. Maximum power (in W) supported by the electric vehicle.
+  // Required for DC charging.
+  optional int32 ev_max_power = 4;
+
+  // Optional. Energy available in the battery (in percent of the battery
+  // capacity)
+  optional int32 state_of_charge = 5;
+
+  // Optional. Capacity of the electric vehicle battery (in Wh)
+  optional int32 ev_energy_capacity = 6;
+
+  // Optional. Percentage of SoC at which the EV considers the battery fully
+  // charged. (possible values: 0 - 100)
+  optional int32 full_so_c = 7;
+
+  // Optional. Percentage of SoC at which the EV considers a fast charging
+  // process to end. (possible values: 0 - 100)
+  optional int32 bulk_so_c = 8;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 9 [(encoding) = ENCODING_JSON];
 }
 
 // EventDataType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.22).
@@ -1506,6 +1583,17 @@ enum CancelReservationStatusEnumType {
   CANCEL_RESERVATION_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
 }
 
+// CertificateActionEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
+// section 3.7). Defines whether certificate needs to be installed or updated.
+enum CertificateActionEnumType {
+  // Not a spec value.
+  CERTIFICATE_ACTION_ENUM_TYPE_UNSPECIFIED = 0;
+  // Install.
+  CERTIFICATE_ACTION_ENUM_TYPE_INSTALL = 1 [(spec_value) = "Install"];
+  // Update.
+  CERTIFICATE_ACTION_ENUM_TYPE_UPDATE = 2 [(spec_value) = "Update"];
+}
+
 // CertificateSignedStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
 // Datatypes, section 3.8). Returns whether certificate signing has been
 // accepted, otherwise rejected.
@@ -1866,6 +1954,21 @@ enum DisplayMessageStatusEnumType {
   DISPLAY_MESSAGE_STATUS_ENUM_TYPE_UNKNOWN_TRANSACTION = 6 [(spec_value) = "UnknownTransaction"];
 }
 
+// EnergyTransferModeEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
+// section 3.30). Mode of energy transfer requested by the EV.
+enum EnergyTransferModeEnumType {
+  // Not a spec value.
+  ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED = 0;
+  // DC.
+  ENERGY_TRANSFER_MODE_ENUM_TYPE_DC = 1 [(spec_value) = "DC"];
+  // AC_single_phase.
+  ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE = 2 [(spec_value) = "AC_single_phase"];
+  // AC_two_phase.
+  ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE = 3 [(spec_value) = "AC_two_phase"];
+  // AC_three_phase.
+  ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE = 4 [(spec_value) = "AC_three_phase"];
+}
+
 // EventNotificationEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
 // section 3.31). Specifies the event notification type of the message.
 enum EventNotificationEnumType {
@@ -1973,6 +2076,18 @@ enum GetCertificateIdUseEnumType {
   GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN = 4 [(spec_value) = "V2GCertificateChain"];
   // ManufacturerRootCertificate.
   GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE = 5 [(spec_value) = "ManufacturerRootCertificate"];
+}
+
+// GetCertificateStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.37). This indicates whether the charging station was
+// able to retrieve the OCSP certificate status.
+enum GetCertificateStatusEnumType {
+  // Not a spec value.
+  GET_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  GET_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // Failed.
+  GET_CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2 [(spec_value) = "Failed"];
 }
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
@@ -2092,6 +2207,18 @@ enum InstallCertificateUseEnumType {
   INSTALL_CERTIFICATE_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE = 3 [(spec_value) = "CSMSRootCertificate"];
   // ManufacturerRootCertificate.
   INSTALL_CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE = 4 [(spec_value) = "ManufacturerRootCertificate"];
+}
+
+// Iso15118EVCertificateStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.46). Indicates whether the message was processed
+// properly.
+enum Iso15118EVCertificateStatusEnumType {
+  // Not a spec value.
+  ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // Failed.
+  ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2 [(spec_value) = "Failed"];
 }
 
 // LocationEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes, section
@@ -2323,6 +2450,21 @@ enum MutabilityEnumType {
   MUTABILITY_ENUM_TYPE_WRITE_ONLY = 2 [(spec_value) = "WriteOnly"];
   // ReadWrite.
   MUTABILITY_ENUM_TYPE_READ_WRITE = 3 [(spec_value) = "ReadWrite"];
+}
+
+// NotifyEVChargingNeedsStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
+// Datatypes, section 3.59). Returns whether the CSMS has been able to process
+// the message successfully. It does not imply that the evChargingNeeds can be
+// met with the current charging profile.
+enum NotifyEVChargingNeedsStatusEnumType {
+  // Not a spec value.
+  NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
+  // Rejected.
+  NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
+  // Processing.
+  NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING = 3 [(spec_value) = "Processing"];
 }
 
 // OCPPInterfaceEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,
