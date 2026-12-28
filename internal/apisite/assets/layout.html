@@ -1,0 +1,51 @@
+{{define "head"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{.Title}} · ocppapi</title>
+<meta name="description" content="{{.Summary}}">
+<link rel="stylesheet" href="style.css">
+{{if ne .Template "rest"}}<link rel="stylesheet" href="content.css">
+{{end}}</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">ocppapi</a>
+<nav aria-label="Pages">{{$file := .File}}{{range .Pages}}
+<a href="{{.File}}"{{if eq .File $file}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+</nav>
+</header>
+{{end}}
+
+{{define "foot"}}
+<footer class="bottom">
+<p>This site is generated from the <a href="https://github.com/evcorehq/ocppapi/tree/main/proto">protos of ocppapi</a>.
+<a href="https://github.com/evcorehq/ocppapi">Source</a> ·
+<a href="https://pkg.go.dev/github.com/evcorehq/ocppapi">Go packages</a> · MIT license</p>
+</footer>
+</body>
+</html>
+{{end}}
+
+{{define "filter"}}
+<script>
+// Show only the links that hold the text of the filter.
+const filter = document.querySelector('#filter');
+filter.addEventListener('input', () => {
+  const wanted = filter.value.trim().toLowerCase();
+  for (const item of document.querySelectorAll('.contents li')) {
+    item.hidden = !item.textContent.toLowerCase().includes(wanted);
+  }
+  for (const group of document.querySelectorAll('.contents details')) {
+    group.hidden = !group.querySelector('li:not([hidden])');
+    if (wanted !== '') group.open = true;
+  }
+});
+// On a small screen the contents start closed.
+if (matchMedia('(max-width: 60rem)').matches) {
+  document.querySelector('.contents').open = false;
+}
+</script>
+{{end}}

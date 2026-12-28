@@ -13,7 +13,7 @@ import (
 // response with the content type application/json.
 func ExampleDocument() {
 	var document struct {
-		Swagger string         `json:"swagger"`
+		OpenAPI string         `json:"openapi"`
 		Paths   map[string]any `json:"paths"`
 	}
 
@@ -25,7 +25,7 @@ func ExampleDocument() {
 	}
 
 	_, hasStations := document.Paths["/v1/stations"]
-	fmt.Println("OpenAPI", document.Swagger, hasStations)
+	fmt.Println("OpenAPI", document.OpenAPI, hasStations)
 	// Output:
-	// OpenAPI 2.0 true
+	// OpenAPI 3.1.1 true
 }

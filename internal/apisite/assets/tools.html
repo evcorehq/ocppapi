@@ -1,0 +1,30 @@
+{{define "tools"}}{{template "head" .}}
+<div class="columns">
+<details class="contents" open>
+<summary>On this page</summary>
+<label for="filter">Filter</label>
+<input id="filter" type="search" placeholder="Name of a tool" autocomplete="off">
+<nav aria-label="On this page"><details open><summary>Tools</summary><ul>
+{{range .Tools}}<li><a href="#{{.Name}}">{{.Name}}</a></li>
+{{end}}</ul></details></nav>
+</details>
+<main id="content">
+<h1>{{.Title}}</h1>
+<p class="lead">{{.Summary}}</p>
+<p>The engine serves them at <code>/mcp</code>, with the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Each request needs the API token. The arguments of a tool are the JSON form of the gRPC request, and its result is the JSON form of the response.</p>
+{{range .Tools}}
+<article>
+<h3 id="{{.Name}}"><a href="#{{.Name}}">{{.Name}}</a>{{if .ReadOnly}} <span class="badge">read-only</span>{{end}}</h3>
+<p class="prose">{{.Description}}</p>
+<p><a href="{{.Page}}">The gRPC method</a></p>
+{{if .Arguments}}<table class="fields">
+<thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+{{range .Arguments}}<tr><td><code>{{.Name}}</code></td><td>{{.Type}}</td><td>{{.Description}}</td></tr>
+{{end}}</tbody>
+</table>{{else}}<p class="empty">No arguments.</p>{{end}}
+</article>
+{{end}}
+</main>
+</div>
+{{template "filter" .}}{{template "foot" .}}{{end}}

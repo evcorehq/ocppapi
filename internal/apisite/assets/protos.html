@@ -1,0 +1,76 @@
+{{define "protos"}}{{template "head" .}}
+<div class="columns">
+{{template "contents" .}}
+<main id="content">
+<h1>{{.Title}}</h1>
+<p class="lead">{{.Summary}}</p>
+{{template "files" .}}
+</main>
+</div>
+{{template "filter" .}}{{template "foot" .}}{{end}}
+
+{{define "contents"}}
+<details class="contents" open>
+<summary>On this page</summary>
+<label for="filter">Filter</label>
+<input id="filter" type="search" placeholder="Name of an operation or type" autocomplete="off">
+<nav aria-label="On this page">
+{{range .Files}}{{range .Services}}<details open><summary>{{.Name}}</summary><ul>
+{{range .Methods}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
+{{end}}</ul></details>
+{{end}}{{end}}{{range .Files}}{{if or .Messages .Enums}}<details{{if not .Services}} open{{end}}><summary>Types of {{.Package}}</summary><ul>
+{{range .Messages}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
+{{end}}{{range .Enums}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
+{{end}}</ul></details>
+{{end}}{{end}}</nav>
+</details>
+{{end}}
+
+{{define "type"}}{{if .Anchor}}<a href="#{{.Anchor}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}{{end}}
+
+{{define "files"}}
+{{range .Files}}{{range .Services}}
+<section>
+<h2 id="{{.ID}}">{{.Name}}</h2>
+{{.Comment}}
+{{range .Methods}}
+<article>
+<h3 id="{{.ID}}"><a href="#{{.ID}}">{{.Name}}</a></h3>
+<p class="signature">{{template "type" .Request}} <span aria-label="returns">→</span> {{if .Stream}}stream of {{end}}{{template "type" .Response}}</p>
+{{.Comment}}
+</article>
+{{end}}
+</section>
+{{end}}{{end}}
+{{range .Files}}{{if or .Messages .Enums}}
+<section>
+<h2>Types of {{.Package}}</h2>
+<p><a href="https://github.com/evcorehq/ocppapi/blob/main/proto/{{.Source}}">{{.Source}}</a></p>
+{{.Comment}}
+{{range .Messages}}
+<article>
+<h3 id="{{.ID}}"><a href="#{{.ID}}">{{.Name}}</a></h3>
+{{.Comment}}
+{{if .Fields}}<table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+{{range .Fields}}<tr><td><code>{{.Name}}</code> <span class="number" title="Field number">{{.Number}}</span></td><td>{{if .Repeated}}repeated {{end}}{{template "type" .Type}}{{if .Choice}}<span class="choice">one of {{.Choice}}</span>{{end}}</td><td>{{.Comment}}</td></tr>
+{{end}}</tbody>
+</table>{{else}}<p class="empty">No fields.</p>{{end}}
+</article>
+{{end}}
+{{range .Enums}}
+<article>
+<h3 id="{{.ID}}"><a href="#{{.ID}}">{{.Name}}</a></h3>
+{{.Comment}}
+<table class="fields values">
+<thead><tr><th>Value</th><th>Number</th><th>Description</th></tr></thead>
+<tbody>
+{{range .Values}}<tr><td><code>{{.Name}}</code></td><td>{{.Number}}</td><td>{{.Comment}}</td></tr>
+{{end}}</tbody>
+</table>
+</article>
+{{end}}
+</section>
+{{end}}{{end}}
+{{end}}

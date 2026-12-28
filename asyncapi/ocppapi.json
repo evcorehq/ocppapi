@@ -1,0 +1,414 @@
+{
+  "asyncapi": "3.1.0",
+  "info": {
+    "title": "evcore gateway contract",
+    "version": "v1",
+    "description": "The messages between the OCPP-J gateway, which holds the sockets of the charging stations, and the core, which runs the OCPP sessions. They travel through the queue of [ocppqueue](https://github.com/evcorehq/ocppqueue), whose server the operator of the engine chooses.\n\nThe body of each message is binary Protocol Buffers. The schemas show its fields under their names in [gateway.proto](https://github.com/evcorehq/ocppapi/blob/main/proto/ocppapi/gateway/v1/gateway.proto).\n\nDelivery is at least once, so a receiver applies a repeated message only once. The queue keeps the messages with the same key in order.",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/evcorehq/ocppapi/blob/main/LICENSE"
+    }
+  },
+  "defaultContentType": "application/x-protobuf",
+  "channels": {
+    "core": {
+      "address": "core",
+      "title": "To the core",
+      "description": "All core instances read this destination together.",
+      "messages": {
+        "CoreInput": {
+          "$ref": "#/components/messages/CoreInput"
+        }
+      }
+    },
+    "node": {
+      "address": "gateway/{gatewayId}/{bootId}",
+      "title": "To one gateway node",
+      "description": "One run of a gateway node reads this destination.",
+      "parameters": {
+        "gatewayId": {
+          "description": "The gateway node: GatewayMessage.gateway_id."
+        },
+        "bootId": {
+          "description": "The run of the node, a UUID of version 7: GatewayMessage.boot_id."
+        }
+      },
+      "messages": {
+        "CoreMessage": {
+          "$ref": "#/components/messages/CoreMessage"
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveFromGateway": {
+      "action": "receive",
+      "summary": "The core gets a message of a gateway node, or of another core instance.",
+      "channel": {
+        "$ref": "#/channels/core"
+      }
+    },
+    "sendToGateway": {
+      "action": "send",
+      "summary": "The core sends a message to the gateway node that holds the socket of a station.",
+      "channel": {
+        "$ref": "#/channels/node"
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "CoreInput": {
+        "name": "ocppapi.gateway.v1.CoreInput",
+        "title": "CoreInput",
+        "summary": "A message to the core.",
+        "description": "The queue key is `station/{operator_slug}/{station_id}` in lower case, or `gateway/{gateway_id}` for a NodeHeartbeat.",
+        "payload": {
+          "$ref": "#/components/schemas/CoreInput"
+        }
+      },
+      "CoreMessage": {
+        "name": "ocppapi.gateway.v1.CoreMessage",
+        "title": "CoreMessage",
+        "summary": "A message to a gateway node.",
+        "description": "The queue key is `station/{operator_slug}/{station_id}` in lower case.",
+        "payload": {
+          "$ref": "#/components/schemas/CoreMessage"
+        }
+      }
+    },
+    "schemas": {
+      "Accepted": {
+        "type": "object",
+        "description": "Accepted tells the gateway to complete the WebSocket upgrade.",
+        "properties": {
+          "subprotocol": {
+            "type": "string",
+            "description": "The subprotocol to put in the Sec-WebSocket-Protocol header of the response. Empty when the core agrees to none of the offered subprotocols: the gateway then completes the handshake without the header and closes the socket at once with 1002 Protocol Error (OCPP-J 1.6 section 3.2; OCPP 2.0.1 part 4 section 3.2; OCPP 2.1 part 4 section 3.3). It sends Closed for it. No Close from the core is needed."
+          }
+        }
+      },
+      "Close": {
+        "type": "object",
+        "description": "Close tells the gateway to close the socket.",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "uint32",
+            "description": "The WebSocket close code to send (RFC 6455 section 7.4), for example 1000 for a normal closure."
+          },
+          "reason": {
+            "type": "string",
+            "description": "The close reason to send. Empty for none. RFC 6455 limits it to 123 bytes."
+          }
+        }
+      },
+      "Closed": {
+        "type": "object",
+        "description": "Closed tells the core that the socket closed, by either side or because the connection failed.",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "uint32",
+            "description": "The WebSocket close code (RFC 6455 section 7.4), for example 1000 for a normal closure. 1006 when the connection dropped without a close frame."
+          },
+          "reason": {
+            "type": "string",
+            "description": "The close reason from the close frame. Empty when there was none."
+          }
+        }
+      },
+      "Connect": {
+        "type": "object",
+        "description": "Connect tells the core that a station asks to open a WebSocket. The gateway sends it before it completes the HTTP upgrade, and holds the request until ConnectResult comes back.\n\nIt carries the facts of the HTTP request that the core needs to decide, as the gateway saw them. The gateway checks none of them against OCPP.\n\nWhen no ConnectResult arrives within 10 seconds, for example because the core is away, the gateway refuses the upgrade itself with HTTP 503 and sends Closed for the connection. The station retries with back-off (OCPP-J 1.6 errata v1.0 item 3.3).",
+        "properties": {
+          "authorization": {
+            "type": "string",
+            "description": "The value of the HTTP Authorization header, unchanged, for example \"Basic <base64>\". Empty when the request had none. Security profiles 1 and 2 use it."
+          },
+          "client_certificates": {
+            "type": "array",
+            "description": "The client certificate chain the station presented in the TLS handshake, each certificate in DER form, the station's own certificate first. The gateway has verified the chain against its trusted CA certificates. Empty when the station presented none. Security profile 3 uses it.",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            }
+          },
+          "gateway_id": {
+            "type": "string",
+            "description": "Deprecated: use GatewayMessage.gateway_id. The gateway leaves it empty. It stays because the contract only grows.",
+            "deprecated": true
+          },
+          "subprotocols": {
+            "type": "array",
+            "description": "The values of the Sec-WebSocket-Protocol header, in the order the station offered them, for example \"ocpp1.6\" or \"ocpp2.0.1\". Empty when the station offered none.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tls": {
+            "type": "boolean",
+            "description": "True when the station connected over TLS (wss). Security profiles 2 and 3 need TLS."
+          }
+        }
+      },
+      "ConnectResult": {
+        "type": "object",
+        "description": "ConnectResult tells the gateway how to answer a Connect.",
+        "properties": {
+          "accepted": {
+            "$ref": "#/components/schemas/Accepted",
+            "description": "Complete the WebSocket upgrade."
+          },
+          "refused": {
+            "$ref": "#/components/schemas/Refused",
+            "description": "Refuse the upgrade with an HTTP status."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "accepted"
+            ]
+          },
+          {
+            "required": [
+              "refused"
+            ]
+          }
+        ]
+      },
+      "CoreInput": {
+        "type": "object",
+        "description": "CoreInput is the body of every message to the core.",
+        "properties": {
+          "core_message": {
+            "type": "string",
+            "format": "binary",
+            "description": "A message from one core instance to all of them, for example a command of the CSMS that waits for its turn. It uses the key of the station, so it keeps its place between the frames. Only the core knows its format. A gateway never sends it."
+          },
+          "gateway_message": {
+            "$ref": "#/components/schemas/GatewayMessage",
+            "description": "A message about one station. Its queue key is the key of the station."
+          },
+          "node_heartbeat": {
+            "$ref": "#/components/schemas/NodeHeartbeat",
+            "description": "A gateway node is alive. Its queue key is the key of the node."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "gateway_message"
+            ]
+          },
+          {
+            "required": [
+              "node_heartbeat"
+            ]
+          },
+          {
+            "required": [
+              "core_message"
+            ]
+          }
+        ]
+      },
+      "CoreMessage": {
+        "type": "object",
+        "description": "CoreMessage is one message from the core to the gateway node that holds a station's socket. The core learns that node from GatewayMessage.gateway_id.",
+        "properties": {
+          "close": {
+            "$ref": "#/components/schemas/Close",
+            "description": "Close the socket."
+          },
+          "connect_result": {
+            "$ref": "#/components/schemas/ConnectResult",
+            "description": "Complete or refuse the WebSocket upgrade."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The socket that this message is for, as in GatewayMessage.connection_id. The gateway drops a message whose socket is already closed."
+          },
+          "frame_handled": {
+            "$ref": "#/components/schemas/FrameHandled",
+            "description": "The core is done with a Frame."
+          },
+          "gateway_id": {
+            "type": "string",
+            "description": "The gateway node that must take this message: the gateway_id of the GatewayMessages of this connection."
+          },
+          "operator_slug": {
+            "type": "string",
+            "description": "The operator of the station, as in GatewayMessage.operator_slug."
+          },
+          "send": {
+            "$ref": "#/components/schemas/Send",
+            "description": "A frame to send to the station."
+          },
+          "station_id": {
+            "type": "string",
+            "description": "The charging station identity, as in GatewayMessage.station_id."
+          },
+          "traceparent": {
+            "type": "string",
+            "description": "The trace context of this message, as in GatewayMessage.traceparent. The gateway continues that trace. Empty or invalid: it starts a new one."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "connect_result"
+            ]
+          },
+          {
+            "required": [
+              "send"
+            ]
+          },
+          {
+            "required": [
+              "close"
+            ]
+          },
+          {
+            "required": [
+              "frame_handled"
+            ]
+          }
+        ]
+      },
+      "Frame": {
+        "type": "object",
+        "description": "Frame carries one WebSocket frame that the station sent.\n\nOCPP-J uses text frames only. A binary frame never becomes a Frame: the gateway closes the socket with code 1003 Unsupported Data (RFC 6455 section 7.4.1) and sends Closed.",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "binary",
+            "description": "The payload of the frame, byte for byte as received. OCPP-J uses text frames, so it is normally UTF-8 text. The gateway does not check it, so the core sees malformed input too and answers it as OCPP-J requires."
+          },
+          "number": {
+            "type": "integer",
+            "format": "uint64",
+            "description": "The number of the frame on its connection. The first one is 1, and each next one is 1 higher. The core drops a Frame that it has already applied. It names the Frame in FrameHandled."
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the gateway read the frame from the socket, by the gateway node's clock. The core uses it as the time of receipt, for example for a StatusNotification without a timestamp (OCPP 1.6 section 6.47), and not the time it takes the frame from the queue. So a frame that waited in the queue while the core was away keeps its real time. The gateway always sets it. When it is unset, the core falls back to the time it takes the frame and logs the gap."
+          }
+        }
+      },
+      "FrameHandled": {
+        "type": "object",
+        "description": "FrameHandled tells the gateway that the core is done with a Frame and with every earlier one of the connection. The core sends it before it removes the Frame from the queue, also when it dropped the Frame.\n\nThe gateway counts the frames that it sent and that have no FrameHandled yet. When a station has too many of them, or one that is too old, the gateway closes its socket (ADR 0030 section 2 of evcorehq/ocpp).",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "format": "uint64",
+            "description": "The number of the frame, as in Frame.number."
+          }
+        }
+      },
+      "GatewayMessage": {
+        "type": "object",
+        "description": "GatewayMessage is one message from a gateway node to the core.",
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "description": "The run of the gateway node, as in NodeHeartbeat.boot_id. With gateway_id it names the queue destination that the core answers to. A node that starts again reads a new destination, so it never gets a message for a socket that is gone."
+          },
+          "closed": {
+            "$ref": "#/components/schemas/Closed",
+            "description": "The socket closed."
+          },
+          "connect": {
+            "$ref": "#/components/schemas/Connect",
+            "description": "A station asks to open a WebSocket."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The socket that this message belongs to: a UUID of version 7. The gateway gives each socket a new id when the station connects, and never reuses it. A station that reconnects gets a new id, so a receiver can drop a message of an old socket."
+          },
+          "frame": {
+            "$ref": "#/components/schemas/Frame",
+            "description": "A frame the station sent."
+          },
+          "gateway_id": {
+            "type": "string",
+            "description": "The gateway node that holds the socket. The core sends every CoreMessage of this connection to this node."
+          },
+          "operator_slug": {
+            "type": "string",
+            "description": "The slug of the operator of the station: the subdomain of the WebSocket URL wss://{slug}.{domain}/{station_id}. A host name outside the domain belongs to the operator \"default\". The gateway does not check that the operator exists: the core refuses a Connect of an unknown one with 404. Empty means \"default\"."
+          },
+          "station_id": {
+            "type": "string",
+            "description": "The charging station identity: the last segment of the WebSocket URL path, percent-decoded (OCPP-J 1.6 section 3.1.1; OCPP 2.0.1 and 2.1 part 4 section 3.1.1). With operator_slug it names the station, and is the queue key."
+          },
+          "subprotocol": {
+            "type": "string",
+            "description": "The subprotocol agreed for this socket, for example \"ocpp1.6\". It picks the version engine. Empty on Connect, before the core has agreed to one. Also empty on the Closed that follows an Accepted with an empty subprotocol (1002), and on the Closed that follows a Connect that got no ConnectResult in time (503). After a Refused the gateway sends no Closed."
+          },
+          "traceparent": {
+            "type": "string",
+            "description": "The trace context of this message, in the format of the traceparent header (W3C Trace Context section 3.2), for example \"00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01\". The core continues that trace, so one trace shows the message in both programs. Empty or invalid: the core starts a new trace. It never changes how the core handles the message. A value that a station sends in a request header never goes here."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "connect"
+            ]
+          },
+          {
+            "required": [
+              "frame"
+            ]
+          },
+          {
+            "required": [
+              "closed"
+            ]
+          }
+        ]
+      },
+      "NodeHeartbeat": {
+        "type": "object",
+        "description": "NodeHeartbeat tells the core that a gateway node is alive. Each node sends one every 10 seconds, with the key of the node.\n\nA node with no heartbeat for 30 seconds is gone: the core closes all its connections, as if a Closed with code 1006 had arrived for each. A heartbeat with a new boot_id means that the node restarted: the core closes every connection of the node whose connection_id is older than the boot_id.\n\nA node that cannot send its heartbeat for 20 seconds closes all its sockets with 1011 Internal Error, so its sockets are gone before the core closes their connections at 30 seconds.",
+        "properties": {
+          "boot_id": {
+            "type": "string",
+            "description": "A UUID of version 7 that the node makes when it starts. Every connection_id of this run of the node is newer."
+          },
+          "gateway_id": {
+            "type": "string",
+            "description": "The gateway node, as in GatewayMessage.gateway_id."
+          }
+        }
+      },
+      "Refused": {
+        "type": "object",
+        "description": "Refused tells the gateway to refuse the WebSocket upgrade.",
+        "properties": {
+          "http_status": {
+            "type": "integer",
+            "format": "uint32",
+            "description": "The HTTP status code of the response, for example 404 when the core does not know the station (OCPP-J 1.6 section 3.2; OCPP 2.0.1 part 4 section 3.2; OCPP 2.1 part 4 section 3.3) or 401 when the Basic authentication fails (security profiles 1 and 2). The gateway adds the headers that HTTP requires for the status, such as WWW-Authenticate for 401."
+          }
+        }
+      },
+      "Send": {
+        "type": "object",
+        "description": "Send carries one WebSocket text frame for the gateway to send to the station.",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "binary",
+            "description": "The payload of the frame, byte for byte. The gateway sends it as a text frame and does not change it."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "asyncapi": "3.1.0",
+  "info": {
+    "title": "evcore gateway contract",
+    "version": "v1",
+    "description": "The messages between the OCPP-J gateway, which holds the sockets of the charging stations, and the core, which runs the OCPP sessions. They travel through the queue of [ocppqueue](https://github.com/evcorehq/ocppqueue), whose server the operator of the engine chooses.\n\nThe body of each message is binary Protocol Buffers. The schemas show its fields under their names in [gateway.proto](https://github.com/evcorehq/ocppapi/blob/main/proto/ocppapi/gateway/v1/gateway.proto).\n\nDelivery is at least once, so a receiver applies a repeated message only once. The queue keeps the messages with the same key in order.",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/evcorehq/ocppapi/blob/main/LICENSE"
+    }
+  },
+  "defaultContentType": "application/x-protobuf",
+  "channels": {
+    "core": {
+      "address": "core",
+      "title": "To the core",
+      "description": "All core instances read this destination together.",
+      "messages": {
+        "CoreInput": {
+          "$ref": "#/components/messages/CoreInput"
+        }
+      }
+    },
+    "node": {
+      "address": "gateway/{gatewayId}/{bootId}",
+      "title": "To one gateway node",
+      "description": "One run of a gateway node reads this destination.",
+      "parameters": {
+        "gatewayId": {
+          "description": "The gateway node: GatewayMessage.gateway_id."
+        },
+        "bootId": {
+          "description": "The run of the node, a UUID of version 7: GatewayMessage.boot_id."
+        }
+      },
+      "messages": {
+        "CoreMessage": {
+          "$ref": "#/components/messages/CoreMessage"
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveFromGateway": {
+      "action": "receive",
+      "summary": "The core gets a message of a gateway node, or of another core instance.",
+      "channel": {
+        "$ref": "#/channels/core"
+      }
+    },
+    "sendToGateway": {
+      "action": "send",
+      "summary": "The core sends a message to the gateway node that holds the socket of a station.",
+      "channel": {
+        "$ref": "#/channels/node"
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "CoreInput": {
+        "name": "ocppapi.gateway.v1.CoreInput",
+        "title": "CoreInput",
+        "summary": "A message to the core.",
+        "description": "The queue key is `station/{operator_slug}/{station_id}` in lower case, or `gateway/{gateway_id}` for a NodeHeartbeat.",
+        "payload": {
+          "$ref": "#/components/schemas/CoreInput"
+        }
+      },
+      "CoreMessage": {
+        "name": "ocppapi.gateway.v1.CoreMessage",
+        "title": "CoreMessage",
+        "summary": "A message to a gateway node.",
+        "description": "The queue key is `station/{operator_slug}/{station_id}` in lower case.",
+        "payload": {
+          "$ref": "#/components/schemas/CoreMessage"
+        }
+      }
+    }
+  }
+}

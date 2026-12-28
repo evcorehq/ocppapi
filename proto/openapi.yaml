@@ -1,6 +1,6 @@
-# The title of the OpenAPI document. protoc-gen-openapiv2 reads this file, so
-# the protos import nothing from grpc-gateway. In a merged document the first
-# file gives the title.
+# The title and the introduction of the OpenAPI document.
+# protoc-gen-openapiv2 reads this file, so the protos import nothing from
+# grpc-gateway. In a merged document the first file gives the title.
 openapiOptions:
   file:
     - file: "ocppapi/admin/v1/admin.proto"
@@ -8,3 +8,37 @@ openapiOptions:
         info:
           title: "evcore OCPP engine API"
           version: "v1"
+          description: |
+            The REST API of the evcore OCPP engine. A CSMS uses it to manage its
+            charging stations, to send them OCPP commands and to read what they
+            reported. The engine serves the same operations over gRPC and MCP.
+
+            **Token.** Each request needs the API token, as
+            `Authorization: Bearer <token>`. The token selects the operator.
+
+            **Names.** The Command APIs use the names of the OCPP spec, for the
+            operations and for the fields.
+
+            **Values.** A decimal of the spec is a string, never a number. A
+            dateTime is an RFC 3339 string. An enumeration value that ends with
+            `UNSPECIFIED` means that there is no value.
+
+            **Events.** An events path answers with a stream that does not end:
+            one JSON object on each line.
+
+            **Errors.** An error is a gRPC status in JSON: `code` is the number of
+            the gRPC status code, and `message` tells what is wrong. The HTTP
+            status follows from the code:
+
+            | gRPC status | HTTP status |
+            | --- | --- |
+            | INVALID_ARGUMENT, FAILED_PRECONDITION | 400 |
+            | UNAUTHENTICATED | 401 |
+            | PERMISSION_DENIED | 403 |
+            | NOT_FOUND | 404 |
+            | ALREADY_EXISTS, ABORTED | 409 |
+            | UNAVAILABLE | 503 |
+            | DEADLINE_EXCEEDED | 504 |
+          license:
+            name: "MIT"
+            url: "https://github.com/evcorehq/ocppapi/blob/main/LICENSE"
