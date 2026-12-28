@@ -13,21 +13,27 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 // everything that OCPP decides: whether a station may connect, which
 // subprotocol it uses, and what goes on the wire.
 //
-// The contract has six messages:
+// The contract has seven messages:
 //
 //   - Connect: gateway to core. A station asks to open a WebSocket.
 //   - ConnectResult: core to gateway. Complete or refuse the upgrade.
 //   - Frame: gateway to core. A frame the station sent.
+//   - FrameHandled: core to gateway. The core is done with a Frame.
 //   - Send: core to gateway. A frame to send to the station.
 //   - Closed: gateway to core. The socket closed.
 //   - Close: core to gateway. Close the socket.
 //
-// The contract does not name a transport. The messages travel through a queue
-// port, keyed by operator slug and station id: PostgreSQL by default, NATS
-// JetStream or Kafka by setting. A GatewayMessage carries a message from the
-// gateway to the core. A CoreMessage carries a message from the core to the
-// gateway. Every message of one station travels in order, and one core
-// instance serves a station at a time.
+// The messages travel through a queue (github.com/evcorehq/ocppqueue), whose
+// server the operator of the engine chooses. A GatewayMessage carries a message
+// from the gateway to the core. A CoreMessage carries a message from the core to
+// the gateway.
+//
+// The queue has one destination for the core, which all core instances read
+// together, and one for each run of a gateway node. The body of a message to the
+// core is a CoreInput. The body of a message to a gateway node is a CoreMessage.
+// The queue key is the operator slug and the station id, so every message of one
+// station travels in order, and one core instance serves a station at a time.
+// The Go package has the names of the destinations and of the keys.
 //
 // Delivery is at least once. A receiver can see the same message twice, and
 // must apply it only once.
@@ -40,12 +46,28 @@ option go_package = "github.com/evcorehq/ocppapi/gateway;gateway";
 // dropped. The newest connection is the one of the latest Connect in the
 // station's queue order.
 //
-// Besides these messages, each gateway node writes a NodeHeartbeat to the
-// queue, so the core knows which nodes are alive.
+// Besides these messages, each gateway node sends a NodeHeartbeat to the core,
+// so the core knows which nodes are alive.
 //
 // Connection ids and boot ids are UUIDs of version 7 (RFC 9562 section
 // 5.7) in their text form, made by the gateway node. Their time order lets
 // the core compare two ids of one node without keeping state.
+
+// CoreInput is the body of every message to the core.
+message CoreInput {
+  // The message itself.
+  oneof body {
+    // A message about one station. Its queue key is the key of the station.
+    GatewayMessage gateway_message = 1;
+    // A gateway node is alive. Its queue key is the key of the node.
+    NodeHeartbeat node_heartbeat = 2;
+    // A message from one core instance to all of them, for example a command of
+    // the CSMS that waits for its turn. It uses the key of the station, so it
+    // keeps its place between the frames. Only the core knows its format. A
+    // gateway never sends it.
+    bytes core_message = 3;
+  }
+}
 
 // GatewayMessage is one message from a gateway node to the core.
 message GatewayMessage {
@@ -97,6 +119,12 @@ message GatewayMessage {
   // exists: the core refuses a Connect of an unknown one with 404. Empty means
   // "default".
   string operator_slug = 9;
+
+  // The run of the gateway node, as in NodeHeartbeat.boot_id. With gateway_id it
+  // names the queue destination that the core answers to. A node that starts
+  // again reads a new destination, so it never gets a message for a socket that
+  // is gone.
+  string boot_id = 10;
 }
 
 // CoreMessage is one message from the core to the gateway node that holds a
@@ -117,10 +145,12 @@ message CoreMessage {
     Send send = 4;
     // Close the socket.
     Close close = 5;
+    // The core is done with a Frame.
+    FrameHandled frame_handled = 9;
   }
 
   // The gateway node that must take this message: the gateway_id of the
-  // GatewayMessages of this connection. The queue routes on it.
+  // GatewayMessages of this connection.
   string gateway_id = 6;
 
   // The trace context of this message, as in GatewayMessage.traceparent. The
@@ -220,6 +250,23 @@ message Frame {
   // The gateway always sets it. When it is unset, the core falls back to the
   // time it takes the frame and logs the gap.
   google.protobuf.Timestamp received_at = 2;
+
+  // The number of the frame on its connection. The first one is 1, and each
+  // next one is 1 higher. The core drops a Frame that it has already applied.
+  // It names the Frame in FrameHandled.
+  uint64 number = 3;
+}
+
+// FrameHandled tells the gateway that the core is done with a Frame and with
+// every earlier one of the connection. The core sends it before it removes the
+// Frame from the queue, also when it dropped the Frame.
+//
+// The gateway counts the frames that it sent and that have no FrameHandled yet.
+// When a station has too many of them, or one that is too old, the gateway closes
+// its socket (ADR 0030 section 2 of evcorehq/ocpp).
+message FrameHandled {
+  // The number of the frame, as in Frame.number.
+  uint64 number = 1;
 }
 
 // Send carries one WebSocket text frame for the gateway to send to the
@@ -252,8 +299,8 @@ message Close {
   string reason = 2;
 }
 
-// NodeHeartbeat tells the core that a gateway node is alive. Each node writes
-// one to the queue every 10 seconds. It is not keyed by station.
+// NodeHeartbeat tells the core that a gateway node is alive. Each node sends
+// one every 10 seconds, with the key of the node.
 //
 // A node with no heartbeat for 30 seconds is gone: the core closes all its
 // connections, as if a Closed with code 1006 had arrived for each. A
@@ -261,7 +308,7 @@ message Close {
 // closes every connection of the node whose connection_id is older than the
 // boot_id.
 //
-// A node that cannot write its heartbeat for 20 seconds closes all its
+// A node that cannot send its heartbeat for 20 seconds closes all its
 // sockets with 1011 Internal Error, so its sockets are gone before the core
 // closes their connections at 30 seconds.
 message NodeHeartbeat {

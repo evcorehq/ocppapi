@@ -81,16 +81,28 @@ func TestGatewayMessage_body(t *testing.T) {
 	}
 }
 
-// The core sends three messages to the gateway: ConnectResult, Send and
-// Close.
+// The core sends four messages to the gateway: ConnectResult, Send, Close and
+// FrameHandled.
 func TestCoreMessage_body(t *testing.T) {
 	t.Parallel()
 
 	got := bodyFields(t, "CoreMessage")
-	want := []string{"connect_result", "send", "close"}
+	want := []string{"connect_result", "send", "close", "frame_handled"}
 
 	if !slices.Equal(got, want) {
 		t.Errorf("CoreMessage body = %v, want %v", got, want)
+	}
+}
+
+// The core gets the messages about stations, the heartbeats, and its own.
+func TestCoreInput_body(t *testing.T) {
+	t.Parallel()
+
+	got := bodyFields(t, "CoreInput")
+	want := []string{"gateway_message", "node_heartbeat", "core_message"}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("CoreInput body = %v, want %v", got, want)
 	}
 }
 
@@ -236,5 +248,17 @@ func TestFrame_receivedAt(t *testing.T) {
 
 	if got := field.Message().FullName(); got != "google.protobuf.Timestamp" {
 		t.Errorf("Frame.received_at is %s, want google.protobuf.Timestamp", got)
+	}
+}
+
+// FrameHandled names a Frame by its number, so both have the same type.
+func TestFrameHandled_number(t *testing.T) {
+	t.Parallel()
+
+	for _, name := range []protoreflect.Name{"Frame", "FrameHandled"} {
+		field := message(t, name).Fields().ByName("number")
+		if field == nil || field.Kind() != protoreflect.Uint64Kind {
+			t.Errorf("%s has no uint64 number", name)
+		}
 	}
 }

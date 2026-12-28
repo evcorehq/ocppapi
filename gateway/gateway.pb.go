@@ -22,6 +22,113 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// CoreInput is the body of every message to the core.
+type CoreInput struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The message itself.
+	//
+	// Types that are valid to be assigned to Body:
+	//
+	//	*CoreInput_GatewayMessage
+	//	*CoreInput_NodeHeartbeat
+	//	*CoreInput_CoreMessage
+	Body          isCoreInput_Body `protobuf_oneof:"body"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CoreInput) Reset() {
+	*x = CoreInput{}
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CoreInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CoreInput) ProtoMessage() {}
+
+func (x *CoreInput) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CoreInput.ProtoReflect.Descriptor instead.
+func (*CoreInput) Descriptor() ([]byte, []int) {
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *CoreInput) GetBody() isCoreInput_Body {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+func (x *CoreInput) GetGatewayMessage() *GatewayMessage {
+	if x != nil {
+		if x, ok := x.Body.(*CoreInput_GatewayMessage); ok {
+			return x.GatewayMessage
+		}
+	}
+	return nil
+}
+
+func (x *CoreInput) GetNodeHeartbeat() *NodeHeartbeat {
+	if x != nil {
+		if x, ok := x.Body.(*CoreInput_NodeHeartbeat); ok {
+			return x.NodeHeartbeat
+		}
+	}
+	return nil
+}
+
+func (x *CoreInput) GetCoreMessage() []byte {
+	if x != nil {
+		if x, ok := x.Body.(*CoreInput_CoreMessage); ok {
+			return x.CoreMessage
+		}
+	}
+	return nil
+}
+
+type isCoreInput_Body interface {
+	isCoreInput_Body()
+}
+
+type CoreInput_GatewayMessage struct {
+	// A message about one station. Its queue key is the key of the station.
+	GatewayMessage *GatewayMessage `protobuf:"bytes,1,opt,name=gateway_message,json=gatewayMessage,proto3,oneof"`
+}
+
+type CoreInput_NodeHeartbeat struct {
+	// A gateway node is alive. Its queue key is the key of the node.
+	NodeHeartbeat *NodeHeartbeat `protobuf:"bytes,2,opt,name=node_heartbeat,json=nodeHeartbeat,proto3,oneof"`
+}
+
+type CoreInput_CoreMessage struct {
+	// A message from one core instance to all of them, for example a command of
+	// the CSMS that waits for its turn. It uses the key of the station, so it
+	// keeps its place between the frames. Only the core knows its format. A
+	// gateway never sends it.
+	CoreMessage []byte `protobuf:"bytes,3,opt,name=core_message,json=coreMessage,proto3,oneof"`
+}
+
+func (*CoreInput_GatewayMessage) isCoreInput_Body() {}
+
+func (*CoreInput_NodeHeartbeat) isCoreInput_Body() {}
+
+func (*CoreInput_CoreMessage) isCoreInput_Body() {}
+
 // GatewayMessage is one message from a gateway node to the core.
 type GatewayMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -65,14 +172,19 @@ type GatewayMessage struct {
 	// to the operator "default". The gateway does not check that the operator
 	// exists: the core refuses a Connect of an unknown one with 404. Empty means
 	// "default".
-	OperatorSlug  string `protobuf:"bytes,9,opt,name=operator_slug,json=operatorSlug,proto3" json:"operator_slug,omitempty"`
+	OperatorSlug string `protobuf:"bytes,9,opt,name=operator_slug,json=operatorSlug,proto3" json:"operator_slug,omitempty"`
+	// The run of the gateway node, as in NodeHeartbeat.boot_id. With gateway_id it
+	// names the queue destination that the core answers to. A node that starts
+	// again reads a new destination, so it never gets a message for a socket that
+	// is gone.
+	BootId        string `protobuf:"bytes,10,opt,name=boot_id,json=bootId,proto3" json:"boot_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GatewayMessage) Reset() {
 	*x = GatewayMessage{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[0]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -84,7 +196,7 @@ func (x *GatewayMessage) String() string {
 func (*GatewayMessage) ProtoMessage() {}
 
 func (x *GatewayMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[0]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -97,7 +209,7 @@ func (x *GatewayMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayMessage.ProtoReflect.Descriptor instead.
 func (*GatewayMessage) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{0}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GatewayMessage) GetStationId() string {
@@ -176,6 +288,13 @@ func (x *GatewayMessage) GetOperatorSlug() string {
 	return ""
 }
 
+func (x *GatewayMessage) GetBootId() string {
+	if x != nil {
+		return x.BootId
+	}
+	return ""
+}
+
 type isGatewayMessage_Body interface {
 	isGatewayMessage_Body()
 }
@@ -217,9 +336,10 @@ type CoreMessage struct {
 	//	*CoreMessage_ConnectResult
 	//	*CoreMessage_Send
 	//	*CoreMessage_Close
+	//	*CoreMessage_FrameHandled
 	Body isCoreMessage_Body `protobuf_oneof:"body"`
 	// The gateway node that must take this message: the gateway_id of the
-	// GatewayMessages of this connection. The queue routes on it.
+	// GatewayMessages of this connection.
 	GatewayId string `protobuf:"bytes,6,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
 	// The trace context of this message, as in GatewayMessage.traceparent. The
 	// gateway continues that trace. Empty or invalid: it starts a new one.
@@ -232,7 +352,7 @@ type CoreMessage struct {
 
 func (x *CoreMessage) Reset() {
 	*x = CoreMessage{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[1]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -244,7 +364,7 @@ func (x *CoreMessage) String() string {
 func (*CoreMessage) ProtoMessage() {}
 
 func (x *CoreMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[1]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -257,7 +377,7 @@ func (x *CoreMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoreMessage.ProtoReflect.Descriptor instead.
 func (*CoreMessage) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{1}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *CoreMessage) GetStationId() string {
@@ -308,6 +428,15 @@ func (x *CoreMessage) GetClose() *Close {
 	return nil
 }
 
+func (x *CoreMessage) GetFrameHandled() *FrameHandled {
+	if x != nil {
+		if x, ok := x.Body.(*CoreMessage_FrameHandled); ok {
+			return x.FrameHandled
+		}
+	}
+	return nil
+}
+
 func (x *CoreMessage) GetGatewayId() string {
 	if x != nil {
 		return x.GatewayId
@@ -348,11 +477,18 @@ type CoreMessage_Close struct {
 	Close *Close `protobuf:"bytes,5,opt,name=close,proto3,oneof"`
 }
 
+type CoreMessage_FrameHandled struct {
+	// The core is done with a Frame.
+	FrameHandled *FrameHandled `protobuf:"bytes,9,opt,name=frame_handled,json=frameHandled,proto3,oneof"`
+}
+
 func (*CoreMessage_ConnectResult) isCoreMessage_Body() {}
 
 func (*CoreMessage_Send) isCoreMessage_Body() {}
 
 func (*CoreMessage_Close) isCoreMessage_Body() {}
+
+func (*CoreMessage_FrameHandled) isCoreMessage_Body() {}
 
 // Connect tells the core that a station asks to open a WebSocket. The gateway
 // sends it before it completes the HTTP upgrade, and holds the request until
@@ -394,7 +530,7 @@ type Connect struct {
 
 func (x *Connect) Reset() {
 	*x = Connect{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[2]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -406,7 +542,7 @@ func (x *Connect) String() string {
 func (*Connect) ProtoMessage() {}
 
 func (x *Connect) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[2]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -419,7 +555,7 @@ func (x *Connect) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Connect.ProtoReflect.Descriptor instead.
 func (*Connect) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{2}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{3}
 }
 
 // Deprecated: Marked as deprecated in ocppapi/gateway/v1/gateway.proto.
@@ -474,7 +610,7 @@ type ConnectResult struct {
 
 func (x *ConnectResult) Reset() {
 	*x = ConnectResult{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[3]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -486,7 +622,7 @@ func (x *ConnectResult) String() string {
 func (*ConnectResult) ProtoMessage() {}
 
 func (x *ConnectResult) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[3]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -499,7 +635,7 @@ func (x *ConnectResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectResult.ProtoReflect.Descriptor instead.
 func (*ConnectResult) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{3}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ConnectResult) GetResult() isConnectResult_Result {
@@ -561,7 +697,7 @@ type Accepted struct {
 
 func (x *Accepted) Reset() {
 	*x = Accepted{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[4]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -573,7 +709,7 @@ func (x *Accepted) String() string {
 func (*Accepted) ProtoMessage() {}
 
 func (x *Accepted) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[4]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -586,7 +722,7 @@ func (x *Accepted) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Accepted.ProtoReflect.Descriptor instead.
 func (*Accepted) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{4}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Accepted) GetSubprotocol() string {
@@ -612,7 +748,7 @@ type Refused struct {
 
 func (x *Refused) Reset() {
 	*x = Refused{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[5]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -624,7 +760,7 @@ func (x *Refused) String() string {
 func (*Refused) ProtoMessage() {}
 
 func (x *Refused) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[5]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -637,7 +773,7 @@ func (x *Refused) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Refused.ProtoReflect.Descriptor instead.
 func (*Refused) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{5}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Refused) GetHttpStatus() uint32 {
@@ -665,14 +801,18 @@ type Frame struct {
 	// the queue while the core was away keeps its real time.
 	// The gateway always sets it. When it is unset, the core falls back to the
 	// time it takes the frame and logs the gap.
-	ReceivedAt    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=received_at,json=receivedAt,proto3" json:"received_at,omitempty"`
+	ReceivedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=received_at,json=receivedAt,proto3" json:"received_at,omitempty"`
+	// The number of the frame on its connection. The first one is 1, and each
+	// next one is 1 higher. The core drops a Frame that it has already applied.
+	// It names the Frame in FrameHandled.
+	Number        uint64 `protobuf:"varint,3,opt,name=number,proto3" json:"number,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Frame) Reset() {
 	*x = Frame{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[6]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -684,7 +824,7 @@ func (x *Frame) String() string {
 func (*Frame) ProtoMessage() {}
 
 func (x *Frame) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[6]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -697,7 +837,7 @@ func (x *Frame) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Frame.ProtoReflect.Descriptor instead.
 func (*Frame) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{6}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Frame) GetData() []byte {
@@ -714,6 +854,65 @@ func (x *Frame) GetReceivedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Frame) GetNumber() uint64 {
+	if x != nil {
+		return x.Number
+	}
+	return 0
+}
+
+// FrameHandled tells the gateway that the core is done with a Frame and with
+// every earlier one of the connection. The core sends it before it removes the
+// Frame from the queue, also when it dropped the Frame.
+//
+// The gateway counts the frames that it sent and that have no FrameHandled yet.
+// When a station has too many of them, or one that is too old, the gateway closes
+// its socket (ADR 0030 section 2 of evcorehq/ocpp).
+type FrameHandled struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The number of the frame, as in Frame.number.
+	Number        uint64 `protobuf:"varint,1,opt,name=number,proto3" json:"number,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FrameHandled) Reset() {
+	*x = FrameHandled{}
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FrameHandled) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FrameHandled) ProtoMessage() {}
+
+func (x *FrameHandled) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FrameHandled.ProtoReflect.Descriptor instead.
+func (*FrameHandled) Descriptor() ([]byte, []int) {
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *FrameHandled) GetNumber() uint64 {
+	if x != nil {
+		return x.Number
+	}
+	return 0
+}
+
 // Send carries one WebSocket text frame for the gateway to send to the
 // station.
 type Send struct {
@@ -727,7 +926,7 @@ type Send struct {
 
 func (x *Send) Reset() {
 	*x = Send{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[7]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +938,7 @@ func (x *Send) String() string {
 func (*Send) ProtoMessage() {}
 
 func (x *Send) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[7]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +951,7 @@ func (x *Send) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Send.ProtoReflect.Descriptor instead.
 func (*Send) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Send) GetData() []byte {
@@ -777,7 +976,7 @@ type Closed struct {
 
 func (x *Closed) Reset() {
 	*x = Closed{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[8]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -789,7 +988,7 @@ func (x *Closed) String() string {
 func (*Closed) ProtoMessage() {}
 
 func (x *Closed) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[8]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -802,7 +1001,7 @@ func (x *Closed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Closed.ProtoReflect.Descriptor instead.
 func (*Closed) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{8}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Closed) GetCode() uint32 {
@@ -834,7 +1033,7 @@ type Close struct {
 
 func (x *Close) Reset() {
 	*x = Close{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[9]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -846,7 +1045,7 @@ func (x *Close) String() string {
 func (*Close) ProtoMessage() {}
 
 func (x *Close) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[9]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -859,7 +1058,7 @@ func (x *Close) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Close.ProtoReflect.Descriptor instead.
 func (*Close) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{9}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Close) GetCode() uint32 {
@@ -876,8 +1075,8 @@ func (x *Close) GetReason() string {
 	return ""
 }
 
-// NodeHeartbeat tells the core that a gateway node is alive. Each node writes
-// one to the queue every 10 seconds. It is not keyed by station.
+// NodeHeartbeat tells the core that a gateway node is alive. Each node sends
+// one every 10 seconds, with the key of the node.
 //
 // A node with no heartbeat for 30 seconds is gone: the core closes all its
 // connections, as if a Closed with code 1006 had arrived for each. A
@@ -885,7 +1084,7 @@ func (x *Close) GetReason() string {
 // closes every connection of the node whose connection_id is older than the
 // boot_id.
 //
-// A node that cannot write its heartbeat for 20 seconds closes all its
+// A node that cannot send its heartbeat for 20 seconds closes all its
 // sockets with 1011 Internal Error, so its sockets are gone before the core
 // closes their connections at 30 seconds.
 type NodeHeartbeat struct {
@@ -901,7 +1100,7 @@ type NodeHeartbeat struct {
 
 func (x *NodeHeartbeat) Reset() {
 	*x = NodeHeartbeat{}
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -913,7 +1112,7 @@ func (x *NodeHeartbeat) String() string {
 func (*NodeHeartbeat) ProtoMessage() {}
 
 func (x *NodeHeartbeat) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[10]
+	mi := &file_ocppapi_gateway_v1_gateway_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -926,7 +1125,7 @@ func (x *NodeHeartbeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeHeartbeat.ProtoReflect.Descriptor instead.
 func (*NodeHeartbeat) Descriptor() ([]byte, []int) {
-	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *NodeHeartbeat) GetGatewayId() string {
@@ -947,7 +1146,12 @@ var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x86\x03\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd3\x01\n" +
+	"\tCoreInput\x12M\n" +
+	"\x0fgateway_message\x18\x01 \x01(\v2\".ocppapi.gateway.v1.GatewayMessageH\x00R\x0egatewayMessage\x12J\n" +
+	"\x0enode_heartbeat\x18\x02 \x01(\v2!.ocppapi.gateway.v1.NodeHeartbeatH\x00R\rnodeHeartbeat\x12#\n" +
+	"\fcore_message\x18\x03 \x01(\fH\x00R\vcoreMessageB\x06\n" +
+	"\x04body\"\x9f\x03\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
@@ -959,15 +1163,18 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
 	"\vsubprotocol\x18\a \x01(\tR\vsubprotocol\x12 \n" +
 	"\vtraceparent\x18\b \x01(\tR\vtraceparent\x12#\n" +
-	"\roperator_slug\x18\t \x01(\tR\foperatorSlugB\x06\n" +
-	"\x04body\"\xee\x02\n" +
+	"\roperator_slug\x18\t \x01(\tR\foperatorSlug\x12\x17\n" +
+	"\aboot_id\x18\n" +
+	" \x01(\tR\x06bootIdB\x06\n" +
+	"\x04body\"\xb7\x03\n" +
 	"\vCoreMessage\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12J\n" +
 	"\x0econnect_result\x18\x03 \x01(\v2!.ocppapi.gateway.v1.ConnectResultH\x00R\rconnectResult\x12.\n" +
 	"\x04send\x18\x04 \x01(\v2\x18.ocppapi.gateway.v1.SendH\x00R\x04send\x121\n" +
-	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05close\x12\x1d\n" +
+	"\x05close\x18\x05 \x01(\v2\x19.ocppapi.gateway.v1.CloseH\x00R\x05close\x12G\n" +
+	"\rframe_handled\x18\t \x01(\v2 .ocppapi.gateway.v1.FrameHandledH\x00R\fframeHandled\x12\x1d\n" +
 	"\n" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
 	"\vtraceparent\x18\a \x01(\tR\vtraceparent\x12#\n" +
@@ -988,11 +1195,14 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\"*\n" +
 	"\aRefused\x12\x1f\n" +
 	"\vhttp_status\x18\x01 \x01(\rR\n" +
-	"httpStatus\"X\n" +
+	"httpStatus\"p\n" +
 	"\x05Frame\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\x12;\n" +
 	"\vreceived_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"receivedAt\"\x1a\n" +
+	"receivedAt\x12\x16\n" +
+	"\x06number\x18\x03 \x01(\x04R\x06number\"&\n" +
+	"\fFrameHandled\x12\x16\n" +
+	"\x06number\x18\x01 \x01(\x04R\x06number\"\x1a\n" +
 	"\x04Send\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\"4\n" +
 	"\x06Closed\x12\x12\n" +
@@ -1018,36 +1228,41 @@ func file_ocppapi_gateway_v1_gateway_proto_rawDescGZIP() []byte {
 	return file_ocppapi_gateway_v1_gateway_proto_rawDescData
 }
 
-var file_ocppapi_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_ocppapi_gateway_v1_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_ocppapi_gateway_v1_gateway_proto_goTypes = []any{
-	(*GatewayMessage)(nil),        // 0: ocppapi.gateway.v1.GatewayMessage
-	(*CoreMessage)(nil),           // 1: ocppapi.gateway.v1.CoreMessage
-	(*Connect)(nil),               // 2: ocppapi.gateway.v1.Connect
-	(*ConnectResult)(nil),         // 3: ocppapi.gateway.v1.ConnectResult
-	(*Accepted)(nil),              // 4: ocppapi.gateway.v1.Accepted
-	(*Refused)(nil),               // 5: ocppapi.gateway.v1.Refused
-	(*Frame)(nil),                 // 6: ocppapi.gateway.v1.Frame
-	(*Send)(nil),                  // 7: ocppapi.gateway.v1.Send
-	(*Closed)(nil),                // 8: ocppapi.gateway.v1.Closed
-	(*Close)(nil),                 // 9: ocppapi.gateway.v1.Close
-	(*NodeHeartbeat)(nil),         // 10: ocppapi.gateway.v1.NodeHeartbeat
-	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
+	(*CoreInput)(nil),             // 0: ocppapi.gateway.v1.CoreInput
+	(*GatewayMessage)(nil),        // 1: ocppapi.gateway.v1.GatewayMessage
+	(*CoreMessage)(nil),           // 2: ocppapi.gateway.v1.CoreMessage
+	(*Connect)(nil),               // 3: ocppapi.gateway.v1.Connect
+	(*ConnectResult)(nil),         // 4: ocppapi.gateway.v1.ConnectResult
+	(*Accepted)(nil),              // 5: ocppapi.gateway.v1.Accepted
+	(*Refused)(nil),               // 6: ocppapi.gateway.v1.Refused
+	(*Frame)(nil),                 // 7: ocppapi.gateway.v1.Frame
+	(*FrameHandled)(nil),          // 8: ocppapi.gateway.v1.FrameHandled
+	(*Send)(nil),                  // 9: ocppapi.gateway.v1.Send
+	(*Closed)(nil),                // 10: ocppapi.gateway.v1.Closed
+	(*Close)(nil),                 // 11: ocppapi.gateway.v1.Close
+	(*NodeHeartbeat)(nil),         // 12: ocppapi.gateway.v1.NodeHeartbeat
+	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
 }
 var file_ocppapi_gateway_v1_gateway_proto_depIdxs = []int32{
-	2,  // 0: ocppapi.gateway.v1.GatewayMessage.connect:type_name -> ocppapi.gateway.v1.Connect
-	6,  // 1: ocppapi.gateway.v1.GatewayMessage.frame:type_name -> ocppapi.gateway.v1.Frame
-	8,  // 2: ocppapi.gateway.v1.GatewayMessage.closed:type_name -> ocppapi.gateway.v1.Closed
-	3,  // 3: ocppapi.gateway.v1.CoreMessage.connect_result:type_name -> ocppapi.gateway.v1.ConnectResult
-	7,  // 4: ocppapi.gateway.v1.CoreMessage.send:type_name -> ocppapi.gateway.v1.Send
-	9,  // 5: ocppapi.gateway.v1.CoreMessage.close:type_name -> ocppapi.gateway.v1.Close
-	4,  // 6: ocppapi.gateway.v1.ConnectResult.accepted:type_name -> ocppapi.gateway.v1.Accepted
-	5,  // 7: ocppapi.gateway.v1.ConnectResult.refused:type_name -> ocppapi.gateway.v1.Refused
-	11, // 8: ocppapi.gateway.v1.Frame.received_at:type_name -> google.protobuf.Timestamp
-	9,  // [9:9] is the sub-list for method output_type
-	9,  // [9:9] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	1,  // 0: ocppapi.gateway.v1.CoreInput.gateway_message:type_name -> ocppapi.gateway.v1.GatewayMessage
+	12, // 1: ocppapi.gateway.v1.CoreInput.node_heartbeat:type_name -> ocppapi.gateway.v1.NodeHeartbeat
+	3,  // 2: ocppapi.gateway.v1.GatewayMessage.connect:type_name -> ocppapi.gateway.v1.Connect
+	7,  // 3: ocppapi.gateway.v1.GatewayMessage.frame:type_name -> ocppapi.gateway.v1.Frame
+	10, // 4: ocppapi.gateway.v1.GatewayMessage.closed:type_name -> ocppapi.gateway.v1.Closed
+	4,  // 5: ocppapi.gateway.v1.CoreMessage.connect_result:type_name -> ocppapi.gateway.v1.ConnectResult
+	9,  // 6: ocppapi.gateway.v1.CoreMessage.send:type_name -> ocppapi.gateway.v1.Send
+	11, // 7: ocppapi.gateway.v1.CoreMessage.close:type_name -> ocppapi.gateway.v1.Close
+	8,  // 8: ocppapi.gateway.v1.CoreMessage.frame_handled:type_name -> ocppapi.gateway.v1.FrameHandled
+	5,  // 9: ocppapi.gateway.v1.ConnectResult.accepted:type_name -> ocppapi.gateway.v1.Accepted
+	6,  // 10: ocppapi.gateway.v1.ConnectResult.refused:type_name -> ocppapi.gateway.v1.Refused
+	13, // 11: ocppapi.gateway.v1.Frame.received_at:type_name -> google.protobuf.Timestamp
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_gateway_v1_gateway_proto_init() }
@@ -1056,16 +1271,22 @@ func file_ocppapi_gateway_v1_gateway_proto_init() {
 		return
 	}
 	file_ocppapi_gateway_v1_gateway_proto_msgTypes[0].OneofWrappers = []any{
+		(*CoreInput_GatewayMessage)(nil),
+		(*CoreInput_NodeHeartbeat)(nil),
+		(*CoreInput_CoreMessage)(nil),
+	}
+	file_ocppapi_gateway_v1_gateway_proto_msgTypes[1].OneofWrappers = []any{
 		(*GatewayMessage_Connect)(nil),
 		(*GatewayMessage_Frame)(nil),
 		(*GatewayMessage_Closed)(nil),
 	}
-	file_ocppapi_gateway_v1_gateway_proto_msgTypes[1].OneofWrappers = []any{
+	file_ocppapi_gateway_v1_gateway_proto_msgTypes[2].OneofWrappers = []any{
 		(*CoreMessage_ConnectResult)(nil),
 		(*CoreMessage_Send)(nil),
 		(*CoreMessage_Close)(nil),
+		(*CoreMessage_FrameHandled)(nil),
 	}
-	file_ocppapi_gateway_v1_gateway_proto_msgTypes[3].OneofWrappers = []any{
+	file_ocppapi_gateway_v1_gateway_proto_msgTypes[4].OneofWrappers = []any{
 		(*ConnectResult_Accepted)(nil),
 		(*ConnectResult_Refused)(nil),
 	}
@@ -1075,7 +1296,7 @@ func file_ocppapi_gateway_v1_gateway_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_gateway_v1_gateway_proto_rawDesc), len(file_ocppapi_gateway_v1_gateway_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

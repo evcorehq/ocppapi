@@ -8,6 +8,18 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Gateway contract, for the queue of evcorehq/ocppqueue (ADR 0043 in
+  evcorehq/ocpp):
+  - `CoreInput` is the body of every message to the core.
+  - `Frame.number` and the new message `FrameHandled` tell the gateway which
+    frames still wait at the core.
+  - `GatewayMessage.boot_id` names the run of the gateway node, so the core
+    answers to that run only.
+  - `CoreDestination`, `NodeDestination`, `StationKey` and `NodeKey` name the
+    destinations and the keys on the queue.
+
 ### Build System
 
 - Dependabot looks for new versions on the first day of every other month, at
