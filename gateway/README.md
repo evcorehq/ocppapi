@@ -23,22 +23,41 @@ The package reference also explains:
 The core accepts the connection with the subprotocol it chose.
 
 ```go
-msg := &gateway.CoreMessage{
-    StationId:    "CP002",
-    ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f61",
-    GatewayId:    gatewayNode,
-    Traceparent:  "",
-    OperatorSlug: operatorSlug,
-    Body: &gateway.CoreMessage_ConnectResult{
-        ConnectResult: &gateway.ConnectResult{
-            Result: &gateway.ConnectResult_Accepted{
-                Accepted: &gateway.Accepted{Subprotocol: ocpp16},
+package main
+
+import (
+    "fmt"
+
+    "github.com/evcorehq/ocppapi/gateway"
+)
+
+// The values that the examples share.
+const (
+    gatewayNode = "gw-1"
+
+    ocpp16 = "ocpp1.6"
+
+    operatorSlug = "energia-sur"
+)
+
+func main() {
+    msg := &gateway.CoreMessage{
+        StationId:    "CP002",
+        ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f61",
+        GatewayId:    gatewayNode,
+        Traceparent:  "",
+        OperatorSlug: operatorSlug,
+        Body: &gateway.CoreMessage_ConnectResult{
+            ConnectResult: &gateway.ConnectResult{
+                Result: &gateway.ConnectResult_Accepted{
+                    Accepted: &gateway.Accepted{Subprotocol: ocpp16},
+                },
             },
         },
-    },
-}
+    }
 
-fmt.Println(msg.GetConnectResult().GetAccepted().GetSubprotocol())
+    fmt.Println(msg.GetConnectResult().GetAccepted().GetSubprotocol())
+}
 ```
 
 Output:
@@ -61,4 +80,4 @@ The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocp
 This package is part of [`ocppapi`](../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
