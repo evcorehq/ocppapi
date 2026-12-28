@@ -8,6 +8,22 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `openapi.Document` returns OpenAPI 3.1, and no longer OpenAPI 2.0. The
+  operation ids, the tags and the schemas have new names, so a client that is
+  generated from the document gets new names too. The REST API does not change.
+
+### Features
+
+- The OpenAPI document gives each operation its own id, the name of its MCP
+  tool, for example `ocpp16_Reset`. Before, the OCPP versions shared ids and
+  tags, which OpenAPI forbids for ids. The document also states the API token,
+  the required fields and the errors.
+- `asyncapi/ocppapi.json` describes the gateway contract as AsyncAPI 3.1.
+- The website <https://evcorehq.github.io/ocppapi/> shows the REST API, the gRPC
+  APIs, the gateway queue and the MCP tools. `make site` writes it.
+
 ### Documentation
 
 - `tcsms` replaces `reference-csms` as the example of a CSMS.

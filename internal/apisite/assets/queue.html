@@ -1,0 +1,20 @@
+{{define "queue"}}{{template "head" .}}
+<div class="columns">
+{{template "contents" .}}
+<main id="content">
+<h1>{{.Title}}</h1>
+<p class="lead">{{.Summary}}</p>
+<p>A CSMS does not need this page: it uses the APIs of the engine. The <a href="asyncapi.json">AsyncAPI document</a> describes the same contract for a program.</p>
+<h2 id="destinations">Destinations</h2>
+<table class="grid">
+<thead><tr><th>Destination</th><th>Read by</th><th>Body</th><th>Key</th></tr></thead>
+<tbody>
+<tr><td><code>core</code></td><td>All core instances together</td><td><a href="#gateway.v1.CoreInput">CoreInput</a></td><td><code>station/{operator_slug}/{station_id}</code> in lower case, or <code>gateway/{gateway_id}</code> for a heartbeat</td></tr>
+<tr><td><code>gateway/{gateway_id}/{boot_id}</code></td><td>One run of a gateway node</td><td><a href="#gateway.v1.CoreMessage">CoreMessage</a></td><td><code>station/{operator_slug}/{station_id}</code> in lower case</td></tr>
+</tbody>
+</table>
+<p>An empty <code>operator_slug</code> means <code>default</code>, also in a key.</p>
+{{template "files" .}}
+</main>
+</div>
+{{template "filter" .}}{{template "foot" .}}{{end}}

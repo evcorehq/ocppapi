@@ -1,0 +1,69 @@
+name: Site
+
+# The website of the APIs. A pull request builds it. A push to main also
+# publishes it on GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'proto/**'
+      - 'openapi/**'
+      - 'asyncapi/**'
+      - 'mcp/**'
+      - 'internal/apisite/**'
+      - 'Makefile'
+      - '.github/workflows/site.yml'
+  pull_request:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+# A newer commit replaces the run of an older one, so an old site never
+# overwrites a new one.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # buf needs a newer Go than the go.mod minimum.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Build the site
+        run: make site
+
+      - name: Upload the site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: bin/site
+
+  deploy:
+    name: Publish the site
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

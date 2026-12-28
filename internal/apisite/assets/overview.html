@@ -1,0 +1,37 @@
+{{define "overview"}}{{template "head" .}}
+<main id="content" class="narrow">
+<h1>{{.Title}}</h1>
+<p class="lead">The evcore engine speaks OCPP with your charging stations. Your CSMS speaks with the engine, over gRPC or REST. These pages describe every operation, for OCPP 1.6, 2.0.1 and 2.1.</p>
+
+<h2>Choose an API</h2>
+<table class="grid">
+<thead><tr><th>You want to</th><th>API</th><th>Who serves it</th><th>Read it as</th></tr></thead>
+<tbody>
+<tr><td>Add stations, set their security, manage operators</td><td>Administration</td><td>The engine</td><td><a href="administration.html">gRPC</a>, <a href="rest.html">REST</a>, <a href="mcp.html">MCP</a></td></tr>
+<tr><td>Send an operation to a station, for example Reset</td><td>Command</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a>; <a href="mcp.html">MCP</a></td></tr>
+<tr><td>Follow what the stations report, as it happens</td><td>Events</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a></td></tr>
+<tr><td>Read the last state, the transactions or the device model</td><td>Data</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a>; <a href="mcp.html">MCP</a></td></tr>
+<tr><td>Decide, for example whether an idToken may charge</td><td>Decider</td><td><strong>Your CSMS</strong></td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a></td></tr>
+<tr><td>Write another gateway for the station sockets</td><td>Gateway contract</td><td>The queue</td><td><a href="queue.html">Queue</a></td></tr>
+</tbody>
+</table>
+
+<h2>Call the engine</h2>
+<p>Each request to the engine needs the API token. This one resets a station that speaks OCPP 1.6:</p>
+<pre><code>curl https://localhost:8080/v1/stations/CP001/ocpp16/Reset \
+  -H "Authorization: Bearer $OCPP_API_TOKEN" \
+  -d '{"type": "RESET_TYPE_SOFT"}'</code></pre>
+
+<h2>Download the documents</h2>
+<table class="grid">
+<thead><tr><th>Document</th><th>Format</th><th>Describes</th></tr></thead>
+<tbody>
+<tr><td><a href="openapi.json">openapi.json</a></td><td>OpenAPI 3.1</td><td>The REST API. An engine also serves it, at <code>/openapi.json</code></td></tr>
+<tr><td><a href="asyncapi.json">asyncapi.json</a></td><td>AsyncAPI 3.1</td><td>The queue between the gateway and the core</td></tr>
+<tr><td><a href="https://github.com/evcorehq/ocppapi/tree/main/proto">proto/</a></td><td>Protocol Buffers</td><td>The gRPC APIs and the gateway contract: the source of all the rest</td></tr>
+<tr><td><a href="https://github.com/evcorehq/ocppapi/blob/main/mcp/tools.json">tools.json</a></td><td>MCP tool definitions</td><td>The tools for an AI agent</td></tr>
+</tbody>
+</table>
+<p>These pages follow the branch <code>main</code>. An engine can run an older version, so use the document that your engine serves.</p>
+</main>
+{{template "foot" .}}{{end}}

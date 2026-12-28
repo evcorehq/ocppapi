@@ -1,0 +1,24 @@
+{{define "rest"}}{{template "head" .}}
+<main id="content" class="viewer">
+<h1 class="unseen">{{.Title}}</h1>
+<noscript><p>The page needs JavaScript. The <a href="openapi.json">OpenAPI document</a> holds the same content.</p></noscript>
+<div id="reference"></div>
+</main>
+<script src="scalar.js"></script>
+<script>
+Scalar.createApiReference('#reference', {
+  url: 'openapi.json',
+  // The site has no engine to call, and asks nothing of another server.
+  hideTestRequestButton: true,
+  hideClientButton: true,
+  telemetry: false,
+  withDefaultFonts: false,
+  showDeveloperTools: 'never',
+  agent: { disabled: true },
+  mcp: { disabled: true },
+  defaultOpenAllTags: false,
+});
+</script>
+</body>
+</html>
+{{end}}

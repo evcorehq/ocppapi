@@ -8,6 +8,8 @@
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
+**Read the APIs on the website: <https://evcorehq.github.io/ocppapi/>.**
+
 > **Status:** in development, before v1.0.0. The API can change in any
 > version, so pin the one that you use.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
@@ -46,15 +48,19 @@ milestones build hold only their package comment today.
 | [`ocpp16/types`](ocpp16/types) | OCPP 1.6 data types that those APIs share (chapter 7) | M1 |
 | [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
 | [`admin`](admin) | Administration API | M2 |
-| [`openapi`](openapi) | OpenAPI document of the REST API | M2 |
+| [`openapi`](openapi) | OpenAPI 3.1 document of the REST API | M2 |
 | [`mcp`](mcp) | MCP tool definitions of the Administration, Command and Data APIs | M2 |
 | [`ocpp201/command`](ocpp201/command), [`ocpp201/events`](ocpp201/events), [`ocpp201/data`](ocpp201/data), [`ocpp201/decider`](ocpp201/decider) | OCPP 2.0.1 Command, Events, Data and Decider APIs | M4 |
 | [`ocpp201/messages`](ocpp201/messages), [`ocpp201/types`](ocpp201/types) | OCPP 2.0.1 messages that a Charging Station starts, and datatypes | M4 |
 | [`ocpp21/command`](ocpp21/command), [`ocpp21/events`](ocpp21/events), [`ocpp21/data`](ocpp21/data), [`ocpp21/decider`](ocpp21/decider) | OCPP 2.1 Command, Events, Data and Decider APIs | M5 |
 | [`ocpp21/messages`](ocpp21/messages), [`ocpp21/types`](ocpp21/types) | OCPP 2.1 messages that a Charging Station starts, and datatypes | M5 |
 
-The REST code, the OpenAPI document and the MCP tool definitions are
-generated from the same protos, so they cannot drift apart from the gRPC API.
+The folder [`asyncapi`](asyncapi) holds the AsyncAPI document of the gateway
+contract.
+
+The REST code, the OpenAPI and AsyncAPI documents, the MCP tool definitions and
+the website are generated from the same protos, so they cannot drift apart from
+the gRPC API.
 
 ## The gateway contract
 
@@ -144,8 +150,14 @@ in [`proto/http.yaml`](proto/http.yaml):
 | `GET /v1/stations/{station_id}/ocpp21`, and below it `/variables`, `/transactions` and `/transactions/{transaction_id}` | OCPP 2.1 Data |
 | `GET /v1/ocpp21/events` | OCPP 2.1 Events, as a stream of JSON objects |
 
-[`openapi/ocppapi.swagger.json`](openapi/ocppapi.swagger.json) describes
-them (OpenAPI 2.0), and package `openapi` gives it to a program.
+[`openapi/ocppapi.json`](openapi/ocppapi.json) describes them (OpenAPI 3.1), and
+package `openapi` gives it to a program. The
+[website](https://evcorehq.github.io/ocppapi/rest.html) shows it.
+
+The id of an operation is the name of its MCP tool, for example `ocpp16_Reset`.
+To make a Go client with openapi-generator, add
+`--additional-properties=enumClassPrefix=true`: some enumerations of two OCPP
+versions have the same value names.
 
 ## MCP tools
 
@@ -256,9 +268,11 @@ The package examples on pkg.go.dev show the other messages.
 
 1. Edit the `.proto` file under [`proto/`](proto). Give a new RPC a path in
    [`proto/http.yaml`](proto/http.yaml).
-2. Run `make proto`. It lints the protos and generates the Go code and the
-   OpenAPI document.
+2. Run `make proto`. It lints the protos and generates the Go code, the
+   OpenAPI and AsyncAPI documents and the MCP tools.
 3. Commit the proto and the generated code together.
+
+`make site` writes the website into `bin/site`. A merge to `main` publishes it.
 
 CI runs `make proto-check`: `buf lint`, a check that the generated code is
 up to date, and `buf breaking` against the base of the pull request.
@@ -278,6 +292,8 @@ buf and the protoc plugins are build tools, not dependencies.
 
 ## Documentation
 
+- [The website](https://evcorehq.github.io/ocppapi/): the REST API, the gRPC
+  APIs, the gateway queue and the MCP tools.
 - [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi): the API
   reference and the runnable examples.
 - [docs/](docs/README.md): design notes and architecture decision records.

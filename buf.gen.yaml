@@ -23,10 +23,11 @@ plugins:
     opt:
       - module=github.com/evcorehq/ocppapi
       - grpc_api_configuration=proto/http.yaml
-  # The OpenAPI document of the REST API, for all services in one file.
-  # The CSMS serves the Decider API, over gRPC only, so it is not there.
+  # The REST API, for all services in one file, as OpenAPI 2.0. The script
+  # proto-generate.sh turns it into openapi/ocppapi.json. The CSMS serves the
+  # Decider API, over gRPC only, so it is not there.
   - local: protoc-gen-openapiv2
-    out: openapi
+    out: bin/openapi
     strategy: all
     exclude_types:
       - ocppapi.ocpp16.decider.v1.DeciderService
@@ -37,6 +38,8 @@ plugins:
       - grpc_api_configuration=proto/http.yaml
       - allow_merge=true
       - merge_file_name=ocppapi
+      - openapi_naming_strategy=fqn
+      - include_package_in_tags=true
   # The tool definitions of package mcp. The plugin is in this module.
   - local: ["go", "run", "./internal/protoc-gen-mcp"]
     out: mcp
@@ -45,3 +48,8 @@ plugins:
       - ocppapi.ocpp16.decider.v1.DeciderService
       - ocppapi.ocpp201.decider.v1.DeciderService
       - ocppapi.ocpp21.decider.v1.DeciderService
+  # The AsyncAPI document of the gateway contract. The plugin is in this
+  # module.
+  - local: ["go", "run", "./internal/protoc-gen-asyncapi"]
+    out: asyncapi
+    strategy: all

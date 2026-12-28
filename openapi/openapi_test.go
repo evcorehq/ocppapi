@@ -5,10 +5,12 @@ package openapi_test
 import (
 	"encoding/json"
 	"maps"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/evcorehq/ocppapi/mcp"
 	"github.com/evcorehq/ocppapi/ocpp16/command"
 	"github.com/evcorehq/ocppapi/openapi"
 )
@@ -23,8 +25,16 @@ const (
 
 // document is the part of the OpenAPI document that the tests read.
 type document struct {
-	Info  map[string]string         `json:"info"`
-	Paths map[string]map[string]any `json:"paths"`
+	Info     map[string]any                  `json:"info"`
+	Security []map[string][]string           `json:"security"`
+	Tags     []map[string]string             `json:"tags"`
+	Paths    map[string]map[string]operation `json:"paths"`
+}
+
+// operation is the part of an operation that the tests read.
+type operation struct {
+	ID   string   `json:"operationId"`
+	Tags []string `json:"tags"`
 }
 
 // read returns the OpenAPI document.
@@ -45,7 +55,7 @@ func TestDocument_title(t *testing.T) {
 	t.Parallel()
 
 	if got := read(t).Info["title"]; got != "evcore OCPP engine API" {
-		t.Errorf("title = %q", got)
+		t.Errorf("title = %v", got)
 	}
 }
 
@@ -112,5 +122,75 @@ func TestDocument_ocpp16Operations(t *testing.T) {
 
 	if !slices.Equal(got, want) {
 		t.Errorf("operations = %v, want %v", got, want)
+	}
+}
+
+// operations returns every operation of the document.
+func operations(t *testing.T) []operation {
+	t.Helper()
+
+	var result []operation
+
+	for _, methods := range read(t).Paths {
+		result = slices.AppendSeq(result, maps.Values(methods))
+	}
+
+	return result
+}
+
+// A generated client names its functions after the operation ids, so no two
+// operations share one. The id is the name of the MCP tool. A stream has no
+// tool.
+func TestDocument_operationIDs(t *testing.T) {
+	t.Parallel()
+
+	const once = 1
+
+	want := map[string]int{
+		"ocpp16_Subscribe":  once,
+		"ocpp201_Subscribe": once,
+		"ocpp21_Subscribe":  once,
+	}
+	for _, tool := range mcp.Tools() {
+		want[tool.Name]++
+	}
+
+	got := map[string]int{}
+	for _, operation := range operations(t) {
+		got[operation.ID]++
+	}
+
+	if !maps.Equal(got, want) {
+		t.Errorf("ids = %v, want %v", got, want)
+	}
+}
+
+// Each API of each OCPP version is a group of its own, and each operation
+// belongs to one of them.
+func TestDocument_tags(t *testing.T) {
+	t.Parallel()
+
+	want := map[string]bool{}
+	for _, tag := range read(t).Tags {
+		want[tag["name"]] = true
+	}
+
+	got := map[string]bool{}
+	for _, operation := range operations(t) {
+		got[strings.Join(operation.Tags, " and ")] = true
+	}
+
+	if !maps.Equal(got, want) {
+		t.Errorf("groups = %v, want %v", got, want)
+	}
+}
+
+// Every request needs the API token.
+func TestDocument_security(t *testing.T) {
+	t.Parallel()
+
+	want := []map[string][]string{{"apiToken": {}}}
+	if got := read(t).Security; !reflect.DeepEqual(got, want) {
+		t.Errorf("security = %v, want %v", got, want)
 	}
 }

@@ -168,7 +168,7 @@ proto-tools: ## Install buf and the protoc plugins, at the pinned versions, into
 	@GOBIN=$(PROTO_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@$(GRPC_GATEWAY_VERSION)
 	@GOBIN=$(PROTO_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@$(GRPC_GATEWAY_VERSION)
 
-proto: proto-tools ## Lint the protos and generate the Go code and the OpenAPI document. Commit the result.
+proto: proto-tools ## Lint the protos and generate the Go code and the API documents. Commit the result.
 	@PATH="$(PROTO_BIN):$$PATH" buf lint
 	@PATH="$(PROTO_BIN):$$PATH" bash scripts/proto-generate.sh
 
@@ -176,3 +176,31 @@ proto-check: proto-tools ## Lint the protos, check the generated code is up to d
 	@PATH="$(PROTO_BIN):$$PATH" bash scripts/proto-check.sh $(PROTO_BASE)
 
 .PHONY: proto-tools proto proto-check
+
+##@ Website (ocppapi only)
+SITE ?= $(CURDIR)/bin/site
+# Scalar shows the OpenAPI document. The site serves its own copy, so a visitor
+# makes no request to another server. The checksum is the one of the package on
+# registry.npmjs.org.
+SCALAR_VERSION ?= 1.89.0
+SCALAR_SHA256 ?= 72194b8fa788748639be2cc92a1edc5fc53e329911fbf7f5becac2ca253b0ce2
+SCALAR := $(PROTO_BIN)/scalar-$(SCALAR_VERSION).js
+
+$(SCALAR):
+	@mkdir -p $(PROTO_BIN)
+	@curl -fsSL -o $(PROTO_BIN)/scalar.tgz \
+		https://registry.npmjs.org/@scalar/api-reference/-/api-reference-$(SCALAR_VERSION).tgz
+	@echo "$(SCALAR_SHA256)  $(PROTO_BIN)/scalar.tgz" | sha256sum -c -
+	@tar -xzOf $(PROTO_BIN)/scalar.tgz package/dist/browser/standalone.js >$@.part
+	@mv $@.part $@
+	@rm $(PROTO_BIN)/scalar.tgz
+
+site: proto-tools $(SCALAR) ## Write the website of the APIs into SITE (default bin/site).
+	@$(PROTO_BIN)/buf build --output $(PROTO_BIN)/image.binpb
+	@go run ./internal/apisite $(PROTO_BIN)/image.binpb $(SITE)
+	@cp openapi/ocppapi.json $(SITE)/openapi.json
+	@cp asyncapi/ocppapi.json $(SITE)/asyncapi.json
+	@cp $(SCALAR) $(SITE)/scalar.js
+	@echo "The site is in $(SITE)."
+
+.PHONY: site
