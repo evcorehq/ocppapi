@@ -10,8 +10,9 @@ with the section names of Conventional Changelog. The project follows
 
 ### Documentation
 
-- Each package has a README with its overview, an example and an index.
-  `make readmes` writes them from the Go doc comments, and CI checks them.
+- Each package has a README with its overview, its examples if it has any, and an
+  index. `make readmes` writes them from the Go doc comments, and CI checks
+  them.
 - The module page lists the packages, tells which API to use for what, and
   shows how a CSMS connects.
 - New examples for the Command, Events and Data APIs, the messages of OCPP
