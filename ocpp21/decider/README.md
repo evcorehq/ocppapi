@@ -46,6 +46,7 @@ package main
 
 import (
     "fmt"
+    "strings"
 
     "github.com/evcorehq/ocppapi/ocpp21/decider"
     "github.com/evcorehq/ocppapi/ocpp21/messages"
@@ -66,6 +67,7 @@ const (
 // embeds decider.UnimplementedDeciderServiceServer for the operations it does
 // not answer; the engine then sends the spec fallback for those.
 func main() {
+    // An idToken is not case-sensitive.
     known := map[string]bool{"04A2B3C4": true}
 
     authorize := func(
@@ -74,7 +76,7 @@ func main() {
         info := new(types.IdTokenInfoType)
         info.Status = unknown
 
-        if known[req.GetRequest().GetIdToken().GetIdToken()] {
+        if known[strings.ToUpper(req.GetRequest().GetIdToken().GetIdToken())] {
             info.Status = accepted
         }
 
@@ -84,7 +86,7 @@ func main() {
         return &decider.AuthorizeResponse{Response: response}
     }
 
-    for _, idToken := range []string{"04A2B3C4", "FFFFFFFF"} {
+    for _, idToken := range []string{"04a2b3c4", "FFFFFFFF"} {
         request := new(messages.AuthorizeRequest)
         request.IdToken = &types.IdTokenType{
             IdToken:        idToken,
@@ -105,7 +107,7 @@ func main() {
 Output:
 
 ```text
-04A2B3C4 AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED
+04a2b3c4 AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED
 FFFFFFFF AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN
 ```
 
@@ -121,6 +123,6 @@ The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocp
 This package is part of [`ocppapi`](../../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
 
 [DeciderServiceServer]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp21/decider#DeciderServiceServer
