@@ -41,7 +41,7 @@ milestones build hold only their package comment today.
 
 | Package | Contract | Milestone |
 | --- | --- | --- |
-| [`gateway`](gateway) | Gateway contract: Connect, ConnectResult, Frame, Send, Closed, Close | M0 (proto), M1 (in use) |
+| [`gateway`](gateway) | Gateway contract: Connect, ConnectResult, Frame, FrameHandled, Send, Closed, Close | M0 (proto), M1 (in use) |
 | [`ocpp16/command`](ocpp16/command), [`ocpp16/events`](ocpp16/events), [`ocpp16/decider`](ocpp16/decider) | OCPP 1.6 Command, Events and Decider APIs | M1 |
 | [`ocpp16/types`](ocpp16/types) | OCPP 1.6 data types that those APIs share (chapter 7) | M1 |
 | [`ocpp16/data`](ocpp16/data) | OCPP 1.6 Data API | M2 |
@@ -60,12 +60,13 @@ generated from the same protos, so they cannot drift apart from the gRPC API.
 
 The OCPP-J gateway holds the charging station sockets and moves raw text
 only. The core runs the OCPP sessions and decides everything. They talk
-through six messages, three in each direction:
+through seven messages:
 
 | Gateway to core | Core to gateway |
 | --- | --- |
 | `Connect`: a station asks to open a WebSocket | `ConnectResult`: complete (`Accepted`) or refuse (`Refused`) the upgrade |
-| `Frame`: a frame the station sent, with the time the gateway read it | `Send`: a frame to send to the station |
+| `Frame`: a frame the station sent, with its number and the time the gateway read it | `Send`: a frame to send to the station |
+| | `FrameHandled`: the core is done with a `Frame` |
 | `Closed`: the socket closed | `Close`: close the socket |
 
 A `GatewayMessage` carries one message from the gateway to the core, and a
@@ -75,14 +76,16 @@ operator, the station id, the connection id and the gateway node id. A
 for a station can rebuild the link from any message. A message for a
 connection other than the station's current one is dropped. Both can also
 carry a `traceparent` (W3C Trace Context), so one trace follows a message
-through both programs. Each gateway node also writes a
+through both programs. Each gateway node also sends a
 `NodeHeartbeat` every 10 seconds. Connection ids and boot ids are UUIDs of
 version 7.
 
-The contract names no transport. The messages travel through a queue, keyed
-by operator slug and station id: PostgreSQL by default, NATS JetStream or
-Kafka by setting. Delivery is at least once, so a receiver applies a repeated
-message only once. The proto is
+The messages travel through [ocppqueue](https://github.com/evcorehq/ocppqueue).
+The operator of the engine chooses the queue server. All core instances read the
+destination `CoreDestination`, whose messages are a `CoreInput`. Each run of a
+gateway node reads its own `NodeDestination`, whose messages are a `CoreMessage`.
+`StationKey` keeps the messages of a station in order. Delivery is at least once,
+so a receiver applies a repeated message only once. The proto is
 [`proto/ocppapi/gateway/v1/gateway.proto`](proto/ocppapi/gateway/v1/gateway.proto).
 The rules of the link, including what happens when the core or the queue is
 away, are in
@@ -229,6 +232,7 @@ msg := &gateway.GatewayMessage{
     StationId:    "CP001",
     ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
     GatewayId:    "gw-1",
+    BootId:       "019b4a3c-0000-7c2a-9f3e-1d2c3b4a5f60",
     Body: &gateway.GatewayMessage_Connect{
         Connect: &gateway.Connect{
             Subprotocols: []string{"ocpp1.6"},
@@ -236,7 +240,14 @@ msg := &gateway.GatewayMessage{
     },
 }
 
-data, err := proto.Marshal(msg) // put data on the queue, keyed by "CP001"
+body, err := proto.Marshal(&gateway.CoreInput{
+    Body: &gateway.CoreInput_GatewayMessage{GatewayMessage: msg},
+})
+
+err = queue.Publish(ctx, gateway.CoreDestination, ocppqueue.Message{
+    Key:  gateway.StationKey(msg.GetOperatorSlug(), msg.GetStationId()),
+    Body: body,
+})
 ```
 
 The package examples on pkg.go.dev show the other messages.

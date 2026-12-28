@@ -17,6 +17,12 @@ const (
 	// gatewayNode is the name of a gateway node, from OCPP_GATEWAY_ID.
 	gatewayNode = "gw-1"
 
+	// firstFrame is the number of the first frame of a connection.
+	firstFrame = 1
+
+	// bootID is the run of the gateway node.
+	bootID = "019b4a3c-5e00-7000-8000-000000000001"
+
 	// ocpp16 is the subprotocol of OCPP 1.6J (OCPP-J 1.6 section 3.1.2).
 	ocpp16 = "ocpp1.6"
 
@@ -32,6 +38,7 @@ func Example_connect() {
 		StationId:    "CP001",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
 		GatewayId:    gatewayNode,
+		BootId:       bootID,
 		Traceparent:  "",
 		OperatorSlug: operatorSlug,
 		Subprotocol:  "",
@@ -118,6 +125,7 @@ func Example_frame() {
 		StationId:    "CP004",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f63",
 		GatewayId:    gatewayNode,
+		BootId:       bootID,
 		Traceparent:  "",
 		OperatorSlug: operatorSlug,
 		Subprotocol:  ocpp16,
@@ -125,6 +133,7 @@ func Example_frame() {
 			Frame: &gateway.Frame{
 				Data:       []byte(`[2,"19223201","Heartbeat",{}]`),
 				ReceivedAt: timestamppb.New(receivedAt()),
+				Number:     firstFrame,
 			},
 		},
 	}
@@ -136,13 +145,13 @@ func Example_frame() {
 	// 2026-12-21T13:00:00Z
 }
 
-// Each gateway node writes a heartbeat to the queue every 10 seconds. The
+// Each gateway node sends a heartbeat to the core every 10 seconds. The
 // boot id changes when the node restarts, so the core can close the
 // connections of the earlier run.
 func Example_nodeHeartbeat() {
 	beat := &gateway.NodeHeartbeat{
 		GatewayId: gatewayNode,
-		BootId:    "019b4a3c-5e00-7000-8000-000000000001",
+		BootId:    bootID,
 	}
 
 	fmt.Println(beat.GetGatewayId(), beat.GetBootId())
@@ -157,4 +166,20 @@ func receivedAt() time.Time {
 	}
 
 	return at
+}
+
+// The key keeps the messages of one station in order on the queue. A station
+// identity ignores case.
+func ExampleStationKey() {
+	fmt.Println(gateway.StationKey("energia-sur", "CP001"))
+	fmt.Println(gateway.StationKey("", "cp001"))
+	// Output:
+	// station/energia-sur/cp001
+	// station/default/cp001
+}
+
+// The core answers to the run of the node that sent the message.
+func ExampleNodeDestination() {
+	fmt.Println(gateway.NodeDestination(gatewayNode, bootID))
+	// Output: gateway/gw-1/019b4a3c-5e00-7000-8000-000000000001
 }
