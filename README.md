@@ -16,8 +16,8 @@ the Go code generated from them.
 
 The evcore engine is a pure OCPP engine for the CSMS side. It is not a CSMS.
 A CSMS, a gateway or any other program talks to the engine through the
-contracts in this module, and needs nothing else from it. The reference CSMS
-([`reference-csms`](https://github.com/evcorehq/reference-csms)) imports only
+contracts in this module, and needs nothing else from it. The small CSMS
+[`tcsms`](https://github.com/evcorehq/tcsms) imports only
 this module, to prove that the contracts are enough.
 
 The APIs are defined in proto and served over gRPC, with REST through

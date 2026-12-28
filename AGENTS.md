@@ -21,7 +21,7 @@ It holds the protos and nothing else that runs:
   [`ocpp201`](https://github.com/evcorehq/ocpp201),
   [`ocpp21`](https://github.com/evcorehq/ocpp21)) and to the core. The
   Decider server belongs to the CSMS, for example
-  [`reference-csms`](https://github.com/evcorehq/reference-csms).
+  [`tcsms`](https://github.com/evcorehq/tcsms).
 
 Do not put logic here: no server, no client wrapper, no validation, no OCPP
 parsing. OCPP-J parsing belongs to `ocpp16j`, `ocpp201j` and `ocpp21j`; the
