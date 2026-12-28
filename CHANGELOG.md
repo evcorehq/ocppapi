@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- The workflow Weekly is now Full tests, and Weekly Security is now Security.
+
 ## [v0.5.0] - 2026-12-28
 
 ### ⚠ BREAKING CHANGES
