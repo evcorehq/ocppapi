@@ -1,0 +1,121 @@
+# decider
+
+```go
+import "github.com/evcorehq/ocppapi/ocpp201/decider"
+```
+
+Package decider is the Decider API of OCPP 2.0.1. The CSMS implements the
+[DeciderServiceServer], and the engine calls it for the business answers of the
+CSMS (ADR 0016 in evcorehq/ocpp):
+
+```text
+Authorize                  may this idToken charge (functional block C)
+BootNotification           is the Charging Station accepted (use cases B01 to B03)
+DataTransfer               the answer to vendor data (use case P02)
+Get15118EVCertificate      a contract certificate for an EV (M01 and M02)
+GetCertificateStatus       the OCSP status of a certificate (M06)
+NotifyEVChargingNeeds      will the CSMS send a charging profile (K15 and K17)
+NotifyEVChargingSchedule   is the schedule of the EV within the limits (K15)
+SignCertificate            can the CSMS get this certificate signed (A02 and A03)
+TransactionEvent           the status of the idToken, and the cost (block E)
+```
+
+Each request carries the station id and the request that the Charging Station
+sent, already checked against the spec. Each response carries the answer. The
+engine fills currentTime of the BootNotificationResponse.
+
+The package reference also explains:
+
+- [Deadline and fallback](https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider#hdr-Deadline_and_fallback)
+
+## Example
+
+A CSMS answers an AuthorizeRequest (use case C01) in its DeciderServiceServer:
+Accepted for an idToken it knows, Unknown for any other. It registers the server
+with decider.RegisterDeciderServiceServer and embeds
+decider.UnimplementedDeciderServiceServer for the operations it does not answer;
+the engine then sends the spec fallback for those.
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/evcorehq/ocppapi/ocpp201/decider"
+    "github.com/evcorehq/ocppapi/ocpp201/messages"
+    "github.com/evcorehq/ocppapi/ocpp201/types"
+)
+
+// The answers of the example.
+const (
+    accepted = types.
+            AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED
+    unknown = types.
+        AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN
+)
+
+// A CSMS answers an AuthorizeRequest (use case C01) in its
+// DeciderServiceServer: Accepted for an idToken it knows, Unknown for any
+// other. It registers the server with decider.RegisterDeciderServiceServer and
+// embeds decider.UnimplementedDeciderServiceServer for the operations it does
+// not answer; the engine then sends the spec fallback for those.
+func main() {
+    known := map[string]bool{"04A2B3C4": true}
+
+    authorize := func(
+        req *decider.AuthorizeRequest,
+    ) *decider.AuthorizeResponse {
+        info := new(types.IdTokenInfoType)
+        info.Status = unknown
+
+        if known[req.GetRequest().GetIdToken().GetIdToken()] {
+            info.Status = accepted
+        }
+
+        response := new(messages.AuthorizeResponse)
+        response.IdTokenInfo = info
+
+        return &decider.AuthorizeResponse{Response: response}
+    }
+
+    for _, idToken := range []string{"04A2B3C4", "FFFFFFFF"} {
+        request := new(messages.AuthorizeRequest)
+        request.IdToken = &types.IdTokenType{
+            IdToken:        idToken,
+            Type:           types.IdTokenEnumType_ID_TOKEN_ENUM_TYPE_ISO14443,
+            AdditionalInfo: nil,
+            CustomData:     nil,
+        }
+
+        answer := authorize(&decider.AuthorizeRequest{
+            StationId: "CS001", Request: request,
+        })
+
+        fmt.Println(idToken, answer.GetResponse().GetIdTokenInfo().GetStatus())
+    }
+}
+```
+
+Output:
+
+```text
+04A2B3C4 AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED
+FFFFFFFF AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN
+```
+
+## Reference
+
+| Name | What it is |
+| --- | --- |
+| [`DeciderServiceClient`](https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider#DeciderServiceClient) | DeciderServiceClient is the client API for DeciderService service. |
+| [`DeciderServiceServer`](https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider#DeciderServiceServer) | DeciderServiceServer is the server API for DeciderService service. |
+| [`UnsafeDeciderServiceServer`](https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider#UnsafeDeciderServiceServer) | UnsafeDeciderServiceServer may be embedded to opt out of forward compatibility for this service. |
+
+The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider).
+This package is part of [`ocppapi`](../../README.md).
+
+_This file comes from the Go source: change the package comment or the example,
+then run `pkgreadme`._
+
+[DeciderServiceServer]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/decider#DeciderServiceServer

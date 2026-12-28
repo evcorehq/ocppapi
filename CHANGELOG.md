@@ -8,6 +8,15 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- Each package has a README with its overview, an example and an index.
+  `make readmes` writes them from the Go doc comments, and CI checks them.
+- The module page lists the packages, tells which API to use for what, and
+  shows how a CSMS connects.
+- New examples for the Command, Events and Data APIs, the messages of OCPP
+  2.0.1 and 2.1, the types of OCPP 1.6 and the OpenAPI document.
+
 ### Features
 
 - Gateway contract, for the queue of evcorehq/ocppqueue (ADR 0043 in
