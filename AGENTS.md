@@ -13,7 +13,7 @@ It holds the protos and nothing else that runs:
 
 - The gateway contract: the messages between the OCPP-J gateway and the
   core. The queue that carries them belongs to the programs:
-  [`ocpp-gateway`](https://github.com/evcorehq/ocpp-gateway) and
+  [`ocppgateway`](https://github.com/evcorehq/ocppgateway) and
   [`ocpp`](https://github.com/evcorehq/ocpp).
 - The Administration API, and the Command, Events, Data and Decider APIs of
   each OCPP version. The servers belong to the version engines
