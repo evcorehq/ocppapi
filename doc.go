@@ -5,11 +5,34 @@
 // CSMS, a gateway or any other program talks to the engine through these
 // contracts, and needs nothing else from it.
 //
-// Each contract is its own package: the gateway contract, which joins the
-// OCPP-J gateway to the core; the Administration API; and the Command,
-// Events, Data and Decider APIs of each OCPP version. Package openapi holds
-// the OpenAPI document of the same APIs over REST. This root package holds no
-// code.
+// # The packages
+//
+// Each contract is its own package:
+//
+//   - [github.com/evcorehq/ocppapi/admin] is the Administration API: the
+//     stations that may connect, and the operators.
+//   - [github.com/evcorehq/ocppapi/ocpp16],
+//     [github.com/evcorehq/ocppapi/ocpp201] and
+//     [github.com/evcorehq/ocppapi/ocpp21] group the APIs of one OCPP version.
+//     Each has the packages command, events, data and decider.
+//   - [github.com/evcorehq/ocppapi/gateway] is the gateway contract, which
+//     joins the OCPP-J gateway to the core.
+//   - [github.com/evcorehq/ocppapi/openapi] holds the OpenAPI document of the
+//     same APIs over REST.
+//   - [github.com/evcorehq/ocppapi/mcp] holds the same operations as tools for
+//     an AI agent.
+//
+// This root package holds no code.
+//
+// # Which API to use
+//
+//   - To send a message to a station, call the Command API.
+//   - To learn what a station reports, subscribe to the Events API.
+//   - To read what the engine stored, call the Data API.
+//   - To answer a business question, such as whether an idToken may charge,
+//     serve the Decider API. The engine calls it.
+//
+// # The protos
 //
 // The protos live under proto/ in the repository. The Go code is generated
 // with buf and committed, so a consumer needs no code generator.
