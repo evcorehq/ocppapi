@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- `tcsms` replaces `reference-csms` as the example of a CSMS.
+
 ### Build System
 
 - CI and the Weekly workflow run the tests on the latest stable Go only. The
