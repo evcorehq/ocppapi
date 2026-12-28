@@ -53,6 +53,7 @@ const source = `{
       "type": "object",
       "properties": {
         "type": {"type": "string", "description": "Required. The type."},
+        "id": {"type": "string", "title": "Required. The id (dec)"},
         "evse": {"type": "string", "description": "Required for an EVSE."}
       }
     }
@@ -106,9 +107,10 @@ const want = `{
       "type": "object",
       "properties": {
         "type": {"type": "string", "description": "Required. The type."},
+        "id": {"type": "string", "title": "Required. The id (dec)"},
         "evse": {"type": "string", "description": "Required for an EVSE."}
       },
-      "required": ["type"]
+      "required": ["id", "type"]
     }},
     "securitySchemes": {"apiToken": {
       "type": "http",

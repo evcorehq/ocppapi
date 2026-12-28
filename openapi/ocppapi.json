@@ -21747,7 +21747,8 @@
           "curve",
           "curveType",
           "id",
-          "isDefault"
+          "isDefault",
+          "isSuperseded"
         ],
         "type": "object"
       },
@@ -21825,6 +21826,7 @@
         },
         "required": [
           "curveData",
+          "priority",
           "yUnit"
         ],
         "type": "object"
@@ -22171,7 +22173,8 @@
           "highFreq",
           "highVoltage",
           "lowFreq",
-          "lowVoltage"
+          "lowVoltage",
+          "priority"
         ],
         "type": "object"
       },
@@ -22406,7 +22409,8 @@
         },
         "required": [
           "displacement",
-          "excitation"
+          "excitation",
+          "priority"
         ],
         "type": "object"
       },
@@ -22473,6 +22477,7 @@
           }
         },
         "required": [
+          "priority",
           "setpoint",
           "unit"
         ],
@@ -22505,7 +22510,8 @@
         "required": [
           "freqDroop",
           "id",
-          "isDefault"
+          "isDefault",
+          "isSuperseded"
         ],
         "type": "object"
       },
@@ -22554,6 +22560,7 @@
         "required": [
           "overDroop",
           "overFreq",
+          "priority",
           "responseTime",
           "underDroop",
           "underFreq"
@@ -22976,6 +22983,7 @@
         "required": [
           "id",
           "isDefault",
+          "isSuperseded",
           "limitMaxDischarge"
         ],
         "type": "object"
@@ -23010,6 +23018,9 @@
             "type": "string"
           }
         },
+        "required": [
+          "priority"
+        ],
         "type": "object"
       },
       "ocpp21.types.LocationEnumType": {
@@ -23866,6 +23877,7 @@
           }
         },
         "required": [
+          "exponent",
           "value"
         ],
         "type": "object"
@@ -24499,7 +24511,8 @@
           }
         },
         "required": [
-          "tariffId"
+          "tariffId",
+          "tariffKind"
         ],
         "type": "object"
       },

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -174,7 +175,15 @@ func shortName(name string) string {
 // property is the part of a property of a schema that tells whether it is
 // required.
 type property struct {
+	Title       string `json:"title"`
 	Description string `json:"description"`
+}
+
+// isRequired reports whether the comment of the property says that it is
+// required. The generator writes the first paragraph of a comment without a
+// full stop as the title.
+func (p property) isRequired() bool {
+	return strings.HasPrefix(cmp.Or(p.Title, p.Description), requiredMark)
 }
 
 // newSchema returns a schema that lists its required properties, the ones whose
@@ -200,7 +209,7 @@ func newSchema(text json.RawMessage) (json.RawMessage, error) {
 	}
 
 	maps.DeleteFunc(schema.Properties, func(_ string, field property) bool {
-		return !strings.HasPrefix(field.Description, requiredMark)
+		return !field.isRequired()
 	})
 
 	required := slices.Sorted(maps.Keys(schema.Properties))

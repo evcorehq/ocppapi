@@ -43,9 +43,10 @@ filter.addEventListener('input', () => {
     if (wanted !== '') group.open = true;
   }
 });
-// On a small screen the contents start closed.
-if (matchMedia('(max-width: 60rem)').matches) {
-  document.querySelector('.contents').open = false;
-}
+// A small screen starts with the contents closed. A wide one always shows them.
+const small = matchMedia('(max-width: 60rem)');
+const fit = () => { document.querySelector('.contents').open = !small.matches; };
+small.addEventListener('change', fit);
+fit();
 </script>
 {{end}}

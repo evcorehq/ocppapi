@@ -18,6 +18,12 @@ on:
     paths: *paths
   workflow_dispatch:
 
+# A newer commit replaces the run of an older one, so an old site never
+# overwrites a new one.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions: {}
 
 jobs:
@@ -54,9 +60,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
