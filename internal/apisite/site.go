@@ -25,6 +25,9 @@ const (
 	toolsTemplate    = "tools"
 )
 
+// separator stands between the parts of a proto name.
+const separator = "."
+
 // typesPackage is the part of a package name that holds the data types.
 const typesPackage = "types"
 
@@ -210,7 +213,7 @@ func version(name, number string, shared ...string) page {
 	packages := make([]protoreflect.FullName, len(apis))
 
 	for index, api := range apis {
-		packages[index] = protoreflect.FullName(name + "." + api + ".v1")
+		packages[index] = protoreflect.FullName(name + separator + api + ".v1")
 	}
 
 	return page{
@@ -273,11 +276,11 @@ func newArguments(text json.RawMessage) ([]argument, error) {
 // Page returns the address of the gRPC method that the tool calls.
 func (t tool) Page() string {
 	name := strings.TrimPrefix(t.Method, "/"+root)
-	service, _, _ := strings.Cut(name, ".")
+	service, _, _ := strings.Cut(name, separator)
 
 	if service == "admin" {
 		service = "administration"
 	}
 
-	return service + ".html#" + strings.ReplaceAll(name, "/", ".")
+	return service + ".html#" + strings.ReplaceAll(name, "/", separator)
 }

@@ -63,7 +63,9 @@ func run(t *testing.T) (document, string) {
 		t.Fatal(err)
 	}
 
-	text := plugin.Response().GetFile()[0].GetContent()
+	const first = 0
+
+	text := plugin.Response().GetFile()[first].GetContent()
 
 	var result document
 
@@ -111,9 +113,9 @@ func TestGenerate_fields(t *testing.T) {
 		t.Error("only gateway_id is deprecated")
 	}
 
-	if connect["subprotocols"].Type != "array" ||
-		connect["subprotocols"].Items.Type != typeString {
-		t.Errorf("subprotocols = %+v", connect["subprotocols"])
+	list := connect["subprotocols"]
+	if list.Type != "array" || list.Items.Type != typeString {
+		t.Errorf("subprotocols = %+v", list)
 	}
 
 	if members := len(schemas["CoreInput"].OneOf); members != len(
@@ -170,14 +172,20 @@ func TestGenerate_unsupported(t *testing.T) {
 
 	err := generate(newPlugin(t, func(file *descriptorpb.FileDescriptorProto) {
 		for _, message := range file.GetMessageType() {
-			if message.GetName() == "FrameHandled" {
-				message.Field[0].Type = descriptorpb.
-					FieldDescriptorProto_TYPE_DOUBLE.Enum()
-			}
+			setNumbersDouble(message)
 		}
 	}))
 	if !errors.Is(err, errUnsupported) {
 		t.Errorf("error = %v", err)
+	}
+}
+
+// setNumbersDouble gives the fields with the name "number" the type double.
+func setNumbersDouble(message *descriptorpb.DescriptorProto) {
+	for _, field := range message.GetField() {
+		if field.GetName() == "number" {
+			field.Type = descriptorpb.FieldDescriptorProto_TYPE_DOUBLE.Enum()
+		}
 	}
 }
 

@@ -13,6 +13,8 @@ const (
 	versionedParts = 5
 	// versionPart is the place of the OCPP version in that name.
 	versionPart = 1
+	// lastPart is the place of the service, from the end.
+	lastPart = 1
 )
 
 // api is a service of the engine.
@@ -27,7 +29,9 @@ type api struct {
 // newAPI returns the service with this full proto name.
 func newAPI(name string) (api, error) {
 	parts := strings.Split(name, ".")
-	service, found := strings.CutSuffix(parts[len(parts)-1], "Service")
+	service, found := strings.CutSuffix(
+		parts[len(parts)-lastPart], "Service",
+	)
 
 	switch {
 	case found && len(parts) == sharedParts:

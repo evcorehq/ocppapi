@@ -21,6 +21,10 @@ const (
 	// tokenDescription tells how a request carries the API token.
 	tokenDescription = "The API token of the operator, " +
 		"as `Authorization: Bearer <token>`."
+	// definitions and schemas start a reference to a schema, in OpenAPI 2.0
+	// and in OpenAPI 3.1.
+	definitions = "#/definitions/"
+	schemas     = "#/components/schemas/"
 	// requiredMark starts the comment of a field that a message must have.
 	requiredMark = "Required."
 	// unspecified ends the name of the enumeration value for "no value".
@@ -40,7 +44,7 @@ var (
 	errService = errors.New("the operation has no service of a known API")
 
 	// reference matches a reference to a schema.
-	reference = regexp.MustCompile(`"#/definitions/([^"]+)"`)
+	reference = regexp.MustCompile(`"` + definitions + `[^"]+"`)
 	// noise matches the parts of a schema name that tell a reader nothing.
 	noise = regexp.MustCompile(`^ocppapi\.|\bv1\.|\b\w+Service\.`)
 	// ownName matches a full proto name inside the title of a schema.
@@ -50,11 +54,9 @@ var (
 // convert returns an OpenAPI 2.0 document as OpenAPI 3.1.
 func convert(text []byte) ([]byte, error) {
 	text = reference.ReplaceAllFunc(text, func(match []byte) []byte {
-		name := reference.FindSubmatch(match)[1]
+		_, name, _ := strings.Cut(string(match), definitions)
 
-		return fmt.Appendf(
-			nil, "%q", "#/components/schemas/"+shortName(string(name)),
-		)
+		return []byte(`"` + schemas + shortName(name))
 	})
 
 	var source swagger
@@ -88,7 +90,7 @@ func convert(text []byte) ([]byte, error) {
 
 // newDocument returns the OpenAPI 3.1 form of source.
 func newDocument(source swagger) (*openAPI, error) {
-	schemas, err := newSchemas(source.Definitions)
+	models, err := newSchemas(source.Definitions)
 	if err != nil {
 		return nil, err
 	}
@@ -117,7 +119,7 @@ func newDocument(source swagger) (*openAPI, error) {
 		Tags:     tags,
 		Paths:    paths,
 		Components: components{
-			Schemas: schemas,
+			Schemas: models,
 			SecuritySchemes: map[string]securityScheme{tokenScheme: {
 				Type:        "http",
 				Scheme:      "bearer",
@@ -141,17 +143,17 @@ func engine() server {
 
 // newSchemas returns the schemas under their short names.
 func newSchemas(
-	definitions map[string]json.RawMessage,
+	source map[string]json.RawMessage,
 ) (map[string]json.RawMessage, error) {
-	result := make(map[string]json.RawMessage, len(definitions))
+	result := make(map[string]json.RawMessage, len(source))
 
-	for _, name := range slices.Sorted(maps.Keys(definitions)) {
+	for _, name := range slices.Sorted(maps.Keys(source)) {
 		short := shortName(name)
 		if _, taken := result[short]; taken {
 			return nil, fmt.Errorf("%w: %s", errName, short)
 		}
 
-		schema, err := newSchema(definitions[name])
+		schema, err := newSchema(source[name])
 		if err != nil {
 			return nil, fmt.Errorf("schema %s: %w", name, err)
 		}

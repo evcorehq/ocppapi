@@ -35,6 +35,9 @@ import (
 // commandName is the first argument of the program.
 const commandName = "apisite"
 
+// quote stands around the value of an HTML attribute.
+const quote = `"`
+
 // ownMode is the mode of a file that only the test reads.
 const ownMode = 0o600
 
@@ -142,12 +145,15 @@ func TestRun_links(t *testing.T) {
 		site[name] = ""
 	}
 
-	link := regexp.MustCompile(`(?:href|src)="([^"]*)"`)
+	const all = -1
+
+	link := regexp.MustCompile(`(?:href|src)="[^"]*"`)
 
 	for name, content := range site {
-		for _, match := range link.FindAllStringSubmatch(content, -1) {
-			if !hasTarget(site, name, match[1]) {
-				t.Errorf("%s: no target for %s", name, match[1])
+		for _, match := range link.FindAllString(content, all) {
+			_, address, _ := strings.Cut(strings.Trim(match, quote), quote)
+			if !hasTarget(site, name, address) {
+				t.Errorf("%s: no target for %s", name, address)
 			}
 		}
 	}
@@ -164,7 +170,7 @@ func hasTarget(site map[string]string, page, link string) bool {
 	content, found := site[cmp.Or(file, page)]
 
 	return found &&
-		(anchor == "" || strings.Contains(content, `id="`+anchor+`"`))
+		(anchor == "" || strings.Contains(content, "id="+quote+anchor+quote))
 }
 
 // A page shows the operations, the types and the comments of its protos.
