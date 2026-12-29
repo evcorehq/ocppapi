@@ -279,6 +279,20 @@ service CommandService {
   // OCPP 2.1 only.
   rpc NotifyAllowedEnergyTransfer(NotifyAllowedEnergyTransferRequest) returns (NotifyAllowedEnergyTransferResponse);
 
+  // NotifyWebPaymentStarted sends NotifyWebPaymentStartedRequest to the station
+  // (OCPP 2.1, Messages, section 1.58). It tells the station that a driver
+  // started a web payment, for example with a QR code (use case C25).
+  //
+  // OCPP 2.1 only.
+  rpc NotifyWebPaymentStarted(NotifyWebPaymentStartedRequest) returns (NotifyWebPaymentStartedResponse);
+
+  // PublishFirmware sends PublishFirmwareRequest to a Local Controller (OCPP
+  // 2.1, Messages, section 1.60). It downloads the firmware, and publishes it
+  // for the Charging Stations (use case L03).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc PublishFirmware(PublishFirmwareRequest) returns (PublishFirmwareResponse);
+
   // RequestBatterySwap sends RequestBatterySwapRequest to the station (OCPP
   // 2.1, Messages, section 1.65).
   //
@@ -400,6 +414,13 @@ service CommandService {
   // transaction on the connector ends the transaction first (section 5.18). An
   // OCPP 2.x station refuses (F05.FR.02).
   rpc UnlockConnector(UnlockConnectorRequest) returns (UnlockConnectorResponse);
+
+  // UnpublishFirmware sends UnpublishFirmwareRequest to a Local Controller
+  // (OCPP 2.1, Messages, section 1.87). It stops publishing the firmware (use
+  // case L04).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc UnpublishFirmware(UnpublishFirmwareRequest) returns (UnpublishFirmwareResponse);
 
   // UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the station
   // (OCPP 2.1, Messages, section 1.88).
@@ -1741,6 +1762,79 @@ message NotifyAllowedEnergyTransferResponse {
   Exchange exchange = 4;
 }
 
+// NotifyWebPaymentStartedRequest is the request of NotifyWebPaymentStarted
+// (OCPP 2.1 Part 2, Messages, section 1.58).
+message NotifyWebPaymentStartedRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. EVSE id for which transaction is requested.
+  int32 evse_id = 2;
+
+  // Required. Timeout value in seconds after which no result of web payment
+  // process (e.g. QR code scanning) is to be expected anymore.
+  int32 timeout = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyWebPaymentStartedResponse is the answer of the Charging Station.
+message NotifyWebPaymentStartedResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 2;
+}
+
+// PublishFirmwareRequest is the request of PublishFirmware (OCPP 2.1 Part 2,
+// Messages, section 1.60).
+message PublishFirmwareRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. This contains a string containing a URI pointing to a location
+  // from which to retrieve the firmware. At most 2000 characters.
+  string location = 2;
+
+  // Optional. This specifies how many times Charging Station must retry to
+  // download the firmware before giving up. If this field is not present, it
+  // is left to Charging Station to decide how many times it wants to retry.
+  // If the value is 0, it means: no retries.
+  optional int32 retries = 3;
+
+  // Required. The MD5 checksum over the entire firmware file as a hexadecimal
+  // string of length 32.
+  string checksum = 4;
+
+  // Required. The Id of the request.
+  int32 request_id = 5;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  // If this field is not present, it is left to Charging Station to decide
+  // how long to wait between attempts.
+  optional int32 retry_interval = 6;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 7 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// PublishFirmwareResponse is the answer of the Local Controller.
+message PublishFirmwareResponse {
+  // Required. Indicates whether the request was accepted.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Detailed status information.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
 // RequestBatterySwapRequest is the request of RequestBatterySwap (OCPP 2.1
 // Part 2, Messages, section 1.65).
 message RequestBatterySwapRequest {
@@ -2375,6 +2469,33 @@ message UnlockConnectorResponse {
 
   // The messages as they went over the wire.
   Exchange exchange = 4;
+}
+
+// UnpublishFirmwareRequest is the request of UnpublishFirmware (OCPP 2.1 Part
+// 2, Messages, section 1.87).
+message UnpublishFirmwareRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The MD5 checksum over the entire firmware file as a hexadecimal
+  // string of length 32.
+  string checksum = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// UnpublishFirmwareResponse is the answer of the Local Controller.
+message UnpublishFirmwareResponse {
+  // Required. Indicates whether the Local Controller succeeded in unpublishing
+  // the firmware.
+  ocppapi.ocpp21.types.v1.UnpublishFirmwareStatusEnumType status = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
 }
 
 // UpdateDynamicScheduleRequest is the request of UpdateDynamicSchedule (OCPP

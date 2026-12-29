@@ -7089,6 +7089,64 @@ func (UnlockStatusEnumType) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{102}
 }
 
+// UnpublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2,
+// Datatypes, section 3.106). Status for when publishing a Firmware.
+type UnpublishFirmwareStatusEnumType int32
+
+const (
+	// Not a spec value.
+	UnpublishFirmwareStatusEnumType_UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED UnpublishFirmwareStatusEnumType = 0
+	// Intermediate state. Firmware is being downloaded.
+	UnpublishFirmwareStatusEnumType_UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_ONGOING UnpublishFirmwareStatusEnumType = 1
+	// There is no published file.
+	UnpublishFirmwareStatusEnumType_UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_NO_FIRMWARE UnpublishFirmwareStatusEnumType = 2
+	// Successful end state. Firmware file no longer being published.
+	UnpublishFirmwareStatusEnumType_UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNPUBLISHED UnpublishFirmwareStatusEnumType = 3
+)
+
+// Enum value maps for UnpublishFirmwareStatusEnumType.
+var (
+	UnpublishFirmwareStatusEnumType_name = map[int32]string{
+		0: "UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_ONGOING",
+		2: "UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_NO_FIRMWARE",
+		3: "UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNPUBLISHED",
+	}
+	UnpublishFirmwareStatusEnumType_value = map[string]int32{
+		"UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED":      0,
+		"UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_ONGOING": 1,
+		"UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_NO_FIRMWARE":      2,
+		"UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNPUBLISHED":      3,
+	}
+)
+
+func (x UnpublishFirmwareStatusEnumType) Enum() *UnpublishFirmwareStatusEnumType {
+	p := new(UnpublishFirmwareStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x UnpublishFirmwareStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UnpublishFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103].Descriptor()
+}
+
+func (UnpublishFirmwareStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103]
+}
+
+func (x UnpublishFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UnpublishFirmwareStatusEnumType.Descriptor instead.
+func (UnpublishFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
+}
+
 // UpdateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
 // 3.107). This contains the type of update (full or differential) of this
 // request.
@@ -7128,11 +7186,11 @@ func (x UpdateEnumType) String() string {
 }
 
 func (UpdateEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104].Descriptor()
 }
 
 func (UpdateEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104]
 }
 
 func (x UpdateEnumType) Number() protoreflect.EnumNumber {
@@ -7141,7 +7199,7 @@ func (x UpdateEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateEnumType.Descriptor instead.
 func (UpdateEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
 }
 
 // UpdateFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -7195,11 +7253,11 @@ func (x UpdateFirmwareStatusEnumType) String() string {
 }
 
 func (UpdateFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105].Descriptor()
 }
 
 func (UpdateFirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105]
 }
 
 func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -7208,7 +7266,7 @@ func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateFirmwareStatusEnumType.Descriptor instead.
 func (UpdateFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{105}
 }
 
 // UploadLogStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -7273,11 +7331,11 @@ func (x UploadLogStatusEnumType) String() string {
 }
 
 func (UploadLogStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106].Descriptor()
 }
 
 func (UploadLogStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106]
 }
 
 func (x UploadLogStatusEnumType) Number() protoreflect.EnumNumber {
@@ -7286,7 +7344,7 @@ func (x UploadLogStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UploadLogStatusEnumType.Descriptor instead.
 func (UploadLogStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{105}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{106}
 }
 
 // VPNEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.110).
@@ -7335,11 +7393,11 @@ func (x VPNEnumType) String() string {
 }
 
 func (VPNEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[107].Descriptor()
 }
 
 func (VPNEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[107]
 }
 
 func (x VPNEnumType) Number() protoreflect.EnumNumber {
@@ -7348,7 +7406,7 @@ func (x VPNEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VPNEnumType.Descriptor instead.
 func (VPNEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{106}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{107}
 }
 
 // AbsolutePriceScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section
@@ -21883,7 +21941,13 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	" UNLOCK_STATUS_ENUM_TYPE_UNLOCKED\x10\x01\x1a\f\x92\xb5\x18\bUnlocked\x12;\n" +
 	"%UNLOCK_STATUS_ENUM_TYPE_UNLOCK_FAILED\x10\x02\x1a\x10\x92\xb5\x18\fUnlockFailed\x12\\\n" +
 	"6UNLOCK_STATUS_ENUM_TYPE_ONGOING_AUTHORIZED_TRANSACTION\x10\x03\x1a \x92\xb5\x18\x1cOngoingAuthorizedTransaction\x12C\n" +
-	")UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR\x10\x04\x1a\x14\x92\xb5\x18\x10UnknownConnector*\x8c\x01\n" +
+	")UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR\x10\x04\x1a\x14\x92\xb5\x18\x10UnknownConnector*\xb0\x02\n" +
+	"\x1fUnpublishFirmwareStatusEnumType\x123\n" +
+	"/UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12M\n" +
+	"4UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_ONGOING\x10\x01\x1a\x13\x92\xb5\x18\x0fDownloadOngoing\x12C\n" +
+	"/UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_NO_FIRMWARE\x10\x02\x1a\x0e\x92\xb5\x18\n" +
+	"NoFirmware\x12D\n" +
+	"/UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNPUBLISHED\x10\x03\x1a\x0f\x92\xb5\x18\vUnpublished*\x8c\x01\n" +
 	"\x0eUpdateEnumType\x12 \n" +
 	"\x1cUPDATE_ENUM_TYPE_UNSPECIFIED\x10\x00\x123\n" +
 	"\x1dUPDATE_ENUM_TYPE_DIFFERENTIAL\x10\x01\x1a\x10\x92\xb5\x18\fDifferential\x12#\n" +
@@ -21928,7 +21992,7 @@ func file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescData
 }
 
-var file_ocppapi_ocpp21_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 107)
+var file_ocppapi_ocpp21_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 108)
 var file_ocppapi_ocpp21_types_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 119)
 var file_ocppapi_ocpp21_types_v1_types_proto_goTypes = []any{
 	(Encoding)(0),                                  // 0: ocppapi.ocpp21.types.v1.Encoding
@@ -22034,356 +22098,357 @@ var file_ocppapi_ocpp21_types_v1_types_proto_goTypes = []any{
 	(TriggerMessageStatusEnumType)(0),              // 100: ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType
 	(TriggerReasonEnumType)(0),                     // 101: ocppapi.ocpp21.types.v1.TriggerReasonEnumType
 	(UnlockStatusEnumType)(0),                      // 102: ocppapi.ocpp21.types.v1.UnlockStatusEnumType
-	(UpdateEnumType)(0),                            // 103: ocppapi.ocpp21.types.v1.UpdateEnumType
-	(UpdateFirmwareStatusEnumType)(0),              // 104: ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType
-	(UploadLogStatusEnumType)(0),                   // 105: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
-	(VPNEnumType)(0),                               // 106: ocppapi.ocpp21.types.v1.VPNEnumType
-	(*AbsolutePriceScheduleType)(nil),              // 107: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
-	(*ACChargingParametersType)(nil),               // 108: ocppapi.ocpp21.types.v1.ACChargingParametersType
-	(*AdditionalInfoType)(nil),                     // 109: ocppapi.ocpp21.types.v1.AdditionalInfoType
-	(*AdditionalSelectedServicesType)(nil),         // 110: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
-	(*AddressType)(nil),                            // 111: ocppapi.ocpp21.types.v1.AddressType
-	(*APNType)(nil),                                // 112: ocppapi.ocpp21.types.v1.APNType
-	(*AuthorizationData)(nil),                      // 113: ocppapi.ocpp21.types.v1.AuthorizationData
-	(*BatteryDataType)(nil),                        // 114: ocppapi.ocpp21.types.v1.BatteryDataType
-	(*CertificateHashDataChainType)(nil),           // 115: ocppapi.ocpp21.types.v1.CertificateHashDataChainType
-	(*CertificateHashDataType)(nil),                // 116: ocppapi.ocpp21.types.v1.CertificateHashDataType
-	(*ChargingLimitType)(nil),                      // 117: ocppapi.ocpp21.types.v1.ChargingLimitType
-	(*ChargingNeedsType)(nil),                      // 118: ocppapi.ocpp21.types.v1.ChargingNeedsType
-	(*ChargingPeriodType)(nil),                     // 119: ocppapi.ocpp21.types.v1.ChargingPeriodType
-	(*ChargingProfileCriterionType)(nil),           // 120: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType
-	(*ChargingProfileType)(nil),                    // 121: ocppapi.ocpp21.types.v1.ChargingProfileType
-	(*ChargingSchedulePeriodType)(nil),             // 122: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
-	(*ChargingScheduleType)(nil),                   // 123: ocppapi.ocpp21.types.v1.ChargingScheduleType
-	(*ChargingScheduleUpdateType)(nil),             // 124: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
-	(*ChargingStationType)(nil),                    // 125: ocppapi.ocpp21.types.v1.ChargingStationType
-	(*ClearChargingProfileType)(nil),               // 126: ocppapi.ocpp21.types.v1.ClearChargingProfileType
-	(*ClearMonitoringResultType)(nil),              // 127: ocppapi.ocpp21.types.v1.ClearMonitoringResultType
-	(*ClearTariffsResultType)(nil),                 // 128: ocppapi.ocpp21.types.v1.ClearTariffsResultType
-	(*ComponentType)(nil),                          // 129: ocppapi.ocpp21.types.v1.ComponentType
-	(*ComponentVariableType)(nil),                  // 130: ocppapi.ocpp21.types.v1.ComponentVariableType
-	(*CompositeScheduleType)(nil),                  // 131: ocppapi.ocpp21.types.v1.CompositeScheduleType
-	(*ConstantStreamDataType)(nil),                 // 132: ocppapi.ocpp21.types.v1.ConstantStreamDataType
-	(*ConsumptionCostType)(nil),                    // 133: ocppapi.ocpp21.types.v1.ConsumptionCostType
-	(*CostDetailsType)(nil),                        // 134: ocppapi.ocpp21.types.v1.CostDetailsType
-	(*CostDimensionType)(nil),                      // 135: ocppapi.ocpp21.types.v1.CostDimensionType
-	(*CostType)(nil),                               // 136: ocppapi.ocpp21.types.v1.CostType
-	(*DCChargingParametersType)(nil),               // 137: ocppapi.ocpp21.types.v1.DCChargingParametersType
-	(*DERChargingParametersType)(nil),              // 138: ocppapi.ocpp21.types.v1.DERChargingParametersType
-	(*DERCurveGetType)(nil),                        // 139: ocppapi.ocpp21.types.v1.DERCurveGetType
-	(*DERCurvePointsType)(nil),                     // 140: ocppapi.ocpp21.types.v1.DERCurvePointsType
-	(*DERCurveType)(nil),                           // 141: ocppapi.ocpp21.types.v1.DERCurveType
-	(*EnterServiceGetType)(nil),                    // 142: ocppapi.ocpp21.types.v1.EnterServiceGetType
-	(*EnterServiceType)(nil),                       // 143: ocppapi.ocpp21.types.v1.EnterServiceType
-	(*EVAbsolutePriceScheduleEntryType)(nil),       // 144: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
-	(*EVAbsolutePriceScheduleType)(nil),            // 145: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
-	(*EVEnergyOfferType)(nil),                      // 146: ocppapi.ocpp21.types.v1.EVEnergyOfferType
-	(*EventDataType)(nil),                          // 147: ocppapi.ocpp21.types.v1.EventDataType
-	(*EVPowerScheduleEntryType)(nil),               // 148: ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
-	(*EVPowerScheduleType)(nil),                    // 149: ocppapi.ocpp21.types.v1.EVPowerScheduleType
-	(*EVPriceRuleType)(nil),                        // 150: ocppapi.ocpp21.types.v1.EVPriceRuleType
-	(*EVSEType)(nil),                               // 151: ocppapi.ocpp21.types.v1.EVSEType
-	(*FirmwareType)(nil),                           // 152: ocppapi.ocpp21.types.v1.FirmwareType
-	(*FixedPFGetType)(nil),                         // 153: ocppapi.ocpp21.types.v1.FixedPFGetType
-	(*FixedPFType)(nil),                            // 154: ocppapi.ocpp21.types.v1.FixedPFType
-	(*FixedVarGetType)(nil),                        // 155: ocppapi.ocpp21.types.v1.FixedVarGetType
-	(*FixedVarType)(nil),                           // 156: ocppapi.ocpp21.types.v1.FixedVarType
-	(*FreqDroopGetType)(nil),                       // 157: ocppapi.ocpp21.types.v1.FreqDroopGetType
-	(*FreqDroopType)(nil),                          // 158: ocppapi.ocpp21.types.v1.FreqDroopType
-	(*GetVariableDataType)(nil),                    // 159: ocppapi.ocpp21.types.v1.GetVariableDataType
-	(*GetVariableResultType)(nil),                  // 160: ocppapi.ocpp21.types.v1.GetVariableResultType
-	(*GradientGetType)(nil),                        // 161: ocppapi.ocpp21.types.v1.GradientGetType
-	(*GradientType)(nil),                           // 162: ocppapi.ocpp21.types.v1.GradientType
-	(*HysteresisType)(nil),                         // 163: ocppapi.ocpp21.types.v1.HysteresisType
-	(*IdTokenInfoType)(nil),                        // 164: ocppapi.ocpp21.types.v1.IdTokenInfoType
-	(*IdTokenType)(nil),                            // 165: ocppapi.ocpp21.types.v1.IdTokenType
-	(*LimitAtSoCType)(nil),                         // 166: ocppapi.ocpp21.types.v1.LimitAtSoCType
-	(*LimitMaxDischargeGetType)(nil),               // 167: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
-	(*LimitMaxDischargeType)(nil),                  // 168: ocppapi.ocpp21.types.v1.LimitMaxDischargeType
-	(*LogParametersType)(nil),                      // 169: ocppapi.ocpp21.types.v1.LogParametersType
-	(*MessageContentType)(nil),                     // 170: ocppapi.ocpp21.types.v1.MessageContentType
-	(*MessageInfoType)(nil),                        // 171: ocppapi.ocpp21.types.v1.MessageInfoType
-	(*MeterValueType)(nil),                         // 172: ocppapi.ocpp21.types.v1.MeterValueType
-	(*ModemType)(nil),                              // 173: ocppapi.ocpp21.types.v1.ModemType
-	(*MonitoringDataType)(nil),                     // 174: ocppapi.ocpp21.types.v1.MonitoringDataType
-	(*NetworkConnectionProfileType)(nil),           // 175: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType
-	(*OCSPRequestDataType)(nil),                    // 176: ocppapi.ocpp21.types.v1.OCSPRequestDataType
-	(*OverstayRuleListType)(nil),                   // 177: ocppapi.ocpp21.types.v1.OverstayRuleListType
-	(*OverstayRuleType)(nil),                       // 178: ocppapi.ocpp21.types.v1.OverstayRuleType
-	(*PeriodicEventStreamParamsType)(nil),          // 179: ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
-	(*PriceLevelScheduleEntryType)(nil),            // 180: ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
-	(*PriceLevelScheduleType)(nil),                 // 181: ocppapi.ocpp21.types.v1.PriceLevelScheduleType
-	(*PriceRuleStackType)(nil),                     // 182: ocppapi.ocpp21.types.v1.PriceRuleStackType
-	(*PriceRuleType)(nil),                          // 183: ocppapi.ocpp21.types.v1.PriceRuleType
-	(*PriceType)(nil),                              // 184: ocppapi.ocpp21.types.v1.PriceType
-	(*RationalNumberType)(nil),                     // 185: ocppapi.ocpp21.types.v1.RationalNumberType
-	(*ReactivePowerParamsType)(nil),                // 186: ocppapi.ocpp21.types.v1.ReactivePowerParamsType
-	(*RelativeTimeIntervalType)(nil),               // 187: ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
-	(*ReportDataType)(nil),                         // 188: ocppapi.ocpp21.types.v1.ReportDataType
-	(*SalesTariffEntryType)(nil),                   // 189: ocppapi.ocpp21.types.v1.SalesTariffEntryType
-	(*SalesTariffType)(nil),                        // 190: ocppapi.ocpp21.types.v1.SalesTariffType
-	(*SampledValueType)(nil),                       // 191: ocppapi.ocpp21.types.v1.SampledValueType
-	(*SetMonitoringDataType)(nil),                  // 192: ocppapi.ocpp21.types.v1.SetMonitoringDataType
-	(*SetMonitoringResultType)(nil),                // 193: ocppapi.ocpp21.types.v1.SetMonitoringResultType
-	(*SetVariableDataType)(nil),                    // 194: ocppapi.ocpp21.types.v1.SetVariableDataType
-	(*SetVariableResultType)(nil),                  // 195: ocppapi.ocpp21.types.v1.SetVariableResultType
-	(*SignedMeterValueType)(nil),                   // 196: ocppapi.ocpp21.types.v1.SignedMeterValueType
-	(*StatusInfoType)(nil),                         // 197: ocppapi.ocpp21.types.v1.StatusInfoType
-	(*StreamDataElementType)(nil),                  // 198: ocppapi.ocpp21.types.v1.StreamDataElementType
-	(*TariffAssignmentType)(nil),                   // 199: ocppapi.ocpp21.types.v1.TariffAssignmentType
-	(*TariffConditionsFixedType)(nil),              // 200: ocppapi.ocpp21.types.v1.TariffConditionsFixedType
-	(*TariffConditionsType)(nil),                   // 201: ocppapi.ocpp21.types.v1.TariffConditionsType
-	(*TariffEnergyPriceType)(nil),                  // 202: ocppapi.ocpp21.types.v1.TariffEnergyPriceType
-	(*TariffEnergyType)(nil),                       // 203: ocppapi.ocpp21.types.v1.TariffEnergyType
-	(*TariffFixedPriceType)(nil),                   // 204: ocppapi.ocpp21.types.v1.TariffFixedPriceType
-	(*TariffFixedType)(nil),                        // 205: ocppapi.ocpp21.types.v1.TariffFixedType
-	(*TariffTimePriceType)(nil),                    // 206: ocppapi.ocpp21.types.v1.TariffTimePriceType
-	(*TariffTimeType)(nil),                         // 207: ocppapi.ocpp21.types.v1.TariffTimeType
-	(*TariffType)(nil),                             // 208: ocppapi.ocpp21.types.v1.TariffType
-	(*TaxRateType)(nil),                            // 209: ocppapi.ocpp21.types.v1.TaxRateType
-	(*TaxRuleType)(nil),                            // 210: ocppapi.ocpp21.types.v1.TaxRuleType
-	(*TotalCostType)(nil),                          // 211: ocppapi.ocpp21.types.v1.TotalCostType
-	(*TotalPriceType)(nil),                         // 212: ocppapi.ocpp21.types.v1.TotalPriceType
-	(*TotalUsageType)(nil),                         // 213: ocppapi.ocpp21.types.v1.TotalUsageType
-	(*TransactionLimitType)(nil),                   // 214: ocppapi.ocpp21.types.v1.TransactionLimitType
-	(*TransactionType)(nil),                        // 215: ocppapi.ocpp21.types.v1.TransactionType
-	(*UnitOfMeasureType)(nil),                      // 216: ocppapi.ocpp21.types.v1.UnitOfMeasureType
-	(*V2XChargingParametersType)(nil),              // 217: ocppapi.ocpp21.types.v1.V2XChargingParametersType
-	(*V2XFreqWattPointType)(nil),                   // 218: ocppapi.ocpp21.types.v1.V2XFreqWattPointType
-	(*V2XSignalWattPointType)(nil),                 // 219: ocppapi.ocpp21.types.v1.V2XSignalWattPointType
-	(*VariableAttributeType)(nil),                  // 220: ocppapi.ocpp21.types.v1.VariableAttributeType
-	(*VariableCharacteristicsType)(nil),            // 221: ocppapi.ocpp21.types.v1.VariableCharacteristicsType
-	(*VariableMonitoringType)(nil),                 // 222: ocppapi.ocpp21.types.v1.VariableMonitoringType
-	(*VariableType)(nil),                           // 223: ocppapi.ocpp21.types.v1.VariableType
-	(*VoltageParamsType)(nil),                      // 224: ocppapi.ocpp21.types.v1.VoltageParamsType
-	(*VPNType)(nil),                                // 225: ocppapi.ocpp21.types.v1.VPNType
-	(*timestamppb.Timestamp)(nil),                  // 226: google.protobuf.Timestamp
-	(*descriptorpb.EnumValueOptions)(nil),          // 227: google.protobuf.EnumValueOptions
-	(*descriptorpb.FieldOptions)(nil),              // 228: google.protobuf.FieldOptions
+	(UnpublishFirmwareStatusEnumType)(0),           // 103: ocppapi.ocpp21.types.v1.UnpublishFirmwareStatusEnumType
+	(UpdateEnumType)(0),                            // 104: ocppapi.ocpp21.types.v1.UpdateEnumType
+	(UpdateFirmwareStatusEnumType)(0),              // 105: ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType
+	(UploadLogStatusEnumType)(0),                   // 106: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
+	(VPNEnumType)(0),                               // 107: ocppapi.ocpp21.types.v1.VPNEnumType
+	(*AbsolutePriceScheduleType)(nil),              // 108: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
+	(*ACChargingParametersType)(nil),               // 109: ocppapi.ocpp21.types.v1.ACChargingParametersType
+	(*AdditionalInfoType)(nil),                     // 110: ocppapi.ocpp21.types.v1.AdditionalInfoType
+	(*AdditionalSelectedServicesType)(nil),         // 111: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
+	(*AddressType)(nil),                            // 112: ocppapi.ocpp21.types.v1.AddressType
+	(*APNType)(nil),                                // 113: ocppapi.ocpp21.types.v1.APNType
+	(*AuthorizationData)(nil),                      // 114: ocppapi.ocpp21.types.v1.AuthorizationData
+	(*BatteryDataType)(nil),                        // 115: ocppapi.ocpp21.types.v1.BatteryDataType
+	(*CertificateHashDataChainType)(nil),           // 116: ocppapi.ocpp21.types.v1.CertificateHashDataChainType
+	(*CertificateHashDataType)(nil),                // 117: ocppapi.ocpp21.types.v1.CertificateHashDataType
+	(*ChargingLimitType)(nil),                      // 118: ocppapi.ocpp21.types.v1.ChargingLimitType
+	(*ChargingNeedsType)(nil),                      // 119: ocppapi.ocpp21.types.v1.ChargingNeedsType
+	(*ChargingPeriodType)(nil),                     // 120: ocppapi.ocpp21.types.v1.ChargingPeriodType
+	(*ChargingProfileCriterionType)(nil),           // 121: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType
+	(*ChargingProfileType)(nil),                    // 122: ocppapi.ocpp21.types.v1.ChargingProfileType
+	(*ChargingSchedulePeriodType)(nil),             // 123: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
+	(*ChargingScheduleType)(nil),                   // 124: ocppapi.ocpp21.types.v1.ChargingScheduleType
+	(*ChargingScheduleUpdateType)(nil),             // 125: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
+	(*ChargingStationType)(nil),                    // 126: ocppapi.ocpp21.types.v1.ChargingStationType
+	(*ClearChargingProfileType)(nil),               // 127: ocppapi.ocpp21.types.v1.ClearChargingProfileType
+	(*ClearMonitoringResultType)(nil),              // 128: ocppapi.ocpp21.types.v1.ClearMonitoringResultType
+	(*ClearTariffsResultType)(nil),                 // 129: ocppapi.ocpp21.types.v1.ClearTariffsResultType
+	(*ComponentType)(nil),                          // 130: ocppapi.ocpp21.types.v1.ComponentType
+	(*ComponentVariableType)(nil),                  // 131: ocppapi.ocpp21.types.v1.ComponentVariableType
+	(*CompositeScheduleType)(nil),                  // 132: ocppapi.ocpp21.types.v1.CompositeScheduleType
+	(*ConstantStreamDataType)(nil),                 // 133: ocppapi.ocpp21.types.v1.ConstantStreamDataType
+	(*ConsumptionCostType)(nil),                    // 134: ocppapi.ocpp21.types.v1.ConsumptionCostType
+	(*CostDetailsType)(nil),                        // 135: ocppapi.ocpp21.types.v1.CostDetailsType
+	(*CostDimensionType)(nil),                      // 136: ocppapi.ocpp21.types.v1.CostDimensionType
+	(*CostType)(nil),                               // 137: ocppapi.ocpp21.types.v1.CostType
+	(*DCChargingParametersType)(nil),               // 138: ocppapi.ocpp21.types.v1.DCChargingParametersType
+	(*DERChargingParametersType)(nil),              // 139: ocppapi.ocpp21.types.v1.DERChargingParametersType
+	(*DERCurveGetType)(nil),                        // 140: ocppapi.ocpp21.types.v1.DERCurveGetType
+	(*DERCurvePointsType)(nil),                     // 141: ocppapi.ocpp21.types.v1.DERCurvePointsType
+	(*DERCurveType)(nil),                           // 142: ocppapi.ocpp21.types.v1.DERCurveType
+	(*EnterServiceGetType)(nil),                    // 143: ocppapi.ocpp21.types.v1.EnterServiceGetType
+	(*EnterServiceType)(nil),                       // 144: ocppapi.ocpp21.types.v1.EnterServiceType
+	(*EVAbsolutePriceScheduleEntryType)(nil),       // 145: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
+	(*EVAbsolutePriceScheduleType)(nil),            // 146: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
+	(*EVEnergyOfferType)(nil),                      // 147: ocppapi.ocpp21.types.v1.EVEnergyOfferType
+	(*EventDataType)(nil),                          // 148: ocppapi.ocpp21.types.v1.EventDataType
+	(*EVPowerScheduleEntryType)(nil),               // 149: ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
+	(*EVPowerScheduleType)(nil),                    // 150: ocppapi.ocpp21.types.v1.EVPowerScheduleType
+	(*EVPriceRuleType)(nil),                        // 151: ocppapi.ocpp21.types.v1.EVPriceRuleType
+	(*EVSEType)(nil),                               // 152: ocppapi.ocpp21.types.v1.EVSEType
+	(*FirmwareType)(nil),                           // 153: ocppapi.ocpp21.types.v1.FirmwareType
+	(*FixedPFGetType)(nil),                         // 154: ocppapi.ocpp21.types.v1.FixedPFGetType
+	(*FixedPFType)(nil),                            // 155: ocppapi.ocpp21.types.v1.FixedPFType
+	(*FixedVarGetType)(nil),                        // 156: ocppapi.ocpp21.types.v1.FixedVarGetType
+	(*FixedVarType)(nil),                           // 157: ocppapi.ocpp21.types.v1.FixedVarType
+	(*FreqDroopGetType)(nil),                       // 158: ocppapi.ocpp21.types.v1.FreqDroopGetType
+	(*FreqDroopType)(nil),                          // 159: ocppapi.ocpp21.types.v1.FreqDroopType
+	(*GetVariableDataType)(nil),                    // 160: ocppapi.ocpp21.types.v1.GetVariableDataType
+	(*GetVariableResultType)(nil),                  // 161: ocppapi.ocpp21.types.v1.GetVariableResultType
+	(*GradientGetType)(nil),                        // 162: ocppapi.ocpp21.types.v1.GradientGetType
+	(*GradientType)(nil),                           // 163: ocppapi.ocpp21.types.v1.GradientType
+	(*HysteresisType)(nil),                         // 164: ocppapi.ocpp21.types.v1.HysteresisType
+	(*IdTokenInfoType)(nil),                        // 165: ocppapi.ocpp21.types.v1.IdTokenInfoType
+	(*IdTokenType)(nil),                            // 166: ocppapi.ocpp21.types.v1.IdTokenType
+	(*LimitAtSoCType)(nil),                         // 167: ocppapi.ocpp21.types.v1.LimitAtSoCType
+	(*LimitMaxDischargeGetType)(nil),               // 168: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
+	(*LimitMaxDischargeType)(nil),                  // 169: ocppapi.ocpp21.types.v1.LimitMaxDischargeType
+	(*LogParametersType)(nil),                      // 170: ocppapi.ocpp21.types.v1.LogParametersType
+	(*MessageContentType)(nil),                     // 171: ocppapi.ocpp21.types.v1.MessageContentType
+	(*MessageInfoType)(nil),                        // 172: ocppapi.ocpp21.types.v1.MessageInfoType
+	(*MeterValueType)(nil),                         // 173: ocppapi.ocpp21.types.v1.MeterValueType
+	(*ModemType)(nil),                              // 174: ocppapi.ocpp21.types.v1.ModemType
+	(*MonitoringDataType)(nil),                     // 175: ocppapi.ocpp21.types.v1.MonitoringDataType
+	(*NetworkConnectionProfileType)(nil),           // 176: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType
+	(*OCSPRequestDataType)(nil),                    // 177: ocppapi.ocpp21.types.v1.OCSPRequestDataType
+	(*OverstayRuleListType)(nil),                   // 178: ocppapi.ocpp21.types.v1.OverstayRuleListType
+	(*OverstayRuleType)(nil),                       // 179: ocppapi.ocpp21.types.v1.OverstayRuleType
+	(*PeriodicEventStreamParamsType)(nil),          // 180: ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	(*PriceLevelScheduleEntryType)(nil),            // 181: ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
+	(*PriceLevelScheduleType)(nil),                 // 182: ocppapi.ocpp21.types.v1.PriceLevelScheduleType
+	(*PriceRuleStackType)(nil),                     // 183: ocppapi.ocpp21.types.v1.PriceRuleStackType
+	(*PriceRuleType)(nil),                          // 184: ocppapi.ocpp21.types.v1.PriceRuleType
+	(*PriceType)(nil),                              // 185: ocppapi.ocpp21.types.v1.PriceType
+	(*RationalNumberType)(nil),                     // 186: ocppapi.ocpp21.types.v1.RationalNumberType
+	(*ReactivePowerParamsType)(nil),                // 187: ocppapi.ocpp21.types.v1.ReactivePowerParamsType
+	(*RelativeTimeIntervalType)(nil),               // 188: ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
+	(*ReportDataType)(nil),                         // 189: ocppapi.ocpp21.types.v1.ReportDataType
+	(*SalesTariffEntryType)(nil),                   // 190: ocppapi.ocpp21.types.v1.SalesTariffEntryType
+	(*SalesTariffType)(nil),                        // 191: ocppapi.ocpp21.types.v1.SalesTariffType
+	(*SampledValueType)(nil),                       // 192: ocppapi.ocpp21.types.v1.SampledValueType
+	(*SetMonitoringDataType)(nil),                  // 193: ocppapi.ocpp21.types.v1.SetMonitoringDataType
+	(*SetMonitoringResultType)(nil),                // 194: ocppapi.ocpp21.types.v1.SetMonitoringResultType
+	(*SetVariableDataType)(nil),                    // 195: ocppapi.ocpp21.types.v1.SetVariableDataType
+	(*SetVariableResultType)(nil),                  // 196: ocppapi.ocpp21.types.v1.SetVariableResultType
+	(*SignedMeterValueType)(nil),                   // 197: ocppapi.ocpp21.types.v1.SignedMeterValueType
+	(*StatusInfoType)(nil),                         // 198: ocppapi.ocpp21.types.v1.StatusInfoType
+	(*StreamDataElementType)(nil),                  // 199: ocppapi.ocpp21.types.v1.StreamDataElementType
+	(*TariffAssignmentType)(nil),                   // 200: ocppapi.ocpp21.types.v1.TariffAssignmentType
+	(*TariffConditionsFixedType)(nil),              // 201: ocppapi.ocpp21.types.v1.TariffConditionsFixedType
+	(*TariffConditionsType)(nil),                   // 202: ocppapi.ocpp21.types.v1.TariffConditionsType
+	(*TariffEnergyPriceType)(nil),                  // 203: ocppapi.ocpp21.types.v1.TariffEnergyPriceType
+	(*TariffEnergyType)(nil),                       // 204: ocppapi.ocpp21.types.v1.TariffEnergyType
+	(*TariffFixedPriceType)(nil),                   // 205: ocppapi.ocpp21.types.v1.TariffFixedPriceType
+	(*TariffFixedType)(nil),                        // 206: ocppapi.ocpp21.types.v1.TariffFixedType
+	(*TariffTimePriceType)(nil),                    // 207: ocppapi.ocpp21.types.v1.TariffTimePriceType
+	(*TariffTimeType)(nil),                         // 208: ocppapi.ocpp21.types.v1.TariffTimeType
+	(*TariffType)(nil),                             // 209: ocppapi.ocpp21.types.v1.TariffType
+	(*TaxRateType)(nil),                            // 210: ocppapi.ocpp21.types.v1.TaxRateType
+	(*TaxRuleType)(nil),                            // 211: ocppapi.ocpp21.types.v1.TaxRuleType
+	(*TotalCostType)(nil),                          // 212: ocppapi.ocpp21.types.v1.TotalCostType
+	(*TotalPriceType)(nil),                         // 213: ocppapi.ocpp21.types.v1.TotalPriceType
+	(*TotalUsageType)(nil),                         // 214: ocppapi.ocpp21.types.v1.TotalUsageType
+	(*TransactionLimitType)(nil),                   // 215: ocppapi.ocpp21.types.v1.TransactionLimitType
+	(*TransactionType)(nil),                        // 216: ocppapi.ocpp21.types.v1.TransactionType
+	(*UnitOfMeasureType)(nil),                      // 217: ocppapi.ocpp21.types.v1.UnitOfMeasureType
+	(*V2XChargingParametersType)(nil),              // 218: ocppapi.ocpp21.types.v1.V2XChargingParametersType
+	(*V2XFreqWattPointType)(nil),                   // 219: ocppapi.ocpp21.types.v1.V2XFreqWattPointType
+	(*V2XSignalWattPointType)(nil),                 // 220: ocppapi.ocpp21.types.v1.V2XSignalWattPointType
+	(*VariableAttributeType)(nil),                  // 221: ocppapi.ocpp21.types.v1.VariableAttributeType
+	(*VariableCharacteristicsType)(nil),            // 222: ocppapi.ocpp21.types.v1.VariableCharacteristicsType
+	(*VariableMonitoringType)(nil),                 // 223: ocppapi.ocpp21.types.v1.VariableMonitoringType
+	(*VariableType)(nil),                           // 224: ocppapi.ocpp21.types.v1.VariableType
+	(*VoltageParamsType)(nil),                      // 225: ocppapi.ocpp21.types.v1.VoltageParamsType
+	(*VPNType)(nil),                                // 226: ocppapi.ocpp21.types.v1.VPNType
+	(*timestamppb.Timestamp)(nil),                  // 227: google.protobuf.Timestamp
+	(*descriptorpb.EnumValueOptions)(nil),          // 228: google.protobuf.EnumValueOptions
+	(*descriptorpb.FieldOptions)(nil),              // 229: google.protobuf.FieldOptions
 }
 var file_ocppapi_ocpp21_types_v1_types_proto_depIdxs = []int32{
-	226, // 0: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	185, // 1: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.minimum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	185, // 2: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.maximum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	182, // 3: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.price_rule_stacks:type_name -> ocppapi.ocpp21.types.v1.PriceRuleStackType
-	210, // 4: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.tax_rules:type_name -> ocppapi.ocpp21.types.v1.TaxRuleType
-	177, // 5: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.overstay_rule_list:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleListType
-	110, // 6: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.additional_selected_services:type_name -> ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
-	185, // 7: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType.service_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	227, // 0: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	186, // 1: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.minimum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 2: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.maximum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	183, // 3: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.price_rule_stacks:type_name -> ocppapi.ocpp21.types.v1.PriceRuleStackType
+	211, // 4: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.tax_rules:type_name -> ocppapi.ocpp21.types.v1.TaxRuleType
+	178, // 5: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.overstay_rule_list:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleListType
+	111, // 6: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.additional_selected_services:type_name -> ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
+	186, // 7: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType.service_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
 	1,   // 8: ocppapi.ocpp21.types.v1.APNType.apn_authentication:type_name -> ocppapi.ocpp21.types.v1.APNAuthenticationEnumType
-	165, // 9: ocppapi.ocpp21.types.v1.AuthorizationData.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	164, // 10: ocppapi.ocpp21.types.v1.AuthorizationData.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
-	226, // 11: ocppapi.ocpp21.types.v1.BatteryDataType.production_date:type_name -> google.protobuf.Timestamp
-	116, // 12: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	166, // 9: ocppapi.ocpp21.types.v1.AuthorizationData.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	165, // 10: ocppapi.ocpp21.types.v1.AuthorizationData.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
+	227, // 11: ocppapi.ocpp21.types.v1.BatteryDataType.production_date:type_name -> google.protobuf.Timestamp
+	117, // 12: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
 	42,  // 13: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_type:type_name -> ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType
-	116, // 14: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.child_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	117, // 14: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.child_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
 	49,  // 15: ocppapi.ocpp21.types.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
-	108, // 16: ocppapi.ocpp21.types.v1.ChargingNeedsType.ac_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.ACChargingParametersType
-	138, // 17: ocppapi.ocpp21.types.v1.ChargingNeedsType.der_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DERChargingParametersType
-	146, // 18: ocppapi.ocpp21.types.v1.ChargingNeedsType.ev_energy_offer:type_name -> ocppapi.ocpp21.types.v1.EVEnergyOfferType
+	109, // 16: ocppapi.ocpp21.types.v1.ChargingNeedsType.ac_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.ACChargingParametersType
+	139, // 17: ocppapi.ocpp21.types.v1.ChargingNeedsType.der_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DERChargingParametersType
+	147, // 18: ocppapi.ocpp21.types.v1.ChargingNeedsType.ev_energy_offer:type_name -> ocppapi.ocpp21.types.v1.EVEnergyOfferType
 	35,  // 19: ocppapi.ocpp21.types.v1.ChargingNeedsType.requested_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	137, // 20: ocppapi.ocpp21.types.v1.ChargingNeedsType.dc_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DCChargingParametersType
-	217, // 21: ocppapi.ocpp21.types.v1.ChargingNeedsType.v2x_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.V2XChargingParametersType
+	138, // 20: ocppapi.ocpp21.types.v1.ChargingNeedsType.dc_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DCChargingParametersType
+	218, // 21: ocppapi.ocpp21.types.v1.ChargingNeedsType.v2x_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.V2XChargingParametersType
 	35,  // 22: ocppapi.ocpp21.types.v1.ChargingNeedsType.available_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
 	23,  // 23: ocppapi.ocpp21.types.v1.ChargingNeedsType.control_mode:type_name -> ocppapi.ocpp21.types.v1.ControlModeEnumType
 	62,  // 24: ocppapi.ocpp21.types.v1.ChargingNeedsType.mobility_needs_mode:type_name -> ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType
-	226, // 25: ocppapi.ocpp21.types.v1.ChargingNeedsType.departure_time:type_name -> google.protobuf.Timestamp
-	135, // 26: ocppapi.ocpp21.types.v1.ChargingPeriodType.dimensions:type_name -> ocppapi.ocpp21.types.v1.CostDimensionType
-	226, // 27: ocppapi.ocpp21.types.v1.ChargingPeriodType.start_period:type_name -> google.protobuf.Timestamp
+	227, // 25: ocppapi.ocpp21.types.v1.ChargingNeedsType.departure_time:type_name -> google.protobuf.Timestamp
+	136, // 26: ocppapi.ocpp21.types.v1.ChargingPeriodType.dimensions:type_name -> ocppapi.ocpp21.types.v1.CostDimensionType
+	227, // 27: ocppapi.ocpp21.types.v1.ChargingPeriodType.start_period:type_name -> google.protobuf.Timestamp
 	13,  // 28: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
 	13,  // 29: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
 	12,  // 30: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_kind:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType
 	81,  // 31: ocppapi.ocpp21.types.v1.ChargingProfileType.recurrency_kind:type_name -> ocppapi.ocpp21.types.v1.RecurrencyKindEnumType
-	226, // 32: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_from:type_name -> google.protobuf.Timestamp
-	226, // 33: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_to:type_name -> google.protobuf.Timestamp
-	123, // 34: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
-	226, // 35: ocppapi.ocpp21.types.v1.ChargingProfileType.dyn_update_time:type_name -> google.protobuf.Timestamp
+	227, // 32: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_from:type_name -> google.protobuf.Timestamp
+	227, // 33: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_to:type_name -> google.protobuf.Timestamp
+	124, // 34: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
+	227, // 35: ocppapi.ocpp21.types.v1.ChargingProfileType.dyn_update_time:type_name -> google.protobuf.Timestamp
 	73,  // 36: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
-	218, // 37: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_freq_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XFreqWattPointType
-	219, // 38: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_signal_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XSignalWattPointType
-	166, // 39: ocppapi.ocpp21.types.v1.ChargingScheduleType.limit_at_so_c:type_name -> ocppapi.ocpp21.types.v1.LimitAtSoCType
-	226, // 40: ocppapi.ocpp21.types.v1.ChargingScheduleType.start_schedule:type_name -> google.protobuf.Timestamp
+	219, // 37: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_freq_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XFreqWattPointType
+	220, // 38: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_signal_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XSignalWattPointType
+	167, // 39: ocppapi.ocpp21.types.v1.ChargingScheduleType.limit_at_so_c:type_name -> ocppapi.ocpp21.types.v1.LimitAtSoCType
+	227, // 40: ocppapi.ocpp21.types.v1.ChargingScheduleType.start_schedule:type_name -> google.protobuf.Timestamp
 	15,  // 41: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_rate_unit:type_name -> ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
-	122, // 42: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
-	190, // 43: ocppapi.ocpp21.types.v1.ChargingScheduleType.sales_tariff:type_name -> ocppapi.ocpp21.types.v1.SalesTariffType
-	107, // 44: ocppapi.ocpp21.types.v1.ChargingScheduleType.absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
-	181, // 45: ocppapi.ocpp21.types.v1.ChargingScheduleType.price_level_schedule:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleType
-	173, // 46: ocppapi.ocpp21.types.v1.ChargingStationType.modem:type_name -> ocppapi.ocpp21.types.v1.ModemType
+	123, // 42: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
+	191, // 43: ocppapi.ocpp21.types.v1.ChargingScheduleType.sales_tariff:type_name -> ocppapi.ocpp21.types.v1.SalesTariffType
+	108, // 44: ocppapi.ocpp21.types.v1.ChargingScheduleType.absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
+	182, // 45: ocppapi.ocpp21.types.v1.ChargingScheduleType.price_level_schedule:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleType
+	174, // 46: ocppapi.ocpp21.types.v1.ChargingStationType.modem:type_name -> ocppapi.ocpp21.types.v1.ModemType
 	13,  // 47: ocppapi.ocpp21.types.v1.ClearChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
 	20,  // 48: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.ClearMonitoringStatusEnumType
-	197, // 49: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	197, // 50: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	198, // 49: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	198, // 50: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
 	94,  // 51: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status:type_name -> ocppapi.ocpp21.types.v1.TariffClearStatusEnumType
-	151, // 52: ocppapi.ocpp21.types.v1.ComponentType.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
-	129, // 53: ocppapi.ocpp21.types.v1.ComponentVariableType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 54: ocppapi.ocpp21.types.v1.ComponentVariableType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	226, // 55: ocppapi.ocpp21.types.v1.CompositeScheduleType.schedule_start:type_name -> google.protobuf.Timestamp
+	152, // 52: ocppapi.ocpp21.types.v1.ComponentType.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
+	130, // 53: ocppapi.ocpp21.types.v1.ComponentVariableType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 54: ocppapi.ocpp21.types.v1.ComponentVariableType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	227, // 55: ocppapi.ocpp21.types.v1.CompositeScheduleType.schedule_start:type_name -> google.protobuf.Timestamp
 	15,  // 56: ocppapi.ocpp21.types.v1.CompositeScheduleType.charging_rate_unit:type_name -> ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
-	122, // 57: ocppapi.ocpp21.types.v1.CompositeScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
-	179, // 58: ocppapi.ocpp21.types.v1.ConstantStreamDataType.params:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
-	136, // 59: ocppapi.ocpp21.types.v1.ConsumptionCostType.cost:type_name -> ocppapi.ocpp21.types.v1.CostType
-	119, // 60: ocppapi.ocpp21.types.v1.CostDetailsType.charging_periods:type_name -> ocppapi.ocpp21.types.v1.ChargingPeriodType
-	211, // 61: ocppapi.ocpp21.types.v1.CostDetailsType.total_cost:type_name -> ocppapi.ocpp21.types.v1.TotalCostType
-	213, // 62: ocppapi.ocpp21.types.v1.CostDetailsType.total_usage:type_name -> ocppapi.ocpp21.types.v1.TotalUsageType
+	123, // 57: ocppapi.ocpp21.types.v1.CompositeScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
+	180, // 58: ocppapi.ocpp21.types.v1.ConstantStreamDataType.params:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	137, // 59: ocppapi.ocpp21.types.v1.ConsumptionCostType.cost:type_name -> ocppapi.ocpp21.types.v1.CostType
+	120, // 60: ocppapi.ocpp21.types.v1.CostDetailsType.charging_periods:type_name -> ocppapi.ocpp21.types.v1.ChargingPeriodType
+	212, // 61: ocppapi.ocpp21.types.v1.CostDetailsType.total_cost:type_name -> ocppapi.ocpp21.types.v1.TotalCostType
+	214, // 62: ocppapi.ocpp21.types.v1.CostDetailsType.total_usage:type_name -> ocppapi.ocpp21.types.v1.TotalUsageType
 	24,  // 63: ocppapi.ocpp21.types.v1.CostDimensionType.type:type_name -> ocppapi.ocpp21.types.v1.CostDimensionEnumType
 	25,  // 64: ocppapi.ocpp21.types.v1.CostType.cost_kind:type_name -> ocppapi.ocpp21.types.v1.CostKindEnumType
 	31,  // 65: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_supported_der_control:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
 	52,  // 66: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_islanding_detection_method:type_name -> ocppapi.ocpp21.types.v1.IslandingDetectionEnumType
-	141, // 67: ocppapi.ocpp21.types.v1.DERCurveGetType.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
+	142, // 67: ocppapi.ocpp21.types.v1.DERCurveGetType.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
 	31,  // 68: ocppapi.ocpp21.types.v1.DERCurveGetType.curve_type:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
-	140, // 69: ocppapi.ocpp21.types.v1.DERCurveType.curve_data:type_name -> ocppapi.ocpp21.types.v1.DERCurvePointsType
-	163, // 70: ocppapi.ocpp21.types.v1.DERCurveType.hysteresis:type_name -> ocppapi.ocpp21.types.v1.HysteresisType
-	186, // 71: ocppapi.ocpp21.types.v1.DERCurveType.reactive_power_params:type_name -> ocppapi.ocpp21.types.v1.ReactivePowerParamsType
-	224, // 72: ocppapi.ocpp21.types.v1.DERCurveType.voltage_params:type_name -> ocppapi.ocpp21.types.v1.VoltageParamsType
+	141, // 69: ocppapi.ocpp21.types.v1.DERCurveType.curve_data:type_name -> ocppapi.ocpp21.types.v1.DERCurvePointsType
+	164, // 70: ocppapi.ocpp21.types.v1.DERCurveType.hysteresis:type_name -> ocppapi.ocpp21.types.v1.HysteresisType
+	187, // 71: ocppapi.ocpp21.types.v1.DERCurveType.reactive_power_params:type_name -> ocppapi.ocpp21.types.v1.ReactivePowerParamsType
+	225, // 72: ocppapi.ocpp21.types.v1.DERCurveType.voltage_params:type_name -> ocppapi.ocpp21.types.v1.VoltageParamsType
 	33,  // 73: ocppapi.ocpp21.types.v1.DERCurveType.y_unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
-	226, // 74: ocppapi.ocpp21.types.v1.DERCurveType.start_time:type_name -> google.protobuf.Timestamp
-	143, // 75: ocppapi.ocpp21.types.v1.EnterServiceGetType.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceType
-	150, // 76: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType.ev_price_rule:type_name -> ocppapi.ocpp21.types.v1.EVPriceRuleType
-	226, // 77: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	144, // 78: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.ev_absolute_price_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
-	145, // 79: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
-	149, // 80: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_power_schedule:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleType
-	226, // 81: ocppapi.ocpp21.types.v1.EventDataType.timestamp:type_name -> google.protobuf.Timestamp
+	227, // 74: ocppapi.ocpp21.types.v1.DERCurveType.start_time:type_name -> google.protobuf.Timestamp
+	144, // 75: ocppapi.ocpp21.types.v1.EnterServiceGetType.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceType
+	151, // 76: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType.ev_price_rule:type_name -> ocppapi.ocpp21.types.v1.EVPriceRuleType
+	227, // 77: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	145, // 78: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.ev_absolute_price_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
+	146, // 79: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
+	150, // 80: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_power_schedule:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleType
+	227, // 81: ocppapi.ocpp21.types.v1.EventDataType.timestamp:type_name -> google.protobuf.Timestamp
 	37,  // 82: ocppapi.ocpp21.types.v1.EventDataType.trigger:type_name -> ocppapi.ocpp21.types.v1.EventTriggerEnumType
-	129, // 83: ocppapi.ocpp21.types.v1.EventDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	130, // 83: ocppapi.ocpp21.types.v1.EventDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
 	36,  // 84: ocppapi.ocpp21.types.v1.EventDataType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
-	223, // 85: ocppapi.ocpp21.types.v1.EventDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	148, // 86: ocppapi.ocpp21.types.v1.EVPowerScheduleType.ev_power_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
-	226, // 87: ocppapi.ocpp21.types.v1.EVPowerScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	226, // 88: ocppapi.ocpp21.types.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
-	226, // 89: ocppapi.ocpp21.types.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
-	154, // 90: ocppapi.ocpp21.types.v1.FixedPFGetType.fixed_pf:type_name -> ocppapi.ocpp21.types.v1.FixedPFType
-	226, // 91: ocppapi.ocpp21.types.v1.FixedPFType.start_time:type_name -> google.protobuf.Timestamp
-	156, // 92: ocppapi.ocpp21.types.v1.FixedVarGetType.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarType
+	224, // 85: ocppapi.ocpp21.types.v1.EventDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	149, // 86: ocppapi.ocpp21.types.v1.EVPowerScheduleType.ev_power_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
+	227, // 87: ocppapi.ocpp21.types.v1.EVPowerScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	227, // 88: ocppapi.ocpp21.types.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
+	227, // 89: ocppapi.ocpp21.types.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
+	155, // 90: ocppapi.ocpp21.types.v1.FixedPFGetType.fixed_pf:type_name -> ocppapi.ocpp21.types.v1.FixedPFType
+	227, // 91: ocppapi.ocpp21.types.v1.FixedPFType.start_time:type_name -> google.protobuf.Timestamp
+	157, // 92: ocppapi.ocpp21.types.v1.FixedVarGetType.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarType
 	33,  // 93: ocppapi.ocpp21.types.v1.FixedVarType.unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
-	226, // 94: ocppapi.ocpp21.types.v1.FixedVarType.start_time:type_name -> google.protobuf.Timestamp
-	158, // 95: ocppapi.ocpp21.types.v1.FreqDroopGetType.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopType
-	226, // 96: ocppapi.ocpp21.types.v1.FreqDroopType.start_time:type_name -> google.protobuf.Timestamp
+	227, // 94: ocppapi.ocpp21.types.v1.FixedVarType.start_time:type_name -> google.protobuf.Timestamp
+	159, // 95: ocppapi.ocpp21.types.v1.FreqDroopGetType.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopType
+	227, // 96: ocppapi.ocpp21.types.v1.FreqDroopType.start_time:type_name -> google.protobuf.Timestamp
 	2,   // 97: ocppapi.ocpp21.types.v1.GetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	129, // 98: ocppapi.ocpp21.types.v1.GetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 99: ocppapi.ocpp21.types.v1.GetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	130, // 98: ocppapi.ocpp21.types.v1.GetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 99: ocppapi.ocpp21.types.v1.GetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
 	47,  // 100: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.GetVariableStatusEnumType
-	197, // 101: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	198, // 101: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
 	2,   // 102: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	129, // 103: ocppapi.ocpp21.types.v1.GetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 104: ocppapi.ocpp21.types.v1.GetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	162, // 105: ocppapi.ocpp21.types.v1.GradientGetType.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientType
+	130, // 103: ocppapi.ocpp21.types.v1.GetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 104: ocppapi.ocpp21.types.v1.GetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	163, // 105: ocppapi.ocpp21.types.v1.GradientGetType.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientType
 	3,   // 106: ocppapi.ocpp21.types.v1.IdTokenInfoType.status:type_name -> ocppapi.ocpp21.types.v1.AuthorizationStatusEnumType
-	226, // 107: ocppapi.ocpp21.types.v1.IdTokenInfoType.cache_expiry_date_time:type_name -> google.protobuf.Timestamp
-	165, // 108: ocppapi.ocpp21.types.v1.IdTokenInfoType.group_id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	170, // 109: ocppapi.ocpp21.types.v1.IdTokenInfoType.personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	109, // 110: ocppapi.ocpp21.types.v1.IdTokenType.additional_info:type_name -> ocppapi.ocpp21.types.v1.AdditionalInfoType
-	168, // 111: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeType
-	141, // 112: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.power_monitoring_must_trip:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
-	226, // 113: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.start_time:type_name -> google.protobuf.Timestamp
-	226, // 114: ocppapi.ocpp21.types.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
-	226, // 115: ocppapi.ocpp21.types.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
+	227, // 107: ocppapi.ocpp21.types.v1.IdTokenInfoType.cache_expiry_date_time:type_name -> google.protobuf.Timestamp
+	166, // 108: ocppapi.ocpp21.types.v1.IdTokenInfoType.group_id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	171, // 109: ocppapi.ocpp21.types.v1.IdTokenInfoType.personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	110, // 110: ocppapi.ocpp21.types.v1.IdTokenType.additional_info:type_name -> ocppapi.ocpp21.types.v1.AdditionalInfoType
+	169, // 111: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeType
+	142, // 112: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.power_monitoring_must_trip:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
+	227, // 113: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.start_time:type_name -> google.protobuf.Timestamp
+	227, // 114: ocppapi.ocpp21.types.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
+	227, // 115: ocppapi.ocpp21.types.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
 	58,  // 116: ocppapi.ocpp21.types.v1.MessageContentType.format:type_name -> ocppapi.ocpp21.types.v1.MessageFormatEnumType
-	129, // 117: ocppapi.ocpp21.types.v1.MessageInfoType.display:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	130, // 117: ocppapi.ocpp21.types.v1.MessageInfoType.display:type_name -> ocppapi.ocpp21.types.v1.ComponentType
 	59,  // 118: ocppapi.ocpp21.types.v1.MessageInfoType.priority:type_name -> ocppapi.ocpp21.types.v1.MessagePriorityEnumType
 	60,  // 119: ocppapi.ocpp21.types.v1.MessageInfoType.state:type_name -> ocppapi.ocpp21.types.v1.MessageStateEnumType
-	226, // 120: ocppapi.ocpp21.types.v1.MessageInfoType.start_date_time:type_name -> google.protobuf.Timestamp
-	226, // 121: ocppapi.ocpp21.types.v1.MessageInfoType.end_date_time:type_name -> google.protobuf.Timestamp
-	170, // 122: ocppapi.ocpp21.types.v1.MessageInfoType.message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	170, // 123: ocppapi.ocpp21.types.v1.MessageInfoType.message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	191, // 124: ocppapi.ocpp21.types.v1.MeterValueType.sampled_value:type_name -> ocppapi.ocpp21.types.v1.SampledValueType
-	226, // 125: ocppapi.ocpp21.types.v1.MeterValueType.timestamp:type_name -> google.protobuf.Timestamp
-	129, // 126: ocppapi.ocpp21.types.v1.MonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 127: ocppapi.ocpp21.types.v1.MonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	222, // 128: ocppapi.ocpp21.types.v1.MonitoringDataType.variable_monitoring:type_name -> ocppapi.ocpp21.types.v1.VariableMonitoringType
-	112, // 129: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.apn:type_name -> ocppapi.ocpp21.types.v1.APNType
+	227, // 120: ocppapi.ocpp21.types.v1.MessageInfoType.start_date_time:type_name -> google.protobuf.Timestamp
+	227, // 121: ocppapi.ocpp21.types.v1.MessageInfoType.end_date_time:type_name -> google.protobuf.Timestamp
+	171, // 122: ocppapi.ocpp21.types.v1.MessageInfoType.message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	171, // 123: ocppapi.ocpp21.types.v1.MessageInfoType.message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	192, // 124: ocppapi.ocpp21.types.v1.MeterValueType.sampled_value:type_name -> ocppapi.ocpp21.types.v1.SampledValueType
+	227, // 125: ocppapi.ocpp21.types.v1.MeterValueType.timestamp:type_name -> google.protobuf.Timestamp
+	130, // 126: ocppapi.ocpp21.types.v1.MonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 127: ocppapi.ocpp21.types.v1.MonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	223, // 128: ocppapi.ocpp21.types.v1.MonitoringDataType.variable_monitoring:type_name -> ocppapi.ocpp21.types.v1.VariableMonitoringType
+	113, // 129: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.apn:type_name -> ocppapi.ocpp21.types.v1.APNType
 	71,  // 130: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_version:type_name -> ocppapi.ocpp21.types.v1.OCPPVersionEnumType
 	69,  // 131: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_interface:type_name -> ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType
 	70,  // 132: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_transport:type_name -> ocppapi.ocpp21.types.v1.OCPPTransportEnumType
-	225, // 133: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.vpn:type_name -> ocppapi.ocpp21.types.v1.VPNType
+	226, // 133: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.vpn:type_name -> ocppapi.ocpp21.types.v1.VPNType
 	49,  // 134: ocppapi.ocpp21.types.v1.OCSPRequestDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
-	185, // 135: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_power_threshold:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	178, // 136: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_rule:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleType
-	185, // 137: ocppapi.ocpp21.types.v1.OverstayRuleType.overstay_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	180, // 138: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.price_level_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
-	226, // 139: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	183, // 140: ocppapi.ocpp21.types.v1.PriceRuleStackType.price_rule:type_name -> ocppapi.ocpp21.types.v1.PriceRuleType
-	185, // 141: ocppapi.ocpp21.types.v1.PriceRuleType.energy_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	185, // 142: ocppapi.ocpp21.types.v1.PriceRuleType.parking_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	185, // 143: ocppapi.ocpp21.types.v1.PriceRuleType.power_range_start:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	209, // 144: ocppapi.ocpp21.types.v1.PriceType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	129, // 145: ocppapi.ocpp21.types.v1.ReportDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 146: ocppapi.ocpp21.types.v1.ReportDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	220, // 147: ocppapi.ocpp21.types.v1.ReportDataType.variable_attribute:type_name -> ocppapi.ocpp21.types.v1.VariableAttributeType
-	221, // 148: ocppapi.ocpp21.types.v1.ReportDataType.variable_characteristics:type_name -> ocppapi.ocpp21.types.v1.VariableCharacteristicsType
-	187, // 149: ocppapi.ocpp21.types.v1.SalesTariffEntryType.relative_time_interval:type_name -> ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
-	133, // 150: ocppapi.ocpp21.types.v1.SalesTariffEntryType.consumption_cost:type_name -> ocppapi.ocpp21.types.v1.ConsumptionCostType
-	189, // 151: ocppapi.ocpp21.types.v1.SalesTariffType.sales_tariff_entry:type_name -> ocppapi.ocpp21.types.v1.SalesTariffEntryType
+	186, // 135: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_power_threshold:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	179, // 136: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_rule:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleType
+	186, // 137: ocppapi.ocpp21.types.v1.OverstayRuleType.overstay_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	181, // 138: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.price_level_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
+	227, // 139: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	184, // 140: ocppapi.ocpp21.types.v1.PriceRuleStackType.price_rule:type_name -> ocppapi.ocpp21.types.v1.PriceRuleType
+	186, // 141: ocppapi.ocpp21.types.v1.PriceRuleType.energy_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 142: ocppapi.ocpp21.types.v1.PriceRuleType.parking_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 143: ocppapi.ocpp21.types.v1.PriceRuleType.power_range_start:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	210, // 144: ocppapi.ocpp21.types.v1.PriceType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	130, // 145: ocppapi.ocpp21.types.v1.ReportDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 146: ocppapi.ocpp21.types.v1.ReportDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	221, // 147: ocppapi.ocpp21.types.v1.ReportDataType.variable_attribute:type_name -> ocppapi.ocpp21.types.v1.VariableAttributeType
+	222, // 148: ocppapi.ocpp21.types.v1.ReportDataType.variable_characteristics:type_name -> ocppapi.ocpp21.types.v1.VariableCharacteristicsType
+	188, // 149: ocppapi.ocpp21.types.v1.SalesTariffEntryType.relative_time_interval:type_name -> ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
+	134, // 150: ocppapi.ocpp21.types.v1.SalesTariffEntryType.consumption_cost:type_name -> ocppapi.ocpp21.types.v1.ConsumptionCostType
+	190, // 151: ocppapi.ocpp21.types.v1.SalesTariffType.sales_tariff_entry:type_name -> ocppapi.ocpp21.types.v1.SalesTariffEntryType
 	57,  // 152: ocppapi.ocpp21.types.v1.SampledValueType.measurand:type_name -> ocppapi.ocpp21.types.v1.MeasurandEnumType
 	79,  // 153: ocppapi.ocpp21.types.v1.SampledValueType.context:type_name -> ocppapi.ocpp21.types.v1.ReadingContextEnumType
 	75,  // 154: ocppapi.ocpp21.types.v1.SampledValueType.phase:type_name -> ocppapi.ocpp21.types.v1.PhaseEnumType
 	54,  // 155: ocppapi.ocpp21.types.v1.SampledValueType.location:type_name -> ocppapi.ocpp21.types.v1.LocationEnumType
-	196, // 156: ocppapi.ocpp21.types.v1.SampledValueType.signed_meter_value:type_name -> ocppapi.ocpp21.types.v1.SignedMeterValueType
-	216, // 157: ocppapi.ocpp21.types.v1.SampledValueType.unit_of_measure:type_name -> ocppapi.ocpp21.types.v1.UnitOfMeasureType
-	179, // 158: ocppapi.ocpp21.types.v1.SetMonitoringDataType.periodic_event_stream:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	197, // 156: ocppapi.ocpp21.types.v1.SampledValueType.signed_meter_value:type_name -> ocppapi.ocpp21.types.v1.SignedMeterValueType
+	217, // 157: ocppapi.ocpp21.types.v1.SampledValueType.unit_of_measure:type_name -> ocppapi.ocpp21.types.v1.UnitOfMeasureType
+	180, // 158: ocppapi.ocpp21.types.v1.SetMonitoringDataType.periodic_event_stream:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
 	63,  // 159: ocppapi.ocpp21.types.v1.SetMonitoringDataType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
-	129, // 160: ocppapi.ocpp21.types.v1.SetMonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 161: ocppapi.ocpp21.types.v1.SetMonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	197, // 162: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	130, // 160: ocppapi.ocpp21.types.v1.SetMonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 161: ocppapi.ocpp21.types.v1.SetMonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	198, // 162: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
 	90,  // 163: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.SetMonitoringStatusEnumType
 	63,  // 164: ocppapi.ocpp21.types.v1.SetMonitoringResultType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
-	129, // 165: ocppapi.ocpp21.types.v1.SetMonitoringResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 166: ocppapi.ocpp21.types.v1.SetMonitoringResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	130, // 165: ocppapi.ocpp21.types.v1.SetMonitoringResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 166: ocppapi.ocpp21.types.v1.SetMonitoringResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
 	2,   // 167: ocppapi.ocpp21.types.v1.SetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	129, // 168: ocppapi.ocpp21.types.v1.SetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 169: ocppapi.ocpp21.types.v1.SetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	130, // 168: ocppapi.ocpp21.types.v1.SetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 169: ocppapi.ocpp21.types.v1.SetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
 	2,   // 170: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
 	92,  // 171: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.SetVariableStatusEnumType
-	197, // 172: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	129, // 173: ocppapi.ocpp21.types.v1.SetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	223, // 174: ocppapi.ocpp21.types.v1.SetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	198, // 172: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	130, // 173: ocppapi.ocpp21.types.v1.SetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 174: ocppapi.ocpp21.types.v1.SetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
 	97,  // 175: ocppapi.ocpp21.types.v1.TariffAssignmentType.tariff_kind:type_name -> ocppapi.ocpp21.types.v1.TariffKindEnumType
-	226, // 176: ocppapi.ocpp21.types.v1.TariffAssignmentType.valid_from:type_name -> google.protobuf.Timestamp
+	227, // 176: ocppapi.ocpp21.types.v1.TariffAssignmentType.valid_from:type_name -> google.protobuf.Timestamp
 	29,  // 177: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
 	38,  // 178: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
 	29,  // 179: ocppapi.ocpp21.types.v1.TariffConditionsType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
 	38,  // 180: ocppapi.ocpp21.types.v1.TariffConditionsType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
-	201, // 181: ocppapi.ocpp21.types.v1.TariffEnergyPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
-	202, // 182: ocppapi.ocpp21.types.v1.TariffEnergyType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyPriceType
-	209, // 183: ocppapi.ocpp21.types.v1.TariffEnergyType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	200, // 184: ocppapi.ocpp21.types.v1.TariffFixedPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsFixedType
-	204, // 185: ocppapi.ocpp21.types.v1.TariffFixedType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffFixedPriceType
-	209, // 186: ocppapi.ocpp21.types.v1.TariffFixedType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	201, // 187: ocppapi.ocpp21.types.v1.TariffTimePriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
-	206, // 188: ocppapi.ocpp21.types.v1.TariffTimeType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffTimePriceType
-	209, // 189: ocppapi.ocpp21.types.v1.TariffTimeType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	170, // 190: ocppapi.ocpp21.types.v1.TariffType.description:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	203, // 191: ocppapi.ocpp21.types.v1.TariffType.energy:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyType
-	226, // 192: ocppapi.ocpp21.types.v1.TariffType.valid_from:type_name -> google.protobuf.Timestamp
-	207, // 193: ocppapi.ocpp21.types.v1.TariffType.charging_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	207, // 194: ocppapi.ocpp21.types.v1.TariffType.idle_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	205, // 195: ocppapi.ocpp21.types.v1.TariffType.fixed_fee:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
-	207, // 196: ocppapi.ocpp21.types.v1.TariffType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	205, // 197: ocppapi.ocpp21.types.v1.TariffType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
-	184, // 198: ocppapi.ocpp21.types.v1.TariffType.min_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 199: ocppapi.ocpp21.types.v1.TariffType.max_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	185, // 200: ocppapi.ocpp21.types.v1.TaxRuleType.tax_rate:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	202, // 181: ocppapi.ocpp21.types.v1.TariffEnergyPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
+	203, // 182: ocppapi.ocpp21.types.v1.TariffEnergyType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyPriceType
+	210, // 183: ocppapi.ocpp21.types.v1.TariffEnergyType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	201, // 184: ocppapi.ocpp21.types.v1.TariffFixedPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsFixedType
+	205, // 185: ocppapi.ocpp21.types.v1.TariffFixedType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffFixedPriceType
+	210, // 186: ocppapi.ocpp21.types.v1.TariffFixedType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	202, // 187: ocppapi.ocpp21.types.v1.TariffTimePriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
+	207, // 188: ocppapi.ocpp21.types.v1.TariffTimeType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffTimePriceType
+	210, // 189: ocppapi.ocpp21.types.v1.TariffTimeType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	171, // 190: ocppapi.ocpp21.types.v1.TariffType.description:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	204, // 191: ocppapi.ocpp21.types.v1.TariffType.energy:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyType
+	227, // 192: ocppapi.ocpp21.types.v1.TariffType.valid_from:type_name -> google.protobuf.Timestamp
+	208, // 193: ocppapi.ocpp21.types.v1.TariffType.charging_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	208, // 194: ocppapi.ocpp21.types.v1.TariffType.idle_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	206, // 195: ocppapi.ocpp21.types.v1.TariffType.fixed_fee:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
+	208, // 196: ocppapi.ocpp21.types.v1.TariffType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	206, // 197: ocppapi.ocpp21.types.v1.TariffType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
+	185, // 198: ocppapi.ocpp21.types.v1.TariffType.min_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 199: ocppapi.ocpp21.types.v1.TariffType.max_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	186, // 200: ocppapi.ocpp21.types.v1.TaxRuleType.tax_rate:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
 	95,  // 201: ocppapi.ocpp21.types.v1.TotalCostType.type_of_cost:type_name -> ocppapi.ocpp21.types.v1.TariffCostEnumType
-	184, // 202: ocppapi.ocpp21.types.v1.TotalCostType.fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 203: ocppapi.ocpp21.types.v1.TotalCostType.energy:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 204: ocppapi.ocpp21.types.v1.TotalCostType.charging_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 205: ocppapi.ocpp21.types.v1.TotalCostType.idle_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 206: ocppapi.ocpp21.types.v1.TotalCostType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	184, // 207: ocppapi.ocpp21.types.v1.TotalCostType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	212, // 208: ocppapi.ocpp21.types.v1.TotalCostType.total:type_name -> ocppapi.ocpp21.types.v1.TotalPriceType
+	185, // 202: ocppapi.ocpp21.types.v1.TotalCostType.fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 203: ocppapi.ocpp21.types.v1.TotalCostType.energy:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 204: ocppapi.ocpp21.types.v1.TotalCostType.charging_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 205: ocppapi.ocpp21.types.v1.TotalCostType.idle_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 206: ocppapi.ocpp21.types.v1.TotalCostType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 207: ocppapi.ocpp21.types.v1.TotalCostType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	213, // 208: ocppapi.ocpp21.types.v1.TotalCostType.total:type_name -> ocppapi.ocpp21.types.v1.TotalPriceType
 	16,  // 209: ocppapi.ocpp21.types.v1.TransactionType.charging_state:type_name -> ocppapi.ocpp21.types.v1.ChargingStateEnumType
 	80,  // 210: ocppapi.ocpp21.types.v1.TransactionType.stopped_reason:type_name -> ocppapi.ocpp21.types.v1.ReasonEnumType
 	73,  // 211: ocppapi.ocpp21.types.v1.TransactionType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
-	214, // 212: ocppapi.ocpp21.types.v1.TransactionType.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
+	215, // 212: ocppapi.ocpp21.types.v1.TransactionType.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
 	2,   // 213: ocppapi.ocpp21.types.v1.VariableAttributeType.type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
 	66,  // 214: ocppapi.ocpp21.types.v1.VariableAttributeType.mutability:type_name -> ocppapi.ocpp21.types.v1.MutabilityEnumType
 	27,  // 215: ocppapi.ocpp21.types.v1.VariableCharacteristicsType.data_type:type_name -> ocppapi.ocpp21.types.v1.DataEnumType
 	63,  // 216: ocppapi.ocpp21.types.v1.VariableMonitoringType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
 	36,  // 217: ocppapi.ocpp21.types.v1.VariableMonitoringType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
 	76,  // 218: ocppapi.ocpp21.types.v1.VoltageParamsType.power_during_cessation:type_name -> ocppapi.ocpp21.types.v1.PowerDuringCessationEnumType
-	106, // 219: ocppapi.ocpp21.types.v1.VPNType.type:type_name -> ocppapi.ocpp21.types.v1.VPNEnumType
-	227, // 220: ocppapi.ocpp21.types.v1.spec_value:extendee -> google.protobuf.EnumValueOptions
-	228, // 221: ocppapi.ocpp21.types.v1.encoding:extendee -> google.protobuf.FieldOptions
+	107, // 219: ocppapi.ocpp21.types.v1.VPNType.type:type_name -> ocppapi.ocpp21.types.v1.VPNEnumType
+	228, // 220: ocppapi.ocpp21.types.v1.spec_value:extendee -> google.protobuf.EnumValueOptions
+	229, // 221: ocppapi.ocpp21.types.v1.encoding:extendee -> google.protobuf.FieldOptions
 	0,   // 222: ocppapi.ocpp21.types.v1.encoding:type_name -> ocppapi.ocpp21.types.v1.Encoding
 	223, // [223:223] is the sub-list for method output_type
 	223, // [223:223] is the sub-list for method input_type
@@ -22521,7 +22586,7 @@ func file_ocppapi_ocpp21_types_v1_types_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp21_types_v1_types_proto_rawDesc), len(file_ocppapi_ocpp21_types_v1_types_proto_rawDesc)),
-			NumEnums:      107,
+			NumEnums:      108,
 			NumMessages:   119,
 			NumExtensions: 2,
 			NumServices:   0,

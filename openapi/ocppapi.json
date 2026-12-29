@@ -2570,6 +2570,112 @@
         }
       }
     },
+    "/v1/stations/{stationId}/commands/NotifyWebPaymentStarted": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "summary": "NotifyWebPaymentStarted",
+        "description": "NotifyWebPaymentStarted sends NotifyWebPaymentStartedRequest to the station\n(OCPP 2.1, Messages, section 1.58). It tells the station that a driver\nstarted a web payment, for example with a QR code (use case C25).\n\nOCPP 2.1 only.",
+        "operationId": "NotifyWebPaymentStarted",
+        "parameters": [
+          {
+            "name": "stationId",
+            "in": "path",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/command.NotifyWebPaymentStartedBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/command.NotifyWebPaymentStartedResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: a gRPC status, in JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{stationId}/commands/PublishFirmware": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "summary": "PublishFirmware",
+        "description": "PublishFirmware sends PublishFirmwareRequest to a Local Controller (OCPP\n2.1, Messages, section 1.60). It downloads the firmware, and publishes it\nfor the Charging Stations (use case L03).\n\nOCPP 2.0.1 and 2.1.",
+        "operationId": "PublishFirmware",
+        "parameters": [
+          {
+            "name": "stationId",
+            "in": "path",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/command.PublishFirmwareBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/command.PublishFirmwareResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: a gRPC status, in JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/stations/{stationId}/commands/RequestBatterySwap": {
       "post": {
         "tags": [
@@ -3454,6 +3560,59 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/command.UnlockConnectorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: a gRPC status, in JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{stationId}/commands/UnpublishFirmware": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "summary": "UnpublishFirmware",
+        "description": "UnpublishFirmware sends UnpublishFirmwareRequest to a Local Controller\n(OCPP 2.1, Messages, section 1.87). It stops publishing the firmware (use\ncase L04).\n\nOCPP 2.0.1 and 2.1.",
+        "operationId": "UnpublishFirmware",
+        "parameters": [
+          {
+            "name": "stationId",
+            "in": "path",
+            "description": "Required. The Charging Station identity (Part 4, section 3.1.1).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/command.UnpublishFirmwareBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/command.UnpublishFirmwareResponse"
                 }
               }
             }
@@ -5958,6 +6117,103 @@
         ],
         "type": "object"
       },
+      "command.NotifyWebPaymentStartedBody": {
+        "description": "NotifyWebPaymentStartedRequest is the request of NotifyWebPaymentStarted\n(OCPP 2.1 Part 2, Messages, section 1.58).",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "evseId": {
+            "description": "Required. EVSE id for which transaction is requested.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "timeout": {
+            "description": "Required. Timeout value in seconds after which no result of web payment\nprocess (e.g. QR code scanning) is to be expected anymore.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evseId",
+          "timeout"
+        ],
+        "type": "object"
+      },
+      "command.NotifyWebPaymentStartedResponse": {
+        "description": "NotifyWebPaymentStartedResponse is the answer of the Charging Station.",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/command.Exchange",
+            "description": "The messages as they went over the wire."
+          }
+        },
+        "type": "object"
+      },
+      "command.PublishFirmwareBody": {
+        "description": "PublishFirmwareRequest is the request of PublishFirmware (OCPP 2.1 Part 2,\nMessages, section 1.60).",
+        "properties": {
+          "checksum": {
+            "description": "Required. The MD5 checksum over the entire firmware file as a hexadecimal\nstring of length 32.",
+            "type": "string"
+          },
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "location": {
+            "description": "Required. This contains a string containing a URI pointing to a location\nfrom which to retrieve the firmware. At most 2000 characters.",
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Required. The Id of the request.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "retries": {
+            "description": "Optional. This specifies how many times Charging Station must retry to\ndownload the firmware before giving up. If this field is not present, it\nis left to Charging Station to decide how many times it wants to retry.\nIf the value is 0, it means: no retries.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "retryInterval": {
+            "description": "Optional. The interval in seconds after which a retry may be attempted.\nIf this field is not present, it is left to Charging Station to decide\nhow long to wait between attempts.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "checksum",
+          "location",
+          "requestId"
+        ],
+        "type": "object"
+      },
+      "command.PublishFirmwareResponse": {
+        "description": "PublishFirmwareResponse is the answer of the Local Controller.",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/command.Exchange",
+            "description": "The messages as they went over the wire."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
+            "description": "Required. Indicates whether the request was accepted."
+          },
+          "statusInfo": {
+            "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
+            "description": "Optional. Detailed status information."
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
       "command.RequestBatterySwapBody": {
         "description": "RequestBatterySwapRequest is the request of RequestBatterySwap (OCPP 2.1\nPart 2, Messages, section 1.65).",
         "properties": {
@@ -6833,6 +7089,42 @@
           "NotSupported"
         ],
         "type": "string"
+      },
+      "command.UnpublishFirmwareBody": {
+        "description": "UnpublishFirmwareRequest is the request of UnpublishFirmware (OCPP 2.1 Part\n2, Messages, section 1.87).",
+        "properties": {
+          "checksum": {
+            "description": "Required. The MD5 checksum over the entire firmware file as a hexadecimal\nstring of length 32.",
+            "type": "string"
+          },
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          }
+        },
+        "required": [
+          "checksum"
+        ],
+        "type": "object"
+      },
+      "command.UnpublishFirmwareResponse": {
+        "description": "UnpublishFirmwareResponse is the answer of the Local Controller.",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/command.Exchange",
+            "description": "The messages as they went over the wire."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ocpp21.types.UnpublishFirmwareStatusEnumType",
+            "description": "Required. Indicates whether the Local Controller succeeded in unpublishing\nthe firmware."
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
       },
       "command.UpdateDynamicScheduleBody": {
         "description": "UpdateDynamicScheduleRequest is the request of UpdateDynamicSchedule (OCPP\n2.1 Part 2, Messages, section 1.88).",
@@ -17080,6 +17372,15 @@
           }
         },
         "type": "object"
+      },
+      "ocpp21.types.UnpublishFirmwareStatusEnumType": {
+        "description": "UnpublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.106). Status for when publishing a Firmware.\n\n - DownloadOngoing: Intermediate state. Firmware is being downloaded.\n - NoFirmware: There is no published file.\n - Unpublished: Successful end state. Firmware file no longer being published.",
+        "enum": [
+          "DownloadOngoing",
+          "NoFirmware",
+          "Unpublished"
+        ],
+        "type": "string"
       },
       "ocpp21.types.UpdateEnumType": {
         "description": "UpdateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.107). This contains the type of update (full or differential) of this\nrequest.\n\n - Differential: Differential.\n - Full: Full.",

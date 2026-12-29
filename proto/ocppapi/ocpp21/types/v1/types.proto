@@ -5673,6 +5673,19 @@ enum UnlockStatusEnumType {
   UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR = 4 [(spec_value) = "UnknownConnector"];
 }
 
+// UnpublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2,
+// Datatypes, section 3.106). Status for when publishing a Firmware.
+enum UnpublishFirmwareStatusEnumType {
+  // Not a spec value.
+  UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Intermediate state. Firmware is being downloaded.
+  UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_ONGOING = 1 [(spec_value) = "DownloadOngoing"];
+  // There is no published file.
+  UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_NO_FIRMWARE = 2 [(spec_value) = "NoFirmware"];
+  // Successful end state. Firmware file no longer being published.
+  UNPUBLISH_FIRMWARE_STATUS_ENUM_TYPE_UNPUBLISHED = 3 [(spec_value) = "Unpublished"];
+}
+
 // UpdateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
 // 3.107). This contains the type of update (full or differential) of this
 // request.

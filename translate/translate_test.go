@@ -356,6 +356,15 @@ func TestNew_refusesAction(t *testing.T) {
 		"SetDefaultTariff on 2.0.1": {
 			translate.OCPP201, new(command.SetDefaultTariffRequest),
 		},
+		"NotifyWebPaymentStarted on 2.0.1": {
+			translate.OCPP201, new(command.NotifyWebPaymentStartedRequest),
+		},
+		"PublishFirmware on 1.6": {
+			translate.OCPP16, new(command.PublishFirmwareRequest),
+		},
+		"UnpublishFirmware on 1.6": {
+			translate.OCPP16, new(command.UnpublishFirmwareRequest),
+		},
 		"GetConfiguration on 2.0.1": {
 			translate.OCPP201, new(command.GetConfigurationRequest),
 		},
@@ -393,6 +402,42 @@ func TestNew_ocpp2x(t *testing.T) {
 		if call.Action != "Reset" || string(call.Payload) != text ||
 			call.Omitted != nil {
 			t.Errorf("OCPP %s: %+v", version, call)
+		}
+	}
+}
+
+// The firmware of a Local Controller (use cases L03 and L04) is in OCPP 2.0.1
+// too, and the web payment (C25) is new in OCPP 2.1.
+func TestNew_localController(t *testing.T) {
+	t.Parallel()
+
+	const (
+		publish = `{"checksum":"0123456789abcdef0123456789abcdef",` +
+			`"location":"https://example.com/f","requestId":3,"retries":0}`
+		unpublish = `{"checksum":"0123456789abcdef0123456789abcdef"}`
+		payment   = `{"evseId":1,"timeout":60}`
+	)
+
+	for _, entry := range []struct {
+		version translate.Version
+		action  string
+		text    string
+	}{
+		{translate.OCPP201, "PublishFirmware", publish},
+		{translate.OCPP21, "PublishFirmware", publish},
+		{translate.OCPP201, "UnpublishFirmware", unpublish},
+		{translate.OCPP21, "UnpublishFirmware", unpublish},
+		{translate.OCPP21, "NotifyWebPaymentStarted", payment},
+	} {
+		call, err := translate.New(
+			entry.version, request(t, entry.action, entry.text),
+		)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if call.Action != entry.action || string(call.Payload) != entry.text {
+			t.Errorf("OCPP %s: %+v", entry.version, call)
 		}
 	}
 }

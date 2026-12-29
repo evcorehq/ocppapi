@@ -154,6 +154,12 @@ http:
     - selector: ocppapi.command.v1.CommandService.NotifyAllowedEnergyTransfer
       post: "/v1/stations/{station_id}/commands/NotifyAllowedEnergyTransfer"
       body: "*"
+    - selector: ocppapi.command.v1.CommandService.NotifyWebPaymentStarted
+      post: "/v1/stations/{station_id}/commands/NotifyWebPaymentStarted"
+      body: "*"
+    - selector: ocppapi.command.v1.CommandService.PublishFirmware
+      post: "/v1/stations/{station_id}/commands/PublishFirmware"
+      body: "*"
     - selector: ocppapi.command.v1.CommandService.RequestBatterySwap
       post: "/v1/stations/{station_id}/commands/RequestBatterySwap"
       body: "*"
@@ -204,6 +210,9 @@ http:
       body: "*"
     - selector: ocppapi.command.v1.CommandService.UnlockConnector
       post: "/v1/stations/{station_id}/commands/UnlockConnector"
+      body: "*"
+    - selector: ocppapi.command.v1.CommandService.UnpublishFirmware
+      post: "/v1/stations/{station_id}/commands/UnpublishFirmware"
       body: "*"
     - selector: ocppapi.command.v1.CommandService.UpdateDynamicSchedule
       post: "/v1/stations/{station_id}/commands/UpdateDynamicSchedule"

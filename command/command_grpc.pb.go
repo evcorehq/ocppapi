@@ -54,6 +54,8 @@ const (
 	CommandService_GetVariables_FullMethodName                = "/ocppapi.command.v1.CommandService/GetVariables"
 	CommandService_InstallCertificate_FullMethodName          = "/ocppapi.command.v1.CommandService/InstallCertificate"
 	CommandService_NotifyAllowedEnergyTransfer_FullMethodName = "/ocppapi.command.v1.CommandService/NotifyAllowedEnergyTransfer"
+	CommandService_NotifyWebPaymentStarted_FullMethodName     = "/ocppapi.command.v1.CommandService/NotifyWebPaymentStarted"
+	CommandService_PublishFirmware_FullMethodName             = "/ocppapi.command.v1.CommandService/PublishFirmware"
 	CommandService_RequestBatterySwap_FullMethodName          = "/ocppapi.command.v1.CommandService/RequestBatterySwap"
 	CommandService_RequestStartTransaction_FullMethodName     = "/ocppapi.command.v1.CommandService/RequestStartTransaction"
 	CommandService_RequestStopTransaction_FullMethodName      = "/ocppapi.command.v1.CommandService/RequestStopTransaction"
@@ -71,6 +73,7 @@ const (
 	CommandService_SetVariables_FullMethodName                = "/ocppapi.command.v1.CommandService/SetVariables"
 	CommandService_TriggerMessage_FullMethodName              = "/ocppapi.command.v1.CommandService/TriggerMessage"
 	CommandService_UnlockConnector_FullMethodName             = "/ocppapi.command.v1.CommandService/UnlockConnector"
+	CommandService_UnpublishFirmware_FullMethodName           = "/ocppapi.command.v1.CommandService/UnpublishFirmware"
 	CommandService_UpdateDynamicSchedule_FullMethodName       = "/ocppapi.command.v1.CommandService/UpdateDynamicSchedule"
 	CommandService_UpdateFirmware_FullMethodName              = "/ocppapi.command.v1.CommandService/UpdateFirmware"
 	CommandService_UsePriorityCharging_FullMethodName         = "/ocppapi.command.v1.CommandService/UsePriorityCharging"
@@ -317,6 +320,18 @@ type CommandServiceClient interface {
 	//
 	// OCPP 2.1 only.
 	NotifyAllowedEnergyTransfer(ctx context.Context, in *NotifyAllowedEnergyTransferRequest, opts ...grpc.CallOption) (*NotifyAllowedEnergyTransferResponse, error)
+	// NotifyWebPaymentStarted sends NotifyWebPaymentStartedRequest to the station
+	// (OCPP 2.1, Messages, section 1.58). It tells the station that a driver
+	// started a web payment, for example with a QR code (use case C25).
+	//
+	// OCPP 2.1 only.
+	NotifyWebPaymentStarted(ctx context.Context, in *NotifyWebPaymentStartedRequest, opts ...grpc.CallOption) (*NotifyWebPaymentStartedResponse, error)
+	// PublishFirmware sends PublishFirmwareRequest to a Local Controller (OCPP
+	// 2.1, Messages, section 1.60). It downloads the firmware, and publishes it
+	// for the Charging Stations (use case L03).
+	//
+	// OCPP 2.0.1 and 2.1.
+	PublishFirmware(ctx context.Context, in *PublishFirmwareRequest, opts ...grpc.CallOption) (*PublishFirmwareResponse, error)
 	// RequestBatterySwap sends RequestBatterySwapRequest to the station (OCPP
 	// 2.1, Messages, section 1.65).
 	//
@@ -422,6 +437,12 @@ type CommandServiceClient interface {
 	// transaction on the connector ends the transaction first (section 5.18). An
 	// OCPP 2.x station refuses (F05.FR.02).
 	UnlockConnector(ctx context.Context, in *UnlockConnectorRequest, opts ...grpc.CallOption) (*UnlockConnectorResponse, error)
+	// UnpublishFirmware sends UnpublishFirmwareRequest to a Local Controller
+	// (OCPP 2.1, Messages, section 1.87). It stops publishing the firmware (use
+	// case L04).
+	//
+	// OCPP 2.0.1 and 2.1.
+	UnpublishFirmware(ctx context.Context, in *UnpublishFirmwareRequest, opts ...grpc.CallOption) (*UnpublishFirmwareResponse, error)
 	// UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the station
 	// (OCPP 2.1, Messages, section 1.88).
 	//
@@ -800,6 +821,26 @@ func (c *commandServiceClient) NotifyAllowedEnergyTransfer(ctx context.Context, 
 	return out, nil
 }
 
+func (c *commandServiceClient) NotifyWebPaymentStarted(ctx context.Context, in *NotifyWebPaymentStartedRequest, opts ...grpc.CallOption) (*NotifyWebPaymentStartedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyWebPaymentStartedResponse)
+	err := c.cc.Invoke(ctx, CommandService_NotifyWebPaymentStarted_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) PublishFirmware(ctx context.Context, in *PublishFirmwareRequest, opts ...grpc.CallOption) (*PublishFirmwareResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishFirmwareResponse)
+	err := c.cc.Invoke(ctx, CommandService_PublishFirmware_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *commandServiceClient) RequestBatterySwap(ctx context.Context, in *RequestBatterySwapRequest, opts ...grpc.CallOption) (*RequestBatterySwapResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RequestBatterySwapResponse)
@@ -964,6 +1005,16 @@ func (c *commandServiceClient) UnlockConnector(ctx context.Context, in *UnlockCo
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UnlockConnectorResponse)
 	err := c.cc.Invoke(ctx, CommandService_UnlockConnector_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *commandServiceClient) UnpublishFirmware(ctx context.Context, in *UnpublishFirmwareRequest, opts ...grpc.CallOption) (*UnpublishFirmwareResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UnpublishFirmwareResponse)
+	err := c.cc.Invoke(ctx, CommandService_UnpublishFirmware_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1241,6 +1292,18 @@ type CommandServiceServer interface {
 	//
 	// OCPP 2.1 only.
 	NotifyAllowedEnergyTransfer(context.Context, *NotifyAllowedEnergyTransferRequest) (*NotifyAllowedEnergyTransferResponse, error)
+	// NotifyWebPaymentStarted sends NotifyWebPaymentStartedRequest to the station
+	// (OCPP 2.1, Messages, section 1.58). It tells the station that a driver
+	// started a web payment, for example with a QR code (use case C25).
+	//
+	// OCPP 2.1 only.
+	NotifyWebPaymentStarted(context.Context, *NotifyWebPaymentStartedRequest) (*NotifyWebPaymentStartedResponse, error)
+	// PublishFirmware sends PublishFirmwareRequest to a Local Controller (OCPP
+	// 2.1, Messages, section 1.60). It downloads the firmware, and publishes it
+	// for the Charging Stations (use case L03).
+	//
+	// OCPP 2.0.1 and 2.1.
+	PublishFirmware(context.Context, *PublishFirmwareRequest) (*PublishFirmwareResponse, error)
 	// RequestBatterySwap sends RequestBatterySwapRequest to the station (OCPP
 	// 2.1, Messages, section 1.65).
 	//
@@ -1346,6 +1409,12 @@ type CommandServiceServer interface {
 	// transaction on the connector ends the transaction first (section 5.18). An
 	// OCPP 2.x station refuses (F05.FR.02).
 	UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error)
+	// UnpublishFirmware sends UnpublishFirmwareRequest to a Local Controller
+	// (OCPP 2.1, Messages, section 1.87). It stops publishing the firmware (use
+	// case L04).
+	//
+	// OCPP 2.0.1 and 2.1.
+	UnpublishFirmware(context.Context, *UnpublishFirmwareRequest) (*UnpublishFirmwareResponse, error)
 	// UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the station
 	// (OCPP 2.1, Messages, section 1.88).
 	//
@@ -1479,6 +1548,12 @@ func (UnimplementedCommandServiceServer) InstallCertificate(context.Context, *In
 func (UnimplementedCommandServiceServer) NotifyAllowedEnergyTransfer(context.Context, *NotifyAllowedEnergyTransferRequest) (*NotifyAllowedEnergyTransferResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method NotifyAllowedEnergyTransfer not implemented")
 }
+func (UnimplementedCommandServiceServer) NotifyWebPaymentStarted(context.Context, *NotifyWebPaymentStartedRequest) (*NotifyWebPaymentStartedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NotifyWebPaymentStarted not implemented")
+}
+func (UnimplementedCommandServiceServer) PublishFirmware(context.Context, *PublishFirmwareRequest) (*PublishFirmwareResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishFirmware not implemented")
+}
 func (UnimplementedCommandServiceServer) RequestBatterySwap(context.Context, *RequestBatterySwapRequest) (*RequestBatterySwapResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RequestBatterySwap not implemented")
 }
@@ -1529,6 +1604,9 @@ func (UnimplementedCommandServiceServer) TriggerMessage(context.Context, *Trigge
 }
 func (UnimplementedCommandServiceServer) UnlockConnector(context.Context, *UnlockConnectorRequest) (*UnlockConnectorResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UnlockConnector not implemented")
+}
+func (UnimplementedCommandServiceServer) UnpublishFirmware(context.Context, *UnpublishFirmwareRequest) (*UnpublishFirmwareResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnpublishFirmware not implemented")
 }
 func (UnimplementedCommandServiceServer) UpdateDynamicSchedule(context.Context, *UpdateDynamicScheduleRequest) (*UpdateDynamicScheduleResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateDynamicSchedule not implemented")
@@ -2190,6 +2268,42 @@ func _CommandService_NotifyAllowedEnergyTransfer_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_NotifyWebPaymentStarted_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyWebPaymentStartedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).NotifyWebPaymentStarted(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_NotifyWebPaymentStarted_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).NotifyWebPaymentStarted(ctx, req.(*NotifyWebPaymentStartedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommandService_PublishFirmware_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishFirmwareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).PublishFirmware(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_PublishFirmware_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).PublishFirmware(ctx, req.(*PublishFirmwareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_RequestBatterySwap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestBatterySwapRequest)
 	if err := dec(in); err != nil {
@@ -2496,6 +2610,24 @@ func _CommandService_UnlockConnector_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommandService_UnpublishFirmware_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnpublishFirmwareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommandServiceServer).UnpublishFirmware(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommandService_UnpublishFirmware_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommandServiceServer).UnpublishFirmware(ctx, req.(*UnpublishFirmwareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CommandService_UpdateDynamicSchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateDynamicScheduleRequest)
 	if err := dec(in); err != nil {
@@ -2698,6 +2830,14 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommandService_NotifyAllowedEnergyTransfer_Handler,
 		},
 		{
+			MethodName: "NotifyWebPaymentStarted",
+			Handler:    _CommandService_NotifyWebPaymentStarted_Handler,
+		},
+		{
+			MethodName: "PublishFirmware",
+			Handler:    _CommandService_PublishFirmware_Handler,
+		},
+		{
 			MethodName: "RequestBatterySwap",
 			Handler:    _CommandService_RequestBatterySwap_Handler,
 		},
@@ -2764,6 +2904,10 @@ var CommandService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UnlockConnector",
 			Handler:    _CommandService_UnlockConnector_Handler,
+		},
+		{
+			MethodName: "UnpublishFirmware",
+			Handler:    _CommandService_UnpublishFirmware_Handler,
 		},
 		{
 			MethodName: "UpdateDynamicSchedule",
