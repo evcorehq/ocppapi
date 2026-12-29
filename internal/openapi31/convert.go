@@ -171,6 +171,11 @@ func newSchemas(
 		result[short] = schema
 	}
 
+	// The errors of a command need it.
+	if _, hasErrors := result[status]; hasErrors {
+		result[callError] = json.RawMessage(callErrorSchema)
+	}
+
 	return result, nil
 }
 
@@ -229,12 +234,54 @@ func newSchema(name string, text json.RawMessage) (json.RawMessage, error) {
 		return nil, err
 	}
 
+	moveTitles(fields)
+
 	result, err := json.Marshal(fields)
 	if err != nil {
 		return nil, fmt.Errorf("encode: %w", err)
 	}
 
 	return result, nil
+}
+
+// moveTitles puts the title of a schema, and those of its properties, at the
+// start of the description. The generator makes a title from a first paragraph
+// that has no full stop at its end. A reader would see it as the name.
+func moveTitles(schema map[string]any) {
+	moveTitle(schema)
+
+	properties, hasProperties := schema["properties"].(map[string]any)
+	if !hasProperties {
+		return
+	}
+
+	for _, property := range properties {
+		field, isSchema := property.(map[string]any)
+		if isSchema {
+			moveTitle(field)
+		}
+	}
+}
+
+// moveTitle puts the title of one schema at the start of its description.
+func moveTitle(schema map[string]any) {
+	const (
+		title     = "title"
+		paragraph = "\n\n"
+	)
+
+	text, hasTitle := schema[title].(string)
+	if !hasTitle {
+		return
+	}
+
+	rest, hasRest := schema[description].(string)
+	if hasRest && strings.HasPrefix(rest, "- ") {
+		rest = " " + rest
+	}
+
+	schema[description] = strings.TrimSuffix(text+paragraph+rest, paragraph)
+	delete(schema, title)
 }
 
 // newPaths returns the operations of every path.
@@ -274,7 +321,7 @@ func newEndpoint(source swaggerEndpoint) (endpoint, error) {
 		Tags:    []string{title},
 		Summary: name,
 		Description: strings.TrimSpace(
-			source.Summary + "\n\n" + source.Description,
+			source.Summary + "\n\n" + aligned(source.Description),
 		),
 		OperationID: name,
 		Parameters:  nil,
@@ -300,23 +347,40 @@ func newEndpoint(source swaggerEndpoint) (endpoint, error) {
 		})
 	}
 
-	for status, answer := range source.Responses {
-		result.Responses[status] = newResponse(status, answer)
+	for code, answer := range source.Responses {
+		if code != statusOK {
+			result.Responses[code] = errorResponse(source, answer.Schema)
+
+			continue
+		}
+
+		result.Responses[code] = newResponse(answer)
 	}
 
 	return result, nil
 }
 
-// newResponse returns the OpenAPI 3.1 form of a response.
-func newResponse(status string, source swaggerResponse) response {
-	description := "The answer."
+// aligned returns the description with its first list item on the level of the
+// others. The generator removes the space at the start of the text.
+func aligned(description string) string {
+	const (
+		item   = "- "
+		indent = "  "
+	)
 
-	switch {
-	case status != statusOK:
-		description = "An error: a gRPC status, in JSON."
-	case strings.HasSuffix(source.Description, streamMark):
+	if strings.HasPrefix(description, item) &&
+		strings.Contains(description, "\n"+indent+item) {
+		return indent + description
+	}
+
+	return description
+}
+
+// newResponse returns the OpenAPI 3.1 form of an answer that is not an error.
+func newResponse(source swaggerResponse) response {
+	description := "The answer."
+	if strings.HasSuffix(source.Description, streamMark) {
 		description = "A stream of JSON objects, one on each line."
-	default:
 	}
 
 	schema := ownName.ReplaceAllFunc(source.Schema, func(name []byte) []byte {

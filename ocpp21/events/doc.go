@@ -1,6 +1,6 @@
-// Package events holds what a Charging Station of OCPP 2.1 reports. The Events API,
-// [github.com/evcorehq/ocppapi/events], streams each [Event] with its id and
-// its station.
+// Package events holds what a Charging Station of OCPP 2.1 reports. The Events
+// API, [github.com/evcorehq/ocppapi/events], streams each [Event] with its id
+// and its station.
 //
 // Each event carries the request that the Charging Station sent, and the
 // answer the engine sent back where the answer says something:
@@ -36,8 +36,8 @@
 //	ReportChargingProfiles             use case K09
 //	ReportDERControl                   use case R04
 //
-// When the engine refuses a CALL, no event above tells of it. This one does,
-// with the payload as the Charging Station sent it:
+// One more event tells of a CALL that broke a rule of the spec, or whose Action
+// the engine does not handle, with the payload as the Charging Station sent it:
 //
 //	CallRefused                        the engine answered with a CALLERROR
 //

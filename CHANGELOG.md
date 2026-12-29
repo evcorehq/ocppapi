@@ -8,8 +8,53 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `SetOperatorDeciderRequest.decider_address` is `optional`: a pointer in Go. A
+  request without it gets INVALID_ARGUMENT, and an empty text removes the
+  Decider. Before, a caller that forgot the field removed the Decider.
+- `specjson.Unmarshal` refuses a JSON object with two members of a oneof. Before,
+  it kept only the last one.
+
+### Features
+
+- The Command API says when a command may have run. UNAVAILABLE: nothing was
+  sent. DEADLINE_EXCEEDED: the CALL went out, and no answer came, also when the
+  connection closed.
+- The OpenAPI document has the schema of `CallError`, the detail of an ABORTED
+  command, and the form of an error in the event stream.
+
+### Bug Fixes
+
+- `translate.Call.Response` takes each JSON answer that the library of the version
+  accepted. In v0.8.0, a name given twice or half of a surrogate pair hid the
+  answer of a command that had run.
+- `specjson.Marshal` leaves out a required decimal that is empty. Before, it
+  returned an error, and one such event ended the event stream.
+- The error of `specjson.Unmarshal` for a name given twice has the path of the
+  field, for example `data[1].a`.
+- The descriptions follow the spec and its errata:
+  - `pctMaxDischargePower` is treated as required, and `t` is in seconds (OCPP
+    2.1, errata 2026-09, items 2.28 and 2.29).
+  - Lists have the text of the spec, not only their number of items. The values
+    of the enumerations of OCPP 1.6 have a description. OCPP 2.0.1 has the texts
+    of Edition 4.
+  - FAILED_PRECONDITION tells what a station in status Pending and Rejected can
+    get.
+  - The Decider API lists what the engine checks in an answer, and says that a
+    dateTime of OCPP 2.x has at most 3 decimals.
+  - The Command API gives the lower limits of the older versions, and what a
+    station of OCPP 1.6 does not get.
+  - `SetSecurityProfile` to profile 1 or 2 needs a password.
+- The OpenAPI document has no schema whose name is its whole description, has
+  INTERNAL in its table of errors, and shows the error list of `/v1/events` on
+  one level.
+
 ### Build System
 
+- `make proto-check` always compares the messages that programs store or queue.
+  No commit message can declare a break of them.
+- `annotate-go-diagnostics.sh` reads a last line without a line break.
 - `make test-fuzz` fails when a package does not compile. Before, it left out the
   fuzz targets of that package and passed.
 - CI also shows the compile errors of `go vet` at their line in the pull request.
@@ -28,6 +73,10 @@ with the section names of Conventional Changelog. The project follows
 - `SetSecurityProfileRequest.security_profile` is `optional`: a pointer in Go. A
   server can tell that a caller forgot it. The value 0 lets a station connect
   without a password.
+  A client that was built with v0.7.0 does not send the value 0, so it can no
+  longer set profile 0: update it.
+- `ocpp21/decider.DeciderServiceClient` and `DeciderServiceServer` have the method
+  `GetCertificateChainStatus`.
 
 ### Features
 

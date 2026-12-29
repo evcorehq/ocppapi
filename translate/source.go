@@ -178,7 +178,7 @@ func (s source) list(name string) []source {
 
 // identifier moves the id in an IdTokenType to an IdToken of OCPP 1.6
 // (section 7.28), which is a text of 20 characters without a type. The type
-// NoAuthorization has no identifier (OCPP 2.1, F01.FR.02), and OCPP 1.6 always
+// NoAuthorization has no identifier (OCPP 2.1, C02.FR.01), and OCPP 1.6 always
 // needs one (section 5.11).
 func (s source) identifier(target fields, name, name16 string) {
 	const (

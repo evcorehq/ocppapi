@@ -90,9 +90,10 @@ const (
 // There is one RPC per message. Its name and its fields are those of OCPP 2.1
 // (Part 2, Messages). Three messages of OCPP 1.6 have no message with the same
 // meaning in OCPP 2.1 and keep their own form: ChangeConfiguration,
-// GetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station
-// speaks: the engine knows it from the WebSocket connection, and writes the
-// message in that version. The comment of each RPC lists its versions.
+// GetConfiguration and GetDiagnostics. The caller does not say which OCPP
+// version the station speaks: the engine knows it from the WebSocket
+// connection, and writes the message in that version. The comment of each RPC
+// lists its versions.
 //
 // One request is one message to the station. The engine sends the station
 // nothing else, and it never sends one of these messages by itself. What the
@@ -109,6 +110,10 @@ const (
 //     not send them, and lists each one in Exchange.omitted.
 //   - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is
 //     connectorId n.
+//   - The largest number of characters or items in a comment is that of OCPP
+//     2.1. An older version can have a lower one: a certificate has at most
+//     5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks
+//     the limit of the version of the station.
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
@@ -120,12 +125,17 @@ const (
 //     idToken longer than 255 characters, or has a field or a value that the
 //     version of the station cannot express. Nothing was sent.
 //   - FAILED_PRECONDITION: the OCPP version of the station does not have the
-//     message, or the CSMS has not accepted the station yet. Nothing was
-//     sent.
-//   - UNAVAILABLE: the station is not connected. Nothing was sent, and the
+//     message, or the registration status of the station does not allow it.
+//     With status Pending, the CSMS cannot start or stop a transaction, and
+//     can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section
+//     4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP
+//     1.6, section 4.2). Nothing was sent.
+//   - UNAVAILABLE: the station is not connected, or its connection closed
+//     before the engine could send the message. Nothing was sent, and the
 //     engine does not keep the command for later.
-//   - DEADLINE_EXCEEDED: the station sent no answer in time. The command may
-//     or may not have run on the station.
+//   - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer
+//     in time, or its connection closed first. The command may or may not have
+//     run on the station.
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
@@ -181,7 +191,10 @@ type CommandServiceClient interface {
 	// (OCPP 2.1, Messages, section 1.11).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile
-	// (section 5.5). In OCPP 1.6, evseId is the connectorId.
+	// (section 5.5). In OCPP 1.6, evseId is the connectorId. A request without an
+	// id and without criteria clears every profile of an OCPP 1.6 station
+	// (section 5.5). OCPP 2.x does not allow it (K10.FR.02): the engine refuses
+	// it.
 	ClearChargingProfile(ctx context.Context, in *ClearChargingProfileRequest, opts ...grpc.CallOption) (*ClearChargingProfileResponse, error)
 	// ClearDERControl sends ClearDERControlRequest to the station (OCPP 2.1,
 	// Messages, section 1.12).
@@ -239,7 +252,9 @@ type CommandServiceClient interface {
 	// (OCPP 2.1, Messages, section 1.28).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
-	// (section 5.7). In OCPP 1.6, evseId is the connectorId.
+	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule
+	// and the minChargingRate of its answer have no place in schedule. They are
+	// in exchange.
 	GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the station for the values of configuration keys
 	// (OCPP 1.6, section 5.8).
@@ -347,7 +362,8 @@ type CommandServiceClient interface {
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction
 	// (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of
 	// the idToken and for the id of a charging schedule: they are not sent. It
-	// has no groupIdToken.
+	// has no groupIdToken. It needs an identifier, so the engine refuses an
+	// idToken of type NoAuthorization.
 	RequestStartTransaction(ctx context.Context, in *RequestStartTransactionRequest, opts ...grpc.CallOption) (*RequestStartTransactionResponse, error)
 	// RequestStopTransaction sends RequestStopTransactionRequest to the station
 	// (OCPP 2.1, Messages, section 1.67).
@@ -361,7 +377,8 @@ type CommandServiceClient interface {
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section
 	// 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is
-	// connectorId 0. It has no connectorType.
+	// connectorId 0. It has no connectorType. It needs an identifier, so the
+	// engine refuses an idToken of type NoAuthorization.
 	ReserveNow(ctx context.Context, in *ReserveNowRequest, opts ...grpc.CallOption) (*ReserveNowResponse, error)
 	// Reset sends ResetRequest to the station (OCPP 2.1, Messages, section
 	// 1.70).
@@ -429,10 +446,9 @@ type CommandServiceClient interface {
 	// Messages, section 1.85).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
-	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-	// LogStatusNotification, SignChargingStationCertificate and
-	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-	// TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+	// ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,
+	// section 5.5) carries LogStatusNotification, SignChargingStationCertificate
+	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,
 	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
 	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
 	// the name FirmwareStatusNotification in the Security Whitepaper.
@@ -459,10 +475,10 @@ type CommandServiceClient interface {
 	// UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,
 	// Messages, section 1.89).
 	//
-	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or
-	// SignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets
-	// SignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has
-	// no status, and which has no place for requestId: it is not sent.
+	// OCPP 1.6, 2.0.1 and 2.1. With a signature, an OCPP 1.6 station gets
+	// SignedUpdateFirmware (Security Whitepaper, section 5.21). Without one it
+	// gets UpdateFirmware (section 5.19), whose answer has no status, and which
+	// has no place for requestId: it is not sent.
 	UpdateFirmware(ctx context.Context, in *UpdateFirmwareRequest, opts ...grpc.CallOption) (*UpdateFirmwareResponse, error)
 	// UsePriorityCharging sends UsePriorityChargingRequest to the station (OCPP
 	// 2.1, Messages, section 1.90).
@@ -1070,9 +1086,10 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 // There is one RPC per message. Its name and its fields are those of OCPP 2.1
 // (Part 2, Messages). Three messages of OCPP 1.6 have no message with the same
 // meaning in OCPP 2.1 and keep their own form: ChangeConfiguration,
-// GetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station
-// speaks: the engine knows it from the WebSocket connection, and writes the
-// message in that version. The comment of each RPC lists its versions.
+// GetConfiguration and GetDiagnostics. The caller does not say which OCPP
+// version the station speaks: the engine knows it from the WebSocket
+// connection, and writes the message in that version. The comment of each RPC
+// lists its versions.
 //
 // One request is one message to the station. The engine sends the station
 // nothing else, and it never sends one of these messages by itself. What the
@@ -1089,6 +1106,10 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 //     not send them, and lists each one in Exchange.omitted.
 //   - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is
 //     connectorId n.
+//   - The largest number of characters or items in a comment is that of OCPP
+//     2.1. An older version can have a lower one: a certificate has at most
+//     5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks
+//     the limit of the version of the station.
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
@@ -1100,12 +1121,17 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 //     idToken longer than 255 characters, or has a field or a value that the
 //     version of the station cannot express. Nothing was sent.
 //   - FAILED_PRECONDITION: the OCPP version of the station does not have the
-//     message, or the CSMS has not accepted the station yet. Nothing was
-//     sent.
-//   - UNAVAILABLE: the station is not connected. Nothing was sent, and the
+//     message, or the registration status of the station does not allow it.
+//     With status Pending, the CSMS cannot start or stop a transaction, and
+//     can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section
+//     4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP
+//     1.6, section 4.2). Nothing was sent.
+//   - UNAVAILABLE: the station is not connected, or its connection closed
+//     before the engine could send the message. Nothing was sent, and the
 //     engine does not keep the command for later.
-//   - DEADLINE_EXCEEDED: the station sent no answer in time. The command may
-//     or may not have run on the station.
+//   - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer
+//     in time, or its connection closed first. The command may or may not have
+//     run on the station.
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
@@ -1161,7 +1187,10 @@ type CommandServiceServer interface {
 	// (OCPP 2.1, Messages, section 1.11).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile
-	// (section 5.5). In OCPP 1.6, evseId is the connectorId.
+	// (section 5.5). In OCPP 1.6, evseId is the connectorId. A request without an
+	// id and without criteria clears every profile of an OCPP 1.6 station
+	// (section 5.5). OCPP 2.x does not allow it (K10.FR.02): the engine refuses
+	// it.
 	ClearChargingProfile(context.Context, *ClearChargingProfileRequest) (*ClearChargingProfileResponse, error)
 	// ClearDERControl sends ClearDERControlRequest to the station (OCPP 2.1,
 	// Messages, section 1.12).
@@ -1219,7 +1248,9 @@ type CommandServiceServer interface {
 	// (OCPP 2.1, Messages, section 1.28).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
-	// (section 5.7). In OCPP 1.6, evseId is the connectorId.
+	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule
+	// and the minChargingRate of its answer have no place in schedule. They are
+	// in exchange.
 	GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the station for the values of configuration keys
 	// (OCPP 1.6, section 5.8).
@@ -1327,7 +1358,8 @@ type CommandServiceServer interface {
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction
 	// (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of
 	// the idToken and for the id of a charging schedule: they are not sent. It
-	// has no groupIdToken.
+	// has no groupIdToken. It needs an identifier, so the engine refuses an
+	// idToken of type NoAuthorization.
 	RequestStartTransaction(context.Context, *RequestStartTransactionRequest) (*RequestStartTransactionResponse, error)
 	// RequestStopTransaction sends RequestStopTransactionRequest to the station
 	// (OCPP 2.1, Messages, section 1.67).
@@ -1341,7 +1373,8 @@ type CommandServiceServer interface {
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section
 	// 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is
-	// connectorId 0. It has no connectorType.
+	// connectorId 0. It has no connectorType. It needs an identifier, so the
+	// engine refuses an idToken of type NoAuthorization.
 	ReserveNow(context.Context, *ReserveNowRequest) (*ReserveNowResponse, error)
 	// Reset sends ResetRequest to the station (OCPP 2.1, Messages, section
 	// 1.70).
@@ -1409,10 +1442,9 @@ type CommandServiceServer interface {
 	// Messages, section 1.85).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
-	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-	// LogStatusNotification, SignChargingStationCertificate and
-	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-	// TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+	// ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,
+	// section 5.5) carries LogStatusNotification, SignChargingStationCertificate
+	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,
 	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
 	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
 	// the name FirmwareStatusNotification in the Security Whitepaper.
@@ -1439,10 +1471,10 @@ type CommandServiceServer interface {
 	// UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,
 	// Messages, section 1.89).
 	//
-	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or
-	// SignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets
-	// SignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has
-	// no status, and which has no place for requestId: it is not sent.
+	// OCPP 1.6, 2.0.1 and 2.1. With a signature, an OCPP 1.6 station gets
+	// SignedUpdateFirmware (Security Whitepaper, section 5.21). Without one it
+	// gets UpdateFirmware (section 5.19), whose answer has no status, and which
+	// has no place for requestId: it is not sent.
 	UpdateFirmware(context.Context, *UpdateFirmwareRequest) (*UpdateFirmwareResponse, error)
 	// UsePriorityCharging sends UsePriorityChargingRequest to the station (OCPP
 	// 2.1, Messages, section 1.90).

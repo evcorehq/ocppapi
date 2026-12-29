@@ -50,7 +50,7 @@ enum AuthorizationStatus {
   // Identifier is unknown. Not allowed for charging.
   AUTHORIZATION_STATUS_INVALID = 4 [(spec_value) = "Invalid"];
   // Identifier is already involved in another transaction and multiple
-  // transactions are not allowed.
+  // transactions are not allowed. (Only relevant for a StartTransaction.req.)
   AUTHORIZATION_STATUS_CONCURRENT_TX = 5 [(spec_value) = "ConcurrentTx"];
 }
 
@@ -59,9 +59,9 @@ enum AuthorizationStatus {
 enum DataTransferStatus {
   // Not a spec value.
   DATA_TRANSFER_STATUS_UNSPECIFIED = 0;
-  // Message has been accepted.
+  // Message has been accepted and the contained request is accepted.
   DATA_TRANSFER_STATUS_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Message has been rejected.
+  // Message has been accepted but the contained request is rejected.
   DATA_TRANSFER_STATUS_REJECTED = 2 [(spec_value) = "Rejected"];
   // Message could not be interpreted due to unknown messageId string.
   DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID = 3 [(spec_value) = "UnknownMessageId"];
@@ -89,27 +89,33 @@ enum RegistrationStatus {
 enum Reason {
   // Not a spec value.
   REASON_UNSPECIFIED = 0;
-  // DeAuthorized.
+  // The transaction was stopped because of the authorization status in a
+  // StartTransaction.conf.
   REASON_DE_AUTHORIZED = 1 [(spec_value) = "DeAuthorized"];
-  // EmergencyStop.
+  // Emergency stop button was used.
   REASON_EMERGENCY_STOP = 2 [(spec_value) = "EmergencyStop"];
-  // EVDisconnected.
+  // Disconnecting of cable, vehicle moved away from inductive charge unit.
   REASON_EV_DISCONNECTED = 3 [(spec_value) = "EVDisconnected"];
-  // HardReset.
+  // A hard reset command was received.
   REASON_HARD_RESET = 4 [(spec_value) = "HardReset"];
-  // Local.
+  // Stopped locally on request of the user at the Charge Point. This is a
+  // regular termination of a transaction. Examples: presenting an RFID tag,
+  // pressing a button to stop.
   REASON_LOCAL = 5 [(spec_value) = "Local"];
-  // Other.
+  // Any other reason.
   REASON_OTHER = 6 [(spec_value) = "Other"];
-  // PowerLoss.
+  // Complete loss of power.
   REASON_POWER_LOSS = 7 [(spec_value) = "PowerLoss"];
-  // Reboot.
+  // A locally initiated reset/reboot occurred. (for instance watchdog kicked
+  // in).
   REASON_REBOOT = 8 [(spec_value) = "Reboot"];
-  // Remote.
+  // Stopped remotely on request of the user. This is a regular termination of a
+  // transaction. Examples: termination using a smartphone app, exceeding a (non
+  // local) prepaid credit.
   REASON_REMOTE = 9 [(spec_value) = "Remote"];
-  // SoftReset.
+  // A soft reset command was received.
   REASON_SOFT_RESET = 10 [(spec_value) = "SoftReset"];
-  // UnlockCommand.
+  // Central System sent an Unlock Connector command.
   REASON_UNLOCK_COMMAND = 11 [(spec_value) = "UnlockCommand"];
 }
 
@@ -133,37 +139,41 @@ message IdTagInfo {
 enum ChargePointErrorCode {
   // Not a spec value.
   CHARGE_POINT_ERROR_CODE_UNSPECIFIED = 0;
-  // ConnectorLockFailure.
+  // Failure to lock or unlock connector.
   CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE = 1 [(spec_value) = "ConnectorLockFailure"];
-  // EVCommunicationError.
+  // Communication failure with the vehicle, might be Mode 3 or other
+  // communication protocol problem. This is not a real error in the sense that
+  // the Charge Point doesn't need to go to the faulted state. Instead, it
+  // should go to the SuspendedEVSE state.
   CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR = 2 [(spec_value) = "EVCommunicationError"];
-  // GroundFailure.
+  // Ground fault circuit interrupter has been activated.
   CHARGE_POINT_ERROR_CODE_GROUND_FAILURE = 3 [(spec_value) = "GroundFailure"];
-  // HighTemperature.
+  // Temperature inside Charge Point is too high.
   CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE = 4 [(spec_value) = "HighTemperature"];
-  // InternalError.
+  // Error in internal hard- or software component.
   CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR = 5 [(spec_value) = "InternalError"];
-  // LocalListConflict.
+  // The authorization information received from the Central System is in
+  // conflict with the LocalAuthorizationList.
   CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT = 6 [(spec_value) = "LocalListConflict"];
-  // NoError.
+  // No error to report.
   CHARGE_POINT_ERROR_CODE_NO_ERROR = 7 [(spec_value) = "NoError"];
-  // OtherError.
+  // Other type of error. More information in vendorErrorCode.
   CHARGE_POINT_ERROR_CODE_OTHER_ERROR = 8 [(spec_value) = "OtherError"];
-  // OverCurrentFailure.
+  // Over current protection device has tripped.
   CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE = 9 [(spec_value) = "OverCurrentFailure"];
-  // OverVoltage.
+  // Voltage has risen above an acceptable level.
   CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE = 10 [(spec_value) = "OverVoltage"];
-  // PowerMeterFailure.
+  // Failure to read electrical/energy/power meter.
   CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE = 11 [(spec_value) = "PowerMeterFailure"];
-  // PowerSwitchFailure.
+  // Failure to control power switch.
   CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE = 12 [(spec_value) = "PowerSwitchFailure"];
-  // ReaderFailure.
+  // Failure with idTag reader.
   CHARGE_POINT_ERROR_CODE_READER_FAILURE = 13 [(spec_value) = "ReaderFailure"];
-  // ResetFailure.
+  // Unable to perform a reset.
   CHARGE_POINT_ERROR_CODE_RESET_FAILURE = 14 [(spec_value) = "ResetFailure"];
-  // UnderVoltage.
+  // Voltage has dropped below an acceptable level.
   CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE = 15 [(spec_value) = "UnderVoltage"];
-  // WeakSignal.
+  // Wireless communication device reports a weak signal.
   CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL = 16 [(spec_value) = "WeakSignal"];
 }
 
@@ -172,23 +182,42 @@ enum ChargePointErrorCode {
 enum ChargePointStatus {
   // Not a spec value.
   CHARGE_POINT_STATUS_UNSPECIFIED = 0;
-  // Available.
+  // When a Connector becomes available for a new user (Operative).
   CHARGE_POINT_STATUS_AVAILABLE = 1 [(spec_value) = "Available"];
-  // Preparing.
+  // When a Connector becomes no longer available for a new user but there is no
+  // ongoing Transaction (yet). Typically a Connector is in preparing state when
+  // a user presents a tag, inserts a cable or a vehicle occupies the parking
+  // bay (Operative).
   CHARGE_POINT_STATUS_PREPARING = 2 [(spec_value) = "Preparing"];
-  // Charging.
+  // When the contactor of a Connector closes, allowing the vehicle to charge
+  // (Operative).
   CHARGE_POINT_STATUS_CHARGING = 3 [(spec_value) = "Charging"];
-  // SuspendedEVSE.
+  // When the EV is connected to the EVSE but the EVSE is not offering energy to
+  // the EV, e.g. due to a smart charging restriction, local supply power
+  // constraints, or as the result of StartTransaction.conf indicating that
+  // charging is not allowed etc. (Operative)
   CHARGE_POINT_STATUS_SUSPENDED_EVSE = 4 [(spec_value) = "SuspendedEVSE"];
-  // SuspendedEV.
+  // When the EV is connected to the EVSE and the EVSE is willing and ready to
+  // offer energy, but EV is not asking or taking energy. For example: A Charge
+  // Point using mode 3: if the EV is in B2 this also means SuspendedEV.
+  // (Operative)
   CHARGE_POINT_STATUS_SUSPENDED_EV = 5 [(spec_value) = "SuspendedEV"];
-  // Finishing.
+  // When a Transaction has stopped at a Connector, but the Connector is not yet
+  // available for a new user, e.g. the cable has not been removed or the
+  // vehicle has not left the parking bay (Operative).
   CHARGE_POINT_STATUS_FINISHING = 6 [(spec_value) = "Finishing"];
-  // Reserved.
+  // When a Connector becomes reserved as a result of a Reserve Now command
+  // (Operative).
   CHARGE_POINT_STATUS_RESERVED = 7 [(spec_value) = "Reserved"];
-  // Unavailable.
+  // When a Connector becomes unavailable as the result of a Change Availability
+  // command or an event upon which the Charge Point transitions to unavailable
+  // at its discretion. Upon receipt of a Change Availability command, the
+  // status MAY change immediately or the change MAY be scheduled. When
+  // scheduled, the Status Notification shall be send when the availability
+  // change becomes effective (Inoperative).
   CHARGE_POINT_STATUS_UNAVAILABLE = 8 [(spec_value) = "Unavailable"];
-  // Faulted.
+  // When a Charge Point or connector has reported an error and is not available
+  // for energy delivery. (Inoperative)
   CHARGE_POINT_STATUS_FAULTED = 9 [(spec_value) = "Faulted"];
 }
 
@@ -196,21 +225,21 @@ enum ChargePointStatus {
 enum ReadingContext {
   // Not a spec value.
   READING_CONTEXT_UNSPECIFIED = 0;
-  // Interruption.Begin.
+  // Value taken at start of interruption.
   READING_CONTEXT_INTERRUPTION_BEGIN = 1 [(spec_value) = "Interruption.Begin"];
-  // Interruption.End.
+  // Value taken when resuming after interruption.
   READING_CONTEXT_INTERRUPTION_END = 2 [(spec_value) = "Interruption.End"];
-  // Other.
+  // Value for any other situations.
   READING_CONTEXT_OTHER = 3 [(spec_value) = "Other"];
-  // Sample.Clock.
+  // Value taken at clock aligned interval.
   READING_CONTEXT_SAMPLE_CLOCK = 4 [(spec_value) = "Sample.Clock"];
-  // Sample.Periodic.
+  // Value taken as periodic sample relative to start time of transaction.
   READING_CONTEXT_SAMPLE_PERIODIC = 5 [(spec_value) = "Sample.Periodic"];
-  // Transaction.Begin.
+  // Value taken at start of transaction.
   READING_CONTEXT_TRANSACTION_BEGIN = 6 [(spec_value) = "Transaction.Begin"];
-  // Transaction.End.
+  // Value taken at end of transaction.
   READING_CONTEXT_TRANSACTION_END = 7 [(spec_value) = "Transaction.End"];
-  // Trigger.
+  // Value taken in response to a TriggerMessage.req.
   READING_CONTEXT_TRIGGER = 8 [(spec_value) = "Trigger"];
 }
 
@@ -218,9 +247,9 @@ enum ReadingContext {
 enum ValueFormat {
   // Not a spec value.
   VALUE_FORMAT_UNSPECIFIED = 0;
-  // Raw: data is to be interpreted as integer/decimal numeric data.
+  // Data is to be interpreted as integer/decimal numeric data.
   VALUE_FORMAT_RAW = 1 [(spec_value) = "Raw"];
-  // SignedData: data is represented as a signed binary data block.
+  // Data is represented as a signed binary data block, encoded as hex data.
   VALUE_FORMAT_SIGNED_DATA = 2 [(spec_value) = "SignedData"];
 }
 
@@ -229,49 +258,74 @@ enum ValueFormat {
 enum Measurand {
   // Not a spec value.
   MEASURAND_UNSPECIFIED = 0;
-  // Current.Export.
+  // Instantaneous current flow from EV.
   MEASURAND_CURRENT_EXPORT = 1 [(spec_value) = "Current.Export"];
-  // Current.Import.
+  // Instantaneous current flow to EV.
   MEASURAND_CURRENT_IMPORT = 2 [(spec_value) = "Current.Import"];
-  // Current.Offered.
+  // Maximum current offered to EV.
   MEASURAND_CURRENT_OFFERED = 3 [(spec_value) = "Current.Offered"];
-  // Energy.Active.Export.Register.
+  // Numerical value read from the "active electrical energy" (Wh or kWh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // exported (to the grid).
   MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER = 4 [(spec_value) = "Energy.Active.Export.Register"];
-  // Energy.Active.Import.Register.
+  // Numerical value read from the "active electrical energy" (Wh or kWh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // imported (from the grid supply).
   MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER = 5 [(spec_value) = "Energy.Active.Import.Register"];
-  // Energy.Reactive.Export.Register.
+  // Numerical value read from the "reactive electrical energy" (VARh or kVARh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // exported (to the grid).
   MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER = 6 [(spec_value) = "Energy.Reactive.Export.Register"];
-  // Energy.Reactive.Import.Register.
+  // Numerical value read from the "reactive electrical energy" (VARh or kVARh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // imported (from the grid supply).
   MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER = 7 [(spec_value) = "Energy.Reactive.Import.Register"];
-  // Energy.Active.Export.Interval.
+  // Absolute amount of "active electrical energy" (Wh or kWh) exported (to the
+  // grid) during an associated time "interval", specified by a Metervalues
+  // ReadingContext, and applicable interval duration configuration values (in
+  // seconds) for "ClockAlignedDataInterval" and "MeterValueSampleInterval".
   MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL = 8 [(spec_value) = "Energy.Active.Export.Interval"];
-  // Energy.Active.Import.Interval.
+  // Absolute amount of "active electrical energy" (Wh or kWh) imported (from
+  // the grid supply) during an associated time "interval", specified by a
+  // Metervalues ReadingContext, and applicable interval duration configuration
+  // values (in seconds) for "ClockAlignedDataInterval" and
+  // "MeterValueSampleInterval".
   MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL = 9 [(spec_value) = "Energy.Active.Import.Interval"];
-  // Energy.Reactive.Export.Interval.
+  // Absolute amount of "reactive electrical energy" (VARh or kVARh) exported
+  // (to the grid) during an associated time "interval", specified by a
+  // Metervalues ReadingContext, and applicable interval duration configuration
+  // values (in seconds) for "ClockAlignedDataInterval" and
+  // "MeterValueSampleInterval".
   MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL = 10 [(spec_value) = "Energy.Reactive.Export.Interval"];
-  // Energy.Reactive.Import.Interval.
+  // Absolute amount of "reactive electrical energy" (VARh or kVARh) imported
+  // (from the grid supply) during an associated time "interval", specified by a
+  // Metervalues ReadingContext, and applicable interval duration configuration
+  // values (in seconds) for "ClockAlignedDataInterval" and
+  // "MeterValueSampleInterval".
   MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL = 11 [(spec_value) = "Energy.Reactive.Import.Interval"];
-  // Frequency.
+  // Instantaneous reading of powerline frequency. NOTE: OCPP 1.6 does not have
+  // a UnitOfMeasure for frequency, the UnitOfMeasure for any SampledValue with
+  // measurand: Frequency is Hertz.
   MEASURAND_FREQUENCY = 12 [(spec_value) = "Frequency"];
-  // Power.Active.Export.
+  // Instantaneous active power exported by EV. (W or kW)
   MEASURAND_POWER_ACTIVE_EXPORT = 13 [(spec_value) = "Power.Active.Export"];
-  // Power.Active.Import.
+  // Instantaneous active power imported by EV. (W or kW)
   MEASURAND_POWER_ACTIVE_IMPORT = 14 [(spec_value) = "Power.Active.Import"];
-  // Power.Factor.
+  // Instantaneous power factor of total energy flow.
   MEASURAND_POWER_FACTOR = 15 [(spec_value) = "Power.Factor"];
-  // Power.Offered.
+  // Maximum power offered to EV.
   MEASURAND_POWER_OFFERED = 16 [(spec_value) = "Power.Offered"];
-  // Power.Reactive.Export.
+  // Instantaneous reactive power exported by EV. (var or kvar)
   MEASURAND_POWER_REACTIVE_EXPORT = 17 [(spec_value) = "Power.Reactive.Export"];
-  // Power.Reactive.Import.
+  // Instantaneous reactive power imported by EV. (var or kvar)
   MEASURAND_POWER_REACTIVE_IMPORT = 18 [(spec_value) = "Power.Reactive.Import"];
-  // RPM.
+  // Fan speed in RPM.
   MEASURAND_RPM = 19 [(spec_value) = "RPM"];
-  // SoC.
+  // State of charge of charging vehicle in percentage.
   MEASURAND_SOC = 20 [(spec_value) = "SoC"];
-  // Temperature.
+  // Temperature reading inside Charge Point.
   MEASURAND_TEMPERATURE = 21 [(spec_value) = "Temperature"];
-  // Voltage.
+  // Instantaneous AC RMS supply voltage.
   MEASURAND_VOLTAGE = 22 [(spec_value) = "Voltage"];
 }
 
@@ -279,25 +333,25 @@ enum Measurand {
 enum Phase {
   // Not a spec value.
   PHASE_UNSPECIFIED = 0;
-  // L1.
+  // Measured on L1.
   PHASE_L1 = 1 [(spec_value) = "L1"];
-  // L2.
+  // Measured on L2.
   PHASE_L2 = 2 [(spec_value) = "L2"];
-  // L3.
+  // Measured on L3.
   PHASE_L3 = 3 [(spec_value) = "L3"];
-  // N.
+  // Measured on Neutral.
   PHASE_N = 4 [(spec_value) = "N"];
-  // L1-N.
+  // Measured on L1 with respect to Neutral conductor.
   PHASE_L1_N = 5 [(spec_value) = "L1-N"];
-  // L2-N.
+  // Measured on L2 with respect to Neutral conductor.
   PHASE_L2_N = 6 [(spec_value) = "L2-N"];
-  // L3-N.
+  // Measured on L3 with respect to Neutral conductor.
   PHASE_L3_N = 7 [(spec_value) = "L3-N"];
-  // L1-L2.
+  // Measured between L1 and L2.
   PHASE_L1_L2 = 8 [(spec_value) = "L1-L2"];
-  // L2-L3.
+  // Measured between L2 and L3.
   PHASE_L2_L3 = 9 [(spec_value) = "L2-L3"];
-  // L3-L1.
+  // Measured between L3 and L1.
   PHASE_L3_L1 = 10 [(spec_value) = "L3-L1"];
 }
 
@@ -305,15 +359,15 @@ enum Phase {
 enum Location {
   // Not a spec value.
   LOCATION_UNSPECIFIED = 0;
-  // Body.
+  // Measurement inside body of Charge Point (e.g. Temperature).
   LOCATION_BODY = 1 [(spec_value) = "Body"];
-  // Cable.
+  // Measurement taken from cable between EV and Charge Point.
   LOCATION_CABLE = 2 [(spec_value) = "Cable"];
-  // EV.
+  // Measurement taken by EV.
   LOCATION_EV = 3 [(spec_value) = "EV"];
-  // Inlet.
+  // Measurement at network ("grid") inlet connection.
   LOCATION_INLET = 4 [(spec_value) = "Inlet"];
-  // Outlet.
+  // Measurement at a Connector. Default value.
   LOCATION_OUTLET = 5 [(spec_value) = "Outlet"];
 }
 
@@ -321,37 +375,37 @@ enum Location {
 enum UnitOfMeasure {
   // Not a spec value.
   UNIT_OF_MEASURE_UNSPECIFIED = 0;
-  // Wh.
+  // Watt-hours (energy). Default.
   UNIT_OF_MEASURE_WH = 1 [(spec_value) = "Wh"];
-  // kWh.
+  // kiloWatt-hours (energy).
   UNIT_OF_MEASURE_KWH = 2 [(spec_value) = "kWh"];
-  // varh.
+  // Var-hours (reactive energy).
   UNIT_OF_MEASURE_VARH = 3 [(spec_value) = "varh"];
-  // kvarh.
+  // kilovar-hours (reactive energy).
   UNIT_OF_MEASURE_KVARH = 4 [(spec_value) = "kvarh"];
-  // W.
+  // Watts (power).
   UNIT_OF_MEASURE_W = 5 [(spec_value) = "W"];
-  // kW.
+  // kilowatts (power).
   UNIT_OF_MEASURE_KW = 6 [(spec_value) = "kW"];
-  // VA.
+  // VoltAmpere (apparent power).
   UNIT_OF_MEASURE_VA = 7 [(spec_value) = "VA"];
-  // kVA.
+  // kiloVolt Ampere (apparent power).
   UNIT_OF_MEASURE_KVA = 8 [(spec_value) = "kVA"];
-  // var.
+  // Vars (reactive power).
   UNIT_OF_MEASURE_VAR = 9 [(spec_value) = "var"];
-  // kvar.
+  // kilovars (reactive power).
   UNIT_OF_MEASURE_KVAR = 10 [(spec_value) = "kvar"];
-  // A.
+  // Amperes (current).
   UNIT_OF_MEASURE_A = 11 [(spec_value) = "A"];
-  // V.
+  // Voltage (r.m.s. AC).
   UNIT_OF_MEASURE_V = 12 [(spec_value) = "V"];
-  // Celsius.
+  // Degrees (temperature).
   UNIT_OF_MEASURE_CELSIUS = 13 [(spec_value) = "Celsius"];
-  // Fahrenheit.
+  // Degrees (temperature).
   UNIT_OF_MEASURE_FAHRENHEIT = 14 [(spec_value) = "Fahrenheit"];
-  // K.
+  // Degrees Kelvin (temperature).
   UNIT_OF_MEASURE_K = 15 [(spec_value) = "K"];
-  // Percent.
+  // Percentage.
   UNIT_OF_MEASURE_PERCENT = 16 [(spec_value) = "Percent"];
 }
 
@@ -382,12 +436,16 @@ message SampledValue {
   // Energy.Active.Import.Register.
   Measurand measurand = 4;
 
-  // Optional. Indicates how the measured value is to be interpreted.
+  // Optional. Indicates how the measured value is to be interpreted. For
+  // instance between L1 and neutral (L1-N). Please note that not all values of
+  // phase are applicable to all Measurands. When phase is absent, the measured
+  // value is interpreted as an overall value.
   Phase phase = 5;
 
-  // Optional. Indicates where the measured value has been sampled.
+  // Optional. Location of measurement. The spec default is Outlet.
   Location location = 6;
 
-  // Optional. Unit of the value. The spec default is Wh.
+  // Optional. Unit of the value. The spec default is Wh, if the (default)
+  // measurand is an "Energy" type.
   UnitOfMeasure unit = 7;
 }

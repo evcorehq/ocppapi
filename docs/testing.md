@@ -221,9 +221,9 @@ CI runs the same commands. Run `make check` before pushing.
 - Levels: unit and functional. No integration or end-to-end tests here; the
   gateway and the core test the contracts in use.
 - Contract tests compare the protos with the spec through their descriptors.
-  Those of `command`, `ocpp201` and `ocpp21` read the official JSON schemas in
-  `internal/schemas`. Those of `gateway`, `events`, `data` and `ocpp16` check
-  the shape and the spec's names.
+  Those of `command`, `ocpp16`, `ocpp201` and `ocpp21` read the official JSON
+  schemas in `internal/schemas`. The APIs of `admin`, `data`, `events` and
+  `gateway` are not of the spec: their tests check the shape.
 - `translate`: one unit test per rule. Each CALL for OCPP 1.6 must also pass the
   official schema of its message, and a functional test reads every status of
   the OCPP 1.6 schemas.

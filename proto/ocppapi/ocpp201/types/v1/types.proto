@@ -163,9 +163,9 @@ message ChargingProfileType {
   // 3 items.
   repeated ChargingScheduleType charging_schedule = 8;
 
-  // Optional. SHALL only be included if ChargingProfilePurpose is set to
-  // TxProfile. The transactionId is used to match the profile to a specific
-  // transaction. At most 36 characters.
+  // Optional. SHALL only be included when ChargingProfilePurpose is set to
+  // TxProfile in a SetChargingProfileRequest. The transactionId is used to
+  // match the profile to a specific transaction. At most 36 characters.
   optional string transaction_id = 9;
 
   // Optional. A CustomDataType, as JSON text.
@@ -186,9 +186,9 @@ message ChargingSchedulePeriodType {
   // example "16.5".
   string limit = 2 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. The number of phases that can be used for charging. If a number
-  // of phases is needed, numberPhases=3 will be assumed unless another number
-  // is given.
+  // Optional. The number of phases that can be used for charging. For a DC EVSE
+  // this field should be omitted. For an AC EVSE a default value of
+  // numberPhases = 3 will be assumed if the field is absent.
   optional int32 number_phases = 3;
 
   // Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable
@@ -210,8 +210,7 @@ message ChargingScheduleType {
   // Required. Identifies the ChargingSchedule.
   int32 id = 1;
 
-  // Optional. Starting point of an absolute schedule. If absent the schedule
-  // will be relative to start of charging.
+  // Optional. Starting point of an absolute or recurring schedule.
   google.protobuf.Timestamp start_schedule = 2;
 
   // Optional. Duration of the charging schedule in seconds. If the duration
@@ -296,7 +295,7 @@ message ConsumptionCostType {
   // next interval. The decimal text, for example "16.5".
   string start_value = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Required. At most 3 items.
+  // Required. This field contains the cost details. At most 3 items.
   repeated CostType cost = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -520,9 +519,8 @@ message MessageInfoType {
   // used to define to which Display this message belongs.
   ComponentType display = 1;
 
-  // Required. Master resource identifier, unique within an exchange context.
-  // It is defined within the OCPP context as a positive Integer value
-  // (greater or equal to zero).
+  // Required. Unique id within an exchange context. It is defined within the
+  // OCPP context as a positive Integer value (greater or equal to zero).
   int32 id = 2;
 
   // Required. With what priority should this message be shown.
@@ -606,14 +604,19 @@ message OCSPRequestDataType {
   // Required. Used algorithms for the hashes provided.
   HashAlgorithmEnumType hash_algorithm = 1;
 
-  // Required. Hashed value of the Issuer DN (Distinguished Name). At most 128
-  // characters.
+  // Required. The hash of the issuer's distinguished name (DN), that must be
+  // calculated over the DER encoding of the issuer's name field in the
+  // certificate being checked. At most 128 characters.
   string issuer_name_hash = 2;
 
-  // Required. Hashed value of the issuers public key. At most 128 characters.
+  // Required. The hash of the DER encoded public key: the value (excluding tag
+  // and length) of the subject public key field in the issuer's certificate. At
+  // most 128 characters.
   string issuer_key_hash = 3;
 
-  // Required. The serial number of the certificate. At most 40 characters.
+  // Required. The string representation of the hexadecimal value of the serial
+  // number without the prefix "0x" and without leading zeroes. At most 40
+  // characters.
   string serial_number = 4;
 
   // Required. This contains the responder URL (Case insensitive). At most 512
@@ -670,7 +673,8 @@ message SalesTariffEntryType {
   // TariffEntry.
   optional int32 e_price_level = 2;
 
-  // Optional. At most 3 items.
+  // Optional. Defines additional means for further relative price information
+  // and/or alternative costs. At most 3 items.
   repeated ConsumptionCostType consumption_cost = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -693,7 +697,9 @@ message SalesTariffType {
   // all provided SalesTariff elements.
   optional int32 num_e_price_levels = 3;
 
-  // Required. At most 1024 items.
+  // Required. Encapsulating element describing all relevant details for one
+  // time interval of the SalesTariff. The number of SalesTariffEntry elements
+  // is limited by the parameter maxScheduleTuples. At most 1024 items.
   repeated SalesTariffEntryType sales_tariff_entry = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -877,16 +883,17 @@ message VariableCharacteristicsType {
   // for example "16.5".
   optional string max_limit = 4 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Allowed values when variable is Option/Member/SequenceList.
-  // OptionList: The (Actual) Variable value must be a single value from the
-  // reported (CSV) enumeration list. MemberList: The (Actual) Variable value
-  // may be an (unordered) (sub-)set of the reported (CSV) valid values list.
-  // SequenceList: The (Actual) Variable value may be an ordered (priority,
-  // etc) (sub-)set of the reported (CSV) valid values. This is a comma
-  // separated list. The Configuration Variable ConfigurationValueSize can be
-  // used to limit SetVariableData.attributeValue and
-  // VariableCharacteristics.valueList. The max size of these values will
-  // always remain equal. At most 1000 characters.
+  // Optional. Mandatory when dataType = OptionList, MemberList or SequenceList.
+  // valuesList specifies the allowed values for the type. OptionList: The
+  // (Actual) Variable value must be a single value from the reported (CSV)
+  // enumeration list. MemberList: The (Actual) Variable value may be an
+  // (unordered) (sub-)set of the reported (CSV) valid values list.
+  // SequenceList: The (Actual) Variable value may be an ordered (priority, etc)
+  // (sub-)set of the reported (CSV) valid values. This is a comma separated
+  // list. The Configuration Variable ConfigurationValueSize can be used to
+  // limit SetVariableData.attributeValue and VariableCharacteristics.valueList.
+  // The max size of these values will always remain equal. At most 1000
+  // characters.
   optional string values_list = 5;
 
   // Required. Flag indicating if this variable supports monitoring.
@@ -982,7 +989,7 @@ enum AuthorizationStatusEnumType {
   AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED = 2 [(spec_value) = "Blocked"];
   // Identifier is already involved in another transaction and multiple
   // transactions are not allowed. (Only relevant for the response to a
-  // transactionEventRequest(eventType=Started).).
+  // transactionEventRequest(eventType=Started).)
   AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX = 3 [(spec_value) = "ConcurrentTx"];
   // Identifier has expired. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED = 4 [(spec_value) = "Expired"];

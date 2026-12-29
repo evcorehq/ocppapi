@@ -55,6 +55,54 @@ func TestComments_noMarkup(t *testing.T) {
 	}
 }
 
+// The text of a list says more than how many items it can have.
+func TestComments_listText(t *testing.T) {
+	t.Parallel()
+
+	limit := regexp.MustCompile(
+		`^ (Optional|Required)\.( At (least|most) \d+ items\.)+$`,
+	)
+
+	for path, text := range protos(t) {
+		for _, comment := range comments(text) {
+			if limit.MatchString(comment) {
+				t.Errorf("%s: a field has only %q", path, comment)
+			}
+		}
+	}
+}
+
+// The text of an enumeration value says more than its name.
+func TestComments_valueText(t *testing.T) {
+	t.Parallel()
+
+	const (
+		all   = -1
+		name  = 1
+		value = 2
+	)
+
+	enumValue := regexp.MustCompile(
+		`(?m)^  // (.+)\.\n.*spec_value\) = "(.*)"`,
+	)
+
+	// The spec has no text for a day of the week, and none for the operation
+	// mode Idle.
+	noText := []string{
+		"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
+		"Sunday", "Idle",
+	}
+
+	for path, text := range protos(t) {
+		for _, match := range enumValue.FindAllStringSubmatch(text, all) {
+			if match[name] == match[value] &&
+				!slices.Contains(noText, match[value]) {
+				t.Errorf("%s: the text of %s is its name", path, match[value])
+			}
+		}
+	}
+}
+
 // protos returns the text of each proto of this module, by its path.
 func protos(t *testing.T) map[string]string {
 	t.Helper()

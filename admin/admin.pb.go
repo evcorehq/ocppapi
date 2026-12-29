@@ -183,8 +183,13 @@ func (x *CertificateSubject) GetOrganizationName() string {
 // CreateStationRequest describes the station to add.
 type CreateStationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The station identity. It is 1 to 255 characters long and has
-	// no "/".
+	// Required. The station identity. It is 1 to 255 characters long, and has no
+	// "/" and no control character. The identity of a station of OCPP 2.0.1 or
+	// 2.1 has at most 48 characters and no ":" (Part 4, section 3.1.1). The
+	// engine does not check that here, because it learns the version when the
+	// station connects. A station of any version with a ":" in its identity
+	// cannot use a password, because the ":" ends the username (security profiles
+	// 1 and 2).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// The security profile that the station must connect with, 0 to 3. Empty
 	// means 0.

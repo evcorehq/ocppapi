@@ -35,7 +35,8 @@ type AuthorizeRequest struct {
 	// validation when Charging Station cannot validate the contract certificate.
 	// At most 10000 characters.
 	Certificate *string `protobuf:"bytes,2,opt,name=certificate,proto3,oneof" json:"certificate,omitempty"`
-	// Optional. Information about a certificate for an OCSP check. At most 4
+	// Optional. Contains the information needed to verify the EV Contract
+	// Certificate via OCSP. Not needed if certificate is provided. At most 4
 	// items.
 	Iso15118CertificateHashData []*types.OCSPRequestDataType `protobuf:"bytes,3,rep,name=iso15118_certificate_hash_data,json=iso15118CertificateHashData,proto3" json:"iso15118_certificate_hash_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -399,7 +400,7 @@ type BootNotificationResponse struct {
 	// Required. This contains whether the Charging Station has been registered
 	// within the CSMS.
 	Status types.RegistrationStatusEnumType `protobuf:"varint,3,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.RegistrationStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,4,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -772,7 +773,7 @@ type DataTransferResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This indicates the success or failure of the data transfer.
 	Status types.DataTransferStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DataTransferStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Data without specified length or format, in response to
 	// request. Any JSON value, as JSON text.
@@ -852,7 +853,7 @@ type FirmwareStatusNotificationRequest struct {
 	// message was triggered by a TriggerMessageRequest AND there is no firmware
 	// update ongoing.
 	RequestId *int32 `protobuf:"varint,2,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. (2.1) Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,3,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1074,7 +1075,7 @@ type Get15118EVCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Indicates whether the message was processed properly.
 	Status types.Iso15118EVCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Required. (2.1) Raw CertificateInstallationRes response for the EV, Base64
 	// encoded. Extended to support ISO 15118-20 certificates. The minimum
@@ -1332,7 +1333,7 @@ type GetCertificateStatusResponse struct {
 	// Required. This indicates whether the charging station was able to retrieve
 	// the OCSP certificate status.
 	Status types.GetCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. (2.1) OCSPResponse class as defined in IETF RFC 6960. DER
 	// encoded (as defined in IETF RFC 6960), and then base64 encoded. MAY only
@@ -1518,7 +1519,7 @@ type LogStatusNotificationRequest struct {
 	// this log upload. This field is mandatory, unless the message was
 	// triggered by a TriggerMessageRequest AND there is no log upload ongoing.
 	RequestId *int32 `protobuf:"varint,2,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. (2.1) Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,3,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2669,7 +2670,7 @@ type NotifyEVChargingScheduleResponse struct {
 	// Required. Returns whether the CSMS has been able to process the message
 	// successfully. It does not imply any approval of the charging schedule.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3537,7 +3538,7 @@ type OpenPeriodicEventStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Result of request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3610,7 +3611,7 @@ type PublishFirmwareStatusNotificationRequest struct {
 	// Optional. The request id that was provided in the PublishFirmwareRequest
 	// which triggered this action.
 	RequestId *int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
-	// Optional. Detailed status info.
+	// Optional. (2.1) Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,4,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3794,7 +3795,7 @@ type PullDynamicScheduleUpdateResponse struct {
 	ScheduleUpdate *types.ChargingScheduleUpdateType `protobuf:"bytes,1,opt,name=schedule_update,json=scheduleUpdate,proto3" json:"schedule_update,omitempty"`
 	// Required. Result of request.
 	Status types.ChargingProfileStatusEnumType `protobuf:"varint,2,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional info about status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,3,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4009,21 +4010,24 @@ func (x *ReportChargingProfilesResponse) GetCustomData() string {
 // Messages, section 1.64).
 type ReportDERControlRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. At most 24 items.
+	// Optional. Voltage/Frequency/Active/Reactive curve. At most 24 items.
 	Curve []*types.DERCurveGetType `protobuf:"bytes,1,rep,name=curve,proto3" json:"curve,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Enter service after trip parameters. At most 24 items.
 	EnterService []*types.EnterServiceGetType `protobuf:"bytes,2,rep,name=enter_service,json=enterService,proto3" json:"enter_service,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Fixed power factor setpoint when absorbing active power. At most
+	// 24 items.
 	FixedPfAbsorb []*types.FixedPFGetType `protobuf:"bytes,3,rep,name=fixed_pf_absorb,json=fixedPFAbsorb,proto3" json:"fixed_pf_absorb,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Fixed power factor setpoint when injecting active power. At most
+	// 24 items.
 	FixedPfInject []*types.FixedPFGetType `protobuf:"bytes,4,rep,name=fixed_pf_inject,json=fixedPFInject,proto3" json:"fixed_pf_inject,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Fixed reactive power setting. At most 24 items.
 	FixedVar []*types.FixedVarGetType `protobuf:"bytes,5,rep,name=fixed_var,json=fixedVar,proto3" json:"fixed_var,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Frequency-Watt parameterized mode. At most 24 items.
 	FreqDroop []*types.FreqDroopGetType `protobuf:"bytes,6,rep,name=freq_droop,json=freqDroop,proto3" json:"freq_droop,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Gradient settings. At most 24 items.
 	Gradient []*types.GradientGetType `protobuf:"bytes,7,rep,name=gradient,proto3" json:"gradient,omitempty"`
-	// Optional. At most 24 items.
+	// Optional. Limit maximum discharge as percentage of rated capability. At
+	// most 24 items.
 	LimitMaxDischarge []*types.LimitMaxDischargeGetType `protobuf:"bytes,8,rep,name=limit_max_discharge,json=limitMaxDischarge,proto3" json:"limit_max_discharge,omitempty"`
 	// Required. RequestId from GetDERControlRequest.
 	RequestId int32 `protobuf:"varint,9,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -4521,7 +4525,7 @@ type SignCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Specifies whether the CSMS can process the request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5108,7 +5112,7 @@ type VatNumberValidationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Company address associated with vatNumber.
 	Company *types.AddressType `protobuf:"bytes,1,opt,name=company,proto3" json:"company,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional info on status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Required. VAT number that was requested. At most 20 characters.
 	VatNumber string `protobuf:"bytes,3,opt,name=vat_number,json=vatNumber,proto3" json:"vat_number,omitempty"`

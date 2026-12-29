@@ -55,13 +55,15 @@ const (
 //     Point retries (OCPP 1.6, section 3.7.1).
 //   - Authorize: CALLERROR InternalError.
 //   - DataTransfer: status UnknownVendorId when no Decider is set, because no
-//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR InternalError
-//     when a Decider is set and gives no answer.
+//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR
+//     InternalError when a Decider is set and gives no answer.
 //   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
 //     A02.FR.12).
 //
-// The engine checks every answer against the spec. An answer that breaks a
-// rule of the spec counts as no answer, and the engine sends the fallback.
+// The engine checks the fields, the values and the lengths of every answer
+// against the spec, and that a DataTransferResponse with status UnknownVendorId
+// has no data (OCPP 1.6, section 4.3). An answer that breaks a rule counts as no
+// answer: the engine sends the fallback, and logs the error.
 type DeciderServiceClient interface {
 	// BootNotification decides whether the Central System accepts the Charge
 	// Point (OCPP 1.6, section 4.2).
@@ -184,13 +186,15 @@ func (c *deciderServiceClient) SignCertificate(ctx context.Context, in *SignCert
 //     Point retries (OCPP 1.6, section 3.7.1).
 //   - Authorize: CALLERROR InternalError.
 //   - DataTransfer: status UnknownVendorId when no Decider is set, because no
-//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR InternalError
-//     when a Decider is set and gives no answer.
+//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR
+//     InternalError when a Decider is set and gives no answer.
 //   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
 //     A02.FR.12).
 //
-// The engine checks every answer against the spec. An answer that breaks a
-// rule of the spec counts as no answer, and the engine sends the fallback.
+// The engine checks the fields, the values and the lengths of every answer
+// against the spec, and that a DataTransferResponse with status UnknownVendorId
+// has no data (OCPP 1.6, section 4.3). An answer that breaks a rule counts as no
+// answer: the engine sends the fallback, and logs the error.
 type DeciderServiceServer interface {
 	// BootNotification decides whether the Central System accepts the Charge
 	// Point (OCPP 1.6, section 4.2).

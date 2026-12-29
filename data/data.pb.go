@@ -452,7 +452,7 @@ type ListTransactionsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The transactions of the page, the newest first. Those of the newest OCPP
 	// version come first when the station changed its version. Empty when the
-	// station has none.
+	// station has none, and when the engine does not know the station.
 	Transactions []*Transaction `protobuf:"bytes,1,rep,name=transactions,proto3" json:"transactions,omitempty"`
 	// The page_token of the next page. Empty on the last page.
 	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`

@@ -20,13 +20,17 @@ option go_package = "github.com/evcorehq/ocppapi/events;events";
 //
 // Delivery is at least once. A CSMS that reconnects passes the id of the last
 // event it handled, and the engine sends every event after it. The CSMS can
-// see an event twice and must apply it only once, by its event_id.
+// see an event twice and must apply it only once, by its event_id. A station
+// that got no answer can send a message again (use case E13 of OCPP 2.x;
+// section 3.7.1 of OCPP 1.6). The repeated message can give an event with
+// another event_id: compare its content.
 service EventsService {
   // Subscribe streams the events after SubscribeRequest.after_event_id, in
   // order, then every new event as it happens. The stream ends when the CSMS
   // cancels it, or with an error, as a gRPC status code:
   //
-  //   - INVALID_ARGUMENT: after_event_id is not the id of an event. The same
+  //   - INVALID_ARGUMENT: after_event_id is not the id of an event that the
+  //     engine has, for example after a restore of its database. The same
   //     request fails again.
   //   - UNAVAILABLE: the engine stops, or cannot read the events now. Subscribe
   //     again, after the last event handled.

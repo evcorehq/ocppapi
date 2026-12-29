@@ -1188,7 +1188,9 @@ type MeterValues struct {
 	// Required. The connector. 0 means the main energy meter of the Charge
 	// Point.
 	ConnectorId int32 `protobuf:"varint,1,opt,name=connector_id,json=connectorId,proto3" json:"connector_id,omitempty"`
-	// Optional. The transaction these values belong to.
+	// Optional. The transaction these values belong to. A Charge Point that got
+	// no StartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,
+	// item 3.18).
 	TransactionId *int32 `protobuf:"varint,2,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
 	// Required. The sampled meter values, each with a timestamp.
 	MeterValue    []*types.MeterValue `protobuf:"bytes,3,rep,name=meter_value,json=meterValue,proto3" json:"meter_value,omitempty"`
@@ -1259,8 +1261,8 @@ type StopTransaction struct {
 	// Required. When the transaction stopped.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
 	// Required. The transaction that stopped. A Charge Point that got no
-	// StartTransaction.conf, and so no transaction id, sends -1 (errata 4.0,
-	// section 3.18).
+	// StartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,
+	// item 3.18).
 	TransactionId int32 `protobuf:"varint,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	// Optional. Why the transaction stopped.
 	Reason types.Reason `protobuf:"varint,5,opt,name=reason,proto3,enum=ocppapi.ocpp16.types.v1.Reason" json:"reason,omitempty"`

@@ -124,6 +124,12 @@ func refusals() []refused {
 			`{"remoteStartId":1,` + nobody + `}`, "idToken.type",
 		},
 		{
+			"token of a type without an identifier", v16,
+			"RequestStartTransaction",
+			`{"remoteStartId":1,"idToken":{"idToken":"A",` +
+				`"type":"NoAuthorization"}}`, "idToken.type",
+		},
+		{
 			"reservation without an identifier", v16, "ReserveNow",
 			`{"id":1,"expiryDateTime":"2026-12-29T10:00:00Z",` + nobody + `}`,
 			"idToken.type",
@@ -787,6 +793,17 @@ func answers16() []answered {
 				`"status":"Accepted"`,
 		},
 		{
+			"two installed certificates", "GetInstalledCertificateIds",
+			`{"certificateType":["ManufacturerRootCertificate"]}`,
+			`{"status":"Accepted","certificateHashData":[` + hash + `,` +
+				otherHash + `]}`,
+			`"certificateHashDataChain":[{"certificateHashData":` + hash +
+				`,"certificateType":"ManufacturerRootCertificate"},` +
+				`{"certificateHashData":` + otherHash +
+				`,"certificateType":"ManufacturerRootCertificate"}],` +
+				`"status":"Accepted"`,
+		},
+		{
 			"no installed certificate", "GetInstalledCertificateIds",
 			`{"certificateType":["CSMSRootCertificate"]}`,
 			`{"status":"NotFound"}`, `"status":"NotFound"`,
@@ -929,6 +946,34 @@ func TestResponse_ocpp2x(t *testing.T) {
 		response.GetStatusInfo() == nil ||
 		response.GetExchange().GetOcppVersion() != "2.0.1" {
 		t.Errorf("got %v", response)
+	}
+}
+
+// The message library of the version took the answer, and the station did what
+// the request asked. So the caller gets the answer, also when its JSON has
+// what a request of the API cannot have.
+func TestResponse_looseJSON(t *testing.T) {
+	t.Parallel()
+
+	call, err := translate.New(
+		translate.OCPP201, request(t, "Reset", `{"type":"OnIdle"}`),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, answer := range []string{
+		`{"status":"Rejected","status":"Accepted"}`,
+		`{"status":"Accepted","customData":{"vendorId":"v","a":"\uD83D"}}`,
+	} {
+		response := new(command.ResetResponse)
+
+		err := call.Response([]byte(answer), response)
+		if err != nil || response.GetStatus() !=
+			types.ResetStatusEnumType_RESET_STATUS_ENUM_TYPE_ACCEPTED ||
+			response.GetExchange().GetResponse() != answer {
+			t.Errorf("%s: got %v, %v", answer, response, err)
+		}
 	}
 }
 

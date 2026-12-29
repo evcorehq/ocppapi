@@ -521,7 +521,8 @@ type StopTransactionRequest struct {
 	MeterStop int32 `protobuf:"varint,3,opt,name=meter_stop,json=meterStop,proto3" json:"meter_stop,omitempty"`
 	// Required. When the transaction stopped.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	// Required. The transaction id that StartTransaction.conf gave.
+	// Required. The transaction id that StartTransaction.conf gave. A Charge
+	// Point that got none sends -1 (errata v4.0, item 3.18).
 	TransactionId int32 `protobuf:"varint,5,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	// Optional. Why the transaction stopped. The spec reads a missing reason
 	// as Local.
@@ -742,7 +743,7 @@ type DataTransferResponse struct {
 	// Required. The success or failure of the data transfer.
 	Status types.DataTransferStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp16.types.v1.DataTransferStatus" json:"status,omitempty"`
 	// Optional. Data in response to the request, sent to the Charge Point
-	// untouched.
+	// untouched. It must be absent with status UnknownVendorId (section 4.3).
 	Data          *string `protobuf:"bytes,2,opt,name=data,proto3,oneof" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

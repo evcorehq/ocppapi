@@ -38,7 +38,7 @@
         },
         "stationId": {
           "type": "string",
-          "description": "Required. The station identity. It is 1 to 255 characters long and has no \"/\"."
+          "description": "Required. The station identity. It is 1 to 255 characters long, and has no \"/\" and no control character. The identity of a station of OCPP 2.0.1 or 2.1 has at most 48 characters and no \":\" (Part 4, section 3.1.1). The engine does not check that here, because it learns the version when the station connects. A station of any version with a \":\" in its identity cannot use a password, because the \":\" ends the username (security profiles 1 and 2)."
         }
       },
       "required": [
@@ -90,7 +90,7 @@
   },
   {
     "name": "SetSecurityProfile",
-    "description": "SetSecurityProfile changes the security profile of a station by hand, to any profile. The engine uses it from the next connection on. Profile 3 needs a certificate subject: call SetCertificateSubject first. A station that changes its own profile needs no call, because the engine records it: after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and 2.1 (Part 2, use case A05). The engine does not record the step down from profile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08 in 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets profile 2.",
+    "description": "SetSecurityProfile changes the security profile of a station by hand, to any profile. The engine uses it from the next connection on. Profiles 1 and 2 need a password: call SetAuthorizationKey first. Profile 3 needs a certificate subject: call SetCertificateSubject first. A station that changes its own profile needs no call, because the engine records it: after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and 2.1 (Part 2, use case A05). The engine does not record the step down from profile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08 in 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets profile 2.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -114,7 +114,7 @@
   },
   {
     "name": "SetAuthorizationKey",
-    "description": "SetAuthorizationKey changes the password that the engine accepts from a station. It does not tell the station: use it for a station whose password is set by hand. To change the password over OCPP, use the Command API: ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper, use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1 (Part 2, use case A01). When the station accepts it, the engine records the new password.",
+    "description": "SetAuthorizationKey changes the password that the engine accepts from a station. It does not tell the station: use it for a station whose password is set by hand. To change the password over OCPP, use the Command API: ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper, use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1 (Part 2, use case A01). In OCPP 2.1, SetNetworkProfile can also carry a new password, in basicAuthPassword (Datatypes, section 2.71). When the station accepts it, the engine records the new password.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -289,13 +289,13 @@
   },
   {
     "name": "SetOperatorDecider",
-    "description": "SetOperatorDecider changes the address of the Decider of an operator. The engine uses it from the next message of a station on.",
+    "description": "SetOperatorDecider changes the address of the Decider of an operator, or removes it. The engine uses it from the next message of a station on.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "deciderAddress": {
           "type": "string",
-          "description": "The address of the Decider service, as host:port. Empty: the engine gives the fallback answers of the spec."
+          "description": "Required. The address of the Decider service, as host:port. An empty text removes the Decider: the engine then gives the fallback answers of the spec. A request without this field gets INVALID_ARGUMENT."
         },
         "operatorId": {
           "type": "string",
@@ -303,7 +303,8 @@
         }
       },
       "required": [
-        "operatorId"
+        "operatorId",
+        "deciderAddress"
       ],
       "additionalProperties": false
     },
@@ -721,7 +722,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -770,7 +771,7 @@
                 "properties": {
                   "content": {
                     "type": "string",
-                    "description": "Required. (2.1) Required. Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                    "description": "Required. (2.1) Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -928,7 +929,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1051,7 +1052,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1214,7 +1215,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1265,7 +1266,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Tax percentages that were used to calculate inclTax from exclTax (for displaying/printing on invoices). At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1313,7 +1314,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Tax percentages that were used to calculate inclTax from exclTax (for displaying/printing on invoices). At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1433,7 +1434,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1596,7 +1597,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -1685,7 +1686,7 @@
   },
   {
     "name": "ClearChargingProfile",
-    "description": "ClearChargingProfile sends ClearChargingProfileRequest to the station (OCPP 2.1, Messages, section 1.11).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile (section 5.5). In OCPP 1.6, evseId is the connectorId.",
+    "description": "ClearChargingProfile sends ClearChargingProfileRequest to the station (OCPP 2.1, Messages, section 1.11).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile (section 5.5). In OCPP 1.6, evseId is the connectorId. A request without an id and without criteria clears every profile of an OCPP 1.6 station (section 5.5). OCPP 2.x does not allow it (K10.FR.02): the engine refuses it.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1844,7 +1845,7 @@
         },
         "tariffIds": {
           "type": "array",
-          "description": "Optional. List of tariff Ids to clear. When absent clears all tariffs at evseId. At most 60 characters.",
+          "description": "Optional. List of tariff Ids to clear. When absent clears all tariffs at evseId. An empty list over gRPC is the same as an absent one: it clears them all. REST and MCP refuse an empty list. At most 60 characters.",
           "items": {
             "type": "string"
           },
@@ -2255,7 +2256,7 @@
   },
   {
     "name": "GetCompositeSchedule",
-    "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station (OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule (section 5.7). In OCPP 1.6, evseId is the connectorId.",
+    "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station (OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule and the minChargingRate of its answer have no place in schedule. They are in exchange.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3286,7 +3287,7 @@
   },
   {
     "name": "RequestStartTransaction",
-    "description": "RequestStartTransaction sends RequestStartTransactionRequest to the station (OCPP 2.1, Messages, section 1.66).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of the idToken and for the id of a charging schedule: they are not sent. It has no groupIdToken.",
+    "description": "RequestStartTransaction sends RequestStartTransactionRequest to the station (OCPP 2.1, Messages, section 1.66).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of the idToken and for the id of a charging schedule: they are not sent. It has no groupIdToken. It needs an identifier, so the engine refuses an idToken of type NoAuthorization.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3328,7 +3329,7 @@
                     "properties": {
                       "additionalSelectedServices": {
                         "type": "array",
-                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 5 items.",
+                        "description": "Optional. A set of prices for optional services (e.g. valet, carwash). At most 5 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -3456,7 +3457,7 @@
                           },
                           "overstayRule": {
                             "type": "array",
-                            "description": "Required. Part of ISO 15118-20 price schedule. At most 5 items.",
+                            "description": "Required. Overstay rules that will be applied. At most 5 items.",
                             "items": {
                               "type": "object",
                               "properties": {
@@ -3523,7 +3524,7 @@
                       },
                       "priceRuleStacks": {
                         "type": "array",
-                        "description": "Required. Part of ISO 15118-20 price schedule. At most 1024 items.",
+                        "description": "Required. A set of pricing rules for parking and energy costs. At most 1024 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -3532,11 +3533,11 @@
                             },
                             "duration": {
                               "type": "integer",
-                              "description": "Required. Duration of the stack of price rules. he amount of seconds that define the duration of the given PriceRule(s)."
+                              "description": "Required. Duration of the stack of price rules. The amount of seconds that define the duration of the given PriceRule(s)."
                             },
                             "priceRule": {
                               "type": "array",
-                              "description": "Required. Part of ISO 15118-20 price schedule. At most 8 items.",
+                              "description": "Required. Contains the price rules. At most 8 items.",
                               "items": {
                                 "type": "object",
                                 "properties": {
@@ -3593,7 +3594,7 @@
                                   },
                                   "parkingFeePeriod": {
                                     "type": "integer",
-                                    "description": "Optional. The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session. ."
+                                    "description": "Optional. The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session."
                                   },
                                   "powerRangeStart": {
                                     "type": "object",
@@ -3649,7 +3650,7 @@
                       },
                       "taxRules": {
                         "type": "array",
-                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 10 items.",
+                        "description": "Optional. Describes the applicable tax rule(s) for this price schedule. At most 10 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -3840,7 +3841,7 @@
                         },
                         "v2xFreqWattCurve": {
                           "type": "array",
-                          "description": "Optional. (2.1) A point of a frequency-watt curve. At most 20 items.",
+                          "description": "Optional. (2.1) Only required when operationMode = LocalFrequency. When used it must contain at least two coordinates to specify a power-frequency table to use during this period. The table determines the value of setpoint power for a given frequency. chargingRateUnit must be W for LocalFrequency control. At most 20 items.",
                           "items": {
                             "type": "object",
                             "properties": {
@@ -3866,7 +3867,7 @@
                         },
                         "v2xSignalWattCurve": {
                           "type": "array",
-                          "description": "Optional. (2.1) A point of a signal-watt curve. At most 20 items.",
+                          "description": "Optional. (2.1) Only used, but not required, when operationMode = LocalFrequency. When used it must contain at least two coordinates to specify a signal-frequency curve to use during this period. The curve determines the value of setpoint power for a given signal. chargingRateUnit must be W for LocalFrequency control. At most 20 items.",
                           "items": {
                             "type": "object",
                             "properties": {
@@ -3956,7 +3957,7 @@
                       },
                       "priceLevelScheduleEntries": {
                         "type": "array",
-                        "description": "Required. Part of ISO 15118-20 price schedule. At most 100 items.",
+                        "description": "Required. List of entries of the schedule. At most 100 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -4027,19 +4028,19 @@
                       },
                       "salesTariffEntry": {
                         "type": "array",
-                        "description": "Required. At most 1024 items.",
+                        "description": "Required. Encapsulating element describing all relevant details for one time interval of the SalesTariff. The number of SalesTariffEntry elements is limited by the parameter maxScheduleTuples. At most 1024 items.",
                         "items": {
                           "type": "object",
                           "properties": {
                             "consumptionCost": {
                               "type": "array",
-                              "description": "Optional. At most 3 items.",
+                              "description": "Optional. Defines additional means for further relative price information and/or alternative costs. At most 3 items.",
                               "items": {
                                 "type": "object",
                                 "properties": {
                                   "cost": {
                                     "type": "array",
-                                    "description": "Required. At most 3 items.",
+                                    "description": "Required. This field contains the cost details. At most 3 items.",
                                     "items": {
                                       "type": "object",
                                       "properties": {
@@ -4369,7 +4370,7 @@
   },
   {
     "name": "ReserveNow",
-    "description": "ReserveNow sends ReserveNowRequest to the station (OCPP 2.1, Messages, section 1.69).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is connectorId 0. It has no connectorType.",
+    "description": "ReserveNow sends ReserveNowRequest to the station (OCPP 2.1, Messages, section 1.69).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is connectorId 0. It has no connectorType. It needs an identifier, so the engine refuses an idToken of type NoAuthorization.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4695,7 +4696,7 @@
                     "properties": {
                       "content": {
                         "type": "string",
-                        "description": "Required. (2.1) Required. Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                        "description": "Required. (2.1) Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
                       },
                       "customData": {
                         "description": "Optional. A CustomDataType."
@@ -4823,7 +4824,7 @@
                     "properties": {
                       "additionalSelectedServices": {
                         "type": "array",
-                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 5 items.",
+                        "description": "Optional. A set of prices for optional services (e.g. valet, carwash). At most 5 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -4951,7 +4952,7 @@
                           },
                           "overstayRule": {
                             "type": "array",
-                            "description": "Required. Part of ISO 15118-20 price schedule. At most 5 items.",
+                            "description": "Required. Overstay rules that will be applied. At most 5 items.",
                             "items": {
                               "type": "object",
                               "properties": {
@@ -5018,7 +5019,7 @@
                       },
                       "priceRuleStacks": {
                         "type": "array",
-                        "description": "Required. Part of ISO 15118-20 price schedule. At most 1024 items.",
+                        "description": "Required. A set of pricing rules for parking and energy costs. At most 1024 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -5027,11 +5028,11 @@
                             },
                             "duration": {
                               "type": "integer",
-                              "description": "Required. Duration of the stack of price rules. he amount of seconds that define the duration of the given PriceRule(s)."
+                              "description": "Required. Duration of the stack of price rules. The amount of seconds that define the duration of the given PriceRule(s)."
                             },
                             "priceRule": {
                               "type": "array",
-                              "description": "Required. Part of ISO 15118-20 price schedule. At most 8 items.",
+                              "description": "Required. Contains the price rules. At most 8 items.",
                               "items": {
                                 "type": "object",
                                 "properties": {
@@ -5088,7 +5089,7 @@
                                   },
                                   "parkingFeePeriod": {
                                     "type": "integer",
-                                    "description": "Optional. The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session. ."
+                                    "description": "Optional. The duration of the parking fee period (in seconds). When the time enters into a ParkingFeePeriod, the ParkingFee will apply to the session."
                                   },
                                   "powerRangeStart": {
                                     "type": "object",
@@ -5144,7 +5145,7 @@
                       },
                       "taxRules": {
                         "type": "array",
-                        "description": "Optional. Part of ISO 15118-20 price schedule. At most 10 items.",
+                        "description": "Optional. Describes the applicable tax rule(s) for this price schedule. At most 10 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -5335,7 +5336,7 @@
                         },
                         "v2xFreqWattCurve": {
                           "type": "array",
-                          "description": "Optional. (2.1) A point of a frequency-watt curve. At most 20 items.",
+                          "description": "Optional. (2.1) Only required when operationMode = LocalFrequency. When used it must contain at least two coordinates to specify a power-frequency table to use during this period. The table determines the value of setpoint power for a given frequency. chargingRateUnit must be W for LocalFrequency control. At most 20 items.",
                           "items": {
                             "type": "object",
                             "properties": {
@@ -5361,7 +5362,7 @@
                         },
                         "v2xSignalWattCurve": {
                           "type": "array",
-                          "description": "Optional. (2.1) A point of a signal-watt curve. At most 20 items.",
+                          "description": "Optional. (2.1) Only used, but not required, when operationMode = LocalFrequency. When used it must contain at least two coordinates to specify a signal-frequency curve to use during this period. The curve determines the value of setpoint power for a given signal. chargingRateUnit must be W for LocalFrequency control. At most 20 items.",
                           "items": {
                             "type": "object",
                             "properties": {
@@ -5451,7 +5452,7 @@
                       },
                       "priceLevelScheduleEntries": {
                         "type": "array",
-                        "description": "Required. Part of ISO 15118-20 price schedule. At most 100 items.",
+                        "description": "Required. List of entries of the schedule. At most 100 items.",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -5522,19 +5523,19 @@
                       },
                       "salesTariffEntry": {
                         "type": "array",
-                        "description": "Required. At most 1024 items.",
+                        "description": "Required. Encapsulating element describing all relevant details for one time interval of the SalesTariff. The number of SalesTariffEntry elements is limited by the parameter maxScheduleTuples. At most 1024 items.",
                         "items": {
                           "type": "object",
                           "properties": {
                             "consumptionCost": {
                               "type": "array",
-                              "description": "Optional. At most 3 items.",
+                              "description": "Optional. Defines additional means for further relative price information and/or alternative costs. At most 3 items.",
                               "items": {
                                 "type": "object",
                                 "properties": {
                                   "cost": {
                                     "type": "array",
-                                    "description": "Required. At most 3 items.",
+                                    "description": "Required. This field contains the cost details. At most 3 items.",
                                     "items": {
                                       "type": "object",
                                       "properties": {
@@ -5718,7 +5719,7 @@
         },
         "evseId": {
           "type": "integer",
-          "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each individual evse. For ChargingStationMaxProfile and ChargingStationExternalConstraints an evseId=0 contains an overall limit for the whole Charging Station."
+          "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each individual evse. For ChargingStationMaxProfile and ChargingStationExternalConstraints an evseId=0 contains an overal limit for the whole Charging Station."
         },
         "stationId": {
           "type": "string",
@@ -5779,7 +5780,7 @@
           "properties": {
             "curveData": {
               "type": "array",
-              "description": "Required. At most 10 items.",
+              "description": "Required. Coordinates of the DER curve. X-axis is determined by curveType. Y-axis is determined by yUnit. At most 10 items.",
               "items": {
                 "type": "object",
                 "properties": {
@@ -6180,7 +6181,7 @@
             },
             "pctMaxDischargePower": {
               "type": "number",
-              "description": "Optional. Only for PowerMonitoring. The value specifies a percentage (0 to 100) of the rated maximum discharge power of EV. The PowerMonitoring curve becomes active when power exceeds this percentage."
+              "description": "Optional. Should be treated as required (errata 2026-09, item 2.28). The value specifies a percentage (0 to 100) of the rated maximum discharge power of EV. If present, the PowerMonitoring MonitoringMustTrip curve becomes active when power exceeds this percentage."
             },
             "powerMonitoringMustTrip": {
               "type": "object",
@@ -6188,7 +6189,7 @@
               "properties": {
                 "curveData": {
                   "type": "array",
-                  "description": "Required. At most 10 items.",
+                  "description": "Required. Coordinates of the DER curve. X-axis is determined by curveType. Y-axis is determined by yUnit. At most 10 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -6368,7 +6369,7 @@
         },
         "evseId": {
           "type": "integer",
-          "description": "Required. EVSE that tariff applies to. When evseId = 0, then the tariff applies to all EVSEs."
+          "description": "Required. EVSE that tariff applies to. When evseId = 0, then tarriff applies to all EVSEs."
         },
         "stationId": {
           "type": "string",
@@ -6507,7 +6508,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -6556,7 +6557,7 @@
                 "properties": {
                   "content": {
                     "type": "string",
-                    "description": "Required. (2.1) Required. Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                    "description": "Required. (2.1) Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -6714,7 +6715,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -6837,7 +6838,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7000,7 +7001,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7051,7 +7052,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Tax percentages that were used to calculate inclTax from exclTax (for displaying/printing on invoices). At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7099,7 +7100,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Tax percentages that were used to calculate inclTax from exclTax (for displaying/printing on invoices). At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7219,7 +7220,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7382,7 +7383,7 @@
                 },
                 "taxRates": {
                   "type": "array",
-                  "description": "Optional. Tax percentage. At most 5 items.",
+                  "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted, no tax is applicable. Not providing a tax is different from 0% tax, which would be a value of 0.0 here. At most 5 items.",
                   "items": {
                     "type": "object",
                     "properties": {
@@ -7516,7 +7517,7 @@
               "properties": {
                 "content": {
                   "type": "string",
-                  "description": "Required. (2.1) Required. Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                  "description": "Required. (2.1) Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
                 },
                 "customData": {
                   "description": "Optional. A CustomDataType."
@@ -7551,7 +7552,7 @@
                 "properties": {
                   "content": {
                     "type": "string",
-                    "description": "Required. (2.1) Required. Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
+                    "description": "Required. (2.1) Message contents. Maximum length supported by Charging Station is given in OCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length defaults to 1024. At most 1024 characters."
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -8161,7 +8162,7 @@
   },
   {
     "name": "TriggerMessage",
-    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries LogStatusNotification, SignChargingStationCertificate and SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and TriggerMessage carries BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification. The engine refuses any other trigger. SignedFirmwareStatusNotification has the name FirmwareStatusNotification in the Security Whitepaper.",
+    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper, section 5.5) carries LogStatusNotification, SignChargingStationCertificate and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification. The engine refuses any other trigger. SignedFirmwareStatusNotification has the name FirmwareStatusNotification in the Security Whitepaper.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8375,7 +8376,7 @@
   },
   {
     "name": "UpdateFirmware",
-    "description": "UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1, Messages, section 1.89).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or SignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets SignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has no status, and which has no place for requestId: it is not sent.",
+    "description": "UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1, Messages, section 1.89).\n\nOCPP 1.6, 2.0.1 and 2.1. With a signature, an OCPP 1.6 station gets SignedUpdateFirmware (Security Whitepaper, section 5.21). Without one it gets UpdateFirmware (section 5.19), whose answer has no status, and which has no place for requestId: it is not sent.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8498,7 +8499,7 @@
   },
   {
     "name": "GetTransaction",
-    "description": "GetTransaction returns one transaction, with all that the station reported about it.",
+    "description": "GetTransaction returns one transaction, with all that the station reported about it. A station that changed its version can have two transactions with the same id: GetTransaction returns the one of the newest version.",
     "inputSchema": {
       "type": "object",
       "properties": {

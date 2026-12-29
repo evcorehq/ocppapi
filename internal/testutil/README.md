@@ -22,6 +22,7 @@ messages, for the contract tests of the API packages.
 | [`JSONType`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#JSONType) | JSONType returns the type in JSON Schema of one value of the field, in the JSON that package specjson writes. |
 | [`MethodNames`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#MethodNames) | MethodNames returns the names of the RPCs of the only service of a proto file. |
 | [`Methods`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#Methods) | Methods returns the RPCs of the only service of a proto file. |
+| [`MinItems`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#MinItems) | MinItems returns the least length of a list field: 1, as in every list of the spec, or 0 for a list that may be empty. |
 
 The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil).
 This package is part of [`ocppapi`](../../README.md).

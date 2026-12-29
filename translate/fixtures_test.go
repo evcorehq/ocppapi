@@ -79,6 +79,8 @@ const (
 		`"validTo":"2026-12-30T00:00:00Z"}`
 	hash = `{"hashAlgorithm":"SHA256","issuerKeyHash":"b",` +
 		`"issuerNameHash":"a","serialNumber":"c"}`
+	otherHash = `{"hashAlgorithm":"SHA512","issuerKeyHash":"e",` +
+		`"issuerNameHash":"d","serialNumber":"f"}`
 	diagnostics = `{"location":"ftp://x","retries":1,"retryInterval":5,` +
 		`"startTime":"2026-12-29T00:00:00Z","stopTime":"2026-12-30T00:00:00Z"}`
 	diagnosticsLog = `{"log":{"latestTimestamp":"2026-12-30T00:00:00Z",` +
@@ -161,6 +163,11 @@ func calls16() []sent {
 			`{"evseId":0,"duration":600,"chargingRateUnit":"W"}`,
 			"GetCompositeSchedule",
 			`{"chargingRateUnit":"W","connectorId":0,"duration":600}`, nil,
+		},
+		{
+			"composite schedule of an EVSE", "GetCompositeSchedule",
+			`{"evseId":2,"duration":600}`,
+			"GetCompositeSchedule", `{"connectorId":2,"duration":600}`, nil,
 		},
 		{
 			"values of keys", "GetConfiguration", `{"key":["A"]}`,
@@ -249,6 +256,15 @@ func calls16() []sent {
 			`{"connectorId":0,"expiryDate":"2026-12-29T10:00:00Z",` +
 				`"idTag":"A","parentIdTag":"G","reservationId":5}`,
 			[]string{"idToken.type", "groupIdToken.type"},
+		},
+		{
+			"reservation of an EVSE", "ReserveNow",
+			`{"id":5,"expiryDateTime":"2026-12-29T10:00:00Z","evseId":2,` +
+				`"idToken":{"idToken":"A","type":"Central"}}`,
+			"ReserveNow",
+			`{"connectorId":2,"expiryDate":"2026-12-29T10:00:00Z",` +
+				`"idTag":"A","reservationId":5}`,
+			[]string{"idToken.type"},
 		},
 		{
 			"Immediate",

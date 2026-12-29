@@ -718,7 +718,7 @@ type AFRRSignalResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Accepted or rejected the request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional information on status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -865,7 +865,7 @@ type AdjustPeriodicEventStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Status of operation.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1004,7 +1004,7 @@ type CancelReservationResponse struct {
 	// Required. This indicates the success or failure of the canceling of a
 	// reservation by CSMS.
 	Status types.CancelReservationStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.CancelReservationStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1172,7 +1172,7 @@ type CertificateSignedResponse struct {
 	// Required. Returns whether certificate signing has been accepted, otherwise
 	// rejected.
 	Status types.CertificateSignedStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.CertificateSignedStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1323,7 +1323,7 @@ type ChangeAvailabilityResponse struct {
 	// Required. This indicates whether the Charging Station is able to perform
 	// the availability change.
 	Status types.ChangeAvailabilityStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ChangeAvailabilityStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1592,7 +1592,7 @@ type ChangeTransactionTariffResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Status of the operation.
 	Status types.TariffChangeStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffChangeStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1722,7 +1722,7 @@ type ClearCacheResponse struct {
 	// Required. Accepted if the Charging Station has executed the request,
 	// otherwise rejected.
 	Status types.ClearCacheStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ClearCacheStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1870,7 +1870,7 @@ type ClearChargingProfileResponse struct {
 	// Required. Indicates if the Charging Station was able to execute the
 	// request.
 	Status types.ClearChargingProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ClearChargingProfileStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2029,7 +2029,7 @@ type ClearDERControlResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Result of operation.
 	Status types.DERControlStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DERControlStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2169,7 +2169,7 @@ type ClearDisplayMessageResponse struct {
 	// Required. Returns whether the Charging Station has been able to remove the
 	// message.
 	Status types.ClearMessageStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2244,7 +2244,8 @@ type ClearTariffsRequest struct {
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. List of tariff Ids to clear. When absent clears all tariffs at
-	// evseId. At most 60 characters.
+	// evseId. An empty list over gRPC is the same as an absent one: it clears
+	// them all. REST and MCP refuse an empty list. At most 60 characters.
 	TariffIds []string `protobuf:"bytes,2,rep,name=tariff_ids,json=tariffIds,proto3" json:"tariff_ids,omitempty"`
 	// Optional. When present only clear tariffs matching tariffIds at EVSE
 	// evseId.
@@ -2764,7 +2765,7 @@ type CustomerInformationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Indicates whether the request was accepted.
 	Status types.CustomerInformationStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.CustomerInformationStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2925,7 +2926,7 @@ type DataTransferResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This indicates the success or failure of the data transfer.
 	Status types.DataTransferStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DataTransferStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Data without specified length or format, in response to request.
 	// Any JSON value, as JSON text. A station of OCPP 1.6 sends only text, so
@@ -3074,7 +3075,7 @@ type DeleteCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Charging Station indicates if it can process the request.
 	Status types.DeleteCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DeleteCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3222,7 +3223,7 @@ type GetBaseReportResponse struct {
 	// Required. This indicates whether the Charging Station is able to accept
 	// this request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3384,7 +3385,7 @@ type GetChargingProfilesResponse struct {
 	// Required. This indicates whether the Charging Station is able to process
 	// this request and will send ReportChargingProfilesRequest messages.
 	Status types.GetChargingProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3543,7 +3544,7 @@ type GetCompositeScheduleResponse struct {
 	// Required. The Charging Station will indicate if it was able to process the
 	// request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. This field contains the calculated composite schedule. It may
 	// only be omitted when this message contains status Rejected.
@@ -3841,7 +3842,7 @@ type GetDERControlResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Result of operation.
 	Status types.DERControlStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DERControlStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4162,7 +4163,7 @@ type GetDisplayMessagesResponse struct {
 	// Required. Indicates if the Charging Station has Display Messages that
 	// match the request criteria in the GetDisplayMessagesRequest.
 	Status types.GetDisplayMessagesStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetDisplayMessagesStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4301,7 +4302,7 @@ type GetInstalledCertificateIdsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Charging Station indicates if it can process the request.
 	Status types.GetInstalledCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. The Charging Station includes the Certificate information for
 	// each available certificate.
@@ -4614,7 +4615,7 @@ type GetLogResponse struct {
 	// Required. This field indicates whether the Charging Station was able to
 	// accept the request.
 	Status types.LogStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.LogStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. This contains the name of the log file that will be uploaded.
 	// This field is not present when no logging information is available. At
@@ -4784,7 +4785,7 @@ type GetMonitoringReportResponse struct {
 	// Required. This field indicates whether the Charging Station was able to
 	// accept the request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5063,7 +5064,7 @@ type GetReportResponse struct {
 	// Required. This field indicates whether the Charging Station was able to
 	// accept the request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5202,7 +5203,7 @@ type GetTariffsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Status of operation.
 	Status types.TariffGetStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffGetStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Installed default and user-specific tariffs per EVSE.
 	TariffAssignments []*types.TariffAssignmentType `protobuf:"bytes,3,rep,name=tariff_assignments,json=tariffAssignments,proto3" json:"tariff_assignments,omitempty"`
@@ -5626,7 +5627,7 @@ type InstallCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Charging Station indicates if installation was successful.
 	Status types.InstallCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.InstallCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6232,7 +6233,7 @@ type RequestBatterySwapResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Accepted or rejected the request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional info on status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6416,7 +6417,7 @@ type RequestStartTransactionResponse struct {
 	// Required. Status indicating whether the Charging Station accepts the
 	// request to start a transaction.
 	Status types.RequestStartStopStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. When the transaction was already started by the Charging
 	// Station before the RequestStartTransactionRequest was received, for
@@ -6568,7 +6569,7 @@ type RequestStopTransactionResponse struct {
 	// Required. Status indicating whether Charging Station accepts the request
 	// to stop a transaction.
 	Status types.RequestStartStopStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6752,7 +6753,7 @@ type ReserveNowResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This indicates the success or failure of the reservation.
 	Status types.ReserveNowStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ReserveNowStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6902,7 +6903,7 @@ type ResetResponse struct {
 	// Required. This indicates whether the Charging Station is able to perform
 	// the reset.
 	Status types.ResetStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ResetStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7062,7 +7063,7 @@ type SendLocalListResponse struct {
 	// Required. This indicates whether the Charging Station has successfully
 	// received and applied the update of the Local Authorization List.
 	Status SendLocalListStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.command.v1.SendLocalListStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7138,8 +7139,8 @@ type SetChargingProfileRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. For TxDefaultProfile an evseId=0 applies the profile to each
 	// individual evse. For ChargingStationMaxProfile and
-	// ChargingStationExternalConstraints an evseId=0 contains an overall limit
-	// for the whole Charging Station.
+	// ChargingStationExternalConstraints an evseId=0 contains an overal limit for
+	// the whole Charging Station.
 	EvseId int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
 	// Required. The charging profile to be set at the Charging Station.
 	ChargingProfile *types.ChargingProfileType `protobuf:"bytes,3,opt,name=charging_profile,json=chargingProfile,proto3" json:"charging_profile,omitempty"`
@@ -7443,7 +7444,7 @@ type SetDERControlResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Result of operation.
 	Status types.DERControlStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DERControlStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional details on status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. List of controlIds that are superseded as a result of setting
 	// this control. At most 24 items. At most 36 characters.
@@ -7527,7 +7528,7 @@ type SetDefaultTariffRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. EVSE that tariff applies to. When evseId = 0, then the tariff
+	// Required. EVSE that tariff applies to. When evseId = 0, then tarriff
 	// applies to all EVSEs.
 	EvseId int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
 	// Required. Tariff structure.
@@ -7601,7 +7602,7 @@ type SetDefaultTariffResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Whether the Charging Station accepts the tariff.
 	Status types.TariffSetStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffSetStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed info on status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7741,7 +7742,7 @@ type SetDisplayMessageResponse struct {
 	// Required. This indicates whether the Charging Station is able to display
 	// the message.
 	Status types.DisplayMessageStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DisplayMessageStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7880,7 +7881,7 @@ type SetMonitoringBaseResponse struct {
 	// Required. Indicates whether the Charging Station was able to accept the
 	// request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8036,7 +8037,7 @@ type SetMonitoringLevelResponse struct {
 	// Required. Indicates whether the Charging Station was able to accept the
 	// request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8183,7 +8184,7 @@ type SetNetworkProfileResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Result of operation.
 	Status types.SetNetworkProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.SetNetworkProfileStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8601,7 +8602,7 @@ type TriggerMessageResponse struct {
 	// Required. Indicates whether the Charging Station will send the requested
 	// notification or not.
 	Status types.TriggerMessageStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8751,7 +8752,7 @@ type UnlockConnectorResponse struct {
 	// Required. This indicates whether the Charging Station has unlocked the
 	// connector.
 	Status UnlockStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.command.v1.UnlockStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9029,7 +9030,7 @@ type UpdateDynamicScheduleResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Returns whether message was processed successfully.
 	Status ChargingProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.command.v1.ChargingProfileStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9201,7 +9202,7 @@ type UpdateFirmwareResponse struct {
 	// was able to accept the request. Not set when an OCPP 1.6 station got an
 	// UpdateFirmware, whose answer has no fields (section 6.56).
 	Status types.UpdateFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

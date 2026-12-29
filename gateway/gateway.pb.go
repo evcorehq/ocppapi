@@ -800,11 +800,12 @@ type Frame struct {
 	// the time it takes the frame from the queue. So a frame that waited in
 	// the queue while the core was away keeps its real time.
 	// The gateway always sets it. When it is unset, the core falls back to the
-	// time it takes the frame and logs the gap.
+	// time it takes the frame.
 	ReceivedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=received_at,json=receivedAt,proto3" json:"received_at,omitempty"`
 	// The number of the frame on its connection. The first one is 1, and each
-	// next one is 1 higher. The core drops a Frame that it has already applied.
-	// It names the Frame in FrameHandled.
+	// next one is 1 higher. It names the Frame in FrameHandled. The core finds a
+	// Frame that it has already applied by the message id in its data, not by
+	// this number.
 	Number        uint64 `protobuf:"varint,3,opt,name=number,proto3" json:"number,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

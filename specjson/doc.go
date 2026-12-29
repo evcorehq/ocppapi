@@ -14,8 +14,9 @@
 //
 // [Unmarshal] is strict. It refuses a field and a value that the message does
 // not have, and a request without a number, a text or a boolean that the spec
-// requires. It refuses an empty list, a name that is twice in one object, and
-// half of a surrogate pair. The error names the field.
+// requires. It refuses an empty list, a name that is twice in one object, two
+// fields where the message can hold only one of them, and half of a surrogate
+// pair. The error names the field.
 //
 // The messages of the Administration API are not of the spec. They keep the
 // JSON of Protocol Buffers, as package protojson writes it.

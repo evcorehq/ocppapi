@@ -13,6 +13,8 @@
 //   - One request is one message to the station.
 //   - A field or a value that the version of the station cannot express is
 //     refused, and the error names it. The station gets nothing.
+//   - The engine checks the lengths of the version of the station. The comments
+//     give those of OCPP 2.1.
 //   - The response holds only what the station said.
 //   - [Exchange], in every response, shows the CALL and the CALLRESULT as they
 //     went over the wire, and the required fields that the version has no
@@ -26,10 +28,13 @@
 // The code of the gRPC status tells what happened:
 //
 //	INVALID_ARGUMENT      a field or a value breaks the spec of the version
-//	FAILED_PRECONDITION   the version does not have the message, or the CSMS
-//	                      has not accepted the station yet
-//	UNAVAILABLE           the station is not connected
-//	DEADLINE_EXCEEDED     the station sent no answer in time
+//	FAILED_PRECONDITION   the version does not have the message, or the
+//	                      registration status of the station (Pending or
+//	                      Rejected) does not allow it
+//	UNAVAILABLE           the station is not connected, or its connection
+//	                      closed before the message went out
+//	DEADLINE_EXCEEDED     the message went out, and the station sent no answer
+//	                      in time or its connection closed
 //	ABORTED               the station answered with a CALLERROR; the status
 //	                      carries a [CallError]
 //	INTERNAL              the answer of the station breaks the spec, or the

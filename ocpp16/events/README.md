@@ -32,8 +32,8 @@ LogStatusNotification              use case N01
 SignedFirmwareStatusNotification   use case L01
 ```
 
-When the engine refuses a CALL, no event above tells of it. This one does, with
-the Payload as the Charge Point sent it:
+One more event tells of a CALL that broke a rule of the spec, or whose Action
+the engine does not handle, with the Payload as the Charge Point sent it:
 
 ```text
 CallRefused   the engine answered with a CALLERROR

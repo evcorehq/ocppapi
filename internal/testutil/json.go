@@ -5,6 +5,21 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
+// MinItems returns the least length of a list field: 1, as in every list of the
+// spec, or 0 for a list that may be empty.
+func MinItems(field protoreflect.FieldDescriptor) int {
+	const (
+		oneItem = 1
+		noItem  = 0
+	)
+
+	if specoption.MayBeEmpty(field) {
+		return noItem
+	}
+
+	return oneItem
+}
+
 // JSONType returns the type in JSON Schema of one value of the field, in the
 // JSON that package specjson writes. It is empty for a field that takes any
 // JSON value.

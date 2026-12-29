@@ -153,7 +153,7 @@ const (
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED AuthorizationStatusEnumType = 2
 	// Identifier is already involved in another transaction and multiple
 	// transactions are not allowed. (Only relevant for the response to a
-	// transactionEventRequest(eventType=Started).).
+	// transactionEventRequest(eventType=Started).)
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX AuthorizationStatusEnumType = 3
 	// Identifier has expired. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED AuthorizationStatusEnumType = 4
@@ -3533,9 +3533,9 @@ type ChargingProfileType struct {
 	// purpose TxProfile in the context of an ISO 15118 charging session. At most
 	// 3 items.
 	ChargingSchedule []*ChargingScheduleType `protobuf:"bytes,8,rep,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
-	// Optional. SHALL only be included if ChargingProfilePurpose is set to
-	// TxProfile. The transactionId is used to match the profile to a specific
-	// transaction. At most 36 characters.
+	// Optional. SHALL only be included when ChargingProfilePurpose is set to
+	// TxProfile in a SetChargingProfileRequest. The transactionId is used to
+	// match the profile to a specific transaction. At most 36 characters.
 	TransactionId *string `protobuf:"bytes,9,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,10,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3656,9 +3656,9 @@ type ChargingSchedulePeriodType struct {
 	// Accepts at most one digit fraction (e.g. 8.1). The decimal text, for
 	// example "16.5".
 	Limit string `protobuf:"bytes,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	// Optional. The number of phases that can be used for charging. If a number
-	// of phases is needed, numberPhases=3 will be assumed unless another number
-	// is given.
+	// Optional. The number of phases that can be used for charging. For a DC EVSE
+	// this field should be omitted. For an AC EVSE a default value of
+	// numberPhases = 3 will be assumed if the field is absent.
 	NumberPhases *int32 `protobuf:"varint,3,opt,name=number_phases,json=numberPhases,proto3,oneof" json:"number_phases,omitempty"`
 	// Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable
 	// of switching the phase connected to the EV, i.e.
@@ -3745,8 +3745,7 @@ type ChargingScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Identifies the ChargingSchedule.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Optional. Starting point of an absolute schedule. If absent the schedule
-	// will be relative to start of charging.
+	// Optional. Starting point of an absolute or recurring schedule.
 	StartSchedule *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=start_schedule,json=startSchedule,proto3" json:"start_schedule,omitempty"`
 	// Optional. Duration of the charging schedule in seconds. If the duration
 	// is left empty, the last period will continue indefinitely or until end of
@@ -4041,7 +4040,7 @@ type ConsumptionCostType struct {
 	// of this consumption block. The block interval extends to the start of the
 	// next interval. The decimal text, for example "16.5".
 	StartValue string `protobuf:"bytes,1,opt,name=start_value,json=startValue,proto3" json:"start_value,omitempty"`
-	// Required. At most 3 items.
+	// Required. This field contains the cost details. At most 3 items.
 	Cost []*CostType `protobuf:"bytes,2,rep,name=cost,proto3" json:"cost,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4837,9 +4836,8 @@ type MessageInfoType struct {
 	// Optional. When a Charging Station has multiple Displays, this field can be
 	// used to define to which Display this message belongs.
 	Display *ComponentType `protobuf:"bytes,1,opt,name=display,proto3" json:"display,omitempty"`
-	// Required. Master resource identifier, unique within an exchange context.
-	// It is defined within the OCPP context as a positive Integer value
-	// (greater or equal to zero).
+	// Required. Unique id within an exchange context. It is defined within the
+	// OCPP context as a positive Integer value (greater or equal to zero).
 	Id int32 `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
 	// Required. With what priority should this message be shown.
 	Priority MessagePriorityEnumType `protobuf:"varint,3,opt,name=priority,proto3,enum=ocppapi.ocpp201.types.v1.MessagePriorityEnumType" json:"priority,omitempty"`
@@ -5173,12 +5171,17 @@ type OCSPRequestDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Used algorithms for the hashes provided.
 	HashAlgorithm HashAlgorithmEnumType `protobuf:"varint,1,opt,name=hash_algorithm,json=hashAlgorithm,proto3,enum=ocppapi.ocpp201.types.v1.HashAlgorithmEnumType" json:"hash_algorithm,omitempty"`
-	// Required. Hashed value of the Issuer DN (Distinguished Name). At most 128
-	// characters.
+	// Required. The hash of the issuer's distinguished name (DN), that must be
+	// calculated over the DER encoding of the issuer's name field in the
+	// certificate being checked. At most 128 characters.
 	IssuerNameHash string `protobuf:"bytes,2,opt,name=issuer_name_hash,json=issuerNameHash,proto3" json:"issuer_name_hash,omitempty"`
-	// Required. Hashed value of the issuers public key. At most 128 characters.
+	// Required. The hash of the DER encoded public key: the value (excluding tag
+	// and length) of the subject public key field in the issuer's certificate. At
+	// most 128 characters.
 	IssuerKeyHash string `protobuf:"bytes,3,opt,name=issuer_key_hash,json=issuerKeyHash,proto3" json:"issuer_key_hash,omitempty"`
-	// Required. The serial number of the certificate. At most 40 characters.
+	// Required. The string representation of the hexadecimal value of the serial
+	// number without the prefix "0x" and without leading zeroes. At most 40
+	// characters.
 	SerialNumber string `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
 	// Required. This contains the responder URL (Case insensitive). At most 512
 	// characters.
@@ -5422,7 +5425,8 @@ type SalesTariffEntryType struct {
 	// TariffEntry. Large values for the EPriceLevel represent a more expensive
 	// TariffEntry.
 	EPriceLevel *int32 `protobuf:"varint,2,opt,name=e_price_level,json=ePriceLevel,proto3,oneof" json:"e_price_level,omitempty"`
-	// Optional. At most 3 items.
+	// Optional. Defines additional means for further relative price information
+	// and/or alternative costs. At most 3 items.
 	ConsumptionCost []*ConsumptionCostType `protobuf:"bytes,3,rep,name=consumption_cost,json=consumptionCost,proto3" json:"consumption_cost,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5502,7 +5506,9 @@ type SalesTariffType struct {
 	// Optional. Defines the overall number of distinct price levels used across
 	// all provided SalesTariff elements.
 	NumEPriceLevels *int32 `protobuf:"varint,3,opt,name=num_e_price_levels,json=numEPriceLevels,proto3,oneof" json:"num_e_price_levels,omitempty"`
-	// Required. At most 1024 items.
+	// Required. Encapsulating element describing all relevant details for one
+	// time interval of the SalesTariff. The number of SalesTariffEntry elements
+	// is limited by the parameter maxScheduleTuples. At most 1024 items.
 	SalesTariffEntry []*SalesTariffEntryType `protobuf:"bytes,4,rep,name=sales_tariff_entry,json=salesTariffEntry,proto3" json:"sales_tariff_entry,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6139,16 +6145,17 @@ type VariableCharacteristicsType struct {
 	// field defines the maximum length of the (CSV) string. The decimal text,
 	// for example "16.5".
 	MaxLimit *string `protobuf:"bytes,4,opt,name=max_limit,json=maxLimit,proto3,oneof" json:"max_limit,omitempty"`
-	// Optional. Allowed values when variable is Option/Member/SequenceList.
-	// OptionList: The (Actual) Variable value must be a single value from the
-	// reported (CSV) enumeration list. MemberList: The (Actual) Variable value
-	// may be an (unordered) (sub-)set of the reported (CSV) valid values list.
-	// SequenceList: The (Actual) Variable value may be an ordered (priority,
-	// etc) (sub-)set of the reported (CSV) valid values. This is a comma
-	// separated list. The Configuration Variable ConfigurationValueSize can be
-	// used to limit SetVariableData.attributeValue and
-	// VariableCharacteristics.valueList. The max size of these values will
-	// always remain equal. At most 1000 characters.
+	// Optional. Mandatory when dataType = OptionList, MemberList or SequenceList.
+	// valuesList specifies the allowed values for the type. OptionList: The
+	// (Actual) Variable value must be a single value from the reported (CSV)
+	// enumeration list. MemberList: The (Actual) Variable value may be an
+	// (unordered) (sub-)set of the reported (CSV) valid values list.
+	// SequenceList: The (Actual) Variable value may be an ordered (priority, etc)
+	// (sub-)set of the reported (CSV) valid values. This is a comma separated
+	// list. The Configuration Variable ConfigurationValueSize can be used to
+	// limit SetVariableData.attributeValue and VariableCharacteristics.valueList.
+	// The max size of these values will always remain equal. At most 1000
+	// characters.
 	ValuesList *string `protobuf:"bytes,5,opt,name=values_list,json=valuesList,proto3,oneof" json:"values_list,omitempty"`
 	// Required. Flag indicating if this variable supports monitoring.
 	SupportsMonitoring bool `protobuf:"varint,6,opt,name=supports_monitoring,json=supportsMonitoring,proto3" json:"supports_monitoring,omitempty"`

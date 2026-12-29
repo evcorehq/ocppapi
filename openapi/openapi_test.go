@@ -4,6 +4,7 @@ package openapi_test
 
 import (
 	"encoding/json"
+	"errors"
 	"maps"
 	"reflect"
 	"slices"
@@ -13,6 +14,9 @@ import (
 	"github.com/evcorehq/ocppapi/command"
 	"github.com/evcorehq/ocppapi/mcp"
 	"github.com/evcorehq/ocppapi/openapi"
+	"github.com/evcorehq/ocppapi/translate"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
 // The HTTP methods in the document.
@@ -33,8 +37,9 @@ type document struct {
 
 // operation is the part of an operation that the tests read.
 type operation struct {
-	ID   string   `json:"operationId"`
-	Tags []string `json:"tags"`
+	ID          string   `json:"operationId"`
+	Description string   `json:"description"`
+	Tags        []string `json:"tags"`
 }
 
 // read returns the OpenAPI document.
@@ -76,6 +81,7 @@ func TestDocument_stations(t *testing.T) {
 		"/v1/stations/{stationId}":                   {del, get},
 		"/v1/stations/{stationId}/security-profile":  {put},
 		"/v1/stations/{stationId}/authorization-key": {post},
+		station + "/certificate-subject":             {put},
 		"/v1/operators":                              {get, post},
 		"/v1/operators/{operatorId}":                 {del, get},
 		"/v1/operators/{operatorId}/name":            {put},
@@ -123,6 +129,61 @@ func TestDocument_commands(t *testing.T) {
 
 	if !slices.Equal(got, want) {
 		t.Errorf("operations = %v, want %v", got, want)
+	}
+}
+
+// versionsOf returns the first words of the text of a command: the versions
+// that have its message.
+func versionsOf(request proto.Message) string {
+	var versions []string
+
+	for _, version := range []translate.Version{
+		translate.OCPP16, translate.OCPP201, translate.OCPP21,
+	} {
+		_, err := translate.New(version, request)
+		if !errors.Is(err, translate.ErrAction) {
+			versions = append(versions, string(version))
+		}
+	}
+
+	switch strings.Join(versions, " ") {
+	case "1.6":
+		return "OCPP 1.6 only."
+	case "2.0.1 2.1":
+		return "OCPP 2.0.1 and 2.1."
+	case "2.1":
+		return "OCPP 2.1 only."
+	default:
+		return "OCPP 1.6, 2.0.1 and 2.1."
+	}
+}
+
+// The text of a command names the versions that have its message.
+func TestDocument_versions(t *testing.T) {
+	t.Parallel()
+
+	texts := map[string]string{}
+	for _, operation := range operations(t) {
+		texts[operation.ID] = operation.Description
+	}
+
+	methods := command.File_ocppapi_command_v1_command_proto.
+		Services().ByName("CommandService").Methods()
+	for index := range methods.Len() {
+		method := methods.Get(index)
+
+		kind, err := protoregistry.GlobalTypes.FindMessageByName(
+			method.Input().FullName(),
+		)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		want := "\n\n" + versionsOf(kind.New().Interface())
+		if !strings.Contains(texts[string(method.Name())], want) {
+			t.Errorf("%s: %q, want %q", method.Name(),
+				texts[string(method.Name())], want)
+		}
 	}
 }
 

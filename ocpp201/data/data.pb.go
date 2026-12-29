@@ -30,7 +30,7 @@ type ChargingStation struct {
 	// The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// The status in the last BootNotificationResponse that the engine sent.
-	// Unset (UNSPECIFIED) before the first one.
+	// Not set before the first one.
 	RegistrationStatus types.RegistrationStatusEnumType `protobuf:"varint,2,opt,name=registration_status,json=registrationStatus,proto3,enum=ocppapi.ocpp201.types.v1.RegistrationStatusEnumType" json:"registration_status,omitempty"`
 	// The last BootNotificationRequest. Unset before the first one.
 	BootNotification *messages.BootNotificationRequest `protobuf:"bytes,3,opt,name=boot_notification,json=bootNotification,proto3" json:"boot_notification,omitempty"`

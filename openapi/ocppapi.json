@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "evcore OCPP engine API",
-    "description": "The REST API of the evcore OCPP engine. A CSMS uses it to manage its\ncharging stations, to send them OCPP commands and to read what they\nreported. The engine serves the same operations over gRPC and MCP.\n\n**Token.** Each request needs the API token, as\n`Authorization: Bearer \u003ctoken\u003e`. The token selects the operator.\n\n**Commands.** One command works on the stations of every OCPP version\nthat has the message. The names, the fields and the values are those\nof OCPP 2.1. A request does not tell the OCPP version: the engine\nknows it from the connection of the station, and sends the message in\nthat version. A response holds what the station said, and `exchange`\nshows the messages as they went over the wire.\n\n**Reports.** The events, the state and the transactions of a station\nhave the form of the OCPP version that it speaks. They are in\n`ocpp16`, `ocpp201` or `ocpp21`.\n\n**Values.** A value has the form of the OCPP spec: `OnIdle` for an\nenumeration, a number for a decimal, an RFC 3339 string for a\ndateTime, and any JSON value for a CustomDataType. A field without a\nvalue is left out. The engine refuses a field that a message does not\nhave.\n\n**Events.** An events path answers with a stream that does not end:\none JSON object on each line.\n\n**Errors.** An error is a gRPC status in JSON: `code` is the number of\nthe gRPC status code, and `message` tells what is wrong. The HTTP\nstatus follows from the code:\n\n| gRPC status | HTTP status |\n| --- | --- |\n| INVALID_ARGUMENT, FAILED_PRECONDITION | 400 |\n| UNAUTHENTICATED | 401 |\n| PERMISSION_DENIED | 403 |\n| NOT_FOUND | 404 |\n| ALREADY_EXISTS, ABORTED | 409 |\n| UNAVAILABLE | 503 |\n| DEADLINE_EXCEEDED | 504 |\n",
+    "description": "The REST API of the evcore OCPP engine. A CSMS uses it to manage its\ncharging stations, to send them OCPP commands and to read what they\nreported. The engine serves the same operations over gRPC and MCP.\n\n**Token.** Each request needs the API token, as\n`Authorization: Bearer \u003ctoken\u003e`. The token selects the operator.\n\n**Commands.** One command works on the stations of every OCPP version\nthat has the message. The names, the fields and the values are those\nof OCPP 2.1. A request does not tell the OCPP version: the engine\nknows it from the connection of the station, and sends the message in\nthat version. A response holds what the station said, and `exchange`\nshows the messages as they went over the wire.\n\n**Reports.** The events, the state and the transactions of a station\nhave the form of the OCPP version that it speaks. They are in\n`ocpp16`, `ocpp201` or `ocpp21`.\n\n**Values.** A value has the form of the OCPP spec: `OnIdle` for an\nenumeration, a number for a decimal, an RFC 3339 string for a\ndateTime, and any JSON value for a CustomDataType. A field without a\nvalue is left out. The engine refuses a field that a message does not\nhave.\n\n**Events.** An events path answers with a stream that does not end:\none JSON object on each line.\n\n**Errors.** An error is a gRPC status in JSON: `code` is the number of\nthe gRPC status code, and `message` tells what is wrong. The HTTP\nstatus follows from the code. The error of an events path has the\nstatus in `error`: `{\"error\": {\"code\": 3, \"message\": \"...\"}}`. When the\nstation answers a command with a CALLERROR, the code is ABORTED, and\n`details` has one `command.CallError`.\n\n| gRPC status | HTTP status |\n| --- | --- |\n| INVALID_ARGUMENT, FAILED_PRECONDITION | 400 |\n| UNAUTHENTICATED | 401 |\n| PERMISSION_DENIED | 403 |\n| NOT_FOUND | 404 |\n| ALREADY_EXISTS, ABORTED | 409 |\n| INTERNAL | 500 |\n| UNAVAILABLE | 503 |\n| DEADLINE_EXCEEDED | 504 |\n",
     "version": "v1",
     "license": {
       "name": "MIT",
@@ -37,7 +37,7 @@
   "tags": [
     {
       "name": "Administration",
-      "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nwhat a station authenticates with: a password, or the subject of its\ncertificate. It does not depend on an OCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists.\n  - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station\n    without a certificate subject."
+      "description": "AdministrationService is the Administration API of the engine. It manages\nthe charging stations that may connect, the security profile of each, and\nwhat a station authenticates with: a password, or the subject of its\ncertificate. It does not depend on an OCPP version.\n\nThe engine refuses the connection of a station that this API has not\ncreated.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: a field breaks a rule that its comment gives.\n  - NOT_FOUND: no station has the station id.\n  - ALREADY_EXISTS: CreateStation got the station id of a station that\n    exists.\n  - FAILED_PRECONDITION: SetSecurityProfile got profile 1 or 2 for a station\n    without a password, or profile 3 for a station without a certificate\n    subject."
     },
     {
       "name": "Operators",
@@ -45,7 +45,7 @@
     },
     {
       "name": "Command",
-      "description": "CommandService is the Command API. The CSMS calls it to send a message that\nthe CSMS starts to a charging station of any OCPP version, and gets the\nstation's answer back.\n\nThere is one RPC per message. Its name and its fields are those of OCPP 2.1\n(Part 2, Messages). Three messages of OCPP 1.6 have no message with the same\nmeaning in OCPP 2.1 and keep their own form: ChangeConfiguration,\nGetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station\nspeaks: the engine knows it from the WebSocket connection, and writes the\nmessage in that version. The comment of each RPC lists its versions.\n\nOne request is one message to the station. The engine sends the station\nnothing else, and it never sends one of these messages by itself. What the\nstation sends afterwards, for example the NotifyReportRequests after\nGetBaseReport, comes through the Events API.\n\nThe translation follows the text of the spec:\n\n  - A field or a value that the version of the station cannot express is an\n    error that names the field. Nothing is sent.\n  - Four fields that OCPP 2.1 requires have no place in OCPP 1.6:\n    remoteStartId, the id of a charging schedule, the type of an idToken, and\n    the requestId of an UpdateFirmware without a signature. The engine does\n    not send them, and lists each one in Exchange.omitted.\n  - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is\n    connectorId n.\n  - The response holds only what the station said. A status of OCPP 1.6 that\n    OCPP 2.1 does not have, such as NotSupported, stays as it is.\n\nEvery response has the messages as they went over the wire, in exchange.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example an\n    idToken longer than 255 characters, or has a field or a value that the\n    version of the station cannot express. Nothing was sent.\n  - FAILED_PRECONDITION: the OCPP version of the station does not have the\n    message, or the CSMS has not accepted the station yet. Nothing was\n    sent.\n  - UNAVAILABLE: the station is not connected. Nothing was sent, and the\n    engine does not keep the command for later.\n  - DEADLINE_EXCEEDED: the station sent no answer in time. The command may\n    or may not have run on the station.\n  - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).\n    The status carries a CallError detail with the error code, description\n    and details.\n  - INTERNAL: the answer of the station breaks the spec, or the engine\n    failed. The command may or may not have run on the station."
+      "description": "CommandService is the Command API. The CSMS calls it to send a message that\nthe CSMS starts to a charging station of any OCPP version, and gets the\nstation's answer back.\n\nThere is one RPC per message. Its name and its fields are those of OCPP 2.1\n(Part 2, Messages). Three messages of OCPP 1.6 have no message with the same\nmeaning in OCPP 2.1 and keep their own form: ChangeConfiguration,\nGetConfiguration and GetDiagnostics. The caller does not say which OCPP\nversion the station speaks: the engine knows it from the WebSocket\nconnection, and writes the message in that version. The comment of each RPC\nlists its versions.\n\nOne request is one message to the station. The engine sends the station\nnothing else, and it never sends one of these messages by itself. What the\nstation sends afterwards, for example the NotifyReportRequests after\nGetBaseReport, comes through the Events API.\n\nThe translation follows the text of the spec:\n\n  - A field or a value that the version of the station cannot express is an\n    error that names the field. Nothing is sent.\n  - Four fields that OCPP 2.1 requires have no place in OCPP 1.6:\n    remoteStartId, the id of a charging schedule, the type of an idToken, and\n    the requestId of an UpdateFirmware without a signature. The engine does\n    not send them, and lists each one in Exchange.omitted.\n  - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is\n    connectorId n.\n  - The largest number of characters or items in a comment is that of OCPP\n    2.1. An older version can have a lower one: a certificate has at most\n    5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks\n    the limit of the version of the station.\n  - The response holds only what the station said. A status of OCPP 1.6 that\n    OCPP 2.1 does not have, such as NotSupported, stays as it is.\n\nEvery response has the messages as they went over the wire, in exchange.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example an\n    idToken longer than 255 characters, or has a field or a value that the\n    version of the station cannot express. Nothing was sent.\n  - FAILED_PRECONDITION: the OCPP version of the station does not have the\n    message, or the registration status of the station does not allow it.\n    With status Pending, the CSMS cannot start or stop a transaction, and\n    can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section\n    4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP\n    1.6, section 4.2). Nothing was sent.\n  - UNAVAILABLE: the station is not connected, or its connection closed\n    before the engine could send the message. Nothing was sent, and the\n    engine does not keep the command for later.\n  - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer\n    in time, or its connection closed first. The command may or may not have\n    run on the station.\n  - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).\n    The status carries a CallError detail with the error code, description\n    and details.\n  - INTERNAL: the answer of the station breaks the spec, or the engine\n    failed. The command may or may not have run on the station."
     },
     {
       "name": "Data",
@@ -53,7 +53,7 @@
     },
     {
       "name": "Events",
-      "description": "EventsService is the Events API. The CSMS calls Subscribe and gets what the\ncharging stations of every OCPP version reported, as events, in the order\nthe engine stored them.\n\nThe engine does not translate a report: an event has the names and the\nfields of the OCPP version that the station speaks. The engine stores an\nevent in the same step as the state change (outbox), so no reported fact is\nlost.\n\nDelivery is at least once. A CSMS that reconnects passes the id of the last\nevent it handled, and the engine sends every event after it. The CSMS can\nsee an event twice and must apply it only once, by its event_id."
+      "description": "EventsService is the Events API. The CSMS calls Subscribe and gets what the\ncharging stations of every OCPP version reported, as events, in the order\nthe engine stored them.\n\nThe engine does not translate a report: an event has the names and the\nfields of the OCPP version that the station speaks. The engine stores an\nevent in the same step as the state change (outbox), so no reported fact is\nlost.\n\nDelivery is at least once. A CSMS that reconnects passes the id of the last\nevent it handled, and the engine sends every event after it. The CSMS can\nsee an event twice and must apply it only once, by its event_id. A station\nthat got no answer can send a message again (use case E13 of OCPP 2.x;\nsection 3.7.1 of OCPP 1.6). The repeated message can give an event with\nanother event_id: compare its content."
     }
   ],
   "paths": {
@@ -63,7 +63,7 @@
           "Events"
         ],
         "summary": "Subscribe",
-        "description": "Subscribe streams the events after SubscribeRequest.after_event_id, in\norder, then every new event as it happens. The stream ends when the CSMS\ncancels it, or with an error, as a gRPC status code:\n\n- INVALID_ARGUMENT: after_event_id is not the id of an event. The same\n    request fails again.\n  - UNAVAILABLE: the engine stops, or cannot read the events now. Subscribe\n    again, after the last event handled.",
+        "description": "Subscribe streams the events after SubscribeRequest.after_event_id, in\norder, then every new event as it happens. The stream ends when the CSMS\ncancels it, or with an error, as a gRPC status code:\n\n  - INVALID_ARGUMENT: after_event_id is not the id of an event that the\n    engine has, for example after a restore of its database. The same\n    request fails again.\n  - UNAVAILABLE: the engine stops, or cannot read the events now. Subscribe\n    again, after the last event handled.",
         "operationId": "Subscribe",
         "parameters": [
           {
@@ -96,11 +96,16 @@
             }
           },
           "default": {
-            "description": "An error: a gRPC status, in JSON.",
+            "description": "An error: an object with a gRPC status, in JSON.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/google.rpc.Status"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/google.rpc.Status"
+                    }
+                  }
                 }
               }
             }
@@ -289,7 +294,7 @@
           "Operators"
         ],
         "summary": "SetOperatorDecider",
-        "description": "SetOperatorDecider changes the address of the Decider of an operator. The\nengine uses it from the next message of a station on.",
+        "description": "SetOperatorDecider changes the address of the Decider of an operator, or\nremoves it. The engine uses it from the next message of a station on.",
         "operationId": "SetOperatorDecider",
         "parameters": [
           {
@@ -623,7 +628,7 @@
           "Administration"
         ],
         "summary": "SetAuthorizationKey",
-        "description": "SetAuthorizationKey changes the password that the engine accepts from a\nstation. It does not tell the station: use it for a station whose password\nis set by hand. To change the password over OCPP, use the Command API:\nChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,\nuse case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1\n(Part 2, use case A01). When the station accepts it, the engine records\nthe new password.",
+        "description": "SetAuthorizationKey changes the password that the engine accepts from a\nstation. It does not tell the station: use it for a station whose password\nis set by hand. To change the password over OCPP, use the Command API:\nChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,\nuse case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1\n(Part 2, use case A01). In OCPP 2.1, SetNetworkProfile can also carry a\nnew password, in basicAuthPassword (Datatypes, section 2.71). When the\nstation accepts it, the engine records the new password.",
         "operationId": "SetAuthorizationKey",
         "parameters": [
           {
@@ -1153,7 +1158,7 @@
           "Command"
         ],
         "summary": "ClearChargingProfile",
-        "description": "ClearChargingProfile sends ClearChargingProfileRequest to the station\n(OCPP 2.1, Messages, section 1.11).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile\n(section 5.5). In OCPP 1.6, evseId is the connectorId.",
+        "description": "ClearChargingProfile sends ClearChargingProfileRequest to the station\n(OCPP 2.1, Messages, section 1.11).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile\n(section 5.5). In OCPP 1.6, evseId is the connectorId. A request without an\nid and without criteria clears every profile of an OCPP 1.6 station\n(section 5.5). OCPP 2.x does not allow it (K10.FR.02): the engine refuses\nit.",
         "operationId": "ClearChargingProfile",
         "parameters": [
           {
@@ -1736,7 +1741,7 @@
           "Command"
         ],
         "summary": "GetCompositeSchedule",
-        "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station\n(OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule\n(section 5.7). In OCPP 1.6, evseId is the connectorId.",
+        "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station\n(OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule\n(section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule\nand the minChargingRate of its answer have no place in schedule. They are\nin exchange.",
         "operationId": "GetCompositeSchedule",
         "parameters": [
           {
@@ -2743,7 +2748,7 @@
           "Command"
         ],
         "summary": "RequestStartTransaction",
-        "description": "RequestStartTransaction sends RequestStartTransactionRequest to the\nstation (OCPP 2.1, Messages, section 1.66).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction\n(section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of\nthe idToken and for the id of a charging schedule: they are not sent. It\nhas no groupIdToken.",
+        "description": "RequestStartTransaction sends RequestStartTransactionRequest to the\nstation (OCPP 2.1, Messages, section 1.66).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction\n(section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of\nthe idToken and for the id of a charging schedule: they are not sent. It\nhas no groupIdToken. It needs an identifier, so the engine refuses an\nidToken of type NoAuthorization.",
         "operationId": "RequestStartTransaction",
         "parameters": [
           {
@@ -2849,7 +2854,7 @@
           "Command"
         ],
         "summary": "ReserveNow",
-        "description": "ReserveNow sends ReserveNowRequest to the station (OCPP 2.1, Messages,\nsection 1.69).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section\n5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is\nconnectorId 0. It has no connectorType.",
+        "description": "ReserveNow sends ReserveNowRequest to the station (OCPP 2.1, Messages,\nsection 1.69).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section\n5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is\nconnectorId 0. It has no connectorType. It needs an identifier, so the\nengine refuses an idToken of type NoAuthorization.",
         "operationId": "ReserveNow",
         "parameters": [
           {
@@ -3485,7 +3490,7 @@
           "Command"
         ],
         "summary": "TriggerMessage",
-        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries\nLogStatusNotification, SignChargingStationCertificate and\nSignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and\nTriggerMessage carries BootNotification, DiagnosticsStatusNotification,\nFirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.\nThe engine refuses any other trigger. SignedFirmwareStatusNotification has\nthe name FirmwareStatusNotification in the Security Whitepaper.",
+        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,\nsection 5.5) carries LogStatusNotification, SignChargingStationCertificate\nand SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,\nFirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.\nThe engine refuses any other trigger. SignedFirmwareStatusNotification has\nthe name FirmwareStatusNotification in the Security Whitepaper.",
         "operationId": "TriggerMessage",
         "parameters": [
           {
@@ -3697,7 +3702,7 @@
           "Command"
         ],
         "summary": "UpdateFirmware",
-        "description": "UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,\nMessages, section 1.89).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or\nSignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets\nSignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has\nno status, and which has no place for requestId: it is not sent.",
+        "description": "UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,\nMessages, section 1.89).\n\nOCPP 1.6, 2.0.1 and 2.1. With a signature, an OCPP 1.6 station gets\nSignedUpdateFirmware (Security Whitepaper, section 5.21). Without one it\ngets UpdateFirmware (section 5.19), whose answer has no status, and which\nhas no place for requestId: it is not sent.",
         "operationId": "UpdateFirmware",
         "parameters": [
           {
@@ -3803,7 +3808,7 @@
           "Administration"
         ],
         "summary": "SetSecurityProfile",
-        "description": "SetSecurityProfile changes the security profile of a station by hand, to\nany profile. The engine uses it from the next connection on. Profile 3\nneeds a certificate subject: call SetCertificateSubject first. A station\nthat changes its own profile needs no call, because the engine records it:\nafter ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security\nWhitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and\n2.1 (Part 2, use case A05). The engine does not record the step down from\nprofile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08\nin 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets\nprofile 2.",
+        "description": "SetSecurityProfile changes the security profile of a station by hand, to\nany profile. The engine uses it from the next connection on. Profiles 1\nand 2 need a password: call SetAuthorizationKey first. Profile 3 needs a\ncertificate subject: call SetCertificateSubject first. A station\nthat changes its own profile needs no call, because the engine records it:\nafter ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security\nWhitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and\n2.1 (Part 2, use case A05). The engine does not record the step down from\nprofile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08\nin 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets\nprofile 2.",
         "operationId": "SetSecurityProfile",
         "parameters": [
           {
@@ -3959,7 +3964,7 @@
           "Data"
         ],
         "summary": "GetTransaction",
-        "description": "GetTransaction returns one transaction, with all that the station reported\nabout it.",
+        "description": "GetTransaction returns one transaction, with all that the station reported\nabout it. A station that changed its version can have two transactions with\nthe same id: GetTransaction returns the one of the newest version.",
         "operationId": "GetTransaction",
         "parameters": [
           {
@@ -4142,7 +4147,7 @@
             "type": "integer"
           },
           "stationId": {
-            "description": "Required. The station identity. It is 1 to 255 characters long and has\nno \"/\".",
+            "description": "Required. The station identity. It is 1 to 255 characters long, and has no\n\"/\" and no control character. The identity of a station of OCPP 2.0.1 or\n2.1 has at most 48 characters and no \":\" (Part 4, section 3.1.1). The\nengine does not check that here, because it learns the version when the\nstation connects. A station of any version with a \":\" in its identity\ncannot use a password, because the \":\" ends the username (security profiles\n1 and 2).",
             "type": "string"
           }
         },
@@ -4334,10 +4339,13 @@
         "description": "SetOperatorDeciderRequest gives the new Decider address of an operator.",
         "properties": {
           "deciderAddress": {
-            "description": "The address of the Decider service, as host:port. Empty: the engine gives\nthe fallback answers of the spec.",
+            "description": "Required. The address of the Decider service, as host:port. An empty text\nremoves the Decider: the engine then gives the fallback answers of the\nspec. A request without this field gets INVALID_ARGUMENT.",
             "type": "string"
           }
         },
+        "required": [
+          "deciderAddress"
+        ],
         "type": "object"
       },
       "admin.SetOperatorDeciderResponse": {
@@ -4444,7 +4452,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Additional information on status."
           }
         },
         "required": [
@@ -4490,13 +4498,31 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
           "status"
         ],
         "type": "object"
+      },
+      "command.CallError": {
+        "type": "object",
+        "description": "CallError is the CALLERROR of a station. It is the item of `details` in the error of a command with the code ABORTED.",
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "description": "The error code (Part 4, section 4.3), for example \"NotSupported\"."
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "The error description. Empty when the Charging Station gave none."
+          },
+          "errorDetails": {
+            "type": "string",
+            "description": "The error details, a JSON object in a string. \"{}\" when there are none."
+          }
+        }
       },
       "command.CancelReservationBody": {
         "description": "CancelReservationRequest is the request of CancelReservation (OCPP 2.1 Part\n2, Messages, section 1.6).",
@@ -4531,7 +4557,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4580,7 +4606,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4624,7 +4650,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4704,7 +4730,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4746,7 +4772,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4788,7 +4814,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4836,7 +4862,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4877,7 +4903,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -4897,7 +4923,7 @@
             "type": "integer"
           },
           "tariffIds": {
-            "description": "Optional. List of tariff Ids to clear. When absent clears all tariffs at\nevseId. At most 60 characters.",
+            "description": "Optional. List of tariff Ids to clear. When absent clears all tariffs at\nevseId. An empty list over gRPC is the same as an absent one: it clears\nthem all. REST and MCP refuse an empty list. At most 60 characters.",
             "items": {
               "type": "string"
             },
@@ -5118,7 +5144,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5168,7 +5194,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5208,7 +5234,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5282,7 +5308,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5333,7 +5359,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5388,7 +5414,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5479,7 +5505,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5584,7 +5610,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5634,7 +5660,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5729,7 +5755,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5787,7 +5813,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5876,7 +5902,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -5917,7 +5943,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           },
           "tariffAssignments": {
             "description": "Optional. Installed default and user-specific tariffs per EVSE.",
@@ -6054,7 +6080,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6289,7 +6315,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Additional info on status."
           }
         },
         "required": [
@@ -6348,7 +6374,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           },
           "transactionId": {
             "description": "Optional. When the transaction was already started by the Charging\nStation before the RequestStartTransactionRequest was received, for\nexample: cable plugged in first. This contains the transactionId of the\nalready started transaction. At most 36 characters.",
@@ -6392,7 +6418,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6457,7 +6483,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6513,7 +6539,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6568,7 +6594,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6597,7 +6623,7 @@
             "description": "Optional. A CustomDataType."
           },
           "evseId": {
-            "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each\nindividual evse. For ChargingStationMaxProfile and\nChargingStationExternalConstraints an evseId=0 contains an overall limit\nfor the whole Charging Station.",
+            "description": "Required. For TxDefaultProfile an evseId=0 applies the profile to each\nindividual evse. For ChargingStationMaxProfile and\nChargingStationExternalConstraints an evseId=0 contains an overal limit for\nthe whole Charging Station.",
             "format": "int32",
             "type": "integer"
           }
@@ -6706,7 +6732,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Additional details on status."
           },
           "supersededIds": {
             "description": "Optional. List of controlIds that are superseded as a result of setting\nthis control. At most 24 items. At most 36 characters.",
@@ -6729,7 +6755,7 @@
             "description": "Optional. A CustomDataType."
           },
           "evseId": {
-            "description": "Required. EVSE that tariff applies to. When evseId = 0, then the tariff\napplies to all EVSEs.",
+            "description": "Required. EVSE that tariff applies to. When evseId = 0, then tarriff\napplies to all EVSEs.",
             "format": "int32",
             "type": "integer"
           },
@@ -6760,7 +6786,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed info on status."
           }
         },
         "required": [
@@ -6800,7 +6826,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6840,7 +6866,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6881,7 +6907,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -6927,7 +6953,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -7067,7 +7093,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -7114,7 +7140,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -7207,7 +7233,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -7263,7 +7289,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "type": "object"
@@ -7349,7 +7375,7 @@
             "type": "string"
           },
           "transactions": {
-            "description": "The transactions of the page, the newest first. Those of the newest OCPP\nversion come first when the station changed its version. Empty when the\nstation has none.",
+            "description": "The transactions of the page, the newest first. Those of the newest OCPP\nversion come first when the station changed its version. Empty when the\nstation has none, and when the engine does not know the station.",
             "items": {
               "$ref": "#/components/schemas/data.Transaction",
               "type": "object"
@@ -7528,7 +7554,7 @@
           },
           "registrationStatus": {
             "$ref": "#/components/schemas/ocpp16.types.RegistrationStatus",
-            "description": "The status in the last BootNotification.conf that the engine sent.\nUnset (UNSPECIFIED) before the first one."
+            "description": "The status in the last BootNotification.conf that the engine sent.\nNot set before the first one."
           },
           "stationId": {
             "description": "The Charge Point identity (OCPP-J 1.6, section 3.1.1).",
@@ -7928,7 +7954,7 @@
             "type": "array"
           },
           "transactionId": {
-            "description": "Optional. The transaction these values belong to.",
+            "description": "Optional. The transaction these values belong to. A Charge Point that got\nno StartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,\nitem 3.18).",
             "format": "int32",
             "type": "integer"
           }
@@ -8101,7 +8127,7 @@
             "type": "array"
           },
           "transactionId": {
-            "description": "Required. The transaction that stopped. A Charge Point that got no\nStartTransaction.conf, and so no transaction id, sends -1 (errata 4.0,\nsection 3.18).",
+            "description": "Required. The transaction that stopped. A Charge Point that got no\nStartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,\nitem 3.18).",
             "format": "int32",
             "type": "integer"
           }
@@ -8127,7 +8153,7 @@
         "type": "string"
       },
       "ocpp16.types.AuthorizationStatus": {
-        "description": "AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is unknown. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed.",
+        "description": "AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is unknown. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed. (Only relevant for a StartTransaction.req.)",
         "enum": [
           "Accepted",
           "Blocked",
@@ -8138,7 +8164,7 @@
         "type": "string"
       },
       "ocpp16.types.ChargePointErrorCode": {
-        "description": "ChargePointErrorCode is the error code in a StatusNotification (OCPP 1.6,\nsection 7.6).\n\n - ConnectorLockFailure: ConnectorLockFailure.\n - EVCommunicationError: EVCommunicationError.\n - GroundFailure: GroundFailure.\n - HighTemperature: HighTemperature.\n - InternalError: InternalError.\n - LocalListConflict: LocalListConflict.\n - NoError: NoError.\n - OtherError: OtherError.\n - OverCurrentFailure: OverCurrentFailure.\n - OverVoltage: OverVoltage.\n - PowerMeterFailure: PowerMeterFailure.\n - PowerSwitchFailure: PowerSwitchFailure.\n - ReaderFailure: ReaderFailure.\n - ResetFailure: ResetFailure.\n - UnderVoltage: UnderVoltage.\n - WeakSignal: WeakSignal.",
+        "description": "ChargePointErrorCode is the error code in a StatusNotification (OCPP 1.6,\nsection 7.6).\n\n - ConnectorLockFailure: Failure to lock or unlock connector.\n - EVCommunicationError: Communication failure with the vehicle, might be Mode 3 or other\ncommunication protocol problem. This is not a real error in the sense that\nthe Charge Point doesn't need to go to the faulted state. Instead, it\nshould go to the SuspendedEVSE state.\n - GroundFailure: Ground fault circuit interrupter has been activated.\n - HighTemperature: Temperature inside Charge Point is too high.\n - InternalError: Error in internal hard- or software component.\n - LocalListConflict: The authorization information received from the Central System is in\nconflict with the LocalAuthorizationList.\n - NoError: No error to report.\n - OtherError: Other type of error. More information in vendorErrorCode.\n - OverCurrentFailure: Over current protection device has tripped.\n - OverVoltage: Voltage has risen above an acceptable level.\n - PowerMeterFailure: Failure to read electrical/energy/power meter.\n - PowerSwitchFailure: Failure to control power switch.\n - ReaderFailure: Failure with idTag reader.\n - ResetFailure: Unable to perform a reset.\n - UnderVoltage: Voltage has dropped below an acceptable level.\n - WeakSignal: Wireless communication device reports a weak signal.",
         "enum": [
           "ConnectorLockFailure",
           "EVCommunicationError",
@@ -8160,7 +8186,7 @@
         "type": "string"
       },
       "ocpp16.types.ChargePointStatus": {
-        "description": "ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section\n7.7).\n\n - Available: Available.\n - Preparing: Preparing.\n - Charging: Charging.\n - SuspendedEVSE: SuspendedEVSE.\n - SuspendedEV: SuspendedEV.\n - Finishing: Finishing.\n - Reserved: Reserved.\n - Unavailable: Unavailable.\n - Faulted: Faulted.",
+        "description": "ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section\n7.7).\n\n - Available: When a Connector becomes available for a new user (Operative).\n - Preparing: When a Connector becomes no longer available for a new user but there is no\nongoing Transaction (yet). Typically a Connector is in preparing state when\na user presents a tag, inserts a cable or a vehicle occupies the parking\nbay (Operative).\n - Charging: When the contactor of a Connector closes, allowing the vehicle to charge\n(Operative).\n - SuspendedEVSE: When the EV is connected to the EVSE but the EVSE is not offering energy to\nthe EV, e.g. due to a smart charging restriction, local supply power\nconstraints, or as the result of StartTransaction.conf indicating that\ncharging is not allowed etc. (Operative)\n - SuspendedEV: When the EV is connected to the EVSE and the EVSE is willing and ready to\noffer energy, but EV is not asking or taking energy. For example: A Charge\nPoint using mode 3: if the EV is in B2 this also means SuspendedEV.\n(Operative)\n - Finishing: When a Transaction has stopped at a Connector, but the Connector is not yet\navailable for a new user, e.g. the cable has not been removed or the\nvehicle has not left the parking bay (Operative).\n - Reserved: When a Connector becomes reserved as a result of a Reserve Now command\n(Operative).\n - Unavailable: When a Connector becomes unavailable as the result of a Change Availability\ncommand or an event upon which the Charge Point transitions to unavailable\nat its discretion. Upon receipt of a Change Availability command, the\nstatus MAY change immediately or the change MAY be scheduled. When\nscheduled, the Status Notification shall be send when the availability\nchange becomes effective (Inoperative).\n - Faulted: When a Charge Point or connector has reported an error and is not available\nfor energy delivery. (Inoperative)",
         "enum": [
           "Available",
           "Preparing",
@@ -8175,7 +8201,7 @@
         "type": "string"
       },
       "ocpp16.types.DataTransferStatus": {
-        "description": "DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section\n7.23).\n\n - Accepted: Message has been accepted.\n - Rejected: Message has been rejected.\n - UnknownMessageId: Message could not be interpreted due to unknown messageId string.\n - UnknownVendorId: Message could not be interpreted due to unknown vendorId string.",
+        "description": "DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section\n7.23).\n\n - Accepted: Message has been accepted and the contained request is accepted.\n - Rejected: Message has been accepted but the contained request is rejected.\n - UnknownMessageId: Message could not be interpreted due to unknown messageId string.\n - UnknownVendorId: Message could not be interpreted due to unknown vendorId string.",
         "enum": [
           "Accepted",
           "Rejected",
@@ -8207,7 +8233,7 @@
         "type": "object"
       },
       "ocpp16.types.Location": {
-        "description": "Location is the location of a SampledValue (OCPP 1.6, section 7.30).\n\n - Body: Body.\n - Cable: Cable.\n - EV: EV.\n - Inlet: Inlet.\n - Outlet: Outlet.",
+        "description": "Location is the location of a SampledValue (OCPP 1.6, section 7.30).\n\n - Body: Measurement inside body of Charge Point (e.g. Temperature).\n - Cable: Measurement taken from cable between EV and Charge Point.\n - EV: Measurement taken by EV.\n - Inlet: Measurement at network (\"grid\") inlet connection.\n - Outlet: Measurement at a Connector. Default value.",
         "enum": [
           "Body",
           "Cable",
@@ -8218,7 +8244,7 @@
         "type": "string"
       },
       "ocpp16.types.Measurand": {
-        "description": "Measurand is the measured quantity of a SampledValue (OCPP 1.6, section\n7.31).\n\n - Current.Export: Current.Export.\n - Current.Import: Current.Import.\n - Current.Offered: Current.Offered.\n - Energy.Active.Export.Register: Energy.Active.Export.Register.\n - Energy.Active.Import.Register: Energy.Active.Import.Register.\n - Energy.Reactive.Export.Register: Energy.Reactive.Export.Register.\n - Energy.Reactive.Import.Register: Energy.Reactive.Import.Register.\n - Energy.Active.Export.Interval: Energy.Active.Export.Interval.\n - Energy.Active.Import.Interval: Energy.Active.Import.Interval.\n - Energy.Reactive.Export.Interval: Energy.Reactive.Export.Interval.\n - Energy.Reactive.Import.Interval: Energy.Reactive.Import.Interval.\n - Frequency: Frequency.\n - Power.Active.Export: Power.Active.Export.\n - Power.Active.Import: Power.Active.Import.\n - Power.Factor: Power.Factor.\n - Power.Offered: Power.Offered.\n - Power.Reactive.Export: Power.Reactive.Export.\n - Power.Reactive.Import: Power.Reactive.Import.\n - RPM: RPM.\n - SoC: SoC.\n - Temperature: Temperature.\n - Voltage: Voltage.",
+        "description": "Measurand is the measured quantity of a SampledValue (OCPP 1.6, section\n7.31).\n\n - Current.Export: Instantaneous current flow from EV.\n - Current.Import: Instantaneous current flow to EV.\n - Current.Offered: Maximum current offered to EV.\n - Energy.Active.Export.Register: Numerical value read from the \"active electrical energy\" (Wh or kWh)\nregister of the (most authoritative) electrical meter measuring energy\nexported (to the grid).\n - Energy.Active.Import.Register: Numerical value read from the \"active electrical energy\" (Wh or kWh)\nregister of the (most authoritative) electrical meter measuring energy\nimported (from the grid supply).\n - Energy.Reactive.Export.Register: Numerical value read from the \"reactive electrical energy\" (VARh or kVARh)\nregister of the (most authoritative) electrical meter measuring energy\nexported (to the grid).\n - Energy.Reactive.Import.Register: Numerical value read from the \"reactive electrical energy\" (VARh or kVARh)\nregister of the (most authoritative) electrical meter measuring energy\nimported (from the grid supply).\n - Energy.Active.Export.Interval: Absolute amount of \"active electrical energy\" (Wh or kWh) exported (to the\ngrid) during an associated time \"interval\", specified by a Metervalues\nReadingContext, and applicable interval duration configuration values (in\nseconds) for \"ClockAlignedDataInterval\" and \"MeterValueSampleInterval\".\n - Energy.Active.Import.Interval: Absolute amount of \"active electrical energy\" (Wh or kWh) imported (from\nthe grid supply) during an associated time \"interval\", specified by a\nMetervalues ReadingContext, and applicable interval duration configuration\nvalues (in seconds) for \"ClockAlignedDataInterval\" and\n\"MeterValueSampleInterval\".\n - Energy.Reactive.Export.Interval: Absolute amount of \"reactive electrical energy\" (VARh or kVARh) exported\n(to the grid) during an associated time \"interval\", specified by a\nMetervalues ReadingContext, and applicable interval duration configuration\nvalues (in seconds) for \"ClockAlignedDataInterval\" and\n\"MeterValueSampleInterval\".\n - Energy.Reactive.Import.Interval: Absolute amount of \"reactive electrical energy\" (VARh or kVARh) imported\n(from the grid supply) during an associated time \"interval\", specified by a\nMetervalues ReadingContext, and applicable interval duration configuration\nvalues (in seconds) for \"ClockAlignedDataInterval\" and\n\"MeterValueSampleInterval\".\n - Frequency: Instantaneous reading of powerline frequency. NOTE: OCPP 1.6 does not have\na UnitOfMeasure for frequency, the UnitOfMeasure for any SampledValue with\nmeasurand: Frequency is Hertz.\n - Power.Active.Export: Instantaneous active power exported by EV. (W or kW)\n - Power.Active.Import: Instantaneous active power imported by EV. (W or kW)\n - Power.Factor: Instantaneous power factor of total energy flow.\n - Power.Offered: Maximum power offered to EV.\n - Power.Reactive.Export: Instantaneous reactive power exported by EV. (var or kvar)\n - Power.Reactive.Import: Instantaneous reactive power imported by EV. (var or kvar)\n - RPM: Fan speed in RPM.\n - SoC: State of charge of charging vehicle in percentage.\n - Temperature: Temperature reading inside Charge Point.\n - Voltage: Instantaneous AC RMS supply voltage.",
         "enum": [
           "Current.Export",
           "Current.Import",
@@ -8270,7 +8296,7 @@
         "type": "object"
       },
       "ocpp16.types.Phase": {
-        "description": "Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).\n\n - L1: L1.\n - L2: L2.\n - L3: L3.\n - N: N.\n - L1-N: L1-N.\n - L2-N: L2-N.\n - L3-N: L3-N.\n - L1-L2: L1-L2.\n - L2-L3: L2-L3.\n - L3-L1: L3-L1.",
+        "description": "Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).\n\n - L1: Measured on L1.\n - L2: Measured on L2.\n - L3: Measured on L3.\n - N: Measured on Neutral.\n - L1-N: Measured on L1 with respect to Neutral conductor.\n - L2-N: Measured on L2 with respect to Neutral conductor.\n - L3-N: Measured on L3 with respect to Neutral conductor.\n - L1-L2: Measured between L1 and L2.\n - L2-L3: Measured between L2 and L3.\n - L3-L1: Measured between L3 and L1.",
         "enum": [
           "L1",
           "L2",
@@ -8286,7 +8312,7 @@
         "type": "string"
       },
       "ocpp16.types.ReadingContext": {
-        "description": "ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).\n\n - Interruption.Begin: Interruption.Begin.\n - Interruption.End: Interruption.End.\n - Other: Other.\n - Sample.Clock: Sample.Clock.\n - Sample.Periodic: Sample.Periodic.\n - Transaction.Begin: Transaction.Begin.\n - Transaction.End: Transaction.End.\n - Trigger: Trigger.",
+        "description": "ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).\n\n - Interruption.Begin: Value taken at start of interruption.\n - Interruption.End: Value taken when resuming after interruption.\n - Other: Value for any other situations.\n - Sample.Clock: Value taken at clock aligned interval.\n - Sample.Periodic: Value taken as periodic sample relative to start time of transaction.\n - Transaction.Begin: Value taken at start of transaction.\n - Transaction.End: Value taken at end of transaction.\n - Trigger: Value taken in response to a TriggerMessage.req.",
         "enum": [
           "Interruption.Begin",
           "Interruption.End",
@@ -8300,7 +8326,7 @@
         "type": "string"
       },
       "ocpp16.types.Reason": {
-        "description": "Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).\n\n - DeAuthorized: DeAuthorized.\n - EmergencyStop: EmergencyStop.\n - EVDisconnected: EVDisconnected.\n - HardReset: HardReset.\n - Local: Local.\n - Other: Other.\n - PowerLoss: PowerLoss.\n - Reboot: Reboot.\n - Remote: Remote.\n - SoftReset: SoftReset.\n - UnlockCommand: UnlockCommand.",
+        "description": "Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).\n\n - DeAuthorized: The transaction was stopped because of the authorization status in a\nStartTransaction.conf.\n - EmergencyStop: Emergency stop button was used.\n - EVDisconnected: Disconnecting of cable, vehicle moved away from inductive charge unit.\n - HardReset: A hard reset command was received.\n - Local: Stopped locally on request of the user at the Charge Point. This is a\nregular termination of a transaction. Examples: presenting an RFID tag,\npressing a button to stop.\n - Other: Any other reason.\n - PowerLoss: Complete loss of power.\n - Reboot: A locally initiated reset/reboot occurred. (for instance watchdog kicked\nin).\n - Remote: Stopped remotely on request of the user. This is a regular termination of a\ntransaction. Examples: termination using a smartphone app, exceeding a (non\nlocal) prepaid credit.\n - SoftReset: A soft reset command was received.\n - UnlockCommand: Central System sent an Unlock Connector command.",
         "enum": [
           "DeAuthorized",
           "EmergencyStop",
@@ -8338,7 +8364,7 @@
           },
           "location": {
             "$ref": "#/components/schemas/ocpp16.types.Location",
-            "description": "Optional. Indicates where the measured value has been sampled."
+            "description": "Optional. Location of measurement. The spec default is Outlet."
           },
           "measurand": {
             "$ref": "#/components/schemas/ocpp16.types.Measurand",
@@ -8346,11 +8372,11 @@
           },
           "phase": {
             "$ref": "#/components/schemas/ocpp16.types.Phase",
-            "description": "Optional. Indicates how the measured value is to be interpreted."
+            "description": "Optional. Indicates how the measured value is to be interpreted. For\ninstance between L1 and neutral (L1-N). Please note that not all values of\nphase are applicable to all Measurands. When phase is absent, the measured\nvalue is interpreted as an overall value."
           },
           "unit": {
             "$ref": "#/components/schemas/ocpp16.types.UnitOfMeasure",
-            "description": "Optional. Unit of the value. The spec default is Wh."
+            "description": "Optional. Unit of the value. The spec default is Wh, if the (default)\nmeasurand is an \"Energy\" type."
           },
           "value": {
             "description": "Required. Value as a \"Raw\" (decimal) number or \"SignedData\", as the\nstation sent it, byte for byte.",
@@ -8363,7 +8389,7 @@
         "type": "object"
       },
       "ocpp16.types.UnitOfMeasure": {
-        "description": "UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).\n\n - Wh: Wh.\n - kWh: kWh.\n - varh: varh.\n - kvarh: kvarh.\n - W: W.\n - kW: kW.\n - VA: VA.\n - kVA: kVA.\n - var: var.\n - kvar: kvar.\n - A: A.\n - V: V.\n - Celsius: Celsius.\n - Fahrenheit: Fahrenheit.\n - K: K.\n - Percent: Percent.",
+        "description": "UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).\n\n - Wh: Watt-hours (energy). Default.\n - kWh: kiloWatt-hours (energy).\n - varh: Var-hours (reactive energy).\n - kvarh: kilovar-hours (reactive energy).\n - W: Watts (power).\n - kW: kilowatts (power).\n - VA: VoltAmpere (apparent power).\n - kVA: kiloVolt Ampere (apparent power).\n - var: Vars (reactive power).\n - kvar: kilovars (reactive power).\n - A: Amperes (current).\n - V: Voltage (r.m.s. AC).\n - Celsius: Degrees (temperature).\n - Fahrenheit: Degrees (temperature).\n - K: Degrees Kelvin (temperature).\n - Percent: Percentage.",
         "enum": [
           "Wh",
           "kWh",
@@ -8385,7 +8411,7 @@
         "type": "string"
       },
       "ocpp16.types.ValueFormat": {
-        "description": "ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).\n\n - Raw: Raw: data is to be interpreted as integer/decimal numeric data.\n - SignedData: SignedData: data is represented as a signed binary data block.",
+        "description": "ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).\n\n - Raw: Data is to be interpreted as integer/decimal numeric data.\n - SignedData: Data is represented as a signed binary data block, encoded as hex data.",
         "enum": [
           "Raw",
           "SignedData"
@@ -8419,7 +8445,7 @@
           },
           "registrationStatus": {
             "$ref": "#/components/schemas/ocpp201.types.RegistrationStatusEnumType",
-            "description": "The status in the last BootNotificationResponse that the engine sent.\nUnset (UNSPECIFIED) before the first one."
+            "description": "The status in the last BootNotificationResponse that the engine sent.\nNot set before the first one."
           },
           "stationId": {
             "description": "The Charging Station identity (Part 4, section 3.1.1).",
@@ -8732,7 +8758,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp201.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -8801,7 +8827,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp201.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -9015,7 +9041,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp201.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -9063,7 +9089,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp201.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -9512,7 +9538,7 @@
         "type": "string"
       },
       "ocpp201.types.AuthorizationStatusEnumType": {
-        "description": "AuthorizationStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.3). Current status of the ID Token.\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed. (Only relevant for the response to a\ntransactionEventRequest(eventType=Started).).\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is invalid. Not allowed for charging.\n - NoCredit: Identifier is valid, but EV Driver doesn’t have enough credit to start\ncharging. Not allowed for charging.\n - NotAllowedTypeEVSE: Identifier is valid, but not allowed to charge at this type of EVSE.\n - NotAtThisLocation: Identifier is valid, but not allowed to charge at this location.\n - NotAtThisTime: Identifier is valid, but not allowed to charge at this location at this\ntime.\n - Unknown: Identifier is unknown. Not allowed for charging.",
+        "description": "AuthorizationStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.3). Current status of the ID Token.\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed. (Only relevant for the response to a\ntransactionEventRequest(eventType=Started).)\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is invalid. Not allowed for charging.\n - NoCredit: Identifier is valid, but EV Driver doesn’t have enough credit to start\ncharging. Not allowed for charging.\n - NotAllowedTypeEVSE: Identifier is valid, but not allowed to charge at this type of EVSE.\n - NotAtThisLocation: Identifier is valid, but not allowed to charge at this location.\n - NotAtThisTime: Identifier is valid, but not allowed to charge at this location at this\ntime.\n - Unknown: Identifier is unknown. Not allowed for charging.",
         "enum": [
           "Accepted",
           "Blocked",
@@ -9658,7 +9684,7 @@
             "type": "integer"
           },
           "transactionId": {
-            "description": "Optional. SHALL only be included if ChargingProfilePurpose is set to\nTxProfile. The transactionId is used to match the profile to a specific\ntransaction. At most 36 characters.",
+            "description": "Optional. SHALL only be included when ChargingProfilePurpose is set to\nTxProfile in a SetChargingProfileRequest. The transactionId is used to\nmatch the profile to a specific transaction. At most 36 characters.",
             "type": "string"
           },
           "validFrom": {
@@ -9700,7 +9726,7 @@
             "type": "number"
           },
           "numberPhases": {
-            "description": "Optional. The number of phases that can be used for charging. If a number\nof phases is needed, numberPhases=3 will be assumed unless another number\nis given.",
+            "description": "Optional. The number of phases that can be used for charging. For a DC EVSE\nthis field should be omitted. For an AC EVSE a default value of\nnumberPhases = 3 will be assumed if the field is absent.",
             "format": "int32",
             "type": "integer"
           },
@@ -9759,7 +9785,7 @@
             "description": "Optional. Sales tariff associated with this charging schedule."
           },
           "startSchedule": {
-            "description": "Optional. Starting point of an absolute schedule. If absent the schedule\nwill be relative to start of charging.",
+            "description": "Optional. Starting point of an absolute or recurring schedule.",
             "format": "date-time",
             "type": "string"
           }
@@ -9854,7 +9880,7 @@
         "description": "ConsumptionCostType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.19).",
         "properties": {
           "cost": {
-            "description": "Required. At most 3 items.",
+            "description": "Required. This field contains the cost details. At most 3 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp201.types.CostType",
               "type": "object"
@@ -9916,8 +9942,8 @@
         "description": "DCChargingParametersType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.21). EV DC charging parameters.",
         "properties": {
           "bulkSoC": {
+            "description": "Optional. Percentage of SoC at which the EV considers a fast charging\nprocess to end. (possible values: 0 - 100)",
             "format": "int32",
-            "title": "Optional. Percentage of SoC at which the EV considers a fast charging\nprocess to end. (possible values: 0 - 100)",
             "type": "integer"
           },
           "customData": {
@@ -9929,8 +9955,8 @@
             "type": "integer"
           },
           "evEnergyCapacity": {
+            "description": "Optional. Capacity of the electric vehicle battery (in Wh)",
             "format": "int32",
-            "title": "Optional. Capacity of the electric vehicle battery (in Wh)",
             "type": "integer"
           },
           "evMaxCurrent": {
@@ -9949,13 +9975,13 @@
             "type": "integer"
           },
           "fullSoC": {
+            "description": "Optional. Percentage of SoC at which the EV considers the battery fully\ncharged. (possible values: 0 - 100)",
             "format": "int32",
-            "title": "Optional. Percentage of SoC at which the EV considers the battery fully\ncharged. (possible values: 0 - 100)",
             "type": "integer"
           },
           "stateOfCharge": {
+            "description": "Optional. Energy available in the battery (in percent of the battery\ncapacity)",
             "format": "int32",
-            "title": "Optional. Energy available in the battery (in percent of the battery\ncapacity)",
             "type": "integer"
           }
         },
@@ -10330,7 +10356,7 @@
             "type": "string"
           },
           "id": {
-            "description": "Required. Master resource identifier, unique within an exchange context.\nIt is defined within the OCPP context as a positive Integer value\n(greater or equal to zero).",
+            "description": "Required. Unique id within an exchange context. It is defined within the\nOCPP context as a positive Integer value (greater or equal to zero).",
             "format": "int32",
             "type": "integer"
           },
@@ -10643,7 +10669,7 @@
         "description": "SalesTariffEntryType is a class (OCPP 2.0.1 Part 2, Datatypes, section\n2.39).",
         "properties": {
           "consumptionCost": {
-            "description": "Optional. At most 3 items.",
+            "description": "Optional. Defines additional means for further relative price information\nand/or alternative costs. At most 3 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp201.types.ConsumptionCostType",
               "type": "object"
@@ -10690,7 +10716,7 @@
             "type": "string"
           },
           "salesTariffEntry": {
-            "description": "Required. At most 1024 items.",
+            "description": "Required. Encapsulating element describing all relevant details for one\ntime interval of the SalesTariff. The number of SalesTariffEntry elements\nis limited by the parameter maxScheduleTuples. At most 1024 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp201.types.SalesTariffEntryType",
               "type": "object"
@@ -10954,7 +10980,7 @@
             "type": "string"
           },
           "valuesList": {
-            "description": "Optional. Allowed values when variable is Option/Member/SequenceList.\nOptionList: The (Actual) Variable value must be a single value from the\nreported (CSV) enumeration list. MemberList: The (Actual) Variable value\nmay be an (unordered) (sub-)set of the reported (CSV) valid values list.\nSequenceList: The (Actual) Variable value may be an ordered (priority,\netc) (sub-)set of the reported (CSV) valid values. This is a comma\nseparated list. The Configuration Variable ConfigurationValueSize can be\nused to limit SetVariableData.attributeValue and\nVariableCharacteristics.valueList. The max size of these values will\nalways remain equal. At most 1000 characters.",
+            "description": "Optional. Mandatory when dataType = OptionList, MemberList or SequenceList.\nvaluesList specifies the allowed values for the type. OptionList: The\n(Actual) Variable value must be a single value from the reported (CSV)\nenumeration list. MemberList: The (Actual) Variable value may be an\n(unordered) (sub-)set of the reported (CSV) valid values list.\nSequenceList: The (Actual) Variable value may be an ordered (priority, etc)\n(sub-)set of the reported (CSV) valid values. This is a comma separated\nlist. The Configuration Variable ConfigurationValueSize can be used to\nlimit SetVariableData.attributeValue and VariableCharacteristics.valueList.\nThe max size of these values will always remain equal. At most 1000\ncharacters.",
             "type": "string"
           }
         },
@@ -11049,7 +11075,7 @@
           },
           "registrationStatus": {
             "$ref": "#/components/schemas/ocpp21.types.RegistrationStatusEnumType",
-            "description": "The status in the last BootNotificationResponse that the engine sent.\nUnset (UNSPECIFIED) before the first one."
+            "description": "The status in the last BootNotificationResponse that the engine sent.\nNot set before the first one."
           },
           "stationId": {
             "description": "The Charging Station identity (Part 4, section 3.1.1).",
@@ -11463,7 +11489,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -11549,7 +11575,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -11574,7 +11600,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. (2.1) Detailed status information."
           }
         },
         "required": [
@@ -11599,7 +11625,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. (2.1) Detailed status information."
           }
         },
         "required": [
@@ -11902,7 +11928,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -12192,7 +12218,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           }
         },
         "required": [
@@ -12225,7 +12251,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Detailed status info."
+            "description": "Optional. (2.1) Detailed status information."
           }
         },
         "required": [
@@ -12279,7 +12305,7 @@
         "description": "ReportDERControlRequest is sent by the Charging Station (OCPP 2.1 Part 2,\nMessages, section 1.64).",
         "properties": {
           "curve": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Voltage/Frequency/Active/Reactive curve. At most 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.DERCurveGetType",
               "type": "object"
@@ -12291,7 +12317,7 @@
             "description": "Optional. A CustomDataType."
           },
           "enterService": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Enter service after trip parameters. At most 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.EnterServiceGetType",
               "type": "object"
@@ -12300,7 +12326,7 @@
             "type": "array"
           },
           "fixedPFAbsorb": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Fixed power factor setpoint when absorbing active power. At most\n24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.FixedPFGetType",
               "type": "object"
@@ -12309,7 +12335,7 @@
             "type": "array"
           },
           "fixedPFInject": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Fixed power factor setpoint when injecting active power. At most\n24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.FixedPFGetType",
               "type": "object"
@@ -12318,7 +12344,7 @@
             "type": "array"
           },
           "fixedVar": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Fixed reactive power setting. At most 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.FixedVarGetType",
               "type": "object"
@@ -12327,7 +12353,7 @@
             "type": "array"
           },
           "freqDroop": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Frequency-Watt parameterized mode. At most 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.FreqDroopGetType",
               "type": "object"
@@ -12336,7 +12362,7 @@
             "type": "array"
           },
           "gradient": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Gradient settings. At most 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.GradientGetType",
               "type": "object"
@@ -12345,7 +12371,7 @@
             "type": "array"
           },
           "limitMaxDischarge": {
-            "description": "Optional. At most 24 items.",
+            "description": "Optional. Limit maximum discharge as percentage of rated capability. At\nmost 24 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.LimitMaxDischargeGetType",
               "type": "object"
@@ -12662,7 +12688,7 @@
         "description": "AbsolutePriceScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.1). The AbsolutePriceScheduleType is modeled after the same type that is\ndefined in ISO 15118-20, such that if it is supplied by an EMSP as a signed\nEXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for\nISO 15118-20) does not change the digest and therefore does not invalidate\nthe signature.",
         "properties": {
           "additionalSelectedServices": {
-            "description": "Optional. Part of ISO 15118-20 price schedule. At most 5 items.",
+            "description": "Optional. A set of prices for optional services (e.g. valet, carwash). At\nmost 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.AdditionalSelectedServicesType",
               "type": "object"
@@ -12698,7 +12724,7 @@
             "type": "string"
           },
           "priceRuleStacks": {
-            "description": "Required. Part of ISO 15118-20 price schedule. At most 1024 items.",
+            "description": "Required. A set of pricing rules for parking and energy costs. At most 1024\nitems.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.PriceRuleStackType",
               "type": "object"
@@ -12716,7 +12742,7 @@
             "type": "integer"
           },
           "taxRules": {
-            "description": "Optional. Part of ISO 15118-20 price schedule. At most 10 items.",
+            "description": "Optional. Describes the applicable tax rule(s) for this price schedule. At\nmost 10 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.TaxRuleType",
               "type": "object"
@@ -12852,7 +12878,7 @@
         "type": "object"
       },
       "ocpp21.types.AuthorizationStatusEnumType": {
-        "description": "AuthorizationStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.3). Current status of the ID Token.\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed. (Only relevant for the response to a\nTransactionEventRequest(eventType=Started).).\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is invalid. Not allowed for charging.\n - NoCredit: Identifier is valid, but EV Driver doesn’t have enough credit to start\ncharging. Not allowed for charging.\n - NotAllowedTypeEVSE: Identifier is valid, but not allowed to charge at this type of EVSE.\n - NotAtThisLocation: Identifier is valid, but not allowed to charge at this location.\n - NotAtThisTime: Identifier is valid, but not allowed to charge at this location at this\ntime.\n - Unknown: Identifier is unknown. Not allowed for charging.",
+        "description": "AuthorizationStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.3). Current status of the ID Token.\n\n - Accepted: Identifier is allowed for charging.\n - Blocked: Identifier has been blocked. Not allowed for charging.\n - ConcurrentTx: Identifier is already involved in another transaction and multiple\ntransactions are not allowed. (Only relevant for the response to a\nTransactionEventRequest(eventType=Started).)\n - Expired: Identifier has expired. Not allowed for charging.\n - Invalid: Identifier is invalid. Not allowed for charging.\n - NoCredit: Identifier is valid, but EV Driver doesn’t have enough credit to start\ncharging. Not allowed for charging.\n - NotAllowedTypeEVSE: Identifier is valid, but not allowed to charge at this type of EVSE.\n - NotAtThisLocation: Identifier is valid, but not allowed to charge at this location.\n - NotAtThisTime: Identifier is valid, but not allowed to charge at this location at this\ntime.\n - Unknown: Identifier is unknown. Not allowed for charging.",
         "enum": [
           "Accepted",
           "Blocked",
@@ -12952,7 +12978,7 @@
             "description": "Required. Indicates the type of the requested certificate(s)."
           },
           "childCertificateHashData": {
-            "description": "Optional. At most 4 items.",
+            "description": "Optional. Information to identify the child certificate(s). At most 4\nitems.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.CertificateHashDataType",
               "type": "object"
@@ -13373,7 +13399,7 @@
             "type": "number"
           },
           "v2xFreqWattCurve": {
-            "description": "Optional. (2.1) A point of a frequency-watt curve. At most 20 items.",
+            "description": "Optional. (2.1) Only required when operationMode = LocalFrequency. When\nused it must contain at least two coordinates to specify a power-frequency\ntable to use during this period. The table determines the value of setpoint\npower for a given frequency. chargingRateUnit must be W for LocalFrequency\ncontrol. At most 20 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.V2XFreqWattPointType",
               "type": "object"
@@ -13382,7 +13408,7 @@
             "type": "array"
           },
           "v2xSignalWattCurve": {
-            "description": "Optional. (2.1) A point of a signal-watt curve. At most 20 items.",
+            "description": "Optional. (2.1) Only used, but not required, when operationMode =\nLocalFrequency. When used it must contain at least two coordinates to\nspecify a signal-frequency curve to use during this period. The curve\ndetermines the value of setpoint power for a given signal. chargingRateUnit\nmust be W for LocalFrequency control. At most 20 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.V2XSignalWattPointType",
               "type": "object"
@@ -13676,7 +13702,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Additional info on status."
           },
           "tariffId": {
             "description": "Optional. Id of tariff for which status is reported. If no tariffs were\nfound, then this field is absent, and status will be `NoTariff`. At most\n60 characters.",
@@ -13785,7 +13811,7 @@
         "description": "ConsumptionCostType is a class (OCPP 2.1 Part 2, Datatypes, section 2.29).",
         "properties": {
           "cost": {
-            "description": "Required. At most 3 items.",
+            "description": "Required. This field contains the cost details. At most 3 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.CostType",
               "type": "object"
@@ -13808,12 +13834,11 @@
         "type": "object"
       },
       "ocpp21.types.ControlModeEnumType": {
-        "description": "- ScheduledControl: Scheduled control mode, EVSE provides up to three schedules for EV to\nchoose from. EV follows the selected schedule.\n - DynamicControl: Dynamic control mode, EVSE executes a single schedule by sending setpoints\nto EV at every interval.",
+        "description": "ControlModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.25). (2.1) Indicates whether EV wants to operate in Dynamic or Scheduled\nmode. When absent, Scheduled mode is assumed for backwards compatibility.\nISO 15118-20: ServiceSelectionReq(SelectedEnergyTransferService)\n\n - ScheduledControl: Scheduled control mode, EVSE provides up to three schedules for EV to\nchoose from. EV follows the selected schedule.\n - DynamicControl: Dynamic control mode, EVSE executes a single schedule by sending setpoints\nto EV at every interval.",
         "enum": [
           "ScheduledControl",
           "DynamicControl"
         ],
-        "title": "ControlModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.25). (2.1) Indicates whether EV wants to operate in Dynamic or Scheduled\nmode. When absent, Scheduled mode is assumed for backwards compatibility.\nISO 15118-20: ServiceSelectionReq(SelectedEnergyTransferService)",
         "type": "string"
       },
       "ocpp21.types.CostDetailsType": {
@@ -13982,6 +14007,7 @@
         "type": "object"
       },
       "ocpp21.types.DERChargingParametersType": {
+        "description": "DERChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.34). (2.1) DERChargingParametersType is used in ChargingNeedsType during\nan ISO 15118-20 session for AC_BPT_DER to report the inverter settings\nrelated to DER control that were agreed between EVSE and EV. Fields\nstarting with \"ev\" contain values from the EV. Other fields contain a value\nthat is supported by both EV and EVSE. DERChargingParametersType type is\nonly relevant in case of an ISO 15118-20 AC_BPT_DER/AC_DER charging\nsession. NOTE: All these fields have values greater or equal to zero (i.e.\nare non-negative)",
         "properties": {
           "customData": {
             "description": "Optional. A CustomDataType."
@@ -14051,11 +14077,11 @@
             "type": "number"
           },
           "evSupportedDERControl": {
+            "description": "Optional. DER control functions supported by EV. ISO 15118-20:\nDER_BPT_AC_CPDReqEnergyTransferModeType:DERControlFunctions (bitmap)",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.DERControlEnumType"
             },
             "minItems": 1,
-            "title": "Optional. DER control functions supported by EV. ISO 15118-20:\nDER_BPT_AC_CPDReqEnergyTransferModeType:DERControlFunctions (bitmap)",
             "type": "array"
           },
           "evUnderExcitedMaxDischargePower": {
@@ -14159,7 +14185,6 @@
             "type": "number"
           }
         },
-        "title": "DERChargingParametersType is a class (OCPP 2.1 Part 2, Datatypes, section\n2.34). (2.1) DERChargingParametersType is used in ChargingNeedsType during\nan ISO 15118-20 session for AC_BPT_DER to report the inverter settings\nrelated to DER control that were agreed between EVSE and EV. Fields\nstarting with \"ev\" contain values from the EV. Other fields contain a value\nthat is supported by both EV and EVSE. DERChargingParametersType type is\nonly relevant in case of an ISO 15118-20 AC_BPT_DER/AC_DER charging\nsession. NOTE: All these fields have values greater or equal to zero (i.e.\nare non-negative)",
         "type": "object"
       },
       "ocpp21.types.DERControlEnumType": {
@@ -14223,7 +14248,7 @@
             "type": "boolean"
           },
           "isSuperseded": {
-            "title": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
+            "description": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
             "type": "boolean"
           }
         },
@@ -14261,7 +14286,7 @@
         "description": "DERCurveType is a class (OCPP 2.1 Part 2, Datatypes, section 2.37).",
         "properties": {
           "curveData": {
-            "description": "Required. At most 10 items.",
+            "description": "Required. Coordinates of the DER curve. X-axis is determined by curveType.\nY-axis is determined by yUnit. At most 10 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.DERCurvePointsType",
               "type": "object"
@@ -14281,8 +14306,8 @@
             "description": "Optional. Hysteresis parameters for curve."
           },
           "priority": {
+            "description": "Required. Priority of curve (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of curve (0=highest)",
             "type": "integer"
           },
           "reactivePowerParams": {
@@ -14626,8 +14651,8 @@
             "type": "number"
           },
           "priority": {
+            "description": "Required. Priority of setting (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of setting (0=highest)",
             "type": "integer"
           },
           "rampRate": {
@@ -14859,8 +14884,8 @@
             "type": "boolean"
           },
           "priority": {
+            "description": "Required. Priority of setting (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of setting (0=highest)",
             "type": "integer"
           },
           "startTime": {
@@ -14918,8 +14943,8 @@
             "type": "number"
           },
           "priority": {
+            "description": "Required. Priority of setting (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of setting (0=highest)",
             "type": "integer"
           },
           "setpoint": {
@@ -14962,7 +14987,7 @@
             "type": "boolean"
           },
           "isSuperseded": {
-            "title": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
+            "description": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
             "type": "boolean"
           }
         },
@@ -14993,8 +15018,8 @@
             "type": "number"
           },
           "priority": {
+            "description": "Required. Priority of setting (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of setting (0=highest)",
             "type": "integer"
           },
           "responseTime": {
@@ -15113,7 +15138,7 @@
           },
           "attributeStatusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed attribute status information."
           },
           "attributeType": {
             "$ref": "#/components/schemas/ocpp21.types.AttributeEnumType",
@@ -15411,7 +15436,7 @@
             "type": "boolean"
           },
           "isSuperseded": {
-            "title": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
+            "description": "Required. True if this setting is superseded by a higher priority setting\n(i.e. lower value of priority)",
             "type": "boolean"
           },
           "limitMaxDischarge": {
@@ -15438,7 +15463,7 @@
             "type": "number"
           },
           "pctMaxDischargePower": {
-            "description": "Optional. Only for PowerMonitoring. The value specifies a percentage (0 to\n100) of the rated maximum discharge power of EV. The PowerMonitoring curve\nbecomes active when power exceeds this percentage.",
+            "description": "Optional. Should be treated as required (errata 2026-09, item 2.28). The\nvalue specifies a percentage (0 to 100) of the rated maximum discharge\npower of EV. If present, the PowerMonitoring MonitoringMustTrip curve\nbecomes active when power exceeds this percentage.",
             "type": "number"
           },
           "powerMonitoringMustTrip": {
@@ -15446,8 +15471,8 @@
             "description": "Optional. The curve is an interpolation of data points where the x-axis\nvalues are time in seconds and the y-axis values refer to the percentage\nvalue of the rated EVMaximumDischargePower, reported in the\nChargeParameterDiscoveryRequest message. The value lies between 0 and 100.\nThe curve is activated when the power value measured via the ExternalMeter\nvalue reported in the ChargeLoopRes is higher than the\npctMaxDischargePower defined above. If the power does not stay within the\ndefined curve for the respective time period, the EV must trip."
           },
           "priority": {
+            "description": "Required. Priority of setting (0=highest)",
             "format": "int32",
-            "title": "Required. Priority of setting (0=highest)",
             "type": "integer"
           },
           "startTime": {
@@ -15583,7 +15608,7 @@
         "description": "MessageContentType is a class (OCPP 2.1 Part 2, Datatypes, section 2.66).\nContains message details, for a message to be displayed on a Charging\nStation.",
         "properties": {
           "content": {
-            "description": "Required. (2.1) Required. Message contents. Maximum length supported by\nCharging Station is given in\nOCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length\ndefaults to 1024. At most 1024 characters.",
+            "description": "Required. (2.1) Message contents. Maximum length supported by Charging\nStation is given in\nOCPPCommCtrlr.FieldLength[\"MessageContentType.content\"]. Maximum length\ndefaults to 1024. At most 1024 characters.",
             "type": "string"
           },
           "customData": {
@@ -15722,12 +15747,11 @@
         "type": "object"
       },
       "ocpp21.types.MobilityNeedsModeEnumType": {
-        "description": "- EVCC: Only EV determines min/target SOC and departure time.\n - EVCC_SECC: Charging station or CSMS may also update min/target SOC and departure\ntime.",
+        "description": "MobilityNeedsModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.64). (2.1) Value of EVCC indicates that EV determines min/target\nSOC and departure time. A value of EVCC_SECC indicates that charging station\nor CSMS may also update min/target SOC and departure time. ISO 15118-20:\nServiceSelectionReq(SelectedEnergyTransferService)\n\n - EVCC: Only EV determines min/target SOC and departure time.\n - EVCC_SECC: Charging station or CSMS may also update min/target SOC and departure\ntime.",
         "enum": [
           "EVCC",
           "EVCC_SECC"
         ],
-        "title": "MobilityNeedsModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.64). (2.1) Value of EVCC indicates that EV determines min/target\nSOC and departure time. A value of EVCC_SECC indicates that charging station\nor CSMS may also update min/target SOC and departure time. ISO 15118-20:\nServiceSelectionReq(SelectedEnergyTransferService)",
         "type": "string"
       },
       "ocpp21.types.ModemType": {
@@ -15962,7 +15986,7 @@
             "description": "Optional. Power threshold in W at which the overstay applies."
           },
           "overstayRule": {
-            "description": "Required. Part of ISO 15118-20 price schedule. At most 5 items.",
+            "description": "Required. Overstay rules that will be applied. At most 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.OverstayRuleType",
               "type": "object"
@@ -16111,7 +16135,7 @@
             "type": "integer"
           },
           "priceLevelScheduleEntries": {
-            "description": "Required. Part of ISO 15118-20 price schedule. At most 100 items.",
+            "description": "Required. List of entries of the schedule. At most 100 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.PriceLevelScheduleEntryType",
               "type": "object"
@@ -16149,12 +16173,12 @@
             "description": "Optional. A CustomDataType."
           },
           "duration": {
-            "description": "Required. Duration of the stack of price rules. he amount of seconds that\ndefine the duration of the given PriceRule(s).",
+            "description": "Required. Duration of the stack of price rules. The amount of seconds that\ndefine the duration of the given PriceRule(s).",
             "format": "int32",
             "type": "integer"
           },
           "priceRule": {
-            "description": "Required. Part of ISO 15118-20 price schedule. At most 8 items.",
+            "description": "Required. Contains the price rules. At most 8 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.PriceRuleType",
               "type": "object"
@@ -16189,7 +16213,7 @@
             "description": "Optional. Cost of parking. Mandatory whenever a parking fee applies."
           },
           "parkingFeePeriod": {
-            "description": "Optional. The duration of the parking fee period (in seconds). When the\ntime enters into a ParkingFeePeriod, the ParkingFee will apply to the\nsession. .",
+            "description": "Optional. The duration of the parking fee period (in seconds). When the\ntime enters into a ParkingFeePeriod, the ParkingFee will apply to the\nsession.",
             "format": "int32",
             "type": "integer"
           },
@@ -16224,7 +16248,7 @@
             "type": "number"
           },
           "taxRates": {
-            "description": "Optional. Tax percentage. At most 5 items.",
+            "description": "Optional. Tax percentages that were used to calculate inclTax from exclTax\n(for displaying/printing on invoices). At most 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.TaxRateType",
               "type": "object"
@@ -16267,8 +16291,8 @@
             "description": "Optional. A CustomDataType."
           },
           "exponent": {
+            "description": "Required. The exponent to base 10 (dec)",
             "format": "int32",
-            "title": "Required. The exponent to base 10 (dec)",
             "type": "integer"
           },
           "value": {
@@ -16428,7 +16452,7 @@
         "type": "object"
       },
       "ocpp21.types.RequestStartStopStatusEnumType": {
-        "description": "RequestStartStopStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.87). Status indicating whether Charging Station\naccepts the request to stop a transaction.\n\n - Accepted: Command will be executed.\n - Rejected: Command will not be executed.",
+        "description": "RequestStartStopStatusEnumType is an enumeration (OCPP 2.1 Part 2,\nDatatypes, section 3.87). The result of a RequestStartTransactionRequest or\nRequestStopTransactionRequest.\n\n - Accepted: Command will be executed.\n - Rejected: Command will not be executed.",
         "enum": [
           "Accepted",
           "Rejected"
@@ -16468,7 +16492,7 @@
         "description": "SalesTariffEntryType is a class (OCPP 2.1 Part 2, Datatypes, section 2.85).",
         "properties": {
           "consumptionCost": {
-            "description": "Optional. At most 3 items.",
+            "description": "Optional. Defines additional means for further relative price information\nand/or alternative costs. At most 3 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.ConsumptionCostType",
               "type": "object"
@@ -16515,7 +16539,7 @@
             "type": "string"
           },
           "salesTariffEntry": {
-            "description": "Required. At most 1024 items.",
+            "description": "Required. Encapsulating element describing all relevant details for one\ntime interval of the SalesTariff. The number of SalesTariffEntry elements\nis limited by the parameter maxScheduleTuples. At most 1024 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.SalesTariffEntryType",
               "type": "object"
@@ -16646,7 +16670,7 @@
           },
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed status information."
           },
           "type": {
             "$ref": "#/components/schemas/ocpp21.types.MonitorEnumType",
@@ -16726,7 +16750,7 @@
           },
           "attributeStatusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
-            "description": "Optional. Element providing more information about the status."
+            "description": "Optional. Detailed attribute status information."
           },
           "attributeType": {
             "$ref": "#/components/schemas/ocpp21.types.AttributeEnumType",
@@ -16819,7 +16843,7 @@
             "description": "Optional. A CustomDataType."
           },
           "t": {
-            "description": "Required. Offset relative to basetime of this message. basetime + t is\ntimestamp of recorded value.",
+            "description": "Required. Offset in seconds relative to basetime of this message. basetime\n+ t is timestamp of recorded value.",
             "type": "number"
           },
           "v": {
@@ -16932,7 +16956,7 @@
             "type": "string"
           },
           "validFromDate": {
-            "title": "Optional. Start date in local time, for example: 2015-12-24. Valid from\nthis day (inclusive). Format as per RFC 3339: full-date. Regex:\n([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])",
+            "description": "Optional. Start date in local time, for example: 2015-12-24. Valid from\nthis day (inclusive). Format as per RFC 3339: full-date. Regex:\n([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])",
             "type": "string"
           },
           "validToDate": {
@@ -17023,7 +17047,7 @@
             "type": "string"
           },
           "validFromDate": {
-            "title": "Optional. Start date in local time, for example: 2015-12-24. Valid from\nthis day (inclusive). Format as per RFC 3339: full-date. Regex:\n([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])",
+            "description": "Optional. Start date in local time, for example: 2015-12-24. Valid from\nthis day (inclusive). Format as per RFC 3339: full-date. Regex:\n([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])",
             "type": "string"
           },
           "validToDate": {
@@ -17078,7 +17102,7 @@
             "type": "array"
           },
           "taxRates": {
-            "description": "Optional. Tax percentage. At most 5 items.",
+            "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted,\nno tax is applicable. Not providing a tax is different from 0% tax, which\nwould be a value of 0.0 here. At most 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.TaxRateType",
               "type": "object"
@@ -17128,7 +17152,7 @@
             "type": "array"
           },
           "taxRates": {
-            "description": "Optional. Tax percentage. At most 5 items.",
+            "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted,\nno tax is applicable. Not providing a tax is different from 0% tax, which\nwould be a value of 0.0 here. At most 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.TaxRateType",
               "type": "object"
@@ -17152,12 +17176,11 @@
         "type": "string"
       },
       "ocpp21.types.TariffKindEnumType": {
-        "description": "- DefaultTariff: Default tariff.\n - DriverTariff: Driver-specific tariff.",
+        "description": "TariffKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.100). Kind of tariff (driver/default)\n\n - DefaultTariff: Default tariff.\n - DriverTariff: Driver-specific tariff.",
         "enum": [
           "DefaultTariff",
           "DriverTariff"
         ],
-        "title": "TariffKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section\n3.100). Kind of tariff (driver/default)",
         "type": "string"
       },
       "ocpp21.types.TariffSetStatusEnumType": {
@@ -17207,7 +17230,7 @@
             "type": "array"
           },
           "taxRates": {
-            "description": "Optional. Tax percentage. At most 5 items.",
+            "description": "Optional. Applicable tax percentages for this tariff dimension. If omitted,\nno tax is applicable. Not providing a tax is different from 0% tax, which\nwould be a value of 0.0 here. At most 5 items.",
             "items": {
               "$ref": "#/components/schemas/ocpp21.types.TaxRateType",
               "type": "object"

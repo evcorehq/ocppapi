@@ -35,8 +35,8 @@ NotifyEVChargingNeeds              use cases K15 and K17, with the answer
 NotifyEVChargingSchedule           use cases K15 to K17, with the answer
 ```
 
-When the engine refuses a CALL, no event above tells of it. This one does, with
-the payload as the Charging Station sent it:
+One more event tells of a CALL that broke a rule of the spec, or whose Action
+the engine does not handle, with the payload as the Charging Station sent it:
 
 ```text
 CallRefused                        the engine answered with a CALLERROR

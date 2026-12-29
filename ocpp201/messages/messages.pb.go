@@ -29,10 +29,15 @@ type AuthorizeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This contains the identifier that needs to be authorized.
 	IdToken *types.IdTokenType `protobuf:"bytes,1,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
-	// Optional. The X.509 certificate presented by EV and encoded in PEM format.
-	// At most 5500 characters.
+	// Optional. The X.509 certificate chain presented by EV and encoded in PEM
+	// format. Order of certificates in chain is from leaf up to (but excluding)
+	// root certificate. Only needed in case of central contract validation when
+	// Charging Station cannot validate the contract certificate. At most 5500
+	// characters.
 	Certificate *string `protobuf:"bytes,2,opt,name=certificate,proto3,oneof" json:"certificate,omitempty"`
-	// Optional. At most 4 items.
+	// Optional. Contains the information needed to verify the EV Contract
+	// Certificate via OCSP. Not needed if certificate is provided. At most 4
+	// items.
 	Iso15118CertificateHashData []*types.OCSPRequestDataType `protobuf:"bytes,3,rep,name=iso15118_certificate_hash_data,json=iso15118CertificateHashData,proto3" json:"iso15118_certificate_hash_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -245,7 +250,7 @@ type BootNotificationResponse struct {
 	// Required. This contains whether the Charging Station has been registered
 	// within the CSMS.
 	Status types.RegistrationStatusEnumType `protobuf:"varint,3,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.RegistrationStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,4,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -514,7 +519,7 @@ type DataTransferResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This indicates the success or failure of the data transfer.
 	Status types.DataTransferStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.DataTransferStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Data without specified length or format, in response to
 	// request. Any JSON value, as JSON text.
@@ -781,10 +786,13 @@ type Get15118EVCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Indicates whether the message was processed properly.
 	Status types.Iso15118EVCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.Iso15118EVCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Required. Raw CertificateInstallationRes response for the EV, Base64
-	// encoded. At most 5600 characters.
+	// encoded. The Charging Station can let the CSMS know it supports a higher
+	// field size by reporting this using the device model as
+	// OCPPCommCtrlr.FieldLength["Get15118EVCertificateResponse.exiResponse"] =
+	// <New max length>. At most 5600 characters.
 	ExiResponse string `protobuf:"bytes,3,opt,name=exi_response,json=exiResponse,proto3" json:"exi_response,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -913,7 +921,7 @@ type GetCertificateStatusResponse struct {
 	// Required. This indicates whether the charging station was able to retrieve
 	// the OCSP certificate status.
 	Status types.GetCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GetCertificateStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. OCSPResponse class as defined in IETF RFC 6960. DER encoded (as
 	// defined in IETF RFC 6960), and then base64 encoded. MAY only be omitted
@@ -1789,7 +1797,7 @@ type NotifyEVChargingNeedsResponse struct {
 	// successfully. It does not imply that the evChargingNeeds can be met with
 	// the current charging profile.
 	Status types.NotifyEVChargingNeedsStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.NotifyEVChargingNeedsStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1932,7 +1940,7 @@ type NotifyEVChargingScheduleResponse struct {
 	// Required. Returns whether the CSMS has been able to process the message
 	// successfully. It does not imply any approval of the charging schedule.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2993,7 +3001,7 @@ type SignCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Specifies whether the CSMS can process the request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GenericStatusEnumType" json:"status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

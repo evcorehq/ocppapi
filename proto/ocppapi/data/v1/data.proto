@@ -33,7 +33,8 @@ service DataService {
   rpc GetState(GetStateRequest) returns (GetStateResponse);
 
   // GetTransaction returns one transaction, with all that the station reported
-  // about it.
+  // about it. A station that changed its version can have two transactions with
+  // the same id: GetTransaction returns the one of the newest version.
   rpc GetTransaction(GetTransactionRequest) returns (GetTransactionResponse);
 
   // ListTransactions returns the transactions of a station, in pages, the
@@ -114,7 +115,7 @@ message ListTransactionsRequest {
 message ListTransactionsResponse {
   // The transactions of the page, the newest first. Those of the newest OCPP
   // version come first when the station changed its version. Empty when the
-  // station has none.
+  // station has none, and when the engine does not know the station.
   repeated Transaction transactions = 1;
 
   // The page_token of the next page. Empty on the last page.

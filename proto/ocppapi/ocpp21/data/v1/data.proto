@@ -14,7 +14,7 @@ message ChargingStation {
   string station_id = 1;
 
   // The status in the last BootNotificationResponse that the engine sent.
-  // Unset (UNSPECIFIED) before the first one.
+  // Not set before the first one.
   ocppapi.ocpp21.types.v1.RegistrationStatusEnumType registration_status = 2;
 
   // The last BootNotificationRequest. Unset before the first one.
