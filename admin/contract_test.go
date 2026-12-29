@@ -7,101 +7,86 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocppapi/admin"
+	"github.com/evcorehq/ocppapi/internal/testutil"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 )
 
-// The service manages stations and their credentials, and nothing else.
-func TestAdministrationService_operations(t *testing.T) {
+// One service manages stations and their credentials, the other one operators
+// and their tokens. Neither does anything else.
+func TestServices_operations(t *testing.T) {
 	t.Parallel()
 
-	methods := admin.File_ocppapi_admin_v1_admin_proto.Services().
-		ByName("AdministrationService").Methods()
-	got := make([]string, methods.Len())
-
-	for i := range got {
-		got[i] = string(methods.Get(i).Name())
-	}
-
-	want := []string{
-		"CreateStation", "GetStation", "ListStations", "SetSecurityProfile",
-		"SetAuthorizationKey", "SetCertificateSubject", "DeleteStation",
-	}
-
-	if !slices.Equal(got, want) {
-		t.Errorf("AdministrationService = %v, want %v", got, want)
+	for _, test := range []struct {
+		file protoreflect.FileDescriptor
+		want []string
+	}{
+		{admin.File_ocppapi_admin_v1_admin_proto, []string{
+			"CreateStation", "GetStation", "ListStations",
+			"SetSecurityProfile", "SetAuthorizationKey",
+			"SetCertificateSubject", "DeleteStation",
+		}},
+		{admin.File_ocppapi_admin_v1_operator_proto, []string{
+			"CreateOperator", "GetOperator", "ListOperators",
+			"RenameOperator", "SetOperatorDecider", "ReplaceOperatorToken",
+			"DeleteOperator",
+		}},
+	} {
+		got := testutil.MethodNames(t, test.file)
+		if !slices.Equal(got, test.want) {
+			t.Errorf("%s = %v, want %v", test.file.Path(), got, test.want)
+		}
 	}
 }
 
-// The operator service manages operators and their tokens.
-func TestOperatorService_operations(t *testing.T) {
+// Every field with a password or a token carries debug_redact, so that a tool
+// that prints a message can hide it (A01.FR.09). Only these messages have one:
+// Station and Operator never show a secret.
+func TestSecrets_redacted(t *testing.T) {
 	t.Parallel()
 
-	methods := admin.File_ocppapi_admin_v1_operator_proto.Services().
-		ByName("OperatorService").Methods()
-	got := make([]string, methods.Len())
-
-	for i := range got {
-		got[i] = string(methods.Get(i).Name())
+	passwords := []protoreflect.Name{
+		"CreateStationRequest", "CreateStationResponse",
+		"SetAuthorizationKeyRequest", "SetAuthorizationKeyResponse",
 	}
 
-	want := []string{
-		"CreateOperator", "GetOperator", "ListOperators", "RenameOperator",
-		"SetOperatorDecider", "ReplaceOperatorToken", "DeleteOperator",
-	}
+	for name, test := range map[protoreflect.Name]struct {
+		file protoreflect.FileDescriptor
+		want []protoreflect.Name
+	}{
+		"authorization_key": {
+			admin.File_ocppapi_admin_v1_admin_proto, passwords,
+		},
+		"basic_auth_password": {
+			admin.File_ocppapi_admin_v1_admin_proto, passwords,
+		},
+		"api_token": {
+			admin.File_ocppapi_admin_v1_operator_proto,
+			[]protoreflect.Name{
+				"CreateOperatorResponse", "ReplaceOperatorTokenResponse",
+			},
+		},
+	} {
+		var got []protoreflect.Name
 
-	if !slices.Equal(got, want) {
-		t.Errorf("OperatorService = %v, want %v", got, want)
-	}
-}
+		for index := range test.file.Messages().Len() {
+			message := test.file.Messages().Get(index)
 
-// Every field with an API token carries debug_redact, and Operator has no
-// such field: the engine keeps only a hash.
-func TestAPIToken_redacted(t *testing.T) {
-	t.Parallel()
+			field := message.Fields().ByName(name)
+			if field == nil {
+				continue
+			}
 
-	const token protoreflect.Name = "api_token"
+			got = append(got, message.Name())
 
-	messages := admin.File_ocppapi_admin_v1_operator_proto.Messages()
-	for i := range messages.Len() {
-		field := messages.Get(i).Fields().ByName(token)
-		if field == nil {
-			continue
+			options, isField := field.Options().(*descriptorpb.FieldOptions)
+			if !isField || !options.GetDebugRedact() {
+				t.Errorf("%s has no debug_redact", field.FullName())
+			}
 		}
 
-		options, isField := field.Options().(*descriptorpb.FieldOptions)
-		if !isField || !options.GetDebugRedact() {
-			t.Errorf("%s has no debug_redact", field.FullName())
+		if !slices.Equal(got, test.want) {
+			t.Errorf("%s is in %v, want %v", name, got, test.want)
 		}
-	}
-
-	if messages.ByName("Operator").Fields().ByName(token) != nil {
-		t.Error("Operator must not carry the token")
-	}
-}
-
-// Every field with a password carries debug_redact, so that a tool that
-// prints a message can hide it, and Station has no such field (OCPP 1.6
-// Security Whitepaper, A01.FR.08 and A01.FR.09).
-func TestAuthorizationKey_redacted(t *testing.T) {
-	t.Parallel()
-
-	const key protoreflect.Name = "authorization_key"
-
-	messages := admin.File_ocppapi_admin_v1_admin_proto.Messages()
-	for i := range messages.Len() {
-		field := messages.Get(i).Fields().ByName(key)
-		if field == nil {
-			continue
-		}
-
-		options, isField := field.Options().(*descriptorpb.FieldOptions)
-		if !isField || !options.GetDebugRedact() {
-			t.Errorf("%s has no debug_redact", field.FullName())
-		}
-	}
-
-	if messages.ByName("Station").Fields().ByName(key) != nil {
-		t.Error("Station must not carry the password")
 	}
 }

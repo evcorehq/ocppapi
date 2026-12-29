@@ -3,6 +3,7 @@
 package gateway_test
 
 import (
+	"maps"
 	"slices"
 	"testing"
 
@@ -16,18 +17,6 @@ const (
 	gatewayMessage protoreflect.Name = "GatewayMessage"
 	coreMessage    protoreflect.Name = "CoreMessage"
 	gatewayIDName                    = "gateway_id"
-)
-
-// The envelope fields that every message carries.
-const (
-	stationIDField    protoreflect.FieldNumber = 1
-	connectionIDField protoreflect.FieldNumber = 2
-	gatewayIDField    protoreflect.FieldNumber = 6
-	subprotocolField  protoreflect.FieldNumber = 7
-	gatewayTraceField protoreflect.FieldNumber = 8
-	coreTraceField    protoreflect.FieldNumber = 7
-	gatewaySlugField  protoreflect.FieldNumber = 9
-	coreSlugField     protoreflect.FieldNumber = 8
 )
 
 // message returns the descriptor of the named message of the contract.
@@ -73,7 +62,7 @@ func bodyFields(t *testing.T, name protoreflect.Name) []string {
 func TestGatewayMessage_body(t *testing.T) {
 	t.Parallel()
 
-	got := bodyFields(t, "GatewayMessage")
+	got := bodyFields(t, gatewayMessage)
 	want := []string{"connect", "frame", "closed"}
 
 	if !slices.Equal(got, want) {
@@ -86,7 +75,7 @@ func TestGatewayMessage_body(t *testing.T) {
 func TestCoreMessage_body(t *testing.T) {
 	t.Parallel()
 
-	got := bodyFields(t, "CoreMessage")
+	got := bodyFields(t, coreMessage)
 	want := []string{"connect_result", "send", "close", "frame_handled"}
 
 	if !slices.Equal(got, want) {
@@ -106,99 +95,39 @@ func TestCoreInput_body(t *testing.T) {
 	}
 }
 
-// Both envelopes carry the station id, which is the queue key, and the
-// connection id.
-func TestEnvelopes_keys(t *testing.T) {
+// Both envelopes carry the operator slug and the station id, which make the
+// queue key, the connection id, the gateway node, and the trace context. A
+// GatewayMessage carries also the agreed subprotocol, which picks the version
+// engine, and the run of the node, which gets the answer. A number never
+// changes, because messages wait in the queue during an update.
+func TestEnvelopes_fields(t *testing.T) {
 	t.Parallel()
 
-	for _, name := range []protoreflect.Name{"GatewayMessage", "CoreMessage"} {
-		fields := message(t, name).Fields()
+	type fields map[protoreflect.FieldNumber]protoreflect.Name
 
-		station := fields.ByNumber(stationIDField)
-		if station == nil || station.Name() != "station_id" {
-			t.Errorf("%s: field %d is not station_id", name, stationIDField)
-		}
-
-		conn := fields.ByNumber(connectionIDField)
-		if conn == nil || conn.Name() != "connection_id" {
-			t.Errorf("%s: field %d is not connection_id",
-				name, connectionIDField)
-		}
-	}
-}
-
-// fieldName returns the name of the field with the given number of the named
-// message, or "" when it has none.
-func fieldName(
-	t *testing.T,
-	name protoreflect.Name,
-	number protoreflect.FieldNumber,
-) protoreflect.Name {
-	t.Helper()
-
-	field := message(t, name).Fields().ByNumber(number)
-	if field == nil {
-		return ""
-	}
-
-	return field.Name()
-}
-
-// Both envelopes name the gateway node, so the queue can route a
-// CoreMessage and the core can rebuild a station's state from any
-// GatewayMessage.
-func TestEnvelopes_gatewayID(t *testing.T) {
-	t.Parallel()
-
-	for _, name := range []protoreflect.Name{gatewayMessage, coreMessage} {
-		got := fieldName(t, name, gatewayIDField)
-		if got != gatewayIDName {
-			t.Errorf("%s: field %d = %q, want gateway_id",
-				name, gatewayIDField, got)
-		}
-	}
-}
-
-// A GatewayMessage carries the agreed subprotocol, which picks the version
-// engine.
-func TestGatewayMessage_subprotocol(t *testing.T) {
-	t.Parallel()
-
-	got := fieldName(t, gatewayMessage, subprotocolField)
-	if got != "subprotocol" {
-		t.Errorf("GatewayMessage field %d = %q, want subprotocol",
-			subprotocolField, got)
-	}
-}
-
-// Both envelopes carry the trace context, so a trace crosses the queue in both
-// directions.
-func TestEnvelopes_traceparent(t *testing.T) {
-	t.Parallel()
-
-	for name, number := range map[protoreflect.Name]protoreflect.FieldNumber{
-		gatewayMessage: gatewayTraceField,
-		coreMessage:    coreTraceField,
+	for name, want := range map[protoreflect.Name]fields{
+		gatewayMessage: {
+			1: "station_id", 2: "connection_id", 6: gatewayIDName,
+			7: "subprotocol", 8: "traceparent", 9: "operator_slug",
+			10: "boot_id",
+		},
+		coreMessage: {
+			1: "station_id", 2: "connection_id", 6: gatewayIDName,
+			7: "traceparent", 8: "operator_slug",
+		},
 	} {
-		got := fieldName(t, name, number)
-		if got != "traceparent" {
-			t.Errorf("%s field %d = %q, want traceparent", name, number, got)
+		got := fields{}
+		list := message(t, name).Fields()
+
+		for index := range list.Len() {
+			field := list.Get(index)
+			if field.ContainingOneof() == nil {
+				got[field.Number()] = field.Name()
+			}
 		}
-	}
-}
 
-// Both envelopes name the operator, because a station id is unique only for
-// one operator.
-func TestEnvelopes_operatorSlug(t *testing.T) {
-	t.Parallel()
-
-	for name, number := range map[protoreflect.Name]protoreflect.FieldNumber{
-		gatewayMessage: gatewaySlugField,
-		coreMessage:    coreSlugField,
-	} {
-		got := fieldName(t, name, number)
-		if got != "operator_slug" {
-			t.Errorf("%s field %d = %q, want operator_slug", name, number, got)
+		if !maps.Equal(got, want) {
+			t.Errorf("%s has the fields %v, want %v", name, got, want)
 		}
 	}
 }

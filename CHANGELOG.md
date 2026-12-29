@@ -45,6 +45,12 @@ with the section names of Conventional Changelog. The project follows
   It left the field out without a word.
 - `translate.Call.Response` returns an error for a message that is no response
   of the Command API. It stopped the program.
+- The passwords of a station have `debug_redact`, so a tool that prints a message
+  can hide them (A01.FR.09): the Authorization header in the Gateway contract,
+  and the basic authentication, APN and VPN passwords and the VPN key of
+  SetNetworkProfile.
+- The example of the Gateway contract sends a `CoreInput`, as the queue needs.
+  The one of Authorize compares an idTag without case (OCPP 1.6, section 7.28).
 - The website shows the introduction of the types of each OCPP version, gives
   the spec value of an enumeration more room, and names the type of an argument
   that takes any JSON value.

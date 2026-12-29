@@ -24,7 +24,7 @@ func JSONType(field protoreflect.FieldDescriptor) string {
 	case protoreflect.Int32Kind, protoreflect.Uint32Kind:
 		return "integer"
 	case protoreflect.MessageKind:
-		if field.Message().FullName() == "google.protobuf.Timestamp" {
+		if field.Message().FullName() == timestamp {
 			return "string"
 		}
 

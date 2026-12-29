@@ -19708,11 +19708,11 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"customData\x88\x01\x01B\v\n" +
 	"\t_address2B\x0e\n" +
 	"\f_postal_codeB\x0e\n" +
-	"\f_custom_data\"\x81\x04\n" +
+	"\f_custom_data\"\x86\x04\n" +
 	"\aAPNType\x12\x10\n" +
 	"\x03apn\x18\x01 \x01(\tR\x03apn\x12'\n" +
-	"\rapn_user_name\x18\x02 \x01(\tH\x00R\vapnUserName\x88\x01\x01\x12&\n" +
-	"\fapn_password\x18\x03 \x01(\tH\x01R\vapnPassword\x88\x01\x01\x12\x1c\n" +
+	"\rapn_user_name\x18\x02 \x01(\tH\x00R\vapnUserName\x88\x01\x01\x12+\n" +
+	"\fapn_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\vapnPassword\x88\x01\x01\x12\x1c\n" +
 	"\asim_pin\x18\x04 \x01(\x05H\x02R\x06simPin\x88\x01\x01\x120\n" +
 	"\x11preferred_network\x18\x05 \x01(\tH\x03R\x10preferredNetwork\x88\x01\x01\x12@\n" +
 	"\x1ause_only_preferred_network\x18\x06 \x01(\bH\x04R\x17useOnlyPreferredNetwork\x88\x01\x01\x12a\n" +
@@ -20508,7 +20508,7 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"\x13variable_monitoring\x18\x03 \x03(\v2/.ocppapi.ocpp21.types.v1.VariableMonitoringTypeR\x12variableMonitoring\x12*\n" +
 	"\vcustom_data\x18\x04 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
 	"customData\x88\x01\x01B\x0e\n" +
-	"\f_custom_data\"\xb4\x05\n" +
+	"\f_custom_data\"\xb9\x05\n" +
 	"\x1cNetworkConnectionProfileType\x122\n" +
 	"\x03apn\x18\x01 \x01(\v2 .ocppapi.ocpp21.types.v1.APNTypeR\x03apn\x12O\n" +
 	"\focpp_version\x18\x02 \x01(\x0e2,.ocppapi.ocpp21.types.v1.OCPPVersionEnumTypeR\vocppVersion\x12U\n" +
@@ -20517,8 +20517,8 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"\x0fmessage_timeout\x18\x05 \x01(\x05R\x0emessageTimeout\x12\"\n" +
 	"\rocpp_csms_url\x18\x06 \x01(\tR\vocppCsmsUrl\x12)\n" +
 	"\x10security_profile\x18\a \x01(\x05R\x0fsecurityProfile\x12\x1f\n" +
-	"\bidentity\x18\b \x01(\tH\x00R\bidentity\x88\x01\x01\x123\n" +
-	"\x13basic_auth_password\x18\t \x01(\tH\x01R\x11basicAuthPassword\x88\x01\x01\x122\n" +
+	"\bidentity\x18\b \x01(\tH\x00R\bidentity\x88\x01\x01\x128\n" +
+	"\x13basic_auth_password\x18\t \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01\x122\n" +
 	"\x03vpn\x18\n" +
 	" \x01(\v2 .ocppapi.ocpp21.types.v1.VPNTypeR\x03vpn\x12*\n" +
 	"\vcustom_data\x18\v \x01(\tB\x04\x90\xb5\x18\x02H\x02R\n" +
@@ -21097,13 +21097,13 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"customData\x88\x01\x01B\x16\n" +
 	"\x14_hv10_min_mean_valueB\x1b\n" +
 	"\x19_hv10_min_mean_trip_delayB\x0e\n" +
-	"\f_custom_data\"\xfe\x01\n" +
+	"\f_custom_data\"\x88\x02\n" +
 	"\aVPNType\x12\x16\n" +
 	"\x06server\x18\x01 \x01(\tR\x06server\x12\x12\n" +
 	"\x04user\x18\x02 \x01(\tR\x04user\x12\x19\n" +
-	"\x05group\x18\x03 \x01(\tH\x00R\x05group\x88\x01\x01\x12\x1a\n" +
-	"\bpassword\x18\x04 \x01(\tR\bpassword\x12\x10\n" +
-	"\x03key\x18\x05 \x01(\tR\x03key\x128\n" +
+	"\x05group\x18\x03 \x01(\tH\x00R\x05group\x88\x01\x01\x12\x1f\n" +
+	"\bpassword\x18\x04 \x01(\tB\x03\x80\x01\x01R\bpassword\x12\x15\n" +
+	"\x03key\x18\x05 \x01(\tB\x03\x80\x01\x01R\x03key\x128\n" +
 	"\x04type\x18\x06 \x01(\x0e2$.ocppapi.ocpp21.types.v1.VPNEnumTypeR\x04type\x12*\n" +
 	"\vcustom_data\x18\a \x01(\tB\x04\x90\xb5\x18\x02H\x01R\n" +
 	"customData\x88\x01\x01B\b\n" +

@@ -12,8 +12,6 @@ import (
 )
 
 const (
-	// accepted is the number of the status Accepted.
-	accepted      = 1
 	evse          = 1
 	remoteStartID = 42
 )
@@ -30,7 +28,8 @@ func (engine) RequestStartTransaction(
 	...grpc.CallOption,
 ) (*command.RequestStartTransactionResponse, error) {
 	response := new(command.RequestStartTransactionResponse)
-	response.Status = types.RequestStartStopStatusEnumType(accepted)
+	response.Status = types.
+		RequestStartStopStatusEnumType_REQUEST_START_STOP_STATUS_ENUM_TYPE_ACCEPTED
 	response.Exchange = &command.Exchange{
 		OcppVersion: "1.6",
 		Action:      "RemoteStartTransaction",

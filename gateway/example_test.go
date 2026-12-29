@@ -32,9 +32,10 @@ const (
 )
 
 // A gateway node tells the core that a station asks to connect. The message
-// goes through the queue as bytes, keyed by the station id.
+// goes to the destination of the core as the bytes of a CoreInput, with the key
+// of the station.
 func Example_connect() {
-	msg := &gateway.GatewayMessage{
+	connect := &gateway.GatewayMessage{
 		StationId:    "CP001",
 		ConnectionId: "019b4a3c-5e10-7c2a-9f3e-1d2c3b4a5f60",
 		GatewayId:    gatewayNode,
@@ -53,24 +54,35 @@ func Example_connect() {
 		},
 	}
 
-	data, err := proto.Marshal(msg)
+	// The gateway writes the message to the queue.
+	key := gateway.StationKey(connect.GetOperatorSlug(), connect.GetStationId())
+
+	data, err := proto.Marshal(&gateway.CoreInput{
+		Body: &gateway.CoreInput_GatewayMessage{GatewayMessage: connect},
+	})
 	if err != nil {
 		fmt.Println(err)
 
 		return
 	}
 
-	var got gateway.GatewayMessage
+	fmt.Println(gateway.CoreDestination, key)
 
-	err = proto.Unmarshal(data, &got)
+	// The core reads it.
+	var input gateway.CoreInput
+
+	err = proto.Unmarshal(data, &input)
 	if err != nil {
 		fmt.Println(err)
 
 		return
 	}
 
+	got := input.GetGatewayMessage()
 	fmt.Println(got.GetStationId(), got.GetConnect().GetSubprotocols())
-	// Output: CP001 [ocpp2.0.1 ocpp1.6]
+	// Output:
+	// core station/energia-sur/cp001
+	// CP001 [ocpp2.0.1 ocpp1.6]
 }
 
 // The core accepts the connection with the subprotocol it chose.

@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
+	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/ocpp16/data"
 	"github.com/evcorehq/ocppapi/ocpp16/decider"
 	"github.com/evcorehq/ocppapi/ocpp16/events"
@@ -17,18 +18,12 @@ import (
 )
 
 const (
-	// The only service of each proto file.
-	firstService = 0
-	// The number of services in each proto file.
-	serviceCount = 1
 	// The number of UNSPECIFIED, the first value of every enumeration.
 	unspecified = 0
 	// Each enumeration has one value that is not a spec value.
 	unspecifiedCount = 1
 	// The separator of the words of an upper snake case name.
 	underscore = "_"
-	// The field that names the Charge Point in every request.
-	stationIDField protoreflect.FieldNumber = 1
 	// Spec values that several enumerations share.
 	accepted = "Accepted"
 	rejected = "Rejected"
@@ -48,30 +43,13 @@ const (
 	meterValues        = "MeterValues"
 )
 
-// methods returns the RPC names of the only service of a proto file.
-func methods(t *testing.T, file protoreflect.FileDescriptor) []string {
-	t.Helper()
-
-	if file.Services().Len() != serviceCount {
-		t.Fatalf("%s: want exactly one service", file.Path())
-	}
-
-	list := file.Services().Get(firstService).Methods()
-	names := make([]string, list.Len())
-
-	for i := range names {
-		names[i] = string(list.Get(i).Name())
-	}
-
-	return names
-}
-
 // The Decider API asks the CSMS for the business answers of the Charge
 // Point operations that need one (OCPP 1.6, chapter 4).
 func TestDeciderService_operations(t *testing.T) {
 	t.Parallel()
 
-	got := methods(t, decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
+	got := testutil.MethodNames(t,
+		decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
 	want := []string{
 		bootNotification,
 		"Authorize",
@@ -91,17 +69,8 @@ func TestDeciderService_operations(t *testing.T) {
 func TestRequests_stationID(t *testing.T) {
 	t.Parallel()
 
-	list := decider.File_ocppapi_ocpp16_decider_v1_decider_proto.
-		Services().Get(firstService).Methods()
-	for i := range list.Len() {
-		input := list.Get(i).Input()
-
-		field := input.Fields().ByNumber(stationIDField)
-		if field == nil || field.Name() != "station_id" ||
-			field.Kind() != protoreflect.StringKind {
-			t.Errorf("%s: field 1 is not station_id", input.FullName())
-		}
-	}
+	testutil.CheckStationID(t,
+		decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
 }
 
 // specFields is a message and the spec's field names for it, after the

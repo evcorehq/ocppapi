@@ -1179,14 +1179,14 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"gateway_id\x18\x06 \x01(\tR\tgatewayId\x12 \n" +
 	"\vtraceparent\x18\a \x01(\tR\vtraceparent\x12#\n" +
 	"\roperator_slug\x18\b \x01(\tR\foperatorSlugB\x06\n" +
-	"\x04body\"\xb9\x01\n" +
+	"\x04body\"\xbe\x01\n" +
 	"\aConnect\x12!\n" +
 	"\n" +
 	"gateway_id\x18\x01 \x01(\tB\x02\x18\x01R\tgatewayId\x12\"\n" +
 	"\fsubprotocols\x18\x02 \x03(\tR\fsubprotocols\x12\x10\n" +
 	"\x03tls\x18\x03 \x01(\bR\x03tls\x12/\n" +
-	"\x13client_certificates\x18\x04 \x03(\fR\x12clientCertificates\x12$\n" +
-	"\rauthorization\x18\x05 \x01(\tR\rauthorization\"\x8e\x01\n" +
+	"\x13client_certificates\x18\x04 \x03(\fR\x12clientCertificates\x12)\n" +
+	"\rauthorization\x18\x05 \x01(\tB\x03\x80\x01\x01R\rauthorization\"\x8e\x01\n" +
 	"\rConnectResult\x12:\n" +
 	"\baccepted\x18\x01 \x01(\v2\x1c.ocppapi.gateway.v1.AcceptedH\x00R\baccepted\x127\n" +
 	"\arefused\x18\x02 \x01(\v2\x1b.ocppapi.gateway.v1.RefusedH\x00R\arefusedB\b\n" +
