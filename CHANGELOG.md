@@ -15,12 +15,14 @@ with the section names of Conventional Changelog. The project follows
   `ocpp16`, `ocpp201` and `ocpp21`. The engine knows the version of a station
   from its WebSocket connection, so a caller never gives it.
 - The REST paths have no version: `/v1/stations/{station_id}/commands/{message}`,
-  `/state`, `/variables`, `/transactions` and `/v1/events`. 74 operations
+  `/state`, `/variables`, `/transactions` and `/v1/events`. 77 operations
   replace 144.
 - The JSON of REST and MCP has the values of the spec, for example `OnIdle` and
   not `RESET_ENUM_TYPE_ON_IDLE`. A decimal is a number.
 - A command that the version of the station does not have is
   `FAILED_PRECONDITION`. Before, it was `UNAVAILABLE`.
+- `command.CommandServiceServer` and `command.CommandServiceClient` have a
+  method for each new command.
 - The operation ids and the MCP tools have no version: `Reset`, not
   `ocpp16_Reset`.
 - `GetChargePoint` and `GetChargingStation` are now `GetState`.
@@ -36,7 +38,9 @@ with the section names of Conventional Changelog. The project follows
 - The response of each command shows the CALL and the CALLRESULT as they went
   over the wire, in `exchange`.
 - Package `specjson` writes and reads the messages of the APIs as the JSON of
-  the spec.
+  the spec. An integer can have the form `100.0` or `1e2`, as in the schemas.
+- The CSMS can send `PublishFirmware` and `UnpublishFirmware` to a Local
+  Controller (OCPP 2.0.1 and 2.1), and `NotifyWebPaymentStarted` (OCPP 2.1).
 - On OCPP 1.6, `Immediate` is another name of the reset type `Soft`.
 
 ### Bug Fixes

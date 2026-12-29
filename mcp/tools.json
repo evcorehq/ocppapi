@@ -3097,6 +3097,83 @@
     "method": "/ocppapi.command.v1.CommandService/NotifyAllowedEnergyTransfer"
   },
   {
+    "name": "NotifyWebPaymentStarted",
+    "description": "NotifyWebPaymentStarted sends NotifyWebPaymentStartedRequest to the station (OCPP 2.1, Messages, section 1.58). It tells the station that a driver started a web payment, for example with a QR code (use case C25).\n\nOCPP 2.1 only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customData": {
+          "description": "Optional. A CustomDataType."
+        },
+        "evseId": {
+          "type": "integer",
+          "description": "Required. EVSE id for which transaction is requested."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Required. Timeout value in seconds after which no result of web payment process (e.g. QR code scanning) is to be expected anymore."
+        }
+      },
+      "required": [
+        "stationId",
+        "evseId",
+        "timeout"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.command.v1.CommandService/NotifyWebPaymentStarted"
+  },
+  {
+    "name": "PublishFirmware",
+    "description": "PublishFirmware sends PublishFirmwareRequest to a Local Controller (OCPP 2.1, Messages, section 1.60). It downloads the firmware, and publishes it for the Charging Stations (use case L03).\n\nOCPP 2.0.1 and 2.1.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checksum": {
+          "type": "string",
+          "description": "Required. The MD5 checksum over the entire firmware file as a hexadecimal string of length 32."
+        },
+        "customData": {
+          "description": "Optional. A CustomDataType."
+        },
+        "location": {
+          "type": "string",
+          "description": "Required. This contains a string containing a URI pointing to a location from which to retrieve the firmware. At most 2000 characters."
+        },
+        "requestId": {
+          "type": "integer",
+          "description": "Required. The Id of the request."
+        },
+        "retries": {
+          "type": "integer",
+          "description": "Optional. This specifies how many times Charging Station must retry to download the firmware before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries."
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "location",
+        "checksum",
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.command.v1.CommandService/PublishFirmware"
+  },
+  {
     "name": "RequestBatterySwap",
     "description": "RequestBatterySwap sends RequestBatterySwapRequest to the station (OCPP 2.1, Messages, section 1.65).\n\nOCPP 2.1 only.",
     "inputSchema": {
@@ -8085,6 +8162,33 @@
     },
     "readOnly": false,
     "method": "/ocppapi.command.v1.CommandService/UnlockConnector"
+  },
+  {
+    "name": "UnpublishFirmware",
+    "description": "UnpublishFirmware sends UnpublishFirmwareRequest to a Local Controller (OCPP 2.1, Messages, section 1.87). It stops publishing the firmware (use case L04).\n\nOCPP 2.0.1 and 2.1.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checksum": {
+          "type": "string",
+          "description": "Required. The MD5 checksum over the entire firmware file as a hexadecimal string of length 32."
+        },
+        "customData": {
+          "description": "Optional. A CustomDataType."
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Required. The Charging Station identity (Part 4, section 3.1.1)."
+        }
+      },
+      "required": [
+        "stationId",
+        "checksum"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false,
+    "method": "/ocppapi.command.v1.CommandService/UnpublishFirmware"
   },
   {
     "name": "UpdateDynamicSchedule",
