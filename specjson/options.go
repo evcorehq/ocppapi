@@ -3,7 +3,6 @@ package specjson
 import (
 	"strings"
 
-	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
@@ -24,16 +23,6 @@ const (
 	// versionAPIs starts the packages with the messages of one version.
 	versionAPIs = "ocppapi.ocpp"
 )
-
-// textOf returns the JSON text of an enumeration value.
-func textOf(value protoreflect.EnumValueDescriptor) string {
-	text, found := specoption.Value(value)
-	if !found {
-		return string(value.Name())
-	}
-
-	return text
-}
 
 // isSpec reports whether the package writes the message in the form of the
 // spec. It leaves the Administration API, and the messages of other modules

@@ -8,7 +8,7 @@ import "google/protobuf/timestamp.proto";
 option go_package = "github.com/evcorehq/ocppapi/ocpp201/types;types";
 
 // The datatypes and enumerations of OCPP 2.0.1 (Edition 4, Part 2, Datatypes)
-// that the messages of the Command, Data, Decider and Events APIs use.
+// that the messages of the Data, Decider and Events APIs use.
 //
 // Names follow the spec. A field of the spec named "idToken" is "id_token"
 // here, and its JSON name is "idToken" again. An enum value is the spec value
@@ -21,8 +21,10 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp201/types;types";
 //   - integer: int32. ocpp201types holds integer as int32 too.
 //   - decimal: string, the decimal text, for example "16.5", with the option
 //     encoding = ENCODING_DECIMAL. Never a float, so no value changes on the
-//     way.
-//   - dateTime: google.protobuf.Timestamp.
+//     way. A decimal for the Charging Station has at most six decimal places
+//     (Part 2, section 2.1.4).
+//   - dateTime: google.protobuf.Timestamp, with at most three decimal places
+//     in the seconds (Part 2, section 2.1.4).
 //   - string and identifierString: string. The engine checks the length.
 //   - CustomDataType and anyType: string, the JSON text, with the option
 //     encoding = ENCODING_JSON, so the engine passes it on untouched.
@@ -136,15 +138,16 @@ message APNType {
 // AuthorizationData is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.4).
 // Contains the identifier to use for authorization.
 message AuthorizationData {
-  // Required. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Required. This contains the identifier which needs to be stored for
+  // authorization.
   IdTokenType id_token = 1;
 
-  // Optional. Contains status information about an identifier. It is advised
-  // to not stop charging for a token that expires during charging, as
-  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-  // the status has no end date.
+  // Optional. Required when UpdateType is Full. This contains information
+  // about authorization status, expiry and group id. For a Differential update
+  // the following applies: If this element is present, then this entry SHALL
+  // be added or updated in the Local Authorization List. If this element is
+  // absent, the entry for this IdToken in the Local Authorization List SHALL
+  // be deleted.
   IdTokenInfoType id_token_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -154,10 +157,10 @@ message AuthorizationData {
 // CertificateHashDataChainType is a class (OCPP 2.0.1 Part 2, Datatypes,
 // section 2.5).
 message CertificateHashDataChainType {
-  // Required.
+  // Required. Information to identify a certificate.
   CertificateHashDataType certificate_hash_data = 1;
 
-  // Required.
+  // Required. Indicates the type of the requested certificate(s).
   GetCertificateIdUseEnumType certificate_type = 2;
 
   // Optional. At most 4 items.
@@ -221,8 +224,7 @@ message ChargingNeedsType {
 // section 2.9). A ChargingProfile consists of ChargingSchedule, describing
 // the amount of power or current that can be delivered per time interval.
 message ChargingProfileCriterionType {
-  // Optional. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Optional. Defines the purpose of the schedule transferred by this profile.
   ChargingProfilePurposeEnumType charging_profile_purpose = 1;
 
   // Optional. Value determining level in hierarchy stack of profiles. Higher
@@ -256,8 +258,7 @@ message ChargingProfileType {
   // values have precedence over lower values. Lowest level is 0.
   int32 stack_level = 2;
 
-  // Required. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Required. Defines the purpose of the schedule transferred by this profile.
   ChargingProfilePurposeEnumType charging_profile_purpose = 3;
 
   // Required. Indicates the kind of schedule.
@@ -275,9 +276,12 @@ message ChargingProfileType {
   // absent, the profile is valid until it is replaced by another profile.
   google.protobuf.Timestamp valid_to = 7;
 
-  // Required. Charging schedule structure defines a list of charging periods,
-  // as used in: GetCompositeSchedule.conf and ChargingProfile. At most 3
-  // items.
+  // Required. Schedule that contains limits for the available power or current
+  // over time. In order to support ISO 15118 schedule negotiation, it supports
+  // at most three schedules with associated tariff to choose from. Having
+  // multiple chargingSchedules is only allowed for charging profiles of
+  // purpose TxProfile in the context of an ISO 15118 charging session. At most
+  // 3 items.
   repeated ChargingScheduleType charging_schedule = 8;
 
   // Optional. SHALL only be included if ChargingProfilePurpose is set to
@@ -339,8 +343,10 @@ message ChargingScheduleType {
   // Required. The unit of measure Limit is expressed in.
   ChargingRateUnitEnumType charging_rate_unit = 4;
 
-  // Required. Charging schedule period structure defines a time period in a
-  // charging schedule. At most 1024 items.
+  // Required. List of ChargingSchedulePeriod elements defining maximum power
+  // or current usage over time. The maximum number of periods, that is
+  // supported by the Charging Station, if less than 1024, is set by device
+  // model variable SmartChargingCtrlr.PeriodsPerSchedule. At most 1024 items.
   repeated ChargingSchedulePeriodType charging_schedule_period = 5;
 
   // Optional. Minimum charging rate supported by the EV. The unit of measure
@@ -351,8 +357,7 @@ message ChargingScheduleType {
   // example "16.5".
   optional string min_charging_rate = 6 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. NOTE: This dataType is based on dataTypes from
-  // ref-ISOIEC15118-2,ISO 15118-2.
+  // Optional. Sales tariff associated with this charging schedule.
   SalesTariffType sales_tariff = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -368,8 +373,7 @@ message ChargingStationType {
   // Required. Defines the model of the device. At most 20 characters.
   string model = 2;
 
-  // Optional. Defines parameters required for initiating and maintaining
-  // wireless communication with other devices.
+  // Optional. Defines the functional parameters of a communication link.
   ModemType modem = 3;
 
   // Required. Identifies the vendor (not necessarily in a unique manner). At
@@ -395,8 +399,8 @@ message ClearChargingProfileType {
   // request.
   optional int32 evse_id = 1;
 
-  // Optional. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Optional. Specifies to purpose of the charging profiles that will be
+  // cleared, if they meet the other criteria in the request.
   ChargingProfilePurposeEnumType charging_profile_purpose = 2;
 
   // Optional. Specifies the stackLevel for which charging profiles will be
@@ -427,7 +431,8 @@ message ClearMonitoringResultType {
 // ComponentType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.16). A
 // physical or logical component.
 message ComponentType {
-  // Optional. Electric Vehicle Supply Equipment.
+  // Optional. Specifies the EVSE when component is located at EVSE level, also
+  // specifies the connector when component is located at Connector level.
   EVSEType evse = 1;
 
   // Required. Name of the component. Name should be taken from the list of
@@ -448,10 +453,10 @@ message ComponentType {
 // 2.17). Class to report components, variables and variable attributes and
 // characteristics.
 message ComponentVariableType {
-  // Required. A physical or logical component.
+  // Required. Component for which a report of Variable is requested.
   ComponentType component = 1;
 
-  // Optional. Reference key to a component-variable.
+  // Optional. Variable(s) for which the report is requested.
   VariableType variable = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -461,8 +466,8 @@ message ComponentVariableType {
 // CompositeScheduleType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.18).
 message CompositeScheduleType {
-  // Required. Charging schedule period structure defines a time period in a
-  // charging schedule.
+  // Required. List of ChargingSchedulePeriod elements defining maximum power
+  // or current usage over time.
   repeated ChargingSchedulePeriodType charging_schedule_period = 1;
 
   // Required. The ID of the EVSE for which the schedule is requested. When
@@ -563,15 +568,15 @@ message EventDataType {
   // Required. Timestamp of the moment the report was generated.
   google.protobuf.Timestamp timestamp = 2;
 
-  // Required. Type of monitor that triggered this event, e.g. exceeding a
-  // threshold value.
+  // Required. Type of trigger for this event, e.g. exceeding a threshold
+  // value.
   EventTriggerEnumType trigger = 3;
 
   // Optional. Refers to the Id of an event that is considered to be the cause
   // for this event.
   optional int32 cause = 4;
 
-  // Required. Actual value (_attributeType_ Actual) of the variable. The
+  // Required. Actual value (attributeType Actual) of the variable. The
   // Configuration Variable ReportingValueSize can be used to limit
   // GetVariableResult.attributeValue, VariableAttribute.value and
   // EventData.actualValue. The max size of these values will always remain
@@ -586,7 +591,7 @@ message EventDataType {
   // 500 characters.
   optional string tech_info = 7;
 
-  // Optional. _Cleared_ is set to true to report the clearing of a monitored
+  // Optional. Cleared is set to true to report the clearing of a monitored
   // situation, i.e. a 'return to normal'.
   optional bool cleared = 8;
 
@@ -595,7 +600,7 @@ message EventDataType {
   // characters.
   optional string transaction_id = 9;
 
-  // Required. A physical or logical component.
+  // Required. Component for which event is notified.
   ComponentType component = 10;
 
   // Optional. Identifies the VariableMonitoring which triggered the event.
@@ -604,7 +609,7 @@ message EventDataType {
   // Required. Specifies the event notification type of the message.
   EventNotificationEnumType event_notification_type = 12;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which event is notified.
   VariableType variable = 13;
 
   // Optional. A CustomDataType, as JSON text.
@@ -614,7 +619,7 @@ message EventDataType {
 // EVSEType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.23). Electric
 // Vehicle Supply Equipment.
 message EVSEType {
-  // Required. EVSE Identifier. This contains a number ( 0) designating an
+  // Required. EVSE Identifier. This contains a number (> 0) designating an
   // EVSE of the Charging Station.
   int32 id = 1;
 
@@ -658,10 +663,10 @@ message GetVariableDataType {
   // default Actual is assumed.
   AttributeEnumType attribute_type = 1;
 
-  // Required. A physical or logical component.
+  // Required. Component for which the Variable is requested.
   ComponentType component = 2;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which the attribute value is requested.
   VariableType variable = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -689,10 +694,10 @@ message GetVariableResultType {
   // equal. At most 2500 characters.
   optional string attribute_value = 4;
 
-  // Required. A physical or logical component.
+  // Required. Component for which the Variable is requested.
   ComponentType component = 5;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which the attribute value is requested.
   VariableType variable = 6;
 
   // Optional. A CustomDataType, as JSON text.
@@ -716,28 +721,24 @@ message IdTokenInfoType {
   // chargingPriority in TransactionEventResponse overrules this one.
   optional int32 charging_priority = 3;
 
-  // Optional. Preferred user interface language of identifier user. Contains
-  // a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-  // characters.
+  // Optional. Preferred user interface language of identifier user. Contains a
+  // language code as defined in RFC 5646. At most 8 characters.
   optional string language1 = 4;
 
   // Optional. Only used when the IdToken is only valid for one or more
   // specific EVSEs, not for the entire Charging Station.
   repeated int32 evse_id = 5;
 
-  // Optional. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Optional. This contains the group identifier.
   IdTokenType group_id_token = 6;
 
   // Optional. Second preferred user interface language of identifier user.
   // Don’t use when language1 is omitted, has to be different from language1.
-  // Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-  // characters.
+  // Contains a language code as defined in RFC 5646. At most 8 characters.
   optional string language2 = 7;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station.
+  // Optional. Personal message that can be shown to the EV Driver and can be
+  // used for tariff information, user greetings etc.
   MessageContentType personal_message = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -748,9 +749,12 @@ message IdTokenInfoType {
 // Contains a case insensitive identifier to use for the authorization and the
 // type of authorization to support multiple forms of identifiers.
 message IdTokenType {
-  // Optional. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Optional. AdditionalInfo can be used to send extra information which can
+  // be validated by the CSMS in addition to the regular authorization with
+  // IdToken. AdditionalInfo contains one or more custom types, which need to
+  // be agreed upon by all parties involved. When AdditionalInfo is NOT
+  // implemented or a not supported AdditionalInfo.type is used, the
+  // CSMS/Charging Station MAY ignore the AdditionalInfo.
   repeated AdditionalInfoType additional_info = 1;
 
   // Required. IdToken is case insensitive. Might hold the hidden id of an
@@ -790,8 +794,8 @@ message MessageContentType {
   // Required. Format of the message.
   MessageFormatEnumType format = 1;
 
-  // Optional. Message language identifier. Contains a language code as
-  // defined in ref-RFC5646,[RFC5646]. At most 8 characters.
+  // Optional. Message language identifier. Contains a language code as defined
+  // in RFC 5646. At most 8 characters.
   optional string language = 2;
 
   // Required. Message contents. At most 512 characters.
@@ -805,7 +809,8 @@ message MessageContentType {
 // Contains message details, for a message to be displayed on a Charging
 // Station.
 message MessageInfoType {
-  // Optional. A physical or logical component.
+  // Optional. When a Charging Station has multiple Displays, this field can be
+  // used to define to which Display this message belongs.
   ComponentType display = 1;
 
   // Required. Master resource identifier, unique within an exchange context.
@@ -833,7 +838,7 @@ message MessageInfoType {
   // most 36 characters.
   optional string transaction_id = 7;
 
-  // Required. Contains message details, for a message to be displayed on a
+  // Required. Contains message details for the message to be displayed on a
   // Charging Station.
   MessageContentType message = 8;
 
@@ -846,11 +851,7 @@ message MessageInfoType {
 // TransactionEvent. All sampled values in a MeterValue are sampled at the
 // same point in time.
 message MeterValueType {
-  // Required. Single sampled value in MeterValues. Each value can be
-  // accompanied by optional fields. To save on mobile data usage, default
-  // values of all of the optional fields are such that. The value without any
-  // additional fields will be interpreted, as a register reading of active
-  // import energy in Wh (Watt-hour) units.
+  // Required. One or more measured values.
   repeated SampledValueType sampled_value = 1;
 
   // Required. Timestamp for measured value(s).
@@ -879,13 +880,13 @@ message ModemType {
 // MonitoringDataType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.34).
 // Class to hold parameters of SetVariableMonitoring request.
 message MonitoringDataType {
-  // Required. A physical or logical component.
+  // Required. Component for which monitoring report was requested.
   ComponentType component = 1;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which monitoring report was requested.
   VariableType variable = 2;
 
-  // Required. A monitoring setting for a variable.
+  // Required. List of monitors for this Component-Variable pair.
   repeated VariableMonitoringType variable_monitoring = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -897,18 +898,12 @@ message MonitoringDataType {
 // technical parameters of a communication link.
 message NetworkConnectionProfileType {
   // Optional. Collection of configuration data needed to make a
-  // data-connection over a cellular network. NOTE: When asking a GSM modem to
-  // dial in, it is possible to specify which mobile operator should be used.
-  // This can be done with the mobile country code (MCC) in combination with a
-  // mobile network code (MNC). Example: If your preferred network is Vodafone
-  // Netherlands, the MCC=204 and the MNC=04 which means the key
-  // PreferredNetwork = 20404 Some modems allows to specify a preferred
-  // network, which means, if this network is not available, a different
-  // network is used. If you specify UseOnlyPreferredNetwork and this network
-  // is not available, the modem will not dial in.
+  // data-connection over a cellular network.
   APNType apn = 1;
 
   // Required. Defines the OCPP version used for this communication function.
+  // This field is ignored, since the OCPP version to use is determined during
+  // the websocket handshake.
   OCPPVersionEnumType ocpp_version = 2;
 
   // Required. Defines the transport protocol (e.g. SOAP or JSON). Note: SOAP
@@ -929,10 +924,11 @@ message NetworkConnectionProfileType {
   // to the CSMS with this NetworkConnectionProfile.
   int32 security_profile = 6;
 
-  // Required. Applicable Network Interface.
+  // Required. Applicable Network Interface. Charging Station is allowed to use
+  // a different network interface to connect if the given one does not work.
   OCPPInterfaceEnumType ocpp_interface = 7;
 
-  // Optional. VPN Configuration settings.
+  // Optional. Settings to be used to set up the VPN connection.
   VPNType vpn = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -980,10 +976,10 @@ message RelativeTimeIntervalType {
 // Class to report components, variables and variable attributes and
 // characteristics.
 message ReportDataType {
-  // Required. A physical or logical component.
+  // Required. Component for which a report of Variable is requested.
   ComponentType component = 1;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which report is requested.
   VariableType variable = 2;
 
   // Required. Attribute data of a variable. At most 4 items.
@@ -999,7 +995,8 @@ message ReportDataType {
 // SalesTariffEntryType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.39).
 message SalesTariffEntryType {
-  // Required.
+  // Required. Defines the time interval the SalesTariffEntry is valid for,
+  // based upon relative times.
   RelativeTimeIntervalType relative_time_interval = 1;
 
   // Optional. Defines the price level of this SalesTariffEntry (referring to
@@ -1016,8 +1013,7 @@ message SalesTariffEntryType {
 }
 
 // SalesTariffType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.40).
-// NOTE: This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO
-// 15118-2.
+// NOTE: This dataType is based on dataTypes from ISO 15118-2.
 message SalesTariffType {
   // Required. SalesTariff identifier used to identify one sales tariff. An
   // SAID remains a unique identifier for one schedule throughout a charging
@@ -1059,18 +1055,19 @@ message SampledValueType {
 
   // Optional. Indicates how the measured value is to be interpreted. For
   // instance between L1 and neutral (L1-N) Please note that not all values of
-  // phase are applicable to all Measurands. When phase is absent, the
-  // measured value is interpreted as an overall value.
+  // phase are applicable to all Measurands. When phase is absent, the measured
+  // value is interpreted as an overall value.
   PhaseEnumType phase = 4;
 
   // Optional. Indicates where the measured value has been sampled. Default =
   // "Outlet".
   LocationEnumType location = 5;
 
-  // Optional. Represent a signed version of the meter value.
+  // Optional. Contains the MeterValueSignature with sign/encoding method
+  // information.
   SignedMeterValueType signed_meter_value = 6;
 
-  // Optional. Represents a UnitOfMeasure with a multiplier.
+  // Optional. Represents a UnitOfMeasure including a multiplier.
   UnitOfMeasureType unit_of_measure = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1097,31 +1094,29 @@ message SetMonitoringDataType {
   // monitor.
   MonitorEnumType type = 4;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 5;
 
-  // Required. A physical or logical component.
+  // Required. Component for which monitor is set.
   ComponentType component = 6;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which monitor is set.
   VariableType variable = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1148,31 +1143,29 @@ message SetMonitoringResultType {
   // monitor.
   MonitorEnumType type = 4;
 
-  // Required. A physical or logical component.
+  // Required. Component for which status is returned.
   ComponentType component = 5;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which status is returned.
   VariableType variable = 6;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1182,8 +1175,8 @@ message SetMonitoringResultType {
 // SetVariableDataType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.44).
 message SetVariableDataType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+  // Actual when omitted.
   AttributeEnumType attribute_type = 1;
 
   // Required. Value to be assigned to attribute of variable. The
@@ -1193,10 +1186,10 @@ message SetVariableDataType {
   // characters.
   string attribute_value = 2;
 
-  // Required. A physical or logical component.
+  // Required. The component for which the variable data is set.
   ComponentType component = 3;
 
-  // Required. Reference key to a component-variable.
+  // Required. Specifies the variable that needs to be set.
   VariableType variable = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1206,8 +1199,8 @@ message SetVariableDataType {
 // SetVariableResultType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.45).
 message SetVariableResultType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+  // Actual when omitted.
   AttributeEnumType attribute_type = 1;
 
   // Required. Result status of setting the variable.
@@ -1216,10 +1209,10 @@ message SetVariableResultType {
   // Optional. Element providing more information about the status.
   StatusInfoType attribute_status_info = 3;
 
-  // Required. A physical or logical component.
+  // Required. The component for which result is returned.
   ComponentType component = 4;
 
-  // Required. Reference key to a component-variable.
+  // Required. The variable for which the result is returned.
   VariableType variable = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1243,7 +1236,7 @@ message SignedMeterValueType {
   string encoding_method = 3;
 
   // Required. Base64 encoded, sending depends on configuration variable
-  // _PublicKeyWithSignedMeterValue_. At most 2500 characters.
+  // PublicKeyWithSignedMeterValue. At most 2500 characters.
   string public_key = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1278,14 +1271,18 @@ message TransactionType {
   // smaller or equal to the duration of the transaction.
   optional int32 time_spent_charging = 3;
 
-  // Optional. This contains the reason why the transaction was stopped. MAY
-  // only be omitted when Reason is "Local".
+  // Optional. The <i>stoppedReason </i>is the reason/event that initiated the
+  // process of stopping the transaction. It will normally be the user stopping
+  // authorization via card (Local or MasterPass) or app (Remote), but it can
+  // also be CSMS revoking authorization (DeAuthorized), or disconnecting the
+  // EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
+  // related to technical faults or energy limitations. MAY only be omitted
+  // when <i>stoppedReason </i>is "Local".
   ReasonEnumType stopped_reason = 4;
 
   // Optional. The ID given to remote start request
-  // (requeststarttransactionrequest, RequestStartTransactionRequest. This
-  // enables to CSMS to match the started transaction to the given start
-  // request.
+  // (RequestStartTransactionRequest. This enables to CSMS to match the started
+  // transaction to the given start request.
   optional int32 remote_start_id = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1313,8 +1310,8 @@ message UnitOfMeasureType {
 // VariableAttributeType is a class (OCPP 2.0.1 Part 2, Datatypes, section
 // 2.50). Attribute data of a variable.
 message VariableAttributeType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Attribute: Actual, MinSet, MaxSet, etc. Defaults to Actual if
+  // absent.
   AttributeEnumType type = 1;
 
   // Optional. Value of the attribute. May only be omitted when mutability is
@@ -1360,14 +1357,14 @@ message VariableCharacteristicsType {
   // for example "16.5".
   optional string max_limit = 4 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Allowed values when variable is Option/Member/SequenceList. *
+  // Optional. Allowed values when variable is Option/Member/SequenceList.
   // OptionList: The (Actual) Variable value must be a single value from the
-  // reported (CSV) enumeration list. * MemberList: The (Actual) Variable
-  // value may be an (unordered) (sub-)set of the reported (CSV) valid values
-  // list. * SequenceList: The (Actual) Variable value may be an ordered
-  // (priority, etc) (sub-)set of the reported (CSV) valid values. This is a
-  // comma separated list. The Configuration Variable ConfigurationValueSize
-  // can be used to limit SetVariableData.attributeValue and
+  // reported (CSV) enumeration list. MemberList: The (Actual) Variable value
+  // may be an (unordered) (sub-)set of the reported (CSV) valid values list.
+  // SequenceList: The (Actual) Variable value may be an ordered (priority,
+  // etc) (sub-)set of the reported (CSV) valid values. This is a comma
+  // separated list. The Configuration Variable ConfigurationValueSize can be
+  // used to limit SetVariableData.attributeValue and
   // VariableCharacteristics.valueList. The max size of these values will
   // always remain equal. At most 1000 characters.
   optional string values_list = 5;
@@ -1398,25 +1395,23 @@ message VariableMonitoringType {
   // monitor.
   MonitorEnumType type = 4;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2092,8 +2087,8 @@ enum GetCertificateStatusEnumType {
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
 // Datatypes, section 3.38). This indicates whether the Charging Station is
-// able to process this request and will send reportchargingprofilesrequest,
-// ReportChargingProfilesRequest messages.
+// able to process this request and will send ReportChargingProfilesRequest
+// messages.
 enum GetChargingProfileStatusEnumType {
   // Not a spec value.
   GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;

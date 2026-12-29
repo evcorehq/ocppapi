@@ -7,6 +7,8 @@
 package specoption
 
 import (
+	"regexp"
+
 	// The packages declare the options.
 	_ "github.com/evcorehq/ocppapi/ocpp16/types"
 	_ "github.com/evcorehq/ocppapi/ocpp201/types"
@@ -27,6 +29,10 @@ const (
 	anyJSON protoreflect.EnumNumber = 2
 )
 
+// asText matches how the comments of the protos say that a field holds the text
+// of a JSON value. A line break may be inside it.
+var asText = regexp.MustCompile(`, as JSON\s+text`)
+
 // Value returns the text of an enumeration value in the spec. It reports false
 // for UNSPECIFIED, and for an enumeration that is not of the spec.
 func Value(value protoreflect.EnumValueDescriptor) (string, bool) {
@@ -36,6 +42,24 @@ func Value(value protoreflect.EnumValueDescriptor) (string, bool) {
 	}
 
 	return content.String(), true
+}
+
+// Text returns the text of an enumeration value in the JSON of the spec: the
+// value of the spec, or the proto name of a value outside it.
+func Text(value protoreflect.EnumValueDescriptor) string {
+	text, found := Value(value)
+	if !found {
+		return string(value.Name())
+	}
+
+	return text
+}
+
+// AsValue returns the comment of a field for which IsJSON is true without the
+// words that say that its value is a text. In the JSON of the spec, the field
+// holds the value itself.
+func AsValue(comment string) string {
+	return asText.ReplaceAllString(comment, "")
 }
 
 // IsDecimal reports whether the string field holds the text of a decimal.

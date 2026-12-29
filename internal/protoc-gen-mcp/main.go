@@ -4,12 +4,10 @@
 package main
 
 import (
-	"bytes"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
+	"github.com/evcorehq/ocppapi/internal/plugin"
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -31,9 +29,6 @@ const (
 	// timestamp is the one well-known type that the protos use.
 	timestamp protoreflect.FullName = "google.protobuf.Timestamp"
 )
-
-// errUnsupported is the error of a field type that the plugin does not know.
-var errUnsupported = errors.New("unsupported field type")
 
 // tool is a tool definition, in the form that package mcp reads.
 type tool struct {
@@ -70,14 +65,14 @@ func main() {
 }
 
 // generate writes the tool definitions of every service of the plugin run.
-func generate(plugin *protogen.Plugin) error {
-	plugin.SupportedFeatures = uint64(
+func generate(run *protogen.Plugin) error {
+	run.SupportedFeatures = uint64(
 		pluginpb.CodeGeneratorResponse_FEATURE_PROTO3_OPTIONAL,
 	)
 
 	tools := []tool{}
 
-	for _, method := range methods(plugin) {
+	for _, method := range methods(run) {
 		definition, err := newTool(method)
 		if err != nil {
 			return err
@@ -86,31 +81,16 @@ func generate(plugin *protogen.Plugin) error {
 		tools = append(tools, definition)
 	}
 
-	var text bytes.Buffer
-
-	encoder := json.NewEncoder(&text)
-	encoder.SetEscapeHTML(false)
-	encoder.SetIndent("", "  ")
-
-	err := encoder.Encode(tools)
-	if err != nil {
-		return fmt.Errorf("encode the tools: %w", err)
-	}
-
-	_, err = plugin.NewGeneratedFile(outputFile, "").Write(text.Bytes())
-	if err != nil {
-		return fmt.Errorf("write %s: %w", outputFile, err)
-	}
-
-	return nil
+	//nolint:wrapcheck // the error names the file
+	return plugin.WriteJSON(run, outputFile, tools)
 }
 
 // methods returns the unary methods of the protos, in their order. A tool
 // call has one answer, so a stream cannot be a tool.
-func methods(plugin *protogen.Plugin) []*protogen.Method {
+func methods(run *protogen.Plugin) []*protogen.Method {
 	var result []*protogen.Method
 
-	for _, service := range services(plugin) {
+	for _, service := range services(run) {
 		for _, method := range service.Methods {
 			if !method.Desc.IsStreamingServer() &&
 				!method.Desc.IsStreamingClient() {
@@ -123,10 +103,10 @@ func methods(plugin *protogen.Plugin) []*protogen.Method {
 }
 
 // services returns the services of the protos of the run.
-func services(plugin *protogen.Plugin) []*protogen.Service {
+func services(run *protogen.Plugin) []*protogen.Service {
 	var result []*protogen.Service
 
-	for _, file := range plugin.Files {
+	for _, file := range run.Files {
 		if file.Generate {
 			result = append(result, file.Services...)
 		}
@@ -146,7 +126,7 @@ func newTool(method *protogen.Method) (tool, error) {
 
 	return tool{
 		Name:        string(method.Desc.Name()),
-		Description: text(method.Comments.Leading),
+		Description: plugin.Text(method.Comments.Leading),
 		InputSchema: input,
 		ReadOnly:    readOnly(method),
 		Method:      fmt.Sprintf("/%s/%s", service, method.Desc.Name()),
@@ -199,7 +179,10 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 		result = list
 	}
 
-	result.Description = text(field.Comments.Leading)
+	result.Description = plugin.Text(field.Comments.Leading)
+	if specoption.IsJSON(field.Desc) {
+		result.Description = specoption.AsValue(result.Description)
+	}
 
 	return result, nil
 }
@@ -208,7 +191,7 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 func valueSchema(field *protogen.Field) (*schema, error) {
 	switch {
 	case field.Desc.IsMap():
-		return nil, unsupported(field)
+		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
 	case specoption.IsDecimal(field.Desc):
 		return newSchema("number"), nil
 	case specoption.IsJSON(field.Desc):
@@ -245,7 +228,7 @@ func kindSchema(field *protogen.Field) (*schema, error) {
 
 		return result, nil
 	default:
-		return nil, unsupported(field)
+		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
 	}
 }
 
@@ -260,31 +243,8 @@ func enumNames(enum *protogen.Enum) []string {
 			continue
 		}
 
-		name, found := specoption.Value(value.Desc)
-		if !found {
-			name = string(value.Desc.Name())
-		}
-
-		names = append(names, name)
+		names = append(names, specoption.Text(value.Desc))
 	}
 
 	return names
-}
-
-// unsupported returns the error of a field whose type no proto uses yet.
-func unsupported(field *protogen.Field) error {
-	return fmt.Errorf("%w: %s", errUnsupported, field.Desc.FullName())
-}
-
-// text returns a comment without its line breaks inside a paragraph. In JSON, a
-// CustomDataType is an object and not its text.
-func text(comment protogen.Comments) string {
-	content := strings.ReplaceAll(string(comment), ", as JSON text", "")
-
-	paragraphs := strings.Split(strings.TrimSpace(content), "\n\n")
-	for i, paragraph := range paragraphs {
-		paragraphs[i] = strings.Join(strings.Fields(paragraph), " ")
-	}
-
-	return strings.Join(paragraphs, "\n\n")
 }

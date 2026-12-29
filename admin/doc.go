@@ -24,8 +24,11 @@
 //
 // # Passwords
 //
-// The password of a station is the AuthorizationKey of the OCPP 1.6 Security
-// Whitepaper: 16 to 20 bytes, written in hexadecimal (A00.FR.205). The engine
+// The password of an OCPP 1.6 station is the AuthorizationKey of the Security
+// Whitepaper: 16 to 20 bytes, written in hexadecimal (A00.FR.205). The password
+// of an OCPP 2.0.1 or 2.1 station is the BasicAuthPassword: a text of 16 to 64
+// characters (Part 2, A00.FR.205). A password that the engine makes comes in
+// both forms, because the version of a new station is not known yet. The engine
 // keeps a salted hash, so it can return a password only in the response that
 // makes it. Do not log these messages.
 //
@@ -42,8 +45,8 @@
 // The engine answers with these gRPC status codes:
 //
 //   - InvalidArgument: a field breaks a rule that its comment gives.
-//   - NotFound: no station has the station id.
-//   - AlreadyExists: CreateStation got the id of a station that exists.
+//   - NotFound: no station has the station id, or no operator the operator id.
+//   - AlreadyExists: the station id or the slug belongs to another one.
 //   - FailedPrecondition: SetSecurityProfile got profile 3 for a station
 //     without a certificate subject.
 //
@@ -51,8 +54,7 @@
 //
 // [RegisterAdministrationServiceHandler] and [RegisterOperatorServiceHandler]
 // add the REST paths to a grpc-gateway mux. They start with /v1/stations and
-// /v1/operators. Package openapi holds the
-// document that describes them.
+// /v1/operators. Package openapi holds the document that describes them.
 //
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from admin.proto and operator.proto in

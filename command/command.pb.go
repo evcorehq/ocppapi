@@ -542,15 +542,13 @@ type CompositeScheduleType struct {
 	EvseId *int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
 	// Required in OCPP 2.x. Not set when an OCPP 1.6 station left it out.
 	Duration *int32 `protobuf:"varint,2,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	// Required.
+	// Required. The time at which the schedule starts.
 	ScheduleStart *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=schedule_start,json=scheduleStart,proto3" json:"schedule_start,omitempty"`
 	// Required. The unit of measure in which limits and setpoints are
 	// expressed.
 	ChargingRateUnit types.ChargingRateUnitEnumType `protobuf:"varint,4,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType" json:"charging_rate_unit,omitempty"`
-	// Required. Charging schedule period structure defines a time period in a
-	// charging schedule. It is used in: CompositeScheduleType and in
-	// ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-	// _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+	// Required. List of ChargingSchedulePeriod elements defining maximum power
+	// or current over time.
 	ChargingSchedulePeriod []*types.ChargingSchedulePeriodType `protobuf:"bytes,5,rep,name=charging_schedule_period,json=chargingSchedulePeriod,proto3" json:"charging_schedule_period,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -638,7 +636,7 @@ type AFRRSignalRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Time when signal becomes active.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	// Required. Value of signal in _v2xSignalWattCurve_.
+	// Required. Value of signal in v2xSignalWattCurve.
 	Signal int32 `protobuf:"varint,3,opt,name=signal,proto3" json:"signal,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -783,9 +781,9 @@ type AdjustPeriodicEventStreamRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required.
+	// Required. Id of the stream to adjust.
 	Id int32 `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
-	// Required.
+	// Required. Updated rate of sending data.
 	Params *types.PeriodicEventStreamParamsType `protobuf:"bytes,3,opt,name=params,proto3" json:"params,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -854,7 +852,7 @@ func (x *AdjustPeriodicEventStreamRequest) GetCustomData() string {
 // AdjustPeriodicEventStreamResponse is the answer of the Charging Station.
 type AdjustPeriodicEventStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Accepted or rejected the request.
+	// Required. Status of operation.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -1160,8 +1158,8 @@ func (x *CertificateSignedRequest) GetCustomData() string {
 // CertificateSignedResponse is the answer of the Charging Station.
 type CertificateSignedResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Returns whether certificate signing has been accepted,
-	// otherwise rejected.
+	// Required. Returns whether certificate signing has been accepted, otherwise
+	// rejected.
 	Status types.CertificateSignedStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.CertificateSignedStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -1237,7 +1235,9 @@ type ChangeAvailabilityRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. Electric Vehicle Supply Equipment.
+	// Optional. Contains Id’s to designate a specific EVSE/connector by index
+	// numbers. When omitted, the message refers to the Charging Station as a
+	// whole.
 	Evse *types.EVSEType `protobuf:"bytes,2,opt,name=evse,proto3" json:"evse,omitempty"`
 	// Required. This contains the type of availability change that the Charging
 	// Station should perform.
@@ -1384,7 +1384,7 @@ func (x *ChangeAvailabilityResponse) GetExchange() *Exchange {
 // 6.9).
 type ChangeConfigurationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity (Part 4, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The name of the configuration setting to change (CiString50).
 	Key string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
@@ -1507,13 +1507,7 @@ type ChangeTransactionTariffRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. A tariff is described by fields with prices for: energy,
-	// charging time, idle time, fixed fee, reservation time, reservation fixed
-	// fee. + Each of these fields may have (optional) conditions that specify
-	// when a price is applicable. + The _description_ contains a human-readable
-	// explanation of the tariff to be shown to the user. + The other fields are
-	// parameters that define the tariff. These are used by the charging station
-	// to calculate the price.
+	// Required. New tariff to use for transaction.
 	Tariff *types.TariffType `protobuf:"bytes,2,opt,name=tariff,proto3" json:"tariff,omitempty"`
 	// Required. Transaction id for new tariff. At most 36 characters.
 	TransactionId string `protobuf:"bytes,3,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
@@ -1792,8 +1786,7 @@ type ClearChargingProfileRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. The Id of the charging profile to clear.
 	ChargingProfileId *int32 `protobuf:"varint,2,opt,name=charging_profile_id,json=chargingProfileId,proto3,oneof" json:"charging_profile_id,omitempty"`
-	// Optional. A ClearChargingProfileType is a filter for charging profiles to
-	// be cleared by ClearChargingProfileRequest.
+	// Optional. Specifies the charging profile.
 	ChargingProfileCriteria *types.ClearChargingProfileType `protobuf:"bytes,3,opt,name=charging_profile_criteria,json=chargingProfileCriteria,proto3" json:"charging_profile_criteria,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1942,10 +1935,11 @@ type ClearDERControlRequest struct {
 	// Required. True: clearing default DER controls. False: clearing scheduled
 	// controls.
 	IsDefault bool `protobuf:"varint,2,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
-	// Optional.
+	// Optional. Name of control settings to clear. Not used when controlId is
+	// provided.
 	ControlType types.DERControlEnumType `protobuf:"varint,3,opt,name=control_type,json=controlType,proto3,enum=ocppapi.ocpp21.types.v1.DERControlEnumType" json:"control_type,omitempty"`
 	// Optional. Id of control setting to clear. When omitted all settings for
-	// _controlType_ are cleared. At most 36 characters.
+	// controlType are cleared. At most 36 characters.
 	ControlId *string `protobuf:"bytes,4,opt,name=control_id,json=controlId,proto3,oneof" json:"control_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2160,8 +2154,8 @@ func (x *ClearDisplayMessageRequest) GetCustomData() string {
 // ClearDisplayMessageResponse is the answer of the Charging Station.
 type ClearDisplayMessageResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Returns whether the Charging Station has been able to remove
-	// the message.
+	// Required. Returns whether the Charging Station has been able to remove the
+	// message.
 	Status types.ClearMessageStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -2238,10 +2232,10 @@ type ClearTariffsRequest struct {
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. List of tariff Ids to clear. When absent clears all tariffs at
-	// _evseId_. At most 60 characters.
+	// evseId. At most 60 characters.
 	TariffIds []string `protobuf:"bytes,2,rep,name=tariff_ids,json=tariffIds,proto3" json:"tariff_ids,omitempty"`
-	// Optional. When present only clear tariffs matching _tariffIds_ at EVSE
-	// _evseId_.
+	// Optional. When present only clear tariffs matching tariffIds at EVSE
+	// evseId.
 	EvseId *int32 `protobuf:"varint,3,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2310,7 +2304,7 @@ func (x *ClearTariffsRequest) GetCustomData() string {
 // ClearTariffsResponse is the answer of the Charging Station.
 type ClearTariffsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Result per tariff.
 	ClearTariffsResult []*types.ClearTariffsResultType `protobuf:"bytes,1,rep,name=clear_tariffs_result,json=clearTariffsResult,proto3" json:"clear_tariffs_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2377,7 +2371,7 @@ type ClearVariableMonitoringRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. List of the monitors to be cleared, identified by there Id.
+	// Required. List of the monitors to be cleared, identified by their Id.
 	Id []int32 `protobuf:"varint,2,rep,packed,name=id,proto3" json:"id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2439,7 +2433,7 @@ func (x *ClearVariableMonitoringRequest) GetCustomData() string {
 // ClearVariableMonitoringResponse is the answer of the Charging Station.
 type ClearVariableMonitoringResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. List of status per monitor.
 	ClearMonitoringResult []*types.ClearMonitoringResultType `protobuf:"bytes,1,rep,name=clear_monitoring_result,json=clearMonitoringResult,proto3" json:"clear_monitoring_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2508,8 +2502,7 @@ type CostUpdatedRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Current total cost, based on the information known by the CSMS,
 	// of the transaction including taxes. In the currency configured with the
-	// configuration Variable: [configkey-currency, Currency]. The decimal text,
-	// for example "16.5".
+	// configuration Variable: Currency. The decimal text, for example "16.5".
 	TotalCost string `protobuf:"bytes,2,opt,name=total_cost,json=totalCost,proto3" json:"total_cost,omitempty"`
 	// Required. Transaction Id of the transaction the current cost are asked
 	// for. At most 36 characters.
@@ -2639,11 +2632,13 @@ type CustomerInformationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional.
+	// Optional. The Certificate of the customer this request refers to. One of
+	// the possible identifiers (customerIdentifier, customerIdToken or
+	// customerCertificate) should be in the request message.
 	CustomerCertificate *types.CertificateHashDataType `protobuf:"bytes,2,opt,name=customer_certificate,json=customerCertificate,proto3" json:"customer_certificate,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. The IdToken of the customer this request refers to. One of the
+	// possible identifiers (customerIdentifier, customerIdToken or
+	// customerCertificate) should be in the request message.
 	IdToken *types.IdTokenType `protobuf:"bytes,3,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
 	// Required. The Id of the request.
 	RequestId int32 `protobuf:"varint,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -2836,7 +2831,8 @@ type DataTransferRequest struct {
 	MessageId *string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3,oneof" json:"message_id,omitempty"`
 	// Optional. Data without specified length or format. This needs to be
 	// decided by both parties (Open to implementation). Any JSON value, as JSON
-	// text.
+	// text. A station of OCPP 1.6 gets only text (CiString), so the value must
+	// be a JSON string there.
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
 	// Required. This identifies the Vendor specific implementation. At most 255
 	// characters.
@@ -2919,8 +2915,9 @@ type DataTransferResponse struct {
 	Status types.DataTransferStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.DataTransferStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional. Data without specified length or format, in response to
-	// request. Any JSON value, as JSON text.
+	// Optional. Data without specified length or format, in response to request.
+	// Any JSON value, as JSON text. A station of OCPP 1.6 gets only text
+	// (CiString), so the value must be a JSON string there.
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3001,7 +2998,7 @@ type DeleteCertificateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required.
+	// Required. Indicates the certificate of which deletion is requested.
 	CertificateHashData *types.CertificateHashDataType `protobuf:"bytes,2,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3210,8 +3207,8 @@ func (x *GetBaseReportRequest) GetCustomData() string {
 // GetBaseReportResponse is the answer of the Charging Station.
 type GetBaseReportResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This field indicates whether the Charging Station was able to
-	// accept the request.
+	// Required. This indicates whether the Charging Station is able to accept
+	// this request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -3288,17 +3285,15 @@ type GetChargingProfilesRequest struct {
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Reference identification that is to be used by the Charging
-	// Station in the reportchargingprofilesrequest,
-	// ReportChargingProfilesRequest when provided.
+	// Station in the ReportChargingProfilesRequest when provided.
 	RequestId int32 `protobuf:"varint,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	// Optional. For which EVSE installed charging profiles SHALL be reported.
-	// If 0, only charging profiles installed on the Charging Station itself
-	// (the grid connection) SHALL be reported. If omitted, all installed
-	// charging profiles SHALL be reported. + Reported charging profiles SHALL
-	// match the criteria in field _chargingProfile_.
+	// Optional. For which EVSE installed charging profiles SHALL be reported. If
+	// 0, only charging profiles installed on the Charging Station itself (the
+	// grid connection) SHALL be reported. If omitted, all installed charging
+	// profiles SHALL be reported. Reported charging profiles SHALL match the
+	// criteria in field chargingProfile.
 	EvseId *int32 `protobuf:"varint,3,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Required. A ChargingProfileCriterionType is a filter for charging
-	// profiles to be selected by a GetChargingProfilesRequest.
+	// Required. Specifies the charging profile.
 	ChargingProfile *types.ChargingProfileCriterionType `protobuf:"bytes,4,opt,name=charging_profile,json=chargingProfile,proto3" json:"charging_profile,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3375,8 +3370,7 @@ func (x *GetChargingProfilesRequest) GetCustomData() string {
 type GetChargingProfilesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. This indicates whether the Charging Station is able to process
-	// this request and will send reportchargingprofilesrequest,
-	// ReportChargingProfilesRequest messages.
+	// this request and will send ReportChargingProfilesRequest messages.
 	Status types.GetChargingProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -3454,8 +3448,7 @@ type GetCompositeScheduleRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Length of the requested schedule in seconds.
 	Duration int32 `protobuf:"varint,2,opt,name=duration,proto3" json:"duration,omitempty"`
-	// Optional. The unit of measure in which limits and setpoints are
-	// expressed.
+	// Optional. Can be used to force a power or current profile.
 	ChargingRateUnit types.ChargingRateUnitEnumType `protobuf:"varint,3,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType" json:"charging_rate_unit,omitempty"`
 	// Required. The ID of the EVSE for which the schedule is requested. When
 	// evseid=0, the Charging Station will calculate the expected consumption
@@ -3535,11 +3528,13 @@ func (x *GetCompositeScheduleRequest) GetCustomData() string {
 // GetCompositeScheduleResponse is the answer of the Charging Station.
 type GetCompositeScheduleResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Accepted or rejected the request.
+	// Required. The Charging Station will indicate if it was able to process the
+	// request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional.
+	// Optional. This field contains the calculated composite schedule. It may
+	// only be omitted when this message contains status Rejected.
 	Schedule *CompositeScheduleType `protobuf:"bytes,3,opt,name=schedule,proto3" json:"schedule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3617,7 +3612,7 @@ func (x *GetCompositeScheduleResponse) GetExchange() *Exchange {
 // GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
 type GetConfigurationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity (Part 4, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. The keys to get (each a CiString50). Empty asks for every key.
 	Key           []string `protobuf:"bytes,2,rep,name=key,proto3" json:"key,omitempty"`
@@ -3745,10 +3740,11 @@ type GetDERControlRequest struct {
 	// Optional. True: get a default DER control. False: get a scheduled
 	// control.
 	IsDefault *bool `protobuf:"varint,3,opt,name=is_default,json=isDefault,proto3,oneof" json:"is_default,omitempty"`
-	// Optional.
+	// Optional. Type of control settings to retrieve. Not used when controlId is
+	// provided.
 	ControlType types.DERControlEnumType `protobuf:"varint,4,opt,name=control_type,json=controlType,proto3,enum=ocppapi.ocpp21.types.v1.DERControlEnumType" json:"control_type,omitempty"`
-	// Optional. Id of setting to get. When omitted all settings for
-	// _controlType_ are retrieved. At most 36 characters.
+	// Optional. Id of setting to get. When omitted all settings for controlType
+	// are retrieved. At most 36 characters.
 	ControlId *string `protobuf:"bytes,5,opt,name=control_id,json=controlId,proto3,oneof" json:"control_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3904,7 +3900,7 @@ func (x *GetDERControlResponse) GetExchange() *Exchange {
 // GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
 type GetDiagnosticsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity (Part 4, section 3.1.1).
+	// Required. The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The location (directory) where the diagnostics file shall be
 	// uploaded to (anyURI).
@@ -4064,10 +4060,11 @@ type GetDisplayMessagesRequest struct {
 	Id []int32 `protobuf:"varint,2,rep,packed,name=id,proto3" json:"id,omitempty"`
 	// Required. The Id of this request.
 	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	// Optional. With what priority should this message be shown.
+	// Optional. If provided the Charging Station shall return Display Messages
+	// with the given priority only.
 	Priority types.MessagePriorityEnumType `protobuf:"varint,4,opt,name=priority,proto3,enum=ocppapi.ocpp21.types.v1.MessagePriorityEnumType" json:"priority,omitempty"`
-	// Optional. During what state should this message be shown. When omitted
-	// this message should be shown in any state of the Charging Station.
+	// Optional. If provided the Charging Station shall return Display Messages
+	// with the given state only.
 	State types.MessageStateEnumType `protobuf:"varint,5,opt,name=state,proto3,enum=ocppapi.ocpp21.types.v1.MessageStateEnumType" json:"state,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4294,7 +4291,8 @@ type GetInstalledCertificateIdsResponse struct {
 	Status types.GetInstalledCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional.
+	// Optional. The Charging Station includes the Certificate information for
+	// each available certificate.
 	CertificateHashDataChain []*types.CertificateHashDataChainType `protobuf:"bytes,3,rep,name=certificate_hash_data_chain,json=certificateHashDataChain,proto3" json:"certificate_hash_data_chain,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4496,7 +4494,8 @@ type GetLogRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. Generic class for the configuration of logging entries.
+	// Required. This field specifies the requested log and the location to which
+	// the log should be sent.
 	Log *types.LogParametersType `protobuf:"bytes,2,opt,name=log,proto3" json:"log,omitempty"`
 	// Required. This contains the type of log file that the Charging Station
 	// should send.
@@ -4688,8 +4687,8 @@ type GetMonitoringReportRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. Class to report components, variables and variable attributes
-	// and characteristics.
+	// Optional. This field specifies the components and variables for which a
+	// monitoring report is requested.
 	ComponentVariable []*types.ComponentVariableType `protobuf:"bytes,2,rep,name=component_variable,json=componentVariable,proto3" json:"component_variable,omitempty"`
 	// Required. The Id of the request.
 	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -4900,7 +4899,7 @@ func (x *GetPeriodicEventStreamRequest) GetCustomData() string {
 // GetPeriodicEventStreamResponse is the answer of the Charging Station.
 type GetPeriodicEventStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional.
+	// Optional. List of constant part of streams.
 	ConstantStreamData []*types.ConstantStreamDataType `protobuf:"bytes,1,rep,name=constant_stream_data,json=constantStreamData,proto3" json:"constant_stream_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -4967,8 +4966,8 @@ type GetReportRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. Class to report components, variables and variable attributes
-	// and characteristics.
+	// Optional. This field specifies the components and variables for which a
+	// report is requested.
 	ComponentVariable []*types.ComponentVariableType `protobuf:"bytes,2,rep,name=component_variable,json=componentVariable,proto3" json:"component_variable,omitempty"`
 	// Required. The Id of the request.
 	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -5126,8 +5125,8 @@ type GetTariffsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. EVSE id to get tariff from. When _evseId_ = 0, this gets
-	// tariffs from all EVSEs.
+	// Required. EVSE id to get tariff from. When evseId = 0, this gets tariffs
+	// from all EVSEs.
 	EvseId int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5193,7 +5192,7 @@ type GetTariffsResponse struct {
 	Status types.TariffGetStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffGetStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional. Shows assignment of tariffs to EVSE or IdToken.
+	// Optional. Installed default and user-specific tariffs per EVSE.
 	TariffAssignments []*types.TariffAssignmentType `protobuf:"bytes,3,rep,name=tariff_assignments,json=tariffAssignments,proto3" json:"tariff_assignments,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5339,7 +5338,7 @@ type GetTransactionStatusResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Whether the transaction is still ongoing.
 	OngoingIndicator *bool `protobuf:"varint,1,opt,name=ongoing_indicator,json=ongoingIndicator,proto3,oneof" json:"ongoing_indicator,omitempty"`
-	// Required. Whether there are still message to be delivered.
+	// Required. Whether there are still messages to be delivered.
 	MessagesInQueue bool `protobuf:"varint,2,opt,name=messages_in_queue,json=messagesInQueue,proto3" json:"messages_in_queue,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5413,7 +5412,7 @@ type GetVariablesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. Class to hold parameters for GetVariables request.
+	// Required. List of requested variables.
 	GetVariableData []*types.GetVariableDataType `protobuf:"bytes,2,rep,name=get_variable_data,json=getVariableData,proto3" json:"get_variable_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5475,7 +5474,7 @@ func (x *GetVariablesRequest) GetCustomData() string {
 // GetVariablesResponse is the answer of the Charging Station.
 type GetVariablesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Class to hold results of GetVariables request.
+	// Required. List of requested variables and their values.
 	GetVariableResult []*types.GetVariableResultType `protobuf:"bytes,1,rep,name=get_variable_result,json=getVariableResult,proto3" json:"get_variable_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -5761,7 +5760,7 @@ func (x *NotifyAllowedEnergyTransferRequest) GetCustomData() string {
 // NotifyAllowedEnergyTransferResponse is the answer of the Charging Station.
 type NotifyAllowedEnergyTransferResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Whether the Charging Station accepts the request.
 	Status types.NotifyAllowedEnergyTransferStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.NotifyAllowedEnergyTransferStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -6148,9 +6147,7 @@ type RequestBatterySwapRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. Id token of EV driver.
 	IdToken *types.IdTokenType `protobuf:"bytes,2,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
 	// Required. Request id to match with BatterySwapRequest.
 	RequestId int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -6298,25 +6295,23 @@ type RequestStartTransactionRequest struct {
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Optional. Number of the EVSE on which to start the transaction. EvseId
-	// SHALL be 0.
+	// SHALL be > 0.
 	EvseId *int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. The groupIdToken is only relevant when the transaction is to be
+	// started on an EVSE for which a reservation for groupIdToken is active, and
+	// the configuration variable AuthorizeRemoteStart = false (otherwise the
+	// AuthorizeResponse could return the groupIdToken).
 	GroupIdToken *types.IdTokenType `protobuf:"bytes,3,opt,name=group_id_token,json=groupIdToken,proto3" json:"group_id_token,omitempty"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. The identifier that the Charging Station must use to start a
+	// transaction.
 	IdToken *types.IdTokenType `protobuf:"bytes,4,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
 	// Required. Id given by the server to this start request. The Charging
-	// Station will return this in the transactioneventrequest,
-	// TransactionEventRequest, letting the server know which transaction was
-	// started for this request. Use to start a transaction.
+	// Station will return this in the TransactionEventRequest, letting the
+	// server know which transaction was started for this request. Use to start a
+	// transaction.
 	RemoteStartId int32 `protobuf:"varint,5,opt,name=remote_start_id,json=remoteStartId,proto3" json:"remote_start_id,omitempty"`
-	// Optional. A ChargingProfile consists of 1 to 3 ChargingSchedules with a
-	// list of ChargingSchedulePeriods, describing the amount of power or
-	// current that can be delivered per time interval.
-	// image::images/ChargingProfile-Simple.png[].
+	// Optional. Charging Profile to be used by the Charging Station for the
+	// requested transaction. ChargingProfilePurpose MUST be set to TxProfile.
 	ChargingProfile *types.ChargingProfileType `protobuf:"bytes,6,opt,name=charging_profile,json=chargingProfile,proto3" json:"charging_profile,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,7,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6406,8 +6401,8 @@ func (x *RequestStartTransactionRequest) GetCustomData() string {
 // RequestStartTransactionResponse is the answer of the Charging Station.
 type RequestStartTransactionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Status indicating whether Charging Station accepts the request
-	// to stop a transaction.
+	// Required. Status indicating whether the Charging Station accepts the
+	// request to start a transaction.
 	Status types.RequestStartStopStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -6642,15 +6637,11 @@ type ReserveNowRequest struct {
 	// Optional. This field specifies the connector type. Values defined in
 	// Appendix as ConnectorEnumStringType. At most 20 characters.
 	ConnectorType *string `protobuf:"bytes,4,opt,name=connector_type,json=connectorType,proto3,oneof" json:"connector_type,omitempty"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. The identifier for which the reservation is made.
 	IdToken *types.IdTokenType `protobuf:"bytes,5,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
 	// Optional. This contains ID of the evse to be reserved.
 	EvseId *int32 `protobuf:"varint,6,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. The group identifier for which the reservation is made.
 	GroupIdToken *types.IdTokenType `protobuf:"bytes,7,opt,name=group_id_token,json=groupIdToken,proto3" json:"group_id_token,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6973,7 +6964,7 @@ type SendLocalListRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. Contains the identifier to use for authorization.
+	// Optional. This contains the Local Authorization List entries.
 	LocalAuthorizationList []*types.AuthorizationData `protobuf:"bytes,2,rep,name=local_authorization_list,json=localAuthorizationList,proto3" json:"local_authorization_list,omitempty"`
 	// Required. In case of a full update this is the version number of the full
 	// list. In case of a differential update it is the version number of the
@@ -7135,13 +7126,10 @@ type SetChargingProfileRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. For TxDefaultProfile an evseId=0 applies the profile to each
 	// individual evse. For ChargingStationMaxProfile and
-	// ChargingStationExternalConstraints an evseId=0 contains an overal limit
+	// ChargingStationExternalConstraints an evseId=0 contains an overall limit
 	// for the whole Charging Station.
 	EvseId int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Required. A ChargingProfile consists of 1 to 3 ChargingSchedules with a
-	// list of ChargingSchedulePeriods, describing the amount of power or
-	// current that can be delivered per time interval.
-	// image::images/ChargingProfile-Simple.png[].
+	// Required. The charging profile to be set at the Charging Station.
 	ChargingProfile *types.ChargingProfileType `protobuf:"bytes,3,opt,name=charging_profile,json=chargingProfile,proto3" json:"charging_profile,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7210,7 +7198,10 @@ func (x *SetChargingProfileRequest) GetCustomData() string {
 // SetChargingProfileResponse is the answer of the Charging Station.
 type SetChargingProfileResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Returns whether message was processed successfully.
+	// Required. Returns whether the Charging Station has been able to process
+	// the message successfully. This does not guarantee the schedule will be
+	// followed to the letter. There might be other constraints the Charging
+	// Station may need to take into account.
 	Status ChargingProfileStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.command.v1.ChargingProfileStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -7290,23 +7281,23 @@ type SetDERControlRequest struct {
 	IsDefault bool `protobuf:"varint,2,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	// Required. Unique id of this control, e.g. UUID. At most 36 characters.
 	ControlId string `protobuf:"bytes,3,opt,name=control_id,json=controlId,proto3" json:"control_id,omitempty"`
-	// Required.
+	// Required. Type of control. Determines which setting field below is used.
 	ControlType types.DERControlEnumType `protobuf:"varint,4,opt,name=control_type,json=controlType,proto3,enum=ocppapi.ocpp21.types.v1.DERControlEnumType" json:"control_type,omitempty"`
-	// Optional.
+	// Optional. Voltage/Frequency/Active/Reactive curve.
 	Curve *types.DERCurveType `protobuf:"bytes,5,opt,name=curve,proto3" json:"curve,omitempty"`
-	// Optional.
+	// Optional. Enter service after trip parameters (default control only).
 	EnterService *types.EnterServiceType `protobuf:"bytes,6,opt,name=enter_service,json=enterService,proto3" json:"enter_service,omitempty"`
-	// Optional.
+	// Optional. Fixed power factor setpoint when absorbing active power.
 	FixedPfAbsorb *types.FixedPFType `protobuf:"bytes,7,opt,name=fixed_pf_absorb,json=fixedPFAbsorb,proto3" json:"fixed_pf_absorb,omitempty"`
-	// Optional.
+	// Optional. Fixed power factor setpoint when injecting active power.
 	FixedPfInject *types.FixedPFType `protobuf:"bytes,8,opt,name=fixed_pf_inject,json=fixedPFInject,proto3" json:"fixed_pf_inject,omitempty"`
-	// Optional.
+	// Optional. Fixed reactive power.
 	FixedVar *types.FixedVarType `protobuf:"bytes,9,opt,name=fixed_var,json=fixedVar,proto3" json:"fixed_var,omitempty"`
-	// Optional.
+	// Optional. Frequency-Watt parameterized mode.
 	FreqDroop *types.FreqDroopType `protobuf:"bytes,10,opt,name=freq_droop,json=freqDroop,proto3" json:"freq_droop,omitempty"`
-	// Optional.
+	// Optional. Gradient (default ramp rate) settings (default control only).
 	Gradient *types.GradientType `protobuf:"bytes,11,opt,name=gradient,proto3" json:"gradient,omitempty"`
-	// Optional.
+	// Optional. Limit maximum discharge as percentage of rated capability.
 	LimitMaxDischarge *types.LimitMaxDischargeType `protobuf:"bytes,12,opt,name=limit_max_discharge,json=limitMaxDischarge,proto3" json:"limit_max_discharge,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,13,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7524,16 +7515,10 @@ type SetDefaultTariffRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. EVSE that tariff applies to. When _evseId_ = 0, then tarriff
+	// Required. EVSE that tariff applies to. When evseId = 0, then the tariff
 	// applies to all EVSEs.
 	EvseId int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Required. A tariff is described by fields with prices for: energy,
-	// charging time, idle time, fixed fee, reservation time, reservation fixed
-	// fee. + Each of these fields may have (optional) conditions that specify
-	// when a price is applicable. + The _description_ contains a human-readable
-	// explanation of the tariff to be shown to the user. + The other fields are
-	// parameters that define the tariff. These are used by the charging station
-	// to calculate the price.
+	// Required. Tariff structure.
 	Tariff *types.TariffType `protobuf:"bytes,3,opt,name=tariff,proto3" json:"tariff,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7602,7 +7587,7 @@ func (x *SetDefaultTariffRequest) GetCustomData() string {
 // SetDefaultTariffResponse is the answer of the Charging Station.
 type SetDefaultTariffResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Whether the Charging Station accepts the tariff.
 	Status types.TariffSetStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffSetStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -7678,8 +7663,8 @@ type SetDisplayMessageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. Contains message details, for a message to be displayed on a
-	// Charging Station.
+	// Required. Message to be configured in the Charging Station, to be
+	// displayed.
 	Message *types.MessageInfoType `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7880,8 +7865,8 @@ func (x *SetMonitoringBaseRequest) GetCustomData() string {
 // SetMonitoringBaseResponse is the answer of the Charging Station.
 type SetMonitoringBaseResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This field indicates whether the Charging Station was able to
-	// accept the request.
+	// Required. Indicates whether the Charging Station was able to accept the
+	// request.
 	Status types.GenericDeviceModelStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -7960,21 +7945,20 @@ type SetMonitoringLevelRequest struct {
 	// Required. The Charging Station SHALL only report events with a severity
 	// number lower than or equal to this severity. The severity range is 0-9,
 	// with 0 as the highest and 9 as the lowest severity level. The severity
-	// levels have the following meaning: + *0-Danger* + Indicates lives are
+	// levels have the following meaning: 0-Danger: Indicates lives are
 	// potentially in danger. Urgent attention is needed and action should be
-	// taken immediately. + *1-Hardware Failure* + Indicates that the Charging
-	// Station is unable to continue regular operations due to Hardware issues.
-	// Action is required. + *2-System Failure* + Indicates that the Charging
-	// Station is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
+	// taken immediately. 1-Hardware Failure: Indicates that the Charging Station
+	// is unable to continue regular operations due to Hardware issues. Action is
+	// required. 2-System Failure: Indicates that the Charging Station is unable
+	// to continue regular operations due to software or minor hardware issues.
+	// Action is required. 3-Critical: Indicates a critical error. Action is
+	// required. 4-Error: Indicates a non-urgent error. Action is required.
+	// 5-Alert: Indicates an alert event. Default severity for any type of
+	// monitoring event. 6-Warning: Indicates a warning event. Action may be
+	// required. 7-Notice: Indicates an unusual event. No immediate action is
+	// required. 8-Informational: Indicates a regular operational event. May be
+	// used for reporting, measuring throughput, etc. No action is required.
+	// 9-Debug: Indicates information useful to developers for debugging, not
 	// useful during operations.
 	Severity int32 `protobuf:"varint,2,opt,name=severity,proto3" json:"severity,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -8037,7 +8021,8 @@ func (x *SetMonitoringLevelRequest) GetCustomData() string {
 // SetMonitoringLevelResponse is the answer of the Charging Station.
 type SetMonitoringLevelResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Accepted or rejected the request.
+	// Required. Indicates whether the Charging Station was able to accept the
+	// request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.GenericStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -8115,8 +8100,7 @@ type SetNetworkProfileRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Slot in which the configuration should be stored.
 	ConfigurationSlot int32 `protobuf:"varint,2,opt,name=configuration_slot,json=configurationSlot,proto3" json:"configuration_slot,omitempty"`
-	// Required. The NetworkConnectionProfile defines the functional and
-	// technical parameters of a communication link.
+	// Required. Connection details.
 	ConnectionData *types.NetworkConnectionProfileType `protobuf:"bytes,3,opt,name=connection_data,json=connectionData,proto3" json:"connection_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8261,7 +8245,7 @@ type SetVariableMonitoringRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. Class to hold parameters of SetVariableMonitoring request.
+	// Required. List of MonitoringData containing monitoring settings.
 	SetMonitoringData []*types.SetMonitoringDataType `protobuf:"bytes,2,rep,name=set_monitoring_data,json=setMonitoringData,proto3" json:"set_monitoring_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8323,7 +8307,7 @@ func (x *SetVariableMonitoringRequest) GetCustomData() string {
 // SetVariableMonitoringResponse is the answer of the Charging Station.
 type SetVariableMonitoringResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Class to hold result of SetVariableMonitoring request.
+	// Required. List of result statuses per monitor.
 	SetMonitoringResult []*types.SetMonitoringResultType `protobuf:"bytes,1,rep,name=set_monitoring_result,json=setMonitoringResult,proto3" json:"set_monitoring_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8390,7 +8374,7 @@ type SetVariablesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required.
+	// Required. List of Component-Variable pairs and attribute values to set.
 	SetVariableData []*types.SetVariableDataType `protobuf:"bytes,2,rep,name=set_variable_data,json=setVariableData,proto3" json:"set_variable_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8452,7 +8436,7 @@ func (x *SetVariablesRequest) GetCustomData() string {
 // SetVariablesResponse is the answer of the Charging Station.
 type SetVariablesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. List of result statuses per Component-Variable.
 	SetVariableResult []*types.SetVariableResultType `protobuf:"bytes,1,rep,name=set_variable_result,json=setVariableResult,proto3" json:"set_variable_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8519,13 +8503,14 @@ type TriggerMessageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The Charging Station identity (Part 4, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. Electric Vehicle Supply Equipment.
+	// Optional. Can be used to specify the EVSE and Connector if required for
+	// the message which needs to be sent.
 	Evse *types.EVSEType `protobuf:"bytes,2,opt,name=evse,proto3" json:"evse,omitempty"`
 	// Required. Type of message to be triggered.
 	RequestedMessage MessageTriggerEnumType `protobuf:"varint,3,opt,name=requested_message,json=requestedMessage,proto3,enum=ocppapi.command.v1.MessageTriggerEnumType" json:"requested_message,omitempty"`
-	// Optional. (2.1) When _requestedMessage_ = `CustomTrigger` this will
-	// trigger sending the corresponding message in field _customTrigger_, if
-	// supported by Charging Station. At most 50 characters.
+	// Optional. (2.1) When requestedMessage = `CustomTrigger` this will trigger
+	// sending the corresponding message in field customTrigger, if supported by
+	// Charging Station. At most 50 characters.
 	CustomTrigger *string `protobuf:"bytes,4,opt,name=custom_trigger,json=customTrigger,proto3,oneof" json:"custom_trigger,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8961,8 +8946,7 @@ type UpdateDynamicScheduleRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. Id of charging profile to update.
 	ChargingProfileId int32 `protobuf:"varint,2,opt,name=charging_profile_id,json=chargingProfileId,proto3" json:"charging_profile_id,omitempty"`
-	// Required. Updates to a ChargingSchedulePeriodType for dynamic charging
-	// profiles.
+	// Required. Updated values for charging schedule period.
 	ScheduleUpdate *types.ChargingScheduleUpdateType `protobuf:"bytes,3,opt,name=schedule_update,json=scheduleUpdate,proto3" json:"schedule_update,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9118,8 +9102,7 @@ type UpdateFirmwareRequest struct {
 	RetryInterval *int32 `protobuf:"varint,3,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`
 	// Required. The Id of this request.
 	RequestId int32 `protobuf:"varint,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	// Required. Represents a copy of the firmware that can be loaded/updated on
-	// the Charging Station.
+	// Required. Specifies the firmware to be updated on the Charging Station.
 	Firmware *types.FirmwareType `protobuf:"bytes,5,opt,name=firmware,proto3" json:"firmware,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

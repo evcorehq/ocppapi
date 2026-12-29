@@ -224,7 +224,10 @@ func newSchema(name string, text json.RawMessage) (json.RawMessage, error) {
 		fields["required"] = required
 	}
 
-	writeAsSpec(name, fields)
+	err = writeAsSpec(name, fields)
+	if err != nil {
+		return nil, err
+	}
 
 	result, err := json.Marshal(fields)
 	if err != nil {

@@ -30,20 +30,22 @@ service AdministrationService {
   // ListStations returns the stations, in pages, ordered by station id.
   rpc ListStations(ListStationsRequest) returns (ListStationsResponse);
 
-  // SetSecurityProfile changes the security profile of a station by hand,
-  // to any profile. The engine uses it from the next connection on. Profile
-  // 3 needs a certificate subject: call SetCertificateSubject first. A
-  // station that changes its own profile after ChangeConfiguration of
-  // SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
-  // Whitepaper, use case A05).
+  // SetSecurityProfile changes the security profile of a station by hand, to
+  // any profile. The engine uses it from the next connection on. Profile 3
+  // needs a certificate subject: call SetCertificateSubject first. A station
+  // that changes its own profile needs no call, because the engine records it:
+  // after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
+  // Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
+  // 2.1 (Part 2, use case A05).
   rpc SetSecurityProfile(SetSecurityProfileRequest) returns (SetSecurityProfileResponse);
 
   // SetAuthorizationKey changes the password that the engine accepts from a
-  // station. It does not tell the station: use it for a station whose
-  // password is set by hand. To change the password over OCPP, send
-  // ChangeConfiguration of AuthorizationKey with the Command API: when the
-  // station accepts it, the engine records the new password (OCPP 1.6
-  // Security Whitepaper, use case A01).
+  // station. It does not tell the station: use it for a station whose password
+  // is set by hand. To change the password over OCPP, use the Command API:
+  // ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,
+  // use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1
+  // (Part 2, use case A01). When the station accepts it, the engine records
+  // the new password.
   rpc SetAuthorizationKey(SetAuthorizationKeyRequest) returns (SetAuthorizationKeyResponse);
 
   // SetCertificateSubject changes what the certificate of a station must
@@ -112,10 +114,10 @@ message CreateStationRequest {
   // means 0.
   int32 security_profile = 2;
 
-  // Optional. The password of the station: 16 to 20 bytes in hexadecimal, so
-  // 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the
-  // request has no password and security_profile is 1 or 2, the engine makes
-  // an authorization_key.
+  // Optional. The password of an OCPP 1.6 station: 16 to 20 bytes in
+  // hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper,
+  // A00.FR.205). When the request has no password and security_profile is 1 or
+  // 2, the engine makes one, which a station of any version can use.
   optional string authorization_key = 3 [debug_redact = true];
 
   // What the certificate of the station must hold. Required when
@@ -123,9 +125,9 @@ message CreateStationRequest {
   // later.
   CertificateSubject certificate_subject = 4;
 
-  // Optional. The password of an OCPP 2.0.1 station, in place of
+  // Optional. The password of an OCPP 2.0.1 or 2.1 station, in place of
   // authorization_key: a text of 16 to 64 characters, which the station sends
-  // as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+  // as it is (Part 2, A00.FR.205). A request with both is wrong.
   optional string basic_auth_password = 5 [debug_redact = true];
 }
 
@@ -134,9 +136,15 @@ message CreateStationResponse {
   // The new station.
   Station station = 1;
 
-  // The password that the engine made, in hexadecimal. The engine returns it
-  // only here, so keep it. Unset when the engine made none.
+  // The password that the engine made, as OCPP 1.6 writes it: its bytes in
+  // hexadecimal, the value of AuthorizationKey (OCPP 1.6 Security Whitepaper,
+  // A00.FR.205). The engine returns the password only here, so keep it.
+  // Unset when the engine made none.
   optional string authorization_key = 2 [debug_redact = true];
+
+  // The same password as OCPP 2.0.1 and 2.1 write it: its text, the value of
+  // BasicAuthPassword (Part 2, A00.FR.205). Unset when the engine made none.
+  optional string basic_auth_password = 3 [debug_redact = true];
 }
 
 // GetStationRequest names a station.
@@ -189,22 +197,30 @@ message SetAuthorizationKeyRequest {
   // Required. The station identity.
   string station_id = 1;
 
-  // Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40
-  // characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request
-  // has no password, the engine makes an authorization_key.
+  // Optional. The new password of an OCPP 1.6 station: 16 to 20 bytes in
+  // hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper,
+  // A00.FR.205). When the request has no password, the engine makes one, which
+  // a station of any version can use.
   optional string authorization_key = 2 [debug_redact = true];
 
-  // Optional. The new password of an OCPP 2.0.1 station, in place of
+  // Optional. The new password of an OCPP 2.0.1 or 2.1 station, in place of
   // authorization_key: a text of 16 to 64 characters, which the station sends
-  // as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+  // as it is (Part 2, A00.FR.205). A request with both is wrong.
   optional string basic_auth_password = 3 [debug_redact = true];
 }
 
 // SetAuthorizationKeyResponse returns the password that the engine made.
 message SetAuthorizationKeyResponse {
-  // The password that the engine made, in hexadecimal. The engine returns it
-  // only here, so keep it. Unset when the request gave the password.
+  // The password that the engine made, as OCPP 1.6 writes it: its bytes in
+  // hexadecimal, the value of AuthorizationKey (OCPP 1.6 Security Whitepaper,
+  // A00.FR.205). The engine returns the password only here, so keep it.
+  // Unset when the request gave the password.
   optional string authorization_key = 1 [debug_redact = true];
+
+  // The same password as OCPP 2.0.1 and 2.1 write it: its text, the value of
+  // BasicAuthPassword (Part 2, A00.FR.205). Unset when the request gave the
+  // password.
+  optional string basic_auth_password = 2 [debug_redact = true];
 }
 
 // SetCertificateSubjectRequest gives the new certificate subject of a

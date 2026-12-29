@@ -189,18 +189,18 @@ type CreateStationRequest struct {
 	// The security profile that the station must connect with, 0 to 3. Empty
 	// means 0.
 	SecurityProfile int32 `protobuf:"varint,2,opt,name=security_profile,json=securityProfile,proto3" json:"security_profile,omitempty"`
-	// Optional. The password of the station: 16 to 20 bytes in hexadecimal, so
-	// 32 to 40 characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the
-	// request has no password and security_profile is 1 or 2, the engine makes
-	// an authorization_key.
+	// Optional. The password of an OCPP 1.6 station: 16 to 20 bytes in
+	// hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper,
+	// A00.FR.205). When the request has no password and security_profile is 1 or
+	// 2, the engine makes one, which a station of any version can use.
 	AuthorizationKey *string `protobuf:"bytes,3,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
 	// What the certificate of the station must hold. Required when
 	// security_profile is 3, and optional for a station that goes to profile 3
 	// later.
 	CertificateSubject *CertificateSubject `protobuf:"bytes,4,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
-	// Optional. The password of an OCPP 2.0.1 station, in place of
+	// Optional. The password of an OCPP 2.0.1 or 2.1 station, in place of
 	// authorization_key: a text of 16 to 64 characters, which the station sends
-	// as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+	// as it is (Part 2, A00.FR.205). A request with both is wrong.
 	BasicAuthPassword *string `protobuf:"bytes,5,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -276,11 +276,16 @@ type CreateStationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The new station.
 	Station *Station `protobuf:"bytes,1,opt,name=station,proto3" json:"station,omitempty"`
-	// The password that the engine made, in hexadecimal. The engine returns it
-	// only here, so keep it. Unset when the engine made none.
+	// The password that the engine made, as OCPP 1.6 writes it: its bytes in
+	// hexadecimal, the value of AuthorizationKey (OCPP 1.6 Security Whitepaper,
+	// A00.FR.205). The engine returns the password only here, so keep it.
+	// Unset when the engine made none.
 	AuthorizationKey *string `protobuf:"bytes,2,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// The same password as OCPP 2.0.1 and 2.1 write it: its text, the value of
+	// BasicAuthPassword (Part 2, A00.FR.205). Unset when the engine made none.
+	BasicAuthPassword *string `protobuf:"bytes,3,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CreateStationResponse) Reset() {
@@ -323,6 +328,13 @@ func (x *CreateStationResponse) GetStation() *Station {
 func (x *CreateStationResponse) GetAuthorizationKey() string {
 	if x != nil && x.AuthorizationKey != nil {
 		return *x.AuthorizationKey
+	}
+	return ""
+}
+
+func (x *CreateStationResponse) GetBasicAuthPassword() string {
+	if x != nil && x.BasicAuthPassword != nil {
+		return *x.BasicAuthPassword
 	}
 	return ""
 }
@@ -635,13 +647,14 @@ type SetAuthorizationKeyRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The station identity.
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional. The new password: 16 to 20 bytes in hexadecimal, so 32 to 40
-	// characters (OCPP 1.6 Security Whitepaper, A00.FR.205). When the request
-	// has no password, the engine makes an authorization_key.
+	// Optional. The new password of an OCPP 1.6 station: 16 to 20 bytes in
+	// hexadecimal, so 32 to 40 characters (OCPP 1.6 Security Whitepaper,
+	// A00.FR.205). When the request has no password, the engine makes one, which
+	// a station of any version can use.
 	AuthorizationKey *string `protobuf:"bytes,2,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
-	// Optional. The new password of an OCPP 2.0.1 station, in place of
+	// Optional. The new password of an OCPP 2.0.1 or 2.1 station, in place of
 	// authorization_key: a text of 16 to 64 characters, which the station sends
-	// as it is (OCPP 2.0.1 Part 2, A00.FR.205). A request with both is wrong.
+	// as it is (Part 2, A00.FR.205). A request with both is wrong.
 	BasicAuthPassword *string `protobuf:"bytes,3,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -701,11 +714,17 @@ func (x *SetAuthorizationKeyRequest) GetBasicAuthPassword() string {
 // SetAuthorizationKeyResponse returns the password that the engine made.
 type SetAuthorizationKeyResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The password that the engine made, in hexadecimal. The engine returns it
-	// only here, so keep it. Unset when the request gave the password.
+	// The password that the engine made, as OCPP 1.6 writes it: its bytes in
+	// hexadecimal, the value of AuthorizationKey (OCPP 1.6 Security Whitepaper,
+	// A00.FR.205). The engine returns the password only here, so keep it.
+	// Unset when the request gave the password.
 	AuthorizationKey *string `protobuf:"bytes,1,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// The same password as OCPP 2.0.1 and 2.1 write it: its text, the value of
+	// BasicAuthPassword (Part 2, A00.FR.205). Unset when the request gave the
+	// password.
+	BasicAuthPassword *string `protobuf:"bytes,2,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SetAuthorizationKeyResponse) Reset() {
@@ -741,6 +760,13 @@ func (*SetAuthorizationKeyResponse) Descriptor() ([]byte, []int) {
 func (x *SetAuthorizationKeyResponse) GetAuthorizationKey() string {
 	if x != nil && x.AuthorizationKey != nil {
 		return *x.AuthorizationKey
+	}
+	return ""
+}
+
+func (x *SetAuthorizationKeyResponse) GetBasicAuthPassword() string {
+	if x != nil && x.BasicAuthPassword != nil {
+		return *x.BasicAuthPassword
 	}
 	return ""
 }
@@ -954,11 +980,13 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"\x13certificate_subject\x18\x04 \x01(\v2$.ocppapi.admin.v1.CertificateSubjectR\x12certificateSubject\x128\n" +
 	"\x13basic_auth_password\x18\x05 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
 	"\x12_authorization_keyB\x16\n" +
-	"\x14_basic_auth_password\"\x99\x01\n" +
+	"\x14_basic_auth_password\"\xeb\x01\n" +
 	"\x15CreateStationResponse\x123\n" +
 	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\x125\n" +
-	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
-	"\x12_authorization_key\"2\n" +
+	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x128\n" +
+	"\x13basic_auth_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
+	"\x12_authorization_keyB\x16\n" +
+	"\x14_basic_auth_password\"2\n" +
 	"\x11GetStationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\"I\n" +
@@ -983,10 +1011,12 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"\x11authorization_key\x18\x02 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x128\n" +
 	"\x13basic_auth_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
 	"\x12_authorization_keyB\x16\n" +
-	"\x14_basic_auth_password\"j\n" +
+	"\x14_basic_auth_password\"\xbc\x01\n" +
 	"\x1bSetAuthorizationKeyResponse\x125\n" +
-	"\x11authorization_key\x18\x01 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01B\x14\n" +
-	"\x12_authorization_key\"\x94\x01\n" +
+	"\x11authorization_key\x18\x01 \x01(\tB\x03\x80\x01\x01H\x00R\x10authorizationKey\x88\x01\x01\x128\n" +
+	"\x13basic_auth_password\x18\x02 \x01(\tB\x03\x80\x01\x01H\x01R\x11basicAuthPassword\x88\x01\x01B\x14\n" +
+	"\x12_authorization_keyB\x16\n" +
+	"\x14_basic_auth_password\"\x94\x01\n" +
 	"\x1cSetCertificateSubjectRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12U\n" +

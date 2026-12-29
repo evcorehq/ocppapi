@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/evcorehq/ocppapi/internal/plugin"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/reflect/protodesc"
@@ -86,8 +87,8 @@ proto_file {
   }
 }`
 
-// plugin returns the run with a field of the type with the comment.
-func plugin(t *testing.T, fieldType, comment string) *protogen.Plugin {
+// newRun returns the run with a field of the type with the comment.
+func newRun(t *testing.T, fieldType, comment string) *protogen.Plugin {
 	t.Helper()
 
 	request := new(pluginpb.CodeGeneratorRequest)
@@ -121,7 +122,7 @@ func plugin(t *testing.T, fieldType, comment string) *protogen.Plugin {
 func TestGenerate(t *testing.T) {
 	t.Parallel()
 
-	result := plugin(t, "TYPE_STRING",
+	result := newRun(t, "TYPE_STRING",
 		" Required. The station\n identity.\n\n Second paragraph.\n")
 
 	err := generate(result)
@@ -152,7 +153,14 @@ func TestGenerate(t *testing.T) {
 ]
 `
 
-	for _, file := range result.Response().GetFile() {
+	const one = 1
+
+	files := result.Response().GetFile()
+	if len(files) != one {
+		t.Fatalf("%d files, want one", len(files))
+	}
+
+	for _, file := range files {
 		if file.GetName() != outputFile || file.GetContent() != want {
 			t.Errorf("%s = %s, want %s",
 				file.GetName(), file.GetContent(), want)
@@ -177,7 +185,7 @@ func TestMessageSchema(t *testing.T) {
 	// values is the index of the message Values in the file.
 	const values = 1
 
-	file := plugin(t, "TYPE_STRING", "").FilesByPath[testFile]
+	file := newRun(t, "TYPE_STRING", "").FilesByPath[testFile]
 
 	result, err := messageSchema(file.Messages[values])
 	if err != nil {
@@ -195,8 +203,8 @@ func TestMessageSchema(t *testing.T) {
 func TestGenerate_unsupportedType(t *testing.T) {
 	t.Parallel()
 
-	err := generate(plugin(t, "TYPE_BYTES", ""))
-	if !errors.Is(err, errUnsupported) {
-		t.Errorf("error = %v, want %v", err, errUnsupported)
+	err := generate(newRun(t, "TYPE_BYTES", ""))
+	if !errors.Is(err, plugin.ErrUnsupported) {
+		t.Errorf("error = %v, want %v", err, plugin.ErrUnsupported)
 	}
 }

@@ -21,8 +21,10 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp21/types;types";
 //   - integer: int32. ocpp21types holds integer as int32 too.
 //   - decimal: string, the decimal text, for example "16.5", with the option
 //     encoding = ENCODING_DECIMAL. Never a float, so no value changes on the
-//     way.
-//   - dateTime: google.protobuf.Timestamp.
+//     way. A decimal for the Charging Station has at most six decimal places
+//     (Part 2, section 2.1.4).
+//   - dateTime: google.protobuf.Timestamp, with at most three decimal places
+//     in the seconds (Part 2, section 2.1.4).
 //   - string and identifierString: string. The engine checks the length.
 //   - CustomDataType and anyType: string, the JSON text, with the option
 //     encoding = ENCODING_JSON, so the engine passes it on untouched.
@@ -63,7 +65,7 @@ enum Encoding {
 // defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed
 // EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for
 // ISO 15118-20) does not change the digest and therefore does not invalidate
-// the signature. image::images/AbsolutePriceSchedule-Simple.png[].
+// the signature.
 message AbsolutePriceScheduleType {
   // Required. Starting point of price schedule.
   google.protobuf.Timestamp time_anchor = 1;
@@ -88,10 +90,12 @@ message AbsolutePriceScheduleType {
   // elements. At most 2000 characters.
   string price_algorithm = 6;
 
-  // Optional. Part of ISO 15118-20 price schedule.
+  // Optional. Minimum amount to be billed for the overall charging session
+  // (e.g. including energy, parking, and overstay).
   RationalNumberType minimum_cost = 7;
 
-  // Optional. Part of ISO 15118-20 price schedule.
+  // Optional. Maximum amount to be billed for the overall charging session
+  // (e.g. including energy, parking, and overstay).
   RationalNumberType maximum_cost = 8;
 
   // Required. Part of ISO 15118-20 price schedule. At most 1024 items.
@@ -100,7 +104,8 @@ message AbsolutePriceScheduleType {
   // Optional. Part of ISO 15118-20 price schedule. At most 10 items.
   repeated TaxRuleType tax_rules = 10;
 
-  // Optional. Part of ISO 15118-20 price schedule.
+  // Optional. A set of overstay rules that allows for escalation of charges
+  // after the overstay is triggered.
   OverstayRuleListType overstay_rule_list = 11;
 
   // Optional. Part of ISO 15118-20 price schedule. At most 5 items.
@@ -114,26 +119,26 @@ message AbsolutePriceScheduleType {
 // 2.2). EV AC charging parameters for ISO 15118-2.
 message ACChargingParametersType {
   // Required. Amount of energy requested (in Wh). This includes energy
-  // required for preconditioning. Relates to: + *ISO 15118-2*:
-  // AC_EVChargeParameterType: EAmount + *ISO 15118-20*:
-  // Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The
-  // decimal text, for example "16.5".
+  // required for preconditioning. Relates to: ISO 15118-2:
+  // AC_EVChargeParameterType: EAmount. ISO 15118-20:
+  // Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The decimal
+  // text, for example "16.5".
   string energy_amount = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Required. Minimum current (amps) supported by the electric vehicle (per
-  // phase). Relates to: + *ISO 15118-2*: AC_EVChargeParameterType:
-  // EVMinCurrent. The decimal text, for example "16.5".
+  // phase). Relates to: ISO 15118-2: AC_EVChargeParameterType: EVMinCurrent.
+  // The decimal text, for example "16.5".
   string ev_min_current = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Required. Maximum current (amps) supported by the electric vehicle (per
-  // phase). Includes cable capacity. Relates to: + *ISO 15118-2*:
+  // phase). Includes cable capacity. Relates to: ISO 15118-2:
   // AC_EVChargeParameterType: EVMaxCurrent. The decimal text, for example
   // "16.5".
   string ev_max_current = 3 [(encoding) = ENCODING_DECIMAL];
 
   // Required. Maximum voltage supported by the electric vehicle. Relates to:
-  // + *ISO 15118-2*: AC_EVChargeParameterType: EVMaxVoltage. The decimal
-  // text, for example "16.5".
+  // ISO 15118-2: AC_EVChargeParameterType: EVMaxVoltage. The decimal text, for
+  // example "16.5".
   string ev_max_voltage = 4 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. A CustomDataType, as JSON text.
@@ -148,11 +153,11 @@ message AdditionalInfoType {
   // characters.
   string additional_id_token = 1;
 
-  // Required. _additionalInfo_ can be used to send extra information to CSMS
-  // in addition to the regular authorization with _IdToken_. _AdditionalInfo_
-  // contains one or more custom _types_, which need to be agreed upon by all
-  // parties involved. When the _type_ is not supported, the CSMS/Charging
-  // Station MAY ignore the _additionalInfo_. At most 50 characters.
+  // Required. additionalInfo can be used to send extra information to CSMS in
+  // addition to the regular authorization with IdToken. AdditionalInfo
+  // contains one or more custom types, which need to be agreed upon by all
+  // parties involved. When the type is not supported, the CSMS/Charging
+  // Station MAY ignore the additionalInfo. At most 50 characters.
   string type = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -162,7 +167,7 @@ message AdditionalInfoType {
 // AdditionalSelectedServicesType is a class (OCPP 2.1 Part 2, Datatypes,
 // section 2.4). Part of ISO 15118-20 price schedule.
 message AdditionalSelectedServicesType {
-  // Required. Part of ISO 15118-20 price schedule.
+  // Required. Cost of the service.
   RationalNumberType service_fee = 1;
 
   // Required. Human readable string to identify this service. At most 80
@@ -240,15 +245,16 @@ message APNType {
 // AuthorizationData is a class (OCPP 2.1 Part 2, Datatypes, section 2.7).
 // Contains the identifier to use for authorization.
 message AuthorizationData {
-  // Required. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Required. This contains the identifier which needs to be stored for
+  // authorization.
   IdTokenType id_token = 1;
 
-  // Optional. Contains status information about an identifier. It is advised
-  // to not stop charging for a token that expires during charging, as
-  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-  // the status has no end date.
+  // Optional. Required when UpdateType is Full. This contains information
+  // about authorization status, expiry and group id. For a Differential update
+  // the following applies: If this element is present, then this entry SHALL
+  // be added or updated in the Local Authorization List. If this element is
+  // absent, the entry for this IdToken in the Local Authorization List SHALL
+  // be deleted.
   IdTokenInfoType id_token_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -283,10 +289,10 @@ message BatteryDataType {
 // CertificateHashDataChainType is a class (OCPP 2.1 Part 2, Datatypes,
 // section 2.9).
 message CertificateHashDataChainType {
-  // Required.
+  // Required. Information to identify a certificate.
   CertificateHashDataType certificate_hash_data = 1;
 
-  // Required.
+  // Required. Indicates the type of the requested certificate(s).
   GetCertificateIdUseEnumType certificate_type = 2;
 
   // Optional. At most 4 items.
@@ -340,35 +346,27 @@ message ChargingLimitType {
 
 // ChargingNeedsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.14).
 message ChargingNeedsType {
-  // Optional. EV AC charging parameters for ISO 15118-2.
+  // Optional. EV AC charging parameters.
   ACChargingParametersType ac_charging_parameters = 1;
 
-  // Optional. (2.1) DERChargingParametersType is used in ChargingNeedsType
-  // during an ISO 15118-20 session for AC_BPT_DER to report the inverter
-  // settings related to DER control that were agreed between EVSE and EV.
-  // Fields starting with "ev" contain values from the EV. Other fields
-  // contain a value that is supported by both EV and EVSE.
-  // DERChargingParametersType type is only relevant in case of an ISO
-  // 15118-20 AC_BPT_DER/AC_DER charging session. NOTE: All these fields have
-  // values greater or equal to zero (i.e. are non-negative)
+  // Optional. (2.1) Additional charging parameters for ISO 15118-20 AC
+  // bidirectional sessions with DER control (AC_BPT_DER).
   DERChargingParametersType der_charging_parameters = 2;
 
-  // Optional. (2.1) A schedule of the energy amount over time that EV is
-  // willing to discharge. A negative value indicates the willingness to
-  // discharge under specific conditions, a positive value indicates that the
-  // EV currently is not able to offer energy to discharge.
+  // Optional. (2.1) Discharging and associated price offered by EV. Schedule
+  // periods during which EV is willing to discharge have a negative value for
+  // power.
   EVEnergyOfferType ev_energy_offer = 3;
 
-  // Required.
+  // Required. Mode of energy transfer requested by the EV.
   EnergyTransferModeEnumType requested_energy_transfer = 4;
 
-  // Optional. EV DC charging parameters for ISO 15118-2.
+  // Optional. EV DC charging parameters.
   DCChargingParametersType dc_charging_parameters = 5;
 
-  // Optional. Charging parameters for ISO 15118-20, also supporting V2X
-  // charging/discharging.+ All values are greater or equal to zero, with the
-  // exception of EVMinEnergyRequest, EVMaxEnergyRequest,
-  // EVTargetEnergyRequest, EVMinV2XEnergyRequest and EVMaxV2XEnergyRequest.
+  // Optional. (2.1) The list of charging parameters that apply to an ISO
+  // 15118-20 session or any other session that supports bidirectional
+  // charging.
   V2XChargingParametersType v2x_charging_parameters = 6;
 
   // Optional. (2.1) Modes of energy transfer that are marked as available by
@@ -377,18 +375,18 @@ message ChargingNeedsType {
 
   // Optional. (2.1) Indicates whether EV wants to operate in Dynamic or
   // Scheduled mode. When absent, Scheduled mode is assumed for backwards
-  // compatibility. + *ISO 15118-20:* +
-  // ServiceSelectionReq(SelectedEnergyTransferService)
+  // compatibility. ISO 15118-20:
+  // ServiceSelectionReq(SelectedEnergyTransferService).
   ControlModeEnumType control_mode = 8;
 
   // Optional. (2.1) Value of EVCC indicates that EV determines min/target SOC
-  // and departure time. + A value of EVCC_SECC indicates that charging
-  // station or CSMS may also update min/target SOC and departure time. + *ISO
-  // 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+  // and departure time. A value of EVCC_SECC indicates that charging station
+  // or CSMS may also update min/target SOC and departure time. ISO 15118-20:
+  // ServiceSelectionReq(SelectedEnergyTransferService).
   MobilityNeedsModeEnumType mobility_needs_mode = 9;
 
-  // Optional. Estimated departure time of the EV. + *ISO 15118-2:*
-  // AC/DC_EVChargeParameterType: DepartureTime + *ISO 15118-20:*
+  // Optional. Estimated departure time of the EV. ISO 15118-2:
+  // AC/DC_EVChargeParameterType: DepartureTime. ISO 15118-20:
   // Dynamic/Scheduled_SEReqControlModeType: DepartureTIme.
   google.protobuf.Timestamp departure_time = 10;
 
@@ -401,7 +399,7 @@ message ChargingNeedsType {
 // that influence this period, for example: amount of energy charged this
 // period, maximum current during this period etc.
 message ChargingPeriodType {
-  // Optional. Volume consumed of cost dimension.
+  // Optional. List of volume per cost dimension for this charging period.
   repeated CostDimensionType dimensions = 1;
 
   // Optional. Unique identifier of the Tariff that was used to calculate
@@ -421,8 +419,7 @@ message ChargingPeriodType {
 // section 2.16). A ChargingProfileCriterionType is a filter for charging
 // profiles to be selected by a GetChargingProfilesRequest.
 message ChargingProfileCriterionType {
-  // Optional. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Optional. Defines the purpose of the schedule transferred by this profile.
   ChargingProfilePurposeEnumType charging_profile_purpose = 1;
 
   // Optional. Value determining level in hierarchy stack of profiles. Higher
@@ -447,10 +444,10 @@ message ChargingProfileCriterionType {
   optional string custom_data = 5 [(encoding) = ENCODING_JSON];
 }
 
-// ChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section 2.17).
-// A ChargingProfile consists of 1 to 3 ChargingSchedules with a list of
+// ChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section 2.17). A
+// ChargingProfile consists of 1 to 3 ChargingSchedules with a list of
 // ChargingSchedulePeriods, describing the amount of power or current that can
-// be delivered per time interval. image::images/ChargingProfile-Simple.png[].
+// be delivered per time interval.
 message ChargingProfileType {
   // Required. Id of ChargingProfile. Unique within charging station. Id can
   // have a negative value. This is useful to distinguish charging profiles
@@ -462,8 +459,7 @@ message ChargingProfileType {
   // values have precedence over lower values. Lowest level is 0.
   int32 stack_level = 2;
 
-  // Required. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Required. Defines the purpose of the schedule transferred by this profile.
   ChargingProfilePurposeEnumType charging_profile_purpose = 3;
 
   // Required. Indicates the kind of schedule.
@@ -486,50 +482,47 @@ message ChargingProfileType {
   // match the profile to a specific transaction. At most 36 characters.
   optional string transaction_id = 8;
 
-  // Optional. (2.1) Period in seconds that this charging profile remains
-  // valid after the Charging Station has gone offline. After this period the
+  // Optional. (2.1) Period in seconds that this charging profile remains valid
+  // after the Charging Station has gone offline. After this period the
   // charging profile becomes invalid for as long as it is offline and the
-  // Charging Station reverts back to a valid profile with a lower stack
-  // level. If _invalidAfterOfflineDuration_ is true, then this charging
-  // profile will become permanently invalid. A value of 0 means that the
-  // charging profile is immediately invalid while offline. When the field is
-  // absent, then no timeout applies and the charging profile remains valid
-  // when offline.
+  // Charging Station reverts back to a valid profile with a lower stack level.
+  // If invalidAfterOfflineDuration is true, then this charging profile will
+  // become permanently invalid. A value of 0 means that the charging profile
+  // is immediately invalid while offline. When the field is absent, then no
+  // timeout applies and the charging profile remains valid when offline.
   optional int32 max_offline_duration = 9;
 
-  // Required. Charging schedule structure defines a list of charging periods,
-  // as used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When
-  // used in a NotifyEVChargingScheduleRequest only _duration_ and
-  // _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.
-  // + An ISO 15118-20 session may provide either an _absolutePriceSchedule_
-  // or a _priceLevelSchedule_. An ISO 15118-2 session can only provide
-  // a_salesTariff_ element. The field _digestValue_ is used when price
-  // schedule or sales tariff are signed.
-  // image::images/ChargingSchedule-Simple.png[]. At most 3 items.
+  // Required. Schedule that contains limits for the available power or current
+  // over time. In order to support ISO 15118 schedule negotiation, it supports
+  // at most three schedules with associated tariff to choose from. Having
+  // multiple chargingSchedules is only allowed for charging profiles of
+  // purpose TxProfile in the context of an ISO 15118 charging session. For ISO
+  // 15118 Dynamic Control Mode only one chargingSchedule shall be provided. At
+  // most 3 items.
   repeated ChargingScheduleType charging_schedule = 10;
 
   // Optional. (2.1) When set to true this charging profile will not be valid
-  // anymore after being offline for more than _maxOfflineDuration_. + When
-  // absent defaults to false.
+  // anymore after being offline for more than maxOfflineDuration. When absent
+  // defaults to false.
   optional bool invalid_after_offline_duration = 11;
 
   // Optional. (2.1) Interval in seconds after receipt of last update, when to
   // request a profile update by sending a PullDynamicScheduleUpdateRequest
   // message. A value of 0 or no value means that no update interval applies.
-  // + Only relevant in a dynamic charging profile.
+  // Only relevant in a dynamic charging profile.
   optional int32 dyn_update_interval = 12;
 
-  // Optional. (2.1) Time at which limits or setpoints in this charging
-  // profile were last updated by a PullDynamicScheduleUpdateRequest or
-  // UpdateDynamicScheduleRequest or by an external actor. + Only relevant in
-  // a dynamic charging profile.
+  // Optional. (2.1) Time at which limits or setpoints in this charging profile
+  // were last updated by a PullDynamicScheduleUpdateRequest or
+  // UpdateDynamicScheduleRequest or by an external actor. Only relevant in a
+  // dynamic charging profile.
   google.protobuf.Timestamp dyn_update_time = 13;
 
   // Optional. (2.1) ISO 15118-20 signature for all price schedules in
-  // _chargingSchedules_. + Note: for 256-bit elliptic curves (like secp256k1)
-  // the ECDSA signature is 512 bits (64 bytes) and for 521-bit curves (like
-  // secp521r1) the signature is 1042 bits. This equals 131 bytes, which can
-  // be encoded as base64 in 176 bytes. At most 256 characters.
+  // chargingSchedules. Note: for 256-bit elliptic curves (like secp256k1) the
+  // ECDSA signature is 512 bits (64 bytes) and for 521-bit curves (like
+  // secp521r1) the signature is 1042 bits. This equals 131 bytes, which can be
+  // encoded as base64 in 176 bytes. At most 256 characters.
   optional string price_schedule_signature = 14;
 
   // Optional. A CustomDataType, as JSON text.
@@ -540,35 +533,34 @@ message ChargingProfileType {
 // 2.18). Charging schedule period structure defines a time period in a
 // charging schedule. It is used in: CompositeScheduleType and in
 // ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-// _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+// startPeriod, limit, limit_L2, limit_L3 are relevant.
 message ChargingSchedulePeriodType {
   // Required. Start of the period, in seconds from the start of schedule. The
   // value of StartPeriod also defines the stop time of the previous period.
   int32 start_period = 1;
 
-  // Optional. Optional only when not required by the _operationMode_, as in
+  // Optional. Optional only when not required by the operationMode, as in
   // CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency,
-  // LocalLoadBalancing. + Charging rate limit during the schedule period, in
-  // the applicable _chargingRateUnit_. This SHOULD be a non-negative value; a
+  // LocalLoadBalancing. Charging rate limit during the schedule period, in the
+  // applicable chargingRateUnit. This SHOULD be a non-negative value; a
   // negative value is only supported for backwards compatibility with older
   // systems that use a negative value to specify a discharging limit. When
-  // using _chargingRateUnit_ = `W`, this field represents the sum of the
-  // power of all phases, unless values are provided for L2 and L3, in which
-  // case this field represents phase L1. The decimal text, for example
-  // "16.5".
+  // using chargingRateUnit = `W`, this field represents the sum of the power
+  // of all phases, unless values are provided for L2 and L3, in which case
+  // this field represents phase L1. The decimal text, for example "16.5".
   optional string limit = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Charging rate limit on phase L2 in the applicable
-  // _chargingRateUnit_. The decimal text, for example "16.5".
+  // chargingRateUnit. The decimal text, for example "16.5".
   optional string limit_l2 = 3 [json_name = "limit_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Charging rate limit on phase L3 in the applicable
-  // _chargingRateUnit_. The decimal text, for example "16.5".
+  // chargingRateUnit. The decimal text, for example "16.5".
   optional string limit_l3 = 4 [json_name = "limit_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. The number of phases that can be used for charging. + For a DC
-  // EVSE this field should be omitted. + For an AC EVSE a default value of
-  // _numberPhases_ = 3 will be assumed if the field is absent.
+  // Optional. The number of phases that can be used for charging. For a DC
+  // EVSE this field should be omitted. For an AC EVSE a default value of
+  // numberPhases = 3 will be assumed if the field is absent.
   optional int32 number_phases = 5;
 
   // Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable
@@ -579,53 +571,53 @@ message ChargingSchedulePeriodType {
   // selection on its own.
   optional int32 phase_to_use = 6;
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ that the EV is allowed to
+  // Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to
   // discharge with. Note, these are negative values in order to be consistent
-  // with _setpoint_, which can be positive and negative. + For AC this field
+  // with setpoint, which can be positive and negative. For AC this field
   // represents the sum of all phases, unless values are provided for L2 and
   // L3, in which case this field represents phase L1. The decimal text, for
   // example "16.5".
   optional string discharge_limit = 7 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ on phase L2 that the EV is
+  // Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is
   // allowed to discharge with. The decimal text, for example "16.5".
   optional string discharge_limit_l2 = 8 [json_name = "dischargeLimit_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ on phase L3 that the EV is
+  // Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is
   // allowed to discharge with. The decimal text, for example "16.5".
   optional string discharge_limit_l3 = 9 [json_name = "dischargeLimit_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // as close as possible. Use negative values for discharging. + When a limit
-  // and/or _dischargeLimit_ are given the overshoot when following _setpoint_
-  // must remain within these values. This field represents the sum of all
-  // phases, unless values are provided for L2 and L3, in which case this
-  // field represents phase L1. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as
+  // close as possible. Use negative values for discharging. When a limit
+  // and/or dischargeLimit are given the overshoot when following setpoint must
+  // remain within these values. This field represents the sum of all phases,
+  // unless values are provided for L2 and L3, in which case this field
+  // represents phase L1. The decimal text, for example "16.5".
   optional string setpoint = 10 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // on phase L2 as close as possible. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+  // phase L2 as close as possible. The decimal text, for example "16.5".
   optional string setpoint_l2 = 11 [json_name = "setpoint_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // on phase L3 as close as possible. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+  // phase L3 as close as possible. The decimal text, for example "16.5".
   optional string setpoint_l3 = 12 [json_name = "setpoint_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow as closely as possible.
+  // chargingRateUnit that the EV should follow as closely as possible.
   // Positive values for inductive, negative for capacitive reactive power or
-  // current. + This field represents the sum of all phases, unless values are
+  // current. This field represents the sum of all phases, unless values are
   // provided for L2 and L3, in which case this field represents phase L1. The
   // decimal text, for example "16.5".
   optional string setpoint_reactive = 13 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow on phase L2 as closely as
+  // chargingRateUnit that the EV should follow on phase L2 as closely as
   // possible. The decimal text, for example "16.5".
   optional string setpoint_reactive_l2 = 14 [json_name = "setpointReactive_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow on phase L3 as closely as
+  // chargingRateUnit that the EV should follow on phase L3 as closely as
   // possible. The decimal text, for example "16.5".
   optional string setpoint_reactive_l3 = 15 [json_name = "setpointReactive_L3", (encoding) = ENCODING_DECIMAL];
 
@@ -638,12 +630,12 @@ message ChargingSchedulePeriodType {
   optional bool evse_sleep = 17;
 
   // Optional. (2.1) Power value that, when present, is used as a baseline on
-  // top of which values from _v2xFreqWattCurve_ and _v2xSignalWattCurve_ are
+  // top of which values from v2xFreqWattCurve and v2xSignalWattCurve are
   // added. The decimal text, for example "16.5".
   optional string v2x_baseline = 18 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Charging operation mode to use during this time interval.
-  // When absent defaults to `ChargingOnly`.
+  // When absent defaults to ChargingOnly.
   OperationModeEnumType operation_mode = 19;
 
   // Optional. (2.1) A point of a frequency-watt curve. At most 20 items.
@@ -659,17 +651,17 @@ message ChargingSchedulePeriodType {
 // ChargingScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section 2.19).
 // Charging schedule structure defines a list of charging periods, as used in:
 // NotifyEVChargingScheduleRequest and ChargingProfileType. When used in a
-// NotifyEVChargingScheduleRequest only _duration_ and
-// _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'. +
-// An ISO 15118-20 session may provide either an _absolutePriceSchedule_ or a
-// _priceLevelSchedule_. An ISO 15118-2 session can only provide
-// a_salesTariff_ element. The field _digestValue_ is used when price schedule
-// or sales tariff are signed. image::images/ChargingSchedule-Simple.png[].
+// NotifyEVChargingScheduleRequest only duration and chargingSchedulePeriod are
+// relevant and chargingRateUnit must be 'W'. An ISO 15118-20 session may
+// provide either an absolutePriceSchedule or a priceLevelSchedule. An ISO
+// 15118-2 session can only provide a salesTariff element. The field
+// digestValue is used when price schedule or sales tariff are signed.
 message ChargingScheduleType {
-  // Required.
+  // Required. Id of the charging schedule.
   int32 id = 1;
 
-  // Optional.
+  // Optional. (2.1) When present and SoC of EV is greater than or equal to
+  // soc, then charging limit or setpoint will be capped to the value of limit.
   LimitAtSoCType limit_at_so_c = 2;
 
   // Optional. Starting point of an absolute schedule or recurring schedule.
@@ -680,8 +672,7 @@ message ChargingScheduleType {
   // the transaction in case startSchedule is absent.
   optional int32 duration = 4;
 
-  // Required. The unit of measure in which limits and setpoints are
-  // expressed.
+  // Required. The unit of measure in which limits and setpoints are expressed.
   ChargingRateUnitEnumType charging_rate_unit = 5;
 
   // Optional. Minimum charging rate supported by the EV. The unit of measure
@@ -704,41 +695,30 @@ message ChargingScheduleType {
   optional string digest_value = 9;
 
   // Optional. (2.1) Defaults to false. When true, disregard time zone offset
-  // in dateTime fields of _ChargingScheduleType_ and use unqualified local
-  // time at Charging Station instead. This allows the same `Absolute` or
+  // in dateTime fields of ChargingScheduleType and use unqualified local time
+  // at Charging Station instead. This allows the same `Absolute` or
   // `Recurring` charging profile to be used in both summer and winter time.
   optional bool use_local_time = 10;
 
-  // Required. Charging schedule period structure defines a time period in a
-  // charging schedule. It is used in: CompositeScheduleType and in
-  // ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-  // _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant. At most 1024
-  // items.
+  // Required. List of ChargingSchedulePeriod elements defining maximum power
+  // or current usage over time. The maximum number of periods, that is
+  // supported by the Charging Station, if less than 1024, is set by device
+  // model variable SmartChargingCtrlr.PeriodsPerSchedule. At most 1024 items.
   repeated ChargingSchedulePeriodType charging_schedule_period = 11;
 
-  // Optional. (2.1) Defaults to 0. When _randomizedDelay_ not equals zero,
-  // then the start of each ChargingSchedulePeriodType is delayed by a
-  // randomly chosen number of seconds between 0 and _randomizedDelay_. Only
-  // allowed for TxProfile and TxDefaultProfile.
+  // Optional. (2.1) Defaults to 0. When randomizedDelay not equals zero, then
+  // the start of each ChargingSchedulePeriodType is delayed by a randomly
+  // chosen number of seconds between 0 and randomizedDelay. Only allowed for
+  // TxProfile and TxDefaultProfile.
   optional int32 randomized_delay = 12;
 
-  // Optional. A SalesTariff provided by a Mobility Operator (EMSP) . NOTE:
-  // This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.
+  // Optional. Sales tariff for charging associated with this schedule.
   SalesTariffType sales_tariff = 13;
 
-  // Optional. The AbsolutePriceScheduleType is modeled after the same type
-  // that is defined in ISO 15118-20, such that if it is supplied by an EMSP
-  // as a signed EXI message, the conversion from EXI to JSON (in OCPP) and
-  // back to EXI (for ISO 15118-20) does not change the digest and therefore
-  // does not invalidate the signature.
-  // image::images/AbsolutePriceSchedule-Simple.png[].
+  // Optional. (2.1) The ISO 15118-20 absolute price schedule.
   AbsolutePriceScheduleType absolute_price_schedule = 14;
 
-  // Optional. The PriceLevelScheduleType is modeled after the same type that
-  // is defined in ISO 15118-20, such that if it is supplied by an EMSP as a
-  // signed EXI message, the conversion from EXI to JSON (in OCPP) and back to
-  // EXI (for ISO 15118-20) does not change the digest and therefore does not
-  // invalidate the signature.
+  // Optional. (2.1) The ISO 15118-20 price level schedule.
   PriceLevelScheduleType price_level_schedule = 15;
 
   // Optional. A CustomDataType, as JSON text.
@@ -749,10 +729,10 @@ message ChargingScheduleType {
 // 2.20). Updates to a ChargingSchedulePeriodType for dynamic charging
 // profiles.
 message ChargingScheduleUpdateType {
-  // Optional. Optional only when not required by the _operationMode_, as in
+  // Optional. Optional only when not required by the operationMode, as in
   // CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency,
-  // LocalLoadBalancing. + Charging rate limit during the schedule period, in
-  // the applicable _chargingRateUnit_. This SHOULD be a non-negative value; a
+  // LocalLoadBalancing. Charging rate limit during the schedule period, in the
+  // applicable chargingRateUnit. This SHOULD be a non-negative value; a
   // negative value is only supported for backwards compatibility with older
   // systems that use a negative value to specify a discharging limit. For AC
   // this field represents the sum of all phases, unless values are provided
@@ -761,60 +741,60 @@ message ChargingScheduleUpdateType {
   optional string limit = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Charging rate limit on phase L2 in the applicable
-  // _chargingRateUnit_. The decimal text, for example "16.5".
+  // chargingRateUnit. The decimal text, for example "16.5".
   optional string limit_l2 = 2 [json_name = "limit_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Charging rate limit on phase L3 in the applicable
-  // _chargingRateUnit_. The decimal text, for example "16.5".
+  // chargingRateUnit. The decimal text, for example "16.5".
   optional string limit_l3 = 3 [json_name = "limit_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ that the EV is allowed to
+  // Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to
   // discharge with. Note, these are negative values in order to be consistent
-  // with _setpoint_, which can be positive and negative. + For AC this field
+  // with setpoint, which can be positive and negative. For AC this field
   // represents the sum of all phases, unless values are provided for L2 and
   // L3, in which case this field represents phase L1. The decimal text, for
   // example "16.5".
   optional string discharge_limit = 4 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ on phase L2 that the EV is
+  // Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is
   // allowed to discharge with. The decimal text, for example "16.5".
   optional string discharge_limit_l2 = 5 [json_name = "dischargeLimit_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Limit in _chargingRateUnit_ on phase L3 that the EV is
+  // Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is
   // allowed to discharge with. The decimal text, for example "16.5".
   optional string discharge_limit_l3 = 6 [json_name = "dischargeLimit_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // as close as possible. Use negative values for discharging. + When a limit
-  // and/or _dischargeLimit_ are given the overshoot when following _setpoint_
-  // must remain within these values. This field represents the sum of all
-  // phases, unless values are provided for L2 and L3, in which case this
-  // field represents phase L1. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as
+  // close as possible. Use negative values for discharging. When a limit
+  // and/or dischargeLimit are given the overshoot when following setpoint must
+  // remain within these values. This field represents the sum of all phases,
+  // unless values are provided for L2 and L3, in which case this field
+  // represents phase L1. The decimal text, for example "16.5".
   optional string setpoint = 7 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // on phase L2 as close as possible. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+  // phase L2 as close as possible. The decimal text, for example "16.5".
   optional string setpoint_l2 = 8 [json_name = "setpoint_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-  // on phase L3 as close as possible. The decimal text, for example "16.5".
+  // Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+  // phase L3 as close as possible. The decimal text, for example "16.5".
   optional string setpoint_l3 = 9 [json_name = "setpoint_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow as closely as possible.
+  // chargingRateUnit that the EV should follow as closely as possible.
   // Positive values for inductive, negative for capacitive reactive power or
-  // current. + This field represents the sum of all phases, unless values are
+  // current. This field represents the sum of all phases, unless values are
   // provided for L2 and L3, in which case this field represents phase L1. The
   // decimal text, for example "16.5".
   optional string setpoint_reactive = 10 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow on phase L2 as closely as
+  // chargingRateUnit that the EV should follow on phase L2 as closely as
   // possible. The decimal text, for example "16.5".
   optional string setpoint_reactive_l2 = 11 [json_name = "setpointReactive_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. (2.1) Setpoint for reactive power (or current) in
-  // _chargingRateUnit_ that the EV should follow on phase L3 as closely as
+  // chargingRateUnit that the EV should follow on phase L3 as closely as
   // possible. The decimal text, for example "16.5".
   optional string setpoint_reactive_l3 = 12 [json_name = "setpointReactive_L3", (encoding) = ENCODING_DECIMAL];
 
@@ -831,8 +811,7 @@ message ChargingStationType {
   // Required. Defines the model of the device. At most 20 characters.
   string model = 2;
 
-  // Optional. Defines parameters required for initiating and maintaining
-  // wireless communication with other devices.
+  // Optional. Defines the functional parameters of a communication link.
   ModemType modem = 3;
 
   // Required. Identifies the vendor (not necessarily in a unique manner). At
@@ -858,8 +837,8 @@ message ClearChargingProfileType {
   // request.
   optional int32 evse_id = 1;
 
-  // Optional. Defines the purpose of the schedule transferred by this
-  // profile.
+  // Optional. Specifies to purpose of the charging profiles that will be
+  // cleared, if they meet the other criteria in the request.
   ChargingProfilePurposeEnumType charging_profile_purpose = 2;
 
   // Optional. Specifies the stackLevel for which charging profiles will be
@@ -893,12 +872,12 @@ message ClearTariffsResultType {
   // Optional. Element providing more information about the status.
   StatusInfoType status_info = 1;
 
-  // Optional. Id of tariff for which _status_ is reported. If no tariffs were
-  // found, then this field is absent, and _status_ will be `NoTariff`. At
-  // most 60 characters.
+  // Optional. Id of tariff for which status is reported. If no tariffs were
+  // found, then this field is absent, and status will be `NoTariff`. At most
+  // 60 characters.
   optional string tariff_id = 2;
 
-  // Required.
+  // Required. The result for this tariff.
   TariffClearStatusEnumType status = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -908,7 +887,8 @@ message ClearTariffsResultType {
 // ComponentType is a class (OCPP 2.1 Part 2, Datatypes, section 2.25). A
 // physical or logical component.
 message ComponentType {
-  // Optional. Electric Vehicle Supply Equipment.
+  // Optional. Specifies the EVSE when component is located at EVSE level, also
+  // specifies the connector when component is located at Connector level.
   EVSEType evse = 1;
 
   // Required. Name of the component. Name should be taken from the list of
@@ -929,10 +909,10 @@ message ComponentType {
 // 2.26). Class to report components, variables and variable attributes and
 // characteristics.
 message ComponentVariableType {
-  // Required. A physical or logical component.
+  // Required. Component for which a report of Variable is requested.
   ComponentType component = 1;
 
-  // Optional. Reference key to a component-variable.
+  // Optional. Variable for which the report is requested.
   VariableType variable = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -942,23 +922,21 @@ message ComponentVariableType {
 // CompositeScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.27).
 message CompositeScheduleType {
-  // Required.
+  // Required. The EVSE that the schedule is for.
   int32 evse_id = 1;
 
-  // Required.
+  // Required. Duration of the schedule in seconds.
   int32 duration = 2;
 
-  // Required.
+  // Required. The time at which the schedule starts.
   google.protobuf.Timestamp schedule_start = 3;
 
   // Required. The unit of measure in which limits and setpoints are
   // expressed.
   ChargingRateUnitEnumType charging_rate_unit = 4;
 
-  // Required. Charging schedule period structure defines a time period in a
-  // charging schedule. It is used in: CompositeScheduleType and in
-  // ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-  // _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+  // Required. List of ChargingSchedulePeriod elements defining maximum power
+  // or current over time.
   repeated ChargingSchedulePeriodType charging_schedule_period = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -971,7 +949,7 @@ message ConstantStreamDataType {
   // Required. Uniquely identifies the stream.
   int32 id = 1;
 
-  // Required.
+  // Required. Max time and items parameters.
   PeriodicEventStreamParamsType params = 2;
 
   // Required. Id of monitor used to report his event. It can be a
@@ -997,21 +975,21 @@ message ConsumptionCostType {
 }
 
 // CostDetailsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.30).
-// CostDetailsType contains the cost as calculated by Charging Station based
-// on provided TariffType. NOTE: Reservation is not shown as a
-// _chargingPeriod_, because it took place outside of the transaction.
+// CostDetailsType contains the cost as calculated by Charging Station based on
+// provided TariffType. NOTE: Reservation is not shown as a chargingPeriod,
+// because it took place outside of the transaction.
 message CostDetailsType {
-  // Optional. A ChargingPeriodType consists of a start time, and a list of
-  // possible values that influence this period, for example: amount of energy
-  // charged this period, maximum current during this period etc.
+  // Optional. List of Charging Periods that make up this charging session. A
+  // finished session has of 1 or more periods, where each period has a
+  // different list of dimensions that determined the price. When sent as a
+  // running cost update during a transaction chargingPeriods are omitted.
   repeated ChargingPeriodType charging_periods = 1;
 
-  // Required. This contains the cost calculated during a transaction. It is
-  // used both for running cost and final cost of the transaction.
+  // Required. Total sum of all the costs of this transaction in the specified
+  // currency.
   TotalCostType total_cost = 2;
 
-  // Required. This contains the calculated usage of energy, charging time and
-  // idle time during a transaction.
+  // Required. Total usage of energy and time.
   TotalUsageType total_usage = 3;
 
   // Optional. If set to true, then Charging Station has failed to calculate
@@ -1061,45 +1039,43 @@ message CostType {
 // 2.33). EV DC charging parameters for ISO 15118-2.
 message DCChargingParametersType {
   // Required. Maximum current (in A) supported by the electric vehicle.
-  // Includes cable capacity. Relates to: + *ISO 15118-2*:
+  // Includes cable capacity. Relates to: ISO 15118-2:
   // DC_EVChargeParameterType:EVMaximumCurrentLimit. The decimal text, for
   // example "16.5".
   string ev_max_current = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Required. Maximum voltage supported by the electric vehicle. Relates to:
-  // + *ISO 15118-2*: DC_EVChargeParameterType: EVMaximumVoltageLimit. The
-  // decimal text, for example "16.5".
+  // ISO 15118-2: DC_EVChargeParameterType: EVMaximumVoltageLimit. The decimal
+  // text, for example "16.5".
   string ev_max_voltage = 2 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum power (in W) supported by the electric vehicle.
-  // Required for DC charging. Relates to: + *ISO 15118-2*:
-  // DC_EVChargeParameterType: EVMaximumPowerLimit. The decimal text, for
-  // example "16.5".
+  // Optional. Maximum power (in W) supported by the electric vehicle. Required
+  // for DC charging. Relates to: ISO 15118-2: DC_EVChargeParameterType:
+  // EVMaximumPowerLimit. The decimal text, for example "16.5".
   optional string ev_max_power = 3 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Capacity of the electric vehicle battery (in Wh). Relates to: +
-  // *ISO 15118-2*: DC_EVChargeParameterType: EVEnergyCapacity. The decimal
-  // text, for example "16.5".
+  // Optional. Capacity of the electric vehicle battery (in Wh). Relates to:
+  // ISO 15118-2: DC_EVChargeParameterType: EVEnergyCapacity. The decimal text,
+  // for example "16.5".
   optional string ev_energy_capacity = 4 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Amount of energy requested (in Wh). This inludes energy
-  // required for preconditioning. Relates to: + *ISO 15118-2*:
-  // DC_EVChargeParameterType: EVEnergyRequest. The decimal text, for example
-  // "16.5".
+  // Optional. Amount of energy requested (in Wh). This inludes energy required
+  // for preconditioning. Relates to: ISO 15118-2: DC_EVChargeParameterType:
+  // EVEnergyRequest. The decimal text, for example "16.5".
   optional string energy_amount = 5 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Energy available in the battery (in percent of the battery
-  // capacity) Relates to: + *ISO 15118-2*: DC_EVChargeParameterType:
-  // DC_EVStatus: EVRESSSOC.
+  // capacity) Relates to: ISO 15118-2: DC_EVChargeParameterType: DC_EVStatus:
+  // EVRESSSOC.
   optional int32 state_of_charge = 6;
 
   // Optional. Percentage of SoC at which the EV considers the battery fully
-  // charged. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:
+  // charged. (possible values: 0 - 100) Relates to: ISO 15118-2:
   // DC_EVChargeParameterType: FullSOC.
   optional int32 full_so_c = 7;
 
   // Optional. Percentage of SoC at which the EV considers a fast charging
-  // process to end. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:
+  // process to end. (possible values: 0 - 100) Relates to: ISO 15118-2:
   // DC_EVChargeParameterType: BulkSOC.
   optional int32 bulk_so_c = 8;
 
@@ -1117,257 +1093,254 @@ message DCChargingParametersType {
 // session. NOTE: All these fields have values greater or equal to zero (i.e.
 // are non-negative)
 message DERChargingParametersType {
-  // Optional. DER control functions supported by EV. + *ISO 15118-20*:
+  // Optional. DER control functions supported by EV. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType:DERControlFunctions (bitmap)
   repeated DERControlEnumType ev_supported_der_control = 1 [json_name = "evSupportedDERControl"];
 
   // Optional. Rated maximum injected active power by EV, at specified
-  // over-excited power factor (overExcitedPowerFactor). + It can also be
-  // defined as the rated maximum discharge power at the rated minimum
-  // injected reactive power value. This means that if the EV is providing
-  // reactive power support, and it is requested to discharge at max power
-  // (e.g. to satisfy an EMS request), the EV may override the request and
-  // discharge up to overExcitedMaximumDischargePower to meet the minimum
-  // reactive power requirements. + Corresponds to the WOvPF attribute in IEC
-  // 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // over-excited power factor (overExcitedPowerFactor). It can also be defined
+  // as the rated maximum discharge power at the rated minimum injected
+  // reactive power value. This means that if the EV is providing reactive
+  // power support, and it is requested to discharge at max power (e.g. to
+  // satisfy an EMS request), the EV may override the request and discharge up
+  // to overExcitedMaximumDischargePower to meet the minimum reactive power
+  // requirements. Corresponds to the WOvPF attribute in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVOverExcitedMaximumDischargePower. The decimal text, for example "16.5".
   optional string ev_over_excited_max_discharge_power = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. EV power factor when injecting (over excited) the minimum
-  // reactive power. + Corresponds to the OvPF attribute in IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // reactive power. Corresponds to the OvPF attribute in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVOverExcitedPowerFactor. The decimal text, for example "16.5".
   optional string ev_over_excited_power_factor = 3 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum injected active power by EV supported at
-  // specified under-excited power factor (EVUnderExcitedPowerFactor). + It
-  // can also be defined as the rated maximum dischargePower at the rated
-  // minimum absorbed reactive power value. This means that if the EV is
-  // providing reactive power support, and it is requested to discharge at max
-  // power (e.g. to satisfy an EMS request), the EV may override the request
-  // and discharge up to underExcitedMaximumDischargePower to meet the minimum
-  // reactive power requirements. + This corresponds to the WUnPF attribute in
-  // the IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-  // EVUnderExcitedMaximumDischargePower. The decimal text, for example
-  // "16.5".
+  // Optional. Rated maximum injected active power by EV supported at specified
+  // under-excited power factor (EVUnderExcitedPowerFactor). It can also be
+  // defined as the rated maximum dischargePower at the rated minimum absorbed
+  // reactive power value. This means that if the EV is providing reactive
+  // power support, and it is requested to discharge at max power (e.g. to
+  // satisfy an EMS request), the EV may override the request and discharge up
+  // to underExcitedMaximumDischargePower to meet the minimum reactive power
+  // requirements. This corresponds to the WUnPF attribute in the IEC 61850.
+  // ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // EVUnderExcitedMaximumDischargePower. The decimal text, for example "16.5".
   optional string ev_under_excited_max_discharge_power = 4 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. EV power factor when injecting (under excited) the minimum
-  // reactive power. + Corresponds to the OvPF attribute in IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // reactive power. Corresponds to the OvPF attribute in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVUnderExcitedPowerFactor. The decimal text, for example "16.5".
   optional string ev_under_excited_power_factor = 5 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum total apparent power, defined by min(EV, EVSE) in
-  // va. Corresponds to the VAMaxRtg in IEC 61850. + *ISO 15118-20*:
+  // va. Corresponds to the VAMaxRtg in IEC 61850. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumApparentPower. The
   // decimal text, for example "16.5".
   optional string max_apparent_power = 6 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum absorbed apparent power, defined by min(EV, EVSE)
-  // in va. + This field represents the sum of all phases, unless values are
-  // provided for L2 and L3, in which case this field represents phase L1. +
-  // Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO 15118-20*:
-  // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeApparentPower.
-  // The decimal text, for example "16.5".
+  // in va. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1.
+  // Corresponds to the ChaVAMaxRtg in IEC 61850. ISO 15118-20:
+  // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeApparentPower. The
+  // decimal text, for example "16.5".
   optional string max_charge_apparent_power = 7 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum absorbed apparent power on phase L2, defined by
-  // min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumChargeApparentPower_L2. The decimal text, for example "16.5".
   optional string max_charge_apparent_power_l2 = 8 [json_name = "maxChargeApparentPower_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum absorbed apparent power on phase L3, defined by
-  // min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumChargeApparentPower_L3. The decimal text, for example "16.5".
   optional string max_charge_apparent_power_l3 = 9 [json_name = "maxChargeApparentPower_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum injected apparent power, defined by min(EV, EVSE)
-  // in va. + This field represents the sum of all phases, unless values are
-  // provided for L2 and L3, in which case this field represents phase L1. +
-  // Corresponds to the DisVAMaxRtg in IEC 61850. + *ISO 15118-20*:
+  // in va. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1.
+  // Corresponds to the DisVAMaxRtg in IEC 61850. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumDischargeApparentPower.
   // The decimal text, for example "16.5".
   optional string max_discharge_apparent_power = 10 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum injected apparent power on phase L2, defined by
-  // min(EV, EVSE) in va. + Corresponds to the DisVAMaxRtg in IEC 61850. +
-  // *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // min(EV, EVSE) in va. Corresponds to the DisVAMaxRtg in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumDischargeApparentPower_L2. The decimal text, for example "16.5".
   optional string max_discharge_apparent_power_l2 = 11 [json_name = "maxDischargeApparentPower_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Rated maximum injected apparent power on phase L3, defined by
-  // min(EV, EVSE) in va. + Corresponds to the DisVAMaxRtg in IEC 61850. +
-  // *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // min(EV, EVSE) in va. Corresponds to the DisVAMaxRtg in IEC 61850. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumDischargeApparentPower_L3. The decimal text, for example "16.5".
   optional string max_discharge_apparent_power_l3 = 12 [json_name = "maxDischargeApparentPower_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum absorbed reactive power, defined by min(EV,
-  // EVSE), in vars. + This field represents the sum of all phases, unless
-  // values are provided for L2 and L3, in which case this field represents
-  // phase L1. + Corresponds to the AvarMax attribute in the IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-  // EVMaximumChargeReactivePower. The decimal text, for example "16.5".
+  // Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+  // in vars. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1.
+  // Corresponds to the AvarMax attribute in the IEC 61850. ISO 15118-20:
+  // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeReactivePower. The
+  // decimal text, for example "16.5".
   optional string max_charge_reactive_power = 13 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum absorbed reactive power, defined by min(EV,
-  // EVSE), in vars on phase L2. + Corresponds to the AvarMax attribute in the
-  // IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+  // in vars on phase L2. Corresponds to the AvarMax attribute in the IEC
+  // 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumChargeReactivePower_L2. The decimal text, for example "16.5".
   optional string max_charge_reactive_power_l2 = 14 [json_name = "maxChargeReactivePower_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum absorbed reactive power, defined by min(EV,
-  // EVSE), in vars on phase L3. + Corresponds to the AvarMax attribute in the
-  // IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+  // in vars on phase L3. Corresponds to the AvarMax attribute in the IEC
+  // 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumChargeReactivePower_L3. The decimal text, for example "16.5".
   optional string max_charge_reactive_power_l3 = 15 [json_name = "maxChargeReactivePower_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum absorbed reactive power, defined by max(EV,
-  // EVSE), in vars. + This field represents the sum of all phases, unless
-  // values are provided for L2 and L3, in which case this field represents
-  // phase L1. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+  // in vars. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMinimumChargeReactivePower. The decimal text, for example "16.5".
   optional string min_charge_reactive_power = 16 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum absorbed reactive power, defined by max(EV,
-  // EVSE), in vars on phase L2. + *ISO 15118-20*:
+  // Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+  // in vars on phase L2. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMinimumChargeReactivePower_L2.
   // The decimal text, for example "16.5".
   optional string min_charge_reactive_power_l2 = 17 [json_name = "minChargeReactivePower_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum absorbed reactive power, defined by max(EV,
-  // EVSE), in vars on phase L3. + *ISO 15118-20*:
+  // Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+  // in vars on phase L3. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMinimumChargeReactivePower_L3.
   // The decimal text, for example "16.5".
   optional string min_charge_reactive_power_l3 = 18 [json_name = "minChargeReactivePower_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum injected reactive power, defined by min(EV,
-  // EVSE), in vars. + This field represents the sum of all phases, unless
-  // values are provided for L2 and L3, in which case this field represents
-  // phase L1. + Corresponds to the IvarMax attribute in the IEC 61850. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-  // EVMaximumDischargeReactivePower. The decimal text, for example "16.5".
+  // Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+  // in vars. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1.
+  // Corresponds to the IvarMax attribute in the IEC 61850. ISO 15118-20:
+  // DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumDischargeReactivePower.
+  // The decimal text, for example "16.5".
   optional string max_discharge_reactive_power = 19 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum injected reactive power, defined by min(EV,
-  // EVSE), in vars on phase L2. + Corresponds to the IvarMax attribute in the
-  // IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+  // in vars on phase L2. Corresponds to the IvarMax attribute in the IEC
+  // 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumDischargeReactivePower_L2. The decimal text, for example "16.5".
   optional string max_discharge_reactive_power_l2 = 20 [json_name = "maxDischargeReactivePower_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated maximum injected reactive power, defined by min(EV,
-  // EVSE), in vars on phase L3. + Corresponds to the IvarMax attribute in the
-  // IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+  // in vars on phase L3. Corresponds to the IvarMax attribute in the IEC
+  // 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumDischargeReactivePower_L3. The decimal text, for example "16.5".
   optional string max_discharge_reactive_power_l3 = 21 [json_name = "maxDischargeReactivePower_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum injected reactive power, defined by max(EV,
-  // EVSE), in vars. + This field represents the sum of all phases, unless
-  // values are provided for L2 and L3, in which case this field represents
-  // phase L1. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+  // in vars. This field represents the sum of all phases, unless values are
+  // provided for L2 and L3, in which case this field represents phase L1. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMinimumDischargeReactivePower. The decimal text, for example "16.5".
   optional string min_discharge_reactive_power = 22 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum injected reactive power, defined by max(EV,
-  // EVSE), in var on phase L2. + *ISO 15118-20*:
-  // DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+  // in var on phase L2. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMinimumDischargeReactivePower_L2. The decimal text, for example "16.5".
   optional string min_discharge_reactive_power_l2 = 23 [json_name = "minDischargeReactivePower_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Rated minimum injected reactive power, defined by max(EV,
-  // EVSE), in var on phase L3. + *ISO 15118-20*:
-  // DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+  // in var on phase L3. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMinimumDischargeReactivePower_L3. The decimal text, for example "16.5".
   optional string min_discharge_reactive_power_l3 = 24 [json_name = "minDischargeReactivePower_L3", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Line voltage supported by EVSE and EV. *ISO 15118-20*:
+  // Optional. Line voltage supported by EVSE and EV. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVNominalVoltage. The decimal
   // text, for example "16.5".
   optional string nominal_voltage = 25 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. The nominal AC voltage (rms) offset between the Charging
   // Station's electrical connection point and the utility’s point of common
-  // coupling. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // coupling. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVNominalVoltageOffset. The decimal text, for example "16.5".
   optional string nominal_voltage_offset = 26 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum AC rms voltage, as defined by min(EV, EVSE) to operate
-  // with. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // with. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumNominalVoltage. The decimal text, for example "16.5".
   optional string max_nominal_voltage = 27 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum AC rms voltage, as defined by max(EV, EVSE) to operate
-  // with. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // with. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMinimumNominalVoltage. The decimal text, for example "16.5".
   optional string min_nominal_voltage = 28 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Manufacturer of the EV inverter. + *ISO 15118-20*:
+  // Optional. Manufacturer of the EV inverter. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterManufacturer. At most
   // 50 characters.
   optional string ev_inverter_manufacturer = 29;
 
-  // Optional. Model name of the EV inverter. + *ISO 15118-20*:
+  // Optional. Model name of the EV inverter. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterModel. At most 50
   // characters.
   optional string ev_inverter_model = 30;
 
-  // Optional. Serial number of the EV inverter. + *ISO 15118-20*:
+  // Optional. Serial number of the EV inverter. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterSerialNumber. At most
   // 50 characters.
   optional string ev_inverter_serial_number = 31;
 
-  // Optional. Software version of EV inverter. + *ISO 15118-20*:
+  // Optional. Software version of EV inverter. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterSwVersion. At most 50
   // characters.
   optional string ev_inverter_sw_version = 32;
 
-  // Optional. Hardware version of EV inverter. + *ISO 15118-20*:
+  // Optional. Hardware version of EV inverter. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterHwVersion. At most 50
   // characters.
   optional string ev_inverter_hw_version = 33;
 
   // Optional. Type of islanding detection method. Only mandatory when
   // islanding detection is required at the site, as set in the ISO 15118
-  // Service Details configuration. + *ISO 15118-20*:
+  // Service Details configuration. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType: EVIslandingDetectionMethod.
   repeated IslandingDetectionEnumType ev_islanding_detection_method = 34;
 
-  // Optional. Time after which EV will trip if an island has been detected. +
-  // *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Time after which EV will trip if an island has been detected.
+  // ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVIslandingTripTime. The decimal text, for example "16.5".
   optional string ev_islanding_trip_time = 35 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum injected DC current allowed at level 1 charging. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Maximum injected DC current allowed at level 1 charging. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumLevel1DCInjection. The decimal text, for example "16.5".
   optional string ev_maximum_level1_dc_injection = 36 [json_name = "evMaximumLevel1DCInjection", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum allowed duration of DC injection at level 1 charging. +
-  // *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Maximum allowed duration of DC injection at level 1 charging.
+  // ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVDurationLevel1DCInjection. The decimal text, for example "16.5".
   optional string ev_duration_level1_dc_injection = 37 [json_name = "evDurationLevel1DCInjection", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum injected DC current allowed at level 2 charging. + *ISO
-  // 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Maximum injected DC current allowed at level 2 charging. ISO
+  // 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVMaximumLevel2DCInjection. The decimal text, for example "16.5".
   optional string ev_maximum_level2_dc_injection = 38 [json_name = "evMaximumLevel2DCInjection", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum allowed duration of DC injection at level 2 charging. +
-  // *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Optional. Maximum allowed duration of DC injection at level 2 charging.
+  // ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVDurationLevel2DCInjection. The decimal text, for example "16.5".
   optional string ev_duration_level2_dc_injection = 39 [json_name = "evDurationLevel2DCInjection", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Measure of the susceptibility of the circuit to reactance, in
-  // Siemens (S). + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+  // Siemens (S). ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVReactiveSusceptance. The decimal text, for example "16.5".
   optional string ev_reactive_susceptance = 40 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Total energy value, in Wh, that EV is allowed to provide during
   // the entire V2G session. The value is independent of the V2X Cycling area.
   // Once this value reaches the value of 0, the EV may block any attempt to
-  // discharge in order to protect the battery health. *ISO 15118-20*:
+  // discharge in order to protect the battery health. ISO 15118-20:
   // DER_BPT_AC_CPDReqEnergyTransferModeType:
   // EVSessionTotalDischargeEnergyAvailable. The decimal text, for example
   // "16.5".
@@ -1379,20 +1352,20 @@ message DERChargingParametersType {
 
 // DERCurveGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.35).
 message DERCurveGetType {
-  // Required.
+  // Required. Parameters defining the DER curve.
   DERCurveType curve = 1;
 
   // Required. Id of DER curve. At most 36 characters.
   string id = 2;
 
-  // Required.
+  // Required. Type of DER curve.
   DERControlEnumType curve_type = 3;
 
   // Required. True if this is a default curve.
   bool is_default = 4;
 
   // Required. True if this setting is superseded by a higher priority setting
-  // (i.e. lower value of _priority_)
+  // (i.e. lower value of priority)
   bool is_superseded = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1406,10 +1379,10 @@ message DERCurvePointsType {
   string x = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Required. The data value of the Y-axis (dependent) variable, depending on
-  // the cmn_derunitenumtype of the curve. If _y_ is power factor, then a
-  // positive value means DER is absorbing reactive power (under-excited), a
-  // negative value when DER is injecting reactive power (over-excited). The
-  // decimal text, for example "16.5".
+  // the DERUnitEnumType of the curve. If y is power factor, then a positive
+  // value means DER is absorbing reactive power (under-excited), a negative
+  // value when DER is injecting reactive power (over-excited). The decimal
+  // text, for example "16.5".
   string y = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. A CustomDataType, as JSON text.
@@ -1421,19 +1394,19 @@ message DERCurveType {
   // Required. At most 10 items.
   repeated DERCurvePointsType curve_data = 1;
 
-  // Optional.
+  // Optional. Hysteresis parameters for curve.
   HysteresisType hysteresis = 2;
 
   // Required. Priority of curve (0=highest)
   int32 priority = 3;
 
-  // Optional.
+  // Optional. Additional parameters for VoltVar curve.
   ReactivePowerParamsType reactive_power_params = 4;
 
-  // Optional.
+  // Optional. Additional parameters for voltage curves.
   VoltageParamsType voltage_params = 5;
 
-  // Required. Unit of the setpoint.
+  // Required. Unit of the Y-axis of DER curve.
   DERUnitEnumType y_unit = 6;
 
   // Optional. Open loop response time, the time to ramp up to 90% of the new
@@ -1442,12 +1415,12 @@ message DERCurveType {
   // default behavior. The decimal text, for example "16.5".
   optional string response_time = 7 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Point in time when this curve will become activated. Only
-  // absent when _default_ is true.
+  // Optional. Point in time when this curve will become activated. Only absent
+  // when default is true.
   google.protobuf.Timestamp start_time = 8;
 
   // Optional. Duration in seconds that this curve will be active. Only absent
-  // when _default_ is true. The decimal text, for example "16.5".
+  // when default is true. The decimal text, for example "16.5".
   optional string duration = 9 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. A CustomDataType, as JSON text.
@@ -1456,7 +1429,7 @@ message DERCurveType {
 
 // EnterServiceGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.38).
 message EnterServiceGetType {
-  // Required.
+  // Required. Enter Service settings.
   EnterServiceType enter_service = 1;
 
   // Required. Id of setting. At most 36 characters.
@@ -1509,8 +1482,7 @@ message EVAbsolutePriceScheduleEntryType {
   // Required. The amount of seconds of this entry.
   int32 duration = 1;
 
-  // Required. (2.1) An entry in price schedule over time for which EV is
-  // willing to discharge. At most 8 items.
+  // Required. A set of pricing rules for energy costs. At most 8 items.
   repeated EVPriceRuleType ev_price_rule = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1526,8 +1498,8 @@ message EVAbsolutePriceScheduleType {
   // Required. Currency code according to ISO 4217. At most 3 characters.
   string currency = 2;
 
-  // Required. (2.1) An entry in price schedule over time for which EV is
-  // willing to discharge. At most 1024 items.
+  // Required. Schedule of prices for which EV is willing to discharge. At most
+  // 1024 items.
   repeated EVAbsolutePriceScheduleEntryType ev_absolute_price_schedule_entries = 3;
 
   // Required. ISO 15118-20 URN of price algorithm: Power, PeakPower,
@@ -1544,10 +1516,10 @@ message EVAbsolutePriceScheduleType {
 // specific conditions, a positive value indicates that the EV currently is
 // not able to offer energy to discharge.
 message EVEnergyOfferType {
-  // Optional. (2.1) Price schedule of EV energy offer.
+  // Optional. Price schedule for which EV is willing to discharge.
   EVAbsolutePriceScheduleType ev_absolute_price_schedule = 1;
 
-  // Required. (2.1) Schedule of EV energy offer.
+  // Required. Power schedule offered for discharging.
   EVPowerScheduleType ev_power_schedule = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1572,7 +1544,7 @@ message EventDataType {
   // for this event.
   optional int32 cause = 4;
 
-  // Required. Actual value (_attributeType_ Actual) of the variable. The
+  // Required. Actual value (attributeType Actual) of the variable. The
   // Configuration Variable ReportingValueSize can be used to limit
   // GetVariableResult.attributeValue, VariableAttribute.value and
   // EventData.actualValue. The max size of these values will always remain
@@ -1587,7 +1559,7 @@ message EventDataType {
   // 500 characters.
   optional string tech_info = 7;
 
-  // Optional. _Cleared_ is set to true to report the clearing of a monitored
+  // Optional. Cleared is set to true to report the clearing of a monitored
   // situation, i.e. a 'return to normal'.
   optional bool cleared = 8;
 
@@ -1596,7 +1568,7 @@ message EventDataType {
   // characters.
   optional string transaction_id = 9;
 
-  // Required. A physical or logical component.
+  // Required. Component for which event is notified.
   ComponentType component = 10;
 
   // Optional. Identifies the VariableMonitoring which triggered the event.
@@ -1605,11 +1577,11 @@ message EventDataType {
   // Required. Specifies the event notification type of the message.
   EventNotificationEnumType event_notification_type = 12;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which event is notified.
   VariableType variable = 13;
 
   // Optional. (2.1) Severity associated with the monitor in
-  // _variableMonitoringId_ or with the hardwired notification.
+  // variableMonitoringId or with the hardwired notification.
   optional int32 severity = 14;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1638,11 +1610,7 @@ message EVPowerScheduleEntryType {
 // EVPowerScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section 2.45).
 // (2.1) Schedule of EV energy offer.
 message EVPowerScheduleType {
-  // Required. (2.1) An entry in schedule of the energy amount over time that
-  // EV is willing to discharge. A negative value indicates the willingness to
-  // discharge under specific conditions, a positive value indicates that the
-  // EV currently is not able to offer energy to discharge. At most 1024
-  // items.
+  // Required. List of EVPowerScheduleEntries. At most 1024 items.
   repeated EVPowerScheduleEntryType ev_power_schedule_entries = 1;
 
   // Required. The time that defines the starting point for the EVEnergyOffer.
@@ -1672,7 +1640,7 @@ message EVPriceRuleType {
 // EVSEType is a class (OCPP 2.1 Part 2, Datatypes, section 2.47). Electric
 // Vehicle Supply Equipment.
 message EVSEType {
-  // Required. EVSE Identifier. This contains a number ( 0) designating an
+  // Required. EVSE Identifier. This contains a number (> 0) designating an
   // EVSE of the Charging Station.
   int32 id = 1;
 
@@ -1711,7 +1679,7 @@ message FirmwareType {
 
 // FixedPFGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.49).
 message FixedPFGetType {
-  // Required.
+  // Required. FixedPF for AbsorbW or InjectW.
   FixedPFType fixed_pf = 1 [json_name = "fixedPF"];
 
   // Required. Id of setting. At most 36 characters.
@@ -1753,7 +1721,7 @@ message FixedPFType {
 
 // FixedVarGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.51).
 message FixedVarGetType {
-  // Required.
+  // Required. Fixed Var setpoint.
   FixedVarType fixed_var = 1;
 
   // Required. Id of setting. At most 36 characters.
@@ -1796,7 +1764,7 @@ message FixedVarType {
 
 // FreqDroopGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.53).
 message FreqDroopGetType {
-  // Required.
+  // Required. FreqDroop parameters.
   FreqDroopType freq_droop = 1;
 
   // Required. Id of setting. At most 36 characters.
@@ -1806,7 +1774,7 @@ message FreqDroopGetType {
   bool is_default = 3;
 
   // Required. True if this setting is superseded by a higher priority setting
-  // (i.e. lower value of _priority_)
+  // (i.e. lower value of priority)
   bool is_superseded = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1856,10 +1824,10 @@ message GetVariableDataType {
   // default Actual is assumed.
   AttributeEnumType attribute_type = 1;
 
-  // Required. A physical or logical component.
+  // Required. Component for which the Variable is requested.
   ComponentType component = 2;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which the attribute value is requested.
   VariableType variable = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1869,7 +1837,7 @@ message GetVariableDataType {
 // GetVariableResultType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.56). Class to hold results of GetVariables request.
 message GetVariableResultType {
-  // Required.
+  // Required. The result for this variable.
   GetVariableStatusEnumType attribute_status = 1;
 
   // Optional. Element providing more information about the status.
@@ -1887,10 +1855,10 @@ message GetVariableResultType {
   // equal. At most 2500 characters.
   optional string attribute_value = 4;
 
-  // Required. A physical or logical component.
+  // Required. Component for which the Variable is requested.
   ComponentType component = 5;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which the attribute value is requested.
   VariableType variable = 6;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1899,7 +1867,7 @@ message GetVariableResultType {
 
 // GradientGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.57).
 message GradientGetType {
-  // Required.
+  // Required. Gradient setting.
   GradientType gradient = 1;
 
   // Required. Id of setting. At most 36 characters.
@@ -1969,28 +1937,24 @@ message IdTokenInfoType {
   // chargingPriority in TransactionEventResponse overrules this one.
   optional int32 charging_priority = 3;
 
-  // Optional. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Optional. This contains the group identifier.
   IdTokenType group_id_token = 4;
 
-  // Optional. Preferred user interface language of identifier user. Contains
-  // a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-  // characters.
+  // Optional. Preferred user interface language of identifier user. Contains a
+  // language code as defined in RFC 5646. At most 8 characters.
   optional string language1 = 5;
 
   // Optional. Second preferred user interface language of identifier user.
   // Don’t use when language1 is omitted, has to be different from language1.
-  // Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-  // characters.
+  // Contains a language code as defined in RFC 5646. At most 8 characters.
   optional string language2 = 6;
 
   // Optional. Only used when the IdToken is only valid for one or more
   // specific EVSEs, not for the entire Charging Station.
   repeated int32 evse_id = 7;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station.
+  // Optional. Personal message that can be shown to the EV Driver and can be
+  // used for tariff information, user greetings etc.
   MessageContentType personal_message = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2001,9 +1965,12 @@ message IdTokenInfoType {
 // a case insensitive identifier to use for the authorization and the type of
 // authorization to support multiple forms of identifiers.
 message IdTokenType {
-  // Optional. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Optional. AdditionalInfo can be used to send extra information which can
+  // be validated by the CSMS in addition to the regular authorization with
+  // IdToken. AdditionalInfo contains one or more custom types, which need to
+  // be agreed upon by all parties involved. When AdditionalInfo is NOT
+  // implemented or a not supported AdditionalInfo.type is used, the
+  // CSMS/Charging Station MAY ignore the AdditionalInfo.
   repeated AdditionalInfoType additional_info = 1;
 
   // Required. (2.1) IdToken is case insensitive. Might hold the hidden id of
@@ -2025,9 +1992,8 @@ message LimitAtSoCType {
   // applied.
   int32 soc = 1;
 
-  // Required. Charging rate limit beyond the SoC value. The unit is defined
-  // by _chargingSchedule.chargingRateUnit_. The decimal text, for example
-  // "16.5".
+  // Required. Charging rate limit beyond the SoC value. The unit is defined by
+  // chargingSchedule.chargingRateUnit. The decimal text, for example "16.5".
   string limit = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. A CustomDataType, as JSON text.
@@ -2044,10 +2010,10 @@ message LimitMaxDischargeGetType {
   bool is_default = 2;
 
   // Required. True if this setting is superseded by a higher priority setting
-  // (i.e. lower value of _priority_)
+  // (i.e. lower value of priority)
   bool is_superseded = 3;
 
-  // Required.
+  // Required. Maximum discharge power as percentage or rated capability.
   LimitMaxDischargeType limit_max_discharge = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2060,13 +2026,20 @@ message LimitMaxDischargeType {
   // Required. Priority of setting (0=highest)
   int32 priority = 1;
 
-  // Optional. Only for PowerMonitoring. + The value specifies a percentage (0
-  // to 100) of the rated maximum discharge power of EV. The PowerMonitoring
-  // curve becomes active when power exceeds this percentage. The decimal
-  // text, for example "16.5".
+  // Optional. Only for PowerMonitoring. The value specifies a percentage (0 to
+  // 100) of the rated maximum discharge power of EV. The PowerMonitoring curve
+  // becomes active when power exceeds this percentage. The decimal text, for
+  // example "16.5".
   optional string pct_max_discharge_power = 2 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional.
+  // Optional. The curve is an interpolation of data points where the x-axis
+  // values are time in seconds and the y-axis values refer to the percentage
+  // value of the rated EVMaximumDischargePower, reported in the
+  // ChargeParameterDiscoveryRequest message. The value lies between 0 and 100.
+  // The curve is activated when the power value measured via the ExternalMeter
+  // value reported in the ChargeLoopRes is higher than the
+  // pctMaxDischargePower defined above. If the power does not stay within the
+  // defined curve for the respective time period, the EV must trip.
   DERCurveType power_monitoring_must_trip = 3;
 
   // Optional. Time when this setting becomes active.
@@ -2106,11 +2079,11 @@ message MessageContentType {
   // Required. Format of the message.
   MessageFormatEnumType format = 1;
 
-  // Optional. Message language identifier. Contains a language code as
-  // defined in ref-RFC5646,[RFC5646]. At most 8 characters.
+  // Optional. Message language identifier. Contains a language code as defined
+  // in RFC 5646. At most 8 characters.
   optional string language = 2;
 
-  // Required. (2.1) Required. Message contents. + Maximum length supported by
+  // Required. (2.1) Required. Message contents. Maximum length supported by
   // Charging Station is given in
   // OCPPCommCtrlr.FieldLength["MessageContentType.content"]. Maximum length
   // defaults to 1024. At most 1024 characters.
@@ -2124,7 +2097,8 @@ message MessageContentType {
 // Contains message details, for a message to be displayed on a Charging
 // Station.
 message MessageInfoType {
-  // Optional. A physical or logical component.
+  // Optional. When a Charging Station has multiple Displays, this field can be
+  // used to define to which Display this message belongs.
   ComponentType display = 1;
 
   // Required. Unique id within an exchange context. It is defined within the
@@ -2151,12 +2125,12 @@ message MessageInfoType {
   // most 36 characters.
   optional string transaction_id = 7;
 
-  // Required. Contains message details, for a message to be displayed on a
+  // Required. Contains message details for the message to be displayed on a
   // Charging Station.
   MessageContentType message = 8;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station. At most 4 items.
+  // Optional. (2.1) Contains message details for extra languages to be
+  // displayed on a Charging Station. At most 4 items.
   repeated MessageContentType message_extra = 9;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2168,11 +2142,7 @@ message MessageInfoType {
 // TransactionEvent. All sampled values in a MeterValue are sampled at the
 // same point in time.
 message MeterValueType {
-  // Required. Single sampled value in MeterValues. Each value can be
-  // accompanied by optional fields. To save on mobile data usage, default
-  // values of all of the optional fields are such that. The value without any
-  // additional fields will be interpreted, as a register reading of active
-  // import energy in Wh (Watt-hour) units.
+  // Required. One or more measured values.
   repeated SampledValueType sampled_value = 1;
 
   // Required. Timestamp for measured value(s).
@@ -2201,13 +2171,13 @@ message ModemType {
 // MonitoringDataType is a class (OCPP 2.1 Part 2, Datatypes, section 2.70).
 // Class to hold parameters of SetVariableMonitoring request.
 message MonitoringDataType {
-  // Required. A physical or logical component.
+  // Required. Component for which monitoring report was requested.
   ComponentType component = 1;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which monitoring report was requested.
   VariableType variable = 2;
 
-  // Required. A monitoring setting for a variable.
+  // Required. List of monitors for this Component-Variable pair.
   repeated VariableMonitoringType variable_monitoring = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2219,15 +2189,7 @@ message MonitoringDataType {
 // technical parameters of a communication link.
 message NetworkConnectionProfileType {
   // Optional. Collection of configuration data needed to make a
-  // data-connection over a cellular network. NOTE: When asking a GSM modem to
-  // dial in, it is possible to specify which mobile operator should be used.
-  // This can be done with the mobile country code (MCC) in combination with a
-  // mobile network code (MNC). Example: If your preferred network is Vodafone
-  // Netherlands, the MCC=204 and the MNC=04 which means the key
-  // PreferredNetwork = 20404 Some modems allows to specify a preferred
-  // network, which means, if this network is not available, a different
-  // network is used. If you specify UseOnlyPreferredNetwork and this network
-  // is not available, the modem will not dial in.
+  // data-connection over a cellular network.
   APNType apn = 1;
 
   // Optional. (2.1) This field is ignored, since the OCPP version to use is
@@ -2235,9 +2197,8 @@ message NetworkConnectionProfileType {
   // backwards compatibility with the OCPP 2.0.1 JSON schema.
   OCPPVersionEnumType ocpp_version = 2;
 
-  // Required. Applicable Network Interface. Charging Station is allowed to
-  // use a different network interface to connect if the given one does not
-  // work.
+  // Required. Applicable Network Interface. Charging Station is allowed to use
+  // a different network interface to connect if the given one does not work.
   OCPPInterfaceEnumType ocpp_interface = 3;
 
   // Required. Defines the transport protocol (e.g. SOAP or JSON). Note: SOAP
@@ -2251,10 +2212,10 @@ message NetworkConnectionProfileType {
   // looking for a some guideline: use 30 seconds as a starting point.
   int32 message_timeout = 5;
 
-  // Required. URL of the CSMS(s) that this Charging Station communicates
-  // with, without the Charging Station identity part. + The
-  // SecurityCtrlr.Identity field is appended to _ocppCsmsUrl_ to provide the
-  // full websocket URL. At most 2000 characters.
+  // Required. URL of the CSMS(s) that this Charging Station communicates with,
+  // without the Charging Station identity part. The SecurityCtrlr.Identity
+  // field is appended to ocppCsmsUrl to provide the full websocket URL. At
+  // most 2000 characters.
   string ocpp_csms_url = 6;
 
   // Required. This field specifies the security profile used when connecting
@@ -2269,7 +2230,7 @@ message NetworkConnectionProfileType {
   // most 64 characters.
   optional string basic_auth_password = 9;
 
-  // Optional. VPN Configuration settings.
+  // Optional. Settings to be used to set up the VPN connection.
   VPNType vpn = 10;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2308,7 +2269,7 @@ message OCSPRequestDataType {
 // OverstayRuleListType is a class (OCPP 2.1 Part 2, Datatypes, section 2.73).
 // Part of ISO 15118-20 price schedule.
 message OverstayRuleListType {
-  // Optional. Part of ISO 15118-20 price schedule.
+  // Optional. Power threshold in W at which the overstay applies.
   RationalNumberType overstay_power_threshold = 1;
 
   // Required. Part of ISO 15118-20 price schedule. At most 5 items.
@@ -2324,7 +2285,7 @@ message OverstayRuleListType {
 // OverstayRuleType is a class (OCPP 2.1 Part 2, Datatypes, section 2.74).
 // Part of ISO 15118-20 price schedule.
 message OverstayRuleType {
-  // Required. Part of ISO 15118-20 price schedule.
+  // Required. Fee that applies to this overstay.
   RationalNumberType overstay_fee = 1;
 
   // Optional. Human readable string to identify the overstay rule. At most 32
@@ -2427,13 +2388,18 @@ message PriceRuleType {
   // Optional. Percentage of the power that is created by renewable resources.
   optional int32 renewable_generation_percentage = 3;
 
-  // Required. Part of ISO 15118-20 price schedule.
+  // Required. Cost per kWh. Use zero for free energy.
   RationalNumberType energy_fee = 4;
 
-  // Optional. Part of ISO 15118-20 price schedule.
+  // Optional. Cost of parking. Mandatory whenever a parking fee applies.
   RationalNumberType parking_fee = 5;
 
-  // Required. Part of ISO 15118-20 price schedule.
+  // Required. For values 0 and above, this is the power level above which this
+  // price rule applies. If there is another PriceRule with a higher value, and
+  // the current power is above that value, then that other PriceRule applies.
+  // For negative values, this is the power level below which this price rule
+  // applies. If there is another PriceRule with a lower value, and the current
+  // power is below that value, then that other PriceRule applies.
   RationalNumberType power_range_start = 6;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2441,14 +2407,14 @@ message PriceRuleType {
 }
 
 // PriceType is a class (OCPP 2.1 Part 2, Datatypes, section 2.80). Price with
-// and without tax. At least one of _exclTax_, _inclTax_ must be present.
+// and without tax. At least one of exclTax, inclTax must be present.
 message PriceType {
-  // Optional. Price/cost excluding tax. Can be absent if _inclTax_ is
-  // present. The decimal text, for example "16.5".
+  // Optional. Price/cost excluding tax. Can be absent if inclTax is present.
+  // The decimal text, for example "16.5".
   optional string excl_tax = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Price/cost including tax. Can be absent if _exclTax_ is
-  // present. The decimal text, for example "16.5".
+  // Optional. Price/cost including tax. Can be absent if exclTax is present.
+  // The decimal text, for example "16.5".
   optional string incl_tax = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Tax percentage. At most 5 items.
@@ -2507,10 +2473,10 @@ message RelativeTimeIntervalType {
 // to report components, variables and variable attributes and
 // characteristics.
 message ReportDataType {
-  // Required. A physical or logical component.
+  // Required. Component for which a report of Variable is requested.
   ComponentType component = 1;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which report is requested.
   VariableType variable = 2;
 
   // Required. Attribute data of a variable. At most 4 items.
@@ -2525,7 +2491,8 @@ message ReportDataType {
 
 // SalesTariffEntryType is a class (OCPP 2.1 Part 2, Datatypes, section 2.85).
 message SalesTariffEntryType {
-  // Required.
+  // Required. Defines the time interval the SalesTariffEntry is valid for,
+  // based upon relative times.
   RelativeTimeIntervalType relative_time_interval = 1;
 
   // Optional. Defines the price level of this SalesTariffEntry (referring to
@@ -2543,7 +2510,7 @@ message SalesTariffEntryType {
 
 // SalesTariffType is a class (OCPP 2.1 Part 2, Datatypes, section 2.86). A
 // SalesTariff provided by a Mobility Operator (EMSP) . NOTE: This dataType is
-// based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.
+// based on dataTypes from ISO 15118-2.
 message SalesTariffType {
   // Required. SalesTariff identifier used to identify one sales tariff. An
   // SAID remains a unique identifier for one schedule throughout a charging
@@ -2585,18 +2552,19 @@ message SampledValueType {
 
   // Optional. Indicates how the measured value is to be interpreted. For
   // instance between L1 and neutral (L1-N) Please note that not all values of
-  // phase are applicable to all Measurands. When phase is absent, the
-  // measured value is interpreted as an overall value.
+  // phase are applicable to all Measurands. When phase is absent, the measured
+  // value is interpreted as an overall value.
   PhaseEnumType phase = 4;
 
   // Optional. Indicates where the measured value has been sampled. Default =
   // "Outlet".
   LocationEnumType location = 5;
 
-  // Optional. Represent a signed version of the meter value.
+  // Optional. Contains the MeterValueSignature with sign/encoding method
+  // information.
   SignedMeterValueType signed_meter_value = 6;
 
-  // Optional. Represents a UnitOfMeasure with a multiplier.
+  // Optional. Represents a UnitOfMeasure including a multiplier.
   UnitOfMeasureType unit_of_measure = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2610,7 +2578,9 @@ message SetMonitoringDataType {
   // Charging Station handles the generation of id's for new monitors.
   optional int32 id = 1;
 
-  // Optional.
+  // Optional. (2.1) When present, events from a monitor will be sent via a
+  // periodic event stream. Used for monitors of type Periodic,
+  // PeriodicClockAligned or Delta.
   PeriodicEventStreamParamsType periodic_event_stream = 2;
 
   // Optional. Monitor only active when a transaction is ongoing on a
@@ -2626,31 +2596,29 @@ message SetMonitoringDataType {
   // monitor.
   MonitorEnumType type = 5;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 6;
 
-  // Required. A physical or logical component.
+  // Required. Component for which monitor is set.
   ComponentType component = 7;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which monitor is set.
   VariableType variable = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2677,31 +2645,29 @@ message SetMonitoringResultType {
   // monitor.
   MonitorEnumType type = 4;
 
-  // Required. A physical or logical component.
+  // Required. Component for which status is returned.
   ComponentType component = 5;
 
-  // Required. Reference key to a component-variable.
+  // Required. Variable for which status is returned.
   VariableType variable = 6;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 7;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2710,8 +2676,8 @@ message SetMonitoringResultType {
 
 // SetVariableDataType is a class (OCPP 2.1 Part 2, Datatypes, section 2.90).
 message SetVariableDataType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+  // Actual when omitted.
   AttributeEnumType attribute_type = 1;
 
   // Required. Value to be assigned to attribute of variable. This value is
@@ -2722,10 +2688,10 @@ message SetVariableDataType {
   // characters.
   string attribute_value = 2;
 
-  // Required. A physical or logical component.
+  // Required. The component for which the variable data is set.
   ComponentType component = 3;
 
-  // Required. Reference key to a component-variable.
+  // Required. Specifies the variable that needs to be set.
   VariableType variable = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2735,8 +2701,8 @@ message SetVariableDataType {
 // SetVariableResultType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.91).
 message SetVariableResultType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+  // Actual when omitted.
   AttributeEnumType attribute_type = 1;
 
   // Required. Result status of setting the variable.
@@ -2745,10 +2711,10 @@ message SetVariableResultType {
   // Optional. Element providing more information about the status.
   StatusInfoType attribute_status_info = 3;
 
-  // Required. A physical or logical component.
+  // Required. The component for which result is returned.
   ComponentType component = 4;
 
-  // Required. Reference key to a component-variable.
+  // Required. The variable for which the result is returned.
   VariableType variable = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2759,15 +2725,14 @@ message SetVariableResultType {
 // Represent a signed version of the meter value.
 message SignedMeterValueType {
   // Required. Base64 encoded, contains the signed data from the meter in the
-  // format specified in _encodingMethod_, which might contain more then just
-  // the meter value. It can contain information like timestamps, reference to
-  // a customer etc. At most 32768 characters.
+  // format specified in encodingMethod, which might contain more then just the
+  // meter value. It can contain information like timestamps, reference to a
+  // customer etc. At most 32768 characters.
   string signed_meter_data = 1;
 
   // Optional. (2.1) Method used to create the digital signature. Optional, if
-  // already included in _signedMeterData_. Standard values for this are
-  // defined in Appendix as SigningMethodEnumStringType. At most 50
-  // characters.
+  // already included in signedMeterData. Standard values for this are defined
+  // in Appendix as SigningMethodEnumStringType. At most 50 characters.
   optional string signing_method = 2;
 
   // Required. Format used by the energy meter to encode the meter data. For
@@ -2775,7 +2740,7 @@ message SignedMeterValueType {
   string encoding_method = 3;
 
   // Optional. (2.1) Base64 encoded, sending depends on configuration variable
-  // _PublicKeyWithSignedMeterValue_. At most 2500 characters.
+  // PublicKeyWithSignedMeterValue. At most 2500 characters.
   optional string public_key = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2800,8 +2765,8 @@ message StatusInfoType {
 // StreamDataElementType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.94).
 message StreamDataElementType {
-  // Required. Offset relative to _basetime_ of this message. _basetime_ + _t_
-  // is timestamp of recorded value. The decimal text, for example "16.5".
+  // Required. Offset relative to basetime of this message. basetime; t is
+  // timestamp of recorded value. The decimal text, for example "16.5".
   string t = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Required. At most 2500 characters.
@@ -2817,13 +2782,13 @@ message TariffAssignmentType {
   // Required. Tariff id. At most 60 characters.
   string tariff_id = 1;
 
-  // Required. Kind of tariff (driver/default)
+  // Required. Kind of tariff (driver/default).
   TariffKindEnumType tariff_kind = 2;
 
   // Optional. Date/time when this tariff become active.
   google.protobuf.Timestamp valid_from = 3;
 
-  // Optional.
+  // Optional. The EVSEs that the tariff is assigned to.
   repeated int32 evse_ids = 4;
 
   // Optional. IdTokens related to tariff. At most 255 characters.
@@ -2837,46 +2802,46 @@ message TariffAssignmentType {
 // 2.96). These conditions describe if a FixedPrice applies at start of the
 // transaction. When more than one restriction is set, they are to be treated
 // as a logical AND. All need to be valid before this price is active. NOTE:
-// _startTimeOfDay_ and _endTimeOfDay_ are in local time, because it is the
-// time in the tariff as it is shown to the EV driver at the Charging Station.
-// A Charging Station will convert this to the internal time zone that it uses
+// startTimeOfDay and endTimeOfDay are in local time, because it is the time in
+// the tariff as it is shown to the EV driver at the Charging Station. A
+// Charging Station will convert this to the internal time zone that it uses
 // (which is recommended to be UTC, see section Generic chapter 3.1) when
 // performing cost calculation.
 message TariffConditionsFixedType {
-  // Optional. Start time of day in local time. + Format as per RFC 3339:
-  // time-hour ":" time-minute + Must be in 24h format with leading zeros.
-  // Hour/Minute separator: ":" Regex: ([0-1][0-9]\|2[0-3]):[0-5][0-9].
+  // Optional. Start time of day in local time. Format as per RFC 3339:
+  // time-hour ":" time-minute. Must be in 24h format with leading zeros.
+  // Hour/Minute separator: ":" Regex: ([0-1][0-9]|2[0-3]):[0-5][0-9].
   optional string start_time_of_day = 1;
 
-  // Optional. End time of day in local time. Same syntax as _startTimeOfDay_.
-  // + If end time start time then the period wraps around to the next day. +
-  // To stop at end of the day use: 00:00.
+  // Optional. End time of day in local time. Same syntax as startTimeOfDay. If
+  // end time < start time then the period wraps around to the next day. To
+  // stop at end of the day use: 00:00.
   optional string end_time_of_day = 2;
 
   // Optional. Day(s) of the week this is tariff applies. At most 7 items.
   repeated DayOfWeekEnumType day_of_week = 3;
 
   // Optional. Start date in local time, for example: 2015-12-24. Valid from
-  // this day (inclusive). + Format as per RFC 3339: full-date + Regex:
-  // ([12][0-9]{3})-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])
+  // this day (inclusive). Format as per RFC 3339: full-date. Regex:
+  // ([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])
   optional string valid_from_date = 4;
 
   // Optional. End date in local time, for example: 2015-12-27. Valid until
-  // this day (exclusive). Same syntax as _validFromDate_.
+  // this day (exclusive). Same syntax as validFromDate.
   optional string valid_to_date = 5;
 
   // Optional. Type of EVSE (AC, DC) this tariff applies to.
   EvseKindEnumType evse_kind = 6;
 
-  // Optional. For which payment brand this (adhoc) tariff applies. Can be
-  // used to add a surcharge for certain payment brands. Based on value of
-  // _additionalIdToken_ from _idToken.additionalInfo.type_ = "PaymentBrand".
-  // At most 20 characters.
+  // Optional. For which payment brand this (adhoc) tariff applies. Can be used
+  // to add a surcharge for certain payment brands. Based on value of
+  // additionalIdToken from idToken.additionalInfo.type = "PaymentBrand". At
+  // most 20 characters.
   optional string payment_brand = 7;
 
   // Optional. Type of adhoc payment, e.g. CC, Debit. Based on value of
-  // _additionalIdToken_ from _idToken.additionalInfo.type_ =
-  // "PaymentRecognition". At most 20 characters.
+  // additionalIdToken from idToken.additionalInfo.type = "PaymentRecognition".
+  // At most 20 characters.
   optional string payment_recognition = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2888,37 +2853,36 @@ message TariffConditionsFixedType {
 // applies during a transaction. When more than one restriction is set, they
 // are to be treated as a logical AND. All need to be valid before this price
 // is active. For reverse energy flow (discharging) negative values of energy,
-// power and current are used. NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be
-// read as "closest to zero", and _maxXXX_ as "furthest from zero". For
-// example, a *charging* power range from 10 kW to 50 kWh is given by
-// _minPower_ = 10000 and _maxPower_ = 50000, and a *discharging* power range
-// from -10 kW to -50 kW is given by _minPower_ = -10 and _maxPower_ = -50.
-// NOTE: _startTimeOfDay_ and _endTimeOfDay_ are in local time, because it is
-// the time in the tariff as it is shown to the EV driver at the Charging
-// Station. A Charging Station will convert this to the internal time zone
-// that it uses (which is recommended to be UTC, see section Generic chapter
-// 3.1) when performing cost calculation.
+// power and current are used. NOTE: minXXX (where XXX = Kwh/A/Kw) must be read
+// as "closest to zero", and maxXXX as "furthest from zero". For example, a
+// charging power range from 10 kW to 50 kWh is given by minPower = 10000 and
+// maxPower = 50000, and a discharging power range from -10 kW to -50 kW is
+// given by minPower = -10 and maxPower = -50. NOTE: startTimeOfDay and
+// endTimeOfDay are in local time, because it is the time in the tariff as it
+// is shown to the EV driver at the Charging Station. A Charging Station will
+// convert this to the internal time zone that it uses (which is recommended to
+// be UTC, see section Generic chapter 3.1) when performing cost calculation.
 message TariffConditionsType {
-  // Optional. Start time of day in local time. + Format as per RFC 3339:
-  // time-hour ":" time-minute + Must be in 24h format with leading zeros.
-  // Hour/Minute separator: ":" Regex: ([0-1][0-9]\|2[0-3]):[0-5][0-9].
+  // Optional. Start time of day in local time. Format as per RFC 3339:
+  // time-hour ":" time-minute. Must be in 24h format with leading zeros.
+  // Hour/Minute separator: ":" Regex: ([0-1][0-9]|2[0-3]):[0-5][0-9].
   optional string start_time_of_day = 1;
 
-  // Optional. End time of day in local time. Same syntax as _startTimeOfDay_.
-  // + If end time start time then the period wraps around to the next day. +
-  // To stop at end of the day use: 00:00.
+  // Optional. End time of day in local time. Same syntax as startTimeOfDay. If
+  // end time < start time then the period wraps around to the next day. To
+  // stop at end of the day use: 00:00.
   optional string end_time_of_day = 2;
 
   // Optional. Day(s) of the week this is tariff applies. At most 7 items.
   repeated DayOfWeekEnumType day_of_week = 3;
 
   // Optional. Start date in local time, for example: 2015-12-24. Valid from
-  // this day (inclusive). + Format as per RFC 3339: full-date + Regex:
-  // ([12][0-9]{3})-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])
+  // this day (inclusive). Format as per RFC 3339: full-date. Regex:
+  // ([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])
   optional string valid_from_date = 4;
 
   // Optional. End date in local time, for example: 2015-12-27. Valid until
-  // this day (exclusive). Same syntax as _validFromDate_.
+  // this day (exclusive). Same syntax as validFromDate.
   optional string valid_to_date = 5;
 
   // Optional. Type of EVSE (AC, DC) this tariff applies to.
@@ -2938,7 +2902,7 @@ message TariffConditionsType {
   // example 5 A. When the EV is charging with more than, or equal to, the
   // defined amount of current, this price is/becomes active. If the charging
   // current is or becomes lower, this price is not or no longer valid and
-  // becomes inactive. + This is NOT about the minimum current over the entire
+  // becomes inactive. This is NOT about the minimum current over the entire
   // transaction. The decimal text, for example "16.5".
   optional string min_current = 9 [(encoding) = ENCODING_DECIMAL];
 
@@ -3013,21 +2977,8 @@ message TariffEnergyPriceType {
   // for example "16.5".
   string price_kwh = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. These conditions describe if and when a TariffEnergyType or
-  // TariffTimeType applies during a transaction. When more than one
-  // restriction is set, they are to be treated as a logical AND. All need to
-  // be valid before this price is active. For reverse energy flow
-  // (discharging) negative values of energy, power and current are used.
-  // NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be read as "closest to zero",
-  // and _maxXXX_ as "furthest from zero". For example, a *charging* power
-  // range from 10 kW to 50 kWh is given by _minPower_ = 10000 and _maxPower_
-  // = 50000, and a *discharging* power range from -10 kW to -50 kW is given
-  // by _minPower_ = -10 and _maxPower_ = -50. NOTE: _startTimeOfDay_ and
-  // _endTimeOfDay_ are in local time, because it is the time in the tariff as
-  // it is shown to the EV driver at the Charging Station. A Charging Station
-  // will convert this to the internal time zone that it uses (which is
-  // recommended to be UTC, see section Generic chapter 3.1) when performing
-  // cost calculation.
+  // Optional. Conditions when this tariff element price is applicable. When
+  // absent always applicable.
   TariffConditionsType conditions = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3037,7 +2988,7 @@ message TariffEnergyPriceType {
 // TariffEnergyType is a class (OCPP 2.1 Part 2, Datatypes, section 2.99).
 // Price elements and tax for energy.
 message TariffEnergyType {
-  // Required. Tariff with optional conditions for an energy price.
+  // Required. Element tariff price and conditions.
   repeated TariffEnergyPriceType prices = 1;
 
   // Optional. Tax percentage. At most 5 items.
@@ -3050,14 +3001,8 @@ message TariffEnergyType {
 // TariffFixedPriceType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.100). Tariff with optional conditions for a fixed price.
 message TariffFixedPriceType {
-  // Optional. These conditions describe if a FixedPrice applies at start of
-  // the transaction. When more than one restriction is set, they are to be
-  // treated as a logical AND. All need to be valid before this price is
-  // active. NOTE: _startTimeOfDay_ and _endTimeOfDay_ are in local time,
-  // because it is the time in the tariff as it is shown to the EV driver at
-  // the Charging Station. A Charging Station will convert this to the
-  // internal time zone that it uses (which is recommended to be UTC, see
-  // section Generic chapter 3.1) when performing cost calculation.
+  // Optional. Conditions when this tariff element price is applicable. When
+  // absent always applicable.
   TariffConditionsFixedType conditions = 1;
 
   // Required. Fixed price for this element e.g. a start fee. The decimal
@@ -3087,21 +3032,8 @@ message TariffTimePriceType {
   // text, for example "16.5".
   string price_minute = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. These conditions describe if and when a TariffEnergyType or
-  // TariffTimeType applies during a transaction. When more than one
-  // restriction is set, they are to be treated as a logical AND. All need to
-  // be valid before this price is active. For reverse energy flow
-  // (discharging) negative values of energy, power and current are used.
-  // NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be read as "closest to zero",
-  // and _maxXXX_ as "furthest from zero". For example, a *charging* power
-  // range from 10 kW to 50 kWh is given by _minPower_ = 10000 and _maxPower_
-  // = 50000, and a *discharging* power range from -10 kW to -50 kW is given
-  // by _minPower_ = -10 and _maxPower_ = -50. NOTE: _startTimeOfDay_ and
-  // _endTimeOfDay_ are in local time, because it is the time in the tariff as
-  // it is shown to the EV driver at the Charging Station. A Charging Station
-  // will convert this to the internal time zone that it uses (which is
-  // recommended to be UTC, see section Generic chapter 3.1) when performing
-  // cost calculation.
+  // Optional. Conditions when this tariff element price is applicable. When
+  // absent always applicable.
   TariffConditionsType conditions = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3111,7 +3043,7 @@ message TariffTimePriceType {
 // TariffTimeType is a class (OCPP 2.1 Part 2, Datatypes, section 2.103).
 // Price elements and tax for time.
 message TariffTimeType {
-  // Required. Tariff with optional conditions for a time duration price.
+  // Required. Element tariff price and conditions.
   repeated TariffTimePriceType prices = 1;
 
   // Optional. Tax percentage. At most 5 items.
@@ -3123,50 +3055,51 @@ message TariffTimeType {
 
 // TariffType is a class (OCPP 2.1 Part 2, Datatypes, section 2.104). A tariff
 // is described by fields with prices for: energy, charging time, idle time,
-// fixed fee, reservation time, reservation fixed fee. + Each of these fields
-// may have (optional) conditions that specify when a price is applicable. +
-// The _description_ contains a human-readable explanation of the tariff to be
-// shown to the user. + The other fields are parameters that define the
-// tariff. These are used by the charging station to calculate the price.
+// fixed fee, reservation time, reservation fixed fee. Each of these fields may
+// have (optional) conditions that specify when a price is applicable. The
+// description contains a human-readable explanation of the tariff to be shown
+// to the user. The other fields are parameters that define the tariff. These
+// are used by the charging station to calculate the price.
 message TariffType {
   // Required. Unique id of tariff. At most 60 characters.
   string tariff_id = 1;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station. At most 10 items.
+  // Optional. List of multi-language tariff information texts to be shown to
+  // the user. At most 10 items.
   repeated MessageContentType description = 2;
 
   // Required. Currency code according to ISO 4217. At most 3 characters.
   string currency = 3;
 
-  // Optional. Price elements and tax for energy.
+  // Optional. Energy tariff.
   TariffEnergyType energy = 4;
 
   // Optional. Time when this tariff becomes active. When absent, it is
   // immediately active.
   google.protobuf.Timestamp valid_from = 5;
 
-  // Optional. Price elements and tax for time.
+  // Optional. Charging time tariff.
   TariffTimeType charging_time = 6;
 
-  // Optional. Price elements and tax for time.
+  // Optional. Idle time tariff.
   TariffTimeType idle_time = 7;
 
-  // Optional.
+  // Optional. Fixed fee tariff.
   TariffFixedType fixed_fee = 8;
 
-  // Optional. Price elements and tax for time.
+  // Optional. Reservation time tariff.
   TariffTimeType reservation_time = 9;
 
-  // Optional.
+  // Optional. Fixed fee for a reservation.
   TariffFixedType reservation_fixed = 10;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. The minimal cost for a transaction with this tariff including
+  // and excluding taxes. Minimum can be including tax or excluding tax, or
+  // both.
   PriceType min_cost = 11;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. The maximum cost for a transaction with this tariff. Maximum can
+  // be including tax or excluding tax, or both.
   PriceType max_cost = 12;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3183,9 +3116,9 @@ message TaxRateType {
   // Required. Tax percentage. The decimal text, for example "16.5".
   string tax = 2 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Stack level for this type of tax. Default value, when absent,
-  // is 0. + _stack_ = 0: tax on net price; + _stack_ = 1: tax added on top of
-  // _stack_ 0; + _stack_ = 2: tax added on top of _stack_ 1, etc.
+  // Optional. Stack level for this type of tax. Default value, when absent, is
+  // 0. stack = 0: tax on net price; stack = 1: tax added on top of stack 0;
+  // stack = 2: tax added on top of stack 1, etc.
   optional int32 stack = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3217,7 +3150,8 @@ message TaxRuleType {
   // Required. Indicates whether this tax applies to Minimum/Maximum Cost.
   bool applies_to_minimum_maximum_cost = 7;
 
-  // Required. Part of ISO 15118-20 price schedule.
+  // Required. Percentage of the total amount of applying fee (energy, parking,
+  // overstay, MinimumCost and/or MaximumCost).
   RationalNumberType tax_rate = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3234,33 +3168,33 @@ message TotalCostType {
   // Required. Type of cost: normal or the minimum or maximum cost.
   TariffCostEnumType type_of_cost = 2;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Total sum of all flat fees in the specified currency, except for
+  // TariffFixedPriceTypes with conditions.isReservation = true (counted in
+  // reservation).
   PriceType fixed = 3;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Total sum of all the cost of all the energy used, in the
+  // specified currency.
   PriceType energy = 4;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Total sum of all the cost related to duration of charging during
+  // this transaction, in the specified currency.
   PriceType charging_time = 5;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Total sum of all the cost related to idle time of this
+  // transaction, including fixed price components, in the specified currency.
   PriceType idle_time = 6;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Sum of all time-based cost related to reservation, i.e.
+  // TariffType.reservationTime, in the specified currency.
   PriceType reservation_time = 7;
 
-  // Optional. Price with and without tax. At least one of _exclTax_,
-  // _inclTax_ must be present.
+  // Optional. Sum of fixed cost related to reservation, i.e.
+  // TariffType.reservationFixed, in the specified currency.
   PriceType reservation_fixed = 8;
 
-  // Required. Total cost with and without tax. Contains the total of energy,
-  // charging time, idle time, fixed and reservation costs including and/or
-  // excluding tax.
+  // Required. Total of associated cost elements for fixed, energy,
+  // chargingTime, idleTime and reservation.
   TotalPriceType total = 9;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3272,12 +3206,12 @@ message TotalCostType {
 // time, idle time, fixed and reservation costs including and/or excluding
 // tax.
 message TotalPriceType {
-  // Optional. Price/cost excluding tax. Can be absent if _inclTax_ is
-  // present. The decimal text, for example "16.5".
+  // Optional. Price/cost excluding tax. Can be absent if inclTax is present.
+  // The decimal text, for example "16.5".
   optional string excl_tax = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Price/cost including tax. Can be absent if _exclTax_ is
-  // present. The decimal text, for example "16.5".
+  // Optional. Price/cost including tax. Can be absent if exclTax is present.
+  // The decimal text, for example "16.5".
   optional string incl_tax = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. A CustomDataType, as JSON text.
@@ -3342,30 +3276,29 @@ message TransactionType {
   // smaller or equal to the duration of the transaction.
   optional int32 time_spent_charging = 3;
 
-  // Optional. The _stoppedReason_ is the reason/event that initiated the
-  // process of stopping the transaction. It will normally be the user
-  // stopping authorization via card (Local or MasterPass) or app (Remote),
-  // but it can also be CSMS revoking authorization (DeAuthorized), or
-  // disconnecting the EV when TxStopPoint = EVConnected (EVDisconnected).
-  // Most other reasons are related to technical faults or energy limitations.
-  // + MAY only be omitted when _stoppedReason_ is "Local".
+  // Optional. The stoppedReason is the reason/event that initiated the process
+  // of stopping the transaction. It will normally be the user stopping
+  // authorization via card (Local or MasterPass) or app (Remote), but it can
+  // also be CSMS revoking authorization (DeAuthorized), or disconnecting the
+  // EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
+  // related to technical faults or energy limitations. MAY only be omitted
+  // when stoppedReason is "Local".
   ReasonEnumType stopped_reason = 4;
 
   // Optional. The ID given to remote start request
-  // (requeststarttransactionrequest, RequestStartTransactionRequest. This
-  // enables to CSMS to match the started transaction to the given start
-  // request.
+  // (RequestStartTransactionRequest. This enables to CSMS to match the started
+  // transaction to the given start request.
   optional int32 remote_start_id = 5;
 
-  // Optional. (2.1) Charging operation mode to use during this time interval.
-  // When absent defaults to `ChargingOnly`.
+  // Optional. (2.1) The operationMode that is currently in effect for the
+  // transaction.
   OperationModeEnumType operation_mode = 6;
 
   // Optional. (2.1) Id of tariff in use for transaction. At most 60
   // characters.
   optional string tariff_id = 7;
 
-  // Optional. Cost, energy, time or SoC limit for a transaction.
+  // Optional. (2.1) Maximum cost/energy/time allowed for this transaction.
   TransactionLimitType transaction_limit = 8;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3383,9 +3316,9 @@ message UnitOfMeasureType {
   optional string unit = 1;
 
   // Optional. Multiplier, this value represents the exponent to base 10. I.e.
-  // multiplier 3 means 10 raised to the 3rd power. Default is 0. + The
-  // _multiplier_ only multiplies the value of the measurand. It does not
-  // specify a conversion between units, for example, kW and W.
+  // multiplier 3 means 10 raised to the 3rd power. Default is 0. The
+  // multiplier only multiplies the value of the measurand. It does not specify
+  // a conversion between units, for example, kW and W.
   optional int32 multiplier = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3400,144 +3333,142 @@ message UnitOfMeasureType {
 message V2XChargingParametersType {
   // Optional. Minimum charge power in W, defined by max(EV, EVSE). This field
   // represents the sum of all phases, unless values are provided for L2 and
-  // L3, in which case this field represents phase L1. Relates to: *ISO
-  // 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower.
+  // L3, in which case this field represents phase L1. Relates to: ISO
+  // 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower.
   // The decimal text, for example "16.5".
   optional string min_charge_power = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Minimum charge power on phase L2 in W, defined by max(EV,
-  // EVSE). Relates to: *ISO 15118-20*:
-  // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower_L2. The
-  // decimal text, for example "16.5".
+  // Optional. Minimum charge power on phase L2 in W, defined by max(EV, EVSE).
+  // Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
+  // EVMinimumChargePower_L2. The decimal text, for example "16.5".
   optional string min_charge_power_l2 = 2 [json_name = "minChargePower_L2", (encoding) = ENCODING_DECIMAL];
 
-  // Optional. Minimum charge power on phase L3 in W, defined by max(EV,
-  // EVSE). Relates to: *ISO 15118-20*:
-  // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower_L3. The
-  // decimal text, for example "16.5".
+  // Optional. Minimum charge power on phase L3 in W, defined by max(EV, EVSE).
+  // Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
+  // EVMinimumChargePower_L3. The decimal text, for example "16.5".
   optional string min_charge_power_l3 = 3 [json_name = "minChargePower_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum charge (absorbed) power in W, defined by min(EV, EVSE)
-  // at unity power factor. + This field represents the sum of all phases,
-  // unless values are provided for L2 and L3, in which case this field
-  // represents phase L1. It corresponds to the ChaWMax attribute in the IEC
-  // 61850. It is usually equivalent to the rated apparent power of the EV
-  // when discharging (ChaVAMax) in IEC 61850. + Relates to: *ISO 15118-20*:
+  // at unity power factor. This field represents the sum of all phases, unless
+  // values are provided for L2 and L3, in which case this field represents
+  // phase L1. It corresponds to the ChaWMax attribute in the IEC 61850. It is
+  // usually equivalent to the rated apparent power of the EV when discharging
+  // (ChaVAMax) in IEC 61850. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumChargePower. The decimal
   // text, for example "16.5".
   optional string max_charge_power = 4 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum charge power on phase L2 in W, defined by min(EV, EVSE)
-  // Relates to: *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
+  // Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
   // EVMaximumChargePower_L2. The decimal text, for example "16.5".
   optional string max_charge_power_l2 = 5 [json_name = "maxChargePower_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum charge power on phase L3 in W, defined by min(EV, EVSE)
-  // Relates to: *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
+  // Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
   // EVMaximumChargePower_L3. The decimal text, for example "16.5".
   optional string max_charge_power_l3 = 6 [json_name = "maxChargePower_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum discharge (injected) power in W, defined by max(EV,
-  // EVSE) at unity power factor. Value = 0. + This field represents the sum
-  // of all phases, unless values are provided for L2 and L3, in which case
-  // this field represents phase L1. + It corresponds to the WMax attribute in
-  // the IEC 61850. It is usually equivalent to the rated apparent power of
-  // the EV when discharging (VAMax attribute in the IEC 61850). Relates to:
-  // *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
-  // EVMinimumDischargePower. The decimal text, for example "16.5".
+  // EVSE) at unity power factor. Value >= 0. This field represents the sum of
+  // all phases, unless values are provided for L2 and L3, in which case this
+  // field represents phase L1. It corresponds to the WMax attribute in the IEC
+  // 61850. It is usually equivalent to the rated apparent power of the EV when
+  // discharging (VAMax attribute in the IEC 61850). Relates to: ISO 15118-20:
+  // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower. The
+  // decimal text, for example "16.5".
   optional string min_discharge_power = 7 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum discharge power on phase L2 in W, defined by max(EV,
-  // EVSE). Value = 0. Relates to: *ISO 15118-20*:
+  // EVSE). Value >= 0. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower_L2. The
   // decimal text, for example "16.5".
   optional string min_discharge_power_l2 = 8 [json_name = "minDischargePower_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum discharge power on phase L3 in W, defined by max(EV,
-  // EVSE). Value = 0. Relates to: *ISO 15118-20*:
+  // EVSE). Value >= 0. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower_L3. The
   // decimal text, for example "16.5".
   optional string min_discharge_power_l3 = 9 [json_name = "minDischargePower_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum discharge (injected) power in W, defined by min(EV,
-  // EVSE) at unity power factor. Value = 0. This field represents the sum of
+  // EVSE) at unity power factor. Value >= 0. This field represents the sum of
   // all phases, unless values are provided for L2 and L3, in which case this
-  // field represents phase L1. Relates to: *ISO 15118-20*:
+  // field represents phase L1. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePower. The
   // decimal text, for example "16.5".
   optional string max_discharge_power = 10 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum discharge power on phase L2 in W, defined by min(EV,
-  // EVSE). Value = 0. Relates to: *ISO 15118-20*:
+  // EVSE). Value >= 0. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePowe_L2. The
   // decimal text, for example "16.5".
   optional string max_discharge_power_l2 = 11 [json_name = "maxDischargePower_L2", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum discharge power on phase L3 in W, defined by min(EV,
-  // EVSE). Value = 0. Relates to: *ISO 15118-20*:
+  // EVSE). Value >= 0. Relates to: ISO 15118-20:
   // BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePower_L3. The
   // decimal text, for example "16.5".
   optional string max_discharge_power_l3 = 12 [json_name = "maxDischargePower_L3", (encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum charge current in A, defined by max(EV, EVSE) Relates
-  // to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+  // to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
   // EVMinimumChargeCurrent. The decimal text, for example "16.5".
   optional string min_charge_current = 13 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum charge current in A, defined by min(EV, EVSE) Relates
-  // to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+  // to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
   // EVMaximumChargeCurrent. The decimal text, for example "16.5".
   optional string max_charge_current = 14 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Minimum discharge current in A, defined by max(EV, EVSE). Value
-  // = 0. Relates to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+  // >= 0. Relates to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
   // EVMinimumDischargeCurrent. The decimal text, for example "16.5".
   optional string min_discharge_current = 15 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Maximum discharge current in A, defined by min(EV, EVSE). Value
-  // = 0. Relates to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+  // >= 0. Relates to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
   // EVMaximumDischargeCurrent. The decimal text, for example "16.5".
   optional string max_discharge_current = 16 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Minimum voltage in V, defined by max(EV, EVSE) Relates to: *ISO
-  // 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: EVMinimumVoltage. The
+  // Optional. Minimum voltage in V, defined by max(EV, EVSE) Relates to: ISO
+  // 15118-20: BPT_DC_CPDReqEnergyTransferModeType: EVMinimumVoltage. The
   // decimal text, for example "16.5".
   optional string min_voltage = 17 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Maximum voltage in V, defined by min(EV, EVSE) Relates to: *ISO
-  // 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: EVMaximumVoltage. The
+  // Optional. Maximum voltage in V, defined by min(EV, EVSE) Relates to: ISO
+  // 15118-20: BPT_DC_CPDReqEnergyTransferModeType: EVMaximumVoltage. The
   // decimal text, for example "16.5".
   optional string max_voltage = 18 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Energy to requested state of charge in Wh Relates to: *ISO
-  // 15118-20*: Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest.
+  // Optional. Energy to requested state of charge in Wh Relates to: ISO
+  // 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest.
   // The decimal text, for example "16.5".
   optional string ev_target_energy_request = 19 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Energy to minimum allowed state of charge in Wh Relates to:
-  // *ISO 15118-20*: Dynamic/Scheduled_SEReqControlModeType:
-  // EVMinimumEnergyRequest. The decimal text, for example "16.5".
+  // Optional. Energy to minimum allowed state of charge in Wh Relates to: ISO
+  // 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVMinimumEnergyRequest.
+  // The decimal text, for example "16.5".
   optional string ev_min_energy_request = 20 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Energy to maximum state of charge in Wh Relates to: *ISO
-  // 15118-20*: Dynamic/Scheduled_SEReqControlModeType:
-  // EVMaximumEnergyRequest. The decimal text, for example "16.5".
+  // Optional. Energy to maximum state of charge in Wh Relates to: ISO
+  // 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVMaximumEnergyRequest.
+  // The decimal text, for example "16.5".
   optional string ev_max_energy_request = 21 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Energy (in Wh) to minimum state of charge for cycling (V2X)
   // activity. Positive value means that current state of charge is below V2X
-  // range. Relates to: *ISO 15118-20*: Dynamic_SEReqControlModeType:
+  // range. Relates to: ISO 15118-20: Dynamic_SEReqControlModeType:
   // EVMinimumV2XEnergyRequest. The decimal text, for example "16.5".
   optional string ev_min_v2_x_energy_request = 22 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Energy (in Wh) to maximum state of charge for cycling (V2X)
   // activity. Negative value indicates that current state of charge is above
-  // V2X range. Relates to: *ISO 15118-20*: Dynamic_SEReqControlModeType:
+  // V2X range. Relates to: ISO 15118-20: Dynamic_SEReqControlModeType:
   // EVMaximumV2XEnergyRequest. The decimal text, for example "16.5".
   optional string ev_max_v2_x_energy_request = 23 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Target state of charge at departure as percentage. Relates to:
-  // *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: TargetSOC.
+  // ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType: TargetSOC.
   optional int32 target_so_c = 24;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3575,8 +3506,8 @@ message V2XSignalWattPointType {
 // VariableAttributeType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.116). Attribute data of a variable.
 message VariableAttributeType {
-  // Optional. Attribute type for which value is requested. When absent,
-  // default Actual is assumed.
+  // Optional. Attribute: Actual, MinSet, MaxSet, etc. Defaults to Actual if
+  // absent.
   AttributeEnumType type = 1;
 
   // Optional. Value of the attribute. May only be omitted when mutability is
@@ -3622,23 +3553,22 @@ message VariableCharacteristicsType {
   // for example "16.5".
   optional string max_limit = 4 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. (2.1) Maximum number of elements from _valuesList_ that are
-  // supported as _attributeValue_.
+  // Optional. (2.1) Maximum number of elements from valuesList that are
+  // supported as attributeValue.
   optional int32 max_elements = 5;
 
-  // Optional. Mandatory when _dataType_ = OptionList, MemberList or
-  // SequenceList. In that case _valuesList_ specifies the allowed values for
-  // the type. The length of this field can be limited by
-  // DeviceDataCtrlr.ConfigurationValueSize. * OptionList: The (Actual)
-  // Variable value must be a single value from the reported (CSV) enumeration
-  // list. * MemberList: The (Actual) Variable value may be an (unordered)
-  // (sub-)set of the reported (CSV) valid values list. * SequenceList: The
-  // (Actual) Variable value may be an ordered (priority, etc) (sub-)set of
-  // the reported (CSV) valid values. This is a comma separated list. The
-  // Configuration Variable ConfigurationValueSize can be used to limit
-  // SetVariableData.attributeValue and VariableCharacteristics.valuesList.
-  // The max size of these values will always remain equal. At most 1000
-  // characters.
+  // Optional. Mandatory when dataType = OptionList, MemberList or
+  // SequenceList. In that case valuesList specifies the allowed values for the
+  // type. The length of this field can be limited by
+  // DeviceDataCtrlr.ConfigurationValueSize. OptionList: The (Actual) Variable
+  // value must be a single value from the reported (CSV) enumeration list.
+  // MemberList: The (Actual) Variable value may be an (unordered) (sub-)set of
+  // the reported (CSV) valid values list. SequenceList: The (Actual) Variable
+  // value may be an ordered (priority, etc) (sub-)set of the reported (CSV)
+  // valid values. This is a comma separated list. The Configuration Variable
+  // ConfigurationValueSize can be used to limit SetVariableData.attributeValue
+  // and VariableCharacteristics.valuesList. The max size of these values will
+  // always remain equal. At most 1000 characters.
   optional string values_list = 6;
 
   // Required. Flag indicating if this variable supports monitoring.
@@ -3667,28 +3597,26 @@ message VariableMonitoringType {
   // monitor.
   MonitorEnumType type = 4;
 
-  // Required. The severity that will be assigned to an event that is
-  // triggered by this monitor. The severity range is 0-9, with 0 as the
-  // highest and 9 as the lowest severity level. The severity levels have the
-  // following meaning: + *0-Danger* + Indicates lives are potentially in
-  // danger. Urgent attention is needed and action should be taken
-  // immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to Hardware issues. Action
-  // is required. + *2-System Failure* + Indicates that the Charging Station
-  // is unable to continue regular operations due to software or minor
-  // hardware issues. Action is required. + *3-Critical* + Indicates a
-  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
-  // error. Action is required. + *5-Alert* + Indicates an alert event.
-  // Default severity for any type of monitoring event. + *6-Warning* +
-  // Indicates a warning event. Action may be required. + *7-Notice* +
-  // Indicates an unusual event. No immediate action is required. +
-  // *8-Informational* + Indicates a regular operational event. May be used
-  // for reporting, measuring throughput, etc. No action is required. +
-  // *9-Debug* + Indicates information useful to developers for debugging, not
-  // useful during operations.
+  // Required. The severity that will be assigned to an event that is triggered
+  // by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+  // the lowest severity level. The severity levels have the following meaning:
+  // 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+  // needed and action should be taken immediately. 1-Hardware Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to Hardware issues. Action is required. 2-System Failure:
+  // Indicates that the Charging Station is unable to continue regular
+  // operations due to software or minor hardware issues. Action is required.
+  // 3-Critical: Indicates a critical error. Action is required. 4-Error:
+  // Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+  // alert event. Default severity for any type of monitoring event. 6-Warning:
+  // Indicates a warning event. Action may be required. 7-Notice: Indicates an
+  // unusual event. No immediate action is required. 8-Informational: Indicates
+  // a regular operational event. May be used for reporting, measuring
+  // throughput, etc. No action is required. 9-Debug: Indicates information
+  // useful to developers for debugging, not useful during operations.
   int32 severity = 5;
 
-  // Required. Specifies the event notification type of the message.
+  // Required. (2.1) Type of monitor.
   EventNotificationEnumType event_notification_type = 6;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3714,12 +3642,11 @@ message VariableType {
 
 // VoltageParamsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.120).
 message VoltageParamsType {
-  // Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min
-  // time window mean value monitoring. The 10 min mean is recalculated up to
-  // every 3 s. If the present voltage is above this threshold for more than
-  // the time defined by _hv10MinMeanValue_, the EV must trip. This value is
-  // mandatory if _hv10MinMeanTripDelay_ is set. The decimal text, for example
-  // "16.5".
+  // Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time
+  // window mean value monitoring. The 10 min mean is recalculated up to every
+  // 3 s. If the present voltage is above this threshold for more than the time
+  // defined by hv10MinMeanValue, the EV must trip. This value is mandatory if
+  // hv10MinMeanTripDelay is set. The decimal text, for example "16.5".
   optional string hv10_min_mean_value = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. Time for which the voltage is allowed to stay above the 10 min
@@ -4112,8 +4039,8 @@ enum ConnectorStatusEnumType {
 
 // ControlModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
 // 3.25). (2.1) Indicates whether EV wants to operate in Dynamic or Scheduled
-// mode. When absent, Scheduled mode is assumed for backwards compatibility. +
-// *ISO 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+// mode. When absent, Scheduled mode is assumed for backwards compatibility.
+// ISO 15118-20: ServiceSelectionReq(SelectedEnergyTransferService)
 enum ControlModeEnumType {
   // Not a spec value.
   CONTROL_MODE_ENUM_TYPE_UNSPECIFIED = 0;
@@ -4514,8 +4441,8 @@ enum GetCertificateStatusEnumType {
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
 // Datatypes, section 3.46). This indicates whether the Charging Station is
-// able to process this request and will send reportchargingprofilesrequest,
-// ReportChargingProfilesRequest messages.
+// able to process this request and will send ReportChargingProfilesRequest
+// messages.
 enum GetChargingProfileStatusEnumType {
   // Not a spec value.
   GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
@@ -4939,9 +4866,9 @@ enum MessageTriggerEnumType {
 
 // MobilityNeedsModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
 // section 3.64). (2.1) Value of EVCC indicates that EV determines min/target
-// SOC and departure time. + A value of EVCC_SECC indicates that charging
-// station or CSMS may also update min/target SOC and departure time. + *ISO
-// 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+// SOC and departure time. A value of EVCC_SECC indicates that charging station
+// or CSMS may also update min/target SOC and departure time. ISO 15118-20:
+// ServiceSelectionReq(SelectedEnergyTransferService)
 enum MobilityNeedsModeEnumType {
   // Not a spec value.
   MOBILITY_NEEDS_MODE_ENUM_TYPE_UNSPECIFIED = 0;
@@ -5277,14 +5204,14 @@ enum ReadingContextEnumType {
   READING_CONTEXT_ENUM_TYPE_TRIGGER = 8 [(spec_value) = "Trigger"];
 }
 
-// ReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
-// 3.83). The _stoppedReason_ is the reason/event that initiated the process
-// of stopping the transaction. It will normally be the user stopping
-// authorization via card (Local or MasterPass) or app (Remote), but it can
-// also be CSMS revoking authorization (DeAuthorized), or disconnecting the EV
-// when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
-// related to technical faults or energy limitations. + MAY only be omitted
-// when _stoppedReason_ is "Local".
+// ReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.83).
+// The stoppedReason is the reason/event that initiated the process of stopping
+// the transaction. It will normally be the user stopping authorization via
+// card (Local or MasterPass) or app (Remote), but it can also be CSMS revoking
+// authorization (DeAuthorized), or disconnecting the EV when TxStopPoint =
+// EVConnected (EVDisconnected). Most other reasons are related to technical
+// faults or energy limitations. MAY only be omitted when stoppedReason is
+// "Local".
 enum ReasonEnumType {
   // Not a spec value.
   REASON_ENUM_TYPE_UNSPECIFIED = 0;

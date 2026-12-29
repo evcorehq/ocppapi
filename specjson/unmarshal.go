@@ -265,7 +265,7 @@ func fromEnum(
 
 	for index := range enum.Values().Len() {
 		value := enum.Values().Get(index)
-		if value.Number() != unspecified && textOf(value) == name {
+		if value.Number() != unspecified && specoption.Text(value) == name {
 			return protoreflect.ValueOfEnum(value.Number()), nil
 		}
 	}

@@ -17,16 +17,14 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp21/messages;messages";
 // AuthorizeRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.3).
 message AuthorizeRequest {
-  // Required. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Required. This contains the identifier that needs to be authorized.
   ocppapi.ocpp21.types.v1.IdTokenType id_token = 1;
 
-  // Optional. (2.1) The X.509 certificate chain presented by EV and encoded
-  // in PEM format. Order of certificates in chain is from leaf up to (but
-  // excluding) root certificate. + Only needed in case of central contract
-  // validation when Charging Station cannot validate the contract
-  // certificate. At most 10000 characters.
+  // Optional. (2.1) The X.509 certificate chain presented by EV and encoded in
+  // PEM format. Order of certificates in chain is from leaf up to (but
+  // excluding) root certificate. Only needed in case of central contract
+  // validation when Charging Station cannot validate the contract certificate.
+  // At most 10000 characters.
   optional string certificate = 2;
 
   // Optional. Information about a certificate for an OCSP check. At most 4
@@ -40,28 +38,20 @@ message AuthorizeRequest {
 // AuthorizeResponse is the answer of the CSMS (OCPP 2.1 Part 2, Messages,
 // section 1.3).
 message AuthorizeResponse {
-  // Required. Contains status information about an identifier. It is advised
-  // to not stop charging for a token that expires during charging, as
-  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-  // the status has no end date.
+  // Required. This contains information about authorization status, expiry and
+  // group id.
   ocppapi.ocpp21.types.v1.IdTokenInfoType id_token_info = 1;
 
-  // Optional. Certificate status information. - if all certificates are
-  // valid: return 'Accepted'. - if one of the certificates was revoked,
-  // return 'CertificateRevoked'.
+  // Optional. Certificate status information. If all certificates are valid:
+  // return 'Accepted'. If one of the certificates was revoked, return
+  // 'CertificateRevoked'.
   ocppapi.ocpp21.types.v1.AuthorizeCertificateStatusEnumType certificate_status = 2;
 
   // Optional. (2.1) List of allowed energy transfer modes the EV can choose
   // from. If omitted this defaults to charging only.
   repeated ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType allowed_energy_transfer = 3;
 
-  // Optional. A tariff is described by fields with prices for: energy,
-  // charging time, idle time, fixed fee, reservation time, reservation fixed
-  // fee. + Each of these fields may have (optional) conditions that specify
-  // when a price is applicable. + The _description_ contains a human-readable
-  // explanation of the tariff to be shown to the user. + The other fields are
-  // parameters that define the tariff. These are used by the charging station
-  // to calculate the price.
+  // Optional. (2.1) Tariff for this idToken.
   ocppapi.ocpp21.types.v1.TariffType tariff = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -71,15 +61,13 @@ message AuthorizeResponse {
 // BatterySwapRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.4).
 message BatterySwapRequest {
-  // Required.
+  // Required. Info on batteries inserted or taken out.
   repeated ocppapi.ocpp21.types.v1.BatteryDataType battery_data = 1;
 
   // Required. Battery in/out.
   ocppapi.ocpp21.types.v1.BatterySwapEventEnumType event_type = 2;
 
-  // Required. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Required. Id token of EV Driver.
   ocppapi.ocpp21.types.v1.IdTokenType id_token = 3;
 
   // Required. RequestId to correlate BatteryIn/Out events and optional
@@ -100,8 +88,7 @@ message BatterySwapResponse {
 // BootNotificationRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.5).
 message BootNotificationRequest {
-  // Required. The physical system where an Electrical Vehicle (EV) can be
-  // charged.
+  // Required. Identifies the Charging Station.
   ocppapi.ocpp21.types.v1.ChargingStationType charging_station = 1;
 
   // Required. This contains the reason for sending this message to the CSMS.
@@ -247,22 +234,21 @@ message Get15118EVCertificateRequest {
   ocppapi.ocpp21.types.v1.CertificateActionEnumType action = 2;
 
   // Required. (2.1) Raw CertificateInstallationReq request from EV, Base64
-  // encoded. + Extended to support ISO 15118-20 certificates. The minimum
-  // supported length is 11000. If a longer _exiRequest_ is supported, then
-  // the supported length must be communicated in variable
-  // OCPPCommCtrlr.FieldLength[ "Get15118EVCertificateRequest.exiRequest" ].
-  // At most 11000 characters.
+  // encoded. Extended to support ISO 15118-20 certificates. The minimum
+  // supported length is 11000. If a longer exiRequest is supported, then the
+  // supported length must be communicated in variable
+  // OCPPCommCtrlr.FieldLength[ "Get15118EVCertificateRequest.exiRequest" ]. At
+  // most 11000 characters.
   string exi_request = 3;
 
   // Optional. (2.1) Absent during ISO 15118-2 session. Required during ISO
-  // 15118-20 session. + Maximum number of contracts that EV wants to install.
+  // 15118-20 session. Maximum number of contracts that EV wants to install.
   optional int32 maximum_contract_certificate_chains = 4;
 
   // Optional. (2.1) Absent during ISO 15118-2 session. Optional during ISO
   // 15118-20 session. List of EMAIDs for which contract certificates must be
   // requested first, in case there are more certificates than allowed by
-  // _maximumContractCertificateChains_. At most 8 items. At most 255
-  // characters.
+  // maximumContractCertificateChains. At most 8 items. At most 255 characters.
   repeated string prioritized_emai_ds = 5 [json_name = "prioritizedEMAIDs"];
 
   // Optional. A CustomDataType, as JSON text.
@@ -278,10 +264,10 @@ message Get15118EVCertificateResponse {
   // Optional. Element providing more information about the status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
-  // Required. (2/1) Raw CertificateInstallationRes response for the EV,
-  // Base64 encoded. + Extended to support ISO 15118-20 certificates. The
-  // minimum supported length is 17000. If a longer _exiResponse_ is
-  // supported, then the supported length must be communicated in variable
+  // Required. (2.1) Raw CertificateInstallationRes response for the EV, Base64
+  // encoded. Extended to support ISO 15118-20 certificates. The minimum
+  // supported length is 17000. If a longer exiResponse is supported, then the
+  // supported length must be communicated in variable
   // OCPPCommCtrlr.FieldLength[ "Get15118EVCertificateResponse.exiResponse" ].
   // At most 17000 characters.
   string exi_response = 3;
@@ -297,7 +283,7 @@ message Get15118EVCertificateResponse {
 // GetCertificateStatusRequest is sent by the Charging Station (OCPP 2.1 Part
 // 2, Messages, section 1.26).
 message GetCertificateStatusRequest {
-  // Required. Information about a certificate for an OCSP check.
+  // Required. Indicates the certificate of which the status is requested.
   ocppapi.ocpp21.types.v1.OCSPRequestDataType ocsp_request_data = 1;
 
   // Optional. A CustomDataType, as JSON text.
@@ -307,19 +293,18 @@ message GetCertificateStatusRequest {
 // GetCertificateStatusResponse is the answer of the CSMS (OCPP 2.1 Part 2,
 // Messages, section 1.26).
 message GetCertificateStatusResponse {
-  // Required. This indicates whether the charging station was able to
-  // retrieve the OCSP certificate status.
+  // Required. This indicates whether the charging station was able to retrieve
+  // the OCSP certificate status.
   ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
-  // Optional. (2.1) OCSPResponse class as defined in ref-ocpp_security_24,
-  // IETF RFC 6960. DER encoded (as defined in ref-ocpp_security_24, IETF RFC
-  // 6960), and then base64 encoded. MAY only be omitted when status is not
-  // Accepted. + The minimum supported length is 18000. If a longer
-  // _ocspResult_ is supported, then the supported length must be communicated
-  // in variable OCPPCommCtrlr.FieldLength[
+  // Optional. (2.1) OCSPResponse class as defined in IETF RFC 6960. DER
+  // encoded (as defined in IETF RFC 6960), and then base64 encoded. MAY only
+  // be omitted when status is not Accepted. The minimum supported length is
+  // 18000. If a longer ocspResult is supported, then the supported length must
+  // be communicated in variable OCPPCommCtrlr.FieldLength[
   // "GetCertificateStatusResponse.ocspResult" ]. At most 18000 characters.
   optional string ocsp_result = 3;
 
@@ -372,13 +357,13 @@ message LogStatusNotificationResponse {
 // MeterValuesRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.43).
 message MeterValuesRequest {
-  // Required. This contains a number (0) designating an EVSE of the Charging
+  // Required. This contains a number (>0) designating an EVSE of the Charging
   // Station. ‘0’ (zero) is used to designate the main power meter.
   int32 evse_id = 1;
 
-  // Required. Collection of one or more sampled values in MeterValuesRequest
-  // and TransactionEvent. All sampled values in a MeterValue are sampled at
-  // the same point in time.
+  // Required. The sampled meter values with timestamps. The following
+  // Configuration Variables are used to configure which measurands are sent:
+  // AlignedDataMeasurands - AlignedDataUpstreamMeasurands.
   repeated ocppapi.ocpp21.types.v1.MeterValueType meter_value = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -395,22 +380,16 @@ message MeterValuesResponse {
 // NotifyChargingLimitRequest is sent by the Charging Station (OCPP 2.1 Part
 // 2, Messages, section 1.45).
 message NotifyChargingLimitRequest {
-  // Optional. Charging schedule structure defines a list of charging periods,
-  // as used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When
-  // used in a NotifyEVChargingScheduleRequest only _duration_ and
-  // _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.
-  // + An ISO 15118-20 session may provide either an _absolutePriceSchedule_
-  // or a _priceLevelSchedule_. An ISO 15118-2 session can only provide
-  // a_salesTariff_ element. The field _digestValue_ is used when price
-  // schedule or sales tariff are signed.
-  // image::images/ChargingSchedule-Simple.png[].
+  // Optional. Contains limits for the available power or current over time, as
+  // set by the external source.
   repeated ocppapi.ocpp21.types.v1.ChargingScheduleType charging_schedule = 1;
 
   // Optional. The EVSE to which the charging limit is set. If absent or when
   // zero, it applies to the entire Charging Station.
   optional int32 evse_id = 2;
 
-  // Required.
+  // Required. This contains the source of the charging limit and whether it is
+  // grid critical.
   ocppapi.ocpp21.types.v1.ChargingLimitType charging_limit = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -460,7 +439,7 @@ message NotifyCustomerInformationResponse {
 // NotifyDERAlarmRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.47).
 message NotifyDERAlarmRequest {
-  // Required.
+  // Required. Name of DER control, e.g. LFMustTrip.
   ocppapi.ocpp21.types.v1.DERControlEnumType control_type = 1;
 
   // Optional. Type of grid event that caused this.
@@ -491,7 +470,7 @@ message NotifyDERAlarmResponse {
 // Messages, section 1.48).
 message NotifyDERStartStopRequest {
   // Required. Id of the started or stopped DER control. Corresponds to the
-  // _controlId_ of the SetDERControlRequest. At most 36 characters.
+  // controlId of the SetDERControlRequest. At most 36 characters.
   string control_id = 1;
 
   // Required. True if DER control has started. False if it has ended.
@@ -518,8 +497,8 @@ message NotifyDERStartStopResponse {
 // NotifyDisplayMessagesRequest is sent by the Charging Station (OCPP 2.1 Part
 // 2, Messages, section 1.49).
 message NotifyDisplayMessagesRequest {
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station.
+  // Optional. The requested display message as configured in the Charging
+  // Station.
   repeated ocppapi.ocpp21.types.v1.MessageInfoType message_info = 1;
 
   // Required. The id of the GetDisplayMessagesRequest that requested this
@@ -549,17 +528,16 @@ message NotifyEVChargingNeedsRequest {
   // EvseId may not be 0.
   int32 evse_id = 1;
 
-  // Optional. Contains the maximum elements the EV supports for: + - ISO
-  // 15118-2: schedule tuples in SASchedule (both Pmax and Tariff). + - ISO
+  // Optional. Contains the maximum elements the EV supports for: - ISO
+  // 15118-2: schedule tuples in SASchedule (both Pmax and Tariff). - ISO
   // 15118-20: PowerScheduleEntry, PriceRule and PriceLevelScheduleEntries.
   optional int32 max_schedule_tuples = 2;
 
-  // Required.
+  // Required. The characteristics of the energy delivery required.
   ocppapi.ocpp21.types.v1.ChargingNeedsType charging_needs = 3;
 
-  // Optional. (2.1) Time when EV charging needs were received. + Field can be
-  // added when charging station was offline when charging needs were
-  // received.
+  // Optional. (2.1) Time when EV charging needs were received. Field can be
+  // added when charging station was offline when charging needs were received.
   google.protobuf.Timestamp timestamp = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -588,28 +566,21 @@ message NotifyEVChargingScheduleRequest {
   // point in time.
   google.protobuf.Timestamp time_base = 1;
 
-  // Required. Charging schedule structure defines a list of charging periods,
-  // as used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When
-  // used in a NotifyEVChargingScheduleRequest only _duration_ and
-  // _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.
-  // + An ISO 15118-20 session may provide either an _absolutePriceSchedule_
-  // or a _priceLevelSchedule_. An ISO 15118-2 session can only provide
-  // a_salesTariff_ element. The field _digestValue_ is used when price
-  // schedule or sales tariff are signed.
-  // image::images/ChargingSchedule-Simple.png[].
+  // Required. Planned energy consumption of the EV over time. Always relative
+  // to timeBase.
   ocppapi.ocpp21.types.v1.ChargingScheduleType charging_schedule = 2;
 
   // Required. The charging schedule contained in this notification applies to
   // an EVSE. EvseId must be > 0.
   int32 evse_id = 3;
 
-  // Optional. (2.1) Id of the _chargingSchedule_ that EV selected from the
+  // Optional. (2.1) Id of the chargingSchedule that EV selected from the
   // provided ChargingProfile.
   optional int32 selected_charging_schedule_id = 4;
 
-  // Optional. (2.1) True when power tolerance is accepted by EV. This value
-  // is taken from EVPowerProfile.PowerToleranceAcceptance in the ISO 15118-20
-  // PowerDeliverReq message..
+  // Optional. (2.1) True when power tolerance is accepted by EV. This value is
+  // taken from EVPowerProfile.PowerToleranceAcceptance in the ISO 15118-20
+  // PowerDeliverReq message.
   optional bool power_tolerance_acceptance = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -619,7 +590,8 @@ message NotifyEVChargingScheduleRequest {
 // NotifyEVChargingScheduleResponse is the answer of the CSMS (OCPP 2.1 Part
 // 2, Messages, section 1.51).
 message NotifyEVChargingScheduleResponse {
-  // Required. Accepted or rejected the request.
+  // Required. Returns whether the CSMS has been able to process the message
+  // successfully. It does not imply any approval of the charging schedule.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
@@ -644,7 +616,11 @@ message NotifyEventRequest {
   // Required. Sequence number of this message. First message starts at 0.
   int32 seq_no = 3;
 
-  // Required. Class to report an event notification for a component-variable.
+  // Required. List of EventData. An EventData element contains only the
+  // Component, Variable and VariableMonitoring data that caused the event. The
+  // list of EventData will usually contain one eventData element, but the
+  // Charging Station may decide to group multiple events in one notification.
+  // For example, when multiple events triggered at the same time.
   repeated ocppapi.ocpp21.types.v1.EventDataType event_data = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -661,7 +637,7 @@ message NotifyEventResponse {
 // NotifyMonitoringReportRequest is sent by the Charging Station (OCPP 2.1
 // Part 2, Messages, section 1.53).
 message NotifyMonitoringReportRequest {
-  // Optional. Class to hold parameters of SetVariableMonitoring request.
+  // Optional. List of MonitoringData containing monitoring settings.
   repeated ocppapi.ocpp21.types.v1.MonitoringDataType monitor = 1;
 
   // Required. The id of the GetMonitoringRequest that requested this report.
@@ -723,8 +699,7 @@ message NotifyReportRequest {
   // Charging Station.
   google.protobuf.Timestamp generated_at = 2;
 
-  // Optional. Class to report components, variables and variable attributes
-  // and characteristics.
+  // Optional. List of ReportData.
   repeated ocppapi.ocpp21.types.v1.ReportDataType report_data = 3;
 
   // Optional. “to be continued” indicator. Indicates whether another part of
@@ -749,13 +724,13 @@ message NotifyReportResponse {
 // NotifySettlementRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.57).
 message NotifySettlementRequest {
-  // Optional. The _transactionId_ that the settlement belongs to. Can be
-  // empty if the payment transaction is canceled prior to the start of the
-  // OCPP transaction. At most 36 characters.
+  // Optional. The transactionId that the settlement belongs to. Can be empty
+  // if the payment transaction is canceled prior to the start of the OCPP
+  // transaction. At most 36 characters.
   optional string transaction_id = 1;
 
   // Required. The payment reference received from the payment terminal and is
-  // used as the value for _idToken_. At most 255 characters.
+  // used as the value for idToken. At most 255 characters.
   string psp_ref = 2;
 
   // Required. The status of the settlement attempt.
@@ -779,7 +754,7 @@ message NotifySettlementRequest {
   // payment terminal or the CS. At most 2000 characters.
   optional string receipt_url = 8;
 
-  // Optional. (2.1) A generic address format.
+  // Optional. Company address associated with VAT number.
   ocppapi.ocpp21.types.v1.AddressType vat_company = 9;
 
   // Optional. VAT number for a company receipt. At most 20 characters.
@@ -808,7 +783,7 @@ message NotifySettlementResponse {
 // OpenPeriodicEventStreamRequest is sent by the Charging Station (OCPP 2.1
 // Part 2, Messages, section 1.59).
 message OpenPeriodicEventStreamRequest {
-  // Required.
+  // Required. Constant part of stream data.
   ocppapi.ocpp21.types.v1.ConstantStreamDataType constant_stream_data = 1;
 
   // Optional. A CustomDataType, as JSON text.
@@ -818,7 +793,7 @@ message OpenPeriodicEventStreamRequest {
 // OpenPeriodicEventStreamResponse is the answer of the CSMS (OCPP 2.1 Part 2,
 // Messages, section 1.59).
 message OpenPeriodicEventStreamResponse {
-  // Required. Accepted or rejected the request.
+  // Required. Result of request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
@@ -870,11 +845,10 @@ message PullDynamicScheduleUpdateRequest {
 // PullDynamicScheduleUpdateResponse is the answer of the CSMS (OCPP 2.1 Part
 // 2, Messages, section 1.62).
 message PullDynamicScheduleUpdateResponse {
-  // Optional. Updates to a ChargingSchedulePeriodType for dynamic charging
-  // profiles.
+  // Optional. Updated charging schedule period values.
   ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType schedule_update = 1;
 
-  // Required. Returns whether message was processed successfully.
+  // Required. Result of request.
   ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType status = 2;
 
   // Optional. Element providing more information about the status.
@@ -887,21 +861,17 @@ message PullDynamicScheduleUpdateResponse {
 // ReportChargingProfilesRequest is sent by the Charging Station (OCPP 2.1
 // Part 2, Messages, section 1.63).
 message ReportChargingProfilesRequest {
-  // Required. Id used to match the getchargingprofilesrequest,
-  // GetChargingProfilesRequest message with the resulting
-  // ReportChargingProfilesRequest messages. When the CSMS provided a
-  // requestId in the getchargingprofilesrequest, GetChargingProfilesRequest,
-  // this field SHALL contain the same value.
+  // Required. Id used to match the GetChargingProfilesRequest message with the
+  // resulting ReportChargingProfilesRequest messages. When the CSMS provided a
+  // requestId in the GetChargingProfilesRequest, this field SHALL contain the
+  // same value.
   int32 request_id = 1;
 
   // Required. Source that has installed this charging profile. Values defined
   // in Appendix as ChargingLimitSourceEnumStringType. At most 20 characters.
   string charging_limit_source = 2;
 
-  // Required. A ChargingProfile consists of 1 to 3 ChargingSchedules with a
-  // list of ChargingSchedulePeriods, describing the amount of power or
-  // current that can be delivered per time interval.
-  // image::images/ChargingProfile-Simple.png[].
+  // Required. The charging profile as configured in the Charging Station.
   repeated ocppapi.ocpp21.types.v1.ChargingProfileType charging_profile = 3;
 
   // Optional. To Be Continued. Default value when omitted: false. false
@@ -953,7 +923,7 @@ message ReportDERControlRequest {
   // Required. RequestId from GetDERControlRequest.
   int32 request_id = 9;
 
-  // Optional. To Be Continued. Default value when omitted: false. + False
+  // Optional. To Be Continued. Default value when omitted: false. False
   // indicates that there are no further messages as part of this report.
   optional bool tbc = 10;
 
@@ -1022,16 +992,13 @@ message SignCertificateRequest {
   // characters.
   string csr = 1;
 
-  // Optional. Indicates the type of the signed certificate that is returned.
-  // When omitted the certificate is used for both the 15118 connection (if
-  // implemented) and the Charging Station to CSMS connection. This field is
-  // required when a typeOfCertificate was included in the
-  // SignCertificateRequest that requested this certificate to be signed AND
-  // both the 15118 connection and the Charging Station connection are
-  // implemented.
+  // Optional. Indicates the type of certificate that is to be signed. When
+  // omitted the certificate is to be used for both the 15118 connection (if
+  // implemented) and the Charging Station to CSMS connection.
   ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType certificate_type = 2;
 
-  // Optional.
+  // Optional. (2.1) The hash of the root certificate to identify the PKI to
+  // use.
   ocppapi.ocpp21.types.v1.CertificateHashDataType hash_root_certificate = 3;
 
   // Optional. (2.1) RequestId to match this message with the
@@ -1045,7 +1012,7 @@ message SignCertificateRequest {
 // SignCertificateResponse is the answer of the CSMS (OCPP 2.1 Part 2,
 // Messages, section 1.82).
 message SignCertificateResponse {
-  // Required. Accepted or rejected the request.
+  // Required. Specifies whether the CSMS can process the request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.
@@ -1086,20 +1053,21 @@ message StatusNotificationResponse {
 // TransactionEventRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.84).
 message TransactionEventRequest {
-  // Optional. CostDetailsType contains the cost as calculated by Charging
-  // Station based on provided TariffType. NOTE: Reservation is not shown as a
-  // _chargingPeriod_, because it took place outside of the transaction.
+  // Optional. (2.1) Only required in TransactionEventRequest('Ended') and only
+  // if Charging Station calculated cost locally.
   ocppapi.ocpp21.types.v1.CostDetailsType cost_details = 1;
 
-  // Required. This contains the type of this event. The first
-  // TransactionEvent of a transaction SHALL contain: "Started" The last
-  // TransactionEvent of a transaction SHALL contain: "Ended" All others SHALL
-  // contain: "Updated".
+  // Required. This contains the type of this event. The first TransactionEvent
+  // of a transaction SHALL contain: "Started". The last TransactionEvent of a
+  // transaction SHALL contain: "Ended". All others SHALL contain: "Updated".
   ocppapi.ocpp21.types.v1.TransactionEventEnumType event_type = 2;
 
-  // Optional. Collection of one or more sampled values in MeterValuesRequest
-  // and TransactionEvent. All sampled values in a MeterValue are sampled at
-  // the same point in time.
+  // Optional. This contains the meter values relevant to the transaction.
+  // Depending on the eventType of this TransactionEventRequest the following
+  // Configuration Variable is used to configure which measurands are used:
+  // Started: SampledDataTxStartedMeasurands. Updated:
+  // SampledDataTxUpdatedMeasurands and AlignedDataMeasurands. Ended:
+  // SampledDataTxEndedMeasurands and AlignedDataTxEndedMeasurands.
   repeated ocppapi.ocpp21.types.v1.MeterValueType meter_value = 3;
 
   // Required. The date and time at which this transaction event occurred.
@@ -1119,9 +1087,9 @@ message TransactionEventRequest {
 
   // Optional. If the Charging Station is able to report the number of phases
   // used, then it SHALL provide it. When omitted the CSMS may be able to
-  // determine the number of phases used as follows: + 1: The numberPhases in
-  // the currently used ChargingSchedule. + 2: The number of phases provided
-  // via device management.
+  // determine the number of phases used as follows: 1: The numberPhases in the
+  // currently used ChargingSchedule. 2: The number of phases provided via
+  // device management.
   optional int32 number_of_phases_used = 8;
 
   // Optional. The maximum current of the connected cable in Ampere (A).
@@ -1139,15 +1107,21 @@ message TransactionEventRequest {
   // transaction. Default value (when absent) is false.
   optional bool evse_sleep = 12;
 
-  // Required.
+  // Required. Contains transaction specific information.
   ocppapi.ocpp21.types.v1.TransactionType transaction_info = 13;
 
-  // Optional. Electric Vehicle Supply Equipment.
+  // Optional. This identifies which evse (and connector) of the Charging
+  // Station is used.
   ocppapi.ocpp21.types.v1.EVSEType evse = 14;
 
-  // Optional. Contains a case insensitive identifier to use for the
-  // authorization and the type of authorization to support multiple forms of
-  // identifiers.
+  // Optional. This contains the identifier for which a transaction is (or will
+  // be) started or stopped. Is required when the EV Driver becomes authorized
+  // for this transaction and when the EV Driver ends authorization. The
+  // IdToken should only be sent once in a TransactionEventRequest for every
+  // authorization (for starting or for stopping) done for this transaction, so
+  // that CSMS can return the idTokenInfo in the TransactionEventResponse.
+  // idToken should not be present in the TransactionEventRequest when a
+  // transaction is ended by a RequestStopTransactionRequest or a ResetRequest.
   ocppapi.ocpp21.types.v1.IdTokenType id_token = 15;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1157,13 +1131,13 @@ message TransactionEventRequest {
 // TransactionEventResponse is the answer of the CSMS (OCPP 2.1 Part 2,
 // Messages, section 1.84).
 message TransactionEventResponse {
-  // Optional. When _eventType_ of TransactionEventRequest is Updated, then
-  // this value contains the running cost. When _eventType_ of
-  // TransactionEventRequest is Ended, then this contains the final total cost
-  // of this transaction, including taxes, in the currency configured with the
-  // Configuration Variable: Currency. Absence of this value does not imply
-  // that the transaction was free. To indicate a free transaction, the CSMS
-  // SHALL send a value of 0.00. The decimal text, for example "16.5".
+  // Optional. When eventType of TransactionEventRequest is Updated, then this
+  // value contains the running cost. When eventType of TransactionEventRequest
+  // is Ended, then this contains the final total cost of this transaction,
+  // including taxes, in the currency configured with the Configuration
+  // Variable: Currency. Absence of this value does not imply that the
+  // transaction was free. To indicate a free transaction, the CSMS SHALL send
+  // a value of 0.00. The decimal text, for example "16.5".
   optional string total_cost = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_DECIMAL];
 
   // Optional. Priority from a business point of view. Default priority is 0,
@@ -1174,21 +1148,21 @@ message TransactionEventResponse {
   // IdTokenInfoType.
   optional int32 charging_priority = 2;
 
-  // Optional. Contains status information about an identifier. It is advised
-  // to not stop charging for a token that expires during charging, as
-  // ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-  // the status has no end date.
+  // Optional. This contains information about authorization status, expiry and
+  // group id. Is required when the transactionEventRequest contained an
+  // idToken.
   ocppapi.ocpp21.types.v1.IdTokenInfoType id_token_info = 3;
 
-  // Optional. Cost, energy, time or SoC limit for a transaction.
+  // Optional. (2.1) Maximum cost/energy/time limit allowed for this
+  // transaction.
   ocppapi.ocpp21.types.v1.TransactionLimitType transaction_limit = 4;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station.
+  // Optional. This can contain updated personal message that can be shown to
+  // the EV Driver. This can be used to provide updated tariff information.
   ocppapi.ocpp21.types.v1.MessageContentType updated_personal_message = 5;
 
-  // Optional. Contains message details, for a message to be displayed on a
-  // Charging Station. At most 4 items.
+  // Optional. (2.1) Additional languages besides the default language in
+  // updatedPersonalMessage. At most 4 items.
   repeated ocppapi.ocpp21.types.v1.MessageContentType updated_personal_message_extra = 6;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1211,7 +1185,7 @@ message VatNumberValidationRequest {
 // VatNumberValidationResponse is the answer of the CSMS (OCPP 2.1 Part 2,
 // Messages, section 1.91).
 message VatNumberValidationResponse {
-  // Optional. (2.1) A generic address format.
+  // Optional. Company address associated with vatNumber.
   ocppapi.ocpp21.types.v1.AddressType company = 1;
 
   // Optional. Element providing more information about the status.
@@ -1223,7 +1197,7 @@ message VatNumberValidationResponse {
   // Optional. EVSE id for which check was requested.
   optional int32 evse_id = 4;
 
-  // Required. Accepted or rejected the request.
+  // Required. Result of operation.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 5;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1234,7 +1208,7 @@ message VatNumberValidationResponse {
 // has no answer (OCPP 2.1 Part 2, Messages, section 1.54, and Part 4, section
 // 4.2.4).
 message NotifyPeriodicEventStream {
-  // Required.
+  // Required. Variable part of stream data.
   repeated ocppapi.ocpp21.types.v1.StreamDataElementType data = 1;
 
   // Required. Id of stream.

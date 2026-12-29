@@ -27,12 +27,10 @@ const (
 // Messages, section 1.1).
 type AuthorizeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. This contains the identifier that needs to be authorized.
 	IdToken *types.IdTokenType `protobuf:"bytes,1,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
-	// Optional. The X.509 certificated presented by EV and encoded in PEM
-	// format. At most 5500 characters.
+	// Optional. The X.509 certificate presented by EV and encoded in PEM format.
+	// At most 5500 characters.
 	Certificate *string `protobuf:"bytes,2,opt,name=certificate,proto3,oneof" json:"certificate,omitempty"`
 	// Optional. At most 4 items.
 	Iso15118CertificateHashData []*types.OCSPRequestDataType `protobuf:"bytes,3,rep,name=iso15118_certificate_hash_data,json=iso15118CertificateHashData,proto3" json:"iso15118_certificate_hash_data,omitempty"`
@@ -104,14 +102,12 @@ func (x *AuthorizeRequest) GetCustomData() string {
 // section 1.1).
 type AuthorizeResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Contains status information about an identifier. It is advised
-	// to not stop charging for a token that expires during charging, as
-	// ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-	// the status has no end date.
+	// Required. This contains information about authorization status, expiry and
+	// group id.
 	IdTokenInfo *types.IdTokenInfoType `protobuf:"bytes,1,opt,name=id_token_info,json=idTokenInfo,proto3" json:"id_token_info,omitempty"`
-	// Optional. Certificate status information. - if all certificates are
-	// valid: return 'Accepted'. - if one of the certificates was revoked,
-	// return 'CertificateRevoked'.
+	// Optional. Certificate status information. If all certificates are valid:
+	// return 'Accepted'. If one of the certificates was revoked, return
+	// 'CertificateRevoked'.
 	CertificateStatus types.AuthorizeCertificateStatusEnumType `protobuf:"varint,2,opt,name=certificate_status,json=certificateStatus,proto3,enum=ocppapi.ocpp201.types.v1.AuthorizeCertificateStatusEnumType" json:"certificate_status,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -174,8 +170,7 @@ func (x *AuthorizeResponse) GetCustomData() string {
 // Messages, section 1.2).
 type BootNotificationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The physical system where an Electrical Vehicle (EV) can be
-	// charged.
+	// Required. Identifies the Charging Station.
 	ChargingStation *types.ChargingStationType `protobuf:"bytes,1,opt,name=charging_station,json=chargingStation,proto3" json:"charging_station,omitempty"`
 	// Required. This contains the reason for sending this message to the CSMS.
 	Reason types.BootReasonEnumType `protobuf:"varint,2,opt,name=reason,proto3,enum=ocppapi.ocpp201.types.v1.BootReasonEnumType" json:"reason,omitempty"`
@@ -327,7 +322,7 @@ func (x *BootNotificationResponse) GetCustomData() string {
 // Part 2, Messages, section 1.9).
 type ClearedChargingLimitRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Represents the source of the charging limit.
+	// Required. Source of the charging limit.
 	ChargingLimitSource types.ChargingLimitSourceEnumType `protobuf:"varint,1,opt,name=charging_limit_source,json=chargingLimitSource,proto3,enum=ocppapi.ocpp201.types.v1.ChargingLimitSourceEnumType" json:"charging_limit_source,omitempty"`
 	// Optional. EVSE Identifier.
 	EvseId *int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
@@ -859,7 +854,7 @@ func (x *Get15118EVCertificateResponse) GetCustomData() string {
 // Part 2, Messages, section 1.18).
 type GetCertificateStatusRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Indicates the certificate of which the status is requested.
 	OcspRequestData *types.OCSPRequestDataType `protobuf:"bytes,1,opt,name=ocsp_request_data,json=ocspRequestData,proto3" json:"ocsp_request_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -915,15 +910,14 @@ func (x *GetCertificateStatusRequest) GetCustomData() string {
 // Messages, section 1.18).
 type GetCertificateStatusResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This indicates whether the charging station was able to
-	// retrieve the OCSP certificate status.
+	// Required. This indicates whether the charging station was able to retrieve
+	// the OCSP certificate status.
 	Status types.GetCertificateStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GetCertificateStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional. OCSPResponse class as defined in ref-ocpp_security_24, IETF RFC
-	// 6960. DER encoded (as defined in ref-ocpp_security_24, IETF RFC 6960),
-	// and then base64 encoded. MAY only be omitted when status is not Accepted.
-	// At most 5500 characters.
+	// Optional. OCSPResponse class as defined in IETF RFC 6960. DER encoded (as
+	// defined in IETF RFC 6960), and then base64 encoded. MAY only be omitted
+	// when status is not Accepted. At most 5500 characters.
 	OcspResult *string `protobuf:"bytes,3,opt,name=ocsp_result,json=ocspResult,proto3,oneof" json:"ocsp_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1210,12 +1204,10 @@ func (x *LogStatusNotificationResponse) GetCustomData() string {
 // Messages, section 1.32).
 type MeterValuesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This contains a number (0) designating an EVSE of the Charging
+	// Required. This contains a number (>0) designating an EVSE of the Charging
 	// Station. ‘0’ (zero) is used to designate the main power meter.
 	EvseId int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Required. Collection of one or more sampled values in MeterValuesRequest
-	// and TransactionEvent. All sampled values in a MeterValue are sampled at
-	// the same point in time.
+	// Required. The sampled meter values with timestamps.
 	MeterValue []*types.MeterValueType `protobuf:"bytes,2,rep,name=meter_value,json=meterValue,proto3" json:"meter_value,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1325,13 +1317,14 @@ func (x *MeterValuesResponse) GetCustomData() string {
 // 2, Messages, section 1.33).
 type NotifyChargingLimitRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Charging schedule structure defines a list of charging periods,
-	// as used in: GetCompositeSchedule.conf and ChargingProfile.
+	// Optional. Contains limits for the available power or current over time, as
+	// set by the external source.
 	ChargingSchedule []*types.ChargingScheduleType `protobuf:"bytes,1,rep,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
 	// Optional. The charging schedule contained in this notification applies to
-	// an EVSE. evseId must be 0.
+	// an EVSE. evseId must be > 0.
 	EvseId *int32 `protobuf:"varint,2,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Required.
+	// Required. This contains the source of the charging limit and whether it is
+	// grid critical.
 	ChargingLimit *types.ChargingLimitType `protobuf:"bytes,3,opt,name=charging_limit,json=chargingLimit,proto3" json:"charging_limit,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -1591,8 +1584,8 @@ func (x *NotifyCustomerInformationResponse) GetCustomData() string {
 // Part 2, Messages, section 1.35).
 type NotifyDisplayMessagesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station.
+	// Optional. The requested display message as configured in the Charging
+	// Station.
 	MessageInfo []*types.MessageInfoType `protobuf:"bytes,1,rep,name=message_info,json=messageInfo,proto3" json:"message_info,omitempty"`
 	// Required. The id of the GetDisplayMessagesRequest that requested this
 	// message.
@@ -1719,7 +1712,7 @@ type NotifyEVChargingNeedsRequest struct {
 	// Optional. Contains the maximum schedule tuples the car supports per
 	// schedule.
 	MaxScheduleTuples *int32 `protobuf:"varint,1,opt,name=max_schedule_tuples,json=maxScheduleTuples,proto3,oneof" json:"max_schedule_tuples,omitempty"`
-	// Required.
+	// Required. The characteristics of the energy delivery required.
 	ChargingNeeds *types.ChargingNeedsType `protobuf:"bytes,2,opt,name=charging_needs,json=chargingNeeds,proto3" json:"charging_needs,omitempty"`
 	// Required. Defines the EVSE and connector to which the EV is connected.
 	// EvseId may not be 0.
@@ -1862,8 +1855,8 @@ type NotifyEVChargingScheduleRequest struct {
 	// Required. Periods contained in the charging profile are relative to this
 	// point in time.
 	TimeBase *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time_base,json=timeBase,proto3" json:"time_base,omitempty"`
-	// Required. Charging schedule structure defines a list of charging periods,
-	// as used in: GetCompositeSchedule.conf and ChargingProfile.
+	// Required. Planned energy consumption of the EV over time. Always relative
+	// to timeBase.
 	ChargingSchedule *types.ChargingScheduleType `protobuf:"bytes,2,opt,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
 	// Required. The charging schedule contained in this notification applies to
 	// an EVSE. EvseId must be > 0.
@@ -1936,7 +1929,8 @@ func (x *NotifyEVChargingScheduleRequest) GetCustomData() string {
 // 2, Messages, section 1.37).
 type NotifyEVChargingScheduleResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Indicates whether the request was accepted.
+	// Required. Returns whether the CSMS has been able to process the message
+	// successfully. It does not imply any approval of the charging schedule.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GenericStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -2010,7 +2004,11 @@ type NotifyEventRequest struct {
 	Tbc *bool `protobuf:"varint,2,opt,name=tbc,proto3,oneof" json:"tbc,omitempty"`
 	// Required. Sequence number of this message. First message starts at 0.
 	SeqNo int32 `protobuf:"varint,3,opt,name=seq_no,json=seqNo,proto3" json:"seq_no,omitempty"`
-	// Required. Class to report an event notification for a component-variable.
+	// Required. List of EventData. An EventData element contains only the
+	// Component, Variable and VariableMonitoring data that caused the event. The
+	// list of EventData will usually contain one eventData element, but the
+	// Charging Station may decide to group multiple events in one notification.
+	// For example, when multiple events triggered at the same time.
 	EventData []*types.EventDataType `protobuf:"bytes,4,rep,name=event_data,json=eventData,proto3" json:"event_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2134,7 +2132,7 @@ func (x *NotifyEventResponse) GetCustomData() string {
 // Part 2, Messages, section 1.39).
 type NotifyMonitoringReportRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Class to hold parameters of SetVariableMonitoring request.
+	// Optional. List of MonitoringData containing monitoring settings.
 	Monitor []*types.MonitoringDataType `protobuf:"bytes,1,rep,name=monitor,proto3" json:"monitor,omitempty"`
 	// Required. The id of the GetMonitoringRequest that requested this report.
 	RequestId int32 `protobuf:"varint,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
@@ -2282,8 +2280,7 @@ type NotifyReportRequest struct {
 	// Required. Timestamp of the moment this message was generated at the
 	// Charging Station.
 	GeneratedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=generated_at,json=generatedAt,proto3" json:"generated_at,omitempty"`
-	// Optional. Class to report components, variables and variable attributes
-	// and characteristics.
+	// Optional. List of ReportData.
 	ReportData []*types.ReportDataType `protobuf:"bytes,3,rep,name=report_data,json=reportData,proto3" json:"report_data,omitempty"`
 	// Optional. “to be continued” indicator. Indicates whether another part of
 	// the report follows in an upcoming notifyReportRequest message. Default
@@ -2544,16 +2541,14 @@ func (x *PublishFirmwareStatusNotificationResponse) GetCustomData() string {
 // Part 2, Messages, section 1.43).
 type ReportChargingProfilesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Id used to match the getchargingprofilesrequest,
-	// GetChargingProfilesRequest message with the resulting
-	// ReportChargingProfilesRequest messages. When the CSMS provided a
-	// requestId in the getchargingprofilesrequest, GetChargingProfilesRequest,
-	// this field SHALL contain the same value.
+	// Required. Id used to match the GetChargingProfilesRequest message with the
+	// resulting ReportChargingProfilesRequest messages. When the CSMS provided a
+	// requestId in the GetChargingProfilesRequest, this field SHALL contain the
+	// same value.
 	RequestId int32 `protobuf:"varint,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	// Required. Represents the source of the charging limit.
+	// Required. Source that has installed this charging profile.
 	ChargingLimitSource types.ChargingLimitSourceEnumType `protobuf:"varint,2,opt,name=charging_limit_source,json=chargingLimitSource,proto3,enum=ocppapi.ocpp201.types.v1.ChargingLimitSourceEnumType" json:"charging_limit_source,omitempty"`
-	// Required. A ChargingProfile consists of ChargingSchedule, describing the
-	// amount of power or current that can be delivered per time interval.
+	// Required. The charging profile as configured in the Charging Station.
 	ChargingProfile []*types.ChargingProfileType `protobuf:"bytes,3,rep,name=charging_profile,json=chargingProfile,proto3" json:"charging_profile,omitempty"`
 	// Optional. To Be Continued. Default value when omitted: false. false
 	// indicates that there are no further messages as part of this report.
@@ -2930,13 +2925,9 @@ type SignCertificateRequest struct {
 	// PEM encoded, using the SignCertificateRequest message. At most 5500
 	// characters.
 	Csr string `protobuf:"bytes,1,opt,name=csr,proto3" json:"csr,omitempty"`
-	// Optional. Indicates the type of the signed certificate that is returned.
-	// When omitted the certificate is used for both the 15118 connection (if
-	// implemented) and the Charging Station to CSMS connection. This field is
-	// required when a typeOfCertificate was included in the
-	// SignCertificateRequest that requested this certificate to be signed AND
-	// both the 15118 connection and the Charging Station connection are
-	// implemented.
+	// Optional. Indicates the type of certificate that is to be signed. When
+	// omitted the certificate is to be used for both the 15118 connection (if
+	// implemented) and the Charging Station to CSMS connection.
 	CertificateType types.CertificateSigningUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp201.types.v1.CertificateSigningUseEnumType" json:"certificate_type,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -2999,7 +2990,7 @@ func (x *SignCertificateRequest) GetCustomData() string {
 // Messages, section 1.58).
 type SignCertificateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Indicates whether the request was accepted.
+	// Required. Specifies whether the CSMS can process the request.
 	Status types.GenericStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.GenericStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
@@ -3197,14 +3188,15 @@ func (x *StatusNotificationResponse) GetCustomData() string {
 // Messages, section 1.60).
 type TransactionEventRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This contains the type of this event. The first
-	// TransactionEvent of a transaction SHALL contain: "Started" The last
-	// TransactionEvent of a transaction SHALL contain: "Ended" All others SHALL
-	// contain: "Updated".
+	// Required. This contains the type of this event. The first TransactionEvent
+	// of a transaction SHALL contain: "Started". The last TransactionEvent of a
+	// transaction SHALL contain: "Ended". All others SHALL contain: "Updated".
 	EventType types.TransactionEventEnumType `protobuf:"varint,1,opt,name=event_type,json=eventType,proto3,enum=ocppapi.ocpp201.types.v1.TransactionEventEnumType" json:"event_type,omitempty"`
-	// Optional. Collection of one or more sampled values in MeterValuesRequest
-	// and TransactionEvent. All sampled values in a MeterValue are sampled at
-	// the same point in time.
+	// Optional. This contains the relevant meter values. Depending on the
+	// EventType of this TransactionEvent the following Configuration Variable is
+	// used to configure the content: Started: SampledDataTxStartedMeasurands.
+	// Updated: SampledDataTxUpdatedMeasurands. Ended:
+	// SampledDataTxEndedMeasurands & AlignedDataTxEndedMeasurands.
 	MeterValue []*types.MeterValueType `protobuf:"bytes,2,rep,name=meter_value,json=meterValue,proto3" json:"meter_value,omitempty"`
 	// Required. The date and time at which this transaction event occurred.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
@@ -3226,13 +3218,19 @@ type TransactionEventRequest struct {
 	// Optional. This contains the Id of the reservation that terminates as a
 	// result of this transaction.
 	ReservationId *int32 `protobuf:"varint,9,opt,name=reservation_id,json=reservationId,proto3,oneof" json:"reservation_id,omitempty"`
-	// Required.
+	// Required. Contains transaction specific information.
 	TransactionInfo *types.TransactionType `protobuf:"bytes,10,opt,name=transaction_info,json=transactionInfo,proto3" json:"transaction_info,omitempty"`
-	// Optional. Electric Vehicle Supply Equipment.
+	// Optional. This identifies which evse (and connector) of the Charging
+	// Station is used.
 	Evse *types.EVSEType `protobuf:"bytes,11,opt,name=evse,proto3" json:"evse,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. This contains the identifier for which a transaction is (or will
+	// be) started or stopped. Is required when the EV Driver becomes authorized
+	// for this transaction and when the EV Driver ends authorization. The
+	// IdToken should only be sent once in a TransactionEventRequest for every
+	// authorization (for starting or for stopping) done for this transaction, so
+	// that CSMS can return the idTokenInfo in the TransactionEventResponse.
+	// idToken should not be present in the TransactionEventRequest when a
+	// transaction is ended by a RequestStopTransactionRequest or a ResetRequest.
 	IdToken *types.IdTokenType `protobuf:"bytes,12,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,13,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -3367,9 +3365,9 @@ type TransactionEventResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. SHALL only be sent when charging has ended. Final total cost of
 	// this transaction, including taxes. In the currency configured with the
-	// Configuration Variable: configkey-currency,`Currency`. When omitted, the
-	// transaction was NOT free. To indicate a free transaction, the CSMS SHALL
-	// send 0.00. The decimal text, for example "16.5".
+	// Configuration Variable: Currency. When omitted, the transaction was NOT
+	// free. To indicate a free transaction, the CSMS SHALL send 0.00. The
+	// decimal text, for example "16.5".
 	TotalCost *string `protobuf:"bytes,1,opt,name=total_cost,json=totalCost,proto3,oneof" json:"total_cost,omitempty"`
 	// Optional. Priority from a business point of view. Default priority is 0,
 	// The range is from -9 to 9. Higher values indicate a higher priority. The
@@ -3377,13 +3375,12 @@ type TransactionEventResponse struct {
 	// not be set in the IdTokenInfoType afterwards. Also the chargingPriority
 	// in TransactionEventResponse overrules the one in IdTokenInfoType.
 	ChargingPriority *int32 `protobuf:"varint,2,opt,name=charging_priority,json=chargingPriority,proto3,oneof" json:"charging_priority,omitempty"`
-	// Optional. Contains status information about an identifier. It is advised
-	// to not stop charging for a token that expires during charging, as
-	// ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-	// the status has no end date.
+	// Optional. This contains information about authorization status, expiry and
+	// group id. Is required when the transactionEventRequest contained an
+	// idToken.
 	IdTokenInfo *types.IdTokenInfoType `protobuf:"bytes,3,opt,name=id_token_info,json=idTokenInfo,proto3" json:"id_token_info,omitempty"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station.
+	// Optional. This can contain updated personal message that can be shown to
+	// the EV Driver. This can be used to provide updated tariff information.
 	UpdatedPersonalMessage *types.MessageContentType `protobuf:"bytes,4,opt,name=updated_personal_message,json=updatedPersonalMessage,proto3" json:"updated_personal_message,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

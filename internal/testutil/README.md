@@ -14,6 +14,8 @@ messages, for the contract tests of the API packages.
 | Name | What it is |
 | --- | --- |
 | [`CheckMessage`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckMessage) | CheckMessage compares a message with the schema in the file: the same fields, with the JSON names of the spec. |
+| [`EnumValues`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#EnumValues) | EnumValues returns the values of an enumeration in the JSON that package specjson writes, without UNSPECIFIED. |
+| [`JSONType`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#JSONType) | JSONType returns the type in JSON Schema of one value of the field, in the JSON that package specjson writes. |
 
 The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil).
 This package is part of [`ocppapi`](../../README.md).
