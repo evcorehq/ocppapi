@@ -59,8 +59,8 @@ td p:last-child { margin-bottom: 0; }
 .fields { table-layout: fixed; }
 .fields th:nth-child(1) { width: 28%; }
 .fields th:nth-child(2) { width: 24%; }
-.values th:nth-child(1) { width: 48%; }
-.values th:nth-child(2) { width: 5rem; }
+.values th:nth-child(1) { width: 38%; }
+.values th:nth-child(3) { width: 5rem; }
 
 .contents {
   position: sticky;

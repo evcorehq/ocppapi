@@ -11,6 +11,10 @@ on:
       - 'asyncapi/**'
       - 'mcp/**'
       - 'internal/apisite/**'
+      - 'internal/specoption/**'
+      - 'buf.yaml'
+      - 'go.mod'
+      - 'go.sum'
       - 'Makefile'
       - '.github/workflows/site.yml'
   pull_request:

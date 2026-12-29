@@ -42,8 +42,9 @@ const quote = `"`
 // ownMode is the mode of a file that only the test reads.
 const ownMode = 0o600
 
-// newImage returns the protos of this module as an image. Its files have one
-// comment: the one of the first message of the gateway contract.
+// newImage returns the protos of this module as an image. Two files have
+// comments: the gateway contract at its first message, and the types of OCPP 2.1
+// before the block of an option, which has no element number.
 func newImage(t *testing.T) []byte {
 	t.Helper()
 
@@ -52,8 +53,13 @@ func newImage(t *testing.T) []byte {
 	protoregistry.GlobalFiles.RangeFiles(
 		func(file protoreflect.FileDescriptor) bool {
 			source := protodesc.ToFileDescriptorProto(file)
-			if file.Package() == root+"gateway.v1" {
-				source.SourceCodeInfo = comments()
+
+			switch file.Package() {
+			case root + "gateway.v1":
+				source.SourceCodeInfo = comments(messageType, first)
+			case root + "ocpp21.types.v1":
+				source.SourceCodeInfo = comments(extension)
+			default:
 			}
 
 			set.File = append(set.GetFile(), source)
@@ -70,8 +76,18 @@ func newImage(t *testing.T) []byte {
 	return image
 }
 
-// comments returns the comments of the first message of a file.
-func comments() *descriptorpb.SourceCodeInfo {
+// The fields of FileDescriptorProto that hold the messages and the options of a
+// file.
+const (
+	messageType = 4
+	extension   = 7
+)
+
+// first is the first element of a field.
+const first = 0
+
+// comments returns the comments of the element with the path.
+func comments(path ...int32) *descriptorpb.SourceCodeInfo {
 	const text = " It holds a < b:\n\n   - One\n   - Two\n"
 
 	// A span has a line, a start column and an end column.
@@ -79,26 +95,17 @@ func comments() *descriptorpb.SourceCodeInfo {
 
 	//nolint:exhaustruct_v5 // no comment follows the message
 	location := &descriptorpb.SourceCodeInfo_Location{
-		Path:                    firstMessage(),
-		Span:                    make([]int32, positions),
-		LeadingComments:         new(text),
-		LeadingDetachedComments: []string{" The introduction.\n"},
+		Path:            path,
+		Span:            make([]int32, positions),
+		LeadingComments: new(text),
+		LeadingDetachedComments: []string{
+			" The introduction.\n", " A second comment.\n",
+		},
 	}
 
 	return &descriptorpb.SourceCodeInfo{
 		Location: []*descriptorpb.SourceCodeInfo_Location{location},
 	}
-}
-
-// firstMessage returns the path of the first message of a file: element 0 of
-// field 4, message_type, of FileDescriptorProto.
-func firstMessage() []int32 {
-	const (
-		messageType = 4
-		first       = 0
-	)
-
-	return []int32{messageType, first}
 }
 
 // write runs the command and returns the pages, by name.
@@ -185,19 +192,42 @@ func TestRun_content(t *testing.T) {
 			"The introduction.", "It holds a &lt; b:", "<li>One",
 			"one of body", "repeated string", "google.protobuf.Timestamp",
 		},
+		"ocpp21.html": {"The introduction."},
 		"commands.html": {
 			"CommandService", "RESET_ENUM_TYPE_SOFT", "<code>Soft</code>",
 			`href="ocpp21.html#ocpp21.types.v1.StatusInfoType"`,
 		},
 		"reports.html": {"EventsService", "DataService", "stream of"},
 		"ocpp16.html":  {"DeciderService"},
-		"mcp.html":     {"Reset", "read-only"},
-		"rest.html":    {"openapi.json"},
+		"mcp.html": {
+			"Reset", "read-only",
+			"<code>stationId</code></td><td>string</td><td>Required.",
+			"<code>customData</code></td><td>any</td>",
+		},
+		"rest.html": {"openapi.json"},
 	} {
 		for _, part := range parts {
 			if !strings.Contains(site[name], part) {
 				t.Errorf("%s does not hold %q", name, part)
 			}
+		}
+	}
+}
+
+// A page says nothing that the protos do not say: an optional field is no
+// choice, only the Events API has a stream, and a file has one introduction.
+func TestRun_absent(t *testing.T) {
+	t.Parallel()
+
+	site := write(t)
+
+	for name, part := range map[string]string{
+		"commands.html": "stream of",
+		"ocpp21.html":   "one of _",
+		"queue.html":    "A second comment.",
+	} {
+		if strings.Contains(site[name], part) {
+			t.Errorf("%s holds %q", name, part)
 		}
 	}
 }
