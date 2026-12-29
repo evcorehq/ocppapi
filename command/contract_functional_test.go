@@ -103,7 +103,7 @@ func TestCommandService_messages(t *testing.T) {
 		"NotifyDisplayMessages", "NotifyEVChargingNeeds",
 		"NotifyEVChargingSchedule", "NotifyEvent", "NotifyMonitoringReport",
 		"NotifyPriorityCharging", "NotifyReport", "NotifySettlement",
-		"OpenPeriodicEventStream",
+		"OpenPeriodicEventStream", "PublishFirmwareStatusNotification",
 		"PullDynamicScheduleUpdate", "ReportChargingProfiles",
 		"ReportDERControl", "ReservationStatusUpdate",
 		"SecurityEventNotification", "SignCertificate",

@@ -3509,6 +3509,139 @@ func (x *OpenPeriodicEventStreamResponse) GetCustomData() string {
 	return ""
 }
 
+// PublishFirmwareStatusNotificationRequest is sent by the Charging Station
+// (OCPP 2.1 Part 2, Messages, section 1.61).
+type PublishFirmwareStatusNotificationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. This contains the progress status of the publishfirmware
+	// installation.
+	Status types.PublishFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType" json:"status,omitempty"`
+	// Optional. Required if status is Published. Can be multiple URI’s, if the
+	// Local Controller supports e.g. HTTP, HTTPS, and FTP.
+	Location []string `protobuf:"bytes,2,rep,name=location,proto3" json:"location,omitempty"`
+	// Optional. The request id that was provided in the PublishFirmwareRequest
+	// which triggered this action.
+	RequestId *int32 `protobuf:"varint,3,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
+	// Optional. Detailed status info.
+	StatusInfo *types.StatusInfoType `protobuf:"bytes,4,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
+	// Optional. A CustomDataType, as JSON text.
+	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) Reset() {
+	*x = PublishFirmwareStatusNotificationRequest{}
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishFirmwareStatusNotificationRequest) ProtoMessage() {}
+
+func (x *PublishFirmwareStatusNotificationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishFirmwareStatusNotificationRequest.ProtoReflect.Descriptor instead.
+func (*PublishFirmwareStatusNotificationRequest) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) GetStatus() types.PublishFirmwareStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return types.PublishFirmwareStatusEnumType(0)
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) GetLocation() []string {
+	if x != nil {
+		return x.Location
+	}
+	return nil
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) GetRequestId() int32 {
+	if x != nil && x.RequestId != nil {
+		return *x.RequestId
+	}
+	return 0
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) GetStatusInfo() *types.StatusInfoType {
+	if x != nil {
+		return x.StatusInfo
+	}
+	return nil
+}
+
+func (x *PublishFirmwareStatusNotificationRequest) GetCustomData() string {
+	if x != nil && x.CustomData != nil {
+		return *x.CustomData
+	}
+	return ""
+}
+
+// PublishFirmwareStatusNotificationResponse is the answer of the CSMS (OCPP
+// 2.1 Part 2, Messages, section 1.61).
+type PublishFirmwareStatusNotificationResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Optional. A CustomDataType, as JSON text.
+	CustomData    *string `protobuf:"bytes,1,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishFirmwareStatusNotificationResponse) Reset() {
+	*x = PublishFirmwareStatusNotificationResponse{}
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishFirmwareStatusNotificationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishFirmwareStatusNotificationResponse) ProtoMessage() {}
+
+func (x *PublishFirmwareStatusNotificationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishFirmwareStatusNotificationResponse.ProtoReflect.Descriptor instead.
+func (*PublishFirmwareStatusNotificationResponse) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *PublishFirmwareStatusNotificationResponse) GetCustomData() string {
+	if x != nil && x.CustomData != nil {
+		return *x.CustomData
+	}
+	return ""
+}
+
 // PullDynamicScheduleUpdateRequest is sent by the Charging Station (OCPP 2.1
 // Part 2, Messages, section 1.62).
 type PullDynamicScheduleUpdateRequest struct {
@@ -3523,7 +3656,7 @@ type PullDynamicScheduleUpdateRequest struct {
 
 func (x *PullDynamicScheduleUpdateRequest) Reset() {
 	*x = PullDynamicScheduleUpdateRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[50]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3535,7 +3668,7 @@ func (x *PullDynamicScheduleUpdateRequest) String() string {
 func (*PullDynamicScheduleUpdateRequest) ProtoMessage() {}
 
 func (x *PullDynamicScheduleUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[50]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3548,7 +3681,7 @@ func (x *PullDynamicScheduleUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PullDynamicScheduleUpdateRequest.ProtoReflect.Descriptor instead.
 func (*PullDynamicScheduleUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{50}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *PullDynamicScheduleUpdateRequest) GetChargingProfileId() int32 {
@@ -3584,7 +3717,7 @@ type PullDynamicScheduleUpdateResponse struct {
 
 func (x *PullDynamicScheduleUpdateResponse) Reset() {
 	*x = PullDynamicScheduleUpdateResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[51]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3596,7 +3729,7 @@ func (x *PullDynamicScheduleUpdateResponse) String() string {
 func (*PullDynamicScheduleUpdateResponse) ProtoMessage() {}
 
 func (x *PullDynamicScheduleUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[51]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3609,7 +3742,7 @@ func (x *PullDynamicScheduleUpdateResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PullDynamicScheduleUpdateResponse.ProtoReflect.Descriptor instead.
 func (*PullDynamicScheduleUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{51}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PullDynamicScheduleUpdateResponse) GetScheduleUpdate() *types.ChargingScheduleUpdateType {
@@ -3672,7 +3805,7 @@ type ReportChargingProfilesRequest struct {
 
 func (x *ReportChargingProfilesRequest) Reset() {
 	*x = ReportChargingProfilesRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[52]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3684,7 +3817,7 @@ func (x *ReportChargingProfilesRequest) String() string {
 func (*ReportChargingProfilesRequest) ProtoMessage() {}
 
 func (x *ReportChargingProfilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[52]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3697,7 +3830,7 @@ func (x *ReportChargingProfilesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportChargingProfilesRequest.ProtoReflect.Descriptor instead.
 func (*ReportChargingProfilesRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{52}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ReportChargingProfilesRequest) GetRequestId() int32 {
@@ -3754,7 +3887,7 @@ type ReportChargingProfilesResponse struct {
 
 func (x *ReportChargingProfilesResponse) Reset() {
 	*x = ReportChargingProfilesResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[53]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3766,7 +3899,7 @@ func (x *ReportChargingProfilesResponse) String() string {
 func (*ReportChargingProfilesResponse) ProtoMessage() {}
 
 func (x *ReportChargingProfilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[53]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3779,7 +3912,7 @@ func (x *ReportChargingProfilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportChargingProfilesResponse.ProtoReflect.Descriptor instead.
 func (*ReportChargingProfilesResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{53}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ReportChargingProfilesResponse) GetCustomData() string {
@@ -3822,7 +3955,7 @@ type ReportDERControlRequest struct {
 
 func (x *ReportDERControlRequest) Reset() {
 	*x = ReportDERControlRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[54]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3834,7 +3967,7 @@ func (x *ReportDERControlRequest) String() string {
 func (*ReportDERControlRequest) ProtoMessage() {}
 
 func (x *ReportDERControlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[54]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3847,7 +3980,7 @@ func (x *ReportDERControlRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDERControlRequest.ProtoReflect.Descriptor instead.
 func (*ReportDERControlRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{54}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ReportDERControlRequest) GetCurve() []*types.DERCurveGetType {
@@ -3939,7 +4072,7 @@ type ReportDERControlResponse struct {
 
 func (x *ReportDERControlResponse) Reset() {
 	*x = ReportDERControlResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[55]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3951,7 +4084,7 @@ func (x *ReportDERControlResponse) String() string {
 func (*ReportDERControlResponse) ProtoMessage() {}
 
 func (x *ReportDERControlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[55]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3964,7 +4097,7 @@ func (x *ReportDERControlResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDERControlResponse.ProtoReflect.Descriptor instead.
 func (*ReportDERControlResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{55}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ReportDERControlResponse) GetCustomData() string {
@@ -3990,7 +4123,7 @@ type ReservationStatusUpdateRequest struct {
 
 func (x *ReservationStatusUpdateRequest) Reset() {
 	*x = ReservationStatusUpdateRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[56]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4002,7 +4135,7 @@ func (x *ReservationStatusUpdateRequest) String() string {
 func (*ReservationStatusUpdateRequest) ProtoMessage() {}
 
 func (x *ReservationStatusUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[56]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4015,7 +4148,7 @@ func (x *ReservationStatusUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservationStatusUpdateRequest.ProtoReflect.Descriptor instead.
 func (*ReservationStatusUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{56}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ReservationStatusUpdateRequest) GetReservationId() int32 {
@@ -4051,7 +4184,7 @@ type ReservationStatusUpdateResponse struct {
 
 func (x *ReservationStatusUpdateResponse) Reset() {
 	*x = ReservationStatusUpdateResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[57]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4063,7 +4196,7 @@ func (x *ReservationStatusUpdateResponse) String() string {
 func (*ReservationStatusUpdateResponse) ProtoMessage() {}
 
 func (x *ReservationStatusUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[57]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4076,7 +4209,7 @@ func (x *ReservationStatusUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReservationStatusUpdateResponse.ProtoReflect.Descriptor instead.
 func (*ReservationStatusUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{57}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ReservationStatusUpdateResponse) GetCustomData() string {
@@ -4106,7 +4239,7 @@ type SecurityEventNotificationRequest struct {
 
 func (x *SecurityEventNotificationRequest) Reset() {
 	*x = SecurityEventNotificationRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[58]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4118,7 +4251,7 @@ func (x *SecurityEventNotificationRequest) String() string {
 func (*SecurityEventNotificationRequest) ProtoMessage() {}
 
 func (x *SecurityEventNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[58]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4131,7 +4264,7 @@ func (x *SecurityEventNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecurityEventNotificationRequest.ProtoReflect.Descriptor instead.
 func (*SecurityEventNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{58}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SecurityEventNotificationRequest) GetType() string {
@@ -4174,7 +4307,7 @@ type SecurityEventNotificationResponse struct {
 
 func (x *SecurityEventNotificationResponse) Reset() {
 	*x = SecurityEventNotificationResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[59]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4186,7 +4319,7 @@ func (x *SecurityEventNotificationResponse) String() string {
 func (*SecurityEventNotificationResponse) ProtoMessage() {}
 
 func (x *SecurityEventNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[59]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4199,7 +4332,7 @@ func (x *SecurityEventNotificationResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SecurityEventNotificationResponse.ProtoReflect.Descriptor instead.
 func (*SecurityEventNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{59}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SecurityEventNotificationResponse) GetCustomData() string {
@@ -4239,7 +4372,7 @@ type SignCertificateRequest struct {
 
 func (x *SignCertificateRequest) Reset() {
 	*x = SignCertificateRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[60]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4251,7 +4384,7 @@ func (x *SignCertificateRequest) String() string {
 func (*SignCertificateRequest) ProtoMessage() {}
 
 func (x *SignCertificateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[60]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4264,7 +4397,7 @@ func (x *SignCertificateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignCertificateRequest.ProtoReflect.Descriptor instead.
 func (*SignCertificateRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{60}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *SignCertificateRequest) GetCsr() string {
@@ -4318,7 +4451,7 @@ type SignCertificateResponse struct {
 
 func (x *SignCertificateResponse) Reset() {
 	*x = SignCertificateResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[61]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4330,7 +4463,7 @@ func (x *SignCertificateResponse) String() string {
 func (*SignCertificateResponse) ProtoMessage() {}
 
 func (x *SignCertificateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[61]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4343,7 +4476,7 @@ func (x *SignCertificateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignCertificateResponse.ProtoReflect.Descriptor instead.
 func (*SignCertificateResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{61}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *SignCertificateResponse) GetStatus() types.GenericStatusEnumType {
@@ -4389,7 +4522,7 @@ type StatusNotificationRequest struct {
 
 func (x *StatusNotificationRequest) Reset() {
 	*x = StatusNotificationRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[62]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4401,7 +4534,7 @@ func (x *StatusNotificationRequest) String() string {
 func (*StatusNotificationRequest) ProtoMessage() {}
 
 func (x *StatusNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[62]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4414,7 +4547,7 @@ func (x *StatusNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusNotificationRequest.ProtoReflect.Descriptor instead.
 func (*StatusNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{62}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *StatusNotificationRequest) GetTimestamp() *timestamppb.Timestamp {
@@ -4464,7 +4597,7 @@ type StatusNotificationResponse struct {
 
 func (x *StatusNotificationResponse) Reset() {
 	*x = StatusNotificationResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[63]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4476,7 +4609,7 @@ func (x *StatusNotificationResponse) String() string {
 func (*StatusNotificationResponse) ProtoMessage() {}
 
 func (x *StatusNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[63]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4489,7 +4622,7 @@ func (x *StatusNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusNotificationResponse.ProtoReflect.Descriptor instead.
 func (*StatusNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{63}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *StatusNotificationResponse) GetCustomData() string {
@@ -4560,7 +4693,7 @@ type TransactionEventRequest struct {
 
 func (x *TransactionEventRequest) Reset() {
 	*x = TransactionEventRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[64]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4572,7 +4705,7 @@ func (x *TransactionEventRequest) String() string {
 func (*TransactionEventRequest) ProtoMessage() {}
 
 func (x *TransactionEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[64]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4585,7 +4718,7 @@ func (x *TransactionEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionEventRequest.ProtoReflect.Descriptor instead.
 func (*TransactionEventRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{64}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *TransactionEventRequest) GetCostDetails() *types.CostDetailsType {
@@ -4740,7 +4873,7 @@ type TransactionEventResponse struct {
 
 func (x *TransactionEventResponse) Reset() {
 	*x = TransactionEventResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[65]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4752,7 +4885,7 @@ func (x *TransactionEventResponse) String() string {
 func (*TransactionEventResponse) ProtoMessage() {}
 
 func (x *TransactionEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[65]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4765,7 +4898,7 @@ func (x *TransactionEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionEventResponse.ProtoReflect.Descriptor instead.
 func (*TransactionEventResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{65}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *TransactionEventResponse) GetTotalCost() string {
@@ -4833,7 +4966,7 @@ type VatNumberValidationRequest struct {
 
 func (x *VatNumberValidationRequest) Reset() {
 	*x = VatNumberValidationRequest{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[66]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4845,7 +4978,7 @@ func (x *VatNumberValidationRequest) String() string {
 func (*VatNumberValidationRequest) ProtoMessage() {}
 
 func (x *VatNumberValidationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[66]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4858,7 +4991,7 @@ func (x *VatNumberValidationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VatNumberValidationRequest.ProtoReflect.Descriptor instead.
 func (*VatNumberValidationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{66}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *VatNumberValidationRequest) GetVatNumber() string {
@@ -4904,7 +5037,7 @@ type VatNumberValidationResponse struct {
 
 func (x *VatNumberValidationResponse) Reset() {
 	*x = VatNumberValidationResponse{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[67]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4916,7 +5049,7 @@ func (x *VatNumberValidationResponse) String() string {
 func (*VatNumberValidationResponse) ProtoMessage() {}
 
 func (x *VatNumberValidationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[67]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4929,7 +5062,7 @@ func (x *VatNumberValidationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VatNumberValidationResponse.ProtoReflect.Descriptor instead.
 func (*VatNumberValidationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{67}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *VatNumberValidationResponse) GetCompany() *types.AddressType {
@@ -4995,7 +5128,7 @@ type NotifyPeriodicEventStream struct {
 
 func (x *NotifyPeriodicEventStream) Reset() {
 	*x = NotifyPeriodicEventStream{}
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[68]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5007,7 +5140,7 @@ func (x *NotifyPeriodicEventStream) String() string {
 func (*NotifyPeriodicEventStream) ProtoMessage() {}
 
 func (x *NotifyPeriodicEventStream) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[68]
+	mi := &file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5020,7 +5153,7 @@ func (x *NotifyPeriodicEventStream) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyPeriodicEventStream.ProtoReflect.Descriptor instead.
 func (*NotifyPeriodicEventStream) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{68}
+	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *NotifyPeriodicEventStream) GetData() []*types.StreamDataElementType {
@@ -5438,6 +5571,21 @@ const file_ocppapi_ocpp21_messages_v1_messages_proto_rawDesc = "" +
 	"statusInfo\x12*\n" +
 	"\vcustom_data\x18\x03 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
 	"customData\x88\x01\x01B\x0e\n" +
+	"\f_custom_data\"\xcf\x02\n" +
+	"(PublishFirmwareStatusNotificationRequest\x12N\n" +
+	"\x06status\x18\x01 \x01(\x0e26.ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumTypeR\x06status\x12\x1a\n" +
+	"\blocation\x18\x02 \x03(\tR\blocation\x12\"\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\x05H\x00R\trequestId\x88\x01\x01\x12H\n" +
+	"\vstatus_info\x18\x04 \x01(\v2'.ocppapi.ocpp21.types.v1.StatusInfoTypeR\n" +
+	"statusInfo\x12*\n" +
+	"\vcustom_data\x18\x05 \x01(\tB\x04\x90\xb5\x18\x02H\x01R\n" +
+	"customData\x88\x01\x01B\r\n" +
+	"\v_request_idB\x0e\n" +
+	"\f_custom_data\"g\n" +
+	")PublishFirmwareStatusNotificationResponse\x12*\n" +
+	"\vcustom_data\x18\x01 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
+	"customData\x88\x01\x01B\x0e\n" +
 	"\f_custom_data\"\x8e\x01\n" +
 	" PullDynamicScheduleUpdateRequest\x12.\n" +
 	"\x13charging_profile_id\x18\x01 \x01(\x05R\x11chargingProfileId\x12*\n" +
@@ -5626,235 +5774,240 @@ func file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp21_messages_v1_messages_proto_rawDescData
 }
 
-var file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
+var file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_ocppapi_ocpp21_messages_v1_messages_proto_goTypes = []any{
-	(*AuthorizeRequest)(nil),                       // 0: ocppapi.ocpp21.messages.v1.AuthorizeRequest
-	(*AuthorizeResponse)(nil),                      // 1: ocppapi.ocpp21.messages.v1.AuthorizeResponse
-	(*BatterySwapRequest)(nil),                     // 2: ocppapi.ocpp21.messages.v1.BatterySwapRequest
-	(*BatterySwapResponse)(nil),                    // 3: ocppapi.ocpp21.messages.v1.BatterySwapResponse
-	(*BootNotificationRequest)(nil),                // 4: ocppapi.ocpp21.messages.v1.BootNotificationRequest
-	(*BootNotificationResponse)(nil),               // 5: ocppapi.ocpp21.messages.v1.BootNotificationResponse
-	(*ClearedChargingLimitRequest)(nil),            // 6: ocppapi.ocpp21.messages.v1.ClearedChargingLimitRequest
-	(*ClearedChargingLimitResponse)(nil),           // 7: ocppapi.ocpp21.messages.v1.ClearedChargingLimitResponse
-	(*ClosePeriodicEventStreamRequest)(nil),        // 8: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamRequest
-	(*ClosePeriodicEventStreamResponse)(nil),       // 9: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamResponse
-	(*DataTransferRequest)(nil),                    // 10: ocppapi.ocpp21.messages.v1.DataTransferRequest
-	(*DataTransferResponse)(nil),                   // 11: ocppapi.ocpp21.messages.v1.DataTransferResponse
-	(*FirmwareStatusNotificationRequest)(nil),      // 12: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest
-	(*FirmwareStatusNotificationResponse)(nil),     // 13: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationResponse
-	(*Get15118EVCertificateRequest)(nil),           // 14: ocppapi.ocpp21.messages.v1.Get15118EVCertificateRequest
-	(*Get15118EVCertificateResponse)(nil),          // 15: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse
-	(*GetCertificateStatusRequest)(nil),            // 16: ocppapi.ocpp21.messages.v1.GetCertificateStatusRequest
-	(*GetCertificateStatusResponse)(nil),           // 17: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse
-	(*HeartbeatRequest)(nil),                       // 18: ocppapi.ocpp21.messages.v1.HeartbeatRequest
-	(*HeartbeatResponse)(nil),                      // 19: ocppapi.ocpp21.messages.v1.HeartbeatResponse
-	(*LogStatusNotificationRequest)(nil),           // 20: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest
-	(*LogStatusNotificationResponse)(nil),          // 21: ocppapi.ocpp21.messages.v1.LogStatusNotificationResponse
-	(*MeterValuesRequest)(nil),                     // 22: ocppapi.ocpp21.messages.v1.MeterValuesRequest
-	(*MeterValuesResponse)(nil),                    // 23: ocppapi.ocpp21.messages.v1.MeterValuesResponse
-	(*NotifyChargingLimitRequest)(nil),             // 24: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest
-	(*NotifyChargingLimitResponse)(nil),            // 25: ocppapi.ocpp21.messages.v1.NotifyChargingLimitResponse
-	(*NotifyCustomerInformationRequest)(nil),       // 26: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest
-	(*NotifyCustomerInformationResponse)(nil),      // 27: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationResponse
-	(*NotifyDERAlarmRequest)(nil),                  // 28: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest
-	(*NotifyDERAlarmResponse)(nil),                 // 29: ocppapi.ocpp21.messages.v1.NotifyDERAlarmResponse
-	(*NotifyDERStartStopRequest)(nil),              // 30: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest
-	(*NotifyDERStartStopResponse)(nil),             // 31: ocppapi.ocpp21.messages.v1.NotifyDERStartStopResponse
-	(*NotifyDisplayMessagesRequest)(nil),           // 32: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest
-	(*NotifyDisplayMessagesResponse)(nil),          // 33: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesResponse
-	(*NotifyEVChargingNeedsRequest)(nil),           // 34: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
-	(*NotifyEVChargingNeedsResponse)(nil),          // 35: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
-	(*NotifyEVChargingScheduleRequest)(nil),        // 36: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
-	(*NotifyEVChargingScheduleResponse)(nil),       // 37: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
-	(*NotifyEventRequest)(nil),                     // 38: ocppapi.ocpp21.messages.v1.NotifyEventRequest
-	(*NotifyEventResponse)(nil),                    // 39: ocppapi.ocpp21.messages.v1.NotifyEventResponse
-	(*NotifyMonitoringReportRequest)(nil),          // 40: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest
-	(*NotifyMonitoringReportResponse)(nil),         // 41: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportResponse
-	(*NotifyPriorityChargingRequest)(nil),          // 42: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingRequest
-	(*NotifyPriorityChargingResponse)(nil),         // 43: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingResponse
-	(*NotifyReportRequest)(nil),                    // 44: ocppapi.ocpp21.messages.v1.NotifyReportRequest
-	(*NotifyReportResponse)(nil),                   // 45: ocppapi.ocpp21.messages.v1.NotifyReportResponse
-	(*NotifySettlementRequest)(nil),                // 46: ocppapi.ocpp21.messages.v1.NotifySettlementRequest
-	(*NotifySettlementResponse)(nil),               // 47: ocppapi.ocpp21.messages.v1.NotifySettlementResponse
-	(*OpenPeriodicEventStreamRequest)(nil),         // 48: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
-	(*OpenPeriodicEventStreamResponse)(nil),        // 49: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
-	(*PullDynamicScheduleUpdateRequest)(nil),       // 50: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateRequest
-	(*PullDynamicScheduleUpdateResponse)(nil),      // 51: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse
-	(*ReportChargingProfilesRequest)(nil),          // 52: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest
-	(*ReportChargingProfilesResponse)(nil),         // 53: ocppapi.ocpp21.messages.v1.ReportChargingProfilesResponse
-	(*ReportDERControlRequest)(nil),                // 54: ocppapi.ocpp21.messages.v1.ReportDERControlRequest
-	(*ReportDERControlResponse)(nil),               // 55: ocppapi.ocpp21.messages.v1.ReportDERControlResponse
-	(*ReservationStatusUpdateRequest)(nil),         // 56: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest
-	(*ReservationStatusUpdateResponse)(nil),        // 57: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateResponse
-	(*SecurityEventNotificationRequest)(nil),       // 58: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest
-	(*SecurityEventNotificationResponse)(nil),      // 59: ocppapi.ocpp21.messages.v1.SecurityEventNotificationResponse
-	(*SignCertificateRequest)(nil),                 // 60: ocppapi.ocpp21.messages.v1.SignCertificateRequest
-	(*SignCertificateResponse)(nil),                // 61: ocppapi.ocpp21.messages.v1.SignCertificateResponse
-	(*StatusNotificationRequest)(nil),              // 62: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
-	(*StatusNotificationResponse)(nil),             // 63: ocppapi.ocpp21.messages.v1.StatusNotificationResponse
-	(*TransactionEventRequest)(nil),                // 64: ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	(*TransactionEventResponse)(nil),               // 65: ocppapi.ocpp21.messages.v1.TransactionEventResponse
-	(*VatNumberValidationRequest)(nil),             // 66: ocppapi.ocpp21.messages.v1.VatNumberValidationRequest
-	(*VatNumberValidationResponse)(nil),            // 67: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse
-	(*NotifyPeriodicEventStream)(nil),              // 68: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream
-	(*types.IdTokenType)(nil),                      // 69: ocppapi.ocpp21.types.v1.IdTokenType
-	(*types.OCSPRequestDataType)(nil),              // 70: ocppapi.ocpp21.types.v1.OCSPRequestDataType
-	(*types.IdTokenInfoType)(nil),                  // 71: ocppapi.ocpp21.types.v1.IdTokenInfoType
-	(types.AuthorizeCertificateStatusEnumType)(0),  // 72: ocppapi.ocpp21.types.v1.AuthorizeCertificateStatusEnumType
-	(types.EnergyTransferModeEnumType)(0),          // 73: ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	(*types.TariffType)(nil),                       // 74: ocppapi.ocpp21.types.v1.TariffType
-	(*types.BatteryDataType)(nil),                  // 75: ocppapi.ocpp21.types.v1.BatteryDataType
-	(types.BatterySwapEventEnumType)(0),            // 76: ocppapi.ocpp21.types.v1.BatterySwapEventEnumType
-	(*types.ChargingStationType)(nil),              // 77: ocppapi.ocpp21.types.v1.ChargingStationType
-	(types.BootReasonEnumType)(0),                  // 78: ocppapi.ocpp21.types.v1.BootReasonEnumType
-	(*timestamppb.Timestamp)(nil),                  // 79: google.protobuf.Timestamp
-	(types.RegistrationStatusEnumType)(0),          // 80: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
-	(*types.StatusInfoType)(nil),                   // 81: ocppapi.ocpp21.types.v1.StatusInfoType
-	(types.DataTransferStatusEnumType)(0),          // 82: ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
-	(types.FirmwareStatusEnumType)(0),              // 83: ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
-	(types.CertificateActionEnumType)(0),           // 84: ocppapi.ocpp21.types.v1.CertificateActionEnumType
-	(types.Iso15118EVCertificateStatusEnumType)(0), // 85: ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
-	(types.GetCertificateStatusEnumType)(0),        // 86: ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
-	(types.UploadLogStatusEnumType)(0),             // 87: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
-	(*types.MeterValueType)(nil),                   // 88: ocppapi.ocpp21.types.v1.MeterValueType
-	(*types.ChargingScheduleType)(nil),             // 89: ocppapi.ocpp21.types.v1.ChargingScheduleType
-	(*types.ChargingLimitType)(nil),                // 90: ocppapi.ocpp21.types.v1.ChargingLimitType
-	(types.DERControlEnumType)(0),                  // 91: ocppapi.ocpp21.types.v1.DERControlEnumType
-	(types.GridEventFaultEnumType)(0),              // 92: ocppapi.ocpp21.types.v1.GridEventFaultEnumType
-	(*types.MessageInfoType)(nil),                  // 93: ocppapi.ocpp21.types.v1.MessageInfoType
-	(*types.ChargingNeedsType)(nil),                // 94: ocppapi.ocpp21.types.v1.ChargingNeedsType
-	(types.NotifyEVChargingNeedsStatusEnumType)(0), // 95: ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
-	(types.GenericStatusEnumType)(0),               // 96: ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	(*types.EventDataType)(nil),                    // 97: ocppapi.ocpp21.types.v1.EventDataType
-	(*types.MonitoringDataType)(nil),               // 98: ocppapi.ocpp21.types.v1.MonitoringDataType
-	(*types.ReportDataType)(nil),                   // 99: ocppapi.ocpp21.types.v1.ReportDataType
-	(types.PaymentStatusEnumType)(0),               // 100: ocppapi.ocpp21.types.v1.PaymentStatusEnumType
-	(*types.AddressType)(nil),                      // 101: ocppapi.ocpp21.types.v1.AddressType
-	(*types.ConstantStreamDataType)(nil),           // 102: ocppapi.ocpp21.types.v1.ConstantStreamDataType
-	(*types.ChargingScheduleUpdateType)(nil),       // 103: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
-	(types.ChargingProfileStatusEnumType)(0),       // 104: ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
-	(*types.ChargingProfileType)(nil),              // 105: ocppapi.ocpp21.types.v1.ChargingProfileType
-	(*types.DERCurveGetType)(nil),                  // 106: ocppapi.ocpp21.types.v1.DERCurveGetType
-	(*types.EnterServiceGetType)(nil),              // 107: ocppapi.ocpp21.types.v1.EnterServiceGetType
-	(*types.FixedPFGetType)(nil),                   // 108: ocppapi.ocpp21.types.v1.FixedPFGetType
-	(*types.FixedVarGetType)(nil),                  // 109: ocppapi.ocpp21.types.v1.FixedVarGetType
-	(*types.FreqDroopGetType)(nil),                 // 110: ocppapi.ocpp21.types.v1.FreqDroopGetType
-	(*types.GradientGetType)(nil),                  // 111: ocppapi.ocpp21.types.v1.GradientGetType
-	(*types.LimitMaxDischargeGetType)(nil),         // 112: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
-	(types.ReservationUpdateStatusEnumType)(0),     // 113: ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
-	(types.CertificateSigningUseEnumType)(0),       // 114: ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType
-	(*types.CertificateHashDataType)(nil),          // 115: ocppapi.ocpp21.types.v1.CertificateHashDataType
-	(types.ConnectorStatusEnumType)(0),             // 116: ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
-	(*types.CostDetailsType)(nil),                  // 117: ocppapi.ocpp21.types.v1.CostDetailsType
-	(types.TransactionEventEnumType)(0),            // 118: ocppapi.ocpp21.types.v1.TransactionEventEnumType
-	(types.TriggerReasonEnumType)(0),               // 119: ocppapi.ocpp21.types.v1.TriggerReasonEnumType
-	(types.PreconditioningStatusEnumType)(0),       // 120: ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
-	(*types.TransactionType)(nil),                  // 121: ocppapi.ocpp21.types.v1.TransactionType
-	(*types.EVSEType)(nil),                         // 122: ocppapi.ocpp21.types.v1.EVSEType
-	(*types.TransactionLimitType)(nil),             // 123: ocppapi.ocpp21.types.v1.TransactionLimitType
-	(*types.MessageContentType)(nil),               // 124: ocppapi.ocpp21.types.v1.MessageContentType
-	(*types.StreamDataElementType)(nil),            // 125: ocppapi.ocpp21.types.v1.StreamDataElementType
+	(*AuthorizeRequest)(nil),                          // 0: ocppapi.ocpp21.messages.v1.AuthorizeRequest
+	(*AuthorizeResponse)(nil),                         // 1: ocppapi.ocpp21.messages.v1.AuthorizeResponse
+	(*BatterySwapRequest)(nil),                        // 2: ocppapi.ocpp21.messages.v1.BatterySwapRequest
+	(*BatterySwapResponse)(nil),                       // 3: ocppapi.ocpp21.messages.v1.BatterySwapResponse
+	(*BootNotificationRequest)(nil),                   // 4: ocppapi.ocpp21.messages.v1.BootNotificationRequest
+	(*BootNotificationResponse)(nil),                  // 5: ocppapi.ocpp21.messages.v1.BootNotificationResponse
+	(*ClearedChargingLimitRequest)(nil),               // 6: ocppapi.ocpp21.messages.v1.ClearedChargingLimitRequest
+	(*ClearedChargingLimitResponse)(nil),              // 7: ocppapi.ocpp21.messages.v1.ClearedChargingLimitResponse
+	(*ClosePeriodicEventStreamRequest)(nil),           // 8: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamRequest
+	(*ClosePeriodicEventStreamResponse)(nil),          // 9: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamResponse
+	(*DataTransferRequest)(nil),                       // 10: ocppapi.ocpp21.messages.v1.DataTransferRequest
+	(*DataTransferResponse)(nil),                      // 11: ocppapi.ocpp21.messages.v1.DataTransferResponse
+	(*FirmwareStatusNotificationRequest)(nil),         // 12: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest
+	(*FirmwareStatusNotificationResponse)(nil),        // 13: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationResponse
+	(*Get15118EVCertificateRequest)(nil),              // 14: ocppapi.ocpp21.messages.v1.Get15118EVCertificateRequest
+	(*Get15118EVCertificateResponse)(nil),             // 15: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse
+	(*GetCertificateStatusRequest)(nil),               // 16: ocppapi.ocpp21.messages.v1.GetCertificateStatusRequest
+	(*GetCertificateStatusResponse)(nil),              // 17: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse
+	(*HeartbeatRequest)(nil),                          // 18: ocppapi.ocpp21.messages.v1.HeartbeatRequest
+	(*HeartbeatResponse)(nil),                         // 19: ocppapi.ocpp21.messages.v1.HeartbeatResponse
+	(*LogStatusNotificationRequest)(nil),              // 20: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest
+	(*LogStatusNotificationResponse)(nil),             // 21: ocppapi.ocpp21.messages.v1.LogStatusNotificationResponse
+	(*MeterValuesRequest)(nil),                        // 22: ocppapi.ocpp21.messages.v1.MeterValuesRequest
+	(*MeterValuesResponse)(nil),                       // 23: ocppapi.ocpp21.messages.v1.MeterValuesResponse
+	(*NotifyChargingLimitRequest)(nil),                // 24: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest
+	(*NotifyChargingLimitResponse)(nil),               // 25: ocppapi.ocpp21.messages.v1.NotifyChargingLimitResponse
+	(*NotifyCustomerInformationRequest)(nil),          // 26: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest
+	(*NotifyCustomerInformationResponse)(nil),         // 27: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationResponse
+	(*NotifyDERAlarmRequest)(nil),                     // 28: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest
+	(*NotifyDERAlarmResponse)(nil),                    // 29: ocppapi.ocpp21.messages.v1.NotifyDERAlarmResponse
+	(*NotifyDERStartStopRequest)(nil),                 // 30: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest
+	(*NotifyDERStartStopResponse)(nil),                // 31: ocppapi.ocpp21.messages.v1.NotifyDERStartStopResponse
+	(*NotifyDisplayMessagesRequest)(nil),              // 32: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest
+	(*NotifyDisplayMessagesResponse)(nil),             // 33: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesResponse
+	(*NotifyEVChargingNeedsRequest)(nil),              // 34: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
+	(*NotifyEVChargingNeedsResponse)(nil),             // 35: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
+	(*NotifyEVChargingScheduleRequest)(nil),           // 36: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
+	(*NotifyEVChargingScheduleResponse)(nil),          // 37: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
+	(*NotifyEventRequest)(nil),                        // 38: ocppapi.ocpp21.messages.v1.NotifyEventRequest
+	(*NotifyEventResponse)(nil),                       // 39: ocppapi.ocpp21.messages.v1.NotifyEventResponse
+	(*NotifyMonitoringReportRequest)(nil),             // 40: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest
+	(*NotifyMonitoringReportResponse)(nil),            // 41: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportResponse
+	(*NotifyPriorityChargingRequest)(nil),             // 42: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingRequest
+	(*NotifyPriorityChargingResponse)(nil),            // 43: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingResponse
+	(*NotifyReportRequest)(nil),                       // 44: ocppapi.ocpp21.messages.v1.NotifyReportRequest
+	(*NotifyReportResponse)(nil),                      // 45: ocppapi.ocpp21.messages.v1.NotifyReportResponse
+	(*NotifySettlementRequest)(nil),                   // 46: ocppapi.ocpp21.messages.v1.NotifySettlementRequest
+	(*NotifySettlementResponse)(nil),                  // 47: ocppapi.ocpp21.messages.v1.NotifySettlementResponse
+	(*OpenPeriodicEventStreamRequest)(nil),            // 48: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
+	(*OpenPeriodicEventStreamResponse)(nil),           // 49: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
+	(*PublishFirmwareStatusNotificationRequest)(nil),  // 50: ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest
+	(*PublishFirmwareStatusNotificationResponse)(nil), // 51: ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationResponse
+	(*PullDynamicScheduleUpdateRequest)(nil),          // 52: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateRequest
+	(*PullDynamicScheduleUpdateResponse)(nil),         // 53: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse
+	(*ReportChargingProfilesRequest)(nil),             // 54: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest
+	(*ReportChargingProfilesResponse)(nil),            // 55: ocppapi.ocpp21.messages.v1.ReportChargingProfilesResponse
+	(*ReportDERControlRequest)(nil),                   // 56: ocppapi.ocpp21.messages.v1.ReportDERControlRequest
+	(*ReportDERControlResponse)(nil),                  // 57: ocppapi.ocpp21.messages.v1.ReportDERControlResponse
+	(*ReservationStatusUpdateRequest)(nil),            // 58: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest
+	(*ReservationStatusUpdateResponse)(nil),           // 59: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateResponse
+	(*SecurityEventNotificationRequest)(nil),          // 60: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest
+	(*SecurityEventNotificationResponse)(nil),         // 61: ocppapi.ocpp21.messages.v1.SecurityEventNotificationResponse
+	(*SignCertificateRequest)(nil),                    // 62: ocppapi.ocpp21.messages.v1.SignCertificateRequest
+	(*SignCertificateResponse)(nil),                   // 63: ocppapi.ocpp21.messages.v1.SignCertificateResponse
+	(*StatusNotificationRequest)(nil),                 // 64: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
+	(*StatusNotificationResponse)(nil),                // 65: ocppapi.ocpp21.messages.v1.StatusNotificationResponse
+	(*TransactionEventRequest)(nil),                   // 66: ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	(*TransactionEventResponse)(nil),                  // 67: ocppapi.ocpp21.messages.v1.TransactionEventResponse
+	(*VatNumberValidationRequest)(nil),                // 68: ocppapi.ocpp21.messages.v1.VatNumberValidationRequest
+	(*VatNumberValidationResponse)(nil),               // 69: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse
+	(*NotifyPeriodicEventStream)(nil),                 // 70: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream
+	(*types.IdTokenType)(nil),                         // 71: ocppapi.ocpp21.types.v1.IdTokenType
+	(*types.OCSPRequestDataType)(nil),                 // 72: ocppapi.ocpp21.types.v1.OCSPRequestDataType
+	(*types.IdTokenInfoType)(nil),                     // 73: ocppapi.ocpp21.types.v1.IdTokenInfoType
+	(types.AuthorizeCertificateStatusEnumType)(0),     // 74: ocppapi.ocpp21.types.v1.AuthorizeCertificateStatusEnumType
+	(types.EnergyTransferModeEnumType)(0),             // 75: ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
+	(*types.TariffType)(nil),                          // 76: ocppapi.ocpp21.types.v1.TariffType
+	(*types.BatteryDataType)(nil),                     // 77: ocppapi.ocpp21.types.v1.BatteryDataType
+	(types.BatterySwapEventEnumType)(0),               // 78: ocppapi.ocpp21.types.v1.BatterySwapEventEnumType
+	(*types.ChargingStationType)(nil),                 // 79: ocppapi.ocpp21.types.v1.ChargingStationType
+	(types.BootReasonEnumType)(0),                     // 80: ocppapi.ocpp21.types.v1.BootReasonEnumType
+	(*timestamppb.Timestamp)(nil),                     // 81: google.protobuf.Timestamp
+	(types.RegistrationStatusEnumType)(0),             // 82: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
+	(*types.StatusInfoType)(nil),                      // 83: ocppapi.ocpp21.types.v1.StatusInfoType
+	(types.DataTransferStatusEnumType)(0),             // 84: ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
+	(types.FirmwareStatusEnumType)(0),                 // 85: ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
+	(types.CertificateActionEnumType)(0),              // 86: ocppapi.ocpp21.types.v1.CertificateActionEnumType
+	(types.Iso15118EVCertificateStatusEnumType)(0),    // 87: ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
+	(types.GetCertificateStatusEnumType)(0),           // 88: ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
+	(types.UploadLogStatusEnumType)(0),                // 89: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
+	(*types.MeterValueType)(nil),                      // 90: ocppapi.ocpp21.types.v1.MeterValueType
+	(*types.ChargingScheduleType)(nil),                // 91: ocppapi.ocpp21.types.v1.ChargingScheduleType
+	(*types.ChargingLimitType)(nil),                   // 92: ocppapi.ocpp21.types.v1.ChargingLimitType
+	(types.DERControlEnumType)(0),                     // 93: ocppapi.ocpp21.types.v1.DERControlEnumType
+	(types.GridEventFaultEnumType)(0),                 // 94: ocppapi.ocpp21.types.v1.GridEventFaultEnumType
+	(*types.MessageInfoType)(nil),                     // 95: ocppapi.ocpp21.types.v1.MessageInfoType
+	(*types.ChargingNeedsType)(nil),                   // 96: ocppapi.ocpp21.types.v1.ChargingNeedsType
+	(types.NotifyEVChargingNeedsStatusEnumType)(0),    // 97: ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
+	(types.GenericStatusEnumType)(0),                  // 98: ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	(*types.EventDataType)(nil),                       // 99: ocppapi.ocpp21.types.v1.EventDataType
+	(*types.MonitoringDataType)(nil),                  // 100: ocppapi.ocpp21.types.v1.MonitoringDataType
+	(*types.ReportDataType)(nil),                      // 101: ocppapi.ocpp21.types.v1.ReportDataType
+	(types.PaymentStatusEnumType)(0),                  // 102: ocppapi.ocpp21.types.v1.PaymentStatusEnumType
+	(*types.AddressType)(nil),                         // 103: ocppapi.ocpp21.types.v1.AddressType
+	(*types.ConstantStreamDataType)(nil),              // 104: ocppapi.ocpp21.types.v1.ConstantStreamDataType
+	(types.PublishFirmwareStatusEnumType)(0),          // 105: ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType
+	(*types.ChargingScheduleUpdateType)(nil),          // 106: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
+	(types.ChargingProfileStatusEnumType)(0),          // 107: ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
+	(*types.ChargingProfileType)(nil),                 // 108: ocppapi.ocpp21.types.v1.ChargingProfileType
+	(*types.DERCurveGetType)(nil),                     // 109: ocppapi.ocpp21.types.v1.DERCurveGetType
+	(*types.EnterServiceGetType)(nil),                 // 110: ocppapi.ocpp21.types.v1.EnterServiceGetType
+	(*types.FixedPFGetType)(nil),                      // 111: ocppapi.ocpp21.types.v1.FixedPFGetType
+	(*types.FixedVarGetType)(nil),                     // 112: ocppapi.ocpp21.types.v1.FixedVarGetType
+	(*types.FreqDroopGetType)(nil),                    // 113: ocppapi.ocpp21.types.v1.FreqDroopGetType
+	(*types.GradientGetType)(nil),                     // 114: ocppapi.ocpp21.types.v1.GradientGetType
+	(*types.LimitMaxDischargeGetType)(nil),            // 115: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
+	(types.ReservationUpdateStatusEnumType)(0),        // 116: ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
+	(types.CertificateSigningUseEnumType)(0),          // 117: ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType
+	(*types.CertificateHashDataType)(nil),             // 118: ocppapi.ocpp21.types.v1.CertificateHashDataType
+	(types.ConnectorStatusEnumType)(0),                // 119: ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
+	(*types.CostDetailsType)(nil),                     // 120: ocppapi.ocpp21.types.v1.CostDetailsType
+	(types.TransactionEventEnumType)(0),               // 121: ocppapi.ocpp21.types.v1.TransactionEventEnumType
+	(types.TriggerReasonEnumType)(0),                  // 122: ocppapi.ocpp21.types.v1.TriggerReasonEnumType
+	(types.PreconditioningStatusEnumType)(0),          // 123: ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
+	(*types.TransactionType)(nil),                     // 124: ocppapi.ocpp21.types.v1.TransactionType
+	(*types.EVSEType)(nil),                            // 125: ocppapi.ocpp21.types.v1.EVSEType
+	(*types.TransactionLimitType)(nil),                // 126: ocppapi.ocpp21.types.v1.TransactionLimitType
+	(*types.MessageContentType)(nil),                  // 127: ocppapi.ocpp21.types.v1.MessageContentType
+	(*types.StreamDataElementType)(nil),               // 128: ocppapi.ocpp21.types.v1.StreamDataElementType
 }
 var file_ocppapi_ocpp21_messages_v1_messages_proto_depIdxs = []int32{
-	69,  // 0: ocppapi.ocpp21.messages.v1.AuthorizeRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	70,  // 1: ocppapi.ocpp21.messages.v1.AuthorizeRequest.iso15118_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.OCSPRequestDataType
-	71,  // 2: ocppapi.ocpp21.messages.v1.AuthorizeResponse.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
-	72,  // 3: ocppapi.ocpp21.messages.v1.AuthorizeResponse.certificate_status:type_name -> ocppapi.ocpp21.types.v1.AuthorizeCertificateStatusEnumType
-	73,  // 4: ocppapi.ocpp21.messages.v1.AuthorizeResponse.allowed_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	74,  // 5: ocppapi.ocpp21.messages.v1.AuthorizeResponse.tariff:type_name -> ocppapi.ocpp21.types.v1.TariffType
-	75,  // 6: ocppapi.ocpp21.messages.v1.BatterySwapRequest.battery_data:type_name -> ocppapi.ocpp21.types.v1.BatteryDataType
-	76,  // 7: ocppapi.ocpp21.messages.v1.BatterySwapRequest.event_type:type_name -> ocppapi.ocpp21.types.v1.BatterySwapEventEnumType
-	69,  // 8: ocppapi.ocpp21.messages.v1.BatterySwapRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	77,  // 9: ocppapi.ocpp21.messages.v1.BootNotificationRequest.charging_station:type_name -> ocppapi.ocpp21.types.v1.ChargingStationType
-	78,  // 10: ocppapi.ocpp21.messages.v1.BootNotificationRequest.reason:type_name -> ocppapi.ocpp21.types.v1.BootReasonEnumType
-	79,  // 11: ocppapi.ocpp21.messages.v1.BootNotificationResponse.current_time:type_name -> google.protobuf.Timestamp
-	80,  // 12: ocppapi.ocpp21.messages.v1.BootNotificationResponse.status:type_name -> ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
-	81,  // 13: ocppapi.ocpp21.messages.v1.BootNotificationResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	82,  // 14: ocppapi.ocpp21.messages.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
-	81,  // 15: ocppapi.ocpp21.messages.v1.DataTransferResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	83,  // 16: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest.status:type_name -> ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
-	81,  // 17: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	84,  // 18: ocppapi.ocpp21.messages.v1.Get15118EVCertificateRequest.action:type_name -> ocppapi.ocpp21.types.v1.CertificateActionEnumType
-	85,  // 19: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse.status:type_name -> ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
-	81,  // 20: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	70,  // 21: ocppapi.ocpp21.messages.v1.GetCertificateStatusRequest.ocsp_request_data:type_name -> ocppapi.ocpp21.types.v1.OCSPRequestDataType
-	86,  // 22: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse.status:type_name -> ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
-	81,  // 23: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	79,  // 24: ocppapi.ocpp21.messages.v1.HeartbeatResponse.current_time:type_name -> google.protobuf.Timestamp
-	87,  // 25: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest.status:type_name -> ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
-	81,  // 26: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	88,  // 27: ocppapi.ocpp21.messages.v1.MeterValuesRequest.meter_value:type_name -> ocppapi.ocpp21.types.v1.MeterValueType
-	89,  // 28: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
-	90,  // 29: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest.charging_limit:type_name -> ocppapi.ocpp21.types.v1.ChargingLimitType
-	79,  // 30: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest.generated_at:type_name -> google.protobuf.Timestamp
-	91,  // 31: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.control_type:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
-	92,  // 32: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.grid_event_fault:type_name -> ocppapi.ocpp21.types.v1.GridEventFaultEnumType
-	79,  // 33: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.timestamp:type_name -> google.protobuf.Timestamp
-	79,  // 34: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest.timestamp:type_name -> google.protobuf.Timestamp
-	93,  // 35: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest.message_info:type_name -> ocppapi.ocpp21.types.v1.MessageInfoType
-	94,  // 36: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest.charging_needs:type_name -> ocppapi.ocpp21.types.v1.ChargingNeedsType
-	79,  // 37: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest.timestamp:type_name -> google.protobuf.Timestamp
-	95,  // 38: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse.status:type_name -> ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
-	81,  // 39: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	79,  // 40: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest.time_base:type_name -> google.protobuf.Timestamp
-	89,  // 41: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
-	96,  // 42: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	81,  // 43: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	79,  // 44: ocppapi.ocpp21.messages.v1.NotifyEventRequest.generated_at:type_name -> google.protobuf.Timestamp
-	97,  // 45: ocppapi.ocpp21.messages.v1.NotifyEventRequest.event_data:type_name -> ocppapi.ocpp21.types.v1.EventDataType
-	98,  // 46: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest.monitor:type_name -> ocppapi.ocpp21.types.v1.MonitoringDataType
-	79,  // 47: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest.generated_at:type_name -> google.protobuf.Timestamp
-	79,  // 48: ocppapi.ocpp21.messages.v1.NotifyReportRequest.generated_at:type_name -> google.protobuf.Timestamp
-	99,  // 49: ocppapi.ocpp21.messages.v1.NotifyReportRequest.report_data:type_name -> ocppapi.ocpp21.types.v1.ReportDataType
-	100, // 50: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.status:type_name -> ocppapi.ocpp21.types.v1.PaymentStatusEnumType
-	79,  // 51: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.settlement_time:type_name -> google.protobuf.Timestamp
-	101, // 52: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.vat_company:type_name -> ocppapi.ocpp21.types.v1.AddressType
-	102, // 53: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest.constant_stream_data:type_name -> ocppapi.ocpp21.types.v1.ConstantStreamDataType
-	96,  // 54: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	81,  // 55: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	103, // 56: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.schedule_update:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
-	104, // 57: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.status:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
-	81,  // 58: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	105, // 59: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest.charging_profile:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileType
-	106, // 60: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveGetType
-	107, // 61: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceGetType
-	108, // 62: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_pf_absorb:type_name -> ocppapi.ocpp21.types.v1.FixedPFGetType
-	108, // 63: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_pf_inject:type_name -> ocppapi.ocpp21.types.v1.FixedPFGetType
-	109, // 64: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarGetType
-	110, // 65: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopGetType
-	111, // 66: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientGetType
-	112, // 67: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
-	113, // 68: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest.reservation_update_status:type_name -> ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
-	79,  // 69: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest.timestamp:type_name -> google.protobuf.Timestamp
-	114, // 70: ocppapi.ocpp21.messages.v1.SignCertificateRequest.certificate_type:type_name -> ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType
-	115, // 71: ocppapi.ocpp21.messages.v1.SignCertificateRequest.hash_root_certificate:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
-	96,  // 72: ocppapi.ocpp21.messages.v1.SignCertificateResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	81,  // 73: ocppapi.ocpp21.messages.v1.SignCertificateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	79,  // 74: ocppapi.ocpp21.messages.v1.StatusNotificationRequest.timestamp:type_name -> google.protobuf.Timestamp
-	116, // 75: ocppapi.ocpp21.messages.v1.StatusNotificationRequest.connector_status:type_name -> ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
-	117, // 76: ocppapi.ocpp21.messages.v1.TransactionEventRequest.cost_details:type_name -> ocppapi.ocpp21.types.v1.CostDetailsType
-	118, // 77: ocppapi.ocpp21.messages.v1.TransactionEventRequest.event_type:type_name -> ocppapi.ocpp21.types.v1.TransactionEventEnumType
-	88,  // 78: ocppapi.ocpp21.messages.v1.TransactionEventRequest.meter_value:type_name -> ocppapi.ocpp21.types.v1.MeterValueType
-	79,  // 79: ocppapi.ocpp21.messages.v1.TransactionEventRequest.timestamp:type_name -> google.protobuf.Timestamp
-	119, // 80: ocppapi.ocpp21.messages.v1.TransactionEventRequest.trigger_reason:type_name -> ocppapi.ocpp21.types.v1.TriggerReasonEnumType
-	120, // 81: ocppapi.ocpp21.messages.v1.TransactionEventRequest.preconditioning_status:type_name -> ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
-	121, // 82: ocppapi.ocpp21.messages.v1.TransactionEventRequest.transaction_info:type_name -> ocppapi.ocpp21.types.v1.TransactionType
-	122, // 83: ocppapi.ocpp21.messages.v1.TransactionEventRequest.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
-	69,  // 84: ocppapi.ocpp21.messages.v1.TransactionEventRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	71,  // 85: ocppapi.ocpp21.messages.v1.TransactionEventResponse.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
-	123, // 86: ocppapi.ocpp21.messages.v1.TransactionEventResponse.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
-	124, // 87: ocppapi.ocpp21.messages.v1.TransactionEventResponse.updated_personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	124, // 88: ocppapi.ocpp21.messages.v1.TransactionEventResponse.updated_personal_message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	101, // 89: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.company:type_name -> ocppapi.ocpp21.types.v1.AddressType
-	81,  // 90: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	96,  // 91: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	125, // 92: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream.data:type_name -> ocppapi.ocpp21.types.v1.StreamDataElementType
-	79,  // 93: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream.basetime:type_name -> google.protobuf.Timestamp
-	94,  // [94:94] is the sub-list for method output_type
-	94,  // [94:94] is the sub-list for method input_type
-	94,  // [94:94] is the sub-list for extension type_name
-	94,  // [94:94] is the sub-list for extension extendee
-	0,   // [0:94] is the sub-list for field type_name
+	71,  // 0: ocppapi.ocpp21.messages.v1.AuthorizeRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	72,  // 1: ocppapi.ocpp21.messages.v1.AuthorizeRequest.iso15118_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.OCSPRequestDataType
+	73,  // 2: ocppapi.ocpp21.messages.v1.AuthorizeResponse.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
+	74,  // 3: ocppapi.ocpp21.messages.v1.AuthorizeResponse.certificate_status:type_name -> ocppapi.ocpp21.types.v1.AuthorizeCertificateStatusEnumType
+	75,  // 4: ocppapi.ocpp21.messages.v1.AuthorizeResponse.allowed_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
+	76,  // 5: ocppapi.ocpp21.messages.v1.AuthorizeResponse.tariff:type_name -> ocppapi.ocpp21.types.v1.TariffType
+	77,  // 6: ocppapi.ocpp21.messages.v1.BatterySwapRequest.battery_data:type_name -> ocppapi.ocpp21.types.v1.BatteryDataType
+	78,  // 7: ocppapi.ocpp21.messages.v1.BatterySwapRequest.event_type:type_name -> ocppapi.ocpp21.types.v1.BatterySwapEventEnumType
+	71,  // 8: ocppapi.ocpp21.messages.v1.BatterySwapRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	79,  // 9: ocppapi.ocpp21.messages.v1.BootNotificationRequest.charging_station:type_name -> ocppapi.ocpp21.types.v1.ChargingStationType
+	80,  // 10: ocppapi.ocpp21.messages.v1.BootNotificationRequest.reason:type_name -> ocppapi.ocpp21.types.v1.BootReasonEnumType
+	81,  // 11: ocppapi.ocpp21.messages.v1.BootNotificationResponse.current_time:type_name -> google.protobuf.Timestamp
+	82,  // 12: ocppapi.ocpp21.messages.v1.BootNotificationResponse.status:type_name -> ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
+	83,  // 13: ocppapi.ocpp21.messages.v1.BootNotificationResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	84,  // 14: ocppapi.ocpp21.messages.v1.DataTransferResponse.status:type_name -> ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
+	83,  // 15: ocppapi.ocpp21.messages.v1.DataTransferResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	85,  // 16: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest.status:type_name -> ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
+	83,  // 17: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	86,  // 18: ocppapi.ocpp21.messages.v1.Get15118EVCertificateRequest.action:type_name -> ocppapi.ocpp21.types.v1.CertificateActionEnumType
+	87,  // 19: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse.status:type_name -> ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
+	83,  // 20: ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	72,  // 21: ocppapi.ocpp21.messages.v1.GetCertificateStatusRequest.ocsp_request_data:type_name -> ocppapi.ocpp21.types.v1.OCSPRequestDataType
+	88,  // 22: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse.status:type_name -> ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
+	83,  // 23: ocppapi.ocpp21.messages.v1.GetCertificateStatusResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	81,  // 24: ocppapi.ocpp21.messages.v1.HeartbeatResponse.current_time:type_name -> google.protobuf.Timestamp
+	89,  // 25: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest.status:type_name -> ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
+	83,  // 26: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	90,  // 27: ocppapi.ocpp21.messages.v1.MeterValuesRequest.meter_value:type_name -> ocppapi.ocpp21.types.v1.MeterValueType
+	91,  // 28: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
+	92,  // 29: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest.charging_limit:type_name -> ocppapi.ocpp21.types.v1.ChargingLimitType
+	81,  // 30: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest.generated_at:type_name -> google.protobuf.Timestamp
+	93,  // 31: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.control_type:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
+	94,  // 32: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.grid_event_fault:type_name -> ocppapi.ocpp21.types.v1.GridEventFaultEnumType
+	81,  // 33: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest.timestamp:type_name -> google.protobuf.Timestamp
+	81,  // 34: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest.timestamp:type_name -> google.protobuf.Timestamp
+	95,  // 35: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest.message_info:type_name -> ocppapi.ocpp21.types.v1.MessageInfoType
+	96,  // 36: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest.charging_needs:type_name -> ocppapi.ocpp21.types.v1.ChargingNeedsType
+	81,  // 37: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest.timestamp:type_name -> google.protobuf.Timestamp
+	97,  // 38: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse.status:type_name -> ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
+	83,  // 39: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	81,  // 40: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest.time_base:type_name -> google.protobuf.Timestamp
+	91,  // 41: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
+	98,  // 42: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	83,  // 43: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	81,  // 44: ocppapi.ocpp21.messages.v1.NotifyEventRequest.generated_at:type_name -> google.protobuf.Timestamp
+	99,  // 45: ocppapi.ocpp21.messages.v1.NotifyEventRequest.event_data:type_name -> ocppapi.ocpp21.types.v1.EventDataType
+	100, // 46: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest.monitor:type_name -> ocppapi.ocpp21.types.v1.MonitoringDataType
+	81,  // 47: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest.generated_at:type_name -> google.protobuf.Timestamp
+	81,  // 48: ocppapi.ocpp21.messages.v1.NotifyReportRequest.generated_at:type_name -> google.protobuf.Timestamp
+	101, // 49: ocppapi.ocpp21.messages.v1.NotifyReportRequest.report_data:type_name -> ocppapi.ocpp21.types.v1.ReportDataType
+	102, // 50: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.status:type_name -> ocppapi.ocpp21.types.v1.PaymentStatusEnumType
+	81,  // 51: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.settlement_time:type_name -> google.protobuf.Timestamp
+	103, // 52: ocppapi.ocpp21.messages.v1.NotifySettlementRequest.vat_company:type_name -> ocppapi.ocpp21.types.v1.AddressType
+	104, // 53: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest.constant_stream_data:type_name -> ocppapi.ocpp21.types.v1.ConstantStreamDataType
+	98,  // 54: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	83,  // 55: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	105, // 56: ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest.status:type_name -> ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType
+	83,  // 57: ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	106, // 58: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.schedule_update:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
+	107, // 59: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.status:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
+	83,  // 60: ocppapi.ocpp21.messages.v1.PullDynamicScheduleUpdateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	108, // 61: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest.charging_profile:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileType
+	109, // 62: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveGetType
+	110, // 63: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceGetType
+	111, // 64: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_pf_absorb:type_name -> ocppapi.ocpp21.types.v1.FixedPFGetType
+	111, // 65: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_pf_inject:type_name -> ocppapi.ocpp21.types.v1.FixedPFGetType
+	112, // 66: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarGetType
+	113, // 67: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopGetType
+	114, // 68: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientGetType
+	115, // 69: ocppapi.ocpp21.messages.v1.ReportDERControlRequest.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
+	116, // 70: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest.reservation_update_status:type_name -> ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
+	81,  // 71: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest.timestamp:type_name -> google.protobuf.Timestamp
+	117, // 72: ocppapi.ocpp21.messages.v1.SignCertificateRequest.certificate_type:type_name -> ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType
+	118, // 73: ocppapi.ocpp21.messages.v1.SignCertificateRequest.hash_root_certificate:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	98,  // 74: ocppapi.ocpp21.messages.v1.SignCertificateResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	83,  // 75: ocppapi.ocpp21.messages.v1.SignCertificateResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	81,  // 76: ocppapi.ocpp21.messages.v1.StatusNotificationRequest.timestamp:type_name -> google.protobuf.Timestamp
+	119, // 77: ocppapi.ocpp21.messages.v1.StatusNotificationRequest.connector_status:type_name -> ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
+	120, // 78: ocppapi.ocpp21.messages.v1.TransactionEventRequest.cost_details:type_name -> ocppapi.ocpp21.types.v1.CostDetailsType
+	121, // 79: ocppapi.ocpp21.messages.v1.TransactionEventRequest.event_type:type_name -> ocppapi.ocpp21.types.v1.TransactionEventEnumType
+	90,  // 80: ocppapi.ocpp21.messages.v1.TransactionEventRequest.meter_value:type_name -> ocppapi.ocpp21.types.v1.MeterValueType
+	81,  // 81: ocppapi.ocpp21.messages.v1.TransactionEventRequest.timestamp:type_name -> google.protobuf.Timestamp
+	122, // 82: ocppapi.ocpp21.messages.v1.TransactionEventRequest.trigger_reason:type_name -> ocppapi.ocpp21.types.v1.TriggerReasonEnumType
+	123, // 83: ocppapi.ocpp21.messages.v1.TransactionEventRequest.preconditioning_status:type_name -> ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
+	124, // 84: ocppapi.ocpp21.messages.v1.TransactionEventRequest.transaction_info:type_name -> ocppapi.ocpp21.types.v1.TransactionType
+	125, // 85: ocppapi.ocpp21.messages.v1.TransactionEventRequest.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
+	71,  // 86: ocppapi.ocpp21.messages.v1.TransactionEventRequest.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	73,  // 87: ocppapi.ocpp21.messages.v1.TransactionEventResponse.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
+	126, // 88: ocppapi.ocpp21.messages.v1.TransactionEventResponse.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
+	127, // 89: ocppapi.ocpp21.messages.v1.TransactionEventResponse.updated_personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	127, // 90: ocppapi.ocpp21.messages.v1.TransactionEventResponse.updated_personal_message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	103, // 91: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.company:type_name -> ocppapi.ocpp21.types.v1.AddressType
+	83,  // 92: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	98,  // 93: ocppapi.ocpp21.messages.v1.VatNumberValidationResponse.status:type_name -> ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	128, // 94: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream.data:type_name -> ocppapi.ocpp21.types.v1.StreamDataElementType
+	81,  // 95: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream.basetime:type_name -> google.protobuf.Timestamp
+	96,  // [96:96] is the sub-list for method output_type
+	96,  // [96:96] is the sub-list for method input_type
+	96,  // [96:96] is the sub-list for extension type_name
+	96,  // [96:96] is the sub-list for extension extendee
+	0,   // [0:96] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp21_messages_v1_messages_proto_init() }
@@ -5931,13 +6084,15 @@ func file_ocppapi_ocpp21_messages_v1_messages_proto_init() {
 	file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[66].OneofWrappers = []any{}
 	file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[67].OneofWrappers = []any{}
 	file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[68].OneofWrappers = []any{}
+	file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[69].OneofWrappers = []any{}
+	file_ocppapi_ocpp21_messages_v1_messages_proto_msgTypes[70].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp21_messages_v1_messages_proto_rawDesc), len(file_ocppapi_ocpp21_messages_v1_messages_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   69,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

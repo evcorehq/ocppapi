@@ -8571,6 +8571,10 @@
             "$ref": "#/components/schemas/ocpp201.messages.NotifyReportRequest",
             "description": "The Charging Station sent a NotifyReportRequest."
           },
+          "publishFirmwareStatusNotification": {
+            "$ref": "#/components/schemas/ocpp201.messages.PublishFirmwareStatusNotificationRequest",
+            "description": "The Charging Station sent a PublishFirmwareStatusNotificationRequest."
+          },
           "reportChargingProfiles": {
             "$ref": "#/components/schemas/ocpp201.messages.ReportChargingProfilesRequest",
             "description": "The Charging Station sent a ReportChargingProfilesRequest."
@@ -9130,6 +9134,34 @@
           "generatedAt",
           "requestId",
           "seqNo"
+        ],
+        "type": "object"
+      },
+      "ocpp201.messages.PublishFirmwareStatusNotificationRequest": {
+        "description": "PublishFirmwareStatusNotificationRequest is sent by the Charging Station\n(OCPP 2.0.1 Part 2, Messages, section 1.42).",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "location": {
+            "description": "Optional. Required if status is Published. Can be multiple URI’s, if the\nLocal Controller supports e.g. HTTP, HTTPS, and FTP.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "description": "Optional. The request id that was provided in the PublishFirmwareRequest\nwhich triggered this action.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ocpp201.types.PublishFirmwareStatusEnumType",
+            "description": "Required. This contains the progress status of the publishfirmware\ninstallation."
+          }
+        },
+        "required": [
+          "status"
         ],
         "type": "object"
       },
@@ -10405,6 +10437,22 @@
         ],
         "type": "string"
       },
+      "ocpp201.types.PublishFirmwareStatusEnumType": {
+        "description": "PublishFirmwareStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,\nDatatypes, section 3.65). This contains the progress status of the\npublishfirmware installation.\n\n - Idle: Idle.\n - DownloadScheduled: Intermediate state. Downloading of new firmware has been scheduled.\n - Downloading: Intermediate state. Firmware is being downloaded.\n - Downloaded: Intermediate state. New firmware has been downloaded by Charging Station.\n - Published: The firmware has been successfully published.\n - DownloadFailed: Failure end state. Charging Station failed to download firmware.\n - DownloadPaused: Intermediate state. Downloading has been paused.\n - InvalidChecksum: Failure end state. The firmware checksum is not matching.\n - ChecksumVerified: Intermediate state. The Firmware checksum is successfully verified.\n - PublishFailed: Publishing the new firmware has failed.",
+        "enum": [
+          "Idle",
+          "DownloadScheduled",
+          "Downloading",
+          "Downloaded",
+          "Published",
+          "DownloadFailed",
+          "DownloadPaused",
+          "InvalidChecksum",
+          "ChecksumVerified",
+          "PublishFailed"
+        ],
+        "type": "string"
+      },
       "ocpp201.types.ReadingContextEnumType": {
         "description": "ReadingContextEnumType is an enumeration (OCPP 2.0.1 Part 2, Datatypes,\nsection 3.66). Type of detail value: start, end or sample. Default =\n\"Sample.Periodic\".\n\n - Interruption.Begin: Interruption.Begin.\n - Interruption.End: Interruption.End.\n - Other: Other.\n - Sample.Clock: Sample.Clock.\n - Sample.Periodic: Sample.Periodic.\n - Transaction.Begin: Transaction.Begin.\n - Transaction.End: Transaction.End.\n - Trigger: Trigger.",
         "enum": [
@@ -11162,6 +11210,10 @@
           "openPeriodicEventStream": {
             "$ref": "#/components/schemas/ocpp21.events.OpenPeriodicEventStream",
             "description": "The Charging Station sent an OpenPeriodicEventStreamRequest."
+          },
+          "publishFirmwareStatusNotification": {
+            "$ref": "#/components/schemas/ocpp21.messages.PublishFirmwareStatusNotificationRequest",
+            "description": "The Charging Station sent a PublishFirmwareStatusNotificationRequest."
           },
           "reportChargingProfiles": {
             "$ref": "#/components/schemas/ocpp21.messages.ReportChargingProfilesRequest",
@@ -12061,6 +12113,38 @@
           "statusInfo": {
             "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
             "description": "Optional. Element providing more information about the status."
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "ocpp21.messages.PublishFirmwareStatusNotificationRequest": {
+        "description": "PublishFirmwareStatusNotificationRequest is sent by the Charging Station\n(OCPP 2.1 Part 2, Messages, section 1.61).",
+        "properties": {
+          "customData": {
+            "description": "Optional. A CustomDataType."
+          },
+          "location": {
+            "description": "Optional. Required if status is Published. Can be multiple URI’s, if the\nLocal Controller supports e.g. HTTP, HTTPS, and FTP.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "description": "Optional. The request id that was provided in the PublishFirmwareRequest\nwhich triggered this action.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ocpp21.types.PublishFirmwareStatusEnumType",
+            "description": "Required. This contains the progress status of the publishfirmware\ninstallation."
+          },
+          "statusInfo": {
+            "$ref": "#/components/schemas/ocpp21.types.StatusInfoType",
+            "description": "Optional. Detailed status info."
           }
         },
         "required": [
@@ -16036,6 +16120,22 @@
           "Accepted",
           "Rejected",
           "NoProfile"
+        ],
+        "type": "string"
+      },
+      "ocpp21.types.PublishFirmwareStatusEnumType": {
+        "description": "PublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.81). This contains the progress status of the publishfirmware\ninstallation.\n\n - Idle: Idle.\n - DownloadScheduled: Intermediate state. Downloading of new firmware has been scheduled.\n - Downloading: Intermediate state. Firmware is being downloaded.\n - Downloaded: Intermediate state. New firmware has been downloaded by Charging Station.\n - Published: The firmware has been successfully published.\n - DownloadFailed: Failure end state. Charging Station failed to download firmware.\n - DownloadPaused: Intermediate state. Downloading has been paused.\n - InvalidChecksum: Failure end state. The firmware checksum is not matching.\n - ChecksumVerified: Intermediate state. The Firmware checksum is successfully verified.\n - PublishFailed: Publishing the new firmware has failed.",
+        "enum": [
+          "Idle",
+          "DownloadScheduled",
+          "Downloading",
+          "Downloaded",
+          "Published",
+          "DownloadFailed",
+          "DownloadPaused",
+          "InvalidChecksum",
+          "ChecksumVerified",
+          "PublishFailed"
         ],
         "type": "string"
       },

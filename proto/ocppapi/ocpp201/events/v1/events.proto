@@ -62,6 +62,8 @@ message Event {
     NotifyEVChargingNeeds notify_ev_charging_needs = 24;
     // The Charging Station sent a NotifyEVChargingScheduleRequest.
     NotifyEVChargingSchedule notify_ev_charging_schedule = 25;
+    // The Charging Station sent a PublishFirmwareStatusNotificationRequest.
+    ocppapi.ocpp201.messages.v1.PublishFirmwareStatusNotificationRequest publish_firmware_status_notification = 26;
   }
 }
 

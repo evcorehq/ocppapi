@@ -3,10 +3,12 @@
 package ocpp201_test
 
 import (
+	"os"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/evcorehq/ocppapi/command"
 	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/ocpp201/decider"
 	"github.com/evcorehq/ocppapi/ocpp201/events"
@@ -19,6 +21,8 @@ const (
 	firstService = 0
 	// The field that names the Charging Station in every request.
 	stationIDField protoreflect.FieldNumber = 1
+	// The JSON schemas of the messages (Part 3).
+	schemaFolder = "../internal/schemas/ocpp201/"
 	// The end of the name of a request.
 	requestSuffix = "Request"
 )
@@ -32,8 +36,36 @@ func TestMessages_schemas(t *testing.T) {
 	for index := range list.Len() {
 		message := list.Get(index)
 
-		testutil.CheckMessage(t, "../internal/schemas/ocpp201/"+
+		testutil.CheckMessage(t, schemaFolder+
 			string(message.Name())+".json", message, nil)
+	}
+}
+
+// Each request of the spec is a command of the CSMS or a message that a
+// Charging Station starts (Part 3). None is missing.
+func TestMessages_complete(t *testing.T) {
+	t.Parallel()
+
+	files, err := os.ReadDir(schemaFolder)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	commands := command.File_ocppapi_command_v1_command_proto.
+		Services().Get(firstService).Methods()
+	list := messages.File_ocppapi_ocpp201_messages_v1_messages_proto.Messages()
+
+	for _, file := range files {
+		name, isRequest := strings.CutSuffix(
+			file.Name(), requestSuffix+".json",
+		)
+		if !isRequest || commands.ByName(protoreflect.Name(name)) != nil {
+			continue
+		}
+
+		if list.ByName(protoreflect.Name(name+requestSuffix)) == nil {
+			t.Errorf("no message %s", name+requestSuffix)
+		}
 	}
 }
 

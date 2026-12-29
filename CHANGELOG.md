@@ -43,6 +43,8 @@ with the section names of Conventional Changelog. The project follows
   the spec. An integer can have the form `100.0` or `1e2`, as in the schemas.
 - The CSMS can send `PublishFirmware` and `UnpublishFirmware` to a Local
   Controller (OCPP 2.0.1 and 2.1), and `NotifyWebPaymentStarted` (OCPP 2.1).
+- The Events API reports `PublishFirmwareStatusNotification`, with which a Local
+  Controller tells the progress of `PublishFirmware` (OCPP 2.0.1 and 2.1).
 - On OCPP 1.6, `Immediate` is another name of the reset type `Soft`.
 
 ### Bug Fixes
