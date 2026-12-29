@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -570,5 +571,41 @@ func checkMarshal(t *testing.T, message proto.Message, text []byte) {
 	second, err := specjson.Marshal(again)
 	if err != nil || !bytes.Equal(written, second) {
 		t.Errorf("got %s, %v, want %s", second, err, written)
+	}
+}
+
+// The path of a field deep in a text does not take much more memory than the
+// text. The test does not run in parallel, because it reads the memory that the
+// whole program takes.
+//
+//nolint:paralleltest // see above
+func TestUnmarshal_deepPath(t *testing.T) {
+	const (
+		depth  = 4000
+		length = 100
+		limit  = 32 << 20
+	)
+
+	name := strings.Repeat("n", length)
+	text := `{"vendorId":"v","data":` +
+		strings.Repeat(`{"`+name+`":`, depth) + `{"a":1,"a":2}` +
+		strings.Repeat("}", depth) + "}"
+
+	var before, after runtime.MemStats
+
+	runtime.ReadMemStats(&before)
+
+	err := specjson.Unmarshal([]byte(text), new(command.DataTransferRequest))
+
+	runtime.ReadMemStats(&after)
+
+	var wrong *specjson.Error
+	if !errors.As(err, &wrong) ||
+		wrong.Field != "data."+strings.Repeat(name+".", depth)+"a" {
+		t.Errorf("error = %.100v, want the path of the field", err)
+	}
+
+	if taken := after.TotalAlloc - before.TotalAlloc; taken > limit {
+		t.Errorf("%d bytes taken, want at most %d", taken, limit)
 	}
 }

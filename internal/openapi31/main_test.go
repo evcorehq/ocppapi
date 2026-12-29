@@ -113,10 +113,14 @@ const want = `{
         }}}
       },
       "default": {
-        "description": "An error: an object with a gRPC status, in JSON.",
-        "content": {"application/json": {"schema": {
-          "type": "object", "properties": {"error": {"type": "object"}}
-        }}}
+        "description": "An error: a gRPC status, or an object with it.",
+        "content": {"application/json": {"schema": {"anyOf": [
+          {"type": "object"},
+          {
+            "type": "object", "properties": {"error": {"type": "object"}},
+            "required": ["error"]
+          }
+        ]}}}
       }
     }
   }}},

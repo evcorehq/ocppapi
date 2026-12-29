@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"io"
 	"regexp"
-	"slices"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -68,6 +68,9 @@ func checkNames(text []byte) error {
 // the first container after the text itself.
 const one = 1
 
+// dot is before the name of a field in a path.
+const dot = "."
+
 // container is an object or a list that is open.
 type container struct {
 	// names holds the names of an object. It is nil for a list.
@@ -119,7 +122,7 @@ func (p *place) pass(token json.Token) error {
 // passName goes past a name of the object.
 func (p *place) passName(object *container, name string) error {
 	if object.names[name] {
-		return p.at(&Error{Field: name, err: errTwice})
+		return &Error{Field: p.path(name), err: errTwice}
 	}
 
 	object.names[name] = true
@@ -129,15 +132,19 @@ func (p *place) passName(object *container, name string) error {
 	return nil
 }
 
-// at puts the path of the innermost object before the path of an error.
-func (p *place) at(err error) error {
-	for _, around := range slices.Backward((*p)[one : len(*p)-one]) {
+// path returns the path of the name in the innermost object.
+func (p *place) path(name string) string {
+	var path strings.Builder
+
+	for _, around := range (*p)[one : len(*p)-one] {
 		if around.names == nil {
-			err = inItem(around.items-one, err)
+			fmt.Fprintf(&path, "[%d]", around.items-one)
 		} else {
-			err = inField(around.name, err)
+			path.WriteString(dot + around.name)
 		}
 	}
 
-	return err
+	path.WriteString(dot + name)
+
+	return strings.TrimPrefix(path.String(), dot)
 }

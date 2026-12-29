@@ -128,6 +128,7 @@ func checkAnswerTypes(
 		got := body.Fields().ByName(answerName(body.Name(), want.Name()))
 
 		if got == nil || got.Kind() != want.Kind() ||
+			got.IsList() != want.IsList() ||
 			got.Enum() != want.Enum() || got.Message() != want.Message() {
 			t.Errorf("%s has no %s as in the answer", body.Name(), want.Name())
 		}
