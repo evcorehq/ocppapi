@@ -49,6 +49,7 @@ func request(t *testing.T, action, text string) proto.Message {
 // sent is a request of the API and the CALL that an OCPP 1.6 station gets.
 type sent struct {
 	name    string
+	message string
 	request string
 	action  string
 	payload string
@@ -78,6 +79,10 @@ const (
 		`"validTo":"2026-12-30T00:00:00Z"}`
 	hash = `{"hashAlgorithm":"SHA256","issuerKeyHash":"b",` +
 		`"issuerNameHash":"a","serialNumber":"c"}`
+	diagnostics = `{"location":"ftp://x","retries":1,"retryInterval":5,` +
+		`"startTime":"2026-12-29T00:00:00Z","stopTime":"2026-12-30T00:00:00Z"}`
+	diagnosticsLog = `{"log":{"latestTimestamp":"2026-12-30T00:00:00Z",` +
+		`"remoteLocation":"ftp://x"},"logType":"DiagnosticsLog","requestId":4}`
 )
 
 // calls16 has every operation of OCPP 1.6 (chapter 5) and of the Security
@@ -87,40 +92,40 @@ const (
 func calls16() []sent {
 	return []sent{
 		{
-			"CancelReservation", `{"reservationId":0}`,
+			"reservation", "CancelReservation", `{"reservationId":0}`,
 			"CancelReservation", `{"reservationId":0}`, nil,
 		},
 		{
-			"CertificateSigned", `{"certificateChain":"PEM"}`,
+			"certificate", "CertificateSigned", `{"certificateChain":"PEM"}`,
 			"CertificateSigned", `{"certificateChain":"PEM"}`, nil,
 		},
 		{
-			"CertificateSigned",
+			"certificate of the station", "CertificateSigned",
 			`{"certificateChain":"PEM",` +
 				`"certificateType":"ChargingStationCertificate"}`,
 			"CertificateSigned", `{"certificateChain":"PEM"}`, nil,
 		},
 		{
-			"ChangeAvailability", `{"operationalStatus":"Inoperative"}`,
+			"whole station", "ChangeAvailability", `{"operationalStatus":"Inoperative"}`,
 			"ChangeAvailability", `{"connectorId":0,"type":"Inoperative"}`, nil,
 		},
 		{
-			"ChangeAvailability",
+			"one EVSE", "ChangeAvailability",
 			`{"evse":{"id":2,"connectorId":1},"operationalStatus":"Operative"}`,
 			"ChangeAvailability", `{"connectorId":2,"type":"Operative"}`, nil,
 		},
 		{
-			"ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
+			"configuration key", "ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
 			"ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
 			nil,
 		},
-		{"ClearCache", `{}`, "ClearCache", `{}`, nil},
+		{"cache", "ClearCache", `{}`, "ClearCache", `{}`, nil},
 		{
-			"ClearChargingProfile", `{"chargingProfileId":7}`,
+			"profile by id", "ClearChargingProfile", `{"chargingProfileId":7}`,
 			"ClearChargingProfile", `{"id":7}`, nil,
 		},
 		{
-			"ClearChargingProfile",
+			"profile by criteria", "ClearChargingProfile",
 			`{"chargingProfileCriteria":{"evseId":1,"chargingProfilePurpose":` +
 				`"ChargingStationMaxProfile","stackLevel":0}}`,
 			"ClearChargingProfile",
@@ -129,39 +134,39 @@ func calls16() []sent {
 			nil,
 		},
 		{
-			"DataTransfer", `{"vendorId":"v","messageId":"m","data":"text"}`,
+			"data", "DataTransfer", `{"vendorId":"v","messageId":"m","data":"text"}`,
 			"DataTransfer", `{"data":"text","messageId":"m","vendorId":"v"}`,
 			nil,
 		},
 		{
-			"DeleteCertificate", `{"certificateHashData":` + hash + `}`,
+			"certificate hash", "DeleteCertificate", `{"certificateHashData":` + hash + `}`,
 			"DeleteCertificate", `{"certificateHashData":` + hash + `}`, nil,
 		},
 		{
-			"GetCompositeSchedule",
+			"composite schedule", "GetCompositeSchedule",
 			`{"evseId":0,"duration":600,"chargingRateUnit":"W"}`,
 			"GetCompositeSchedule",
 			`{"chargingRateUnit":"W","connectorId":0,"duration":600}`, nil,
 		},
 		{
-			"GetConfiguration", `{"key":["A"]}`,
+			"values of keys", "GetConfiguration", `{"key":["A"]}`,
 			"GetConfiguration", `{"key":["A"]}`, nil,
 		},
 		{
-			"GetDiagnostics", `{"location":"ftp://x","retries":1,` +
+			"diagnostics", "GetDiagnostics", `{"location":"ftp://x","retries":1,` +
 				`"startTime":"2026-12-29T00:00:00Z"}`,
 			"GetDiagnostics", `{"location":"ftp://x","retries":1,` +
 				`"startTime":"2026-12-29T00:00:00Z"}`, nil,
 		},
 		{
-			"GetInstalledCertificateIds",
+			"installed certificates", "GetInstalledCertificateIds",
 			`{"certificateType":["CSMSRootCertificate"]}`,
 			"GetInstalledCertificateIds",
 			`{"certificateType":"CentralSystemRootCertificate"}`, nil,
 		},
-		{"GetLocalListVersion", `{}`, "GetLocalListVersion", `{}`, nil},
+		{"version of the list", "GetLocalListVersion", `{}`, "GetLocalListVersion", `{}`, nil},
 		{
-			"GetLog",
+			"security log", "GetLog",
 			`{"log":{"remoteLocation":"ftp://x",` +
 				`"oldestTimestamp":"2026-12-29T00:00:00Z"},` +
 				`"logType":"SecurityLog","requestId":4,"retries":1,` +
@@ -173,7 +178,7 @@ func calls16() []sent {
 			nil,
 		},
 		{
-			"InstallCertificate",
+			"root certificate", "InstallCertificate",
 			`{"certificateType":"ManufacturerRootCertificate",` +
 				`"certificate":"PEM"}`,
 			"InstallCertificate",
@@ -181,14 +186,14 @@ func calls16() []sent {
 				`"certificateType":"ManufacturerRootCertificate"}`, nil,
 		},
 		{
-			"RequestStartTransaction",
+			"start", "RequestStartTransaction",
 			`{"evseId":1,"remoteStartId":9,` +
 				`"idToken":{"idToken":"04A2","type":"ISO14443"}}`,
 			"RemoteStartTransaction", `{"connectorId":1,"idTag":"04A2"}`,
 			[]string{"idToken.type", "remoteStartId"},
 		},
 		{
-			"RequestStartTransaction",
+			"start with a profile", "RequestStartTransaction",
 			`{"remoteStartId":9,"idToken":{"idToken":"A","type":"Central"},` +
 				`"chargingProfile":{"id":1,"stackLevel":0,` +
 				`"chargingProfilePurpose":"TxProfile",` +
@@ -207,11 +212,11 @@ func calls16() []sent {
 			},
 		},
 		{
-			"RequestStopTransaction", `{"transactionId":"-42"}`,
+			"stop", "RequestStopTransaction", `{"transactionId":"-42"}`,
 			"RemoteStopTransaction", `{"transactionId":-42}`, nil,
 		},
 		{
-			"ReserveNow",
+			"reservation of any connector", "ReserveNow",
 			`{"id":5,"expiryDateTime":"2026-12-29T10:00:00Z",` +
 				`"idToken":{"idToken":"A","type":"Central"},` +
 				`"groupIdToken":{"idToken":"G","type":"Central"}}`,
@@ -220,11 +225,11 @@ func calls16() []sent {
 				`"idTag":"A","parentIdTag":"G","reservationId":5}`,
 			[]string{"idToken.type", "groupIdToken.type"},
 		},
-		{"Reset", `{"type":"Immediate"}`, "Reset", `{"type":"Soft"}`, nil},
-		{"Reset", `{"type":"Soft"}`, "Reset", `{"type":"Soft"}`, nil},
-		{"Reset", `{"type":"Hard"}`, "Reset", `{"type":"Hard"}`, nil},
+		{"Immediate", "Reset", `{"type":"Immediate"}`, "Reset", `{"type":"Soft"}`, nil},
+		{"Soft", "Reset", `{"type":"Soft"}`, "Reset", `{"type":"Soft"}`, nil},
+		{"Hard", "Reset", `{"type":"Hard"}`, "Reset", `{"type":"Hard"}`, nil},
 		{
-			"SendLocalList",
+			"full list", "SendLocalList",
 			`{"versionNumber":3,"updateType":"Full","localAuthorizationList":[` +
 				`{"idToken":{"idToken":"A","type":"Central"},"idTokenInfo":` +
 				`{"status":"Accepted","cacheExpiryDateTime":` +
@@ -247,12 +252,12 @@ func calls16() []sent {
 			},
 		},
 		{
-			"SendLocalList", `{"versionNumber":4,"updateType":"Differential"}`,
+			"no entries", "SendLocalList", `{"versionNumber":4,"updateType":"Differential"}`,
 			"SendLocalList", `{"listVersion":4,"updateType":"Differential"}`,
 			nil,
 		},
 		{
-			"SetChargingProfile",
+			"profile of the station", "SetChargingProfile",
 			`{"evseId":0,"chargingProfile":` +
 				profile21("ChargingStationMaxProfile", period21, "") + `}`,
 			"SetChargingProfile",
@@ -260,7 +265,7 @@ func calls16() []sent {
 			[]string{"chargingProfile.chargingSchedule[0].id"},
 		},
 		{
-			"SetChargingProfile",
+			"profile of a transaction", "SetChargingProfile",
 			`{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
 				`"chargingProfilePurpose":"TxProfile","transactionId":"12",` +
 				`"chargingProfileKind":"Absolute","chargingSchedule":[{"id":1,` +
@@ -276,34 +281,34 @@ func calls16() []sent {
 			[]string{"chargingProfile.chargingSchedule[0].id"},
 		},
 		{
-			"TriggerMessage",
+			"meter values of an EVSE", "TriggerMessage",
 			`{"requestedMessage":"MeterValues","evse":{"id":1}}`,
 			"TriggerMessage",
 			`{"connectorId":1,"requestedMessage":"MeterValues"}`, nil,
 		},
 		{
-			"TriggerMessage",
+			"diagnostics status", "TriggerMessage",
 			`{"requestedMessage":"DiagnosticsStatusNotification"}`,
 			"TriggerMessage",
 			`{"requestedMessage":"DiagnosticsStatusNotification"}`, nil,
 		},
 		{
-			"TriggerMessage", `{"requestedMessage":"LogStatusNotification"}`,
+			"log status", "TriggerMessage", `{"requestedMessage":"LogStatusNotification"}`,
 			"ExtendedTriggerMessage",
 			`{"requestedMessage":"LogStatusNotification"}`, nil,
 		},
 		{
-			"TriggerMessage",
+			"certificate request", "TriggerMessage",
 			`{"requestedMessage":"SignChargingStationCertificate"}`,
 			"ExtendedTriggerMessage",
 			`{"requestedMessage":"SignChargePointCertificate"}`, nil,
 		},
 		{
-			"UnlockConnector", `{"evseId":2,"connectorId":1}`,
+			"unlock", "UnlockConnector", `{"evseId":2,"connectorId":1}`,
 			"UnlockConnector", `{"connectorId":2}`, nil,
 		},
 		{
-			"UpdateFirmware",
+			"firmware", "UpdateFirmware",
 			`{"requestId":8,"retries":2,"retryInterval":30,"firmware":` +
 				`{"location":"ftp://x",` +
 				`"retrieveDateTime":"2026-12-29T10:00:00Z"}}`,
@@ -313,7 +318,7 @@ func calls16() []sent {
 			[]string{"requestId"},
 		},
 		{
-			"UpdateFirmware",
+			"signed firmware", "UpdateFirmware",
 			`{"requestId":8,"firmware":{"location":"ftp://x",` +
 				`"retrieveDateTime":"2026-12-29T10:00:00Z",` +
 				`"installDateTime":"2026-12-29T11:00:00Z",` +
@@ -324,6 +329,32 @@ func calls16() []sent {
 				`"retrieveDateTime":"2026-12-29T10:00:00Z",` +
 				`"signature":"S","signingCertificate":"PEM"},"requestId":8}`,
 			nil,
+		},
+		{
+			"diagnostics with every field", "GetDiagnostics",
+			diagnostics, "GetDiagnostics", diagnostics, nil,
+		},
+		{
+			"diagnostics log", "GetLog", diagnosticsLog,
+			"GetLog", diagnosticsLog, nil,
+		},
+		{
+			"default profile", "ClearChargingProfile",
+			`{"chargingProfileCriteria":{"chargingProfilePurpose":` +
+				`"TxDefaultProfile"}}`,
+			"ClearChargingProfile",
+			`{"chargingProfilePurpose":"TxDefaultProfile"}`, nil,
+		},
+		{
+			"idToken of 20 characters", "RequestStartTransaction",
+			`{"remoteStartId":9,"idToken":` +
+				`{"idToken":"ñ2345678901234567890","type":"Central"}}`,
+			"RemoteStartTransaction", `{"idTag":"ñ2345678901234567890"}`,
+			[]string{"idToken.type", "remoteStartId"},
+		},
+		{
+			"signs of HTML", "DataTransfer", `{"vendorId":"v","data":"<&>"}`,
+			"DataTransfer", `{"data":"<&>","vendorId":"v"}`, nil,
 		},
 	}
 }

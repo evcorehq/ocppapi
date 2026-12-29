@@ -8065,7 +8065,7 @@
   },
   {
     "name": "TriggerMessage",
-    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries LogStatusNotification and SignChargingStationCertificate (Security Whitepaper, section 5.5), and TriggerMessage the others.",
+    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries LogStatusNotification, SignChargingStationCertificate and SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and TriggerMessage the others. SignedFirmwareStatusNotification is there FirmwareStatusNotification, the name of the Security Whitepaper.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8114,7 +8114,8 @@
             "SignCombinedCertificate",
             "PublishFirmwareStatusNotification",
             "CustomTrigger",
-            "DiagnosticsStatusNotification"
+            "DiagnosticsStatusNotification",
+            "SignedFirmwareStatusNotification"
           ]
         },
         "stationId": {

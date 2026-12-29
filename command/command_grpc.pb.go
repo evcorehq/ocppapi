@@ -428,8 +428,10 @@ type CommandServiceClient interface {
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
 	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-	// LogStatusNotification and SignChargingStationCertificate (Security
-	// Whitepaper, section 5.5), and TriggerMessage the others.
+	// LogStatusNotification, SignChargingStationCertificate and
+	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
+	// TriggerMessage the others. SignedFirmwareStatusNotification is there
+	// FirmwareStatusNotification, the name of the Security Whitepaper.
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).
@@ -1402,8 +1404,10 @@ type CommandServiceServer interface {
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
 	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-	// LogStatusNotification and SignChargingStationCertificate (Security
-	// Whitepaper, section 5.5), and TriggerMessage the others.
+	// LogStatusNotification, SignChargingStationCertificate and
+	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
+	// TriggerMessage the others. SignedFirmwareStatusNotification is there
+	// FirmwareStatusNotification, the name of the Security Whitepaper.
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).

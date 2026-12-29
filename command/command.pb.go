@@ -129,6 +129,9 @@ const (
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER MessageTriggerEnumType = 13
 	// DiagnosticsStatusNotification. OCPP 1.6 only.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION MessageTriggerEnumType = 14
+	// SignedFirmwareStatusNotification. OCPP 1.6 only. It asks for the status of
+	// an UpdateFirmware with a signature (Security Whitepaper, section 6.16).
+	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_SIGNED_FIRMWARE_STATUS_NOTIFICATION MessageTriggerEnumType = 15
 )
 
 // Enum value maps for MessageTriggerEnumType.
@@ -149,6 +152,7 @@ var (
 		12: "MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION",
 		13: "MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER",
 		14: "MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION",
+		15: "MESSAGE_TRIGGER_ENUM_TYPE_SIGNED_FIRMWARE_STATUS_NOTIFICATION",
 	}
 	MessageTriggerEnumType_value = map[string]int32{
 		"MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED":                          0,
@@ -166,6 +170,7 @@ var (
 		"MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION": 12,
 		"MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER":                       13,
 		"MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION":      14,
+		"MESSAGE_TRIGGER_ENUM_TYPE_SIGNED_FIRMWARE_STATUS_NOTIFICATION":  15,
 	}
 )
 
@@ -10553,7 +10558,8 @@ const file_ocppapi_command_v1_command_proto_rawDesc = "" +
 	"\x92\xb5\x18\x06OnIdle\x12@\n" +
 	"$RESET_ENUM_TYPE_IMMEDIATE_AND_RESUME\x10\x03\x1a\x16\x92\xb5\x18\x12ImmediateAndResume\x12\"\n" +
 	"\x14RESET_ENUM_TYPE_SOFT\x10\x04\x1a\b\x92\xb5\x18\x04Soft\x12\"\n" +
-	"\x14RESET_ENUM_TYPE_HARD\x10\x05\x1a\b\x92\xb5\x18\x04Hard*\xa6\t\n" +
+	"\x14RESET_ENUM_TYPE_HARD\x10\x05\x1a\b\x92\xb5\x18\x04Hard*\x8f\n" +
+	"\n" +
 	"\x16MessageTriggerEnumType\x12)\n" +
 	"%MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED\x10\x00\x12E\n" +
 	"+MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION\x10\x01\x1a\x14\x92\xb5\x18\x10BootNotification\x12P\n" +
@@ -10570,7 +10576,8 @@ const file_ocppapi_command_v1_command_proto_rawDesc = "" +
 	"3MESSAGE_TRIGGER_ENUM_TYPE_SIGN_COMBINED_CERTIFICATE\x10\v\x1a\x1b\x92\xb5\x18\x17SignCombinedCertificate\x12i\n" +
 	">MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION\x10\f\x1a%\x92\xb5\x18!PublishFirmwareStatusNotification\x12?\n" +
 	"(MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER\x10\r\x1a\x11\x92\xb5\x18\rCustomTrigger\x12`\n" +
-	"9MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION\x10\x0e\x1a!\x92\xb5\x18\x1dDiagnosticsStatusNotification*\x90\x03\n" +
+	"9MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION\x10\x0e\x1a!\x92\xb5\x18\x1dDiagnosticsStatusNotification\x12g\n" +
+	"=MESSAGE_TRIGGER_ENUM_TYPE_SIGNED_FIRMWARE_STATUS_NOTIFICATION\x10\x0f\x1a$\x92\xb5\x18 SignedFirmwareStatusNotification*\x90\x03\n" +
 	"\x14UnlockStatusEnumType\x12'\n" +
 	"#UNLOCK_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x122\n" +
 	" UNLOCK_STATUS_ENUM_TYPE_UNLOCKED\x10\x01\x1a\f\x92\xb5\x18\bUnlocked\x12;\n" +

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -30,12 +30,15 @@ func failed(err error) error {
 // field that is not set and an enumeration value UNSPECIFIED. A required
 // number, text or boolean is always there. So is a list outside the messages of
 // the spec, such as a page of transactions.
+//
+// The error names a value that the JSON of the spec cannot hold, for example a
+// decimal that is no number.
 func Marshal(message proto.Message) ([]byte, error) {
 	reflected := message.ProtoReflect()
 
 	if !isSpec(reflected.Descriptor()) {
 		options := new(protojson.MarshalOptions)
-		options.EmitUnpopulated = true
+		options.EmitDefaultValues = true
 
 		encoded, err := options.Marshal(message)
 		if err != nil {
@@ -98,11 +101,8 @@ func omitted(
 		return mayOmit(field)
 	}
 
-	parent := string(message.Descriptor().FullName())
-
 	// The lists of the spec have at least one item when they are there.
-	return strings.HasPrefix(parent, versionAPIs) ||
-		strings.HasPrefix(parent, commandAPI)
+	return isOfVersion(message.Descriptor())
 }
 
 func toField(
@@ -150,6 +150,11 @@ func toValue(
 
 func toMessage(message protoreflect.Message) (any, error) {
 	if at, ok := message.Interface().(*timestamppb.Timestamp); ok {
+		err := at.CheckValid()
+		if err != nil {
+			return nil, fmt.Errorf("%w: %w", errDateTime, err)
+		}
+
 		return at.AsTime().Format(time.RFC3339Nano), nil
 	}
 
@@ -157,15 +162,28 @@ func toMessage(message protoreflect.Message) (any, error) {
 }
 
 func toText(text string, field protoreflect.FieldDescriptor) (any, error) {
-	if !specoption.IsDecimal(field) && !specoption.IsJSON(field) {
+	switch {
+	case specoption.IsDecimal(field):
+		if !isNumber([]byte(text)) {
+			return nil, errDecimal
+		}
+	case specoption.IsJSON(field):
+		if !json.Valid([]byte(text)) || !utf8.ValidString(text) {
+			return nil, errJSON
+		}
+	default:
 		return text, nil
 	}
 
-	if !json.Valid([]byte(text)) {
-		return nil, errJSON
-	}
-
 	return json.RawMessage(text), nil
+}
+
+// isNumber reports whether the text is a number of JSON.
+func isNumber(text []byte) bool {
+	const first = 0
+
+	return json.Valid(text) &&
+		(text[first] == '-' || (text[first] >= '0' && text[first] <= '9'))
 }
 
 func toEnum(
@@ -173,7 +191,7 @@ func toEnum(
 	number protoreflect.EnumNumber,
 ) (string, error) {
 	value := enum.Values().ByNumber(number)
-	if value == nil {
+	if value == nil || number == unspecified {
 		return "", fmt.Errorf("%w: %d", errEnum, number)
 	}
 

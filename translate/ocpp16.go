@@ -6,8 +6,8 @@ const (
 	connectorID = "connectorId"
 	idToken     = "idToken"
 	status      = "status"
-	// certificateType is a field of three messages of the Security
-	// Whitepaper.
+	// certificateType is a field of CertificateSigned,
+	// GetInstalledCertificateIds and InstallCertificate.
 	certificateType = "certificateType"
 )
 
@@ -24,17 +24,19 @@ type rule func(call *Call, request source, payload fields) string
 // versions (OCPP 2.1 Part 2, section 3.3).
 func rules16() map[string]rule {
 	return map[string]rule{
-		"CancelReservation":          same("reservationId"),    // 5.1
-		"CertificateSigned":          certificateSigned,        // SW 5.1
-		"ChangeAvailability":         changeAvailability,       // 5.2
-		"ChangeConfiguration":        same("key", "value"),     // 5.3
-		"ClearCache":                 same(),                   // 5.4
-		"ClearChargingProfile":       clearChargingProfile,     // 5.5
-		"DataTransfer":               dataTransfer,             // 5.6
-		"DeleteCertificate":          deleteCertificate,        // SW 5.3
-		"GetCompositeSchedule":       getCompositeSchedule,     // 5.7
-		"GetConfiguration":           same("key"),              // 5.8
-		"GetDiagnostics":             getDiagnostics,           // 5.9
+		"CancelReservation":    same("reservationId"), // 5.1
+		"CertificateSigned":    certificateSigned,     // SW 5.1
+		"ChangeAvailability":   changeAvailability,    // 5.2
+		"ChangeConfiguration":  same("key", "value"),  // 5.3
+		"ClearCache":           same(),                // 5.4
+		"ClearChargingProfile": clearChargingProfile,  // 5.5
+		"DataTransfer":         dataTransfer,          // 5.6
+		"DeleteCertificate":    deleteCertificate,     // SW 5.3
+		"GetCompositeSchedule": getCompositeSchedule,  // 5.7
+		"GetConfiguration":     same("key"),           // 5.8
+		"GetDiagnostics": same( // 5.9, 6.25
+			"location", "retries", "retryInterval", "startTime", "stopTime",
+		),
 		"GetInstalledCertificateIds": getInstalledCertificates, // SW 5.7
 		"GetLocalListVersion":        getLocalListVersion,      // 5.10
 		"GetLog":                     getLog,                   // SW 5.9
@@ -123,12 +125,14 @@ func clearChargingProfile(call *Call, request source, payload fields) string {
 // dataTransfer: data is a text in OCPP 1.6 (section 6.15), and any JSON value
 // in OCPP 2.x.
 func dataTransfer(call *Call, request source, payload fields) string {
-	request.keep(payload, "vendorId", "messageId", "data")
+	const data = "data"
 
-	data, given := payload["data"]
-	if _, isText := data.(string); given && !isText {
-		request.fail("data", errText)
+	value, given := request.values[data]
+	if _, isText := value.(string); given && !isText {
+		request.fail(data, errText)
 	}
+
+	request.keep(payload, "vendorId", "messageId", data)
 
 	return call.Action
 }
@@ -158,14 +162,6 @@ func getCompositeSchedule(call *Call, request source, payload fields) string {
 	request.keep(payload, "duration", "chargingRateUnit")
 
 	call.answer = compositeSchedule
-
-	return call.Action
-}
-
-// getDiagnostics: GetDiagnostics.req (section 6.25).
-func getDiagnostics(call *Call, request source, payload fields) string {
-	request.keep(payload,
-		"location", "retries", "retryInterval", "startTime", "stopTime")
 
 	return call.Action
 }
@@ -359,17 +355,19 @@ func setChargingProfile(call *Call, request source, payload fields) string {
 }
 
 // triggerMessage: TriggerMessage.req (section 6.51), or
-// ExtendedTriggerMessage.req (SW 5.5) for the two messages of the Security
+// ExtendedTriggerMessage.req (SW 5.5) for the three messages of the Security
 // Whitepaper that TriggerMessage cannot ask for.
 func triggerMessage(call *Call, request source, payload fields) string {
 	const trigger = "requestedMessage"
 
 	request.need(trigger)
 
-	// MessageTriggerEnumType (SW 6.16).
+	// MessageTriggerEnumType (SW 6.16). FirmwareStatusNotification asks for a
+	// SignedFirmwareStatusNotification.req there.
 	extended := map[string]string{
-		"LogStatusNotification":          "LogStatusNotification",
-		"SignChargingStationCertificate": "SignChargePointCertificate",
+		"LogStatusNotification":            "LogStatusNotification",
+		"SignChargingStationCertificate":   "SignChargePointCertificate",
+		"SignedFirmwareStatusNotification": "FirmwareStatusNotification",
 	}
 	// MessageTrigger (section 7.32).
 	core := equal(
