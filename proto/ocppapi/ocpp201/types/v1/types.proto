@@ -791,13 +791,13 @@ message TransactionType {
   // smaller or equal to the duration of the transaction.
   optional int32 time_spent_charging = 3;
 
-  // Optional. The <i>stoppedReason </i>is the reason/event that initiated the
+  // Optional. The stoppedReason is the reason/event that initiated the
   // process of stopping the transaction. It will normally be the user stopping
   // authorization via card (Local or MasterPass) or app (Remote), but it can
   // also be CSMS revoking authorization (DeAuthorized), or disconnecting the
   // EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
   // related to technical faults or energy limitations. MAY only be omitted
-  // when <i>stoppedReason </i>is "Local".
+  // when stoppedReason is "Local".
   ReasonEnumType stopped_reason = 4;
 
   // Optional. The ID given to remote start request

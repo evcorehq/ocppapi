@@ -228,6 +228,35 @@ func TestNewSchemas_sameName(t *testing.T) {
 	}
 }
 
+// An enumeration keeps the text of its comment, with no empty item in place of
+// the list of values.
+func TestNewSchema_noValueList(t *testing.T) {
+	t.Parallel()
+
+	const name = "ocppapi.ocpp16.types.v1.ValueFormat"
+
+	for text, want := range map[string]any{
+		`{"type":"string"}`:                       nil,
+		`{"type":"string","description":"Text."}`: "Text.",
+	} {
+		made, err := newSchema(name, json.RawMessage(text))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		var schema map[string]any
+
+		err = json.Unmarshal(made, &schema)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if got := schema["description"]; got != want {
+			t.Errorf("%s: description %v, want %v", text, got, want)
+		}
+	}
+}
+
 func TestTitleOf(t *testing.T) {
 	t.Parallel()
 

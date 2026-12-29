@@ -10,6 +10,11 @@
 # pinned versions and runs this script.
 set -euo pipefail
 
+# Not the files of a dependency in vendor/, nor those that git ignores. The list
+# is made before the temporary folder, which can be inside the repository.
+old="$(git ls-files --cached --others --exclude-standard \
+  -- '*.pb.go' '*.pb.gw.go' ':!vendor')"
+
 out="$(mktemp -d)"
 trap 'rm -rf "${out}"' EXIT
 
@@ -21,7 +26,9 @@ while IFS= read -r file; do
   rm "${file}.bak"
 done < <(find "${out}" -name '*.pb.gw.go')
 
-find . \( -name '*.pb.go' -o -name '*.pb.gw.go' \) -not -path './bin/*' -delete
+while IFS= read -r file; do
+  rm -f "${file}"
+done <<< "${old}"
 cp -R "${out}/." .
 
 # Write the document in one step, so a failure keeps the one that exists.
