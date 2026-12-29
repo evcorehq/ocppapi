@@ -251,7 +251,7 @@ the service of each version that its stations speak:
 | --- | --- |
 | `ocpp16.decider.v1.DeciderService` | BootNotification, Authorize, StartTransaction, StopTransaction, DataTransfer, SignCertificate |
 | `ocpp201.decider.v1.DeciderService` | Authorize, BootNotification, DataTransfer, Get15118EVCertificate, GetCertificateStatus, NotifyEVChargingNeeds, NotifyEVChargingSchedule, SignCertificate, TransactionEvent |
-| `ocpp21.decider.v1.DeciderService` | Those of OCPP 2.0.1, and NotifySettlement, OpenPeriodicEventStream, PullDynamicScheduleUpdate, VatNumberValidation |
+| `ocpp21.decider.v1.DeciderService` | Those of OCPP 2.0.1, and GetCertificateChainStatus, NotifySettlement, OpenPeriodicEventStream, PullDynamicScheduleUpdate, VatNumberValidation |
 
 ### Values
 

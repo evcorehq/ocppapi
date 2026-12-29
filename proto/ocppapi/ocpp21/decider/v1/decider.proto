@@ -28,9 +28,14 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp21/decider;decider";
 //   - SignCertificate: status Rejected (A02.FR.12).
 //   - TransactionEvent without an idToken: an empty TransactionEventResponse,
 //     because every field of it is optional.
-//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
-//     The Charging Station sends a TransactionEvent again (E13).
+//   - TransactionEvent with an idToken of type NoAuthorization, for example a
+//     start by button: idTokenInfo with status Accepted (C02.FR.02).
+//   - TransactionEvent with any other idToken, Authorize: CALLERROR
+//     InternalError. The Charging Station sends a TransactionEvent again (E13).
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
+//   - GetCertificateChainStatus: status Failed for each certificate (M07.FR.02
+//     and M07.FR.05), with a nextUpdate that lets the Charging Station ask
+//     again at once.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
 //     NoChargingProfile when the request has a controlMode, which only
@@ -63,6 +68,11 @@ service DeciderService {
   // certificate (use cases M01 and M02), with the response of the contract
   // certificate pool.
   rpc Get15118EVCertificate(Get15118EVCertificateRequest) returns (Get15118EVCertificateResponse);
+
+  // GetCertificateChainStatus gives the revocation status of each certificate
+  // of a chain, from OCSP or a certificate revocation list (use case M07). The
+  // CSMS makes the requests to the URLs.
+  rpc GetCertificateChainStatus(GetCertificateChainStatusRequest) returns (GetCertificateChainStatusResponse);
 
   // GetCertificateStatus gives the OCSP status of a certificate (use case M06).
   rpc GetCertificateStatus(GetCertificateStatusRequest) returns (GetCertificateStatusResponse);
@@ -176,6 +186,23 @@ message Get15118EVCertificateRequest {
 message Get15118EVCertificateResponse {
   // Required. The answer for the Charging Station.
   ocppapi.ocpp21.messages.v1.Get15118EVCertificateResponse response = 1;
+}
+
+// GetCertificateChainStatusRequest asks for the answer to a
+// GetCertificateChainStatusRequest of the spec.
+message GetCertificateChainStatusRequest {
+  // The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // What the Charging Station sent.
+  ocppapi.ocpp21.messages.v1.GetCertificateChainStatusRequest request = 2;
+}
+
+// GetCertificateChainStatusResponse gives the answer to a
+// GetCertificateChainStatusRequest.
+message GetCertificateChainStatusResponse {
+  // Required. The answer for the Charging Station.
+  ocppapi.ocpp21.messages.v1.GetCertificateChainStatusResponse response = 1;
 }
 
 // GetCertificateStatusRequest asks for the answer to a

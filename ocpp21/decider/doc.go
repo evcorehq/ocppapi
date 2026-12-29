@@ -9,6 +9,7 @@
 //	TransactionEvent   the status of the idToken, and the cost (block E)
 //
 //	Get15118EVCertificate      a contract certificate for an EV (M01 and M02)
+//	GetCertificateChainStatus  the revocation status of a certificate chain (M07)
 //	GetCertificateStatus       the OCSP status of a certificate (M06)
 //	NotifyEVChargingNeeds      will the CSMS send a charging profile (K15, K17 to K19)
 //	NotifyEVChargingSchedule   is the schedule of the EV within the limits (K15)
