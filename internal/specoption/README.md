@@ -9,7 +9,7 @@ Only this module can import this package.
 Package specoption reads the options with which the protos say what the spec
 writes: spec_value of an enumeration value, and encoding of a string field.
 
-Each OCPP version declares both options, with its own number. An option is known
+Each OCPP version declares its options with its own number. An option is known
 only when the program links the types package that declares it, so this package
 does.
 

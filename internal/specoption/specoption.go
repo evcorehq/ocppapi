@@ -1,7 +1,7 @@
 // Package specoption reads the options with which the protos say what the spec
 // writes: spec_value of an enumeration value, and encoding of a string field.
 //
-// Each OCPP version declares both options, with its own number. An option is
+// Each OCPP version declares its options with its own number. An option is
 // known only when the program links the types package that declares it, so this
 // package does.
 package specoption
@@ -22,7 +22,7 @@ const (
 	encoding  protoreflect.Name = "encoding"
 )
 
-// The numbers of the enumeration Encoding, the same in every version.
+// The numbers of the enumeration Encoding, the same in OCPP 2.0.1 and 2.1.
 const (
 	plain   protoreflect.EnumNumber = 0
 	decimal protoreflect.EnumNumber = 1

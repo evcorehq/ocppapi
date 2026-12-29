@@ -20,9 +20,6 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/types;types";
 // Encoding rules:
 //
 //   - integer: int32. ocpp16types holds integer as int32 too.
-//   - decimal: string, the decimal text, for example "16.5", with the option
-//     encoding = ENCODING_DECIMAL. Never a float, so no value changes on the
-//     way.
 //   - dateTime: google.protobuf.Timestamp.
 //   - CiString: string. The engine checks the length with ocpp16types.
 //   - An optional field of the spec is a proto3 optional field, or a message
@@ -32,26 +29,12 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/types;types";
 // This file only describes the shape. The engine checks every value against
 // the spec when it converts it to the ocpp16types and ocpp16messages values.
 
-// The options have another number than those of ocppapi.ocpp201.types.v1 and
+// The option has another number than the ones of ocppapi.ocpp201.types.v1 and
 // ocppapi.ocpp21.types.v1: two options of one program cannot share a number.
 
 extend google.protobuf.EnumValueOptions {
   // The value of the enumeration in the spec, for example "L1-N".
   string spec_value = 50003;
-}
-
-extend google.protobuf.FieldOptions {
-  // How a string field holds a value that is not a string in the spec.
-  Encoding encoding = 50003;
-}
-
-// Encoding is how a string field holds a value that is not a string in the
-// spec.
-enum Encoding {
-  // The value is a string in the spec too.
-  ENCODING_UNSPECIFIED = 0;
-  // The text of a decimal, for example "16.5".
-  ENCODING_DECIMAL = 1;
 }
 
 // AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).
@@ -207,117 +190,6 @@ enum ChargePointStatus {
   CHARGE_POINT_STATUS_UNAVAILABLE = 8 [(spec_value) = "Unavailable"];
   // Faulted.
   CHARGE_POINT_STATUS_FAULTED = 9 [(spec_value) = "Faulted"];
-}
-
-// ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,
-// section 7.10).
-enum ChargingProfilePurposeType {
-  // Not a spec value.
-  CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED = 0;
-  // ChargePointMaxProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE = 1 [(spec_value) = "ChargePointMaxProfile"];
-  // TxDefaultProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE = 2 [(spec_value) = "TxDefaultProfile"];
-  // TxProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE = 3 [(spec_value) = "TxProfile"];
-}
-
-// ChargingProfileKindType is the kind of a ChargingProfile (OCPP 1.6,
-// section 7.9).
-enum ChargingProfileKindType {
-  // Not a spec value.
-  CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED = 0;
-  // Absolute.
-  CHARGING_PROFILE_KIND_TYPE_ABSOLUTE = 1 [(spec_value) = "Absolute"];
-  // Recurring.
-  CHARGING_PROFILE_KIND_TYPE_RECURRING = 2 [(spec_value) = "Recurring"];
-  // Relative.
-  CHARGING_PROFILE_KIND_TYPE_RELATIVE = 3 [(spec_value) = "Relative"];
-}
-
-// RecurrencyKindType is the recurrency of a Recurring ChargingProfile (OCPP
-// 1.6, section 7.37).
-enum RecurrencyKindType {
-  // Not a spec value.
-  RECURRENCY_KIND_TYPE_UNSPECIFIED = 0;
-  // Daily.
-  RECURRENCY_KIND_TYPE_DAILY = 1 [(spec_value) = "Daily"];
-  // Weekly.
-  RECURRENCY_KIND_TYPE_WEEKLY = 2 [(spec_value) = "Weekly"];
-}
-
-// ChargingRateUnitType is the unit of a ChargingSchedule (OCPP 1.6, section
-// 7.12).
-enum ChargingRateUnitType {
-  // Not a spec value.
-  CHARGING_RATE_UNIT_TYPE_UNSPECIFIED = 0;
-  // W: Watts (power).
-  CHARGING_RATE_UNIT_TYPE_W = 1 [(spec_value) = "W"];
-  // A: Amperes (current).
-  CHARGING_RATE_UNIT_TYPE_A = 2 [(spec_value) = "A"];
-}
-
-// ChargingProfile is a charging profile (OCPP 1.6, section 7.8).
-message ChargingProfile {
-  // Required. Unique identifier for this profile.
-  int32 charging_profile_id = 1;
-
-  // Optional. Only valid if chargingProfilePurpose is TxProfile.
-  optional int32 transaction_id = 2;
-
-  // Required. Value determining level in hierarchy stack of profiles.
-  int32 stack_level = 3;
-
-  // Required. Defines the purpose of the schedule.
-  ChargingProfilePurposeType charging_profile_purpose = 4;
-
-  // Required. Indicates the kind of schedule.
-  ChargingProfileKindType charging_profile_kind = 5;
-
-  // Optional. Indicates the start point of a recurrence.
-  RecurrencyKindType recurrency_kind = 6;
-
-  // Optional. Point in time at which the profile starts to be valid.
-  google.protobuf.Timestamp valid_from = 7;
-
-  // Optional. Point in time at which the profile stops to be valid.
-  google.protobuf.Timestamp valid_to = 8;
-
-  // Required. Contains limits for the available power or current over time.
-  ChargingSchedule charging_schedule = 9;
-}
-
-// ChargingSchedule is a charging schedule (OCPP 1.6, section 7.13).
-message ChargingSchedule {
-  // Optional. Duration of the charging schedule in seconds.
-  optional int32 duration = 1;
-
-  // Optional. Starting point of an absolute schedule.
-  google.protobuf.Timestamp start_schedule = 2;
-
-  // Required. The unit of measure Limit is expressed in.
-  ChargingRateUnitType charging_rate_unit = 3;
-
-  // Required. List of ChargingSchedulePeriod elements, at least one.
-  repeated ChargingSchedulePeriod charging_schedule_period = 4;
-
-  // Optional. Minimum charging rate supported by the electric vehicle, a
-  // decimal with at most one digit after the point, for example "8.1".
-  optional string min_charging_rate = 5 [(encoding) = ENCODING_DECIMAL];
-}
-
-// ChargingSchedulePeriod is one period of a ChargingSchedule (OCPP 1.6,
-// section 7.14).
-message ChargingSchedulePeriod {
-  // Required. Start of the period, in seconds from the start of schedule.
-  int32 start_period = 1;
-
-  // Required. Charging rate limit during the schedule period, a decimal with
-  // at most one digit after the point, for example "32.0".
-  string limit = 2 [(encoding) = ENCODING_DECIMAL];
-
-  // Optional. The number of phases that can be used for charging.
-  optional int32 number_phases = 3;
 }
 
 // ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).

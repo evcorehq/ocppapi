@@ -137,14 +137,6 @@ func sharedFields() []specFields {
 			[]string{"expiryDate", "parentIdTag", statusField},
 		},
 		{
-			new(types.ChargingProfile),
-			[]string{
-				"chargingProfileId", "transactionId", "stackLevel",
-				"chargingProfilePurpose", "chargingProfileKind",
-				"recurrencyKind", "validFrom", "validTo", "chargingSchedule",
-			},
-		},
-		{
 			new(types.SampledValue),
 			[]string{
 				"value", "context", "format", "measurand", "phase",
@@ -272,16 +264,6 @@ func typesEnums() []specEnum {
 			"Available", "Preparing", "Charging", "SuspendedEVSE",
 			"SuspendedEV", "Finishing", "Reserved", "Unavailable", "Faulted",
 		}},
-		{typesEnum("ChargingProfilePurposeType"), []string{ // 7.10
-			"ChargePointMaxProfile", "TxDefaultProfile", "TxProfile",
-		}},
-		{typesEnum("ChargingProfileKindType"), []string{ // 7.9
-			"Absolute", "Recurring", "Relative",
-		}},
-		{typesEnum("RecurrencyKindType"), []string{ // 7.37
-			"Daily", "Weekly",
-		}},
-		{typesEnum("ChargingRateUnitType"), []string{"W", "A"}}, // 7.12
 		{typesEnum("ReadingContext"), []string{ // 7.35
 			"Interruption.Begin", "Interruption.End", "Other", "Sample.Clock",
 			"Sample.Periodic", "Transaction.Begin", "Transaction.End",
