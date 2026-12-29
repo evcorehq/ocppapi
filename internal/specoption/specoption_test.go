@@ -38,6 +38,32 @@ func TestValue(t *testing.T) {
 	}
 }
 
+// A value outside the spec keeps its proto name.
+func TestText(t *testing.T) {
+	t.Parallel()
+
+	values := types16.AuthorizationStatus(unspecified).Descriptor().Values()
+
+	for number, want := range map[protoreflect.EnumNumber]string{
+		unspecified: "AUTHORIZATION_STATUS_UNSPECIFIED",
+		first:       "Accepted",
+	} {
+		got := specoption.Text(values.ByNumber(number))
+		if got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
+	}
+}
+
+func TestAsValue(t *testing.T) {
+	t.Parallel()
+
+	got := specoption.AsValue("Optional. A CustomDataType, as JSON\ntext.")
+	if want := "Optional. A CustomDataType."; got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 // encodingOf names the encoding of a field.
 func encodingOf(
 	message protoreflect.ProtoMessage, name protoreflect.Name,

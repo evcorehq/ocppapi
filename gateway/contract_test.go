@@ -3,7 +3,7 @@
 package gateway_test
 
 import (
-	"maps"
+	"fmt"
 	"slices"
 	"testing"
 
@@ -103,33 +103,39 @@ func TestCoreInput_body(t *testing.T) {
 func TestEnvelopes_fields(t *testing.T) {
 	t.Parallel()
 
-	type fields map[protoreflect.FieldNumber]protoreflect.Name
-
-	for name, want := range map[protoreflect.Name]fields{
+	for name, want := range map[protoreflect.Name][]string{
 		gatewayMessage: {
-			1: "station_id", 2: "connection_id", 6: gatewayIDName,
-			7: "subprotocol", 8: "traceparent", 9: "operator_slug",
-			10: "boot_id",
+			"1 station_id", "2 connection_id", "6 gateway_id",
+			"7 subprotocol", "8 traceparent", "9 operator_slug", "10 boot_id",
 		},
 		coreMessage: {
-			1: "station_id", 2: "connection_id", 6: gatewayIDName,
-			7: "traceparent", 8: "operator_slug",
+			"1 station_id", "2 connection_id", "6 gateway_id",
+			"7 traceparent", "8 operator_slug",
 		},
 	} {
-		got := fields{}
-		list := message(t, name).Fields()
+		got := envelope(message(t, name))
+		slices.Sort(got)
+		slices.Sort(want)
 
-		for index := range list.Len() {
-			field := list.Get(index)
-			if field.ContainingOneof() == nil {
-				got[field.Number()] = field.Name()
-			}
-		}
-
-		if !maps.Equal(got, want) {
-			t.Errorf("%s has the fields %v, want %v", name, got, want)
+		if !slices.Equal(got, want) {
+			t.Errorf("%s has the fields %q, want %q", name, got, want)
 		}
 	}
+}
+
+// envelope returns the number and the name of each field outside the body.
+func envelope(message protoreflect.MessageDescriptor) []string {
+	var found []string
+
+	for index := range message.Fields().Len() {
+		field := message.Fields().Get(index)
+		if field.ContainingOneof() == nil {
+			found = append(found,
+				fmt.Sprintf("%d %s", field.Number(), field.Name()))
+		}
+	}
+
+	return found
 }
 
 // Connect.gateway_id moved into the envelope. The field stays, deprecated,

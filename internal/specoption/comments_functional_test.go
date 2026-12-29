@@ -1,11 +1,12 @@
-//go:build !functional && !integration
+//go:build !unit && !integration
 
 package specoption_test
 
 import (
-	"io/fs"
 	"os"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -43,25 +44,44 @@ func TestComments_noMarkup(t *testing.T) {
 			`\b(ref|configkey|cmn)[-_]\w`,
 	)
 
-	protos := os.DirFS("../../proto")
-
-	err := fs.WalkDir(protos, ".", func(
-		path string, entry fs.DirEntry, err error,
-	) error {
-		if err != nil || entry.IsDir() || !strings.HasSuffix(path, ".proto") {
-			return err
-		}
-
-		text, err := fs.ReadFile(protos, path)
-		for _, comment := range comments(string(text)) {
+	for path, text := range protos(t) {
+		for _, comment := range comments(text) {
 			if found := markup.FindString(comment); found != "" {
 				t.Errorf("%s: %q in %q", path, found, comment)
 			}
 		}
-
-		return err //nolint:wrapcheck // the test reports it
-	})
-	if err != nil {
-		t.Fatal(err)
 	}
+}
+
+// protos returns the text of each proto of this module, by its path.
+func protos(t *testing.T) map[string]string {
+	t.Helper()
+
+	result := map[string]string{}
+
+	for _, path := range slices.Concat(
+		glob(t, "../../proto/ocppapi/*/v1/*.proto"),
+		glob(t, "../../proto/ocppapi/*/*/v1/*.proto"),
+	) {
+		text, err := os.ReadFile(path) //nolint:gosec // a file of this module
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		result[path] = string(text)
+	}
+
+	return result
+}
+
+// glob returns the files with the pattern. There is at least one.
+func glob(t *testing.T, pattern string) []string {
+	t.Helper()
+
+	paths, err := filepath.Glob(pattern)
+	if err != nil || paths == nil {
+		t.Fatalf("no file %s: %v", pattern, err)
+	}
+
+	return paths
 }

@@ -35,7 +35,8 @@ func (engine) CreateStation(
 			Connected:           false,
 			CertificateSubject:  request.GetCertificateSubject(),
 		},
-		AuthorizationKey: new("000102030405060708090A0B0C0D0E0F"),
+		AuthorizationKey:  new("6B7341394D6E326250715234745536775638785A"),
+		BasicAuthPassword: new("ksA9Mn2bPqR4tU6wV8xZ"),
 	}, nil
 }
 

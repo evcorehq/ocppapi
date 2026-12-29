@@ -27,12 +27,21 @@ func only16() []string {
 	return []string{"ChangeConfiguration", "GetConfiguration", "GetDiagnostics"}
 }
 
+// methods returns the RPCs of the service.
+//
+//nolint:ireturn // protoreflect descriptors are interfaces
+func methods(t *testing.T) protoreflect.MethodDescriptors {
+	t.Helper()
+
+	return testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
+}
+
 // Each request and response has the fields and the values of its JSON schema in
 // OCPP 2.1 (Part 3). The API adds the values of OCPP 1.6 to five enumerations.
 func TestCommandService_schemas(t *testing.T) {
 	t.Parallel()
 
-	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
+	list := methods(t)
 	notSupported := []string{"NotSupported"}
 	more := map[string][]string{
 		"ResetEnumType": {"Soft", "Hard"},
@@ -44,8 +53,8 @@ func TestCommandService_schemas(t *testing.T) {
 		"ChargingProfileStatusEnumType": notSupported,
 	}
 
-	for index := range methods.Len() {
-		method := methods.Get(index)
+	for index := range list.Len() {
+		method := list.Get(index)
 		name := string(method.Name())
 
 		request := folder21 + name + "Request.json"
@@ -69,7 +78,7 @@ func TestCommandService_schemas(t *testing.T) {
 func TestCommandService_messages(t *testing.T) {
 	t.Parallel()
 
-	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
+	list := methods(t)
 
 	files, err := os.ReadDir(folder21)
 	if err != nil {
@@ -80,7 +89,7 @@ func TestCommandService_messages(t *testing.T) {
 
 	for _, file := range files {
 		name, isRequest := strings.CutSuffix(file.Name(), "Request.json")
-		if isRequest && methods.ByName(protoreflect.Name(name)) == nil {
+		if isRequest && list.ByName(protoreflect.Name(name)) == nil {
 			got = append(got, name)
 		}
 	}
@@ -114,9 +123,9 @@ func TestRequests_names(t *testing.T) {
 
 	testutil.CheckStationID(t, command.File_ocppapi_command_v1_command_proto)
 
-	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
-	for index := range methods.Len() {
-		method := methods.Get(index)
+	list := methods(t)
+	for index := range list.Len() {
+		method := list.Get(index)
 
 		if method.Input().Name() != method.Name()+"Request" ||
 			method.Output().Name() != method.Name()+"Response" {

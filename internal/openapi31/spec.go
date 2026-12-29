@@ -91,7 +91,11 @@ func writeEnum(enum protoreflect.EnumDescriptor, schema map[string]any) {
 		}
 	}
 
-	text, _ := schema[description].(string)
+	// An enumeration without a comment has no description.
+	text, isText := schema[description].(string)
+	if !isText {
+		text = ""
+	}
 
 	schema[enumeration] = values
 	schema[description] = describe(enum, text)

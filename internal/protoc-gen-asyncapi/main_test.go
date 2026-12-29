@@ -57,16 +57,16 @@ func unchanged(*descriptorpb.FileDescriptorProto) {}
 func run(t *testing.T) (document, string) {
 	t.Helper()
 
-	plugin := newPlugin(t, unchanged)
+	newRun := newPlugin(t, unchanged)
 
-	err := generate(plugin)
+	err := generate(newRun)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	const first = 0
 
-	text := plugin.Response().GetFile()[first].GetContent()
+	text := newRun.Response().GetFile()[first].GetContent()
 
 	var result document
 

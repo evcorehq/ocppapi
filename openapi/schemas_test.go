@@ -33,15 +33,21 @@ type schema struct {
 	Items       *schema           `json:"items"`
 }
 
+// components is the part of the document with the schemas.
+type components struct {
+	Schemas map[string]schema `json:"schemas"`
+}
+
+// content is the part of the document that the tests read.
+type content struct {
+	Components components `json:"components"`
+}
+
 // schemas returns the schemas of the document, by name.
 func schemas(t *testing.T) map[string]schema {
 	t.Helper()
 
-	var result struct {
-		Components struct {
-			Schemas map[string]schema `json:"schemas"`
-		} `json:"components"`
-	}
+	var result content
 
 	err := json.Unmarshal(openapi.Document(), &result)
 	if err != nil {
@@ -58,34 +64,19 @@ func nameOf(found protoreflect.Descriptor) string {
 	return strings.Replace(name, "v1.", "", len("1"))
 }
 
-// descriptors returns the messages and the enumerations of this module, by the
-// name of their schema. The schema of a body has the fields of its request.
-func descriptors() map[string]protoreflect.Descriptor {
-	result := map[string]protoreflect.Descriptor{}
+// names holds the messages and the enumerations of this module, by the name of
+// their schema.
+type names map[string]protoreflect.Descriptor
+
+// descriptors returns the messages and the enumerations of this module.
+func descriptors() names {
+	result := names{}
 
 	protoregistry.GlobalFiles.RangeFiles(
 		func(file protoreflect.FileDescriptor) bool {
-			if !strings.HasPrefix(string(file.Package()), "ocppapi.") {
-				return true
-			}
-
-			for i := range file.Messages().Len() {
-				message := file.Messages().Get(i)
-				result[nameOf(message)] = message
-			}
-
-			for i := range file.Enums().Len() {
-				enum := file.Enums().Get(i)
-				result[nameOf(enum)] = enum
-			}
-
-			for i := range file.Services().Len() {
-				methods := file.Services().Get(i).Methods()
-				for j := range methods.Len() {
-					input := methods.Get(j).Input()
-					name := strings.TrimSuffix(nameOf(input), "Request")
-					result[name+"Body"] = input
-				}
+			if strings.HasPrefix(file.Path(), "ocppapi/") {
+				addTypes(result, file)
+				addBodies(result, file)
 			}
 
 			return true
@@ -93,6 +84,30 @@ func descriptors() map[string]protoreflect.Descriptor {
 	)
 
 	return result
+}
+
+func addTypes(result names, file protoreflect.FileDescriptor) {
+	for i := range file.Messages().Len() {
+		message := file.Messages().Get(i)
+		result[nameOf(message)] = message
+	}
+
+	for i := range file.Enums().Len() {
+		enum := file.Enums().Get(i)
+		result[nameOf(enum)] = enum
+	}
+}
+
+// addBodies adds the body of each request, which has the fields of the request.
+func addBodies(result names, file protoreflect.FileDescriptor) {
+	for i := range file.Services().Len() {
+		methods := file.Services().Get(i).Methods()
+		for j := range methods.Len() {
+			input := methods.Get(j).Input()
+			name := strings.TrimSuffix(nameOf(input), "Request")
+			result[name+"Body"] = input
+		}
+	}
 }
 
 // The document describes the JSON that package specjson writes: the types and
@@ -103,27 +118,45 @@ func TestDocument_schemas(t *testing.T) {
 	found := descriptors()
 
 	for name, got := range schemas(t) {
-		switch want := found[name].(type) {
-		case protoreflect.EnumDescriptor:
-			if !slices.Equal(got.Enum, testutil.EnumValues(want)) {
-				t.Errorf("%s: values = %q", name, got.Enum)
-			}
-		case protoreflect.MessageDescriptor:
-			for property, schema := range got.Properties {
-				field := want.Fields().ByJSONName(property)
-				if field == nil {
-					t.Errorf("%s.%s is not a field", name, property)
-
-					continue
-				}
-
-				checkField(t, schema, field)
-			}
-		default:
-			if !strings.HasPrefix(name, "google.") {
-				t.Errorf("%s: no message or enumeration", name)
-			}
+		if !strings.HasPrefix(name, "google.") {
+			checkSchema(t, name, got, found[name])
 		}
+	}
+}
+
+// checkSchema compares a schema with its message or its enumeration.
+func checkSchema(
+	t *testing.T, name string, got schema, want protoreflect.Descriptor,
+) {
+	t.Helper()
+
+	switch want := want.(type) {
+	case protoreflect.EnumDescriptor:
+		if !slices.Equal(got.Enum, testutil.EnumValues(want)) {
+			t.Errorf("%s: values = %q", name, got.Enum)
+		}
+	case protoreflect.MessageDescriptor:
+		checkFields(t, got, want)
+	default:
+		t.Errorf("%s: no message or enumeration", name)
+	}
+}
+
+// checkFields checks that each property of a schema is a field of the message.
+func checkFields(
+	t *testing.T, got schema, message protoreflect.MessageDescriptor,
+) {
+	t.Helper()
+
+	for property, value := range got.Properties {
+		field := message.Fields().ByJSONName(property)
+		if field == nil {
+			t.Errorf("%s.%s is not a field", message.FullName(), property)
+
+			continue
+		}
+
+		checkField(t, value, field)
 	}
 }
 
@@ -135,25 +168,14 @@ func checkField(
 
 	if field.IsList() {
 		if got.Type != "array" || got.Items == nil {
-			t.Errorf("%s: schema = %+v", field.FullName(), got)
-
-			return
+			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 
 		got = *got.Items
 	}
 
 	kind := testutil.JSONType(field)
-
-	var reference string
-
-	switch {
-	case field.Enum() != nil:
-		reference = references + nameOf(field.Enum())
-	case kind == "object":
-		reference = references + nameOf(field.Message())
-	default:
-	}
+	reference := referenceOf(field)
 
 	// A reference stands in place of the type.
 	if got.Reference != reference || (reference == "" && got.Type != kind) {
@@ -162,22 +184,38 @@ func checkField(
 	}
 }
 
+// referenceOf returns the reference to the schema of a message or of an
+// enumeration. It is empty for another field.
+func referenceOf(field protoreflect.FieldDescriptor) string {
+	switch {
+	case field.Enum() != nil:
+		return references + nameOf(field.Enum())
+	case testutil.JSONType(field) == "object":
+		return references + nameOf(field.Message())
+	default:
+		return ""
+	}
+}
+
 // No description names a value or a form that the JSON does not have.
 func TestDocument_descriptions(t *testing.T) {
 	t.Parallel()
 
+	// A property has a title and a description.
+	const none, bothTexts = 0, 2
+
 	wrong := regexp.MustCompile(`_UNSPECIFIED\b|as JSON\s+text`)
 
 	for name, got := range schemas(t) {
-		if wrong.MatchString(got.Description) {
-			t.Errorf("%s: description = %q", name, got.Description)
+		texts := make([]string, none, bothTexts*len(got.Properties))
+		for _, value := range got.Properties {
+			texts = append(texts, value.Title, value.Description)
 		}
 
-		for property, value := range got.Properties {
-			if wrong.MatchString(value.Title + value.Description) {
-				t.Errorf("%s.%s: description = %q",
-					name, property, value.Title+value.Description)
-			}
+		if slices.ContainsFunc(
+			append(texts, got.Description), wrong.MatchString,
+		) {
+			t.Errorf("%s: descriptions = %q", name, texts)
 		}
 	}
 }

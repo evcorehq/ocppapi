@@ -386,21 +386,12 @@ func checkRefusal(t *testing.T, entry refused) {
 	}
 }
 
-// OCPP 1.6 requires a field that OCPP 2.1 requires too, although the JSON of the
-// API can be without it: an enumeration, a dateTime or an object.
+// OCPP 1.6 requires a field that OCPP 2.1 requires too, although the JSON of
+// the API can be without it: an enumeration, a dateTime or an object.
 func TestNew_required(t *testing.T) {
 	t.Parallel()
 
-	const (
-		moment   = `"2026-12-29T10:00:00Z"`
-		schedule = `"chargingSchedule":[{"id":1,"chargingRateUnit":"A",` +
-			`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1}]}]`
-	)
-
-	profile := func(fields string) string {
-		return `{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
-			fields + `}}`
-	}
+	const moment = `"2026-12-29T10:00:00Z"`
 
 	for _, entry := range []struct {
 		action  string
@@ -436,29 +427,6 @@ func TestNew_required(t *testing.T) {
 			"localAuthorizationList[0].idTokenInfo.status",
 		},
 		{"SetChargingProfile", `{"evseId":1}`, "chargingProfile"},
-		{
-			"SetChargingProfile",
-			profile(`"chargingProfileKind":"Absolute",` + schedule),
-			"chargingProfile.chargingProfilePurpose",
-		},
-		{
-			"SetChargingProfile",
-			profile(`"chargingProfilePurpose":"TxProfile",` + schedule),
-			"chargingProfile.chargingProfileKind",
-		},
-		{
-			"SetChargingProfile",
-			profile(`"chargingProfileKind":"Absolute",` +
-				`"chargingProfilePurpose":"TxProfile"`),
-			"chargingProfile.chargingSchedule",
-		},
-		{
-			"SetChargingProfile",
-			profile(`"chargingProfileKind":"Absolute",` +
-				`"chargingProfilePurpose":"TxProfile","chargingSchedule":` +
-				`[{"id":1,"chargingSchedulePeriod":[` + period21 + `]}]`),
-			"chargingProfile.chargingSchedule[0].chargingRateUnit",
-		},
 		{"TriggerMessage", `{}`, "requestedMessage"},
 		{"UpdateFirmware", `{"requestId":1}`, "firmware"},
 		{
@@ -475,6 +443,44 @@ func TestNew_required(t *testing.T) {
 	}
 }
 
+// The fields that ChargingProfile requires in both versions (section 7.8).
+func TestNew_requiredProfile(t *testing.T) {
+	t.Parallel()
+
+	const (
+		kind     = `"chargingProfileKind":"Absolute"`
+		purpose  = `,"chargingProfilePurpose":"TxProfile"`
+		start    = `{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,`
+		schedule = `"chargingSchedule":[{"id":1,"chargingRateUnit":"A",` +
+			`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1}]}]`
+	)
+
+	for _, entry := range []struct{ field, content string }{
+		{
+			"chargingProfile.chargingProfilePurpose",
+			kind + "," + schedule,
+		},
+		{
+			"chargingProfile.chargingProfileKind",
+			`"chargingProfilePurpose":"TxProfile",` + schedule,
+		},
+		{"chargingProfile.chargingSchedule", kind + purpose},
+		{
+			"chargingProfile.chargingSchedule[0].chargingRateUnit",
+			kind + purpose + `,"chargingSchedule":` +
+				`[{"id":1,"chargingSchedulePeriod":[` + period21 + `]}]`,
+		},
+	} {
+		t.Run(entry.field, func(t *testing.T) {
+			t.Parallel()
+			checkRefusal(t, refused{
+				"", translate.OCPP16, "SetChargingProfile",
+				start + entry.content + "}}", entry.field,
+			})
+		})
+	}
+}
+
 // Each trigger of OCPP 1.6 (section 7.32) and of the Security Whitepaper
 // (section 6.16) has a value in the API.
 func TestNew_triggers(t *testing.T) {
@@ -483,14 +489,18 @@ func TestNew_triggers(t *testing.T) {
 	const core, extended = "TriggerMessage", "ExtendedTriggerMessage"
 
 	for trigger, want := range map[string]struct{ action, value string }{
-		"BootNotification":               {core, "BootNotification"},
-		"DiagnosticsStatusNotification":  {core, "DiagnosticsStatusNotification"},
-		"FirmwareStatusNotification":     {core, "FirmwareStatusNotification"},
-		"Heartbeat":                      {core, "Heartbeat"},
-		"MeterValues":                    {core, "MeterValues"},
-		"StatusNotification":             {core, "StatusNotification"},
-		"LogStatusNotification":          {extended, "LogStatusNotification"},
-		"SignChargingStationCertificate": {extended, "SignChargePointCertificate"},
+		"BootNotification": {core, "BootNotification"},
+		"DiagnosticsStatusNotification": {
+			core, "DiagnosticsStatusNotification",
+		},
+		"FirmwareStatusNotification": {core, "FirmwareStatusNotification"},
+		"Heartbeat":                  {core, "Heartbeat"},
+		"MeterValues":                {core, "MeterValues"},
+		"StatusNotification":         {core, "StatusNotification"},
+		"LogStatusNotification":      {extended, "LogStatusNotification"},
+		"SignChargingStationCertificate": {
+			extended, "SignChargePointCertificate",
+		},
 		// L01.FR.28 and L01.FR.29.
 		"SignedFirmwareStatusNotification": {
 			extended, "FirmwareStatusNotification",
@@ -577,9 +587,9 @@ func TestNew_refusesAction(t *testing.T) {
 	}
 }
 
-// A station of OCPP 2.x gets the fields as the caller gave them. The firmware of
-// a Local Controller (use cases L03 and L04) is in OCPP 2.0.1 too, and the web
-// payment (C25) is new in OCPP 2.1.
+// A station of OCPP 2.x gets the fields as the caller gave them. The firmware
+// of a Local Controller (use cases L03 and L04) is in OCPP 2.0.1 too, and the
+// web payment (C25) is new in OCPP 2.1.
 func TestNew_ocpp2x(t *testing.T) {
 	t.Parallel()
 
@@ -597,31 +607,39 @@ func TestNew_ocpp2x(t *testing.T) {
 		action  string
 		text    string
 	}{
-		"reset on 2.0.1":     {translate.OCPP201, "Reset", reset},
-		"reset on 2.1":       {translate.OCPP21, "Reset", reset},
-		"publish on 2.0.1":   {translate.OCPP201, "PublishFirmware", publish},
-		"publish on 2.1":     {translate.OCPP21, "PublishFirmware", publish},
-		"unpublish on 2.0.1": {translate.OCPP201, "UnpublishFirmware", unpublish},
-		"unpublish on 2.1":   {translate.OCPP21, "UnpublishFirmware", unpublish},
+		"reset on 2.0.1":   {translate.OCPP201, "Reset", reset},
+		"reset on 2.1":     {translate.OCPP21, "Reset", reset},
+		"publish on 2.0.1": {translate.OCPP201, "PublishFirmware", publish},
+		"publish on 2.1":   {translate.OCPP21, "PublishFirmware", publish},
+		"unpublish on 2.0.1": {
+			translate.OCPP201, "UnpublishFirmware", unpublish,
+		},
+		"unpublish on 2.1": {translate.OCPP21, "UnpublishFirmware", unpublish},
 		"web payment on 2.1": {
 			translate.OCPP21, "NotifyWebPaymentStarted", payment,
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-
-			call, err := translate.New(
-				entry.version, request(t, entry.action, entry.text),
-			)
-			if err != nil {
-				t.Fatal(err)
-			}
-
-			if call.Action != entry.action ||
-				string(call.Payload) != entry.text || call.Omitted != nil {
-				t.Errorf("got %+v", call)
-			}
+			checkSame(t, entry.version, entry.action, entry.text)
 		})
+	}
+}
+
+// checkSame checks that the station gets the fields of the request unchanged.
+func checkSame(
+	t *testing.T, version translate.Version, action, text string,
+) {
+	t.Helper()
+
+	call, err := translate.New(version, request(t, action, text))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if call.Action != action || string(call.Payload) != text ||
+		call.Omitted != nil {
+		t.Errorf("got %+v", call)
 	}
 }
 
@@ -673,11 +691,17 @@ func answers16() []answered {
 			`{"status":"NotSupported"}`, `"status":"NotSupported"`,
 		},
 		{
-			"local list", "SendLocalList", `{"versionNumber":1,"updateType":"Full"}`,
-			`{"status":"NotSupported"}`, `"status":"NotSupported"`,
+			"local list",
+			"SendLocalList",
+			`{"versionNumber":1,"updateType":"Full"}`,
+			`{"status":"NotSupported"}`,
+			`"status":"NotSupported"`,
 		},
 		{
-			"version of the list", "GetLocalListVersion", `{}`, `{"listVersion":12}`,
+			"version of the list",
+			"GetLocalListVersion",
+			`{}`,
+			`{"listVersion":12}`,
 			`"versionNumber":12`,
 		},
 		// D02.FR.03 of OCPP 2.1.
@@ -686,7 +710,9 @@ func answers16() []answered {
 			`"versionNumber":0`,
 		},
 		{
-			"composite schedule", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+			"composite schedule",
+			"GetCompositeSchedule",
+			`{"evseId":1,"duration":60}`,
 			`{"status":"Accepted","connectorId":1,` +
 				`"scheduleStart":"2026-12-29T10:00:00Z","chargingSchedule":` +
 				`{"duration":60,"chargingRateUnit":"A","minChargingRate":6,` +
@@ -696,15 +722,20 @@ func answers16() []answered {
 				`"scheduleStart":"2026-12-29T10:00:00Z"},"status":"Accepted"`,
 		},
 		{
-			"composite schedule without optional fields", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+			"composite schedule without optional fields",
+			"GetCompositeSchedule",
+			`{"evseId":1,"duration":60}`,
 			`{"status":"Accepted","chargingSchedule":` +
 				`{"chargingRateUnit":"A",` + periods + `}}`,
 			`"schedule":{"chargingRateUnit":"A",` + periods +
 				`},"status":"Accepted"`,
 		},
 		{
-			"no composite schedule", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
-			`{"status":"Rejected"}`, `"status":"Rejected"`,
+			"no composite schedule",
+			"GetCompositeSchedule",
+			`{"evseId":1,"duration":60}`,
+			`{"status":"Rejected"}`,
+			`"status":"Rejected"`,
 		},
 		{
 			"installed certificates", "GetInstalledCertificateIds",
@@ -720,7 +751,13 @@ func answers16() []answered {
 			`{"status":"NotFound"}`, `"status":"NotFound"`,
 		},
 		// UpdateFirmware.conf has no field (section 6.56).
-		{"firmware", "UpdateFirmware", `{"requestId":1,` + firmware + `}}`, `{}`, ``},
+		{
+			"firmware",
+			"UpdateFirmware",
+			`{"requestId":1,` + firmware + `}}`,
+			`{}`,
+			``,
+		},
 		{
 			"signed firmware", "UpdateFirmware",
 			`{"requestId":1,` + firmware +
@@ -740,7 +777,10 @@ func answers16() []answered {
 			`"filename":"f","status":"Accepted"`,
 		},
 		{
-			"diagnostics", "GetDiagnostics", `{"location":"x"}`, `{"fileName":"f"}`,
+			"diagnostics",
+			"GetDiagnostics",
+			`{"location":"x"}`,
+			`{"fileName":"f"}`,
 			`"fileName":"f"`,
 		},
 		{

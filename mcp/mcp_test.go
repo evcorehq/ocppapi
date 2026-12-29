@@ -20,6 +20,9 @@ import (
 // notFound is the index of an element that a slice does not have.
 const notFound = -1
 
+// typeObject is the type of a message.
+const typeObject = "object"
+
 // schema is the part of a JSON Schema that the tests read.
 type schema struct {
 	Type                 string            `json:"type"`
@@ -126,7 +129,7 @@ func checkProperties(
 
 	fields := message.Fields()
 
-	if got.Type != "object" || got.AdditionalProperties == nil ||
+	if got.Type != typeObject || got.AdditionalProperties == nil ||
 		*got.AdditionalProperties || len(got.Properties) != fields.Len() {
 		t.Errorf("%s: schema = %+v", message.FullName(), got)
 	}
@@ -154,20 +157,29 @@ func checkValue(
 
 	if field.IsList() {
 		if got.Type != "array" || got.Items == nil {
-			t.Errorf("%s: schema = %+v", field.FullName(), got)
-
-			return
+			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 
-		got = *got.Items
+		checkItem(t, *got.Items, field)
+
+		return
 	}
+
+	checkItem(t, got, field)
+}
+
+// checkItem checks the schema of one value of a field.
+func checkItem(
+	t *testing.T, got schema, field protoreflect.FieldDescriptor,
+) {
+	t.Helper()
 
 	want := testutil.JSONType(field)
 	if got.Type != want {
 		t.Errorf("%s: type = %q, want %q", field.FullName(), got.Type, want)
 	}
 
-	if want == "object" {
+	if want == typeObject {
 		checkProperties(t, got, field.Message())
 	}
 
@@ -217,7 +229,7 @@ func TestTools_schema(t *testing.T) {
 
 	if list.Type != "array" || list.Items == nil ||
 		!slices.Equal(list.Items.Required, []string{"idToken"}) ||
-		list.Items.Properties["idTokenInfo"].Type != "object" {
+		list.Items.Properties["idTokenInfo"].Type != typeObject {
 		t.Errorf("SendLocalList: localAuthorizationList = %+v", list)
 	}
 }

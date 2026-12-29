@@ -54,6 +54,7 @@ func (engine) RequestStartTransaction(
 ) (*command.RequestStartTransactionResponse, error) {
     response := new(command.RequestStartTransactionResponse)
     response.Status = types.
+
         RequestStartStopStatusEnumType_REQUEST_START_STOP_STATUS_ENUM_TYPE_ACCEPTED
     response.Exchange = &command.Exchange{
         OcppVersion: "1.6",
