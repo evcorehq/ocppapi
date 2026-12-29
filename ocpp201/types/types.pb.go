@@ -5707,13 +5707,13 @@ type TransactionType struct {
 	// during the transaction (in seconds). Note that timeSpentCharging is
 	// smaller or equal to the duration of the transaction.
 	TimeSpentCharging *int32 `protobuf:"varint,3,opt,name=time_spent_charging,json=timeSpentCharging,proto3,oneof" json:"time_spent_charging,omitempty"`
-	// Optional. The <i>stoppedReason </i>is the reason/event that initiated the
+	// Optional. The stoppedReason is the reason/event that initiated the
 	// process of stopping the transaction. It will normally be the user stopping
 	// authorization via card (Local or MasterPass) or app (Remote), but it can
 	// also be CSMS revoking authorization (DeAuthorized), or disconnecting the
 	// EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
 	// related to technical faults or energy limitations. MAY only be omitted
-	// when <i>stoppedReason </i>is "Local".
+	// when stoppedReason is "Local".
 	StoppedReason ReasonEnumType `protobuf:"varint,4,opt,name=stopped_reason,json=stoppedReason,proto3,enum=ocppapi.ocpp201.types.v1.ReasonEnumType" json:"stopped_reason,omitempty"`
 	// Optional. The ID given to remote start request
 	// (RequestStartTransactionRequest. This enables to CSMS to match the started

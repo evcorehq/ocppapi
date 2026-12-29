@@ -53,6 +53,21 @@ commit() {
   [ "$(ls old)" = "doc.go" ]
 }
 
+@test "generate keeps the code of a dependency" {
+  mkdir -p vendor/b
+  touch vendor/b/b.pb.go
+  run bash scripts/proto-generate.sh
+  [ "${status}" -eq 0 ]
+  [ -e vendor/b/b.pb.go ]
+}
+
+@test "generate works with a temporary folder in the repository" {
+  mkdir tmp
+  TMPDIR="${PWD}/tmp" run bash scripts/proto-generate.sh
+  [ "${status}" -eq 0 ]
+  [ -s a/a.pb.go ]
+}
+
 @test "generate keeps the files when buf fails" {
   printf '#!/usr/bin/env bash\nexit 1\n' > "${FAKEBIN}/buf"
   run bash scripts/proto-generate.sh

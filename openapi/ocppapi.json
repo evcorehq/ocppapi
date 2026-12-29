@@ -10771,7 +10771,7 @@
           },
           "stoppedReason": {
             "$ref": "#/components/schemas/ocpp201.types.ReasonEnumType",
-            "description": "Optional. The \u003ci\u003estoppedReason \u003c/i\u003eis the reason/event that initiated the\nprocess of stopping the transaction. It will normally be the user stopping\nauthorization via card (Local or MasterPass) or app (Remote), but it can\nalso be CSMS revoking authorization (DeAuthorized), or disconnecting the\nEV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are\nrelated to technical faults or energy limitations. MAY only be omitted\nwhen \u003ci\u003estoppedReason \u003c/i\u003eis \"Local\"."
+            "description": "Optional. The stoppedReason is the reason/event that initiated the\nprocess of stopping the transaction. It will normally be the user stopping\nauthorization via card (Local or MasterPass) or app (Remote), but it can\nalso be CSMS revoking authorization (DeAuthorized), or disconnecting the\nEV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are\nrelated to technical faults or energy limitations. MAY only be omitted\nwhen stoppedReason is \"Local\"."
           },
           "timeSpentCharging": {
             "description": "Optional. Contains the total time that energy flowed from EVSE to EV\nduring the transaction (in seconds). Note that timeSpentCharging is\nsmaller or equal to the duration of the transaction.",
