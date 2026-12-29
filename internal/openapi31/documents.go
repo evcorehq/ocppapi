@@ -69,8 +69,9 @@ type server struct {
 
 // serverVariable is a part of the address that the reader fills in.
 type serverVariable struct {
-	Default     string `json:"default"`
-	Description string `json:"description"`
+	Enum        []string `json:"enum,omitempty"`
+	Default     string   `json:"default"`
+	Description string   `json:"description"`
 }
 
 // components holds what the rest of the document refers to.

@@ -11,12 +11,20 @@
   },
   "servers": [
     {
-      "url": "https://{host}",
+      "url": "{scheme}://{host}",
       "description": "Your engine",
       "variables": {
         "host": {
           "default": "localhost:8080",
           "description": "The host and the port of the API of your engine."
+        },
+        "scheme": {
+          "enum": [
+            "http",
+            "https"
+          ],
+          "default": "http",
+          "description": "Use https if your engine has a TLS certificate."
         }
       }
     }

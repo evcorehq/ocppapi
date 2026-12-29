@@ -19,6 +19,8 @@ const (
 	jsonMedia = "application/json"
 	// tokenScheme names the security scheme of the API token.
 	tokenScheme = "apiToken"
+	// plainScheme is the URL scheme of an engine without a TLS certificate.
+	plainScheme = "http"
 	// tokenDescription tells how a request carries the API token.
 	tokenDescription = "The API token of the operator, " +
 		"as `Authorization: Bearer <token>`."
@@ -128,15 +130,24 @@ func newDocument(source swagger) (*openAPI, error) {
 	}, nil
 }
 
-// engine returns the address of an engine. Each installation has its own.
+// engine returns the address of an engine. Each installation has its own. The
+// default is that of a new installation, which has no TLS certificate yet.
 func engine() server {
 	return server{
-		URL:         "https://{host}",
+		URL:         "{scheme}://{host}",
 		Description: "Your engine",
-		Variables: map[string]serverVariable{"host": {
-			Default:     "localhost:8080",
-			Description: "The host and the port of the API of your engine.",
-		}},
+		Variables: map[string]serverVariable{
+			"scheme": {
+				Enum:        []string{plainScheme, "https"},
+				Default:     plainScheme,
+				Description: "Use https if your engine has a TLS certificate.",
+			},
+			"host": {
+				Enum:        nil,
+				Default:     "localhost:8080",
+				Description: "The host and the port of the API of your engine.",
+			},
+		},
 	}
 }
 
