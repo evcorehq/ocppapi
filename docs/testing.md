@@ -218,8 +218,12 @@ CI runs the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: primitive library. Coverage floor: 90%.
-- Levels: unit and functional. No integration or end-to-end tests here; the
-  gateway and the core test the contracts in use.
+- Levels: unit and functional. No integration or end-to-end tests here, because
+  the library has no database and no program. Other repositories test the
+  contracts in use:
+  - `ocpp` calls every operation of the OpenAPI document on a real database, for
+    a station of each OCPP version (`cmd/ocpp/rest_integration_test.go`).
+  - `ocpp-conformance` runs the Octane stories against the running engine.
 - Contract tests compare the protos with the spec through their descriptors.
   Those of `command`, `ocpp16`, `ocpp201` and `ocpp21` read the official JSON
   schemas in `internal/schemas`. The APIs of `admin`, `data`, `events` and
@@ -232,7 +236,9 @@ CI runs the same commands. Run `make check` before pushing.
   the committed files with new ones.
 - Coverage: packages with only generated code are in `COVER_SKIP`; generated
   code is not held to a floor. Hand-written code is held to 90%.
-- Fuzz targets: `FuzzUnmarshal` in `specjson`.
+- Fuzz targets: `FuzzUnmarshal` in `specjson`, and `FuzzNew` and `FuzzResponse`
+  in `translate`.
 - Benchmarks and race tests: none. No hot path of section 7.3 and no shared
   state.
-- Gaps: none.
+- Gaps: no test of any repository calls every operation over gRPC, or as an MCP
+  tool, on an engine with a real database. The test of `ocpp` uses REST.

@@ -29,6 +29,8 @@ with the section names of Conventional Changelog. The project follows
 - `translate.Call.Response` takes each JSON answer that the library of the version
   accepted. In v0.8.0, a name given twice or half of a surrogate pair hid the
   answer of a command that had run.
+- `translate.Call.Response` refuses text after the JSON object of an answer, and
+  `null`. `translate.New` returns no CALL together with an error.
 - `specjson.Marshal` leaves out a required decimal that is empty. Before, it
   returned an error, and one such event ended the event stream.
 - The error of `specjson.Unmarshal` for a name given twice has the path of the

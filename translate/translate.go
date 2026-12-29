@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/evcorehq/ocppapi/command"
@@ -39,6 +40,9 @@ var ErrAction = errors.New("no such message")
 
 // errResponse reports a message that is no response of the Command API.
 var errResponse = errors.New("not a response of the Command API")
+
+// errObject reports a payload that is not one JSON object.
+var errObject = errors.New("not one JSON object")
 
 // FieldError reports a field or a value that the OCPP version cannot express,
 // or a required field that is not there. A gRPC server answers
@@ -128,7 +132,7 @@ func New(version Version, request proto.Message) (*Call, error) {
 		return call, nil
 	}
 
-	return call, call.check()
+	return call.checked()
 }
 
 // Response sets response, the response of the request in the API, from the
@@ -188,23 +192,24 @@ func (c *Call) toAPI(payload []byte) ([]byte, error) {
 	return encode(content)
 }
 
-// check checks the payload against the official schema of OCPP 2.x.
-func (c *Call) check() error {
+// checked returns the call when the official schema of OCPP 2.x accepts its
+// payload.
+func (c *Call) checked() (*Call, error) {
 	err := schemas.CheckRequest(string(c.version), c.Action, c.Payload)
 
 	var fault *schemas.Error
 
 	switch {
 	case errors.As(err, &fault):
-		return &FieldError{
+		return nil, &FieldError{
 			Version: c.version, Field: fault.Field, reason: fault.Kind,
 		}
 	case errors.Is(err, schemas.ErrNoSchema):
-		return c.noAction()
+		return nil, c.noAction()
 	case err != nil:
-		return failed(err)
+		return nil, failed(err)
 	default:
-		return nil
+		return c, nil
 	}
 }
 
@@ -238,6 +243,11 @@ func decode(text []byte) (fields, error) {
 	err := decoder.Decode(&content)
 	if err != nil {
 		return nil, fmt.Errorf("decode: %w", err)
+	}
+
+	_, err = decoder.Token()
+	if content == nil || !errors.Is(err, io.EOF) {
+		return nil, errObject
 	}
 
 	return content, nil
