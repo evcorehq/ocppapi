@@ -60,6 +60,11 @@ with the section names of Conventional Changelog. The project follows
 - `translate.New` returns a `*FieldError` for a number that is no value of an
   enumeration, and for a charging schedule without periods on OCPP 1.6.
 
+### Build System
+
+- `make test-coverage` and `make test-bench` fail on macOS too when a test
+  fails.
+
 ## [v0.7.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES
