@@ -17,8 +17,10 @@ does.
 
 | Name | What it is |
 | --- | --- |
+| [`AsValue`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption#AsValue) | AsValue returns the comment of a field for which IsJSON is true without the words that say that its value is a text. |
 | [`IsDecimal`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption#IsDecimal) | IsDecimal reports whether the string field holds the text of a decimal. |
 | [`IsJSON`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption#IsJSON) | IsJSON reports whether the string field holds the text of a JSON value. |
+| [`Text`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption#Text) | Text returns the text of an enumeration value in the JSON of the spec: the value of the spec, or the proto name of a value outside it. |
 | [`Value`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption#Value) | Value returns the text of an enumeration value in the spec. |
 
 The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/specoption).

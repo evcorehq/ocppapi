@@ -88,7 +88,9 @@ const (
 // station's answer back.
 //
 // There is one RPC per message. Its name and its fields are those of OCPP 2.1
-// (Part 2, Messages). The caller does not say which OCPP version the station
+// (Part 2, Messages). Three messages of OCPP 1.6 have no message with the same
+// meaning in OCPP 2.1 and keep their own form: ChangeConfiguration,
+// GetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station
 // speaks: the engine knows it from the WebSocket connection, and writes the
 // message in that version. The comment of each RPC lists its versions.
 //
@@ -425,9 +427,9 @@ type CommandServiceClient interface {
 	// Messages, section 1.85).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
-	// ExtendedTriggerMessage (section 5.17). OCPP 1.6 takes
-	// LogStatusNotification and SignChargingStationCertificate in
-	// ExtendedTriggerMessage, and the others in TriggerMessage.
+	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
+	// LogStatusNotification and SignChargingStationCertificate (Security
+	// Whitepaper, section 5.5), and TriggerMessage the others.
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).
@@ -1060,7 +1062,9 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 // station's answer back.
 //
 // There is one RPC per message. Its name and its fields are those of OCPP 2.1
-// (Part 2, Messages). The caller does not say which OCPP version the station
+// (Part 2, Messages). Three messages of OCPP 1.6 have no message with the same
+// meaning in OCPP 2.1 and keep their own form: ChangeConfiguration,
+// GetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station
 // speaks: the engine knows it from the WebSocket connection, and writes the
 // message in that version. The comment of each RPC lists its versions.
 //
@@ -1397,9 +1401,9 @@ type CommandServiceServer interface {
 	// Messages, section 1.85).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
-	// ExtendedTriggerMessage (section 5.17). OCPP 1.6 takes
-	// LogStatusNotification and SignChargingStationCertificate in
-	// ExtendedTriggerMessage, and the others in TriggerMessage.
+	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
+	// LogStatusNotification and SignChargingStationCertificate (Security
+	// Whitepaper, section 5.5), and TriggerMessage the others.
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).

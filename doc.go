@@ -11,10 +11,19 @@
 //
 //   - [github.com/evcorehq/ocppapi/admin] is the Administration API: the
 //     stations that may connect, and the operators.
+//   - [github.com/evcorehq/ocppapi/command],
+//     [github.com/evcorehq/ocppapi/events] and
+//     [github.com/evcorehq/ocppapi/data] are the Command, Events and Data
+//     APIs. Each serves the stations of every OCPP version.
 //   - [github.com/evcorehq/ocppapi/ocpp16],
 //     [github.com/evcorehq/ocppapi/ocpp201] and
-//     [github.com/evcorehq/ocppapi/ocpp21] group the APIs of one OCPP version.
-//     Each has the packages command, events, data and decider.
+//     [github.com/evcorehq/ocppapi/ocpp21] group what belongs to one OCPP
+//     version: the Decider API, and the events and the stored data of its
+//     stations.
+//   - [github.com/evcorehq/ocppapi/translate] turns a request of the Command
+//     API into the message of the version of the station.
+//   - [github.com/evcorehq/ocppapi/specjson] reads and writes a message as JSON
+//     in the form of the spec.
 //   - [github.com/evcorehq/ocppapi/gateway] is the gateway contract, which
 //     joins the OCPP-J gateway to the core.
 //   - [github.com/evcorehq/ocppapi/openapi] holds the OpenAPI document of the

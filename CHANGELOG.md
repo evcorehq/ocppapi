@@ -8,6 +8,28 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- `CreateStationResponse` and `SetAuthorizationKeyResponse` have
+  `basic_auth_password`: the password that the engine made, in the form of OCPP
+  2.0.1 and 2.1 (Part 2, A00.FR.205). `authorization_key` holds the same
+  password in the form of OCPP 1.6.
+
+### Bug Fixes
+
+- The comments of 16 fields have their `<`, `>` and `>=` back, for example
+  "EvseId SHALL be > 0". The OpenAPI document and the MCP tools show them.
+- A field that had no text of its own, or only that of its type, has the text
+  of the spec tables (Part 2, Messages and Datatypes).
+- The comments hold no AsciiDoc marks, such as ` + ` and `_limit_`.
+- The OpenAPI document and the MCP tools no longer call `data` of DataTransfer
+  "JSON text", because it is any JSON value there. The descriptions of
+  `ControlModeEnumType`, `MobilityNeedsModeEnumType` and `TariffKindEnumType`
+  no longer name UNSPECIFIED.
+- The comments of the Administration API tell which password fits which OCPP
+  version, and how a 2.0.1 or 2.1 station changes its password and its security
+  profile.
+
 ## [v0.6.1] - 2026-12-29
 
 ### Bug Fixes

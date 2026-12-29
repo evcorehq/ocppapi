@@ -7,13 +7,11 @@
 package main
 
 import (
-	"bytes"
 	_ "embed" // The document is part of the program.
 	"encoding/json"
-	"errors"
 	"fmt"
-	"strings"
 
+	"github.com/evcorehq/ocppapi/internal/plugin"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
@@ -32,9 +30,6 @@ const (
 	// timestamp is the one well-known type that the proto uses.
 	timestamp protoreflect.FullName = "google.protobuf.Timestamp"
 )
-
-// errUnsupported is the error of a field type that the plugin does not know.
-var errUnsupported = errors.New("unsupported field type")
 
 // base is the document without the schemas.
 //
@@ -82,8 +77,8 @@ func main() {
 }
 
 // generate writes the document of the gateway contract.
-func generate(plugin *protogen.Plugin) error {
-	plugin.SupportedFeatures = uint64(
+func generate(run *protogen.Plugin) error {
+	run.SupportedFeatures = uint64(
 		pluginpb.CodeGeneratorResponse_FEATURE_PROTO3_OPTIONAL,
 	)
 
@@ -96,7 +91,7 @@ func generate(plugin *protogen.Plugin) error {
 
 	result.Components.Schemas = map[string]*schema{}
 
-	for _, message := range messages(plugin) {
+	for _, message := range messages(run) {
 		definition, err := messageSchema(message)
 		if err != nil {
 			return err
@@ -105,30 +100,15 @@ func generate(plugin *protogen.Plugin) error {
 		result.Components.Schemas[string(message.Desc.Name())] = definition
 	}
 
-	var output bytes.Buffer
-
-	encoder := json.NewEncoder(&output)
-	encoder.SetEscapeHTML(false)
-	encoder.SetIndent("", "  ")
-
-	err = encoder.Encode(result)
-	if err != nil {
-		return fmt.Errorf("encode the document: %w", err)
-	}
-
-	_, err = plugin.NewGeneratedFile(outputFile, "").Write(output.Bytes())
-	if err != nil {
-		return fmt.Errorf("write %s: %w", outputFile, err)
-	}
-
-	return nil
+	//nolint:wrapcheck // the error names the file
+	return plugin.WriteJSON(run, outputFile, result)
 }
 
 // messages returns the messages of the gateway contract.
-func messages(plugin *protogen.Plugin) []*protogen.Message {
+func messages(run *protogen.Plugin) []*protogen.Message {
 	var result []*protogen.Message
 
-	for _, file := range plugin.Files {
+	for _, file := range run.Files {
 		if file.Generate && file.Desc.Package() == contract {
 			result = append(result, file.Messages...)
 		}
@@ -140,7 +120,7 @@ func messages(plugin *protogen.Plugin) []*protogen.Message {
 // messageSchema returns the schema of a message.
 func messageSchema(message *protogen.Message) (*schema, error) {
 	result := newSchema("object")
-	result.Description = text(message.Comments.Leading)
+	result.Description = plugin.Text(message.Comments.Leading)
 	result.Properties = map[string]*schema{}
 
 	for _, field := range message.Fields {
@@ -175,7 +155,7 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 		result = list
 	}
 
-	result.Description = text(field.Comments.Leading)
+	result.Description = plugin.Text(field.Comments.Leading)
 
 	options, found := field.Desc.Options().(*descriptorpb.FieldOptions)
 	result.Deprecated = found && options.GetDeprecated()
@@ -200,7 +180,7 @@ func valueSchema(field *protogen.Field) (*schema, error) {
 	case protoreflect.MessageKind:
 		return reference(field)
 	default:
-		return nil, unsupported(field)
+		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
 	}
 }
 
@@ -212,7 +192,7 @@ func reference(field *protogen.Field) (*schema, error) {
 	case message.FullName() == timestamp:
 		return formatted(typeString, "date-time"), nil
 	case message.ParentFile().Package() != contract:
-		return nil, unsupported(field)
+		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
 	default:
 		result := newSchema("")
 		result.Reference = "#/components/schemas/" + string(message.Name())
@@ -233,20 +213,4 @@ func formatted(jsonType, format string) *schema {
 	result.Format = format
 
 	return result
-}
-
-// unsupported returns the error of a field whose type the plugin does not
-// know.
-func unsupported(field *protogen.Field) error {
-	return fmt.Errorf("%w: %s", errUnsupported, field.Desc.FullName())
-}
-
-// text returns a comment without its line breaks inside a paragraph.
-func text(comment protogen.Comments) string {
-	paragraphs := strings.Split(strings.TrimSpace(string(comment)), "\n\n")
-	for i, paragraph := range paragraphs {
-		paragraphs[i] = strings.Join(strings.Fields(paragraph), " ")
-	}
-
-	return strings.Join(paragraphs, "\n\n")
 }

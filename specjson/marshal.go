@@ -177,5 +177,5 @@ func toEnum(
 		return "", fmt.Errorf("%w: %d", errEnum, number)
 	}
 
-	return textOf(value), nil
+	return specoption.Text(value), nil
 }

@@ -1460,8 +1460,8 @@ func (ConnectorStatusEnumType) EnumDescriptor() ([]byte, []int) {
 
 // ControlModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
 // 3.25). (2.1) Indicates whether EV wants to operate in Dynamic or Scheduled
-// mode. When absent, Scheduled mode is assumed for backwards compatibility. +
-// *ISO 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+// mode. When absent, Scheduled mode is assumed for backwards compatibility.
+// ISO 15118-20: ServiceSelectionReq(SelectedEnergyTransferService)
 type ControlModeEnumType int32
 
 const (
@@ -2929,8 +2929,8 @@ func (GetCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
 // Datatypes, section 3.46). This indicates whether the Charging Station is
-// able to process this request and will send reportchargingprofilesrequest,
-// ReportChargingProfilesRequest messages.
+// able to process this request and will send ReportChargingProfilesRequest
+// messages.
 type GetChargingProfileStatusEnumType int32
 
 const (
@@ -4346,9 +4346,9 @@ func (MessageTriggerEnumType) EnumDescriptor() ([]byte, []int) {
 
 // MobilityNeedsModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
 // section 3.64). (2.1) Value of EVCC indicates that EV determines min/target
-// SOC and departure time. + A value of EVCC_SECC indicates that charging
-// station or CSMS may also update min/target SOC and departure time. + *ISO
-// 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+// SOC and departure time. A value of EVCC_SECC indicates that charging station
+// or CSMS may also update min/target SOC and departure time. ISO 15118-20:
+// ServiceSelectionReq(SelectedEnergyTransferService)
 type MobilityNeedsModeEnumType int32
 
 const (
@@ -5609,14 +5609,14 @@ func (ReadingContextEnumType) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{80}
 }
 
-// ReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
-// 3.83). The _stoppedReason_ is the reason/event that initiated the process
-// of stopping the transaction. It will normally be the user stopping
-// authorization via card (Local or MasterPass) or app (Remote), but it can
-// also be CSMS revoking authorization (DeAuthorized), or disconnecting the EV
-// when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
-// related to technical faults or energy limitations. + MAY only be omitted
-// when _stoppedReason_ is "Local".
+// ReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.83).
+// The stoppedReason is the reason/event that initiated the process of stopping
+// the transaction. It will normally be the user stopping authorization via
+// card (Local or MasterPass) or app (Remote), but it can also be CSMS revoking
+// authorization (DeAuthorized), or disconnecting the EV when TxStopPoint =
+// EVConnected (EVDisconnected). Most other reasons are related to technical
+// faults or energy limitations. MAY only be omitted when stoppedReason is
+// "Local".
 type ReasonEnumType int32
 
 const (
@@ -7501,7 +7501,7 @@ func (VPNEnumType) EnumDescriptor() ([]byte, []int) {
 // defined in ISO 15118-20, such that if it is supplied by an EMSP as a signed
 // EXI message, the conversion from EXI to JSON (in OCPP) and back to EXI (for
 // ISO 15118-20) does not change the digest and therefore does not invalidate
-// the signature. image::images/AbsolutePriceSchedule-Simple.png[].
+// the signature.
 type AbsolutePriceScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Starting point of price schedule.
@@ -7521,15 +7521,18 @@ type AbsolutePriceScheduleType struct {
 	// power profile based on the EnergyFee information from the PriceRule
 	// elements. At most 2000 characters.
 	PriceAlgorithm string `protobuf:"bytes,6,opt,name=price_algorithm,json=priceAlgorithm,proto3" json:"price_algorithm,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule.
+	// Optional. Minimum amount to be billed for the overall charging session
+	// (e.g. including energy, parking, and overstay).
 	MinimumCost *RationalNumberType `protobuf:"bytes,7,opt,name=minimum_cost,json=minimumCost,proto3" json:"minimum_cost,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule.
+	// Optional. Maximum amount to be billed for the overall charging session
+	// (e.g. including energy, parking, and overstay).
 	MaximumCost *RationalNumberType `protobuf:"bytes,8,opt,name=maximum_cost,json=maximumCost,proto3" json:"maximum_cost,omitempty"`
 	// Required. Part of ISO 15118-20 price schedule. At most 1024 items.
 	PriceRuleStacks []*PriceRuleStackType `protobuf:"bytes,9,rep,name=price_rule_stacks,json=priceRuleStacks,proto3" json:"price_rule_stacks,omitempty"`
 	// Optional. Part of ISO 15118-20 price schedule. At most 10 items.
 	TaxRules []*TaxRuleType `protobuf:"bytes,10,rep,name=tax_rules,json=taxRules,proto3" json:"tax_rules,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule.
+	// Optional. A set of overstay rules that allows for escalation of charges
+	// after the overstay is triggered.
 	OverstayRuleList *OverstayRuleListType `protobuf:"bytes,11,opt,name=overstay_rule_list,json=overstayRuleList,proto3" json:"overstay_rule_list,omitempty"`
 	// Optional. Part of ISO 15118-20 price schedule. At most 5 items.
 	AdditionalSelectedServices []*AdditionalSelectedServicesType `protobuf:"bytes,12,rep,name=additional_selected_services,json=additionalSelectedServices,proto3" json:"additional_selected_services,omitempty"`
@@ -7665,23 +7668,23 @@ func (x *AbsolutePriceScheduleType) GetCustomData() string {
 type ACChargingParametersType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Amount of energy requested (in Wh). This includes energy
-	// required for preconditioning. Relates to: + *ISO 15118-2*:
-	// AC_EVChargeParameterType: EAmount + *ISO 15118-20*:
-	// Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The
-	// decimal text, for example "16.5".
+	// required for preconditioning. Relates to: ISO 15118-2:
+	// AC_EVChargeParameterType: EAmount. ISO 15118-20:
+	// Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest. The decimal
+	// text, for example "16.5".
 	EnergyAmount string `protobuf:"bytes,1,opt,name=energy_amount,json=energyAmount,proto3" json:"energy_amount,omitempty"`
 	// Required. Minimum current (amps) supported by the electric vehicle (per
-	// phase). Relates to: + *ISO 15118-2*: AC_EVChargeParameterType:
-	// EVMinCurrent. The decimal text, for example "16.5".
+	// phase). Relates to: ISO 15118-2: AC_EVChargeParameterType: EVMinCurrent.
+	// The decimal text, for example "16.5".
 	EvMinCurrent string `protobuf:"bytes,2,opt,name=ev_min_current,json=evMinCurrent,proto3" json:"ev_min_current,omitempty"`
 	// Required. Maximum current (amps) supported by the electric vehicle (per
-	// phase). Includes cable capacity. Relates to: + *ISO 15118-2*:
+	// phase). Includes cable capacity. Relates to: ISO 15118-2:
 	// AC_EVChargeParameterType: EVMaxCurrent. The decimal text, for example
 	// "16.5".
 	EvMaxCurrent string `protobuf:"bytes,3,opt,name=ev_max_current,json=evMaxCurrent,proto3" json:"ev_max_current,omitempty"`
 	// Required. Maximum voltage supported by the electric vehicle. Relates to:
-	// + *ISO 15118-2*: AC_EVChargeParameterType: EVMaxVoltage. The decimal
-	// text, for example "16.5".
+	// ISO 15118-2: AC_EVChargeParameterType: EVMaxVoltage. The decimal text, for
+	// example "16.5".
 	EvMaxVoltage string `protobuf:"bytes,4,opt,name=ev_max_voltage,json=evMaxVoltage,proto3" json:"ev_max_voltage,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7762,11 +7765,11 @@ type AdditionalInfoType struct {
 	// Required. (2.1) This field specifies the additional IdToken. At most 255
 	// characters.
 	AdditionalIdToken string `protobuf:"bytes,1,opt,name=additional_id_token,json=additionalIdToken,proto3" json:"additional_id_token,omitempty"`
-	// Required. _additionalInfo_ can be used to send extra information to CSMS
-	// in addition to the regular authorization with _IdToken_. _AdditionalInfo_
-	// contains one or more custom _types_, which need to be agreed upon by all
-	// parties involved. When the _type_ is not supported, the CSMS/Charging
-	// Station MAY ignore the _additionalInfo_. At most 50 characters.
+	// Required. additionalInfo can be used to send extra information to CSMS in
+	// addition to the regular authorization with IdToken. AdditionalInfo
+	// contains one or more custom types, which need to be agreed upon by all
+	// parties involved. When the type is not supported, the CSMS/Charging
+	// Station MAY ignore the additionalInfo. At most 50 characters.
 	Type string `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7829,7 +7832,7 @@ func (x *AdditionalInfoType) GetCustomData() string {
 // section 2.4). Part of ISO 15118-20 price schedule.
 type AdditionalSelectedServicesType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Part of ISO 15118-20 price schedule.
+	// Required. Cost of the service.
 	ServiceFee *RationalNumberType `protobuf:"bytes,1,opt,name=service_fee,json=serviceFee,proto3" json:"service_fee,omitempty"`
 	// Required. Human readable string to identify this service. At most 80
 	// characters.
@@ -8117,14 +8120,15 @@ func (x *APNType) GetCustomData() string {
 // Contains the identifier to use for authorization.
 type AuthorizationData struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. This contains the identifier which needs to be stored for
+	// authorization.
 	IdToken *IdTokenType `protobuf:"bytes,1,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
-	// Optional. Contains status information about an identifier. It is advised
-	// to not stop charging for a token that expires during charging, as
-	// ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-	// the status has no end date.
+	// Optional. Required when UpdateType is Full. This contains information
+	// about authorization status, expiry and group id. For a Differential update
+	// the following applies: If this element is present, then this entry SHALL
+	// be added or updated in the Local Authorization List. If this element is
+	// absent, the entry for this IdToken in the Local Authorization List SHALL
+	// be deleted.
 	IdTokenInfo *IdTokenInfoType `protobuf:"bytes,2,opt,name=id_token_info,json=idTokenInfo,proto3" json:"id_token_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8288,9 +8292,9 @@ func (x *BatteryDataType) GetCustomData() string {
 // section 2.9).
 type CertificateHashDataChainType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Information to identify a certificate.
 	CertificateHashData *CertificateHashDataType `protobuf:"bytes,1,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
-	// Required.
+	// Required. Indicates the type of the requested certificate(s).
 	CertificateType GetCertificateIdUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType" json:"certificate_type,omitempty"`
 	// Optional. At most 4 items.
 	ChildCertificateHashData []*CertificateHashDataType `protobuf:"bytes,3,rep,name=child_certificate_hash_data,json=childCertificateHashData,proto3" json:"child_certificate_hash_data,omitempty"`
@@ -8525,46 +8529,38 @@ func (x *ChargingLimitType) GetCustomData() string {
 // ChargingNeedsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.14).
 type ChargingNeedsType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. EV AC charging parameters for ISO 15118-2.
+	// Optional. EV AC charging parameters.
 	AcChargingParameters *ACChargingParametersType `protobuf:"bytes,1,opt,name=ac_charging_parameters,json=acChargingParameters,proto3" json:"ac_charging_parameters,omitempty"`
-	// Optional. (2.1) DERChargingParametersType is used in ChargingNeedsType
-	// during an ISO 15118-20 session for AC_BPT_DER to report the inverter
-	// settings related to DER control that were agreed between EVSE and EV.
-	// Fields starting with "ev" contain values from the EV. Other fields
-	// contain a value that is supported by both EV and EVSE.
-	// DERChargingParametersType type is only relevant in case of an ISO
-	// 15118-20 AC_BPT_DER/AC_DER charging session. NOTE: All these fields have
-	// values greater or equal to zero (i.e. are non-negative)
+	// Optional. (2.1) Additional charging parameters for ISO 15118-20 AC
+	// bidirectional sessions with DER control (AC_BPT_DER).
 	DerChargingParameters *DERChargingParametersType `protobuf:"bytes,2,opt,name=der_charging_parameters,json=derChargingParameters,proto3" json:"der_charging_parameters,omitempty"`
-	// Optional. (2.1) A schedule of the energy amount over time that EV is
-	// willing to discharge. A negative value indicates the willingness to
-	// discharge under specific conditions, a positive value indicates that the
-	// EV currently is not able to offer energy to discharge.
+	// Optional. (2.1) Discharging and associated price offered by EV. Schedule
+	// periods during which EV is willing to discharge have a negative value for
+	// power.
 	EvEnergyOffer *EVEnergyOfferType `protobuf:"bytes,3,opt,name=ev_energy_offer,json=evEnergyOffer,proto3" json:"ev_energy_offer,omitempty"`
-	// Required.
+	// Required. Mode of energy transfer requested by the EV.
 	RequestedEnergyTransfer EnergyTransferModeEnumType `protobuf:"varint,4,opt,name=requested_energy_transfer,json=requestedEnergyTransfer,proto3,enum=ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType" json:"requested_energy_transfer,omitempty"`
-	// Optional. EV DC charging parameters for ISO 15118-2.
+	// Optional. EV DC charging parameters.
 	DcChargingParameters *DCChargingParametersType `protobuf:"bytes,5,opt,name=dc_charging_parameters,json=dcChargingParameters,proto3" json:"dc_charging_parameters,omitempty"`
-	// Optional. Charging parameters for ISO 15118-20, also supporting V2X
-	// charging/discharging.+ All values are greater or equal to zero, with the
-	// exception of EVMinEnergyRequest, EVMaxEnergyRequest,
-	// EVTargetEnergyRequest, EVMinV2XEnergyRequest and EVMaxV2XEnergyRequest.
+	// Optional. (2.1) The list of charging parameters that apply to an ISO
+	// 15118-20 session or any other session that supports bidirectional
+	// charging.
 	V2XChargingParameters *V2XChargingParametersType `protobuf:"bytes,6,opt,name=v2x_charging_parameters,json=v2xChargingParameters,proto3" json:"v2x_charging_parameters,omitempty"`
 	// Optional. (2.1) Modes of energy transfer that are marked as available by
 	// EV.
 	AvailableEnergyTransfer []EnergyTransferModeEnumType `protobuf:"varint,7,rep,packed,name=available_energy_transfer,json=availableEnergyTransfer,proto3,enum=ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType" json:"available_energy_transfer,omitempty"`
 	// Optional. (2.1) Indicates whether EV wants to operate in Dynamic or
 	// Scheduled mode. When absent, Scheduled mode is assumed for backwards
-	// compatibility. + *ISO 15118-20:* +
-	// ServiceSelectionReq(SelectedEnergyTransferService)
+	// compatibility. ISO 15118-20:
+	// ServiceSelectionReq(SelectedEnergyTransferService).
 	ControlMode ControlModeEnumType `protobuf:"varint,8,opt,name=control_mode,json=controlMode,proto3,enum=ocppapi.ocpp21.types.v1.ControlModeEnumType" json:"control_mode,omitempty"`
 	// Optional. (2.1) Value of EVCC indicates that EV determines min/target SOC
-	// and departure time. + A value of EVCC_SECC indicates that charging
-	// station or CSMS may also update min/target SOC and departure time. + *ISO
-	// 15118-20:* + ServiceSelectionReq(SelectedEnergyTransferService)
+	// and departure time. A value of EVCC_SECC indicates that charging station
+	// or CSMS may also update min/target SOC and departure time. ISO 15118-20:
+	// ServiceSelectionReq(SelectedEnergyTransferService).
 	MobilityNeedsMode MobilityNeedsModeEnumType `protobuf:"varint,9,opt,name=mobility_needs_mode,json=mobilityNeedsMode,proto3,enum=ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType" json:"mobility_needs_mode,omitempty"`
-	// Optional. Estimated departure time of the EV. + *ISO 15118-2:*
-	// AC/DC_EVChargeParameterType: DepartureTime + *ISO 15118-20:*
+	// Optional. Estimated departure time of the EV. ISO 15118-2:
+	// AC/DC_EVChargeParameterType: DepartureTime. ISO 15118-20:
 	// Dynamic/Scheduled_SEReqControlModeType: DepartureTIme.
 	DepartureTime *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=departure_time,json=departureTime,proto3" json:"departure_time,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -8686,7 +8682,7 @@ func (x *ChargingNeedsType) GetCustomData() string {
 // period, maximum current during this period etc.
 type ChargingPeriodType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Volume consumed of cost dimension.
+	// Optional. List of volume per cost dimension for this charging period.
 	Dimensions []*CostDimensionType `protobuf:"bytes,1,rep,name=dimensions,proto3" json:"dimensions,omitempty"`
 	// Optional. Unique identifier of the Tariff that was used to calculate
 	// cost. If not provided, then cost was calculated by some other means. At
@@ -8764,8 +8760,7 @@ func (x *ChargingPeriodType) GetCustomData() string {
 // profiles to be selected by a GetChargingProfilesRequest.
 type ChargingProfileCriterionType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Optional. Defines the purpose of the schedule transferred by this profile.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,1,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Optional. Value determining level in hierarchy stack of profiles. Higher
 	// values have precedence over lower values. Lowest level is 0.
@@ -8853,10 +8848,10 @@ func (x *ChargingProfileCriterionType) GetCustomData() string {
 	return ""
 }
 
-// ChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section 2.17).
-// A ChargingProfile consists of 1 to 3 ChargingSchedules with a list of
+// ChargingProfileType is a class (OCPP 2.1 Part 2, Datatypes, section 2.17). A
+// ChargingProfile consists of 1 to 3 ChargingSchedules with a list of
 // ChargingSchedulePeriods, describing the amount of power or current that can
-// be delivered per time interval. image::images/ChargingProfile-Simple.png[].
+// be delivered per time interval.
 type ChargingProfileType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Id of ChargingProfile. Unique within charging station. Id can
@@ -8867,8 +8862,7 @@ type ChargingProfileType struct {
 	// Required. Value determining level in hierarchy stack of profiles. Higher
 	// values have precedence over lower values. Lowest level is 0.
 	StackLevel int32 `protobuf:"varint,2,opt,name=stack_level,json=stackLevel,proto3" json:"stack_level,omitempty"`
-	// Required. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Required. Defines the purpose of the schedule transferred by this profile.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,3,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Required. Indicates the kind of schedule.
 	ChargingProfileKind ChargingProfileKindEnumType `protobuf:"varint,4,opt,name=charging_profile_kind,json=chargingProfileKind,proto3,enum=ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType" json:"charging_profile_kind,omitempty"`
@@ -8885,45 +8879,42 @@ type ChargingProfileType struct {
 	// TxProfile in a SetChargingProfileRequest. The transactionId is used to
 	// match the profile to a specific transaction. At most 36 characters.
 	TransactionId *string `protobuf:"bytes,8,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
-	// Optional. (2.1) Period in seconds that this charging profile remains
-	// valid after the Charging Station has gone offline. After this period the
+	// Optional. (2.1) Period in seconds that this charging profile remains valid
+	// after the Charging Station has gone offline. After this period the
 	// charging profile becomes invalid for as long as it is offline and the
-	// Charging Station reverts back to a valid profile with a lower stack
-	// level. If _invalidAfterOfflineDuration_ is true, then this charging
-	// profile will become permanently invalid. A value of 0 means that the
-	// charging profile is immediately invalid while offline. When the field is
-	// absent, then no timeout applies and the charging profile remains valid
-	// when offline.
+	// Charging Station reverts back to a valid profile with a lower stack level.
+	// If invalidAfterOfflineDuration is true, then this charging profile will
+	// become permanently invalid. A value of 0 means that the charging profile
+	// is immediately invalid while offline. When the field is absent, then no
+	// timeout applies and the charging profile remains valid when offline.
 	MaxOfflineDuration *int32 `protobuf:"varint,9,opt,name=max_offline_duration,json=maxOfflineDuration,proto3,oneof" json:"max_offline_duration,omitempty"`
-	// Required. Charging schedule structure defines a list of charging periods,
-	// as used in: NotifyEVChargingScheduleRequest and ChargingProfileType. When
-	// used in a NotifyEVChargingScheduleRequest only _duration_ and
-	// _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'.
-	// + An ISO 15118-20 session may provide either an _absolutePriceSchedule_
-	// or a _priceLevelSchedule_. An ISO 15118-2 session can only provide
-	// a_salesTariff_ element. The field _digestValue_ is used when price
-	// schedule or sales tariff are signed.
-	// image::images/ChargingSchedule-Simple.png[]. At most 3 items.
+	// Required. Schedule that contains limits for the available power or current
+	// over time. In order to support ISO 15118 schedule negotiation, it supports
+	// at most three schedules with associated tariff to choose from. Having
+	// multiple chargingSchedules is only allowed for charging profiles of
+	// purpose TxProfile in the context of an ISO 15118 charging session. For ISO
+	// 15118 Dynamic Control Mode only one chargingSchedule shall be provided. At
+	// most 3 items.
 	ChargingSchedule []*ChargingScheduleType `protobuf:"bytes,10,rep,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
 	// Optional. (2.1) When set to true this charging profile will not be valid
-	// anymore after being offline for more than _maxOfflineDuration_. + When
-	// absent defaults to false.
+	// anymore after being offline for more than maxOfflineDuration. When absent
+	// defaults to false.
 	InvalidAfterOfflineDuration *bool `protobuf:"varint,11,opt,name=invalid_after_offline_duration,json=invalidAfterOfflineDuration,proto3,oneof" json:"invalid_after_offline_duration,omitempty"`
 	// Optional. (2.1) Interval in seconds after receipt of last update, when to
 	// request a profile update by sending a PullDynamicScheduleUpdateRequest
 	// message. A value of 0 or no value means that no update interval applies.
-	// + Only relevant in a dynamic charging profile.
+	// Only relevant in a dynamic charging profile.
 	DynUpdateInterval *int32 `protobuf:"varint,12,opt,name=dyn_update_interval,json=dynUpdateInterval,proto3,oneof" json:"dyn_update_interval,omitempty"`
-	// Optional. (2.1) Time at which limits or setpoints in this charging
-	// profile were last updated by a PullDynamicScheduleUpdateRequest or
-	// UpdateDynamicScheduleRequest or by an external actor. + Only relevant in
-	// a dynamic charging profile.
+	// Optional. (2.1) Time at which limits or setpoints in this charging profile
+	// were last updated by a PullDynamicScheduleUpdateRequest or
+	// UpdateDynamicScheduleRequest or by an external actor. Only relevant in a
+	// dynamic charging profile.
 	DynUpdateTime *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=dyn_update_time,json=dynUpdateTime,proto3" json:"dyn_update_time,omitempty"`
 	// Optional. (2.1) ISO 15118-20 signature for all price schedules in
-	// _chargingSchedules_. + Note: for 256-bit elliptic curves (like secp256k1)
-	// the ECDSA signature is 512 bits (64 bytes) and for 521-bit curves (like
-	// secp521r1) the signature is 1042 bits. This equals 131 bytes, which can
-	// be encoded as base64 in 176 bytes. At most 256 characters.
+	// chargingSchedules. Note: for 256-bit elliptic curves (like secp256k1) the
+	// ECDSA signature is 512 bits (64 bytes) and for 521-bit curves (like
+	// secp521r1) the signature is 1042 bits. This equals 131 bytes, which can be
+	// encoded as base64 in 176 bytes. At most 256 characters.
 	PriceScheduleSignature *string `protobuf:"bytes,14,opt,name=price_schedule_signature,json=priceScheduleSignature,proto3,oneof" json:"price_schedule_signature,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,15,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9070,32 +9061,31 @@ func (x *ChargingProfileType) GetCustomData() string {
 // 2.18). Charging schedule period structure defines a time period in a
 // charging schedule. It is used in: CompositeScheduleType and in
 // ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-// _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+// startPeriod, limit, limit_L2, limit_L3 are relevant.
 type ChargingSchedulePeriodType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Start of the period, in seconds from the start of schedule. The
 	// value of StartPeriod also defines the stop time of the previous period.
 	StartPeriod int32 `protobuf:"varint,1,opt,name=start_period,json=startPeriod,proto3" json:"start_period,omitempty"`
-	// Optional. Optional only when not required by the _operationMode_, as in
+	// Optional. Optional only when not required by the operationMode, as in
 	// CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency,
-	// LocalLoadBalancing. + Charging rate limit during the schedule period, in
-	// the applicable _chargingRateUnit_. This SHOULD be a non-negative value; a
+	// LocalLoadBalancing. Charging rate limit during the schedule period, in the
+	// applicable chargingRateUnit. This SHOULD be a non-negative value; a
 	// negative value is only supported for backwards compatibility with older
 	// systems that use a negative value to specify a discharging limit. When
-	// using _chargingRateUnit_ = `W`, this field represents the sum of the
-	// power of all phases, unless values are provided for L2 and L3, in which
-	// case this field represents phase L1. The decimal text, for example
-	// "16.5".
+	// using chargingRateUnit = `W`, this field represents the sum of the power
+	// of all phases, unless values are provided for L2 and L3, in which case
+	// this field represents phase L1. The decimal text, for example "16.5".
 	Limit *string `protobuf:"bytes,2,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// Optional. (2.1) Charging rate limit on phase L2 in the applicable
-	// _chargingRateUnit_. The decimal text, for example "16.5".
+	// chargingRateUnit. The decimal text, for example "16.5".
 	LimitL2 *string `protobuf:"bytes,3,opt,name=limit_l2,json=limit_L2,proto3,oneof" json:"limit_l2,omitempty"`
 	// Optional. (2.1) Charging rate limit on phase L3 in the applicable
-	// _chargingRateUnit_. The decimal text, for example "16.5".
+	// chargingRateUnit. The decimal text, for example "16.5".
 	LimitL3 *string `protobuf:"bytes,4,opt,name=limit_l3,json=limit_L3,proto3,oneof" json:"limit_l3,omitempty"`
-	// Optional. The number of phases that can be used for charging. + For a DC
-	// EVSE this field should be omitted. + For an AC EVSE a default value of
-	// _numberPhases_ = 3 will be assumed if the field is absent.
+	// Optional. The number of phases that can be used for charging. For a DC
+	// EVSE this field should be omitted. For an AC EVSE a default value of
+	// numberPhases = 3 will be assumed if the field is absent.
 	NumberPhases *int32 `protobuf:"varint,5,opt,name=number_phases,json=numberPhases,proto3,oneof" json:"number_phases,omitempty"`
 	// Optional. Values: 1..3, Used if numberPhases=1 and if the EVSE is capable
 	// of switching the phase connected to the EV, i.e.
@@ -9104,45 +9094,45 @@ type ChargingSchedulePeriodType struct {
 	// phaseToUse is omitted, the Charging Station / EVSE will make the
 	// selection on its own.
 	PhaseToUse *int32 `protobuf:"varint,6,opt,name=phase_to_use,json=phaseToUse,proto3,oneof" json:"phase_to_use,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ that the EV is allowed to
+	// Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to
 	// discharge with. Note, these are negative values in order to be consistent
-	// with _setpoint_, which can be positive and negative. + For AC this field
+	// with setpoint, which can be positive and negative. For AC this field
 	// represents the sum of all phases, unless values are provided for L2 and
 	// L3, in which case this field represents phase L1. The decimal text, for
 	// example "16.5".
 	DischargeLimit *string `protobuf:"bytes,7,opt,name=discharge_limit,json=dischargeLimit,proto3,oneof" json:"discharge_limit,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ on phase L2 that the EV is
+	// Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is
 	// allowed to discharge with. The decimal text, for example "16.5".
 	DischargeLimitL2 *string `protobuf:"bytes,8,opt,name=discharge_limit_l2,json=dischargeLimit_L2,proto3,oneof" json:"discharge_limit_l2,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ on phase L3 that the EV is
+	// Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is
 	// allowed to discharge with. The decimal text, for example "16.5".
 	DischargeLimitL3 *string `protobuf:"bytes,9,opt,name=discharge_limit_l3,json=dischargeLimit_L3,proto3,oneof" json:"discharge_limit_l3,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// as close as possible. Use negative values for discharging. + When a limit
-	// and/or _dischargeLimit_ are given the overshoot when following _setpoint_
-	// must remain within these values. This field represents the sum of all
-	// phases, unless values are provided for L2 and L3, in which case this
-	// field represents phase L1. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as
+	// close as possible. Use negative values for discharging. When a limit
+	// and/or dischargeLimit are given the overshoot when following setpoint must
+	// remain within these values. This field represents the sum of all phases,
+	// unless values are provided for L2 and L3, in which case this field
+	// represents phase L1. The decimal text, for example "16.5".
 	Setpoint *string `protobuf:"bytes,10,opt,name=setpoint,proto3,oneof" json:"setpoint,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// on phase L2 as close as possible. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+	// phase L2 as close as possible. The decimal text, for example "16.5".
 	SetpointL2 *string `protobuf:"bytes,11,opt,name=setpoint_l2,json=setpoint_L2,proto3,oneof" json:"setpoint_l2,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// on phase L3 as close as possible. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+	// phase L3 as close as possible. The decimal text, for example "16.5".
 	SetpointL3 *string `protobuf:"bytes,12,opt,name=setpoint_l3,json=setpoint_L3,proto3,oneof" json:"setpoint_l3,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow as closely as possible.
+	// chargingRateUnit that the EV should follow as closely as possible.
 	// Positive values for inductive, negative for capacitive reactive power or
-	// current. + This field represents the sum of all phases, unless values are
+	// current. This field represents the sum of all phases, unless values are
 	// provided for L2 and L3, in which case this field represents phase L1. The
 	// decimal text, for example "16.5".
 	SetpointReactive *string `protobuf:"bytes,13,opt,name=setpoint_reactive,json=setpointReactive,proto3,oneof" json:"setpoint_reactive,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow on phase L2 as closely as
+	// chargingRateUnit that the EV should follow on phase L2 as closely as
 	// possible. The decimal text, for example "16.5".
 	SetpointReactiveL2 *string `protobuf:"bytes,14,opt,name=setpoint_reactive_l2,json=setpointReactive_L2,proto3,oneof" json:"setpoint_reactive_l2,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow on phase L3 as closely as
+	// chargingRateUnit that the EV should follow on phase L3 as closely as
 	// possible. The decimal text, for example "16.5".
 	SetpointReactiveL3 *string `protobuf:"bytes,15,opt,name=setpoint_reactive_l3,json=setpointReactive_L3,proto3,oneof" json:"setpoint_reactive_l3,omitempty"`
 	// Optional. (2.1) If true, the EV should attempt to keep the BMS
@@ -9152,11 +9142,11 @@ type ChargingSchedulePeriodType struct {
 	// associated with this transaction. Default value when absent is false.
 	EvseSleep *bool `protobuf:"varint,17,opt,name=evse_sleep,json=evseSleep,proto3,oneof" json:"evse_sleep,omitempty"`
 	// Optional. (2.1) Power value that, when present, is used as a baseline on
-	// top of which values from _v2xFreqWattCurve_ and _v2xSignalWattCurve_ are
+	// top of which values from v2xFreqWattCurve and v2xSignalWattCurve are
 	// added. The decimal text, for example "16.5".
 	V2XBaseline *string `protobuf:"bytes,18,opt,name=v2x_baseline,json=v2xBaseline,proto3,oneof" json:"v2x_baseline,omitempty"`
 	// Optional. (2.1) Charging operation mode to use during this time interval.
-	// When absent defaults to `ChargingOnly`.
+	// When absent defaults to ChargingOnly.
 	OperationMode OperationModeEnumType `protobuf:"varint,19,opt,name=operation_mode,json=operationMode,proto3,enum=ocppapi.ocpp21.types.v1.OperationModeEnumType" json:"operation_mode,omitempty"`
 	// Optional. (2.1) A point of a frequency-watt curve. At most 20 items.
 	V2XFreqWattCurve []*V2XFreqWattPointType `protobuf:"bytes,20,rep,name=v2x_freq_watt_curve,json=v2xFreqWattCurve,proto3" json:"v2x_freq_watt_curve,omitempty"`
@@ -9355,17 +9345,17 @@ func (x *ChargingSchedulePeriodType) GetCustomData() string {
 // ChargingScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section 2.19).
 // Charging schedule structure defines a list of charging periods, as used in:
 // NotifyEVChargingScheduleRequest and ChargingProfileType. When used in a
-// NotifyEVChargingScheduleRequest only _duration_ and
-// _chargingSchedulePeriod_ are relevant and _chargingRateUnit_ must be 'W'. +
-// An ISO 15118-20 session may provide either an _absolutePriceSchedule_ or a
-// _priceLevelSchedule_. An ISO 15118-2 session can only provide
-// a_salesTariff_ element. The field _digestValue_ is used when price schedule
-// or sales tariff are signed. image::images/ChargingSchedule-Simple.png[].
+// NotifyEVChargingScheduleRequest only duration and chargingSchedulePeriod are
+// relevant and chargingRateUnit must be 'W'. An ISO 15118-20 session may
+// provide either an absolutePriceSchedule or a priceLevelSchedule. An ISO
+// 15118-2 session can only provide a salesTariff element. The field
+// digestValue is used when price schedule or sales tariff are signed.
 type ChargingScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Id of the charging schedule.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Optional.
+	// Optional. (2.1) When present and SoC of EV is greater than or equal to
+	// soc, then charging limit or setpoint will be capped to the value of limit.
 	LimitAtSoC *LimitAtSoCType `protobuf:"bytes,2,opt,name=limit_at_so_c,json=limitAtSoC,proto3" json:"limit_at_so_c,omitempty"`
 	// Optional. Starting point of an absolute schedule or recurring schedule.
 	StartSchedule *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=start_schedule,json=startSchedule,proto3" json:"start_schedule,omitempty"`
@@ -9373,8 +9363,7 @@ type ChargingScheduleType struct {
 	// is left empty, the last period will continue indefinitely or until end of
 	// the transaction in case startSchedule is absent.
 	Duration *int32 `protobuf:"varint,4,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	// Required. The unit of measure in which limits and setpoints are
-	// expressed.
+	// Required. The unit of measure in which limits and setpoints are expressed.
 	ChargingRateUnit ChargingRateUnitEnumType `protobuf:"varint,5,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType" json:"charging_rate_unit,omitempty"`
 	// Optional. Minimum charging rate supported by the EV. The unit of measure
 	// is defined by the chargingRateUnit. This parameter is intended to be used
@@ -9392,36 +9381,25 @@ type ChargingScheduleType struct {
 	// most 88 characters.
 	DigestValue *string `protobuf:"bytes,9,opt,name=digest_value,json=digestValue,proto3,oneof" json:"digest_value,omitempty"`
 	// Optional. (2.1) Defaults to false. When true, disregard time zone offset
-	// in dateTime fields of _ChargingScheduleType_ and use unqualified local
-	// time at Charging Station instead. This allows the same `Absolute` or
+	// in dateTime fields of ChargingScheduleType and use unqualified local time
+	// at Charging Station instead. This allows the same `Absolute` or
 	// `Recurring` charging profile to be used in both summer and winter time.
 	UseLocalTime *bool `protobuf:"varint,10,opt,name=use_local_time,json=useLocalTime,proto3,oneof" json:"use_local_time,omitempty"`
-	// Required. Charging schedule period structure defines a time period in a
-	// charging schedule. It is used in: CompositeScheduleType and in
-	// ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-	// _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant. At most 1024
-	// items.
+	// Required. List of ChargingSchedulePeriod elements defining maximum power
+	// or current usage over time. The maximum number of periods, that is
+	// supported by the Charging Station, if less than 1024, is set by device
+	// model variable SmartChargingCtrlr.PeriodsPerSchedule. At most 1024 items.
 	ChargingSchedulePeriod []*ChargingSchedulePeriodType `protobuf:"bytes,11,rep,name=charging_schedule_period,json=chargingSchedulePeriod,proto3" json:"charging_schedule_period,omitempty"`
-	// Optional. (2.1) Defaults to 0. When _randomizedDelay_ not equals zero,
-	// then the start of each ChargingSchedulePeriodType is delayed by a
-	// randomly chosen number of seconds between 0 and _randomizedDelay_. Only
-	// allowed for TxProfile and TxDefaultProfile.
+	// Optional. (2.1) Defaults to 0. When randomizedDelay not equals zero, then
+	// the start of each ChargingSchedulePeriodType is delayed by a randomly
+	// chosen number of seconds between 0 and randomizedDelay. Only allowed for
+	// TxProfile and TxDefaultProfile.
 	RandomizedDelay *int32 `protobuf:"varint,12,opt,name=randomized_delay,json=randomizedDelay,proto3,oneof" json:"randomized_delay,omitempty"`
-	// Optional. A SalesTariff provided by a Mobility Operator (EMSP) . NOTE:
-	// This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.
+	// Optional. Sales tariff for charging associated with this schedule.
 	SalesTariff *SalesTariffType `protobuf:"bytes,13,opt,name=sales_tariff,json=salesTariff,proto3" json:"sales_tariff,omitempty"`
-	// Optional. The AbsolutePriceScheduleType is modeled after the same type
-	// that is defined in ISO 15118-20, such that if it is supplied by an EMSP
-	// as a signed EXI message, the conversion from EXI to JSON (in OCPP) and
-	// back to EXI (for ISO 15118-20) does not change the digest and therefore
-	// does not invalidate the signature.
-	// image::images/AbsolutePriceSchedule-Simple.png[].
+	// Optional. (2.1) The ISO 15118-20 absolute price schedule.
 	AbsolutePriceSchedule *AbsolutePriceScheduleType `protobuf:"bytes,14,opt,name=absolute_price_schedule,json=absolutePriceSchedule,proto3" json:"absolute_price_schedule,omitempty"`
-	// Optional. The PriceLevelScheduleType is modeled after the same type that
-	// is defined in ISO 15118-20, such that if it is supplied by an EMSP as a
-	// signed EXI message, the conversion from EXI to JSON (in OCPP) and back to
-	// EXI (for ISO 15118-20) does not change the digest and therefore does not
-	// invalidate the signature.
+	// Optional. (2.1) The ISO 15118-20 price level schedule.
 	PriceLevelSchedule *PriceLevelScheduleType `protobuf:"bytes,15,opt,name=price_level_schedule,json=priceLevelSchedule,proto3" json:"price_level_schedule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,16,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9576,10 +9554,10 @@ func (x *ChargingScheduleType) GetCustomData() string {
 // profiles.
 type ChargingScheduleUpdateType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Optional only when not required by the _operationMode_, as in
+	// Optional. Optional only when not required by the operationMode, as in
 	// CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency,
-	// LocalLoadBalancing. + Charging rate limit during the schedule period, in
-	// the applicable _chargingRateUnit_. This SHOULD be a non-negative value; a
+	// LocalLoadBalancing. Charging rate limit during the schedule period, in the
+	// applicable chargingRateUnit. This SHOULD be a non-negative value; a
 	// negative value is only supported for backwards compatibility with older
 	// systems that use a negative value to specify a discharging limit. For AC
 	// this field represents the sum of all phases, unless values are provided
@@ -9587,50 +9565,50 @@ type ChargingScheduleUpdateType struct {
 	// text, for example "16.5".
 	Limit *string `protobuf:"bytes,1,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// Optional. (2.1) Charging rate limit on phase L2 in the applicable
-	// _chargingRateUnit_. The decimal text, for example "16.5".
+	// chargingRateUnit. The decimal text, for example "16.5".
 	LimitL2 *string `protobuf:"bytes,2,opt,name=limit_l2,json=limit_L2,proto3,oneof" json:"limit_l2,omitempty"`
 	// Optional. (2.1) Charging rate limit on phase L3 in the applicable
-	// _chargingRateUnit_. The decimal text, for example "16.5".
+	// chargingRateUnit. The decimal text, for example "16.5".
 	LimitL3 *string `protobuf:"bytes,3,opt,name=limit_l3,json=limit_L3,proto3,oneof" json:"limit_l3,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ that the EV is allowed to
+	// Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to
 	// discharge with. Note, these are negative values in order to be consistent
-	// with _setpoint_, which can be positive and negative. + For AC this field
+	// with setpoint, which can be positive and negative. For AC this field
 	// represents the sum of all phases, unless values are provided for L2 and
 	// L3, in which case this field represents phase L1. The decimal text, for
 	// example "16.5".
 	DischargeLimit *string `protobuf:"bytes,4,opt,name=discharge_limit,json=dischargeLimit,proto3,oneof" json:"discharge_limit,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ on phase L2 that the EV is
+	// Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is
 	// allowed to discharge with. The decimal text, for example "16.5".
 	DischargeLimitL2 *string `protobuf:"bytes,5,opt,name=discharge_limit_l2,json=dischargeLimit_L2,proto3,oneof" json:"discharge_limit_l2,omitempty"`
-	// Optional. (2.1) Limit in _chargingRateUnit_ on phase L3 that the EV is
+	// Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is
 	// allowed to discharge with. The decimal text, for example "16.5".
 	DischargeLimitL3 *string `protobuf:"bytes,6,opt,name=discharge_limit_l3,json=dischargeLimit_L3,proto3,oneof" json:"discharge_limit_l3,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// as close as possible. Use negative values for discharging. + When a limit
-	// and/or _dischargeLimit_ are given the overshoot when following _setpoint_
-	// must remain within these values. This field represents the sum of all
-	// phases, unless values are provided for L2 and L3, in which case this
-	// field represents phase L1. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as
+	// close as possible. Use negative values for discharging. When a limit
+	// and/or dischargeLimit are given the overshoot when following setpoint must
+	// remain within these values. This field represents the sum of all phases,
+	// unless values are provided for L2 and L3, in which case this field
+	// represents phase L1. The decimal text, for example "16.5".
 	Setpoint *string `protobuf:"bytes,7,opt,name=setpoint,proto3,oneof" json:"setpoint,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// on phase L2 as close as possible. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+	// phase L2 as close as possible. The decimal text, for example "16.5".
 	SetpointL2 *string `protobuf:"bytes,8,opt,name=setpoint_l2,json=setpoint_L2,proto3,oneof" json:"setpoint_l2,omitempty"`
-	// Optional. (2.1) Setpoint in _chargingRateUnit_ that the EV should follow
-	// on phase L3 as close as possible. The decimal text, for example "16.5".
+	// Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on
+	// phase L3 as close as possible. The decimal text, for example "16.5".
 	SetpointL3 *string `protobuf:"bytes,9,opt,name=setpoint_l3,json=setpoint_L3,proto3,oneof" json:"setpoint_l3,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow as closely as possible.
+	// chargingRateUnit that the EV should follow as closely as possible.
 	// Positive values for inductive, negative for capacitive reactive power or
-	// current. + This field represents the sum of all phases, unless values are
+	// current. This field represents the sum of all phases, unless values are
 	// provided for L2 and L3, in which case this field represents phase L1. The
 	// decimal text, for example "16.5".
 	SetpointReactive *string `protobuf:"bytes,10,opt,name=setpoint_reactive,json=setpointReactive,proto3,oneof" json:"setpoint_reactive,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow on phase L2 as closely as
+	// chargingRateUnit that the EV should follow on phase L2 as closely as
 	// possible. The decimal text, for example "16.5".
 	SetpointReactiveL2 *string `protobuf:"bytes,11,opt,name=setpoint_reactive_l2,json=setpointReactive_L2,proto3,oneof" json:"setpoint_reactive_l2,omitempty"`
 	// Optional. (2.1) Setpoint for reactive power (or current) in
-	// _chargingRateUnit_ that the EV should follow on phase L3 as closely as
+	// chargingRateUnit that the EV should follow on phase L3 as closely as
 	// possible. The decimal text, for example "16.5".
 	SetpointReactiveL3 *string `protobuf:"bytes,12,opt,name=setpoint_reactive_l3,json=setpointReactive_L3,proto3,oneof" json:"setpoint_reactive_l3,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -9768,8 +9746,7 @@ type ChargingStationType struct {
 	SerialNumber *string `protobuf:"bytes,1,opt,name=serial_number,json=serialNumber,proto3,oneof" json:"serial_number,omitempty"`
 	// Required. Defines the model of the device. At most 20 characters.
 	Model string `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
-	// Optional. Defines parameters required for initiating and maintaining
-	// wireless communication with other devices.
+	// Optional. Defines the functional parameters of a communication link.
 	Modem *ModemType `protobuf:"bytes,3,opt,name=modem,proto3" json:"modem,omitempty"`
 	// Required. Identifies the vendor (not necessarily in a unique manner). At
 	// most 50 characters.
@@ -9866,8 +9843,8 @@ type ClearChargingProfileType struct {
 	// applies to all charging profiles that match the other criteria in the
 	// request.
 	EvseId *int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Optional. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Optional. Specifies to purpose of the charging profiles that will be
+	// cleared, if they meet the other criteria in the request.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,2,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Optional. Specifies the stackLevel for which charging profiles will be
 	// cleared, if they meet the other criteria in the request.
@@ -10017,11 +9994,11 @@ type ClearTariffsResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *StatusInfoType `protobuf:"bytes,1,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
-	// Optional. Id of tariff for which _status_ is reported. If no tariffs were
-	// found, then this field is absent, and _status_ will be `NoTariff`. At
-	// most 60 characters.
+	// Optional. Id of tariff for which status is reported. If no tariffs were
+	// found, then this field is absent, and status will be `NoTariff`. At most
+	// 60 characters.
 	TariffId *string `protobuf:"bytes,2,opt,name=tariff_id,json=tariffId,proto3,oneof" json:"tariff_id,omitempty"`
-	// Required.
+	// Required. The result for this tariff.
 	Status TariffClearStatusEnumType `protobuf:"varint,3,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.TariffClearStatusEnumType" json:"status,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10091,7 +10068,8 @@ func (x *ClearTariffsResultType) GetCustomData() string {
 // physical or logical component.
 type ComponentType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Electric Vehicle Supply Equipment.
+	// Optional. Specifies the EVSE when component is located at EVSE level, also
+	// specifies the connector when component is located at Connector level.
 	Evse *EVSEType `protobuf:"bytes,1,opt,name=evse,proto3" json:"evse,omitempty"`
 	// Required. Name of the component. Name should be taken from the list of
 	// standardized component names whenever possible. Case Insensitive.
@@ -10170,9 +10148,9 @@ func (x *ComponentType) GetCustomData() string {
 // characteristics.
 type ComponentVariableType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which a report of Variable is requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Optional. Reference key to a component-variable.
+	// Optional. Variable for which the report is requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10235,19 +10213,17 @@ func (x *ComponentVariableType) GetCustomData() string {
 // 2.27).
 type CompositeScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. The EVSE that the schedule is for.
 	EvseId int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Required.
+	// Required. Duration of the schedule in seconds.
 	Duration int32 `protobuf:"varint,2,opt,name=duration,proto3" json:"duration,omitempty"`
-	// Required.
+	// Required. The time at which the schedule starts.
 	ScheduleStart *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=schedule_start,json=scheduleStart,proto3" json:"schedule_start,omitempty"`
 	// Required. The unit of measure in which limits and setpoints are
 	// expressed.
 	ChargingRateUnit ChargingRateUnitEnumType `protobuf:"varint,4,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType" json:"charging_rate_unit,omitempty"`
-	// Required. Charging schedule period structure defines a time period in a
-	// charging schedule. It is used in: CompositeScheduleType and in
-	// ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
-	// _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+	// Required. List of ChargingSchedulePeriod elements defining maximum power
+	// or current over time.
 	ChargingSchedulePeriod []*ChargingSchedulePeriodType `protobuf:"bytes,5,rep,name=charging_schedule_period,json=chargingSchedulePeriod,proto3" json:"charging_schedule_period,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10333,7 +10309,7 @@ type ConstantStreamDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Uniquely identifies the stream.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Required.
+	// Required. Max time and items parameters.
 	Params *PeriodicEventStreamParamsType `protobuf:"bytes,2,opt,name=params,proto3" json:"params,omitempty"`
 	// Required. Id of monitor used to report his event. It can be a
 	// preconfigured or hardwired monitor.
@@ -10469,20 +10445,20 @@ func (x *ConsumptionCostType) GetCustomData() string {
 }
 
 // CostDetailsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.30).
-// CostDetailsType contains the cost as calculated by Charging Station based
-// on provided TariffType. NOTE: Reservation is not shown as a
-// _chargingPeriod_, because it took place outside of the transaction.
+// CostDetailsType contains the cost as calculated by Charging Station based on
+// provided TariffType. NOTE: Reservation is not shown as a chargingPeriod,
+// because it took place outside of the transaction.
 type CostDetailsType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. A ChargingPeriodType consists of a start time, and a list of
-	// possible values that influence this period, for example: amount of energy
-	// charged this period, maximum current during this period etc.
+	// Optional. List of Charging Periods that make up this charging session. A
+	// finished session has of 1 or more periods, where each period has a
+	// different list of dimensions that determined the price. When sent as a
+	// running cost update during a transaction chargingPeriods are omitted.
 	ChargingPeriods []*ChargingPeriodType `protobuf:"bytes,1,rep,name=charging_periods,json=chargingPeriods,proto3" json:"charging_periods,omitempty"`
-	// Required. This contains the cost calculated during a transaction. It is
-	// used both for running cost and final cost of the transaction.
+	// Required. Total sum of all the costs of this transaction in the specified
+	// currency.
 	TotalCost *TotalCostType `protobuf:"bytes,2,opt,name=total_cost,json=totalCost,proto3" json:"total_cost,omitempty"`
-	// Required. This contains the calculated usage of energy, charging time and
-	// idle time during a transaction.
+	// Required. Total usage of energy and time.
 	TotalUsage *TotalUsageType `protobuf:"bytes,3,opt,name=total_usage,json=totalUsage,proto3" json:"total_usage,omitempty"`
 	// Optional. If set to true, then Charging Station has failed to calculate
 	// the cost.
@@ -10714,38 +10690,36 @@ func (x *CostType) GetCustomData() string {
 type DCChargingParametersType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Maximum current (in A) supported by the electric vehicle.
-	// Includes cable capacity. Relates to: + *ISO 15118-2*:
+	// Includes cable capacity. Relates to: ISO 15118-2:
 	// DC_EVChargeParameterType:EVMaximumCurrentLimit. The decimal text, for
 	// example "16.5".
 	EvMaxCurrent string `protobuf:"bytes,1,opt,name=ev_max_current,json=evMaxCurrent,proto3" json:"ev_max_current,omitempty"`
 	// Required. Maximum voltage supported by the electric vehicle. Relates to:
-	// + *ISO 15118-2*: DC_EVChargeParameterType: EVMaximumVoltageLimit. The
-	// decimal text, for example "16.5".
-	EvMaxVoltage string `protobuf:"bytes,2,opt,name=ev_max_voltage,json=evMaxVoltage,proto3" json:"ev_max_voltage,omitempty"`
-	// Optional. Maximum power (in W) supported by the electric vehicle.
-	// Required for DC charging. Relates to: + *ISO 15118-2*:
-	// DC_EVChargeParameterType: EVMaximumPowerLimit. The decimal text, for
-	// example "16.5".
-	EvMaxPower *string `protobuf:"bytes,3,opt,name=ev_max_power,json=evMaxPower,proto3,oneof" json:"ev_max_power,omitempty"`
-	// Optional. Capacity of the electric vehicle battery (in Wh). Relates to: +
-	// *ISO 15118-2*: DC_EVChargeParameterType: EVEnergyCapacity. The decimal
+	// ISO 15118-2: DC_EVChargeParameterType: EVMaximumVoltageLimit. The decimal
 	// text, for example "16.5".
+	EvMaxVoltage string `protobuf:"bytes,2,opt,name=ev_max_voltage,json=evMaxVoltage,proto3" json:"ev_max_voltage,omitempty"`
+	// Optional. Maximum power (in W) supported by the electric vehicle. Required
+	// for DC charging. Relates to: ISO 15118-2: DC_EVChargeParameterType:
+	// EVMaximumPowerLimit. The decimal text, for example "16.5".
+	EvMaxPower *string `protobuf:"bytes,3,opt,name=ev_max_power,json=evMaxPower,proto3,oneof" json:"ev_max_power,omitempty"`
+	// Optional. Capacity of the electric vehicle battery (in Wh). Relates to:
+	// ISO 15118-2: DC_EVChargeParameterType: EVEnergyCapacity. The decimal text,
+	// for example "16.5".
 	EvEnergyCapacity *string `protobuf:"bytes,4,opt,name=ev_energy_capacity,json=evEnergyCapacity,proto3,oneof" json:"ev_energy_capacity,omitempty"`
-	// Optional. Amount of energy requested (in Wh). This inludes energy
-	// required for preconditioning. Relates to: + *ISO 15118-2*:
-	// DC_EVChargeParameterType: EVEnergyRequest. The decimal text, for example
-	// "16.5".
+	// Optional. Amount of energy requested (in Wh). This inludes energy required
+	// for preconditioning. Relates to: ISO 15118-2: DC_EVChargeParameterType:
+	// EVEnergyRequest. The decimal text, for example "16.5".
 	EnergyAmount *string `protobuf:"bytes,5,opt,name=energy_amount,json=energyAmount,proto3,oneof" json:"energy_amount,omitempty"`
 	// Optional. Energy available in the battery (in percent of the battery
-	// capacity) Relates to: + *ISO 15118-2*: DC_EVChargeParameterType:
-	// DC_EVStatus: EVRESSSOC.
+	// capacity) Relates to: ISO 15118-2: DC_EVChargeParameterType: DC_EVStatus:
+	// EVRESSSOC.
 	StateOfCharge *int32 `protobuf:"varint,6,opt,name=state_of_charge,json=stateOfCharge,proto3,oneof" json:"state_of_charge,omitempty"`
 	// Optional. Percentage of SoC at which the EV considers the battery fully
-	// charged. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:
+	// charged. (possible values: 0 - 100) Relates to: ISO 15118-2:
 	// DC_EVChargeParameterType: FullSOC.
 	FullSoC *int32 `protobuf:"varint,7,opt,name=full_so_c,json=fullSoC,proto3,oneof" json:"full_so_c,omitempty"`
 	// Optional. Percentage of SoC at which the EV considers a fast charging
-	// process to end. (possible values: 0 - 100) Relates to: + *ISO 15118-2*:
+	// process to end. (possible values: 0 - 100) Relates to: ISO 15118-2:
 	// DC_EVChargeParameterType: BulkSOC.
 	BulkSoC *int32 `protobuf:"varint,8,opt,name=bulk_so_c,json=bulkSoC,proto3,oneof" json:"bulk_so_c,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -10858,217 +10832,214 @@ func (x *DCChargingParametersType) GetCustomData() string {
 // are non-negative)
 type DERChargingParametersType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. DER control functions supported by EV. + *ISO 15118-20*:
+	// Optional. DER control functions supported by EV. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType:DERControlFunctions (bitmap)
 	EvSupportedDerControl []DERControlEnumType `protobuf:"varint,1,rep,packed,name=ev_supported_der_control,json=evSupportedDERControl,proto3,enum=ocppapi.ocpp21.types.v1.DERControlEnumType" json:"ev_supported_der_control,omitempty"`
 	// Optional. Rated maximum injected active power by EV, at specified
-	// over-excited power factor (overExcitedPowerFactor). + It can also be
-	// defined as the rated maximum discharge power at the rated minimum
-	// injected reactive power value. This means that if the EV is providing
-	// reactive power support, and it is requested to discharge at max power
-	// (e.g. to satisfy an EMS request), the EV may override the request and
-	// discharge up to overExcitedMaximumDischargePower to meet the minimum
-	// reactive power requirements. + Corresponds to the WOvPF attribute in IEC
-	// 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// over-excited power factor (overExcitedPowerFactor). It can also be defined
+	// as the rated maximum discharge power at the rated minimum injected
+	// reactive power value. This means that if the EV is providing reactive
+	// power support, and it is requested to discharge at max power (e.g. to
+	// satisfy an EMS request), the EV may override the request and discharge up
+	// to overExcitedMaximumDischargePower to meet the minimum reactive power
+	// requirements. Corresponds to the WOvPF attribute in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVOverExcitedMaximumDischargePower. The decimal text, for example "16.5".
 	EvOverExcitedMaxDischargePower *string `protobuf:"bytes,2,opt,name=ev_over_excited_max_discharge_power,json=evOverExcitedMaxDischargePower,proto3,oneof" json:"ev_over_excited_max_discharge_power,omitempty"`
 	// Optional. EV power factor when injecting (over excited) the minimum
-	// reactive power. + Corresponds to the OvPF attribute in IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// reactive power. Corresponds to the OvPF attribute in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVOverExcitedPowerFactor. The decimal text, for example "16.5".
 	EvOverExcitedPowerFactor *string `protobuf:"bytes,3,opt,name=ev_over_excited_power_factor,json=evOverExcitedPowerFactor,proto3,oneof" json:"ev_over_excited_power_factor,omitempty"`
-	// Optional. Rated maximum injected active power by EV supported at
-	// specified under-excited power factor (EVUnderExcitedPowerFactor). + It
-	// can also be defined as the rated maximum dischargePower at the rated
-	// minimum absorbed reactive power value. This means that if the EV is
-	// providing reactive power support, and it is requested to discharge at max
-	// power (e.g. to satisfy an EMS request), the EV may override the request
-	// and discharge up to underExcitedMaximumDischargePower to meet the minimum
-	// reactive power requirements. + This corresponds to the WUnPF attribute in
-	// the IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-	// EVUnderExcitedMaximumDischargePower. The decimal text, for example
-	// "16.5".
+	// Optional. Rated maximum injected active power by EV supported at specified
+	// under-excited power factor (EVUnderExcitedPowerFactor). It can also be
+	// defined as the rated maximum dischargePower at the rated minimum absorbed
+	// reactive power value. This means that if the EV is providing reactive
+	// power support, and it is requested to discharge at max power (e.g. to
+	// satisfy an EMS request), the EV may override the request and discharge up
+	// to underExcitedMaximumDischargePower to meet the minimum reactive power
+	// requirements. This corresponds to the WUnPF attribute in the IEC 61850.
+	// ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// EVUnderExcitedMaximumDischargePower. The decimal text, for example "16.5".
 	EvUnderExcitedMaxDischargePower *string `protobuf:"bytes,4,opt,name=ev_under_excited_max_discharge_power,json=evUnderExcitedMaxDischargePower,proto3,oneof" json:"ev_under_excited_max_discharge_power,omitempty"`
 	// Optional. EV power factor when injecting (under excited) the minimum
-	// reactive power. + Corresponds to the OvPF attribute in IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// reactive power. Corresponds to the OvPF attribute in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVUnderExcitedPowerFactor. The decimal text, for example "16.5".
 	EvUnderExcitedPowerFactor *string `protobuf:"bytes,5,opt,name=ev_under_excited_power_factor,json=evUnderExcitedPowerFactor,proto3,oneof" json:"ev_under_excited_power_factor,omitempty"`
 	// Optional. Rated maximum total apparent power, defined by min(EV, EVSE) in
-	// va. Corresponds to the VAMaxRtg in IEC 61850. + *ISO 15118-20*:
+	// va. Corresponds to the VAMaxRtg in IEC 61850. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumApparentPower. The
 	// decimal text, for example "16.5".
 	MaxApparentPower *string `protobuf:"bytes,6,opt,name=max_apparent_power,json=maxApparentPower,proto3,oneof" json:"max_apparent_power,omitempty"`
 	// Optional. Rated maximum absorbed apparent power, defined by min(EV, EVSE)
-	// in va. + This field represents the sum of all phases, unless values are
-	// provided for L2 and L3, in which case this field represents phase L1. +
-	// Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO 15118-20*:
-	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeApparentPower.
-	// The decimal text, for example "16.5".
+	// in va. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1.
+	// Corresponds to the ChaVAMaxRtg in IEC 61850. ISO 15118-20:
+	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeApparentPower. The
+	// decimal text, for example "16.5".
 	MaxChargeApparentPower *string `protobuf:"bytes,7,opt,name=max_charge_apparent_power,json=maxChargeApparentPower,proto3,oneof" json:"max_charge_apparent_power,omitempty"`
 	// Optional. Rated maximum absorbed apparent power on phase L2, defined by
-	// min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargeApparentPower_L2. The decimal text, for example "16.5".
 	MaxChargeApparentPowerL2 *string `protobuf:"bytes,8,opt,name=max_charge_apparent_power_l2,json=maxChargeApparentPower_L2,proto3,oneof" json:"max_charge_apparent_power_l2,omitempty"`
 	// Optional. Rated maximum absorbed apparent power on phase L3, defined by
-	// min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// min(EV, EVSE) in va. Corresponds to the ChaVAMaxRtg in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargeApparentPower_L3. The decimal text, for example "16.5".
 	MaxChargeApparentPowerL3 *string `protobuf:"bytes,9,opt,name=max_charge_apparent_power_l3,json=maxChargeApparentPower_L3,proto3,oneof" json:"max_charge_apparent_power_l3,omitempty"`
 	// Optional. Rated maximum injected apparent power, defined by min(EV, EVSE)
-	// in va. + This field represents the sum of all phases, unless values are
-	// provided for L2 and L3, in which case this field represents phase L1. +
-	// Corresponds to the DisVAMaxRtg in IEC 61850. + *ISO 15118-20*:
+	// in va. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1.
+	// Corresponds to the DisVAMaxRtg in IEC 61850. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumDischargeApparentPower.
 	// The decimal text, for example "16.5".
 	MaxDischargeApparentPower *string `protobuf:"bytes,10,opt,name=max_discharge_apparent_power,json=maxDischargeApparentPower,proto3,oneof" json:"max_discharge_apparent_power,omitempty"`
 	// Optional. Rated maximum injected apparent power on phase L2, defined by
-	// min(EV, EVSE) in va. + Corresponds to the DisVAMaxRtg in IEC 61850. +
-	// *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// min(EV, EVSE) in va. Corresponds to the DisVAMaxRtg in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumDischargeApparentPower_L2. The decimal text, for example "16.5".
 	MaxDischargeApparentPowerL2 *string `protobuf:"bytes,11,opt,name=max_discharge_apparent_power_l2,json=maxDischargeApparentPower_L2,proto3,oneof" json:"max_discharge_apparent_power_l2,omitempty"`
 	// Optional. Rated maximum injected apparent power on phase L3, defined by
-	// min(EV, EVSE) in va. + Corresponds to the DisVAMaxRtg in IEC 61850. +
-	// *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// min(EV, EVSE) in va. Corresponds to the DisVAMaxRtg in IEC 61850. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumDischargeApparentPower_L3. The decimal text, for example "16.5".
 	MaxDischargeApparentPowerL3 *string `protobuf:"bytes,12,opt,name=max_discharge_apparent_power_l3,json=maxDischargeApparentPower_L3,proto3,oneof" json:"max_discharge_apparent_power_l3,omitempty"`
-	// Optional. Rated maximum absorbed reactive power, defined by min(EV,
-	// EVSE), in vars. + This field represents the sum of all phases, unless
-	// values are provided for L2 and L3, in which case this field represents
-	// phase L1. + Corresponds to the AvarMax attribute in the IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-	// EVMaximumChargeReactivePower. The decimal text, for example "16.5".
+	// Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+	// in vars. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1.
+	// Corresponds to the AvarMax attribute in the IEC 61850. ISO 15118-20:
+	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumChargeReactivePower. The
+	// decimal text, for example "16.5".
 	MaxChargeReactivePower *string `protobuf:"bytes,13,opt,name=max_charge_reactive_power,json=maxChargeReactivePower,proto3,oneof" json:"max_charge_reactive_power,omitempty"`
-	// Optional. Rated maximum absorbed reactive power, defined by min(EV,
-	// EVSE), in vars on phase L2. + Corresponds to the AvarMax attribute in the
-	// IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+	// in vars on phase L2. Corresponds to the AvarMax attribute in the IEC
+	// 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargeReactivePower_L2. The decimal text, for example "16.5".
 	MaxChargeReactivePowerL2 *string `protobuf:"bytes,14,opt,name=max_charge_reactive_power_l2,json=maxChargeReactivePower_L2,proto3,oneof" json:"max_charge_reactive_power_l2,omitempty"`
-	// Optional. Rated maximum absorbed reactive power, defined by min(EV,
-	// EVSE), in vars on phase L3. + Corresponds to the AvarMax attribute in the
-	// IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated maximum absorbed reactive power, defined by min(EV, EVSE),
+	// in vars on phase L3. Corresponds to the AvarMax attribute in the IEC
+	// 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargeReactivePower_L3. The decimal text, for example "16.5".
 	MaxChargeReactivePowerL3 *string `protobuf:"bytes,15,opt,name=max_charge_reactive_power_l3,json=maxChargeReactivePower_L3,proto3,oneof" json:"max_charge_reactive_power_l3,omitempty"`
-	// Optional. Rated minimum absorbed reactive power, defined by max(EV,
-	// EVSE), in vars. + This field represents the sum of all phases, unless
-	// values are provided for L2 and L3, in which case this field represents
-	// phase L1. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+	// in vars. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMinimumChargeReactivePower. The decimal text, for example "16.5".
 	MinChargeReactivePower *string `protobuf:"bytes,16,opt,name=min_charge_reactive_power,json=minChargeReactivePower,proto3,oneof" json:"min_charge_reactive_power,omitempty"`
-	// Optional. Rated minimum absorbed reactive power, defined by max(EV,
-	// EVSE), in vars on phase L2. + *ISO 15118-20*:
+	// Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+	// in vars on phase L2. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMinimumChargeReactivePower_L2.
 	// The decimal text, for example "16.5".
 	MinChargeReactivePowerL2 *string `protobuf:"bytes,17,opt,name=min_charge_reactive_power_l2,json=minChargeReactivePower_L2,proto3,oneof" json:"min_charge_reactive_power_l2,omitempty"`
-	// Optional. Rated minimum absorbed reactive power, defined by max(EV,
-	// EVSE), in vars on phase L3. + *ISO 15118-20*:
+	// Optional. Rated minimum absorbed reactive power, defined by max(EV, EVSE),
+	// in vars on phase L3. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMinimumChargeReactivePower_L3.
 	// The decimal text, for example "16.5".
 	MinChargeReactivePowerL3 *string `protobuf:"bytes,18,opt,name=min_charge_reactive_power_l3,json=minChargeReactivePower_L3,proto3,oneof" json:"min_charge_reactive_power_l3,omitempty"`
-	// Optional. Rated maximum injected reactive power, defined by min(EV,
-	// EVSE), in vars. + This field represents the sum of all phases, unless
-	// values are provided for L2 and L3, in which case this field represents
-	// phase L1. + Corresponds to the IvarMax attribute in the IEC 61850. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
-	// EVMaximumDischargeReactivePower. The decimal text, for example "16.5".
+	// Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+	// in vars. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1.
+	// Corresponds to the IvarMax attribute in the IEC 61850. ISO 15118-20:
+	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVMaximumDischargeReactivePower.
+	// The decimal text, for example "16.5".
 	MaxDischargeReactivePower *string `protobuf:"bytes,19,opt,name=max_discharge_reactive_power,json=maxDischargeReactivePower,proto3,oneof" json:"max_discharge_reactive_power,omitempty"`
-	// Optional. Rated maximum injected reactive power, defined by min(EV,
-	// EVSE), in vars on phase L2. + Corresponds to the IvarMax attribute in the
-	// IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+	// in vars on phase L2. Corresponds to the IvarMax attribute in the IEC
+	// 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumDischargeReactivePower_L2. The decimal text, for example "16.5".
 	MaxDischargeReactivePowerL2 *string `protobuf:"bytes,20,opt,name=max_discharge_reactive_power_l2,json=maxDischargeReactivePower_L2,proto3,oneof" json:"max_discharge_reactive_power_l2,omitempty"`
-	// Optional. Rated maximum injected reactive power, defined by min(EV,
-	// EVSE), in vars on phase L3. + Corresponds to the IvarMax attribute in the
-	// IEC 61850. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated maximum injected reactive power, defined by min(EV, EVSE),
+	// in vars on phase L3. Corresponds to the IvarMax attribute in the IEC
+	// 61850. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumDischargeReactivePower_L3. The decimal text, for example "16.5".
 	MaxDischargeReactivePowerL3 *string `protobuf:"bytes,21,opt,name=max_discharge_reactive_power_l3,json=maxDischargeReactivePower_L3,proto3,oneof" json:"max_discharge_reactive_power_l3,omitempty"`
-	// Optional. Rated minimum injected reactive power, defined by max(EV,
-	// EVSE), in vars. + This field represents the sum of all phases, unless
-	// values are provided for L2 and L3, in which case this field represents
-	// phase L1. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+	// in vars. This field represents the sum of all phases, unless values are
+	// provided for L2 and L3, in which case this field represents phase L1. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMinimumDischargeReactivePower. The decimal text, for example "16.5".
 	MinDischargeReactivePower *string `protobuf:"bytes,22,opt,name=min_discharge_reactive_power,json=minDischargeReactivePower,proto3,oneof" json:"min_discharge_reactive_power,omitempty"`
-	// Optional. Rated minimum injected reactive power, defined by max(EV,
-	// EVSE), in var on phase L2. + *ISO 15118-20*:
-	// DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+	// in var on phase L2. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMinimumDischargeReactivePower_L2. The decimal text, for example "16.5".
 	MinDischargeReactivePowerL2 *string `protobuf:"bytes,23,opt,name=min_discharge_reactive_power_l2,json=minDischargeReactivePower_L2,proto3,oneof" json:"min_discharge_reactive_power_l2,omitempty"`
-	// Optional. Rated minimum injected reactive power, defined by max(EV,
-	// EVSE), in var on phase L3. + *ISO 15118-20*:
-	// DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Rated minimum injected reactive power, defined by max(EV, EVSE),
+	// in var on phase L3. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMinimumDischargeReactivePower_L3. The decimal text, for example "16.5".
 	MinDischargeReactivePowerL3 *string `protobuf:"bytes,24,opt,name=min_discharge_reactive_power_l3,json=minDischargeReactivePower_L3,proto3,oneof" json:"min_discharge_reactive_power_l3,omitempty"`
-	// Optional. Line voltage supported by EVSE and EV. *ISO 15118-20*:
+	// Optional. Line voltage supported by EVSE and EV. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVNominalVoltage. The decimal
 	// text, for example "16.5".
 	NominalVoltage *string `protobuf:"bytes,25,opt,name=nominal_voltage,json=nominalVoltage,proto3,oneof" json:"nominal_voltage,omitempty"`
 	// Optional. The nominal AC voltage (rms) offset between the Charging
 	// Station's electrical connection point and the utility’s point of common
-	// coupling. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// coupling. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVNominalVoltageOffset. The decimal text, for example "16.5".
 	NominalVoltageOffset *string `protobuf:"bytes,26,opt,name=nominal_voltage_offset,json=nominalVoltageOffset,proto3,oneof" json:"nominal_voltage_offset,omitempty"`
 	// Optional. Maximum AC rms voltage, as defined by min(EV, EVSE) to operate
-	// with. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// with. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumNominalVoltage. The decimal text, for example "16.5".
 	MaxNominalVoltage *string `protobuf:"bytes,27,opt,name=max_nominal_voltage,json=maxNominalVoltage,proto3,oneof" json:"max_nominal_voltage,omitempty"`
 	// Optional. Minimum AC rms voltage, as defined by max(EV, EVSE) to operate
-	// with. + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// with. ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMinimumNominalVoltage. The decimal text, for example "16.5".
 	MinNominalVoltage *string `protobuf:"bytes,28,opt,name=min_nominal_voltage,json=minNominalVoltage,proto3,oneof" json:"min_nominal_voltage,omitempty"`
-	// Optional. Manufacturer of the EV inverter. + *ISO 15118-20*:
+	// Optional. Manufacturer of the EV inverter. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterManufacturer. At most
 	// 50 characters.
 	EvInverterManufacturer *string `protobuf:"bytes,29,opt,name=ev_inverter_manufacturer,json=evInverterManufacturer,proto3,oneof" json:"ev_inverter_manufacturer,omitempty"`
-	// Optional. Model name of the EV inverter. + *ISO 15118-20*:
+	// Optional. Model name of the EV inverter. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterModel. At most 50
 	// characters.
 	EvInverterModel *string `protobuf:"bytes,30,opt,name=ev_inverter_model,json=evInverterModel,proto3,oneof" json:"ev_inverter_model,omitempty"`
-	// Optional. Serial number of the EV inverter. + *ISO 15118-20*:
+	// Optional. Serial number of the EV inverter. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterSerialNumber. At most
 	// 50 characters.
 	EvInverterSerialNumber *string `protobuf:"bytes,31,opt,name=ev_inverter_serial_number,json=evInverterSerialNumber,proto3,oneof" json:"ev_inverter_serial_number,omitempty"`
-	// Optional. Software version of EV inverter. + *ISO 15118-20*:
+	// Optional. Software version of EV inverter. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterSwVersion. At most 50
 	// characters.
 	EvInverterSwVersion *string `protobuf:"bytes,32,opt,name=ev_inverter_sw_version,json=evInverterSwVersion,proto3,oneof" json:"ev_inverter_sw_version,omitempty"`
-	// Optional. Hardware version of EV inverter. + *ISO 15118-20*:
+	// Optional. Hardware version of EV inverter. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVInverterHwVersion. At most 50
 	// characters.
 	EvInverterHwVersion *string `protobuf:"bytes,33,opt,name=ev_inverter_hw_version,json=evInverterHwVersion,proto3,oneof" json:"ev_inverter_hw_version,omitempty"`
 	// Optional. Type of islanding detection method. Only mandatory when
 	// islanding detection is required at the site, as set in the ISO 15118
-	// Service Details configuration. + *ISO 15118-20*:
+	// Service Details configuration. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType: EVIslandingDetectionMethod.
 	EvIslandingDetectionMethod []IslandingDetectionEnumType `protobuf:"varint,34,rep,packed,name=ev_islanding_detection_method,json=evIslandingDetectionMethod,proto3,enum=ocppapi.ocpp21.types.v1.IslandingDetectionEnumType" json:"ev_islanding_detection_method,omitempty"`
-	// Optional. Time after which EV will trip if an island has been detected. +
-	// *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Time after which EV will trip if an island has been detected.
+	// ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVIslandingTripTime. The decimal text, for example "16.5".
 	EvIslandingTripTime *string `protobuf:"bytes,35,opt,name=ev_islanding_trip_time,json=evIslandingTripTime,proto3,oneof" json:"ev_islanding_trip_time,omitempty"`
-	// Optional. Maximum injected DC current allowed at level 1 charging. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Maximum injected DC current allowed at level 1 charging. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumLevel1DCInjection. The decimal text, for example "16.5".
 	EvMaximumLevel1DcInjection *string `protobuf:"bytes,36,opt,name=ev_maximum_level1_dc_injection,json=evMaximumLevel1DCInjection,proto3,oneof" json:"ev_maximum_level1_dc_injection,omitempty"`
-	// Optional. Maximum allowed duration of DC injection at level 1 charging. +
-	// *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Maximum allowed duration of DC injection at level 1 charging.
+	// ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVDurationLevel1DCInjection. The decimal text, for example "16.5".
 	EvDurationLevel1DcInjection *string `protobuf:"bytes,37,opt,name=ev_duration_level1_dc_injection,json=evDurationLevel1DCInjection,proto3,oneof" json:"ev_duration_level1_dc_injection,omitempty"`
-	// Optional. Maximum injected DC current allowed at level 2 charging. + *ISO
-	// 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Maximum injected DC current allowed at level 2 charging. ISO
+	// 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVMaximumLevel2DCInjection. The decimal text, for example "16.5".
 	EvMaximumLevel2DcInjection *string `protobuf:"bytes,38,opt,name=ev_maximum_level2_dc_injection,json=evMaximumLevel2DCInjection,proto3,oneof" json:"ev_maximum_level2_dc_injection,omitempty"`
-	// Optional. Maximum allowed duration of DC injection at level 2 charging. +
-	// *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Optional. Maximum allowed duration of DC injection at level 2 charging.
+	// ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVDurationLevel2DCInjection. The decimal text, for example "16.5".
 	EvDurationLevel2DcInjection *string `protobuf:"bytes,39,opt,name=ev_duration_level2_dc_injection,json=evDurationLevel2DCInjection,proto3,oneof" json:"ev_duration_level2_dc_injection,omitempty"`
 	// Optional. Measure of the susceptibility of the circuit to reactance, in
-	// Siemens (S). + *ISO 15118-20*: DER_BPT_AC_CPDReqEnergyTransferModeType:
+	// Siemens (S). ISO 15118-20: DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVReactiveSusceptance. The decimal text, for example "16.5".
 	EvReactiveSusceptance *string `protobuf:"bytes,40,opt,name=ev_reactive_susceptance,json=evReactiveSusceptance,proto3,oneof" json:"ev_reactive_susceptance,omitempty"`
 	// Optional. Total energy value, in Wh, that EV is allowed to provide during
 	// the entire V2G session. The value is independent of the V2X Cycling area.
 	// Once this value reaches the value of 0, the EV may block any attempt to
-	// discharge in order to protect the battery health. *ISO 15118-20*:
+	// discharge in order to protect the battery health. ISO 15118-20:
 	// DER_BPT_AC_CPDReqEnergyTransferModeType:
 	// EVSessionTotalDischargeEnergyAvailable. The decimal text, for example
 	// "16.5".
@@ -11406,16 +11377,16 @@ func (x *DERChargingParametersType) GetCustomData() string {
 // DERCurveGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.35).
 type DERCurveGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Parameters defining the DER curve.
 	Curve *DERCurveType `protobuf:"bytes,1,opt,name=curve,proto3" json:"curve,omitempty"`
 	// Required. Id of DER curve. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	// Required.
+	// Required. Type of DER curve.
 	CurveType DERControlEnumType `protobuf:"varint,3,opt,name=curve_type,json=curveType,proto3,enum=ocppapi.ocpp21.types.v1.DERControlEnumType" json:"curve_type,omitempty"`
 	// Required. True if this is a default curve.
 	IsDefault bool `protobuf:"varint,4,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	// Required. True if this setting is superseded by a higher priority setting
-	// (i.e. lower value of _priority_)
+	// (i.e. lower value of priority)
 	IsSuperseded bool `protobuf:"varint,5,opt,name=is_superseded,json=isSuperseded,proto3" json:"is_superseded,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -11502,10 +11473,10 @@ type DERCurvePointsType struct {
 	// on the curve type. The decimal text, for example "16.5".
 	X string `protobuf:"bytes,1,opt,name=x,proto3" json:"x,omitempty"`
 	// Required. The data value of the Y-axis (dependent) variable, depending on
-	// the cmn_derunitenumtype of the curve. If _y_ is power factor, then a
-	// positive value means DER is absorbing reactive power (under-excited), a
-	// negative value when DER is injecting reactive power (over-excited). The
-	// decimal text, for example "16.5".
+	// the DERUnitEnumType of the curve. If y is power factor, then a positive
+	// value means DER is absorbing reactive power (under-excited), a negative
+	// value when DER is injecting reactive power (over-excited). The decimal
+	// text, for example "16.5".
 	Y string `protobuf:"bytes,2,opt,name=y,proto3" json:"y,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -11569,26 +11540,26 @@ type DERCurveType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. At most 10 items.
 	CurveData []*DERCurvePointsType `protobuf:"bytes,1,rep,name=curve_data,json=curveData,proto3" json:"curve_data,omitempty"`
-	// Optional.
+	// Optional. Hysteresis parameters for curve.
 	Hysteresis *HysteresisType `protobuf:"bytes,2,opt,name=hysteresis,proto3" json:"hysteresis,omitempty"`
 	// Required. Priority of curve (0=highest)
 	Priority int32 `protobuf:"varint,3,opt,name=priority,proto3" json:"priority,omitempty"`
-	// Optional.
+	// Optional. Additional parameters for VoltVar curve.
 	ReactivePowerParams *ReactivePowerParamsType `protobuf:"bytes,4,opt,name=reactive_power_params,json=reactivePowerParams,proto3" json:"reactive_power_params,omitempty"`
-	// Optional.
+	// Optional. Additional parameters for voltage curves.
 	VoltageParams *VoltageParamsType `protobuf:"bytes,5,opt,name=voltage_params,json=voltageParams,proto3" json:"voltage_params,omitempty"`
-	// Required. Unit of the setpoint.
+	// Required. Unit of the Y-axis of DER curve.
 	YUnit DERUnitEnumType `protobuf:"varint,6,opt,name=y_unit,json=yUnit,proto3,enum=ocppapi.ocpp21.types.v1.DERUnitEnumType" json:"y_unit,omitempty"`
 	// Optional. Open loop response time, the time to ramp up to 90% of the new
 	// target in response to the change in voltage, in seconds. A value of 0 is
 	// used to mean no limit. When not present, the device should follow its
 	// default behavior. The decimal text, for example "16.5".
 	ResponseTime *string `protobuf:"bytes,7,opt,name=response_time,json=responseTime,proto3,oneof" json:"response_time,omitempty"`
-	// Optional. Point in time when this curve will become activated. Only
-	// absent when _default_ is true.
+	// Optional. Point in time when this curve will become activated. Only absent
+	// when default is true.
 	StartTime *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
 	// Optional. Duration in seconds that this curve will be active. Only absent
-	// when _default_ is true. The decimal text, for example "16.5".
+	// when default is true. The decimal text, for example "16.5".
 	Duration *string `protobuf:"bytes,9,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,10,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -11699,7 +11670,7 @@ func (x *DERCurveType) GetCustomData() string {
 // EnterServiceGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.38).
 type EnterServiceGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Enter Service settings.
 	EnterService *EnterServiceType `protobuf:"bytes,1,opt,name=enter_service,json=enterService,proto3" json:"enter_service,omitempty"`
 	// Required. Id of setting. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
@@ -11891,8 +11862,7 @@ type EVAbsolutePriceScheduleEntryType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The amount of seconds of this entry.
 	Duration int32 `protobuf:"varint,1,opt,name=duration,proto3" json:"duration,omitempty"`
-	// Required. (2.1) An entry in price schedule over time for which EV is
-	// willing to discharge. At most 8 items.
+	// Required. A set of pricing rules for energy costs. At most 8 items.
 	EvPriceRule []*EVPriceRuleType `protobuf:"bytes,2,rep,name=ev_price_rule,json=evPriceRule,proto3" json:"ev_price_rule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -11959,8 +11929,8 @@ type EVAbsolutePriceScheduleType struct {
 	TimeAnchor *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time_anchor,json=timeAnchor,proto3" json:"time_anchor,omitempty"`
 	// Required. Currency code according to ISO 4217. At most 3 characters.
 	Currency string `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
-	// Required. (2.1) An entry in price schedule over time for which EV is
-	// willing to discharge. At most 1024 items.
+	// Required. Schedule of prices for which EV is willing to discharge. At most
+	// 1024 items.
 	EvAbsolutePriceScheduleEntries []*EVAbsolutePriceScheduleEntryType `protobuf:"bytes,3,rep,name=ev_absolute_price_schedule_entries,json=evAbsolutePriceScheduleEntries,proto3" json:"ev_absolute_price_schedule_entries,omitempty"`
 	// Required. ISO 15118-20 URN of price algorithm: Power, PeakPower,
 	// StackedEnergy. At most 2000 characters.
@@ -12043,9 +12013,9 @@ func (x *EVAbsolutePriceScheduleType) GetCustomData() string {
 // not able to offer energy to discharge.
 type EVEnergyOfferType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. (2.1) Price schedule of EV energy offer.
+	// Optional. Price schedule for which EV is willing to discharge.
 	EvAbsolutePriceSchedule *EVAbsolutePriceScheduleType `protobuf:"bytes,1,opt,name=ev_absolute_price_schedule,json=evAbsolutePriceSchedule,proto3" json:"ev_absolute_price_schedule,omitempty"`
-	// Required. (2.1) Schedule of EV energy offer.
+	// Required. Power schedule offered for discharging.
 	EvPowerSchedule *EVPowerScheduleType `protobuf:"bytes,2,opt,name=ev_power_schedule,json=evPowerSchedule,proto3" json:"ev_power_schedule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -12119,7 +12089,7 @@ type EventDataType struct {
 	// Optional. Refers to the Id of an event that is considered to be the cause
 	// for this event.
 	Cause *int32 `protobuf:"varint,4,opt,name=cause,proto3,oneof" json:"cause,omitempty"`
-	// Required. Actual value (_attributeType_ Actual) of the variable. The
+	// Required. Actual value (attributeType Actual) of the variable. The
 	// Configuration Variable ReportingValueSize can be used to limit
 	// GetVariableResult.attributeValue, VariableAttribute.value and
 	// EventData.actualValue. The max size of these values will always remain
@@ -12131,23 +12101,23 @@ type EventDataType struct {
 	// Optional. Technical detail information as reported by component. At most
 	// 500 characters.
 	TechInfo *string `protobuf:"bytes,7,opt,name=tech_info,json=techInfo,proto3,oneof" json:"tech_info,omitempty"`
-	// Optional. _Cleared_ is set to true to report the clearing of a monitored
+	// Optional. Cleared is set to true to report the clearing of a monitored
 	// situation, i.e. a 'return to normal'.
 	Cleared *bool `protobuf:"varint,8,opt,name=cleared,proto3,oneof" json:"cleared,omitempty"`
 	// Optional. If an event notification is linked to a specific transaction,
 	// this field can be used to specify its transactionId. At most 36
 	// characters.
 	TransactionId *string `protobuf:"bytes,9,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which event is notified.
 	Component *ComponentType `protobuf:"bytes,10,opt,name=component,proto3" json:"component,omitempty"`
 	// Optional. Identifies the VariableMonitoring which triggered the event.
 	VariableMonitoringId *int32 `protobuf:"varint,11,opt,name=variable_monitoring_id,json=variableMonitoringId,proto3,oneof" json:"variable_monitoring_id,omitempty"`
 	// Required. Specifies the event notification type of the message.
 	EventNotificationType EventNotificationEnumType `protobuf:"varint,12,opt,name=event_notification_type,json=eventNotificationType,proto3,enum=ocppapi.ocpp21.types.v1.EventNotificationEnumType" json:"event_notification_type,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which event is notified.
 	Variable *VariableType `protobuf:"bytes,13,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. (2.1) Severity associated with the monitor in
-	// _variableMonitoringId_ or with the hardwired notification.
+	// variableMonitoringId or with the hardwired notification.
 	Severity *int32 `protobuf:"varint,14,opt,name=severity,proto3,oneof" json:"severity,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,15,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -12365,11 +12335,7 @@ func (x *EVPowerScheduleEntryType) GetCustomData() string {
 // (2.1) Schedule of EV energy offer.
 type EVPowerScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. (2.1) An entry in schedule of the energy amount over time that
-	// EV is willing to discharge. A negative value indicates the willingness to
-	// discharge under specific conditions, a positive value indicates that the
-	// EV currently is not able to offer energy to discharge. At most 1024
-	// items.
+	// Required. List of EVPowerScheduleEntries. At most 1024 items.
 	EvPowerScheduleEntries []*EVPowerScheduleEntryType `protobuf:"bytes,1,rep,name=ev_power_schedule_entries,json=evPowerScheduleEntries,proto3" json:"ev_power_schedule_entries,omitempty"`
 	// Required. The time that defines the starting point for the EVEnergyOffer.
 	TimeAnchor *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=time_anchor,json=timeAnchor,proto3" json:"time_anchor,omitempty"`
@@ -12503,7 +12469,7 @@ func (x *EVPriceRuleType) GetCustomData() string {
 // Vehicle Supply Equipment.
 type EVSEType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. EVSE Identifier. This contains a number ( 0) designating an
+	// Required. EVSE Identifier. This contains a number (> 0) designating an
 	// EVSE of the Charging Station.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Optional. An id to designate a specific connector (on an EVSE) by
@@ -12664,7 +12630,7 @@ func (x *FirmwareType) GetCustomData() string {
 // FixedPFGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.49).
 type FixedPFGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. FixedPF for AbsorbW or InjectW.
 	FixedPf *FixedPFType `protobuf:"bytes,1,opt,name=fixed_pf,json=fixedPF,proto3" json:"fixed_pf,omitempty"`
 	// Required. Id of setting. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
@@ -12840,7 +12806,7 @@ func (x *FixedPFType) GetCustomData() string {
 // FixedVarGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.51).
 type FixedVarGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Fixed Var setpoint.
 	FixedVar *FixedVarType `protobuf:"bytes,1,opt,name=fixed_var,json=fixedVar,proto3" json:"fixed_var,omitempty"`
 	// Required. Id of setting. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
@@ -13017,14 +12983,14 @@ func (x *FixedVarType) GetCustomData() string {
 // FreqDroopGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.53).
 type FreqDroopGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. FreqDroop parameters.
 	FreqDroop *FreqDroopType `protobuf:"bytes,1,opt,name=freq_droop,json=freqDroop,proto3" json:"freq_droop,omitempty"`
 	// Required. Id of setting. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
 	// Required. True if setting is a default control.
 	IsDefault bool `protobuf:"varint,3,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	// Required. True if this setting is superseded by a higher priority setting
-	// (i.e. lower value of _priority_)
+	// (i.e. lower value of priority)
 	IsSuperseded bool `protobuf:"varint,4,opt,name=is_superseded,json=isSuperseded,proto3" json:"is_superseded,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -13228,9 +13194,9 @@ type GetVariableDataType struct {
 	// Optional. Attribute type for which value is requested. When absent,
 	// default Actual is assumed.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp21.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which the Variable is requested.
 	Component *ComponentType `protobuf:"bytes,2,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which the attribute value is requested.
 	Variable *VariableType `protobuf:"bytes,3,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -13300,7 +13266,7 @@ func (x *GetVariableDataType) GetCustomData() string {
 // 2.56). Class to hold results of GetVariables request.
 type GetVariableResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. The result for this variable.
 	AttributeStatus GetVariableStatusEnumType `protobuf:"varint,1,opt,name=attribute_status,json=attributeStatus,proto3,enum=ocppapi.ocpp21.types.v1.GetVariableStatusEnumType" json:"attribute_status,omitempty"`
 	// Optional. Element providing more information about the status.
 	AttributeStatusInfo *StatusInfoType `protobuf:"bytes,2,opt,name=attribute_status_info,json=attributeStatusInfo,proto3" json:"attribute_status_info,omitempty"`
@@ -13314,9 +13280,9 @@ type GetVariableResultType struct {
 	// EventData.actualValue. The max size of these values will always remain
 	// equal. At most 2500 characters.
 	AttributeValue *string `protobuf:"bytes,4,opt,name=attribute_value,json=attributeValue,proto3,oneof" json:"attribute_value,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which the Variable is requested.
 	Component *ComponentType `protobuf:"bytes,5,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which the attribute value is requested.
 	Variable *VariableType `protobuf:"bytes,6,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,7,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -13406,7 +13372,7 @@ func (x *GetVariableResultType) GetCustomData() string {
 // GradientGetType is a class (OCPP 2.1 Part 2, Datatypes, section 2.57).
 type GradientGetType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Gradient setting.
 	Gradient *GradientType `protobuf:"bytes,1,opt,name=gradient,proto3" json:"gradient,omitempty"`
 	// Required. Id of setting. At most 36 characters.
 	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
@@ -13647,24 +13613,20 @@ type IdTokenInfoType struct {
 	// The range is from -9 to 9. Higher values indicate a higher priority. The
 	// chargingPriority in TransactionEventResponse overrules this one.
 	ChargingPriority *int32 `protobuf:"varint,3,opt,name=charging_priority,json=chargingPriority,proto3,oneof" json:"charging_priority,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. This contains the group identifier.
 	GroupIdToken *IdTokenType `protobuf:"bytes,4,opt,name=group_id_token,json=groupIdToken,proto3" json:"group_id_token,omitempty"`
-	// Optional. Preferred user interface language of identifier user. Contains
-	// a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-	// characters.
+	// Optional. Preferred user interface language of identifier user. Contains a
+	// language code as defined in RFC 5646. At most 8 characters.
 	Language1 *string `protobuf:"bytes,5,opt,name=language1,proto3,oneof" json:"language1,omitempty"`
 	// Optional. Second preferred user interface language of identifier user.
 	// Don’t use when language1 is omitted, has to be different from language1.
-	// Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-	// characters.
+	// Contains a language code as defined in RFC 5646. At most 8 characters.
 	Language2 *string `protobuf:"bytes,6,opt,name=language2,proto3,oneof" json:"language2,omitempty"`
 	// Optional. Only used when the IdToken is only valid for one or more
 	// specific EVSEs, not for the entire Charging Station.
 	EvseId []int32 `protobuf:"varint,7,rep,packed,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station.
+	// Optional. Personal message that can be shown to the EV Driver and can be
+	// used for tariff information, user greetings etc.
 	PersonalMessage *MessageContentType `protobuf:"bytes,8,opt,name=personal_message,json=personalMessage,proto3" json:"personal_message,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -13770,9 +13732,12 @@ func (x *IdTokenInfoType) GetCustomData() string {
 // authorization to support multiple forms of identifiers.
 type IdTokenType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. AdditionalInfo can be used to send extra information which can
+	// be validated by the CSMS in addition to the regular authorization with
+	// IdToken. AdditionalInfo contains one or more custom types, which need to
+	// be agreed upon by all parties involved. When AdditionalInfo is NOT
+	// implemented or a not supported AdditionalInfo.type is used, the
+	// CSMS/Charging Station MAY ignore the AdditionalInfo.
 	AdditionalInfo []*AdditionalInfoType `protobuf:"bytes,1,rep,name=additional_info,json=additionalInfo,proto3" json:"additional_info,omitempty"`
 	// Required. (2.1) IdToken is case insensitive. Might hold the hidden id of
 	// an RFID tag, but can for example also contain a UUID. At most 255
@@ -13851,9 +13816,8 @@ type LimitAtSoCType struct {
 	// Required. The SoC value beyond which the charging rate limit should be
 	// applied.
 	Soc int32 `protobuf:"varint,1,opt,name=soc,proto3" json:"soc,omitempty"`
-	// Required. Charging rate limit beyond the SoC value. The unit is defined
-	// by _chargingSchedule.chargingRateUnit_. The decimal text, for example
-	// "16.5".
+	// Required. Charging rate limit beyond the SoC value. The unit is defined by
+	// chargingSchedule.chargingRateUnit. The decimal text, for example "16.5".
 	Limit string `protobuf:"bytes,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -13921,9 +13885,9 @@ type LimitMaxDischargeGetType struct {
 	// Required. True if setting is a default control.
 	IsDefault bool `protobuf:"varint,2,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	// Required. True if this setting is superseded by a higher priority setting
-	// (i.e. lower value of _priority_)
+	// (i.e. lower value of priority)
 	IsSuperseded bool `protobuf:"varint,3,opt,name=is_superseded,json=isSuperseded,proto3" json:"is_superseded,omitempty"`
-	// Required.
+	// Required. Maximum discharge power as percentage or rated capability.
 	LimitMaxDischarge *LimitMaxDischargeType `protobuf:"bytes,4,opt,name=limit_max_discharge,json=limitMaxDischarge,proto3" json:"limit_max_discharge,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -14002,12 +13966,19 @@ type LimitMaxDischargeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Priority of setting (0=highest)
 	Priority int32 `protobuf:"varint,1,opt,name=priority,proto3" json:"priority,omitempty"`
-	// Optional. Only for PowerMonitoring. + The value specifies a percentage (0
-	// to 100) of the rated maximum discharge power of EV. The PowerMonitoring
-	// curve becomes active when power exceeds this percentage. The decimal
-	// text, for example "16.5".
+	// Optional. Only for PowerMonitoring. The value specifies a percentage (0 to
+	// 100) of the rated maximum discharge power of EV. The PowerMonitoring curve
+	// becomes active when power exceeds this percentage. The decimal text, for
+	// example "16.5".
 	PctMaxDischargePower *string `protobuf:"bytes,2,opt,name=pct_max_discharge_power,json=pctMaxDischargePower,proto3,oneof" json:"pct_max_discharge_power,omitempty"`
-	// Optional.
+	// Optional. The curve is an interpolation of data points where the x-axis
+	// values are time in seconds and the y-axis values refer to the percentage
+	// value of the rated EVMaximumDischargePower, reported in the
+	// ChargeParameterDiscoveryRequest message. The value lies between 0 and 100.
+	// The curve is activated when the power value measured via the ExternalMeter
+	// value reported in the ChargeLoopRes is higher than the
+	// pctMaxDischargePower defined above. If the power does not stay within the
+	// defined curve for the respective time period, the EV must trip.
 	PowerMonitoringMustTrip *DERCurveType `protobuf:"bytes,3,opt,name=power_monitoring_must_trip,json=powerMonitoringMustTrip,proto3" json:"power_monitoring_must_trip,omitempty"`
 	// Optional. Time when this setting becomes active.
 	StartTime *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
@@ -14176,10 +14147,10 @@ type MessageContentType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Format of the message.
 	Format MessageFormatEnumType `protobuf:"varint,1,opt,name=format,proto3,enum=ocppapi.ocpp21.types.v1.MessageFormatEnumType" json:"format,omitempty"`
-	// Optional. Message language identifier. Contains a language code as
-	// defined in ref-RFC5646,[RFC5646]. At most 8 characters.
+	// Optional. Message language identifier. Contains a language code as defined
+	// in RFC 5646. At most 8 characters.
 	Language *string `protobuf:"bytes,2,opt,name=language,proto3,oneof" json:"language,omitempty"`
-	// Required. (2.1) Required. Message contents. + Maximum length supported by
+	// Required. (2.1) Required. Message contents. Maximum length supported by
 	// Charging Station is given in
 	// OCPPCommCtrlr.FieldLength["MessageContentType.content"]. Maximum length
 	// defaults to 1024. At most 1024 characters.
@@ -14253,7 +14224,8 @@ func (x *MessageContentType) GetCustomData() string {
 // Station.
 type MessageInfoType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. A physical or logical component.
+	// Optional. When a Charging Station has multiple Displays, this field can be
+	// used to define to which Display this message belongs.
 	Display *ComponentType `protobuf:"bytes,1,opt,name=display,proto3" json:"display,omitempty"`
 	// Required. Unique id within an exchange context. It is defined within the
 	// OCPP context as a positive Integer value (greater or equal to zero).
@@ -14273,11 +14245,11 @@ type MessageInfoType struct {
 	// SHALL be removed by the Charging Station after transaction has ended. At
 	// most 36 characters.
 	TransactionId *string `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
-	// Required. Contains message details, for a message to be displayed on a
+	// Required. Contains message details for the message to be displayed on a
 	// Charging Station.
 	Message *MessageContentType `protobuf:"bytes,8,opt,name=message,proto3" json:"message,omitempty"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station. At most 4 items.
+	// Optional. (2.1) Contains message details for extra languages to be
+	// displayed on a Charging Station. At most 4 items.
 	MessageExtra []*MessageContentType `protobuf:"bytes,9,rep,name=message_extra,json=messageExtra,proto3" json:"message_extra,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,10,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -14391,11 +14363,7 @@ func (x *MessageInfoType) GetCustomData() string {
 // same point in time.
 type MeterValueType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Single sampled value in MeterValues. Each value can be
-	// accompanied by optional fields. To save on mobile data usage, default
-	// values of all of the optional fields are such that. The value without any
-	// additional fields will be interpreted, as a register reading of active
-	// import energy in Wh (Watt-hour) units.
+	// Required. One or more measured values.
 	SampledValue []*SampledValueType `protobuf:"bytes,1,rep,name=sampled_value,json=sampledValue,proto3" json:"sampled_value,omitempty"`
 	// Required. Timestamp for measured value(s).
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
@@ -14528,11 +14496,11 @@ func (x *ModemType) GetCustomData() string {
 // Class to hold parameters of SetVariableMonitoring request.
 type MonitoringDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which monitoring report was requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which monitoring report was requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
-	// Required. A monitoring setting for a variable.
+	// Required. List of monitors for this Component-Variable pair.
 	VariableMonitoring []*VariableMonitoringType `protobuf:"bytes,3,rep,name=variable_monitoring,json=variableMonitoring,proto3" json:"variable_monitoring,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -14604,23 +14572,14 @@ func (x *MonitoringDataType) GetCustomData() string {
 type NetworkConnectionProfileType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Collection of configuration data needed to make a
-	// data-connection over a cellular network. NOTE: When asking a GSM modem to
-	// dial in, it is possible to specify which mobile operator should be used.
-	// This can be done with the mobile country code (MCC) in combination with a
-	// mobile network code (MNC). Example: If your preferred network is Vodafone
-	// Netherlands, the MCC=204 and the MNC=04 which means the key
-	// PreferredNetwork = 20404 Some modems allows to specify a preferred
-	// network, which means, if this network is not available, a different
-	// network is used. If you specify UseOnlyPreferredNetwork and this network
-	// is not available, the modem will not dial in.
+	// data-connection over a cellular network.
 	Apn *APNType `protobuf:"bytes,1,opt,name=apn,proto3" json:"apn,omitempty"`
 	// Optional. (2.1) This field is ignored, since the OCPP version to use is
 	// determined during the websocket handshake. The field is only kept for
 	// backwards compatibility with the OCPP 2.0.1 JSON schema.
 	OcppVersion OCPPVersionEnumType `protobuf:"varint,2,opt,name=ocpp_version,json=ocppVersion,proto3,enum=ocppapi.ocpp21.types.v1.OCPPVersionEnumType" json:"ocpp_version,omitempty"`
-	// Required. Applicable Network Interface. Charging Station is allowed to
-	// use a different network interface to connect if the given one does not
-	// work.
+	// Required. Applicable Network Interface. Charging Station is allowed to use
+	// a different network interface to connect if the given one does not work.
 	OcppInterface OCPPInterfaceEnumType `protobuf:"varint,3,opt,name=ocpp_interface,json=ocppInterface,proto3,enum=ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType" json:"ocpp_interface,omitempty"`
 	// Required. Defines the transport protocol (e.g. SOAP or JSON). Note: SOAP
 	// is not supported in OCPP 2.x, but is supported by earlier versions of
@@ -14631,10 +14590,10 @@ type NetworkConnectionProfileType struct {
 	// on the underlying network and response times of the CSMS. If you are
 	// looking for a some guideline: use 30 seconds as a starting point.
 	MessageTimeout int32 `protobuf:"varint,5,opt,name=message_timeout,json=messageTimeout,proto3" json:"message_timeout,omitempty"`
-	// Required. URL of the CSMS(s) that this Charging Station communicates
-	// with, without the Charging Station identity part. + The
-	// SecurityCtrlr.Identity field is appended to _ocppCsmsUrl_ to provide the
-	// full websocket URL. At most 2000 characters.
+	// Required. URL of the CSMS(s) that this Charging Station communicates with,
+	// without the Charging Station identity part. The SecurityCtrlr.Identity
+	// field is appended to ocppCsmsUrl to provide the full websocket URL. At
+	// most 2000 characters.
 	OcppCsmsUrl string `protobuf:"bytes,6,opt,name=ocpp_csms_url,json=ocppCsmsUrl,proto3" json:"ocpp_csms_url,omitempty"`
 	// Required. This field specifies the security profile used when connecting
 	// to the CSMS with this NetworkConnectionProfile.
@@ -14645,7 +14604,7 @@ type NetworkConnectionProfileType struct {
 	// Optional. (2.1) BasicAuthPassword to use for security profile 1 or 2. At
 	// most 64 characters.
 	BasicAuthPassword *string `protobuf:"bytes,9,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
-	// Optional. VPN Configuration settings.
+	// Optional. Settings to be used to set up the VPN connection.
 	Vpn *VPNType `protobuf:"bytes,10,opt,name=vpn,proto3" json:"vpn,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,11,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -14863,7 +14822,7 @@ func (x *OCSPRequestDataType) GetCustomData() string {
 // Part of ISO 15118-20 price schedule.
 type OverstayRuleListType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Part of ISO 15118-20 price schedule.
+	// Optional. Power threshold in W at which the overstay applies.
 	OverstayPowerThreshold *RationalNumberType `protobuf:"bytes,1,opt,name=overstay_power_threshold,json=overstayPowerThreshold,proto3" json:"overstay_power_threshold,omitempty"`
 	// Required. Part of ISO 15118-20 price schedule. At most 5 items.
 	OverstayRule []*OverstayRuleType `protobuf:"bytes,2,rep,name=overstay_rule,json=overstayRule,proto3" json:"overstay_rule,omitempty"`
@@ -14937,7 +14896,7 @@ func (x *OverstayRuleListType) GetCustomData() string {
 // Part of ISO 15118-20 price schedule.
 type OverstayRuleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Part of ISO 15118-20 price schedule.
+	// Required. Fee that applies to this overstay.
 	OverstayFee *RationalNumberType `protobuf:"bytes,1,opt,name=overstay_fee,json=overstayFee,proto3" json:"overstay_fee,omitempty"`
 	// Optional. Human readable string to identify the overstay rule. At most 32
 	// characters.
@@ -15327,11 +15286,16 @@ type PriceRuleType struct {
 	CarbonDioxideEmission *int32 `protobuf:"varint,2,opt,name=carbon_dioxide_emission,json=carbonDioxideEmission,proto3,oneof" json:"carbon_dioxide_emission,omitempty"`
 	// Optional. Percentage of the power that is created by renewable resources.
 	RenewableGenerationPercentage *int32 `protobuf:"varint,3,opt,name=renewable_generation_percentage,json=renewableGenerationPercentage,proto3,oneof" json:"renewable_generation_percentage,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule.
+	// Required. Cost per kWh. Use zero for free energy.
 	EnergyFee *RationalNumberType `protobuf:"bytes,4,opt,name=energy_fee,json=energyFee,proto3" json:"energy_fee,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule.
+	// Optional. Cost of parking. Mandatory whenever a parking fee applies.
 	ParkingFee *RationalNumberType `protobuf:"bytes,5,opt,name=parking_fee,json=parkingFee,proto3" json:"parking_fee,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule.
+	// Required. For values 0 and above, this is the power level above which this
+	// price rule applies. If there is another PriceRule with a higher value, and
+	// the current power is above that value, then that other PriceRule applies.
+	// For negative values, this is the power level below which this price rule
+	// applies. If there is another PriceRule with a lower value, and the current
+	// power is below that value, then that other PriceRule applies.
 	PowerRangeStart *RationalNumberType `protobuf:"bytes,6,opt,name=power_range_start,json=powerRangeStart,proto3" json:"power_range_start,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,7,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -15419,14 +15383,14 @@ func (x *PriceRuleType) GetCustomData() string {
 }
 
 // PriceType is a class (OCPP 2.1 Part 2, Datatypes, section 2.80). Price with
-// and without tax. At least one of _exclTax_, _inclTax_ must be present.
+// and without tax. At least one of exclTax, inclTax must be present.
 type PriceType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Price/cost excluding tax. Can be absent if _inclTax_ is
-	// present. The decimal text, for example "16.5".
+	// Optional. Price/cost excluding tax. Can be absent if inclTax is present.
+	// The decimal text, for example "16.5".
 	ExclTax *string `protobuf:"bytes,1,opt,name=excl_tax,json=exclTax,proto3,oneof" json:"excl_tax,omitempty"`
-	// Optional. Price/cost including tax. Can be absent if _exclTax_ is
-	// present. The decimal text, for example "16.5".
+	// Optional. Price/cost including tax. Can be absent if exclTax is present.
+	// The decimal text, for example "16.5".
 	InclTax *string `protobuf:"bytes,2,opt,name=incl_tax,json=inclTax,proto3,oneof" json:"incl_tax,omitempty"`
 	// Optional. Tax percentage. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,3,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
@@ -15706,9 +15670,9 @@ func (x *RelativeTimeIntervalType) GetCustomData() string {
 // characteristics.
 type ReportDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which a report of Variable is requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which report is requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Required. Attribute data of a variable. At most 4 items.
 	VariableAttribute []*VariableAttributeType `protobuf:"bytes,3,rep,name=variable_attribute,json=variableAttribute,proto3" json:"variable_attribute,omitempty"`
@@ -15788,7 +15752,8 @@ func (x *ReportDataType) GetCustomData() string {
 // SalesTariffEntryType is a class (OCPP 2.1 Part 2, Datatypes, section 2.85).
 type SalesTariffEntryType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Defines the time interval the SalesTariffEntry is valid for,
+	// based upon relative times.
 	RelativeTimeInterval *RelativeTimeIntervalType `protobuf:"bytes,1,opt,name=relative_time_interval,json=relativeTimeInterval,proto3" json:"relative_time_interval,omitempty"`
 	// Optional. Defines the price level of this SalesTariffEntry (referring to
 	// NumEPriceLevels). Small values for the EPriceLevel represent a cheaper
@@ -15863,7 +15828,7 @@ func (x *SalesTariffEntryType) GetCustomData() string {
 
 // SalesTariffType is a class (OCPP 2.1 Part 2, Datatypes, section 2.86). A
 // SalesTariff provided by a Mobility Operator (EMSP) . NOTE: This dataType is
-// based on dataTypes from ref-ISOIEC15118-2,ISO 15118-2.
+// based on dataTypes from ISO 15118-2.
 type SalesTariffType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. SalesTariff identifier used to identify one sales tariff. An
@@ -15967,15 +15932,16 @@ type SampledValueType struct {
 	Context ReadingContextEnumType `protobuf:"varint,3,opt,name=context,proto3,enum=ocppapi.ocpp21.types.v1.ReadingContextEnumType" json:"context,omitempty"`
 	// Optional. Indicates how the measured value is to be interpreted. For
 	// instance between L1 and neutral (L1-N) Please note that not all values of
-	// phase are applicable to all Measurands. When phase is absent, the
-	// measured value is interpreted as an overall value.
+	// phase are applicable to all Measurands. When phase is absent, the measured
+	// value is interpreted as an overall value.
 	Phase PhaseEnumType `protobuf:"varint,4,opt,name=phase,proto3,enum=ocppapi.ocpp21.types.v1.PhaseEnumType" json:"phase,omitempty"`
 	// Optional. Indicates where the measured value has been sampled. Default =
 	// "Outlet".
 	Location LocationEnumType `protobuf:"varint,5,opt,name=location,proto3,enum=ocppapi.ocpp21.types.v1.LocationEnumType" json:"location,omitempty"`
-	// Optional. Represent a signed version of the meter value.
+	// Optional. Contains the MeterValueSignature with sign/encoding method
+	// information.
 	SignedMeterValue *SignedMeterValueType `protobuf:"bytes,6,opt,name=signed_meter_value,json=signedMeterValue,proto3" json:"signed_meter_value,omitempty"`
-	// Optional. Represents a UnitOfMeasure with a multiplier.
+	// Optional. Represents a UnitOfMeasure including a multiplier.
 	UnitOfMeasure *UnitOfMeasureType `protobuf:"bytes,7,opt,name=unit_of_measure,json=unitOfMeasure,proto3" json:"unit_of_measure,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16076,7 +16042,9 @@ type SetMonitoringDataType struct {
 	// Optional. An id SHALL only be given to replace an existing monitor. The
 	// Charging Station handles the generation of id's for new monitors.
 	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// Optional.
+	// Optional. (2.1) When present, events from a monitor will be sent via a
+	// periodic event stream. Used for monitors of type Periodic,
+	// PeriodicClockAligned or Delta.
 	PeriodicEventStream *PeriodicEventStreamParamsType `protobuf:"bytes,2,opt,name=periodic_event_stream,json=periodicEventStream,proto3" json:"periodic_event_stream,omitempty"`
 	// Optional. Monitor only active when a transaction is ongoing on a
 	// component relevant to this transaction. Default = false.
@@ -16088,29 +16056,27 @@ type SetMonitoringDataType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,5,opt,name=type,proto3,enum=ocppapi.ocpp21.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,6,opt,name=severity,proto3" json:"severity,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which monitor is set.
 	Component *ComponentType `protobuf:"bytes,7,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which monitor is set.
 	Variable *VariableType `protobuf:"bytes,8,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16228,29 +16194,27 @@ type SetMonitoringResultType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,4,opt,name=type,proto3,enum=ocppapi.ocpp21.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which status is returned.
 	Component *ComponentType `protobuf:"bytes,5,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which status is returned.
 	Variable *VariableType `protobuf:"bytes,6,opt,name=variable,proto3" json:"variable,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,7,opt,name=severity,proto3" json:"severity,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16347,8 +16311,8 @@ func (x *SetMonitoringResultType) GetCustomData() string {
 // SetVariableDataType is a class (OCPP 2.1 Part 2, Datatypes, section 2.90).
 type SetVariableDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+	// Actual when omitted.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp21.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Value to be assigned to attribute of variable. This value is
 	// allowed to be an empty string (""). The Configuration Variable
@@ -16357,9 +16321,9 @@ type SetVariableDataType struct {
 	// The max size of these values will always remain equal. At most 2500
 	// characters.
 	AttributeValue string `protobuf:"bytes,2,opt,name=attribute_value,json=attributeValue,proto3" json:"attribute_value,omitempty"`
-	// Required. A physical or logical component.
+	// Required. The component for which the variable data is set.
 	Component *ComponentType `protobuf:"bytes,3,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Specifies the variable that needs to be set.
 	Variable *VariableType `protobuf:"bytes,4,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16436,16 +16400,16 @@ func (x *SetVariableDataType) GetCustomData() string {
 // 2.91).
 type SetVariableResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+	// Actual when omitted.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp21.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Result status of setting the variable.
 	AttributeStatus SetVariableStatusEnumType `protobuf:"varint,2,opt,name=attribute_status,json=attributeStatus,proto3,enum=ocppapi.ocpp21.types.v1.SetVariableStatusEnumType" json:"attribute_status,omitempty"`
 	// Optional. Element providing more information about the status.
 	AttributeStatusInfo *StatusInfoType `protobuf:"bytes,3,opt,name=attribute_status_info,json=attributeStatusInfo,proto3" json:"attribute_status_info,omitempty"`
-	// Required. A physical or logical component.
+	// Required. The component for which result is returned.
 	Component *ComponentType `protobuf:"bytes,4,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. The variable for which the result is returned.
 	Variable *VariableType `protobuf:"bytes,5,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16530,20 +16494,19 @@ func (x *SetVariableResultType) GetCustomData() string {
 type SignedMeterValueType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Base64 encoded, contains the signed data from the meter in the
-	// format specified in _encodingMethod_, which might contain more then just
-	// the meter value. It can contain information like timestamps, reference to
-	// a customer etc. At most 32768 characters.
+	// format specified in encodingMethod, which might contain more then just the
+	// meter value. It can contain information like timestamps, reference to a
+	// customer etc. At most 32768 characters.
 	SignedMeterData string `protobuf:"bytes,1,opt,name=signed_meter_data,json=signedMeterData,proto3" json:"signed_meter_data,omitempty"`
 	// Optional. (2.1) Method used to create the digital signature. Optional, if
-	// already included in _signedMeterData_. Standard values for this are
-	// defined in Appendix as SigningMethodEnumStringType. At most 50
-	// characters.
+	// already included in signedMeterData. Standard values for this are defined
+	// in Appendix as SigningMethodEnumStringType. At most 50 characters.
 	SigningMethod *string `protobuf:"bytes,2,opt,name=signing_method,json=signingMethod,proto3,oneof" json:"signing_method,omitempty"`
 	// Required. Format used by the energy meter to encode the meter data. For
 	// example: OCMF or EDL. At most 50 characters.
 	EncodingMethod string `protobuf:"bytes,3,opt,name=encoding_method,json=encodingMethod,proto3" json:"encoding_method,omitempty"`
 	// Optional. (2.1) Base64 encoded, sending depends on configuration variable
-	// _PublicKeyWithSignedMeterValue_. At most 2500 characters.
+	// PublicKeyWithSignedMeterValue. At most 2500 characters.
 	PublicKey *string `protobuf:"bytes,4,opt,name=public_key,json=publicKey,proto3,oneof" json:"public_key,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16687,8 +16650,8 @@ func (x *StatusInfoType) GetCustomData() string {
 // 2.94).
 type StreamDataElementType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Offset relative to _basetime_ of this message. _basetime_ + _t_
-	// is timestamp of recorded value. The decimal text, for example "16.5".
+	// Required. Offset relative to basetime of this message. basetime; t is
+	// timestamp of recorded value. The decimal text, for example "16.5".
 	T string `protobuf:"bytes,1,opt,name=t,proto3" json:"t,omitempty"`
 	// Required. At most 2500 characters.
 	V string `protobuf:"bytes,2,opt,name=v,proto3" json:"v,omitempty"`
@@ -16755,11 +16718,11 @@ type TariffAssignmentType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Tariff id. At most 60 characters.
 	TariffId string `protobuf:"bytes,1,opt,name=tariff_id,json=tariffId,proto3" json:"tariff_id,omitempty"`
-	// Required. Kind of tariff (driver/default)
+	// Required. Kind of tariff (driver/default).
 	TariffKind TariffKindEnumType `protobuf:"varint,2,opt,name=tariff_kind,json=tariffKind,proto3,enum=ocppapi.ocpp21.types.v1.TariffKindEnumType" json:"tariff_kind,omitempty"`
 	// Optional. Date/time when this tariff become active.
 	ValidFrom *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
-	// Optional.
+	// Optional. The EVSEs that the tariff is assigned to.
 	EvseIds []int32 `protobuf:"varint,4,rep,packed,name=evse_ids,json=evseIds,proto3" json:"evse_ids,omitempty"`
 	// Optional. IdTokens related to tariff. At most 255 characters.
 	IdTokens []string `protobuf:"bytes,5,rep,name=id_tokens,json=idTokens,proto3" json:"id_tokens,omitempty"`
@@ -16845,40 +16808,40 @@ func (x *TariffAssignmentType) GetCustomData() string {
 // 2.96). These conditions describe if a FixedPrice applies at start of the
 // transaction. When more than one restriction is set, they are to be treated
 // as a logical AND. All need to be valid before this price is active. NOTE:
-// _startTimeOfDay_ and _endTimeOfDay_ are in local time, because it is the
-// time in the tariff as it is shown to the EV driver at the Charging Station.
-// A Charging Station will convert this to the internal time zone that it uses
+// startTimeOfDay and endTimeOfDay are in local time, because it is the time in
+// the tariff as it is shown to the EV driver at the Charging Station. A
+// Charging Station will convert this to the internal time zone that it uses
 // (which is recommended to be UTC, see section Generic chapter 3.1) when
 // performing cost calculation.
 type TariffConditionsFixedType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Start time of day in local time. + Format as per RFC 3339:
-	// time-hour ":" time-minute + Must be in 24h format with leading zeros.
-	// Hour/Minute separator: ":" Regex: ([0-1][0-9]\|2[0-3]):[0-5][0-9].
+	// Optional. Start time of day in local time. Format as per RFC 3339:
+	// time-hour ":" time-minute. Must be in 24h format with leading zeros.
+	// Hour/Minute separator: ":" Regex: ([0-1][0-9]|2[0-3]):[0-5][0-9].
 	StartTimeOfDay *string `protobuf:"bytes,1,opt,name=start_time_of_day,json=startTimeOfDay,proto3,oneof" json:"start_time_of_day,omitempty"`
-	// Optional. End time of day in local time. Same syntax as _startTimeOfDay_.
-	// + If end time start time then the period wraps around to the next day. +
-	// To stop at end of the day use: 00:00.
+	// Optional. End time of day in local time. Same syntax as startTimeOfDay. If
+	// end time < start time then the period wraps around to the next day. To
+	// stop at end of the day use: 00:00.
 	EndTimeOfDay *string `protobuf:"bytes,2,opt,name=end_time_of_day,json=endTimeOfDay,proto3,oneof" json:"end_time_of_day,omitempty"`
 	// Optional. Day(s) of the week this is tariff applies. At most 7 items.
 	DayOfWeek []DayOfWeekEnumType `protobuf:"varint,3,rep,packed,name=day_of_week,json=dayOfWeek,proto3,enum=ocppapi.ocpp21.types.v1.DayOfWeekEnumType" json:"day_of_week,omitempty"`
 	// Optional. Start date in local time, for example: 2015-12-24. Valid from
-	// this day (inclusive). + Format as per RFC 3339: full-date + Regex:
-	// ([12][0-9]{3})-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])
+	// this day (inclusive). Format as per RFC 3339: full-date. Regex:
+	// ([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])
 	ValidFromDate *string `protobuf:"bytes,4,opt,name=valid_from_date,json=validFromDate,proto3,oneof" json:"valid_from_date,omitempty"`
 	// Optional. End date in local time, for example: 2015-12-27. Valid until
-	// this day (exclusive). Same syntax as _validFromDate_.
+	// this day (exclusive). Same syntax as validFromDate.
 	ValidToDate *string `protobuf:"bytes,5,opt,name=valid_to_date,json=validToDate,proto3,oneof" json:"valid_to_date,omitempty"`
 	// Optional. Type of EVSE (AC, DC) this tariff applies to.
 	EvseKind EvseKindEnumType `protobuf:"varint,6,opt,name=evse_kind,json=evseKind,proto3,enum=ocppapi.ocpp21.types.v1.EvseKindEnumType" json:"evse_kind,omitempty"`
-	// Optional. For which payment brand this (adhoc) tariff applies. Can be
-	// used to add a surcharge for certain payment brands. Based on value of
-	// _additionalIdToken_ from _idToken.additionalInfo.type_ = "PaymentBrand".
-	// At most 20 characters.
+	// Optional. For which payment brand this (adhoc) tariff applies. Can be used
+	// to add a surcharge for certain payment brands. Based on value of
+	// additionalIdToken from idToken.additionalInfo.type = "PaymentBrand". At
+	// most 20 characters.
 	PaymentBrand *string `protobuf:"bytes,7,opt,name=payment_brand,json=paymentBrand,proto3,oneof" json:"payment_brand,omitempty"`
 	// Optional. Type of adhoc payment, e.g. CC, Debit. Based on value of
-	// _additionalIdToken_ from _idToken.additionalInfo.type_ =
-	// "PaymentRecognition". At most 20 characters.
+	// additionalIdToken from idToken.additionalInfo.type = "PaymentRecognition".
+	// At most 20 characters.
 	PaymentRecognition *string `protobuf:"bytes,8,opt,name=payment_recognition,json=paymentRecognition,proto3,oneof" json:"payment_recognition,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16984,34 +16947,33 @@ func (x *TariffConditionsFixedType) GetCustomData() string {
 // applies during a transaction. When more than one restriction is set, they
 // are to be treated as a logical AND. All need to be valid before this price
 // is active. For reverse energy flow (discharging) negative values of energy,
-// power and current are used. NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be
-// read as "closest to zero", and _maxXXX_ as "furthest from zero". For
-// example, a *charging* power range from 10 kW to 50 kWh is given by
-// _minPower_ = 10000 and _maxPower_ = 50000, and a *discharging* power range
-// from -10 kW to -50 kW is given by _minPower_ = -10 and _maxPower_ = -50.
-// NOTE: _startTimeOfDay_ and _endTimeOfDay_ are in local time, because it is
-// the time in the tariff as it is shown to the EV driver at the Charging
-// Station. A Charging Station will convert this to the internal time zone
-// that it uses (which is recommended to be UTC, see section Generic chapter
-// 3.1) when performing cost calculation.
+// power and current are used. NOTE: minXXX (where XXX = Kwh/A/Kw) must be read
+// as "closest to zero", and maxXXX as "furthest from zero". For example, a
+// charging power range from 10 kW to 50 kWh is given by minPower = 10000 and
+// maxPower = 50000, and a discharging power range from -10 kW to -50 kW is
+// given by minPower = -10 and maxPower = -50. NOTE: startTimeOfDay and
+// endTimeOfDay are in local time, because it is the time in the tariff as it
+// is shown to the EV driver at the Charging Station. A Charging Station will
+// convert this to the internal time zone that it uses (which is recommended to
+// be UTC, see section Generic chapter 3.1) when performing cost calculation.
 type TariffConditionsType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Start time of day in local time. + Format as per RFC 3339:
-	// time-hour ":" time-minute + Must be in 24h format with leading zeros.
-	// Hour/Minute separator: ":" Regex: ([0-1][0-9]\|2[0-3]):[0-5][0-9].
+	// Optional. Start time of day in local time. Format as per RFC 3339:
+	// time-hour ":" time-minute. Must be in 24h format with leading zeros.
+	// Hour/Minute separator: ":" Regex: ([0-1][0-9]|2[0-3]):[0-5][0-9].
 	StartTimeOfDay *string `protobuf:"bytes,1,opt,name=start_time_of_day,json=startTimeOfDay,proto3,oneof" json:"start_time_of_day,omitempty"`
-	// Optional. End time of day in local time. Same syntax as _startTimeOfDay_.
-	// + If end time start time then the period wraps around to the next day. +
-	// To stop at end of the day use: 00:00.
+	// Optional. End time of day in local time. Same syntax as startTimeOfDay. If
+	// end time < start time then the period wraps around to the next day. To
+	// stop at end of the day use: 00:00.
 	EndTimeOfDay *string `protobuf:"bytes,2,opt,name=end_time_of_day,json=endTimeOfDay,proto3,oneof" json:"end_time_of_day,omitempty"`
 	// Optional. Day(s) of the week this is tariff applies. At most 7 items.
 	DayOfWeek []DayOfWeekEnumType `protobuf:"varint,3,rep,packed,name=day_of_week,json=dayOfWeek,proto3,enum=ocppapi.ocpp21.types.v1.DayOfWeekEnumType" json:"day_of_week,omitempty"`
 	// Optional. Start date in local time, for example: 2015-12-24. Valid from
-	// this day (inclusive). + Format as per RFC 3339: full-date + Regex:
-	// ([12][0-9]{3})-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])
+	// this day (inclusive). Format as per RFC 3339: full-date. Regex:
+	// ([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])
 	ValidFromDate *string `protobuf:"bytes,4,opt,name=valid_from_date,json=validFromDate,proto3,oneof" json:"valid_from_date,omitempty"`
 	// Optional. End date in local time, for example: 2015-12-27. Valid until
-	// this day (exclusive). Same syntax as _validFromDate_.
+	// this day (exclusive). Same syntax as validFromDate.
 	ValidToDate *string `protobuf:"bytes,5,opt,name=valid_to_date,json=validToDate,proto3,oneof" json:"valid_to_date,omitempty"`
 	// Optional. Type of EVSE (AC, DC) this tariff applies to.
 	EvseKind EvseKindEnumType `protobuf:"varint,6,opt,name=evse_kind,json=evseKind,proto3,enum=ocppapi.ocpp21.types.v1.EvseKindEnumType" json:"evse_kind,omitempty"`
@@ -17027,7 +16989,7 @@ type TariffConditionsType struct {
 	// example 5 A. When the EV is charging with more than, or equal to, the
 	// defined amount of current, this price is/becomes active. If the charging
 	// current is or becomes lower, this price is not or no longer valid and
-	// becomes inactive. + This is NOT about the minimum current over the entire
+	// becomes inactive. This is NOT about the minimum current over the entire
 	// transaction. The decimal text, for example "16.5".
 	MinCurrent *string `protobuf:"bytes,9,opt,name=min_current,json=minCurrent,proto3,oneof" json:"min_current,omitempty"`
 	// Optional. Sum of the maximum current (in Amperes) over all phases, for
@@ -17257,21 +17219,8 @@ type TariffEnergyPriceType struct {
 	// Required. Price per kWh (excl. tax) for this element. The decimal text,
 	// for example "16.5".
 	PriceKwh string `protobuf:"bytes,1,opt,name=price_kwh,json=priceKwh,proto3" json:"price_kwh,omitempty"`
-	// Optional. These conditions describe if and when a TariffEnergyType or
-	// TariffTimeType applies during a transaction. When more than one
-	// restriction is set, they are to be treated as a logical AND. All need to
-	// be valid before this price is active. For reverse energy flow
-	// (discharging) negative values of energy, power and current are used.
-	// NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be read as "closest to zero",
-	// and _maxXXX_ as "furthest from zero". For example, a *charging* power
-	// range from 10 kW to 50 kWh is given by _minPower_ = 10000 and _maxPower_
-	// = 50000, and a *discharging* power range from -10 kW to -50 kW is given
-	// by _minPower_ = -10 and _maxPower_ = -50. NOTE: _startTimeOfDay_ and
-	// _endTimeOfDay_ are in local time, because it is the time in the tariff as
-	// it is shown to the EV driver at the Charging Station. A Charging Station
-	// will convert this to the internal time zone that it uses (which is
-	// recommended to be UTC, see section Generic chapter 3.1) when performing
-	// cost calculation.
+	// Optional. Conditions when this tariff element price is applicable. When
+	// absent always applicable.
 	Conditions *TariffConditionsType `protobuf:"bytes,2,opt,name=conditions,proto3" json:"conditions,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17334,7 +17283,7 @@ func (x *TariffEnergyPriceType) GetCustomData() string {
 // Price elements and tax for energy.
 type TariffEnergyType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Tariff with optional conditions for an energy price.
+	// Required. Element tariff price and conditions.
 	Prices []*TariffEnergyPriceType `protobuf:"bytes,1,rep,name=prices,proto3" json:"prices,omitempty"`
 	// Optional. Tax percentage. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,2,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
@@ -17399,14 +17348,8 @@ func (x *TariffEnergyType) GetCustomData() string {
 // 2.100). Tariff with optional conditions for a fixed price.
 type TariffFixedPriceType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. These conditions describe if a FixedPrice applies at start of
-	// the transaction. When more than one restriction is set, they are to be
-	// treated as a logical AND. All need to be valid before this price is
-	// active. NOTE: _startTimeOfDay_ and _endTimeOfDay_ are in local time,
-	// because it is the time in the tariff as it is shown to the EV driver at
-	// the Charging Station. A Charging Station will convert this to the
-	// internal time zone that it uses (which is recommended to be UTC, see
-	// section Generic chapter 3.1) when performing cost calculation.
+	// Optional. Conditions when this tariff element price is applicable. When
+	// absent always applicable.
 	Conditions *TariffConditionsFixedType `protobuf:"bytes,1,opt,name=conditions,proto3" json:"conditions,omitempty"`
 	// Required. Fixed price for this element e.g. a start fee. The decimal
 	// text, for example "16.5".
@@ -17539,21 +17482,8 @@ type TariffTimePriceType struct {
 	// Required. Price per minute (excl. tax) for this element. The decimal
 	// text, for example "16.5".
 	PriceMinute string `protobuf:"bytes,1,opt,name=price_minute,json=priceMinute,proto3" json:"price_minute,omitempty"`
-	// Optional. These conditions describe if and when a TariffEnergyType or
-	// TariffTimeType applies during a transaction. When more than one
-	// restriction is set, they are to be treated as a logical AND. All need to
-	// be valid before this price is active. For reverse energy flow
-	// (discharging) negative values of energy, power and current are used.
-	// NOTE: _minXXX_ (where XXX = Kwh/A/Kw) must be read as "closest to zero",
-	// and _maxXXX_ as "furthest from zero". For example, a *charging* power
-	// range from 10 kW to 50 kWh is given by _minPower_ = 10000 and _maxPower_
-	// = 50000, and a *discharging* power range from -10 kW to -50 kW is given
-	// by _minPower_ = -10 and _maxPower_ = -50. NOTE: _startTimeOfDay_ and
-	// _endTimeOfDay_ are in local time, because it is the time in the tariff as
-	// it is shown to the EV driver at the Charging Station. A Charging Station
-	// will convert this to the internal time zone that it uses (which is
-	// recommended to be UTC, see section Generic chapter 3.1) when performing
-	// cost calculation.
+	// Optional. Conditions when this tariff element price is applicable. When
+	// absent always applicable.
 	Conditions *TariffConditionsType `protobuf:"bytes,2,opt,name=conditions,proto3" json:"conditions,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17616,7 +17546,7 @@ func (x *TariffTimePriceType) GetCustomData() string {
 // Price elements and tax for time.
 type TariffTimeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Tariff with optional conditions for a time duration price.
+	// Required. Element tariff price and conditions.
 	Prices []*TariffTimePriceType `protobuf:"bytes,1,rep,name=prices,proto3" json:"prices,omitempty"`
 	// Optional. Tax percentage. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,2,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
@@ -17679,40 +17609,41 @@ func (x *TariffTimeType) GetCustomData() string {
 
 // TariffType is a class (OCPP 2.1 Part 2, Datatypes, section 2.104). A tariff
 // is described by fields with prices for: energy, charging time, idle time,
-// fixed fee, reservation time, reservation fixed fee. + Each of these fields
-// may have (optional) conditions that specify when a price is applicable. +
-// The _description_ contains a human-readable explanation of the tariff to be
-// shown to the user. + The other fields are parameters that define the
-// tariff. These are used by the charging station to calculate the price.
+// fixed fee, reservation time, reservation fixed fee. Each of these fields may
+// have (optional) conditions that specify when a price is applicable. The
+// description contains a human-readable explanation of the tariff to be shown
+// to the user. The other fields are parameters that define the tariff. These
+// are used by the charging station to calculate the price.
 type TariffType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Unique id of tariff. At most 60 characters.
 	TariffId string `protobuf:"bytes,1,opt,name=tariff_id,json=tariffId,proto3" json:"tariff_id,omitempty"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station. At most 10 items.
+	// Optional. List of multi-language tariff information texts to be shown to
+	// the user. At most 10 items.
 	Description []*MessageContentType `protobuf:"bytes,2,rep,name=description,proto3" json:"description,omitempty"`
 	// Required. Currency code according to ISO 4217. At most 3 characters.
 	Currency string `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	// Optional. Price elements and tax for energy.
+	// Optional. Energy tariff.
 	Energy *TariffEnergyType `protobuf:"bytes,4,opt,name=energy,proto3" json:"energy,omitempty"`
 	// Optional. Time when this tariff becomes active. When absent, it is
 	// immediately active.
 	ValidFrom *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
-	// Optional. Price elements and tax for time.
+	// Optional. Charging time tariff.
 	ChargingTime *TariffTimeType `protobuf:"bytes,6,opt,name=charging_time,json=chargingTime,proto3" json:"charging_time,omitempty"`
-	// Optional. Price elements and tax for time.
+	// Optional. Idle time tariff.
 	IdleTime *TariffTimeType `protobuf:"bytes,7,opt,name=idle_time,json=idleTime,proto3" json:"idle_time,omitempty"`
-	// Optional.
+	// Optional. Fixed fee tariff.
 	FixedFee *TariffFixedType `protobuf:"bytes,8,opt,name=fixed_fee,json=fixedFee,proto3" json:"fixed_fee,omitempty"`
-	// Optional. Price elements and tax for time.
+	// Optional. Reservation time tariff.
 	ReservationTime *TariffTimeType `protobuf:"bytes,9,opt,name=reservation_time,json=reservationTime,proto3" json:"reservation_time,omitempty"`
-	// Optional.
+	// Optional. Fixed fee for a reservation.
 	ReservationFixed *TariffFixedType `protobuf:"bytes,10,opt,name=reservation_fixed,json=reservationFixed,proto3" json:"reservation_fixed,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. The minimal cost for a transaction with this tariff including
+	// and excluding taxes. Minimum can be including tax or excluding tax, or
+	// both.
 	MinCost *PriceType `protobuf:"bytes,11,opt,name=min_cost,json=minCost,proto3" json:"min_cost,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. The maximum cost for a transaction with this tariff. Maximum can
+	// be including tax or excluding tax, or both.
 	MaxCost *PriceType `protobuf:"bytes,12,opt,name=max_cost,json=maxCost,proto3" json:"max_cost,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,13,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17850,9 +17781,9 @@ type TaxRateType struct {
 	Type string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	// Required. Tax percentage. The decimal text, for example "16.5".
 	Tax string `protobuf:"bytes,2,opt,name=tax,proto3" json:"tax,omitempty"`
-	// Optional. Stack level for this type of tax. Default value, when absent,
-	// is 0. + _stack_ = 0: tax on net price; + _stack_ = 1: tax added on top of
-	// _stack_ 0; + _stack_ = 2: tax added on top of _stack_ 1, etc.
+	// Optional. Stack level for this type of tax. Default value, when absent, is
+	// 0. stack = 0: tax on net price; stack = 1: tax added on top of stack 0;
+	// stack = 2: tax added on top of stack 1, etc.
 	Stack *int32 `protobuf:"varint,3,opt,name=stack,proto3,oneof" json:"stack,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17937,7 +17868,8 @@ type TaxRuleType struct {
 	AppliesToOverstayFee bool `protobuf:"varint,6,opt,name=applies_to_overstay_fee,json=appliesToOverstayFee,proto3" json:"applies_to_overstay_fee,omitempty"`
 	// Required. Indicates whether this tax applies to Minimum/Maximum Cost.
 	AppliesToMinimumMaximumCost bool `protobuf:"varint,7,opt,name=applies_to_minimum_maximum_cost,json=appliesToMinimumMaximumCost,proto3" json:"applies_to_minimum_maximum_cost,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule.
+	// Required. Percentage of the total amount of applying fee (energy, parking,
+	// overstay, MinimumCost and/or MaximumCost).
 	TaxRate *RationalNumberType `protobuf:"bytes,8,opt,name=tax_rate,json=taxRate,proto3" json:"tax_rate,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -18047,27 +17979,27 @@ type TotalCostType struct {
 	Currency string `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
 	// Required. Type of cost: normal or the minimum or maximum cost.
 	TypeOfCost TariffCostEnumType `protobuf:"varint,2,opt,name=type_of_cost,json=typeOfCost,proto3,enum=ocppapi.ocpp21.types.v1.TariffCostEnumType" json:"type_of_cost,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Total sum of all flat fees in the specified currency, except for
+	// TariffFixedPriceTypes with conditions.isReservation = true (counted in
+	// reservation).
 	Fixed *PriceType `protobuf:"bytes,3,opt,name=fixed,proto3" json:"fixed,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Total sum of all the cost of all the energy used, in the
+	// specified currency.
 	Energy *PriceType `protobuf:"bytes,4,opt,name=energy,proto3" json:"energy,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Total sum of all the cost related to duration of charging during
+	// this transaction, in the specified currency.
 	ChargingTime *PriceType `protobuf:"bytes,5,opt,name=charging_time,json=chargingTime,proto3" json:"charging_time,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Total sum of all the cost related to idle time of this
+	// transaction, including fixed price components, in the specified currency.
 	IdleTime *PriceType `protobuf:"bytes,6,opt,name=idle_time,json=idleTime,proto3" json:"idle_time,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Sum of all time-based cost related to reservation, i.e.
+	// TariffType.reservationTime, in the specified currency.
 	ReservationTime *PriceType `protobuf:"bytes,7,opt,name=reservation_time,json=reservationTime,proto3" json:"reservation_time,omitempty"`
-	// Optional. Price with and without tax. At least one of _exclTax_,
-	// _inclTax_ must be present.
+	// Optional. Sum of fixed cost related to reservation, i.e.
+	// TariffType.reservationFixed, in the specified currency.
 	ReservationFixed *PriceType `protobuf:"bytes,8,opt,name=reservation_fixed,json=reservationFixed,proto3" json:"reservation_fixed,omitempty"`
-	// Required. Total cost with and without tax. Contains the total of energy,
-	// charging time, idle time, fixed and reservation costs including and/or
-	// excluding tax.
+	// Required. Total of associated cost elements for fixed, energy,
+	// chargingTime, idleTime and reservation.
 	Total *TotalPriceType `protobuf:"bytes,9,opt,name=total,proto3" json:"total,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,10,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -18181,11 +18113,11 @@ func (x *TotalCostType) GetCustomData() string {
 // tax.
 type TotalPriceType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Price/cost excluding tax. Can be absent if _inclTax_ is
-	// present. The decimal text, for example "16.5".
+	// Optional. Price/cost excluding tax. Can be absent if inclTax is present.
+	// The decimal text, for example "16.5".
 	ExclTax *string `protobuf:"bytes,1,opt,name=excl_tax,json=exclTax,proto3,oneof" json:"excl_tax,omitempty"`
-	// Optional. Price/cost including tax. Can be absent if _exclTax_ is
-	// present. The decimal text, for example "16.5".
+	// Optional. Price/cost including tax. Can be absent if exclTax is present.
+	// The decimal text, for example "16.5".
 	InclTax *string `protobuf:"bytes,2,opt,name=incl_tax,json=inclTax,proto3,oneof" json:"incl_tax,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -18428,26 +18360,25 @@ type TransactionType struct {
 	// during the transaction (in seconds). Note that timeSpentCharging is
 	// smaller or equal to the duration of the transaction.
 	TimeSpentCharging *int32 `protobuf:"varint,3,opt,name=time_spent_charging,json=timeSpentCharging,proto3,oneof" json:"time_spent_charging,omitempty"`
-	// Optional. The _stoppedReason_ is the reason/event that initiated the
-	// process of stopping the transaction. It will normally be the user
-	// stopping authorization via card (Local or MasterPass) or app (Remote),
-	// but it can also be CSMS revoking authorization (DeAuthorized), or
-	// disconnecting the EV when TxStopPoint = EVConnected (EVDisconnected).
-	// Most other reasons are related to technical faults or energy limitations.
-	// + MAY only be omitted when _stoppedReason_ is "Local".
+	// Optional. The stoppedReason is the reason/event that initiated the process
+	// of stopping the transaction. It will normally be the user stopping
+	// authorization via card (Local or MasterPass) or app (Remote), but it can
+	// also be CSMS revoking authorization (DeAuthorized), or disconnecting the
+	// EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
+	// related to technical faults or energy limitations. MAY only be omitted
+	// when stoppedReason is "Local".
 	StoppedReason ReasonEnumType `protobuf:"varint,4,opt,name=stopped_reason,json=stoppedReason,proto3,enum=ocppapi.ocpp21.types.v1.ReasonEnumType" json:"stopped_reason,omitempty"`
 	// Optional. The ID given to remote start request
-	// (requeststarttransactionrequest, RequestStartTransactionRequest. This
-	// enables to CSMS to match the started transaction to the given start
-	// request.
+	// (RequestStartTransactionRequest. This enables to CSMS to match the started
+	// transaction to the given start request.
 	RemoteStartId *int32 `protobuf:"varint,5,opt,name=remote_start_id,json=remoteStartId,proto3,oneof" json:"remote_start_id,omitempty"`
-	// Optional. (2.1) Charging operation mode to use during this time interval.
-	// When absent defaults to `ChargingOnly`.
+	// Optional. (2.1) The operationMode that is currently in effect for the
+	// transaction.
 	OperationMode OperationModeEnumType `protobuf:"varint,6,opt,name=operation_mode,json=operationMode,proto3,enum=ocppapi.ocpp21.types.v1.OperationModeEnumType" json:"operation_mode,omitempty"`
 	// Optional. (2.1) Id of tariff in use for transaction. At most 60
 	// characters.
 	TariffId *string `protobuf:"bytes,7,opt,name=tariff_id,json=tariffId,proto3,oneof" json:"tariff_id,omitempty"`
-	// Optional. Cost, energy, time or SoC limit for a transaction.
+	// Optional. (2.1) Maximum cost/energy/time allowed for this transaction.
 	TransactionLimit *TransactionLimitType `protobuf:"bytes,8,opt,name=transaction_limit,json=transactionLimit,proto3" json:"transaction_limit,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -18559,9 +18490,9 @@ type UnitOfMeasureType struct {
 	// 20 characters.
 	Unit *string `protobuf:"bytes,1,opt,name=unit,proto3,oneof" json:"unit,omitempty"`
 	// Optional. Multiplier, this value represents the exponent to base 10. I.e.
-	// multiplier 3 means 10 raised to the 3rd power. Default is 0. + The
-	// _multiplier_ only multiplies the value of the measurand. It does not
-	// specify a conversion between units, for example, kW and W.
+	// multiplier 3 means 10 raised to the 3rd power. Default is 0. The
+	// multiplier only multiplies the value of the measurand. It does not specify
+	// a conversion between units, for example, kW and W.
 	Multiplier *int32 `protobuf:"varint,2,opt,name=multiplier,proto3,oneof" json:"multiplier,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -18629,121 +18560,119 @@ type V2XChargingParametersType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Minimum charge power in W, defined by max(EV, EVSE). This field
 	// represents the sum of all phases, unless values are provided for L2 and
-	// L3, in which case this field represents phase L1. Relates to: *ISO
-	// 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower.
+	// L3, in which case this field represents phase L1. Relates to: ISO
+	// 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower.
 	// The decimal text, for example "16.5".
 	MinChargePower *string `protobuf:"bytes,1,opt,name=min_charge_power,json=minChargePower,proto3,oneof" json:"min_charge_power,omitempty"`
-	// Optional. Minimum charge power on phase L2 in W, defined by max(EV,
-	// EVSE). Relates to: *ISO 15118-20*:
-	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower_L2. The
-	// decimal text, for example "16.5".
+	// Optional. Minimum charge power on phase L2 in W, defined by max(EV, EVSE).
+	// Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
+	// EVMinimumChargePower_L2. The decimal text, for example "16.5".
 	MinChargePowerL2 *string `protobuf:"bytes,2,opt,name=min_charge_power_l2,json=minChargePower_L2,proto3,oneof" json:"min_charge_power_l2,omitempty"`
-	// Optional. Minimum charge power on phase L3 in W, defined by max(EV,
-	// EVSE). Relates to: *ISO 15118-20*:
-	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumChargePower_L3. The
-	// decimal text, for example "16.5".
+	// Optional. Minimum charge power on phase L3 in W, defined by max(EV, EVSE).
+	// Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
+	// EVMinimumChargePower_L3. The decimal text, for example "16.5".
 	MinChargePowerL3 *string `protobuf:"bytes,3,opt,name=min_charge_power_l3,json=minChargePower_L3,proto3,oneof" json:"min_charge_power_l3,omitempty"`
 	// Optional. Maximum charge (absorbed) power in W, defined by min(EV, EVSE)
-	// at unity power factor. + This field represents the sum of all phases,
-	// unless values are provided for L2 and L3, in which case this field
-	// represents phase L1. It corresponds to the ChaWMax attribute in the IEC
-	// 61850. It is usually equivalent to the rated apparent power of the EV
-	// when discharging (ChaVAMax) in IEC 61850. + Relates to: *ISO 15118-20*:
+	// at unity power factor. This field represents the sum of all phases, unless
+	// values are provided for L2 and L3, in which case this field represents
+	// phase L1. It corresponds to the ChaWMax attribute in the IEC 61850. It is
+	// usually equivalent to the rated apparent power of the EV when discharging
+	// (ChaVAMax) in IEC 61850. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumChargePower. The decimal
 	// text, for example "16.5".
 	MaxChargePower *string `protobuf:"bytes,4,opt,name=max_charge_power,json=maxChargePower,proto3,oneof" json:"max_charge_power,omitempty"`
 	// Optional. Maximum charge power on phase L2 in W, defined by min(EV, EVSE)
-	// Relates to: *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
+	// Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargePower_L2. The decimal text, for example "16.5".
 	MaxChargePowerL2 *string `protobuf:"bytes,5,opt,name=max_charge_power_l2,json=maxChargePower_L2,proto3,oneof" json:"max_charge_power_l2,omitempty"`
 	// Optional. Maximum charge power on phase L3 in W, defined by min(EV, EVSE)
-	// Relates to: *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
+	// Relates to: ISO 15118-20: BPT_AC/DC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargePower_L3. The decimal text, for example "16.5".
 	MaxChargePowerL3 *string `protobuf:"bytes,6,opt,name=max_charge_power_l3,json=maxChargePower_L3,proto3,oneof" json:"max_charge_power_l3,omitempty"`
 	// Optional. Minimum discharge (injected) power in W, defined by max(EV,
-	// EVSE) at unity power factor. Value = 0. + This field represents the sum
-	// of all phases, unless values are provided for L2 and L3, in which case
-	// this field represents phase L1. + It corresponds to the WMax attribute in
-	// the IEC 61850. It is usually equivalent to the rated apparent power of
-	// the EV when discharging (VAMax attribute in the IEC 61850). Relates to:
-	// *ISO 15118-20*: BPT_AC/DC_CPDReqEnergyTransferModeType:
-	// EVMinimumDischargePower. The decimal text, for example "16.5".
+	// EVSE) at unity power factor. Value >= 0. This field represents the sum of
+	// all phases, unless values are provided for L2 and L3, in which case this
+	// field represents phase L1. It corresponds to the WMax attribute in the IEC
+	// 61850. It is usually equivalent to the rated apparent power of the EV when
+	// discharging (VAMax attribute in the IEC 61850). Relates to: ISO 15118-20:
+	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower. The
+	// decimal text, for example "16.5".
 	MinDischargePower *string `protobuf:"bytes,7,opt,name=min_discharge_power,json=minDischargePower,proto3,oneof" json:"min_discharge_power,omitempty"`
 	// Optional. Minimum discharge power on phase L2 in W, defined by max(EV,
-	// EVSE). Value = 0. Relates to: *ISO 15118-20*:
+	// EVSE). Value >= 0. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower_L2. The
 	// decimal text, for example "16.5".
 	MinDischargePowerL2 *string `protobuf:"bytes,8,opt,name=min_discharge_power_l2,json=minDischargePower_L2,proto3,oneof" json:"min_discharge_power_l2,omitempty"`
 	// Optional. Minimum discharge power on phase L3 in W, defined by max(EV,
-	// EVSE). Value = 0. Relates to: *ISO 15118-20*:
+	// EVSE). Value >= 0. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMinimumDischargePower_L3. The
 	// decimal text, for example "16.5".
 	MinDischargePowerL3 *string `protobuf:"bytes,9,opt,name=min_discharge_power_l3,json=minDischargePower_L3,proto3,oneof" json:"min_discharge_power_l3,omitempty"`
 	// Optional. Maximum discharge (injected) power in W, defined by min(EV,
-	// EVSE) at unity power factor. Value = 0. This field represents the sum of
+	// EVSE) at unity power factor. Value >= 0. This field represents the sum of
 	// all phases, unless values are provided for L2 and L3, in which case this
-	// field represents phase L1. Relates to: *ISO 15118-20*:
+	// field represents phase L1. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePower. The
 	// decimal text, for example "16.5".
 	MaxDischargePower *string `protobuf:"bytes,10,opt,name=max_discharge_power,json=maxDischargePower,proto3,oneof" json:"max_discharge_power,omitempty"`
 	// Optional. Maximum discharge power on phase L2 in W, defined by min(EV,
-	// EVSE). Value = 0. Relates to: *ISO 15118-20*:
+	// EVSE). Value >= 0. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePowe_L2. The
 	// decimal text, for example "16.5".
 	MaxDischargePowerL2 *string `protobuf:"bytes,11,opt,name=max_discharge_power_l2,json=maxDischargePower_L2,proto3,oneof" json:"max_discharge_power_l2,omitempty"`
 	// Optional. Maximum discharge power on phase L3 in W, defined by min(EV,
-	// EVSE). Value = 0. Relates to: *ISO 15118-20*:
+	// EVSE). Value >= 0. Relates to: ISO 15118-20:
 	// BPT_AC/DC_CPDReqEnergyTransferModeType: EVMaximumDischargePower_L3. The
 	// decimal text, for example "16.5".
 	MaxDischargePowerL3 *string `protobuf:"bytes,12,opt,name=max_discharge_power_l3,json=maxDischargePower_L3,proto3,oneof" json:"max_discharge_power_l3,omitempty"`
 	// Optional. Minimum charge current in A, defined by max(EV, EVSE) Relates
-	// to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+	// to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
 	// EVMinimumChargeCurrent. The decimal text, for example "16.5".
 	MinChargeCurrent *string `protobuf:"bytes,13,opt,name=min_charge_current,json=minChargeCurrent,proto3,oneof" json:"min_charge_current,omitempty"`
 	// Optional. Maximum charge current in A, defined by min(EV, EVSE) Relates
-	// to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+	// to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
 	// EVMaximumChargeCurrent. The decimal text, for example "16.5".
 	MaxChargeCurrent *string `protobuf:"bytes,14,opt,name=max_charge_current,json=maxChargeCurrent,proto3,oneof" json:"max_charge_current,omitempty"`
 	// Optional. Minimum discharge current in A, defined by max(EV, EVSE). Value
-	// = 0. Relates to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+	// >= 0. Relates to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
 	// EVMinimumDischargeCurrent. The decimal text, for example "16.5".
 	MinDischargeCurrent *string `protobuf:"bytes,15,opt,name=min_discharge_current,json=minDischargeCurrent,proto3,oneof" json:"min_discharge_current,omitempty"`
 	// Optional. Maximum discharge current in A, defined by min(EV, EVSE). Value
-	// = 0. Relates to: *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType:
+	// >= 0. Relates to: ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType:
 	// EVMaximumDischargeCurrent. The decimal text, for example "16.5".
 	MaxDischargeCurrent *string `protobuf:"bytes,16,opt,name=max_discharge_current,json=maxDischargeCurrent,proto3,oneof" json:"max_discharge_current,omitempty"`
-	// Optional. Minimum voltage in V, defined by max(EV, EVSE) Relates to: *ISO
-	// 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: EVMinimumVoltage. The
+	// Optional. Minimum voltage in V, defined by max(EV, EVSE) Relates to: ISO
+	// 15118-20: BPT_DC_CPDReqEnergyTransferModeType: EVMinimumVoltage. The
 	// decimal text, for example "16.5".
 	MinVoltage *string `protobuf:"bytes,17,opt,name=min_voltage,json=minVoltage,proto3,oneof" json:"min_voltage,omitempty"`
-	// Optional. Maximum voltage in V, defined by min(EV, EVSE) Relates to: *ISO
-	// 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: EVMaximumVoltage. The
+	// Optional. Maximum voltage in V, defined by min(EV, EVSE) Relates to: ISO
+	// 15118-20: BPT_DC_CPDReqEnergyTransferModeType: EVMaximumVoltage. The
 	// decimal text, for example "16.5".
 	MaxVoltage *string `protobuf:"bytes,18,opt,name=max_voltage,json=maxVoltage,proto3,oneof" json:"max_voltage,omitempty"`
-	// Optional. Energy to requested state of charge in Wh Relates to: *ISO
-	// 15118-20*: Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest.
+	// Optional. Energy to requested state of charge in Wh Relates to: ISO
+	// 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVTargetEnergyRequest.
 	// The decimal text, for example "16.5".
 	EvTargetEnergyRequest *string `protobuf:"bytes,19,opt,name=ev_target_energy_request,json=evTargetEnergyRequest,proto3,oneof" json:"ev_target_energy_request,omitempty"`
-	// Optional. Energy to minimum allowed state of charge in Wh Relates to:
-	// *ISO 15118-20*: Dynamic/Scheduled_SEReqControlModeType:
-	// EVMinimumEnergyRequest. The decimal text, for example "16.5".
+	// Optional. Energy to minimum allowed state of charge in Wh Relates to: ISO
+	// 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVMinimumEnergyRequest.
+	// The decimal text, for example "16.5".
 	EvMinEnergyRequest *string `protobuf:"bytes,20,opt,name=ev_min_energy_request,json=evMinEnergyRequest,proto3,oneof" json:"ev_min_energy_request,omitempty"`
-	// Optional. Energy to maximum state of charge in Wh Relates to: *ISO
-	// 15118-20*: Dynamic/Scheduled_SEReqControlModeType:
-	// EVMaximumEnergyRequest. The decimal text, for example "16.5".
+	// Optional. Energy to maximum state of charge in Wh Relates to: ISO
+	// 15118-20: Dynamic/Scheduled_SEReqControlModeType: EVMaximumEnergyRequest.
+	// The decimal text, for example "16.5".
 	EvMaxEnergyRequest *string `protobuf:"bytes,21,opt,name=ev_max_energy_request,json=evMaxEnergyRequest,proto3,oneof" json:"ev_max_energy_request,omitempty"`
 	// Optional. Energy (in Wh) to minimum state of charge for cycling (V2X)
 	// activity. Positive value means that current state of charge is below V2X
-	// range. Relates to: *ISO 15118-20*: Dynamic_SEReqControlModeType:
+	// range. Relates to: ISO 15118-20: Dynamic_SEReqControlModeType:
 	// EVMinimumV2XEnergyRequest. The decimal text, for example "16.5".
 	EvMinV2XEnergyRequest *string `protobuf:"bytes,22,opt,name=ev_min_v2_x_energy_request,json=evMinV2XEnergyRequest,proto3,oneof" json:"ev_min_v2_x_energy_request,omitempty"`
 	// Optional. Energy (in Wh) to maximum state of charge for cycling (V2X)
 	// activity. Negative value indicates that current state of charge is above
-	// V2X range. Relates to: *ISO 15118-20*: Dynamic_SEReqControlModeType:
+	// V2X range. Relates to: ISO 15118-20: Dynamic_SEReqControlModeType:
 	// EVMaximumV2XEnergyRequest. The decimal text, for example "16.5".
 	EvMaxV2XEnergyRequest *string `protobuf:"bytes,23,opt,name=ev_max_v2_x_energy_request,json=evMaxV2XEnergyRequest,proto3,oneof" json:"ev_max_v2_x_energy_request,omitempty"`
 	// Optional. Target state of charge at departure as percentage. Relates to:
-	// *ISO 15118-20*: BPT_DC_CPDReqEnergyTransferModeType: TargetSOC.
+	// ISO 15118-20: BPT_DC_CPDReqEnergyTransferModeType: TargetSOC.
 	TargetSoC *int32 `protobuf:"varint,24,opt,name=target_so_c,json=targetSoC,proto3,oneof" json:"target_so_c,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,25,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -19092,8 +19021,8 @@ func (x *V2XSignalWattPointType) GetCustomData() string {
 // 2.116). Attribute data of a variable.
 type VariableAttributeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Attribute: Actual, MinSet, MaxSet, etc. Defaults to Actual if
+	// absent.
 	Type AttributeEnumType `protobuf:"varint,1,opt,name=type,proto3,enum=ocppapi.ocpp21.types.v1.AttributeEnumType" json:"type,omitempty"`
 	// Optional. Value of the attribute. May only be omitted when mutability is
 	// set to 'WriteOnly'. The Configuration Variable ReportingValueSize can be
@@ -19205,22 +19134,21 @@ type VariableCharacteristicsType struct {
 	// field defines the maximum length of the (CSV) string. The decimal text,
 	// for example "16.5".
 	MaxLimit *string `protobuf:"bytes,4,opt,name=max_limit,json=maxLimit,proto3,oneof" json:"max_limit,omitempty"`
-	// Optional. (2.1) Maximum number of elements from _valuesList_ that are
-	// supported as _attributeValue_.
+	// Optional. (2.1) Maximum number of elements from valuesList that are
+	// supported as attributeValue.
 	MaxElements *int32 `protobuf:"varint,5,opt,name=max_elements,json=maxElements,proto3,oneof" json:"max_elements,omitempty"`
-	// Optional. Mandatory when _dataType_ = OptionList, MemberList or
-	// SequenceList. In that case _valuesList_ specifies the allowed values for
-	// the type. The length of this field can be limited by
-	// DeviceDataCtrlr.ConfigurationValueSize. * OptionList: The (Actual)
-	// Variable value must be a single value from the reported (CSV) enumeration
-	// list. * MemberList: The (Actual) Variable value may be an (unordered)
-	// (sub-)set of the reported (CSV) valid values list. * SequenceList: The
-	// (Actual) Variable value may be an ordered (priority, etc) (sub-)set of
-	// the reported (CSV) valid values. This is a comma separated list. The
-	// Configuration Variable ConfigurationValueSize can be used to limit
-	// SetVariableData.attributeValue and VariableCharacteristics.valuesList.
-	// The max size of these values will always remain equal. At most 1000
-	// characters.
+	// Optional. Mandatory when dataType = OptionList, MemberList or
+	// SequenceList. In that case valuesList specifies the allowed values for the
+	// type. The length of this field can be limited by
+	// DeviceDataCtrlr.ConfigurationValueSize. OptionList: The (Actual) Variable
+	// value must be a single value from the reported (CSV) enumeration list.
+	// MemberList: The (Actual) Variable value may be an (unordered) (sub-)set of
+	// the reported (CSV) valid values list. SequenceList: The (Actual) Variable
+	// value may be an ordered (priority, etc) (sub-)set of the reported (CSV)
+	// valid values. This is a comma separated list. The Configuration Variable
+	// ConfigurationValueSize can be used to limit SetVariableData.attributeValue
+	// and VariableCharacteristics.valuesList. The max size of these values will
+	// always remain equal. At most 1000 characters.
 	ValuesList *string `protobuf:"bytes,6,opt,name=values_list,json=valuesList,proto3,oneof" json:"values_list,omitempty"`
 	// Required. Flag indicating if this variable supports monitoring.
 	SupportsMonitoring bool `protobuf:"varint,7,opt,name=supports_monitoring,json=supportsMonitoring,proto3" json:"supports_monitoring,omitempty"`
@@ -19332,27 +19260,25 @@ type VariableMonitoringType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,4,opt,name=type,proto3,enum=ocppapi.ocpp21.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,5,opt,name=severity,proto3" json:"severity,omitempty"`
-	// Required. Specifies the event notification type of the message.
+	// Required. (2.1) Type of monitor.
 	EventNotificationType EventNotificationEnumType `protobuf:"varint,6,opt,name=event_notification_type,json=eventNotificationType,proto3,enum=ocppapi.ocpp21.types.v1.EventNotificationEnumType" json:"event_notification_type,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,7,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -19511,12 +19437,11 @@ func (x *VariableType) GetCustomData() string {
 // VoltageParamsType is a class (OCPP 2.1 Part 2, Datatypes, section 2.120).
 type VoltageParamsType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min
-	// time window mean value monitoring. The 10 min mean is recalculated up to
-	// every 3 s. If the present voltage is above this threshold for more than
-	// the time defined by _hv10MinMeanValue_, the EV must trip. This value is
-	// mandatory if _hv10MinMeanTripDelay_ is set. The decimal text, for example
-	// "16.5".
+	// Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time
+	// window mean value monitoring. The 10 min mean is recalculated up to every
+	// 3 s. If the present voltage is above this threshold for more than the time
+	// defined by hv10MinMeanValue, the EV must trip. This value is mandatory if
+	// hv10MinMeanTripDelay is set. The decimal text, for example "16.5".
 	Hv10MinMeanValue *string `protobuf:"bytes,1,opt,name=hv10_min_mean_value,json=hv10MinMeanValue,proto3,oneof" json:"hv10_min_mean_value,omitempty"`
 	// Optional. Time for which the voltage is allowed to stay above the 10 min
 	// mean value. After this time, the EV must trip. This value is mandatory if

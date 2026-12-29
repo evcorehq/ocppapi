@@ -1360,7 +1360,7 @@ type DataTransfer struct {
 	MessageId *string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3,oneof" json:"message_id,omitempty"`
 	// Optional. The data the Charge Point sent.
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
-	// The status that the engine answered. UNSPECIFIED when the engine
+	// The status that the engine answered. Unset (UNSPECIFIED) when the engine
 	// answered with a CALLERROR because the Decider gave no answer.
 	Status types.DataTransferStatus `protobuf:"varint,4,opt,name=status,proto3,enum=ocppapi.ocpp16.types.v1.DataTransferStatus" json:"status,omitempty"`
 	// Optional. The data that the engine answered.

@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocppapi/gateway"
+	"github.com/evcorehq/ocppapi/internal/plugin"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/reflect/protodesc"
 	"google.golang.org/protobuf/types/descriptorpb"
@@ -175,7 +176,7 @@ func TestGenerate_unsupported(t *testing.T) {
 			setNumbersDouble(message)
 		}
 	}))
-	if !errors.Is(err, errUnsupported) {
+	if !errors.Is(err, plugin.ErrUnsupported) {
 		t.Errorf("error = %v", err)
 	}
 }
@@ -186,15 +187,5 @@ func setNumbersDouble(message *descriptorpb.DescriptorProto) {
 		if field.GetName() == "number" {
 			field.Type = descriptorpb.FieldDescriptorProto_TYPE_DOUBLE.Enum()
 		}
-	}
-}
-
-func TestText(t *testing.T) {
-	t.Parallel()
-
-	const want = "One line.\n\nAnother."
-
-	if got := text(" One\n line.\n\n Another.\n"); got != want {
-		t.Errorf("got %q, want %q", got, want)
 	}
 }

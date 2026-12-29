@@ -5,8 +5,8 @@ import "github.com/evcorehq/ocppapi/ocpp16/types"
 ```
 
 Package types holds the OCPP 1.6 data types (OCPP 1.6, chapter 7) that the
-Command, Events and Decider APIs share, such as [IdTagInfo], [ChargingProfile]
-and [MeterValue], and their enumerations.
+Events, Data and Decider APIs share, such as [IdTagInfo] and [MeterValue], and
+their enumerations.
 
 The names follow the spec. A proto field "id_tag" has the JSON name "idTag", as
 in the spec. An enum value is the spec value in upper snake case after the enum
@@ -62,6 +62,5 @@ then run `make readmes`._
 
 [AuthorizationStatus]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp16/types#AuthorizationStatus
 [AuthorizationStatus_AUTHORIZATION_STATUS_CONCURRENT_TX]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp16/types#AuthorizationStatus_AUTHORIZATION_STATUS_CONCURRENT_TX
-[ChargingProfile]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp16/types#ChargingProfile
 [IdTagInfo]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp16/types#IdTagInfo
 [MeterValue]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp16/types#MeterValue

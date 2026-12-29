@@ -55,19 +55,21 @@ type AdministrationServiceClient interface {
 	GetStation(ctx context.Context, in *GetStationRequest, opts ...grpc.CallOption) (*GetStationResponse, error)
 	// ListStations returns the stations, in pages, ordered by station id.
 	ListStations(ctx context.Context, in *ListStationsRequest, opts ...grpc.CallOption) (*ListStationsResponse, error)
-	// SetSecurityProfile changes the security profile of a station by hand,
-	// to any profile. The engine uses it from the next connection on. Profile
-	// 3 needs a certificate subject: call SetCertificateSubject first. A
-	// station that changes its own profile after ChangeConfiguration of
-	// SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
-	// Whitepaper, use case A05).
+	// SetSecurityProfile changes the security profile of a station by hand, to
+	// any profile. The engine uses it from the next connection on. Profile 3
+	// needs a certificate subject: call SetCertificateSubject first. A station
+	// that changes its own profile needs no call, because the engine records it:
+	// after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
+	// Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
+	// 2.1 (Part 2, use case A05).
 	SetSecurityProfile(ctx context.Context, in *SetSecurityProfileRequest, opts ...grpc.CallOption) (*SetSecurityProfileResponse, error)
 	// SetAuthorizationKey changes the password that the engine accepts from a
-	// station. It does not tell the station: use it for a station whose
-	// password is set by hand. To change the password over OCPP, send
-	// ChangeConfiguration of AuthorizationKey with the Command API: when the
-	// station accepts it, the engine records the new password (OCPP 1.6
-	// Security Whitepaper, use case A01).
+	// station. It does not tell the station: use it for a station whose password
+	// is set by hand. To change the password over OCPP, use the Command API:
+	// ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,
+	// use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1
+	// (Part 2, use case A01). When the station accepts it, the engine records
+	// the new password.
 	SetAuthorizationKey(ctx context.Context, in *SetAuthorizationKeyRequest, opts ...grpc.CallOption) (*SetAuthorizationKeyResponse, error)
 	// SetCertificateSubject changes what the certificate of a station must
 	// hold in its subject field, for security profile 3 (OCPP 1.6 Security
@@ -186,19 +188,21 @@ type AdministrationServiceServer interface {
 	GetStation(context.Context, *GetStationRequest) (*GetStationResponse, error)
 	// ListStations returns the stations, in pages, ordered by station id.
 	ListStations(context.Context, *ListStationsRequest) (*ListStationsResponse, error)
-	// SetSecurityProfile changes the security profile of a station by hand,
-	// to any profile. The engine uses it from the next connection on. Profile
-	// 3 needs a certificate subject: call SetCertificateSubject first. A
-	// station that changes its own profile after ChangeConfiguration of
-	// SecurityProfile needs no call: the engine records it (OCPP 1.6 Security
-	// Whitepaper, use case A05).
+	// SetSecurityProfile changes the security profile of a station by hand, to
+	// any profile. The engine uses it from the next connection on. Profile 3
+	// needs a certificate subject: call SetCertificateSubject first. A station
+	// that changes its own profile needs no call, because the engine records it:
+	// after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
+	// Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
+	// 2.1 (Part 2, use case A05).
 	SetSecurityProfile(context.Context, *SetSecurityProfileRequest) (*SetSecurityProfileResponse, error)
 	// SetAuthorizationKey changes the password that the engine accepts from a
-	// station. It does not tell the station: use it for a station whose
-	// password is set by hand. To change the password over OCPP, send
-	// ChangeConfiguration of AuthorizationKey with the Command API: when the
-	// station accepts it, the engine records the new password (OCPP 1.6
-	// Security Whitepaper, use case A01).
+	// station. It does not tell the station: use it for a station whose password
+	// is set by hand. To change the password over OCPP, use the Command API:
+	// ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,
+	// use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1
+	// (Part 2, use case A01). When the station accepts it, the engine records
+	// the new password.
 	SetAuthorizationKey(context.Context, *SetAuthorizationKeyRequest) (*SetAuthorizationKeyResponse, error)
 	// SetCertificateSubject changes what the certificate of a station must
 	// hold in its subject field, for security profile 3 (OCPP 1.6 Security

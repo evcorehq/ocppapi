@@ -6,12 +6,13 @@ import (
 	"encoding/json"
 	"regexp"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/evcorehq/ocppapi/admin"
 	"github.com/evcorehq/ocppapi/command"
 	"github.com/evcorehq/ocppapi/data"
-	"github.com/evcorehq/ocppapi/internal/specoption"
+	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/mcp"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -117,7 +118,7 @@ func TestTools_nameAndDescription(t *testing.T) {
 }
 
 // checkProperties checks that the schema has each field of the message, with
-// its JSON name, and allows nothing else.
+// its JSON name and a comment, and allows nothing else.
 func checkProperties(
 	t *testing.T, got schema, message protoreflect.MessageDescriptor,
 ) {
@@ -131,12 +132,48 @@ func checkProperties(
 	}
 
 	for i := range fields.Len() {
-		property := got.Properties[fields.Get(i).JSONName()]
-		anyValue := specoption.IsJSON(fields.Get(i))
+		field := fields.Get(i)
 
-		if (property.Type == "") != anyValue || property.Description == "" {
-			t.Errorf("%s: property = %+v", fields.Get(i).FullName(), property)
+		property := got.Properties[field.JSONName()]
+		if property.Description == "" ||
+			strings.Contains(property.Description, "as JSON text") {
+			t.Errorf("%s: description = %q",
+				field.FullName(), property.Description)
 		}
+
+		checkValue(t, property, field)
+	}
+}
+
+// checkValue checks that the schema of a field has the type and the values of
+// the JSON of the spec, down to the last message.
+func checkValue(
+	t *testing.T, got schema, field protoreflect.FieldDescriptor,
+) {
+	t.Helper()
+
+	if field.IsList() {
+		if got.Type != "array" || got.Items == nil {
+			t.Errorf("%s: schema = %+v", field.FullName(), got)
+
+			return
+		}
+
+		got = *got.Items
+	}
+
+	want := testutil.JSONType(field)
+	if got.Type != want {
+		t.Errorf("%s: type = %q, want %q", field.FullName(), got.Type, want)
+	}
+
+	if want == "object" {
+		checkProperties(t, got, field.Message())
+	}
+
+	if field.Enum() != nil &&
+		!slices.Equal(got.Enum, testutil.EnumValues(field.Enum())) {
+		t.Errorf("%s: values = %q", field.FullName(), got.Enum)
 	}
 }
 

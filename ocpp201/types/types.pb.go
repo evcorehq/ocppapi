@@ -2487,8 +2487,8 @@ func (GetCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.0.1 Part 2,
 // Datatypes, section 3.38). This indicates whether the Charging Station is
-// able to process this request and will send reportchargingprofilesrequest,
-// ReportChargingProfilesRequest messages.
+// able to process this request and will send ReportChargingProfilesRequest
+// messages.
 type GetChargingProfileStatusEnumType int32
 
 const (
@@ -6134,14 +6134,15 @@ func (x *APNType) GetCustomData() string {
 // Contains the identifier to use for authorization.
 type AuthorizationData struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Required. This contains the identifier which needs to be stored for
+	// authorization.
 	IdToken *IdTokenType `protobuf:"bytes,1,opt,name=id_token,json=idToken,proto3" json:"id_token,omitempty"`
-	// Optional. Contains status information about an identifier. It is advised
-	// to not stop charging for a token that expires during charging, as
-	// ExpiryDate is only used for caching purposes. If ExpiryDate is not given,
-	// the status has no end date.
+	// Optional. Required when UpdateType is Full. This contains information
+	// about authorization status, expiry and group id. For a Differential update
+	// the following applies: If this element is present, then this entry SHALL
+	// be added or updated in the Local Authorization List. If this element is
+	// absent, the entry for this IdToken in the Local Authorization List SHALL
+	// be deleted.
 	IdTokenInfo *IdTokenInfoType `protobuf:"bytes,2,opt,name=id_token_info,json=idTokenInfo,proto3" json:"id_token_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6204,9 +6205,9 @@ func (x *AuthorizationData) GetCustomData() string {
 // section 2.5).
 type CertificateHashDataChainType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Information to identify a certificate.
 	CertificateHashData *CertificateHashDataType `protobuf:"bytes,1,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
-	// Required.
+	// Required. Indicates the type of the requested certificate(s).
 	CertificateType GetCertificateIdUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp201.types.v1.GetCertificateIdUseEnumType" json:"certificate_type,omitempty"`
 	// Optional. At most 4 items.
 	ChildCertificateHashData []*CertificateHashDataType `protobuf:"bytes,3,rep,name=child_certificate_hash_data,json=childCertificateHashData,proto3" json:"child_certificate_hash_data,omitempty"`
@@ -6509,8 +6510,7 @@ func (x *ChargingNeedsType) GetCustomData() string {
 // the amount of power or current that can be delivered per time interval.
 type ChargingProfileCriterionType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Optional. Defines the purpose of the schedule transferred by this profile.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,1,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp201.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Optional. Value determining level in hierarchy stack of profiles. Higher
 	// values have precedence over lower values. Lowest level is 0.
@@ -6606,8 +6606,7 @@ type ChargingProfileType struct {
 	// Required. Value determining level in hierarchy stack of profiles. Higher
 	// values have precedence over lower values. Lowest level is 0.
 	StackLevel int32 `protobuf:"varint,2,opt,name=stack_level,json=stackLevel,proto3" json:"stack_level,omitempty"`
-	// Required. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Required. Defines the purpose of the schedule transferred by this profile.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,3,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp201.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Required. Indicates the kind of schedule.
 	ChargingProfileKind ChargingProfileKindEnumType `protobuf:"varint,4,opt,name=charging_profile_kind,json=chargingProfileKind,proto3,enum=ocppapi.ocpp201.types.v1.ChargingProfileKindEnumType" json:"charging_profile_kind,omitempty"`
@@ -6620,9 +6619,12 @@ type ChargingProfileType struct {
 	// Optional. Point in time at which the profile stops to be valid. If
 	// absent, the profile is valid until it is replaced by another profile.
 	ValidTo *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=valid_to,json=validTo,proto3" json:"valid_to,omitempty"`
-	// Required. Charging schedule structure defines a list of charging periods,
-	// as used in: GetCompositeSchedule.conf and ChargingProfile. At most 3
-	// items.
+	// Required. Schedule that contains limits for the available power or current
+	// over time. In order to support ISO 15118 schedule negotiation, it supports
+	// at most three schedules with associated tariff to choose from. Having
+	// multiple chargingSchedules is only allowed for charging profiles of
+	// purpose TxProfile in the context of an ISO 15118 charging session. At most
+	// 3 items.
 	ChargingSchedule []*ChargingScheduleType `protobuf:"bytes,8,rep,name=charging_schedule,json=chargingSchedule,proto3" json:"charging_schedule,omitempty"`
 	// Optional. SHALL only be included if ChargingProfilePurpose is set to
 	// TxProfile. The transactionId is used to match the profile to a specific
@@ -6845,8 +6847,10 @@ type ChargingScheduleType struct {
 	Duration *int32 `protobuf:"varint,3,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
 	// Required. The unit of measure Limit is expressed in.
 	ChargingRateUnit ChargingRateUnitEnumType `protobuf:"varint,4,opt,name=charging_rate_unit,json=chargingRateUnit,proto3,enum=ocppapi.ocpp201.types.v1.ChargingRateUnitEnumType" json:"charging_rate_unit,omitempty"`
-	// Required. Charging schedule period structure defines a time period in a
-	// charging schedule. At most 1024 items.
+	// Required. List of ChargingSchedulePeriod elements defining maximum power
+	// or current usage over time. The maximum number of periods, that is
+	// supported by the Charging Station, if less than 1024, is set by device
+	// model variable SmartChargingCtrlr.PeriodsPerSchedule. At most 1024 items.
 	ChargingSchedulePeriod []*ChargingSchedulePeriodType `protobuf:"bytes,5,rep,name=charging_schedule_period,json=chargingSchedulePeriod,proto3" json:"charging_schedule_period,omitempty"`
 	// Optional. Minimum charging rate supported by the EV. The unit of measure
 	// is defined by the chargingRateUnit. This parameter is intended to be used
@@ -6855,8 +6859,7 @@ type ChargingScheduleType struct {
 	// Accepts at most one digit fraction (e.g. 8.1) The decimal text, for
 	// example "16.5".
 	MinChargingRate *string `protobuf:"bytes,6,opt,name=min_charging_rate,json=minChargingRate,proto3,oneof" json:"min_charging_rate,omitempty"`
-	// Optional. NOTE: This dataType is based on dataTypes from
-	// ref-ISOIEC15118-2,ISO 15118-2.
+	// Optional. Sales tariff associated with this charging schedule.
 	SalesTariff *SalesTariffType `protobuf:"bytes,7,opt,name=sales_tariff,json=salesTariff,proto3" json:"sales_tariff,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -6958,8 +6961,7 @@ type ChargingStationType struct {
 	SerialNumber *string `protobuf:"bytes,1,opt,name=serial_number,json=serialNumber,proto3,oneof" json:"serial_number,omitempty"`
 	// Required. Defines the model of the device. At most 20 characters.
 	Model string `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
-	// Optional. Defines parameters required for initiating and maintaining
-	// wireless communication with other devices.
+	// Optional. Defines the functional parameters of a communication link.
 	Modem *ModemType `protobuf:"bytes,3,opt,name=modem,proto3" json:"modem,omitempty"`
 	// Required. Identifies the vendor (not necessarily in a unique manner). At
 	// most 50 characters.
@@ -7056,8 +7058,8 @@ type ClearChargingProfileType struct {
 	// applies to all charging profiles that match the other criteria in the
 	// request.
 	EvseId *int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
-	// Optional. Defines the purpose of the schedule transferred by this
-	// profile.
+	// Optional. Specifies to purpose of the charging profiles that will be
+	// cleared, if they meet the other criteria in the request.
 	ChargingProfilePurpose ChargingProfilePurposeEnumType `protobuf:"varint,2,opt,name=charging_profile_purpose,json=chargingProfilePurpose,proto3,enum=ocppapi.ocpp201.types.v1.ChargingProfilePurposeEnumType" json:"charging_profile_purpose,omitempty"`
 	// Optional. Specifies the stackLevel for which charging profiles will be
 	// cleared, if they meet the other criteria in the request.
@@ -7205,7 +7207,8 @@ func (x *ClearMonitoringResultType) GetCustomData() string {
 // physical or logical component.
 type ComponentType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Electric Vehicle Supply Equipment.
+	// Optional. Specifies the EVSE when component is located at EVSE level, also
+	// specifies the connector when component is located at Connector level.
 	Evse *EVSEType `protobuf:"bytes,1,opt,name=evse,proto3" json:"evse,omitempty"`
 	// Required. Name of the component. Name should be taken from the list of
 	// standardized component names whenever possible. Case Insensitive.
@@ -7284,9 +7287,9 @@ func (x *ComponentType) GetCustomData() string {
 // characteristics.
 type ComponentVariableType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which a report of Variable is requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Optional. Reference key to a component-variable.
+	// Optional. Variable(s) for which the report is requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7349,8 +7352,8 @@ func (x *ComponentVariableType) GetCustomData() string {
 // 2.18).
 type CompositeScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Charging schedule period structure defines a time period in a
-	// charging schedule.
+	// Required. List of ChargingSchedulePeriod elements defining maximum power
+	// or current usage over time.
 	ChargingSchedulePeriod []*ChargingSchedulePeriodType `protobuf:"bytes,1,rep,name=charging_schedule_period,json=chargingSchedulePeriod,proto3" json:"charging_schedule_period,omitempty"`
 	// Required. The ID of the EVSE for which the schedule is requested. When
 	// evseid=0, the Charging Station calculated the expected consumption for
@@ -7717,13 +7720,13 @@ type EventDataType struct {
 	EventId int32 `protobuf:"varint,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
 	// Required. Timestamp of the moment the report was generated.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	// Required. Type of monitor that triggered this event, e.g. exceeding a
-	// threshold value.
+	// Required. Type of trigger for this event, e.g. exceeding a threshold
+	// value.
 	Trigger EventTriggerEnumType `protobuf:"varint,3,opt,name=trigger,proto3,enum=ocppapi.ocpp201.types.v1.EventTriggerEnumType" json:"trigger,omitempty"`
 	// Optional. Refers to the Id of an event that is considered to be the cause
 	// for this event.
 	Cause *int32 `protobuf:"varint,4,opt,name=cause,proto3,oneof" json:"cause,omitempty"`
-	// Required. Actual value (_attributeType_ Actual) of the variable. The
+	// Required. Actual value (attributeType Actual) of the variable. The
 	// Configuration Variable ReportingValueSize can be used to limit
 	// GetVariableResult.attributeValue, VariableAttribute.value and
 	// EventData.actualValue. The max size of these values will always remain
@@ -7735,20 +7738,20 @@ type EventDataType struct {
 	// Optional. Technical detail information as reported by component. At most
 	// 500 characters.
 	TechInfo *string `protobuf:"bytes,7,opt,name=tech_info,json=techInfo,proto3,oneof" json:"tech_info,omitempty"`
-	// Optional. _Cleared_ is set to true to report the clearing of a monitored
+	// Optional. Cleared is set to true to report the clearing of a monitored
 	// situation, i.e. a 'return to normal'.
 	Cleared *bool `protobuf:"varint,8,opt,name=cleared,proto3,oneof" json:"cleared,omitempty"`
 	// Optional. If an event notification is linked to a specific transaction,
 	// this field can be used to specify its transactionId. At most 36
 	// characters.
 	TransactionId *string `protobuf:"bytes,9,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which event is notified.
 	Component *ComponentType `protobuf:"bytes,10,opt,name=component,proto3" json:"component,omitempty"`
 	// Optional. Identifies the VariableMonitoring which triggered the event.
 	VariableMonitoringId *int32 `protobuf:"varint,11,opt,name=variable_monitoring_id,json=variableMonitoringId,proto3,oneof" json:"variable_monitoring_id,omitempty"`
 	// Required. Specifies the event notification type of the message.
 	EventNotificationType EventNotificationEnumType `protobuf:"varint,12,opt,name=event_notification_type,json=eventNotificationType,proto3,enum=ocppapi.ocpp201.types.v1.EventNotificationEnumType" json:"event_notification_type,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which event is notified.
 	Variable *VariableType `protobuf:"bytes,13,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,14,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -7888,7 +7891,7 @@ func (x *EventDataType) GetCustomData() string {
 // Vehicle Supply Equipment.
 type EVSEType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. EVSE Identifier. This contains a number ( 0) designating an
+	// Required. EVSE Identifier. This contains a number (> 0) designating an
 	// EVSE of the Charging Station.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Optional. An id to designate a specific connector (on an EVSE) by
@@ -8053,9 +8056,9 @@ type GetVariableDataType struct {
 	// Optional. Attribute type for which value is requested. When absent,
 	// default Actual is assumed.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which the Variable is requested.
 	Component *ComponentType `protobuf:"bytes,2,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which the attribute value is requested.
 	Variable *VariableType `protobuf:"bytes,3,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8139,9 +8142,9 @@ type GetVariableResultType struct {
 	// EventData.actualValue. The max size of these values will always remain
 	// equal. At most 2500 characters.
 	AttributeValue *string `protobuf:"bytes,4,opt,name=attribute_value,json=attributeValue,proto3,oneof" json:"attribute_value,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which the Variable is requested.
 	Component *ComponentType `protobuf:"bytes,5,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which the attribute value is requested.
 	Variable *VariableType `protobuf:"bytes,6,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,7,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8243,24 +8246,20 @@ type IdTokenInfoType struct {
 	// The range is from -9 to 9. Higher values indicate a higher priority. The
 	// chargingPriority in TransactionEventResponse overrules this one.
 	ChargingPriority *int32 `protobuf:"varint,3,opt,name=charging_priority,json=chargingPriority,proto3,oneof" json:"charging_priority,omitempty"`
-	// Optional. Preferred user interface language of identifier user. Contains
-	// a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-	// characters.
+	// Optional. Preferred user interface language of identifier user. Contains a
+	// language code as defined in RFC 5646. At most 8 characters.
 	Language1 *string `protobuf:"bytes,4,opt,name=language1,proto3,oneof" json:"language1,omitempty"`
 	// Optional. Only used when the IdToken is only valid for one or more
 	// specific EVSEs, not for the entire Charging Station.
 	EvseId []int32 `protobuf:"varint,5,rep,packed,name=evse_id,json=evseId,proto3" json:"evse_id,omitempty"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. This contains the group identifier.
 	GroupIdToken *IdTokenType `protobuf:"bytes,6,opt,name=group_id_token,json=groupIdToken,proto3" json:"group_id_token,omitempty"`
 	// Optional. Second preferred user interface language of identifier user.
 	// Don’t use when language1 is omitted, has to be different from language1.
-	// Contains a language code as defined in ref-RFC5646,[RFC5646]. At most 8
-	// characters.
+	// Contains a language code as defined in RFC 5646. At most 8 characters.
 	Language2 *string `protobuf:"bytes,7,opt,name=language2,proto3,oneof" json:"language2,omitempty"`
-	// Optional. Contains message details, for a message to be displayed on a
-	// Charging Station.
+	// Optional. Personal message that can be shown to the EV Driver and can be
+	// used for tariff information, user greetings etc.
 	PersonalMessage *MessageContentType `protobuf:"bytes,8,opt,name=personal_message,json=personalMessage,proto3" json:"personal_message,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8366,9 +8365,12 @@ func (x *IdTokenInfoType) GetCustomData() string {
 // type of authorization to support multiple forms of identifiers.
 type IdTokenType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Contains a case insensitive identifier to use for the
-	// authorization and the type of authorization to support multiple forms of
-	// identifiers.
+	// Optional. AdditionalInfo can be used to send extra information which can
+	// be validated by the CSMS in addition to the regular authorization with
+	// IdToken. AdditionalInfo contains one or more custom types, which need to
+	// be agreed upon by all parties involved. When AdditionalInfo is NOT
+	// implemented or a not supported AdditionalInfo.type is used, the
+	// CSMS/Charging Station MAY ignore the AdditionalInfo.
 	AdditionalInfo []*AdditionalInfoType `protobuf:"bytes,1,rep,name=additional_info,json=additionalInfo,proto3" json:"additional_info,omitempty"`
 	// Required. IdToken is case insensitive. Might hold the hidden id of an
 	// RFID tag, but can for example also contain a UUID. At most 36 characters.
@@ -8523,8 +8525,8 @@ type MessageContentType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Format of the message.
 	Format MessageFormatEnumType `protobuf:"varint,1,opt,name=format,proto3,enum=ocppapi.ocpp201.types.v1.MessageFormatEnumType" json:"format,omitempty"`
-	// Optional. Message language identifier. Contains a language code as
-	// defined in ref-RFC5646,[RFC5646]. At most 8 characters.
+	// Optional. Message language identifier. Contains a language code as defined
+	// in RFC 5646. At most 8 characters.
 	Language *string `protobuf:"bytes,2,opt,name=language,proto3,oneof" json:"language,omitempty"`
 	// Required. Message contents. At most 512 characters.
 	Content string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
@@ -8597,7 +8599,8 @@ func (x *MessageContentType) GetCustomData() string {
 // Station.
 type MessageInfoType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. A physical or logical component.
+	// Optional. When a Charging Station has multiple Displays, this field can be
+	// used to define to which Display this message belongs.
 	Display *ComponentType `protobuf:"bytes,1,opt,name=display,proto3" json:"display,omitempty"`
 	// Required. Master resource identifier, unique within an exchange context.
 	// It is defined within the OCPP context as a positive Integer value
@@ -8618,7 +8621,7 @@ type MessageInfoType struct {
 	// SHALL be removed by the Charging Station after transaction has ended. At
 	// most 36 characters.
 	TransactionId *string `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
-	// Required. Contains message details, for a message to be displayed on a
+	// Required. Contains message details for the message to be displayed on a
 	// Charging Station.
 	Message *MessageContentType `protobuf:"bytes,8,opt,name=message,proto3" json:"message,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
@@ -8726,11 +8729,7 @@ func (x *MessageInfoType) GetCustomData() string {
 // same point in time.
 type MeterValueType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Single sampled value in MeterValues. Each value can be
-	// accompanied by optional fields. To save on mobile data usage, default
-	// values of all of the optional fields are such that. The value without any
-	// additional fields will be interpreted, as a register reading of active
-	// import energy in Wh (Watt-hour) units.
+	// Required. One or more measured values.
 	SampledValue []*SampledValueType `protobuf:"bytes,1,rep,name=sampled_value,json=sampledValue,proto3" json:"sampled_value,omitempty"`
 	// Required. Timestamp for measured value(s).
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
@@ -8863,11 +8862,11 @@ func (x *ModemType) GetCustomData() string {
 // Class to hold parameters of SetVariableMonitoring request.
 type MonitoringDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which monitoring report was requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which monitoring report was requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
-	// Required. A monitoring setting for a variable.
+	// Required. List of monitors for this Component-Variable pair.
 	VariableMonitoring []*VariableMonitoringType `protobuf:"bytes,3,rep,name=variable_monitoring,json=variableMonitoring,proto3" json:"variable_monitoring,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8939,17 +8938,11 @@ func (x *MonitoringDataType) GetCustomData() string {
 type NetworkConnectionProfileType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Collection of configuration data needed to make a
-	// data-connection over a cellular network. NOTE: When asking a GSM modem to
-	// dial in, it is possible to specify which mobile operator should be used.
-	// This can be done with the mobile country code (MCC) in combination with a
-	// mobile network code (MNC). Example: If your preferred network is Vodafone
-	// Netherlands, the MCC=204 and the MNC=04 which means the key
-	// PreferredNetwork = 20404 Some modems allows to specify a preferred
-	// network, which means, if this network is not available, a different
-	// network is used. If you specify UseOnlyPreferredNetwork and this network
-	// is not available, the modem will not dial in.
+	// data-connection over a cellular network.
 	Apn *APNType `protobuf:"bytes,1,opt,name=apn,proto3" json:"apn,omitempty"`
 	// Required. Defines the OCPP version used for this communication function.
+	// This field is ignored, since the OCPP version to use is determined during
+	// the websocket handshake.
 	OcppVersion OCPPVersionEnumType `protobuf:"varint,2,opt,name=ocpp_version,json=ocppVersion,proto3,enum=ocppapi.ocpp201.types.v1.OCPPVersionEnumType" json:"ocpp_version,omitempty"`
 	// Required. Defines the transport protocol (e.g. SOAP or JSON). Note: SOAP
 	// is not supported in OCPP 2.0, but is supported by other versions of OCPP.
@@ -8965,9 +8958,10 @@ type NetworkConnectionProfileType struct {
 	// Required. This field specifies the security profile used when connecting
 	// to the CSMS with this NetworkConnectionProfile.
 	SecurityProfile int32 `protobuf:"varint,6,opt,name=security_profile,json=securityProfile,proto3" json:"security_profile,omitempty"`
-	// Required. Applicable Network Interface.
+	// Required. Applicable Network Interface. Charging Station is allowed to use
+	// a different network interface to connect if the given one does not work.
 	OcppInterface OCPPInterfaceEnumType `protobuf:"varint,7,opt,name=ocpp_interface,json=ocppInterface,proto3,enum=ocppapi.ocpp201.types.v1.OCPPInterfaceEnumType" json:"ocpp_interface,omitempty"`
-	// Optional. VPN Configuration settings.
+	// Optional. Settings to be used to set up the VPN connection.
 	Vpn *VPNType `protobuf:"bytes,8,opt,name=vpn,proto3" json:"vpn,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,9,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9232,9 +9226,9 @@ func (x *RelativeTimeIntervalType) GetCustomData() string {
 // characteristics.
 type ReportDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. A physical or logical component.
+	// Required. Component for which a report of Variable is requested.
 	Component *ComponentType `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which report is requested.
 	Variable *VariableType `protobuf:"bytes,2,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Required. Attribute data of a variable. At most 4 items.
 	VariableAttribute []*VariableAttributeType `protobuf:"bytes,3,rep,name=variable_attribute,json=variableAttribute,proto3" json:"variable_attribute,omitempty"`
@@ -9315,7 +9309,8 @@ func (x *ReportDataType) GetCustomData() string {
 // 2.39).
 type SalesTariffEntryType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required.
+	// Required. Defines the time interval the SalesTariffEntry is valid for,
+	// based upon relative times.
 	RelativeTimeInterval *RelativeTimeIntervalType `protobuf:"bytes,1,opt,name=relative_time_interval,json=relativeTimeInterval,proto3" json:"relative_time_interval,omitempty"`
 	// Optional. Defines the price level of this SalesTariffEntry (referring to
 	// NumEPriceLevels). Small values for the EPriceLevel represent a cheaper
@@ -9389,8 +9384,7 @@ func (x *SalesTariffEntryType) GetCustomData() string {
 }
 
 // SalesTariffType is a class (OCPP 2.0.1 Part 2, Datatypes, section 2.40).
-// NOTE: This dataType is based on dataTypes from ref-ISOIEC15118-2,ISO
-// 15118-2.
+// NOTE: This dataType is based on dataTypes from ISO 15118-2.
 type SalesTariffType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. SalesTariff identifier used to identify one sales tariff. An
@@ -9494,15 +9488,16 @@ type SampledValueType struct {
 	Measurand MeasurandEnumType `protobuf:"varint,3,opt,name=measurand,proto3,enum=ocppapi.ocpp201.types.v1.MeasurandEnumType" json:"measurand,omitempty"`
 	// Optional. Indicates how the measured value is to be interpreted. For
 	// instance between L1 and neutral (L1-N) Please note that not all values of
-	// phase are applicable to all Measurands. When phase is absent, the
-	// measured value is interpreted as an overall value.
+	// phase are applicable to all Measurands. When phase is absent, the measured
+	// value is interpreted as an overall value.
 	Phase PhaseEnumType `protobuf:"varint,4,opt,name=phase,proto3,enum=ocppapi.ocpp201.types.v1.PhaseEnumType" json:"phase,omitempty"`
 	// Optional. Indicates where the measured value has been sampled. Default =
 	// "Outlet".
 	Location LocationEnumType `protobuf:"varint,5,opt,name=location,proto3,enum=ocppapi.ocpp201.types.v1.LocationEnumType" json:"location,omitempty"`
-	// Optional. Represent a signed version of the meter value.
+	// Optional. Contains the MeterValueSignature with sign/encoding method
+	// information.
 	SignedMeterValue *SignedMeterValueType `protobuf:"bytes,6,opt,name=signed_meter_value,json=signedMeterValue,proto3" json:"signed_meter_value,omitempty"`
-	// Optional. Represents a UnitOfMeasure with a multiplier.
+	// Optional. Represents a UnitOfMeasure including a multiplier.
 	UnitOfMeasure *UnitOfMeasureType `protobuf:"bytes,7,opt,name=unit_of_measure,json=unitOfMeasure,proto3" json:"unit_of_measure,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9613,29 +9608,27 @@ type SetMonitoringDataType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,4,opt,name=type,proto3,enum=ocppapi.ocpp201.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,5,opt,name=severity,proto3" json:"severity,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which monitor is set.
 	Component *ComponentType `protobuf:"bytes,6,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which monitor is set.
 	Variable *VariableType `protobuf:"bytes,7,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9746,29 +9739,27 @@ type SetMonitoringResultType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,4,opt,name=type,proto3,enum=ocppapi.ocpp201.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. A physical or logical component.
+	// Required. Component for which status is returned.
 	Component *ComponentType `protobuf:"bytes,5,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Variable for which status is returned.
 	Variable *VariableType `protobuf:"bytes,6,opt,name=variable,proto3" json:"variable,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,7,opt,name=severity,proto3" json:"severity,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,8,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9866,8 +9857,8 @@ func (x *SetMonitoringResultType) GetCustomData() string {
 // 2.44).
 type SetVariableDataType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+	// Actual when omitted.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Value to be assigned to attribute of variable. The
 	// Configuration Variable ConfigurationValueSize can be used to limit
@@ -9875,9 +9866,9 @@ type SetVariableDataType struct {
 	// max size of these values will always remain equal. At most 1000
 	// characters.
 	AttributeValue string `protobuf:"bytes,2,opt,name=attribute_value,json=attributeValue,proto3" json:"attribute_value,omitempty"`
-	// Required. A physical or logical component.
+	// Required. The component for which the variable data is set.
 	Component *ComponentType `protobuf:"bytes,3,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. Specifies the variable that needs to be set.
 	Variable *VariableType `protobuf:"bytes,4,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9954,16 +9945,16 @@ func (x *SetVariableDataType) GetCustomData() string {
 // 2.45).
 type SetVariableResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Type of attribute: Actual, Target, MinSet, MaxSet. Default is
+	// Actual when omitted.
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Result status of setting the variable.
 	AttributeStatus SetVariableStatusEnumType `protobuf:"varint,2,opt,name=attribute_status,json=attributeStatus,proto3,enum=ocppapi.ocpp201.types.v1.SetVariableStatusEnumType" json:"attribute_status,omitempty"`
 	// Optional. Element providing more information about the status.
 	AttributeStatusInfo *StatusInfoType `protobuf:"bytes,3,opt,name=attribute_status_info,json=attributeStatusInfo,proto3" json:"attribute_status_info,omitempty"`
-	// Required. A physical or logical component.
+	// Required. The component for which result is returned.
 	Component *ComponentType `protobuf:"bytes,4,opt,name=component,proto3" json:"component,omitempty"`
-	// Required. Reference key to a component-variable.
+	// Required. The variable for which the result is returned.
 	Variable *VariableType `protobuf:"bytes,5,opt,name=variable,proto3" json:"variable,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10058,7 +10049,7 @@ type SignedMeterValueType struct {
 	// digital signature algorithm. At most 50 characters.
 	EncodingMethod string `protobuf:"bytes,3,opt,name=encoding_method,json=encodingMethod,proto3" json:"encoding_method,omitempty"`
 	// Required. Base64 encoded, sending depends on configuration variable
-	// _PublicKeyWithSignedMeterValue_. At most 2500 characters.
+	// PublicKeyWithSignedMeterValue. At most 2500 characters.
 	PublicKey string `protobuf:"bytes,4,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10209,13 +10200,17 @@ type TransactionType struct {
 	// during the transaction (in seconds). Note that timeSpentCharging is
 	// smaller or equal to the duration of the transaction.
 	TimeSpentCharging *int32 `protobuf:"varint,3,opt,name=time_spent_charging,json=timeSpentCharging,proto3,oneof" json:"time_spent_charging,omitempty"`
-	// Optional. This contains the reason why the transaction was stopped. MAY
-	// only be omitted when Reason is "Local".
+	// Optional. The <i>stoppedReason </i>is the reason/event that initiated the
+	// process of stopping the transaction. It will normally be the user stopping
+	// authorization via card (Local or MasterPass) or app (Remote), but it can
+	// also be CSMS revoking authorization (DeAuthorized), or disconnecting the
+	// EV when TxStopPoint = EVConnected (EVDisconnected). Most other reasons are
+	// related to technical faults or energy limitations. MAY only be omitted
+	// when <i>stoppedReason </i>is "Local".
 	StoppedReason ReasonEnumType `protobuf:"varint,4,opt,name=stopped_reason,json=stoppedReason,proto3,enum=ocppapi.ocpp201.types.v1.ReasonEnumType" json:"stopped_reason,omitempty"`
 	// Optional. The ID given to remote start request
-	// (requeststarttransactionrequest, RequestStartTransactionRequest. This
-	// enables to CSMS to match the started transaction to the given start
-	// request.
+	// (RequestStartTransactionRequest. This enables to CSMS to match the started
+	// transaction to the given start request.
 	RemoteStartId *int32 `protobuf:"varint,5,opt,name=remote_start_id,json=remoteStartId,proto3,oneof" json:"remote_start_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10369,8 +10364,8 @@ func (x *UnitOfMeasureType) GetCustomData() string {
 // 2.50). Attribute data of a variable.
 type VariableAttributeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Attribute type for which value is requested. When absent,
-	// default Actual is assumed.
+	// Optional. Attribute: Actual, MinSet, MaxSet, etc. Defaults to Actual if
+	// absent.
 	Type AttributeEnumType `protobuf:"varint,1,opt,name=type,proto3,enum=ocppapi.ocpp201.types.v1.AttributeEnumType" json:"type,omitempty"`
 	// Optional. Value of the attribute. May only be omitted when mutability is
 	// set to 'WriteOnly'. The Configuration Variable ReportingValueSize can be
@@ -10482,14 +10477,14 @@ type VariableCharacteristicsType struct {
 	// field defines the maximum length of the (CSV) string. The decimal text,
 	// for example "16.5".
 	MaxLimit *string `protobuf:"bytes,4,opt,name=max_limit,json=maxLimit,proto3,oneof" json:"max_limit,omitempty"`
-	// Optional. Allowed values when variable is Option/Member/SequenceList. *
+	// Optional. Allowed values when variable is Option/Member/SequenceList.
 	// OptionList: The (Actual) Variable value must be a single value from the
-	// reported (CSV) enumeration list. * MemberList: The (Actual) Variable
-	// value may be an (unordered) (sub-)set of the reported (CSV) valid values
-	// list. * SequenceList: The (Actual) Variable value may be an ordered
-	// (priority, etc) (sub-)set of the reported (CSV) valid values. This is a
-	// comma separated list. The Configuration Variable ConfigurationValueSize
-	// can be used to limit SetVariableData.attributeValue and
+	// reported (CSV) enumeration list. MemberList: The (Actual) Variable value
+	// may be an (unordered) (sub-)set of the reported (CSV) valid values list.
+	// SequenceList: The (Actual) Variable value may be an ordered (priority,
+	// etc) (sub-)set of the reported (CSV) valid values. This is a comma
+	// separated list. The Configuration Variable ConfigurationValueSize can be
+	// used to limit SetVariableData.attributeValue and
 	// VariableCharacteristics.valueList. The max size of these values will
 	// always remain equal. At most 1000 characters.
 	ValuesList *string `protobuf:"bytes,5,opt,name=values_list,json=valuesList,proto3,oneof" json:"values_list,omitempty"`
@@ -10596,25 +10591,23 @@ type VariableMonitoringType struct {
 	// Required. The type of this monitor, e.g. a threshold, delta or periodic
 	// monitor.
 	Type MonitorEnumType `protobuf:"varint,4,opt,name=type,proto3,enum=ocppapi.ocpp201.types.v1.MonitorEnumType" json:"type,omitempty"`
-	// Required. The severity that will be assigned to an event that is
-	// triggered by this monitor. The severity range is 0-9, with 0 as the
-	// highest and 9 as the lowest severity level. The severity levels have the
-	// following meaning: + *0-Danger* + Indicates lives are potentially in
-	// danger. Urgent attention is needed and action should be taken
-	// immediately. + *1-Hardware Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to Hardware issues. Action
-	// is required. + *2-System Failure* + Indicates that the Charging Station
-	// is unable to continue regular operations due to software or minor
-	// hardware issues. Action is required. + *3-Critical* + Indicates a
-	// critical error. Action is required. + *4-Error* + Indicates a non-urgent
-	// error. Action is required. + *5-Alert* + Indicates an alert event.
-	// Default severity for any type of monitoring event. + *6-Warning* +
-	// Indicates a warning event. Action may be required. + *7-Notice* +
-	// Indicates an unusual event. No immediate action is required. +
-	// *8-Informational* + Indicates a regular operational event. May be used
-	// for reporting, measuring throughput, etc. No action is required. +
-	// *9-Debug* + Indicates information useful to developers for debugging, not
-	// useful during operations.
+	// Required. The severity that will be assigned to an event that is triggered
+	// by this monitor. The severity range is 0-9, with 0 as the highest and 9 as
+	// the lowest severity level. The severity levels have the following meaning:
+	// 0-Danger: Indicates lives are potentially in danger. Urgent attention is
+	// needed and action should be taken immediately. 1-Hardware Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to Hardware issues. Action is required. 2-System Failure:
+	// Indicates that the Charging Station is unable to continue regular
+	// operations due to software or minor hardware issues. Action is required.
+	// 3-Critical: Indicates a critical error. Action is required. 4-Error:
+	// Indicates a non-urgent error. Action is required. 5-Alert: Indicates an
+	// alert event. Default severity for any type of monitoring event. 6-Warning:
+	// Indicates a warning event. Action may be required. 7-Notice: Indicates an
+	// unusual event. No immediate action is required. 8-Informational: Indicates
+	// a regular operational event. May be used for reporting, measuring
+	// throughput, etc. No action is required. 9-Debug: Indicates information
+	// useful to developers for debugging, not useful during operations.
 	Severity int32 `protobuf:"varint,5,opt,name=severity,proto3" json:"severity,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,6,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

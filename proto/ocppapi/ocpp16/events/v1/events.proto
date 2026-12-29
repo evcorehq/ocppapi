@@ -238,7 +238,7 @@ message DataTransfer {
   // Optional. The data the Charge Point sent.
   optional string data = 3;
 
-  // The status that the engine answered. UNSPECIFIED when the engine
+  // The status that the engine answered. Unset (UNSPECIFIED) when the engine
   // answered with a CALLERROR because the Decider gave no answer.
   ocppapi.ocpp16.types.v1.DataTransferStatus status = 4;
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"strings"
 
 	// The protos of every path of the REST API.
@@ -13,7 +14,12 @@ import (
 	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
+// errSchema is the error of a schema of this module that no proto describes.
+var errSchema = errors.New("no message or enumeration has the name")
+
 const (
+	// ownPrefix starts the proto names of this module.
+	ownPrefix = "ocppapi."
 	// bodySuffix ends the name of the schema of a body. The generator writes
 	// one for each request with a field in its path.
 	bodySuffix = "Body"
@@ -29,18 +35,25 @@ const (
 
 // writeAsSpec changes a schema of the generator, which describes the JSON of
 // Protocol Buffers, into one of the JSON that package specjson writes.
-func writeAsSpec(name string, schema map[string]any) {
+func writeAsSpec(name string, schema map[string]any) error {
+	if !strings.HasPrefix(name, ownPrefix) {
+		return nil
+	}
+
 	switch found := find(name).(type) {
 	case protoreflect.EnumDescriptor:
 		writeEnum(found, schema)
 	case protoreflect.MessageDescriptor:
 		writeFields(found, schema)
 	default:
+		return errSchema
 	}
+
+	return nil
 }
 
 // find returns the enumeration or the message that a schema describes. It is
-// nil for a schema of another module.
+// nil when the program does not link the proto.
 //
 //nolint:ireturn // the kind depends on the name
 func find(name string) protoreflect.Descriptor {
@@ -67,56 +80,54 @@ func find(name string) protoreflect.Descriptor {
 // writeEnum gives an enumeration the values of the spec. It has no default
 // value: a field without a value is left out.
 func writeEnum(enum protoreflect.EnumDescriptor, schema map[string]any) {
-	const first = 1
-
-	text, described := schema[description].(string)
-	if !described {
-		text = ""
-	}
+	const unspecified = 0
 
 	values := []string{}
 
-	for index := first; index < enum.Values().Len(); index++ {
+	for index := range enum.Values().Len() {
 		value := enum.Values().Get(index)
-
-		spec, found := specoption.Value(value)
-		if !found {
-			spec = string(value.Name())
+		if value.Number() != unspecified {
+			values = append(values, specoption.Text(value))
 		}
-
-		values = append(values, spec)
-		text = strings.Replace(
-			text,
-			line+string(value.Name())+afterName,
-			line+spec+afterName,
-			first,
-		)
 	}
 
+	text, _ := schema[description].(string)
+
 	schema[enumeration] = values
-	schema[description] = withoutUnspecified(enum, text)
+	schema[description] = describe(enum, text)
 
 	delete(schema, "default")
 }
 
-// withoutUnspecified returns the description of an enumeration without the line
-// of the value for "no value".
-func withoutUnspecified(enum protoreflect.EnumDescriptor, text string) string {
-	const first = 0
+// describe returns the description of an enumeration with the values of the
+// spec, and without the line of UNSPECIFIED. The generator writes the comment
+// of the enumeration, if it has one, and a line for each value.
+func describe(enum protoreflect.EnumDescriptor, text string) string {
+	const (
+		unspecified = 0
+		// start makes the first line one like the others.
+		start = "\n "
+	)
 
-	start := line + string(enum.Values().Get(first).Name()) + afterName
+	comment, list, _ := strings.Cut(start+text, line)
+	lines := []string{comment}
 
-	before, after, found := strings.Cut(text, start)
-	if !found {
-		return text
+	for item := range strings.SplitSeq(list, line) {
+		name, rest, _ := strings.Cut(item, afterName)
+
+		value := enum.Values().ByName(protoreflect.Name(name))
+		if value == nil {
+			lines = append(lines, item)
+
+			continue
+		}
+
+		if value.Number() != unspecified {
+			lines = append(lines, specoption.Text(value)+afterName+rest)
+		}
 	}
 
-	_, rest, more := strings.Cut(after, line)
-	if !more {
-		return before
-	}
-
-	return before + line + rest
+	return strings.TrimSpace(strings.Join(lines, line))
 }
 
 // writeFields gives the fields with an encoding the type of their JSON value.
@@ -154,7 +165,7 @@ func writeField(field protoreflect.FieldDescriptor, property map[string]any) {
 	for _, keyword := range []string{"title", description} {
 		text, found := property[keyword].(string)
 		if found {
-			property[keyword] = strings.ReplaceAll(text, ", as JSON text", "")
+			property[keyword] = specoption.AsValue(text)
 		}
 	}
 }

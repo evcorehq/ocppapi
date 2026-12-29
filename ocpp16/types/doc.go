@@ -1,6 +1,6 @@
 // Package types holds the OCPP 1.6 data types (OCPP 1.6, chapter 7) that the
-// Command, Events and Decider APIs share, such as [IdTagInfo],
-// [ChargingProfile] and [MeterValue], and their enumerations.
+// Events, Data and Decider APIs share, such as [IdTagInfo] and [MeterValue],
+// and their enumerations.
 //
 // The names follow the spec. A proto field "id_tag" has the JSON name
 // "idTag", as in the spec. An enum value is the spec value in upper snake

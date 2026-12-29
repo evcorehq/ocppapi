@@ -49,6 +49,10 @@ const source = `{
       "default": "VALUE_FORMAT_UNSPECIFIED",
 "description": "A.\n\n - VALUE_FORMAT_UNSPECIFIED: No.\n - VALUE_FORMAT_RAW: R."
     },
+    "ocppapi.ocpp21.types.v1.ControlModeEnumType": {
+      "type": "string",
+"description": "- CONTROL_MODE_ENUM_TYPE_UNSPECIFIED: No.\n - CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL: S.\n - x"
+    },
     "ocppapi.ocpp16.types.v1.ChargingSchedulePeriod": {
       "type": "object",
       "properties": {"limit": {"type": "string"}}
@@ -59,7 +63,7 @@ const source = `{
         "type": {"type": "string", "description": "Required. The type."},
         "id": {"type": "string", "title": "Required. The id (dec)"},
         "evse": {"type": "string", "description": "Required for an EVSE."},
-        "customData": {"type": "string", "description": "A, as JSON text."}
+        "customData": {"type": "string", "description": "A, as JSON\ntext."}
       }
     }
   }
@@ -116,6 +120,10 @@ const want = `{
       "type": "string",
       "enum": ["Raw", "SignedData"],
 "description": "A.\n\n - Raw: R."
+    }, "ocpp21.types.ControlModeEnumType": {
+      "type": "string",
+      "enum": ["ScheduledControl", "DynamicControl"],
+      "description": "- ScheduledControl: S.\n - x"
     }, "ocpp16.types.ChargingSchedulePeriod": {
       "type": "object",
       "properties": {"limit": {"type": "number"}}
@@ -189,6 +197,9 @@ func TestConvert_refuses(t *testing.T) {
 	for name, text := range map[string]string{
 		"no JSON":       "{",
 		"unknown field": strings.Replace(source, `"swagger"`, `"other"`, once),
+		"schema without a proto": strings.Replace(
+			source, "ValueFormat", "Unknown", once,
+		),
 		"schema": strings.Replace(
 			source, `"properties": {`, `"properties": 1, "x": {`, once,
 		),
