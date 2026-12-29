@@ -177,21 +177,30 @@ func (s source) list(name string) []source {
 }
 
 // identifier moves the id in an IdTokenType to an IdToken of OCPP 1.6
-// (section 7.28), which is a text of 20 characters without a type.
+// (section 7.28), which is a text of 20 characters without a type. The type
+// NoAuthorization has no identifier (OCPP 2.1, F01.FR.02), and OCPP 1.6 always
+// needs one (section 5.11).
 func (s source) identifier(target fields, name, name16 string) {
+	const (
+		kind            = "type"
+		noAuthorization = "NoAuthorization"
+	)
+
 	token, given := s.object(name)
 	if !given {
 		return
 	}
-
-	token.need(idToken)
 
 	text := as[string](token.take(idToken))
 	if utf8.RuneCountInString(text) > maxIdTag {
 		token.fail(idToken, errIdTag)
 	}
 
-	token.omit("type")
+	if token.values[kind] == noAuthorization {
+		token.fail(kind, fmt.Errorf("%w: %q", errValue, noAuthorization))
+	}
+
+	token.omit(kind)
 	token.done()
 
 	target[name16] = text
@@ -224,8 +233,6 @@ func (s source) evse(target fields) {
 	if !given {
 		return
 	}
-
-	evse.need("id")
 
 	connector := as[json.Number](evse.take("id"))
 

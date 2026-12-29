@@ -95,6 +95,14 @@ func New(version Version, request proto.Message) (*Call, error) {
 	)
 
 	content, err := fieldsOf(request)
+
+	fault, isField := errors.AsType[*specjson.Error](err)
+	if isField {
+		return nil, &FieldError{
+			Version: version, Field: fault.Field, reason: fault.Unwrap(),
+		}
+	}
+
 	if err != nil {
 		return nil, failed(err)
 	}

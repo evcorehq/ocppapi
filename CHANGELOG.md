@@ -8,6 +8,24 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `specjson.Unmarshal` refuses an empty list. The spec does not allow an empty
+  field (OCPP-J 2.1, section 4.1.5), and `ClearTariffs` with `"tariffIds": []`
+  cleared every tariff (I10.FR.01). Leave the field out instead. The lists of
+  GetConfiguration can still be empty (OCPP 1.6, section 5.8).
+- `translate` refuses an idToken of type `NoAuthorization` for a station of OCPP
+  1.6. RemoteStartTransaction needs an identifier (section 5.11), and the
+  station got an empty `idTag`.
+
+### Bug Fixes
+
+- `specjson.Unmarshal` refuses a name that is twice in one object, half of a
+  surrogate pair, a dateTime with an offset of 24 hours, and an integer field
+  with a value such as 0.9999999999999999999999. It changed each one in silence.
+- `translate.New` returns a `*FieldError` for a number that is no value of an
+  enumeration, and for a charging schedule without periods on OCPP 1.6.
+
 ## [v0.7.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES

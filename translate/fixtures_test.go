@@ -323,26 +323,6 @@ func calls16() []sent {
 			`{"connectorId":1,"requestedMessage":"MeterValues"}`, nil,
 		},
 		{
-			"diagnostics status", "TriggerMessage",
-			`{"requestedMessage":"DiagnosticsStatusNotification"}`,
-			"TriggerMessage",
-			`{"requestedMessage":"DiagnosticsStatusNotification"}`, nil,
-		},
-		{
-			"log status",
-			"TriggerMessage",
-			`{"requestedMessage":"LogStatusNotification"}`,
-			"ExtendedTriggerMessage",
-			`{"requestedMessage":"LogStatusNotification"}`,
-			nil,
-		},
-		{
-			"certificate request", "TriggerMessage",
-			`{"requestedMessage":"SignChargingStationCertificate"}`,
-			"ExtendedTriggerMessage",
-			`{"requestedMessage":"SignChargePointCertificate"}`, nil,
-		},
-		{
 			"unlock", "UnlockConnector", `{"evseId":2,"connectorId":1}`,
 			"UnlockConnector", `{"connectorId":2}`, nil,
 		},

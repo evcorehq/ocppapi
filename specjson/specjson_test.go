@@ -5,6 +5,7 @@ package specjson_test
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"math"
 	"strings"
 	"testing"
@@ -110,7 +111,7 @@ func checkRoundTrip(t *testing.T, message proto.Message, text string) {
 	}
 }
 
-//nolint:funlen // one entry for each rule
+//nolint:funlen,revive // one entry for each rule
 func TestUnmarshal_refuses(t *testing.T) {
 	t.Parallel()
 
@@ -162,6 +163,27 @@ func TestUnmarshal_refuses(t *testing.T) {
 			new(command.UnlockConnectorRequest),
 			`{"evseId":null,"connectorId":1}`, "evseId",
 		},
+		"null for an object": {
+			new(command.ChangeAvailabilityRequest),
+			`{"evse":null,"operationalStatus":"Operative"}`, "evse",
+		},
+		"empty list": {
+			new(command.ClearTariffsRequest), `{"tariffIds":[]}`, "tariffIds",
+		},
+		"empty list in an object": {
+			new(command.SetChargingProfileRequest),
+			`{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
+				`"chargingSchedule":[]}}`,
+			"chargingProfile.chargingSchedule",
+		},
+		"field given twice": {
+			new(command.ResetRequest),
+			`{"type":"OnIdle","type":"Immediate"}`, "",
+		},
+		"field given twice, in a JSON value": {
+			new(command.DataTransferRequest),
+			`{"vendorId":"v","data":[{"a":{},"b":[1],"a":2}]}`, "",
+		},
 		"text for a decimal, in a list": {
 			new(command.SetChargingProfileRequest),
 			`{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
@@ -197,6 +219,56 @@ func TestUnmarshal_refusesText(t *testing.T) {
 	}
 }
 
+// A surrogate is a character only as a pair (RFC 8259, section 8.2). The
+// decoder of Go replaces a single one in silence.
+func TestUnmarshal_surrogates(t *testing.T) {
+	t.Parallel()
+
+	vendor := func(text string) (string, error) {
+		request := new(command.DataTransferRequest)
+		err := specjson.Unmarshal(
+			fmt.Appendf(nil, `{"vendorId":"%s"}`, text), request,
+		)
+
+		return request.GetVendorId(), err
+	}
+
+	for text, want := range map[string]string{
+		`\uD83D\uDE97`: "\U0001F697", `\\uD83D`: `\uD83D`, `\u0041`: "A",
+	} {
+		got, err := vendor(text)
+		if err != nil || got != want {
+			t.Errorf("%s: got %q, %v, want %q", text, got, err, want)
+		}
+	}
+
+	for _, text := range []string{
+		`\uD83D`, `\uDE97`, `\uD83D\u0041`, `\uD83Dabcdef`, `\uDE97\uD83D`,
+	} {
+		got, err := vendor(text)
+		if err == nil {
+			t.Errorf("%s: got %q and no error", text, got)
+		}
+	}
+}
+
+// The lists of GetConfiguration can be empty (OCPP 1.6, section 5.8).
+func TestUnmarshal_emptyList(t *testing.T) {
+	t.Parallel()
+
+	for text, message := range map[string]proto.Message{
+		`{"key":[]}`: new(command.GetConfigurationRequest),
+		`{"configurationKey":[],"unknownKey":[]}`: new(
+			command.GetConfigurationResponse,
+		),
+	} {
+		err := specjson.Unmarshal([]byte(text), message)
+		if err != nil {
+			t.Errorf("%s: %v", text, err)
+		}
+	}
+}
+
 // timed returns an AFRRSignalRequest with the dateTime.
 func timed(moment string) string {
 	return `{"signal":1,"timestamp":"` + moment + `"}`
@@ -211,6 +283,9 @@ func TestUnmarshal_refusesDateTime(t *testing.T) {
 		"a comma":             "2026-12-29T10:00:00,5Z",
 		"before the year 1":   "0001-01-01T00:00:00+01:00",
 		"after the year 9999": "9999-12-31T23:59:59-01:00",
+		"an offset of a day":  "2026-12-29T10:00:00+24:00",
+		"an offset minute 60": "2026-12-29T10:00:00+01:60",
+		"an hour of a digit":  "2026-12-29T1:00:00Z",
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -242,11 +317,13 @@ func checkRefused(
 func TestUnmarshal_integer(t *testing.T) {
 	t.Parallel()
 
-	const hundred = 100
+	const none, hundred = 0, 100
 
 	for text, want := range map[string]int32{
 		"100": hundred, "100.0": hundred, "1e2": hundred, "1.0E2": hundred,
-		"2147483647.0": math.MaxInt32,
+		"2147483647.0": math.MaxInt32, "0.01e4": hundred, "1000e-1": hundred,
+		"0.0": none, "-0.0": none, "0e999999999999999999999": none,
+		"-1.0e2": -hundred,
 	} {
 		request := new(command.CancelReservationRequest)
 
@@ -259,6 +336,8 @@ func TestUnmarshal_integer(t *testing.T) {
 
 	for _, text := range []string{
 		"100.5", "1e-1", "2147483648.0", "1e999", `"100.0"`,
+		"0.9999999999999999999999", "100.00000000000000000001",
+		"1e999999999999999999999", "1e-999999999999999999999",
 	} {
 		err := specjson.Unmarshal(
 			[]byte(`{"reservationId":`+text+`}`),

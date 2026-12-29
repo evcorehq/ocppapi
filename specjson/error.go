@@ -10,7 +10,7 @@ import (
 type Error struct {
 	// Field is the path of the field that is wrong, for example
 	// "idToken.type" or "getVariableData[0].component". It is empty when the
-	// text is not one JSON object.
+	// text as a whole is wrong, for example when it is not one JSON object.
 	Field string
 
 	err error

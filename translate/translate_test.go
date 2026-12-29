@@ -71,6 +71,7 @@ const (
 	driver = `"idToken":{"idToken":"A","type":"Central"}`
 	start  = `"remoteStartId":1,` + driver
 	custom = `"customData":{"vendorId":"v"}`
+	nobody = `"idToken":{"idToken":"","type":"NoAuthorization"}`
 )
 
 //nolint:funlen,revive // one entry for each rule
@@ -113,6 +114,19 @@ func refusals() []refused {
 		{
 			"EVSE 0", v16, "ChangeAvailability",
 			`{"evse":{"id":0},"operationalStatus":"Operative"}`, "evse.id",
+		},
+		{
+			"EVSE -1", v16, "ChangeAvailability",
+			`{"evse":{"id":-1},"operationalStatus":"Operative"}`, "evse.id",
+		},
+		{
+			"start without an authorization", v16, "RequestStartTransaction",
+			`{"remoteStartId":1,` + nobody + `}`, "idToken.type",
+		},
+		{
+			"reservation without an identifier", v16, "ReserveNow",
+			`{"id":1,"expiryDateTime":"2026-12-29T10:00:00Z",` + nobody + `}`,
+			"idToken.type",
 		},
 		{
 			"purpose of a criterion", v16, "ClearChargingProfile",
@@ -265,9 +279,10 @@ func refusals() []refused {
 			`{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
 				`"chargingProfilePurpose":"TxProfile",` +
 				`"chargingProfileKind":"Relative","chargingSchedule":[` +
-				`{"id":1,"chargingRateUnit":"A","chargingSchedulePeriod":[]},` +
-				`{"id":2,"chargingRateUnit":"A","chargingSchedulePeriod":[]}` +
-				`]}}`, "chargingProfile.chargingSchedule",
+				`{"id":1,"chargingRateUnit":"A","chargingSchedulePeriod":[` +
+				period21 + `]},{"id":2,"chargingRateUnit":"A",` +
+				`"chargingSchedulePeriod":[` + period21 + `]}]}}`,
+			"chargingProfile.chargingSchedule",
 		},
 		{
 			"kind", v16, "SetChargingProfile",
@@ -470,6 +485,11 @@ func TestNew_requiredProfile(t *testing.T) {
 			kind + purpose + `,"chargingSchedule":` +
 				`[{"id":1,"chargingSchedulePeriod":[` + period21 + `]}]`,
 		},
+		{
+			"chargingProfile.chargingSchedule[0].chargingSchedulePeriod",
+			kind + purpose +
+				`,"chargingSchedule":[{"id":1,"chargingRateUnit":"A"}]`,
+		},
 	} {
 		t.Run(entry.field, func(t *testing.T) {
 			t.Parallel()
@@ -543,6 +563,27 @@ func TestNew_authorizationStatus(t *testing.T) {
 				omitted: []string{"localAuthorizationList[0].idToken.type"},
 			})
 		})
+	}
+}
+
+// A gRPC caller can send a number that is no value of the enumeration.
+func TestNew_refusesNumber(t *testing.T) {
+	t.Parallel()
+
+	const unknown = 99
+
+	message := new(command.ResetRequest)
+	message.Type = unknown
+
+	for _, version := range []translate.Version{
+		translate.OCPP16, translate.OCPP201, translate.OCPP21,
+	} {
+		_, err := translate.New(version, message)
+
+		fault, ok := errors.AsType[*translate.FieldError](err)
+		if !ok || fault.Field != "type" || fault.Version != version {
+			t.Errorf("%s: got %v, want an error of type", version, err)
+		}
 	}
 }
 
