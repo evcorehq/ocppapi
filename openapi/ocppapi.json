@@ -3485,7 +3485,7 @@
           "Command"
         ],
         "summary": "TriggerMessage",
-        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries\nLogStatusNotification and SignChargingStationCertificate (Security\nWhitepaper, section 5.5), and TriggerMessage the others.",
+        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries\nLogStatusNotification, SignChargingStationCertificate and\nSignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and\nTriggerMessage the others. SignedFirmwareStatusNotification is there\nFirmwareStatusNotification, the name of the Security Whitepaper.",
         "operationId": "TriggerMessage",
         "parameters": [
           {
@@ -6066,7 +6066,7 @@
         "type": "object"
       },
       "command.MessageTriggerEnumType": {
-        "description": "MessageTriggerEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.63). Type of message to be triggered.\n\n - BootNotification: BootNotification.\n - LogStatusNotification: LogStatusNotification.\n - FirmwareStatusNotification: FirmwareStatusNotification.\n - Heartbeat: Heartbeat.\n - MeterValues: MeterValues.\n - SignChargingStationCertificate: SignChargingStationCertificate.\n - SignV2GCertificate: SignV2GCertificate.\n - SignV2G20Certificate: SignV2G20Certificate.\n - StatusNotification: StatusNotification.\n - TransactionEvent: TransactionEvent.\n - SignCombinedCertificate: SignCombinedCertificate.\n - PublishFirmwareStatusNotification: PublishFirmwareStatusNotification.\n - CustomTrigger: CustomTrigger.\n - DiagnosticsStatusNotification: DiagnosticsStatusNotification. OCPP 1.6 only.",
+        "description": "MessageTriggerEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,\nsection 3.63). Type of message to be triggered.\n\n - BootNotification: BootNotification.\n - LogStatusNotification: LogStatusNotification.\n - FirmwareStatusNotification: FirmwareStatusNotification.\n - Heartbeat: Heartbeat.\n - MeterValues: MeterValues.\n - SignChargingStationCertificate: SignChargingStationCertificate.\n - SignV2GCertificate: SignV2GCertificate.\n - SignV2G20Certificate: SignV2G20Certificate.\n - StatusNotification: StatusNotification.\n - TransactionEvent: TransactionEvent.\n - SignCombinedCertificate: SignCombinedCertificate.\n - PublishFirmwareStatusNotification: PublishFirmwareStatusNotification.\n - CustomTrigger: CustomTrigger.\n - DiagnosticsStatusNotification: DiagnosticsStatusNotification. OCPP 1.6 only.\n - SignedFirmwareStatusNotification: SignedFirmwareStatusNotification. OCPP 1.6 only. It asks for the status of\nan UpdateFirmware with a signature (Security Whitepaper, section 6.16).",
         "enum": [
           "BootNotification",
           "LogStatusNotification",
@@ -6081,7 +6081,8 @@
           "SignCombinedCertificate",
           "PublishFirmwareStatusNotification",
           "CustomTrigger",
-          "DiagnosticsStatusNotification"
+          "DiagnosticsStatusNotification",
+          "SignedFirmwareStatusNotification"
         ],
         "type": "string"
       },

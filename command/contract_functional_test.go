@@ -46,8 +46,10 @@ func TestCommandService_schemas(t *testing.T) {
 
 	notSupported := []string{"NotSupported"}
 	more := map[string][]string{
-		"ResetEnumType":                 {"Soft", "Hard"},
-		"MessageTriggerEnumType":        {"DiagnosticsStatusNotification"},
+		"ResetEnumType": {"Soft", "Hard"},
+		"MessageTriggerEnumType": {
+			"DiagnosticsStatusNotification", "SignedFirmwareStatusNotification",
+		},
 		"UnlockStatusEnumType":          notSupported,
 		"SendLocalListStatusEnumType":   notSupported,
 		"ChargingProfileStatusEnumType": notSupported,

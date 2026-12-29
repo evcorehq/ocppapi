@@ -9,7 +9,9 @@ import (
 	"math"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -26,6 +28,8 @@ var (
 	errRequired = errors.New("required, and not given")
 	errNull     = errors.New("null is not a value")
 	errDecimal  = errors.New("not a number")
+	errDateTime = errors.New("not a dateTime")
+	errUTF8     = errors.New("not UTF-8")
 	errObject   = errors.New("not a JSON object")
 )
 
@@ -46,6 +50,11 @@ func Unmarshal(text []byte, message proto.Message) error {
 		}
 
 		return nil
+	}
+
+	// The decoder of Go would replace a wrong byte in silence.
+	if !utf8.Valid(text) {
+		return &Error{Field: "", err: errUTF8}
 	}
 
 	err := fromObject(text, reflected)
@@ -234,24 +243,42 @@ func fromText(
 	default:
 	}
 
-	// A json.Number also takes a text that holds a number.
-	_, err := scalar[json.Number](text)
-	if err != nil || bytes.HasPrefix(text, []byte(`"`)) {
+	if !isNumber(text) {
 		return protoreflect.Value{}, errDecimal
 	}
 
 	return protoreflect.ValueOfString(string(text)), nil
 }
 
+// fromDateTime returns the Timestamp of a dateTime (RFC 3339). The letters T and
+// Z may be small ones (RFC 3339, section 5.6), which the package time refuses. It
+// takes a comma before the fraction, which RFC 3339 does not have.
 func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
-	moment, err := scalar[time.Time](text)
+	value, err := scalar[string](text)
 	if err != nil {
 		return protoreflect.Value{}, err
 	}
 
-	return protoreflect.ValueOfMessage(
-		timestamppb.New(moment).ProtoReflect(),
-	), nil
+	if strings.Contains(value, ",") {
+		return protoreflect.Value{}, errDateTime
+	}
+
+	var moment time.Time
+
+	err = moment.UnmarshalText([]byte(strings.ToUpper(value)))
+	if err != nil {
+		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
+	}
+
+	// An offset can move the first or the last day out of the years 1 to 9999.
+	at := timestamppb.New(moment)
+
+	err = at.CheckValid()
+	if err != nil {
+		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
+	}
+
+	return protoreflect.ValueOfMessage(at.ProtoReflect()), nil
 }
 
 func fromEnum(

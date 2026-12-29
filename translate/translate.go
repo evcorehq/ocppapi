@@ -37,6 +37,9 @@ const (
 // server answers FAILED_PRECONDITION.
 var ErrAction = errors.New("no such message")
 
+// errResponse reports a message that is no response of the Command API.
+var errResponse = errors.New("not a response of the Command API")
+
 // FieldError reports a field or a value that the OCPP version cannot express,
 // or a required field that is not there. A gRPC server answers
 // INVALID_ARGUMENT.
@@ -140,12 +143,20 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 		}
 	}
 
+	reflected := response.ProtoReflect()
+
+	field := reflected.Descriptor().Fields().ByName(exchange)
+	if field == nil {
+		return failed(fmt.Errorf(
+			"%w: %s", errResponse, reflected.Descriptor().FullName(),
+		))
+	}
+
 	err := specjson.Unmarshal(text, response)
 	if err != nil {
 		return failed(fmt.Errorf("answer: %w", err))
 	}
 
-	reflected := response.ProtoReflect()
 	shown := &command.Exchange{
 		OcppVersion: string(c.version),
 		Action:      c.Action,
@@ -154,10 +165,7 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 		Omitted:     c.Omitted,
 	}
 
-	reflected.Set(
-		reflected.Descriptor().Fields().ByName(exchange),
-		protoreflect.ValueOfMessage(shown.ProtoReflect()),
-	)
+	reflected.Set(field, protoreflect.ValueOfMessage(shown.ProtoReflect()))
 
 	return nil
 }

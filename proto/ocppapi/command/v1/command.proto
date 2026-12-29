@@ -404,8 +404,10 @@ service CommandService {
   //
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
   // ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-  // LogStatusNotification and SignChargingStationCertificate (Security
-  // Whitepaper, section 5.5), and TriggerMessage the others.
+  // LogStatusNotification, SignChargingStationCertificate and
+  // SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
+  // TriggerMessage the others. SignedFirmwareStatusNotification is there
+  // FirmwareStatusNotification, the name of the Security Whitepaper.
   rpc TriggerMessage(TriggerMessageRequest) returns (TriggerMessageResponse);
 
   // UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
@@ -522,6 +524,9 @@ enum MessageTriggerEnumType {
   MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER = 13 [(ocppapi.ocpp21.types.v1.spec_value) = "CustomTrigger"];
   // DiagnosticsStatusNotification. OCPP 1.6 only.
   MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION = 14 [(ocppapi.ocpp21.types.v1.spec_value) = "DiagnosticsStatusNotification"];
+  // SignedFirmwareStatusNotification. OCPP 1.6 only. It asks for the status of
+  // an UpdateFirmware with a signature (Security Whitepaper, section 6.16).
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGNED_FIRMWARE_STATUS_NOTIFICATION = 15 [(ocppapi.ocpp21.types.v1.spec_value) = "SignedFirmwareStatusNotification"];
 }
 
 // UnlockStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section

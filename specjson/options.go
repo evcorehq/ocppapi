@@ -38,11 +38,17 @@ func isSpec(message protoreflect.MessageDescriptor) bool {
 // optional field of the spec has presence, and a list and an enumeration do not
 // tell.
 func isRequired(field protoreflect.FieldDescriptor) bool {
-	message := string(field.Parent().FullName())
-	ofVersion := strings.HasPrefix(message, versionAPIs) ||
-		strings.HasPrefix(message, commandAPI)
+	return isOfVersion(field.ContainingMessage()) &&
+		field.Name() != stationID && !mayOmit(field)
+}
 
-	return ofVersion && field.Name() != stationID && !mayOmit(field)
+// isOfVersion reports whether the message has the fields of a message or a
+// datatype of the spec. The events and the pages of the Data API do not.
+func isOfVersion(message protoreflect.MessageDescriptor) bool {
+	name := string(message.FullName())
+
+	return strings.HasPrefix(name, versionAPIs) ||
+		strings.HasPrefix(name, commandAPI)
 }
 
 // mayOmit reports whether a field can tell "not given" from its zero value, or

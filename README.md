@@ -223,8 +223,10 @@ The spec decides each rule of the translation:
 - The response holds only what the station said.
 - ChangeConfiguration, GetConfiguration and GetDiagnostics are messages of OCPP
   1.6 only.
+- `SignedFirmwareStatusNotification` in TriggerMessage is the
+  `FirmwareStatusNotification` of ExtendedTriggerMessage, for OCPP 1.6 only.
 - `Soft` and `Hard` are the reset types of OCPP 1.6. There, `Immediate` is
-  another name of `Soft`. This is the one name that is not of the spec.
+  another name of `Soft`. This name is not of the spec.
 
 The comment of each message lists its versions and cites the sections of the
 spec. The [website](https://evcorehq.github.io/ocppapi/) shows the comments, and

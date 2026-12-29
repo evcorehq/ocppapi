@@ -38,6 +38,10 @@ most of its messages have a message of the same purpose in OCPP 2.1.
   transactions and then restart the station. This name is ours, not the spec's.
   `OnIdle` is refused, because OCPP 1.6 cannot wait for the end of a
   transaction.
+- **Two names for one trigger.** `FirmwareStatusNotification` in
+  ExtendedTriggerMessage asks for a SignedFirmwareStatusNotification (Security
+  Whitepaper, section 6.16), and in TriggerMessage for another message. So the
+  API calls the first one `SignedFirmwareStatusNotification`, for OCPP 1.6 only.
 - **Reports are not translated.** The CSMS gets an event, the state and a
   transaction in the form of the version of the station. A translation would
   lose or invent facts.

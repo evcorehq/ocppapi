@@ -8,7 +8,16 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- The JSON of the Administration API leaves out a message field that has no
+  value, such as `certificateSubject`. It wrote `null` before.
+
 ### Features
+
+- TriggerMessage takes `SignedFirmwareStatusNotification`, for OCPP 1.6 only:
+  ExtendedTriggerMessage with FirmwareStatusNotification (Security Whitepaper,
+  section 6.16).
 
 - `CreateStationResponse` and `SetAuthorizationKeyResponse` have
   `basic_auth_password`: the password that the engine made, in the form of OCPP
@@ -26,6 +35,16 @@ with the section names of Conventional Changelog. The project follows
   "JSON text", because it is any JSON value there. The descriptions of
   `ControlModeEnumType`, `MobilityNeedsModeEnumType` and `TariffKindEnumType`
   no longer name UNSPECIFIED.
+- `specjson.Marshal` returns an error for a decimal that is no number, a list
+  with the value UNSPECIFIED and a dateTime outside the years 1 to 9999. It
+  wrote JSON that no station takes.
+- `specjson.Unmarshal` takes a dateTime with a small `t` or `z` (RFC 3339,
+  section 5.6). It refuses a dateTime with a comma, one outside the years 1 to
+  9999, and a text that is not UTF-8.
+- `translate.New` refuses `data: null` of DataTransfer for an OCPP 1.6 station.
+  It left the field out without a word.
+- `translate.Call.Response` returns an error for a message that is no response
+  of the Command API. It stopped the program.
 - The website shows the introduction of the types of each OCPP version, gives
   the spec value of an enumeration more room, and names the type of an argument
   that takes any JSON value.

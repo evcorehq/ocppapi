@@ -30,7 +30,7 @@ func checkCall(t *testing.T, entry sent) {
 	t.Helper()
 
 	call, err := translate.New(
-		translate.OCPP16, request(t, entry.name, entry.request),
+		translate.OCPP16, request(t, entry.message, entry.request),
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -70,6 +70,7 @@ type refused struct {
 const (
 	driver = `"idToken":{"idToken":"A","type":"Central"}`
 	start  = `"remoteStartId":1,` + driver
+	custom = `"customData":{"vendorId":"v"}`
 )
 
 //nolint:funlen,revive // one entry for each rule
@@ -122,6 +123,43 @@ func refusals() []refused {
 		{
 			"data that is no text", v16, "DataTransfer",
 			`{"vendorId":"v","data":{"a":1}}`, "data",
+		},
+		{
+			"data null", v16, "DataTransfer", `{"vendorId":"v","data":null}`,
+			"data",
+		},
+		{
+			"customData of an EVSE", v16, "ChangeAvailability",
+			`{"evse":{"id":1,` + custom + `},"operationalStatus":"Operative"}`,
+			"evse.customData",
+		},
+		{
+			"customData of a criterion", v16, "ClearChargingProfile",
+			`{"chargingProfileCriteria":{` + custom + `}}`,
+			"chargingProfileCriteria.customData",
+		},
+		{
+			"customData of a hash", v16, "DeleteCertificate",
+			`{"certificateHashData":{` + custom + `,` + hash[1:] + `}`,
+			"certificateHashData.customData",
+		},
+		{
+			"customData of a log", v16, "GetLog",
+			`{"logType":"SecurityLog","requestId":1,` +
+				`"log":{"remoteLocation":"x",` + custom + `}}`,
+			"log.customData",
+		},
+		{
+			"customData of a list entry", v16, "SendLocalList",
+			`{"versionNumber":1,"updateType":"Full",` +
+				`"localAuthorizationList":[{` + driver + `,` + custom + `}]}`,
+			"localAuthorizationList[0].customData",
+		},
+		{
+			"customData of a profile", v16, "SetChargingProfile",
+			`{"evseId":1,"chargingProfile":{` + custom + `,` +
+				profile21("TxProfile", period21, "")[1:] + `}`,
+			"chargingProfile.customData",
 		},
 		{
 			"two certificate types", v16, "GetInstalledCertificateIds",
@@ -272,11 +310,6 @@ func refusals() []refused {
 				`"2026-12-29T10:00:00Z","signingCertificate":"PEM"}}`,
 			"firmware.signature",
 		},
-		{"no type", v16, "Reset", `{}`, "type"},
-		{
-			"no idToken", v16, "RequestStartTransaction",
-			`{"remoteStartId":1}`, "idToken",
-		},
 		{"Soft", v201, "Reset", `{"type":"Soft"}`, "type"},
 		{
 			"value of 2.1", v201, "Reset", `{"type":"ImmediateAndResume"}`,
@@ -285,6 +318,16 @@ func refusals() []refused {
 		{
 			"trigger of 1.6", v201, "TriggerMessage",
 			`{"requestedMessage":"DiagnosticsStatusNotification"}`,
+			"requestedMessage",
+		},
+		{
+			"secure trigger of 1.6 on 2.0.1", v201, "TriggerMessage",
+			`{"requestedMessage":"SignedFirmwareStatusNotification"}`,
+			"requestedMessage",
+		},
+		{
+			"secure trigger of 1.6 on 2.1", v21, "TriggerMessage",
+			`{"requestedMessage":"SignedFirmwareStatusNotification"}`,
 			"requestedMessage",
 		},
 		{
@@ -343,6 +386,156 @@ func checkRefusal(t *testing.T, entry refused) {
 	}
 }
 
+// OCPP 1.6 requires a field that OCPP 2.1 requires too, although the JSON of the
+// API can be without it: an enumeration, a dateTime or an object.
+func TestNew_required(t *testing.T) {
+	t.Parallel()
+
+	const (
+		moment   = `"2026-12-29T10:00:00Z"`
+		schedule = `"chargingSchedule":[{"id":1,"chargingRateUnit":"A",` +
+			`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1}]}]`
+	)
+
+	profile := func(fields string) string {
+		return `{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
+			fields + `}}`
+	}
+
+	for _, entry := range []struct {
+		action  string
+		request string
+		field   string
+	}{
+		{"ChangeAvailability", `{}`, "operationalStatus"},
+		{"DeleteCertificate", `{}`, "certificateHashData"},
+		{
+			"DeleteCertificate",
+			`{"certificateHashData":{"issuerNameHash":"a",` +
+				`"issuerKeyHash":"b","serialNumber":"c"}}`,
+			"certificateHashData.hashAlgorithm",
+		},
+		{"GetLog", `{"requestId":1,"logType":"SecurityLog"}`, "log"},
+		{"GetLog", `{"requestId":1,"log":{"remoteLocation":"x"}}`, "logType"},
+		{"InstallCertificate", `{"certificate":"PEM"}`, "certificateType"},
+		{"RequestStartTransaction", `{"remoteStartId":1}`, "idToken"},
+		{"ReserveNow", `{"id":1,"expiryDateTime":` + moment + `}`, "idToken"},
+		{"ReserveNow", `{"id":1,` + driver + `}`, "expiryDateTime"},
+		{"Reset", `{}`, "type"},
+		{"SendLocalList", `{"versionNumber":1}`, "updateType"},
+		{
+			"SendLocalList",
+			`{"versionNumber":1,"updateType":"Full",` +
+				`"localAuthorizationList":[{}]}`,
+			"localAuthorizationList[0].idToken",
+		},
+		{
+			"SendLocalList",
+			`{"versionNumber":1,"updateType":"Full",` +
+				`"localAuthorizationList":[{` + driver + `,"idTokenInfo":{}}]}`,
+			"localAuthorizationList[0].idTokenInfo.status",
+		},
+		{"SetChargingProfile", `{"evseId":1}`, "chargingProfile"},
+		{
+			"SetChargingProfile",
+			profile(`"chargingProfileKind":"Absolute",` + schedule),
+			"chargingProfile.chargingProfilePurpose",
+		},
+		{
+			"SetChargingProfile",
+			profile(`"chargingProfilePurpose":"TxProfile",` + schedule),
+			"chargingProfile.chargingProfileKind",
+		},
+		{
+			"SetChargingProfile",
+			profile(`"chargingProfileKind":"Absolute",` +
+				`"chargingProfilePurpose":"TxProfile"`),
+			"chargingProfile.chargingSchedule",
+		},
+		{
+			"SetChargingProfile",
+			profile(`"chargingProfileKind":"Absolute",` +
+				`"chargingProfilePurpose":"TxProfile","chargingSchedule":` +
+				`[{"id":1,"chargingSchedulePeriod":[` + period21 + `]}]`),
+			"chargingProfile.chargingSchedule[0].chargingRateUnit",
+		},
+		{"TriggerMessage", `{}`, "requestedMessage"},
+		{"UpdateFirmware", `{"requestId":1}`, "firmware"},
+		{
+			"UpdateFirmware", `{"requestId":1,"firmware":{"location":"x"}}`,
+			"firmware.retrieveDateTime",
+		},
+	} {
+		t.Run(entry.action+" "+entry.field, func(t *testing.T) {
+			t.Parallel()
+			checkRefusal(t, refused{
+				"", translate.OCPP16, entry.action, entry.request, entry.field,
+			})
+		})
+	}
+}
+
+// Each trigger of OCPP 1.6 (section 7.32) and of the Security Whitepaper
+// (section 6.16) has a value in the API.
+func TestNew_triggers(t *testing.T) {
+	t.Parallel()
+
+	const core, extended = "TriggerMessage", "ExtendedTriggerMessage"
+
+	for trigger, want := range map[string]struct{ action, value string }{
+		"BootNotification":               {core, "BootNotification"},
+		"DiagnosticsStatusNotification":  {core, "DiagnosticsStatusNotification"},
+		"FirmwareStatusNotification":     {core, "FirmwareStatusNotification"},
+		"Heartbeat":                      {core, "Heartbeat"},
+		"MeterValues":                    {core, "MeterValues"},
+		"StatusNotification":             {core, "StatusNotification"},
+		"LogStatusNotification":          {extended, "LogStatusNotification"},
+		"SignChargingStationCertificate": {extended, "SignChargePointCertificate"},
+		// L01.FR.28 and L01.FR.29.
+		"SignedFirmwareStatusNotification": {
+			extended, "FirmwareStatusNotification",
+		},
+	} {
+		t.Run(trigger, func(t *testing.T) {
+			t.Parallel()
+			checkCall(t, sent{
+				name: trigger, message: core,
+				request: `{"requestedMessage":"` + trigger + `"}`,
+				action:  want.action,
+				payload: `{"requestedMessage":"` + want.value + `"}`,
+				omitted: nil,
+			})
+		})
+	}
+}
+
+// AuthorizationStatus (section 7.2) has the values of OCPP 2.1 with the same
+// meaning. Unknown is Invalid there.
+func TestNew_authorizationStatus(t *testing.T) {
+	t.Parallel()
+
+	for status, want := range map[string]string{
+		"Accepted": "Accepted", "Blocked": "Blocked", "Expired": "Expired",
+		"Invalid": "Invalid", "ConcurrentTx": "ConcurrentTx",
+		"Unknown": "Invalid",
+	} {
+		t.Run(status, func(t *testing.T) {
+			t.Parallel()
+			checkCall(t, sent{
+				name: status, message: "SendLocalList",
+				request: `{"versionNumber":1,"updateType":"Full",` +
+					`"localAuthorizationList":[{` + driver +
+					`,"idTokenInfo":{"status":"` + status + `"}}]}`,
+				action: "SendLocalList",
+				payload: `{"listVersion":1,"localAuthorizationList":[` +
+					`{"idTag":"A","idTagInfo":{"status":"` + want + `"}}],` +
+					`"updateType":"Full"}`,
+				omitted: []string{"localAuthorizationList[0].idToken.type"},
+			})
+		})
+	}
+}
+
 func TestNew_refusesAction(t *testing.T) {
 	t.Parallel()
 
@@ -384,61 +577,51 @@ func TestNew_refusesAction(t *testing.T) {
 	}
 }
 
-// A station of OCPP 2.x gets the fields as the caller gave them.
+// A station of OCPP 2.x gets the fields as the caller gave them. The firmware of
+// a Local Controller (use cases L03 and L04) is in OCPP 2.0.1 too, and the web
+// payment (C25) is new in OCPP 2.1.
 func TestNew_ocpp2x(t *testing.T) {
 	t.Parallel()
 
-	const text = `{"customData":{"more":1,"vendorId":"v"},"evseId":1,` +
-		`"type":"OnIdle"}`
-
-	for _, version := range []translate.Version{
-		translate.OCPP201, translate.OCPP21,
-	} {
-		call, err := translate.New(version, request(t, "Reset", text))
-		if err != nil {
-			t.Fatal(err)
-		}
-
-		if call.Action != "Reset" || string(call.Payload) != text ||
-			call.Omitted != nil {
-			t.Errorf("OCPP %s: %+v", version, call)
-		}
-	}
-}
-
-// The firmware of a Local Controller (use cases L03 and L04) is in OCPP 2.0.1
-// too, and the web payment (C25) is new in OCPP 2.1.
-func TestNew_localController(t *testing.T) {
-	t.Parallel()
-
 	const (
+		reset = `{"customData":{"more":1,"vendorId":"v"},"evseId":1,` +
+			`"type":"OnIdle"}`
 		publish = `{"checksum":"0123456789abcdef0123456789abcdef",` +
 			`"location":"https://example.com/f","requestId":3,"retries":0}`
 		unpublish = `{"checksum":"0123456789abcdef0123456789abcdef"}`
 		payment   = `{"evseId":1,"timeout":60}`
 	)
 
-	for _, entry := range []struct {
+	for name, entry := range map[string]struct {
 		version translate.Version
 		action  string
 		text    string
 	}{
-		{translate.OCPP201, "PublishFirmware", publish},
-		{translate.OCPP21, "PublishFirmware", publish},
-		{translate.OCPP201, "UnpublishFirmware", unpublish},
-		{translate.OCPP21, "UnpublishFirmware", unpublish},
-		{translate.OCPP21, "NotifyWebPaymentStarted", payment},
+		"reset on 2.0.1":     {translate.OCPP201, "Reset", reset},
+		"reset on 2.1":       {translate.OCPP21, "Reset", reset},
+		"publish on 2.0.1":   {translate.OCPP201, "PublishFirmware", publish},
+		"publish on 2.1":     {translate.OCPP21, "PublishFirmware", publish},
+		"unpublish on 2.0.1": {translate.OCPP201, "UnpublishFirmware", unpublish},
+		"unpublish on 2.1":   {translate.OCPP21, "UnpublishFirmware", unpublish},
+		"web payment on 2.1": {
+			translate.OCPP21, "NotifyWebPaymentStarted", payment,
+		},
 	} {
-		call, err := translate.New(
-			entry.version, request(t, entry.action, entry.text),
-		)
-		if err != nil {
-			t.Fatal(err)
-		}
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 
-		if call.Action != entry.action || string(call.Payload) != entry.text {
-			t.Errorf("OCPP %s: %+v", entry.version, call)
-		}
+			call, err := translate.New(
+				entry.version, request(t, entry.action, entry.text),
+			)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if call.Action != entry.action ||
+				string(call.Payload) != entry.text || call.Omitted != nil {
+				t.Errorf("got %+v", call)
+			}
+		})
 	}
 }
 
@@ -465,6 +648,7 @@ func TestNew_stationID(t *testing.T) {
 
 // answered is the answer of an OCPP 1.6 station and the response of the API.
 type answered struct {
+	name    string
 	action  string
 	request string
 	answer  string
@@ -481,28 +665,28 @@ func answers16() []answered {
 
 	return []answered{
 		{
-			"Reset", `{"type":"Hard"}`, `{"status":"Rejected"}`,
+			"reset", "Reset", `{"type":"Hard"}`, `{"status":"Rejected"}`,
 			`"status":"Rejected"`,
 		},
 		{
-			"UnlockConnector", `{"evseId":1,"connectorId":1}`,
+			"unlock", "UnlockConnector", `{"evseId":1,"connectorId":1}`,
 			`{"status":"NotSupported"}`, `"status":"NotSupported"`,
 		},
 		{
-			"SendLocalList", `{"versionNumber":1,"updateType":"Full"}`,
+			"local list", "SendLocalList", `{"versionNumber":1,"updateType":"Full"}`,
 			`{"status":"NotSupported"}`, `"status":"NotSupported"`,
 		},
 		{
-			"GetLocalListVersion", `{}`, `{"listVersion":12}`,
+			"version of the list", "GetLocalListVersion", `{}`, `{"listVersion":12}`,
 			`"versionNumber":12`,
 		},
 		// D02.FR.03 of OCPP 2.1.
 		{
-			"GetLocalListVersion", `{}`, `{"listVersion":-1}`,
+			"no local list", "GetLocalListVersion", `{}`, `{"listVersion":-1}`,
 			`"versionNumber":0`,
 		},
 		{
-			"GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+			"composite schedule", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
 			`{"status":"Accepted","connectorId":1,` +
 				`"scheduleStart":"2026-12-29T10:00:00Z","chargingSchedule":` +
 				`{"duration":60,"chargingRateUnit":"A","minChargingRate":6,` +
@@ -512,18 +696,18 @@ func answers16() []answered {
 				`"scheduleStart":"2026-12-29T10:00:00Z"},"status":"Accepted"`,
 		},
 		{
-			"GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+			"composite schedule without optional fields", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
 			`{"status":"Accepted","chargingSchedule":` +
 				`{"chargingRateUnit":"A",` + periods + `}}`,
 			`"schedule":{"chargingRateUnit":"A",` + periods +
 				`},"status":"Accepted"`,
 		},
 		{
-			"GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+			"no composite schedule", "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
 			`{"status":"Rejected"}`, `"status":"Rejected"`,
 		},
 		{
-			"GetInstalledCertificateIds",
+			"installed certificates", "GetInstalledCertificateIds",
 			`{"certificateType":["CSMSRootCertificate"]}`,
 			`{"status":"Accepted","certificateHashData":[` + hash + `]}`,
 			`"certificateHashDataChain":[{"certificateHashData":` + hash +
@@ -531,36 +715,36 @@ func answers16() []answered {
 				`"status":"Accepted"`,
 		},
 		{
-			"GetInstalledCertificateIds",
+			"no installed certificate", "GetInstalledCertificateIds",
 			`{"certificateType":["CSMSRootCertificate"]}`,
 			`{"status":"NotFound"}`, `"status":"NotFound"`,
 		},
 		// UpdateFirmware.conf has no field (section 6.56).
-		{"UpdateFirmware", `{"requestId":1,` + firmware + `}}`, `{}`, ``},
+		{"firmware", "UpdateFirmware", `{"requestId":1,` + firmware + `}}`, `{}`, ``},
 		{
-			"UpdateFirmware",
+			"signed firmware", "UpdateFirmware",
 			`{"requestId":1,` + firmware +
 				`,"signingCertificate":"PEM","signature":"S"}}`,
 			`{"status":"RevokedCertificate"}`,
 			`"status":"RevokedCertificate"`,
 		},
 		{
-			"DataTransfer", `{"vendorId":"v"}`,
+			"data", "DataTransfer", `{"vendorId":"v"}`,
 			`{"status":"Accepted","data":"x"}`,
 			`"data":"x","status":"Accepted"`,
 		},
 		{
-			"GetLog", `{"logType":"SecurityLog","requestId":1,` +
+			"log", "GetLog", `{"logType":"SecurityLog","requestId":1,` +
 				`"log":{"remoteLocation":"x"}}`,
 			`{"status":"Accepted","filename":"f"}`,
 			`"filename":"f","status":"Accepted"`,
 		},
 		{
-			"GetDiagnostics", `{"location":"x"}`, `{"fileName":"f"}`,
+			"diagnostics", "GetDiagnostics", `{"location":"x"}`, `{"fileName":"f"}`,
 			`"fileName":"f"`,
 		},
 		{
-			"GetConfiguration", `{"key":["A","B"]}`,
+			"configuration", "GetConfiguration", `{"key":["A","B"]}`,
 			`{"configurationKey":[{"key":"A","readonly":true}],` +
 				`"unknownKey":["B"]}`,
 			`"configurationKey":[{"key":"A","readonly":true}],` +
@@ -573,7 +757,7 @@ func TestResponse_ocpp16(t *testing.T) {
 	t.Parallel()
 
 	for _, entry := range answers16() {
-		t.Run(entry.action, func(t *testing.T) {
+		t.Run(entry.name, func(t *testing.T) {
 			t.Parallel()
 			checkAnswer(t, entry)
 		})
@@ -693,6 +877,23 @@ func checkNoAnswer(t *testing.T, answer string) {
 	}
 
 	err = call.Response([]byte(answer), new(command.ResetResponse))
+	if err == nil {
+		t.Error("no error")
+	}
+}
+
+// Response takes a response of the Command API only.
+func TestResponse_otherMessage(t *testing.T) {
+	t.Parallel()
+
+	call, err := translate.New(
+		translate.OCPP16, request(t, "ClearCache", `{}`),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = call.Response([]byte(`{}`), new(command.ClearCacheRequest))
 	if err == nil {
 		t.Error("no error")
 	}
