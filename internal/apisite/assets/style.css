@@ -75,9 +75,31 @@ body {
   box-shadow: inset 0 -2px var(--accent);
 }
 
-@media (max-width: 60rem) {
-  .top { gap: 1rem; padding: 0 1rem; }
+/* The menu does not fit in one row: show all of it, and let it scroll away. */
+@media (max-width: 52rem) {
+  :root { --top: 0rem; }
+
+  .top {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 0.75rem 1rem 0.25rem;
+  }
+
+  .top nav { flex-wrap: wrap; gap: 0 1.25rem; }
 }
 
-/* The height of the menu, for the viewer of the OpenAPI document. */
+/* The viewer of the OpenAPI document gets the height of the menu, and the
+   colours of the site. Its own theme sets them on the body, by class. */
 .viewer { --scalar-custom-header-height: var(--top); }
+
+body.light-mode, body.dark-mode {
+  --scalar-background-1: var(--back);
+  --scalar-background-2: var(--panel);
+  --scalar-background-3: var(--line);
+  --scalar-border-color: var(--line);
+  --scalar-color-1: var(--text);
+  --scalar-color-2: var(--quiet);
+  --scalar-color-3: var(--quiet);
+  --scalar-color-accent: var(--accent);
+}

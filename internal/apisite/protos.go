@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"go/doc/comment"
 	"html/template"
+	"slices"
 	"strings"
 
 	"google.golang.org/protobuf/proto"
@@ -105,7 +106,8 @@ func readImage(image []byte) (*protoregistry.Files, error) {
 	return files, nil
 }
 
-// readPackage returns the proto files of a package.
+// readPackage returns the proto files of a package, in the order of their
+// paths, so that each build writes the same page.
 func readPackage(
 	files *protoregistry.Files, name protoreflect.FullName,
 ) []protoFile {
@@ -118,6 +120,10 @@ func readPackage(
 			return true
 		},
 	)
+
+	slices.SortFunc(result, func(first, second protoFile) int {
+		return strings.Compare(first.Source, second.Source)
+	})
 
 	return result
 }

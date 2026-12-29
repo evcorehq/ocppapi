@@ -8,6 +8,15 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- The website shows its whole menu on a phone. Before, half of the links were
+  outside the screen.
+- The REST page of the website has the colours of the other pages, also in dark
+  mode.
+- The website names each list of types after its service, and lists the services
+  in a fixed order.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the

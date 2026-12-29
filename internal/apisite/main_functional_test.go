@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -195,6 +196,26 @@ func TestRun_content(t *testing.T) {
 				t.Errorf("%s does not hold %q", name, part)
 			}
 		}
+	}
+}
+
+// Each list of types in the contents of a page has its own name, and the lists
+// have a fixed order.
+func TestRun_typeLists(t *testing.T) {
+	t.Parallel()
+
+	const all = -1
+
+	page := write(t)["administration.html"]
+	list := regexp.MustCompile(`<summary>Types of [^<]*</summary>`)
+	want := []string{
+		"<summary>Types of AdministrationService</summary>",
+		"<summary>Types of OperatorService</summary>",
+	}
+
+	got := list.FindAllString(page, all)
+	if !slices.Equal(got, want) {
+		t.Errorf("lists of types: got %q, want %q", got, want)
 	}
 }
 
