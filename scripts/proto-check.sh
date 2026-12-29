@@ -10,6 +10,10 @@
 #      change that declares itself breaking in a commit message, as "type!:"
 #      in the subject or with a "BREAKING CHANGE:" footer, passes with a
 #      notice, as in the API diff of the CI workflow.
+#   4. buf breaking finds no change of the messages that programs store or
+#      queue that makes old bytes unreadable, against the same base. The
+#      category WIRE_JSON also sees two fields that exchange their numbers. No
+#      commit message can declare such a change: the old bytes stay.
 #
 # buf and the protoc plugins must be on PATH. make proto-check
 # installs them at the pinned versions and runs this script.
@@ -56,18 +60,41 @@ if ! grep -q '\.proto$' <<<"${files}"; then
   exit 0
 fi
 
+# Exits when buf failed for another reason than a breaking change. buf exits
+# with 100 for a breaking change.
+stop_on_failure() {
+  if (($1 != 0 && $1 != 100)); then
+    echo "::error::buf could not compare the protos with ${base}."
+    exit 1
+  fi
+}
+
+# The events are in the outbox and the webhook queue of a program, with the
+# types in them. The gateway queues its frames.
+stored=()
+while IFS= read -r file; do
+  if [[ "${file}" =~ /(events|types|messages|gateway)/v1/[^/]+\.proto$ && -e "${file}" ]]; then
+    stored+=(--path "${file}")
+  fi
+done <<<"${files}"
+
+if ((${#stored[@]} > 0)); then
+  wire='{"version":"v2","modules":[{"path":"proto"}],"breaking":{"use":["WIRE_JSON"]}}'
+  status=0
+  buf breaking --against ".git#ref=${base}" --config "${wire}" "${stored[@]}" || status=$?
+  stop_on_failure "${status}"
+  if ((status != 0)); then
+    echo "::error::A program cannot read its stored or queued messages of ${base} any more."
+    exit 1
+  fi
+fi
+
 status=0
 buf breaking --against ".git#ref=${base}" || status=$?
+stop_on_failure "${status}"
 if ((status == 0)); then
   echo "No breaking change against ${base}."
   exit 0
-fi
-
-# buf exits with 100 for a breaking change, and with another code for a failure
-# of its own.
-if ((status != 100)); then
-  echo "::error::buf could not compare the protos with ${base}."
-  exit 1
 fi
 
 subjects="$(git log --format='%s' "${base}..HEAD")"
