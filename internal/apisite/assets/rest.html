@@ -6,6 +6,8 @@
 </main>
 <script src="scalar.js"></script>
 <script>
+// Forget the choice of the switch that an earlier version of the page had.
+localStorage.removeItem('colorMode');
 Scalar.createApiReference('#reference', {
   url: 'openapi.json',
   // The site has no engine to call, and asks nothing of another server.
