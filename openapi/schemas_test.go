@@ -13,7 +13,6 @@ import (
 	_ "github.com/evcorehq/ocppapi/admin"
 	_ "github.com/evcorehq/ocppapi/data"
 	_ "github.com/evcorehq/ocppapi/events"
-	"github.com/evcorehq/ocppapi/internal/specoption"
 	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/openapi"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -22,12 +21,6 @@ import (
 
 // references starts a reference to a schema of the document.
 const references = "#/components/schemas/"
-
-// oneItem is the least length of a list of the spec.
-const oneItem = 1
-
-// noItem is the least length of a list that may be empty.
-const noItem = 0
 
 // schema is the part of a schema that the tests read.
 type schema struct {
@@ -168,15 +161,6 @@ func checkFields(
 	}
 }
 
-// leastOf returns the least length of a list.
-func leastOf(field protoreflect.FieldDescriptor) int {
-	if specoption.MayBeEmpty(field) {
-		return noItem
-	}
-
-	return oneItem
-}
-
 // checkField checks the type of a field, or the schema that it refers to.
 func checkField(
 	t *testing.T, got schema, field protoreflect.FieldDescriptor,
@@ -185,7 +169,7 @@ func checkField(
 
 	if field.IsList() {
 		if got.Type != "array" || got.Items == nil ||
-			got.MinItems != leastOf(field) {
+			got.MinItems != testutil.MinItems(field) {
 			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 
@@ -215,21 +199,89 @@ func referenceOf(field protoreflect.FieldDescriptor) string {
 	}
 }
 
+// A model has its own name in the document. A title would replace it, and the
+// generator makes one from a comment without a full stop at its end.
+func TestDocument_noTitles(t *testing.T) {
+	t.Parallel()
+
+	for name, got := range schemas(t) {
+		if titles := titlesOf(got); titles != "" {
+			t.Errorf("%s: titles %q", name, titles)
+		}
+	}
+}
+
+// titlesOf returns the titles of a schema and of its properties, as one text.
+func titlesOf(source schema) string {
+	var result strings.Builder
+
+	result.WriteString(source.Title)
+
+	for _, property := range source.Properties {
+		result.WriteString(property.Title)
+	}
+
+	return result.String()
+}
+
+// OCPP 2.x requires these fields, but a station of OCPP 1.6 may leave them out.
+// So the document says when they are not there.
+func TestDocument_requiredIn2(t *testing.T) {
+	t.Parallel()
+
+	all := schemas(t)
+
+	for name, fields := range map[string][]string{
+		"command.CompositeScheduleType": {
+			"evseId", "duration", "scheduleStart",
+		},
+		"command.UpdateFirmwareResponse": {"status"},
+	} {
+		for _, field := range fields {
+			got := strings.Join(strings.Fields(
+				all[name].Properties[field].Description,
+			), " ")
+			if !strings.HasPrefix(got, "Required in OCPP 2.x.") ||
+				!strings.Contains(got, "Not set when an OCPP 1.6 station") {
+				t.Errorf("%s.%s: %q", name, field, got)
+			}
+		}
+	}
+}
+
+// The document describes the detail of an ABORTED command, with the texts of
+// its proto.
+func TestDocument_callError(t *testing.T) {
+	t.Parallel()
+
+	const fields = 3
+
+	got := schemas(t)["command.CallError"]
+	if got.Description == "" || len(got.Properties) != fields {
+		t.Errorf("got %+v", got)
+	}
+
+	for name, property := range got.Properties {
+		if property.Description == "" {
+			t.Errorf("%s: no description", name)
+		}
+	}
+}
+
 // No description names a value or a form that the JSON does not have.
 func TestDocument_descriptions(t *testing.T) {
 	t.Parallel()
 
-	// A property has a title and a description.
-	const none, bothTexts = 0, 2
+	const none = 0
 
 	wrong := regexp.MustCompile(
-		`_UNSPECIFIED\b|as JSON\s+text|decimal\s+text`,
+		`UNSPECIFIED\b|as JSON\s+text|decimal\s+text`,
 	)
 
 	for name, got := range schemas(t) {
-		texts := make([]string, none, bothTexts*len(got.Properties))
+		texts := make([]string, none, len(got.Properties))
 		for _, value := range got.Properties {
-			texts = append(texts, value.Title, value.Description)
+			texts = append(texts, value.Description)
 		}
 
 		if slices.ContainsFunc(

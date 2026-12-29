@@ -14,9 +14,10 @@ option go_package = "github.com/evcorehq/ocppapi/command;command";
 // There is one RPC per message. Its name and its fields are those of OCPP 2.1
 // (Part 2, Messages). Three messages of OCPP 1.6 have no message with the same
 // meaning in OCPP 2.1 and keep their own form: ChangeConfiguration,
-// GetConfiguration and GetDiagnostics. The caller does not say which OCPP version the station
-// speaks: the engine knows it from the WebSocket connection, and writes the
-// message in that version. The comment of each RPC lists its versions.
+// GetConfiguration and GetDiagnostics. The caller does not say which OCPP
+// version the station speaks: the engine knows it from the WebSocket
+// connection, and writes the message in that version. The comment of each RPC
+// lists its versions.
 //
 // One request is one message to the station. The engine sends the station
 // nothing else, and it never sends one of these messages by itself. What the
@@ -33,6 +34,10 @@ option go_package = "github.com/evcorehq/ocppapi/command;command";
 //     not send them, and lists each one in Exchange.omitted.
 //   - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is
 //     connectorId n.
+//   - The largest number of characters or items in a comment is that of OCPP
+//     2.1. An older version can have a lower one: a certificate has at most
+//     5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks
+//     the limit of the version of the station.
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
@@ -44,12 +49,17 @@ option go_package = "github.com/evcorehq/ocppapi/command;command";
 //     idToken longer than 255 characters, or has a field or a value that the
 //     version of the station cannot express. Nothing was sent.
 //   - FAILED_PRECONDITION: the OCPP version of the station does not have the
-//     message, or the CSMS has not accepted the station yet. Nothing was
-//     sent.
-//   - UNAVAILABLE: the station is not connected. Nothing was sent, and the
+//     message, or the registration status of the station does not allow it.
+//     With status Pending, the CSMS cannot start or stop a transaction, and
+//     can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section
+//     4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP
+//     1.6, section 4.2). Nothing was sent.
+//   - UNAVAILABLE: the station is not connected, or its connection closed
+//     before the engine could send the message. Nothing was sent, and the
 //     engine does not keep the command for later.
-//   - DEADLINE_EXCEEDED: the station sent no answer in time. The command may
-//     or may not have run on the station.
+//   - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer
+//     in time, or its connection closed first. The command may or may not have
+//     run on the station.
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
@@ -113,7 +123,10 @@ service CommandService {
   // (OCPP 2.1, Messages, section 1.11).
   //
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile
-  // (section 5.5). In OCPP 1.6, evseId is the connectorId.
+  // (section 5.5). In OCPP 1.6, evseId is the connectorId. A request without an
+  // id and without criteria clears every profile of an OCPP 1.6 station
+  // (section 5.5). OCPP 2.x does not allow it (K10.FR.02): the engine refuses
+  // it.
   rpc ClearChargingProfile(ClearChargingProfileRequest) returns (ClearChargingProfileResponse);
 
   // ClearDERControl sends ClearDERControlRequest to the station (OCPP 2.1,
@@ -182,7 +195,9 @@ service CommandService {
   // (OCPP 2.1, Messages, section 1.28).
   //
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
-  // (section 5.7). In OCPP 1.6, evseId is the connectorId.
+  // (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule
+  // and the minChargingRate of its answer have no place in schedule. They are
+  // in exchange.
   rpc GetCompositeSchedule(GetCompositeScheduleRequest) returns (GetCompositeScheduleResponse);
 
   // GetConfiguration asks the station for the values of configuration keys
@@ -309,7 +324,8 @@ service CommandService {
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction
   // (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of
   // the idToken and for the id of a charging schedule: they are not sent. It
-  // has no groupIdToken.
+  // has no groupIdToken. It needs an identifier, so the engine refuses an
+  // idToken of type NoAuthorization.
   rpc RequestStartTransaction(RequestStartTransactionRequest) returns (RequestStartTransactionResponse);
 
   // RequestStopTransaction sends RequestStopTransactionRequest to the station
@@ -325,7 +341,8 @@ service CommandService {
   //
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section
   // 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is
-  // connectorId 0. It has no connectorType.
+  // connectorId 0. It has no connectorType. It needs an identifier, so the
+  // engine refuses an idToken of type NoAuthorization.
   rpc ReserveNow(ReserveNowRequest) returns (ReserveNowResponse);
 
   // Reset sends ResetRequest to the station (OCPP 2.1, Messages, section
@@ -405,10 +422,9 @@ service CommandService {
   // Messages, section 1.85).
   //
   // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
-  // ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
-  // LogStatusNotification, SignChargingStationCertificate and
-  // SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-  // TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+  // ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,
+  // section 5.5) carries LogStatusNotification, SignChargingStationCertificate
+  // and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,
   // FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
   // The engine refuses any other trigger. SignedFirmwareStatusNotification has
   // the name FirmwareStatusNotification in the Security Whitepaper.
@@ -439,10 +455,10 @@ service CommandService {
   // UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,
   // Messages, section 1.89).
   //
-  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or
-  // SignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets
-  // SignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has
-  // no status, and which has no place for requestId: it is not sent.
+  // OCPP 1.6, 2.0.1 and 2.1. With a signature, an OCPP 1.6 station gets
+  // SignedUpdateFirmware (Security Whitepaper, section 5.21). Without one it
+  // gets UpdateFirmware (section 5.19), whose answer has no status, and which
+  // has no place for requestId: it is not sent.
   rpc UpdateFirmware(UpdateFirmwareRequest) returns (UpdateFirmwareResponse);
 
   // UsePriorityCharging sends UsePriorityChargingRequest to the station (OCPP
@@ -636,7 +652,7 @@ message AFRRSignalResponse {
   // Required. Accepted or rejected the request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Additional information on status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -667,7 +683,7 @@ message AdjustPeriodicEventStreamResponse {
   // Required. Status of operation.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -696,7 +712,7 @@ message CancelReservationResponse {
   // reservation by CSMS.
   ocppapi.ocpp21.types.v1.CancelReservationStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -742,7 +758,7 @@ message CertificateSignedResponse {
   // rejected.
   ocppapi.ocpp21.types.v1.CertificateSignedStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -777,7 +793,7 @@ message ChangeAvailabilityResponse {
   // the availability change.
   ocppapi.ocpp21.types.v1.ChangeAvailabilityStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -832,7 +848,7 @@ message ChangeTransactionTariffResponse {
   // Required. Status of the operation.
   ocppapi.ocpp21.types.v1.TariffChangeStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -858,7 +874,7 @@ message ClearCacheResponse {
   // otherwise rejected.
   ocppapi.ocpp21.types.v1.ClearCacheStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -890,7 +906,7 @@ message ClearChargingProfileResponse {
   // request.
   ocppapi.ocpp21.types.v1.ClearChargingProfileStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -927,7 +943,7 @@ message ClearDERControlResponse {
   // Required. Result of operation.
   ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -957,7 +973,7 @@ message ClearDisplayMessageResponse {
   // message.
   ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -974,7 +990,8 @@ message ClearTariffsRequest {
   string station_id = 1;
 
   // Optional. List of tariff Ids to clear. When absent clears all tariffs at
-  // evseId. At most 60 characters.
+  // evseId. An empty list over gRPC is the same as an absent one: it clears
+  // them all. REST and MCP refuse an empty list. At most 60 characters.
   repeated string tariff_ids = 2;
 
   // Optional. When present only clear tariffs matching tariffIds at EVSE
@@ -1094,7 +1111,7 @@ message CustomerInformationResponse {
   // Required. Indicates whether the request was accepted.
   ocppapi.ocpp21.types.v1.CustomerInformationStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1133,7 +1150,7 @@ message DataTransferResponse {
   // Required. This indicates the success or failure of the data transfer.
   ocppapi.ocpp21.types.v1.DataTransferStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. Data without specified length or format, in response to request.
@@ -1166,7 +1183,7 @@ message DeleteCertificateResponse {
   // Required. Charging Station indicates if it can process the request.
   ocppapi.ocpp21.types.v1.DeleteCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1198,7 +1215,7 @@ message GetBaseReportResponse {
   // this request.
   ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1238,7 +1255,7 @@ message GetChargingProfilesResponse {
   // this request and will send ReportChargingProfilesRequest messages.
   ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1275,7 +1292,7 @@ message GetCompositeScheduleResponse {
   // request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. This field contains the calculated composite schedule. It may
@@ -1341,7 +1358,7 @@ message GetDERControlResponse {
   // Required. Result of operation.
   ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1418,7 +1435,7 @@ message GetDisplayMessagesResponse {
   // match the request criteria in the GetDisplayMessagesRequest.
   ocppapi.ocpp21.types.v1.GetDisplayMessagesStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1447,7 +1464,7 @@ message GetInstalledCertificateIdsResponse {
   // Required. Charging Station indicates if it can process the request.
   ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. The Charging Station includes the Certificate information for
@@ -1522,7 +1539,7 @@ message GetLogResponse {
   // accept the request.
   ocppapi.ocpp21.types.v1.LogStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. This contains the name of the log file that will be uploaded.
@@ -1564,7 +1581,7 @@ message GetMonitoringReportResponse {
   // accept the request.
   ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1623,7 +1640,7 @@ message GetReportResponse {
   // accept the request.
   ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1652,7 +1669,7 @@ message GetTariffsResponse {
   // Required. Status of operation.
   ocppapi.ocpp21.types.v1.TariffGetStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. Installed default and user-specific tariffs per EVSE.
@@ -1740,7 +1757,7 @@ message InstallCertificateResponse {
   // Required. Charging Station indicates if installation was successful.
   ocppapi.ocpp21.types.v1.InstallCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1876,7 +1893,7 @@ message RequestBatterySwapResponse {
   // Required. Accepted or rejected the request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Additional info on status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1926,7 +1943,7 @@ message RequestStartTransactionResponse {
   // request to start a transaction.
   ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. When the transaction was already started by the Charging
@@ -1962,7 +1979,7 @@ message RequestStopTransactionResponse {
   // to stop a transaction.
   ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2006,7 +2023,7 @@ message ReserveNowResponse {
   // Required. This indicates the success or failure of the reservation.
   ocppapi.ocpp21.types.v1.ReserveNowStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2040,7 +2057,7 @@ message ResetResponse {
   // the reset.
   ocppapi.ocpp21.types.v1.ResetStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2078,7 +2095,7 @@ message SendLocalListResponse {
   // received and applied the update of the Local Authorization List.
   SendLocalListStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2096,8 +2113,8 @@ message SetChargingProfileRequest {
 
   // Required. For TxDefaultProfile an evseId=0 applies the profile to each
   // individual evse. For ChargingStationMaxProfile and
-  // ChargingStationExternalConstraints an evseId=0 contains an overall limit
-  // for the whole Charging Station.
+  // ChargingStationExternalConstraints an evseId=0 contains an overal limit for
+  // the whole Charging Station.
   int32 evse_id = 2;
 
   // Required. The charging profile to be set at the Charging Station.
@@ -2173,7 +2190,7 @@ message SetDERControlResponse {
   // Required. Result of operation.
   ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Additional details on status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. List of controlIds that are superseded as a result of setting
@@ -2193,7 +2210,7 @@ message SetDefaultTariffRequest {
   // Required. The Charging Station identity (Part 4, section 3.1.1).
   string station_id = 1;
 
-  // Required. EVSE that tariff applies to. When evseId = 0, then the tariff
+  // Required. EVSE that tariff applies to. When evseId = 0, then tarriff
   // applies to all EVSEs.
   int32 evse_id = 2;
 
@@ -2209,7 +2226,7 @@ message SetDefaultTariffResponse {
   // Required. Whether the Charging Station accepts the tariff.
   ocppapi.ocpp21.types.v1.TariffSetStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed info on status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2239,7 +2256,7 @@ message SetDisplayMessageResponse {
   // the message.
   ocppapi.ocpp21.types.v1.DisplayMessageStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2268,7 +2285,7 @@ message SetMonitoringBaseResponse {
   // request.
   ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2314,7 +2331,7 @@ message SetMonitoringLevelResponse {
   // request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2345,7 +2362,7 @@ message SetNetworkProfileResponse {
   // Required. Result of operation.
   ocppapi.ocpp21.types.v1.SetNetworkProfileStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2433,7 +2450,7 @@ message TriggerMessageResponse {
   // notification or not.
   ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2467,7 +2484,7 @@ message UnlockConnectorResponse {
   // connector.
   UnlockStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2525,7 +2542,7 @@ message UpdateDynamicScheduleResponse {
   // Required. Returns whether message was processed successfully.
   ChargingProfileStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2569,7 +2586,7 @@ message UpdateFirmwareResponse {
   // UpdateFirmware, whose answer has no fields (section 6.56).
   ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.

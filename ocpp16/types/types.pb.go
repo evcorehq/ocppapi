@@ -38,7 +38,7 @@ const (
 	// Identifier is unknown. Not allowed for charging.
 	AuthorizationStatus_AUTHORIZATION_STATUS_INVALID AuthorizationStatus = 4
 	// Identifier is already involved in another transaction and multiple
-	// transactions are not allowed.
+	// transactions are not allowed. (Only relevant for a StartTransaction.req.)
 	AuthorizationStatus_AUTHORIZATION_STATUS_CONCURRENT_TX AuthorizationStatus = 5
 )
 
@@ -96,9 +96,9 @@ type DataTransferStatus int32
 const (
 	// Not a spec value.
 	DataTransferStatus_DATA_TRANSFER_STATUS_UNSPECIFIED DataTransferStatus = 0
-	// Message has been accepted.
+	// Message has been accepted and the contained request is accepted.
 	DataTransferStatus_DATA_TRANSFER_STATUS_ACCEPTED DataTransferStatus = 1
-	// Message has been rejected.
+	// Message has been accepted but the contained request is rejected.
 	DataTransferStatus_DATA_TRANSFER_STATUS_REJECTED DataTransferStatus = 2
 	// Message could not be interpreted due to unknown messageId string.
 	DataTransferStatus_DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID DataTransferStatus = 3
@@ -218,27 +218,33 @@ type Reason int32
 const (
 	// Not a spec value.
 	Reason_REASON_UNSPECIFIED Reason = 0
-	// DeAuthorized.
+	// The transaction was stopped because of the authorization status in a
+	// StartTransaction.conf.
 	Reason_REASON_DE_AUTHORIZED Reason = 1
-	// EmergencyStop.
+	// Emergency stop button was used.
 	Reason_REASON_EMERGENCY_STOP Reason = 2
-	// EVDisconnected.
+	// Disconnecting of cable, vehicle moved away from inductive charge unit.
 	Reason_REASON_EV_DISCONNECTED Reason = 3
-	// HardReset.
+	// A hard reset command was received.
 	Reason_REASON_HARD_RESET Reason = 4
-	// Local.
+	// Stopped locally on request of the user at the Charge Point. This is a
+	// regular termination of a transaction. Examples: presenting an RFID tag,
+	// pressing a button to stop.
 	Reason_REASON_LOCAL Reason = 5
-	// Other.
+	// Any other reason.
 	Reason_REASON_OTHER Reason = 6
-	// PowerLoss.
+	// Complete loss of power.
 	Reason_REASON_POWER_LOSS Reason = 7
-	// Reboot.
+	// A locally initiated reset/reboot occurred. (for instance watchdog kicked
+	// in).
 	Reason_REASON_REBOOT Reason = 8
-	// Remote.
+	// Stopped remotely on request of the user. This is a regular termination of a
+	// transaction. Examples: termination using a smartphone app, exceeding a (non
+	// local) prepaid credit.
 	Reason_REASON_REMOTE Reason = 9
-	// SoftReset.
+	// A soft reset command was received.
 	Reason_REASON_SOFT_RESET Reason = 10
-	// UnlockCommand.
+	// Central System sent an Unlock Connector command.
 	Reason_REASON_UNLOCK_COMMAND Reason = 11
 )
 
@@ -308,37 +314,41 @@ type ChargePointErrorCode int32
 const (
 	// Not a spec value.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_UNSPECIFIED ChargePointErrorCode = 0
-	// ConnectorLockFailure.
+	// Failure to lock or unlock connector.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE ChargePointErrorCode = 1
-	// EVCommunicationError.
+	// Communication failure with the vehicle, might be Mode 3 or other
+	// communication protocol problem. This is not a real error in the sense that
+	// the Charge Point doesn't need to go to the faulted state. Instead, it
+	// should go to the SuspendedEVSE state.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR ChargePointErrorCode = 2
-	// GroundFailure.
+	// Ground fault circuit interrupter has been activated.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_GROUND_FAILURE ChargePointErrorCode = 3
-	// HighTemperature.
+	// Temperature inside Charge Point is too high.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE ChargePointErrorCode = 4
-	// InternalError.
+	// Error in internal hard- or software component.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR ChargePointErrorCode = 5
-	// LocalListConflict.
+	// The authorization information received from the Central System is in
+	// conflict with the LocalAuthorizationList.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT ChargePointErrorCode = 6
-	// NoError.
+	// No error to report.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_NO_ERROR ChargePointErrorCode = 7
-	// OtherError.
+	// Other type of error. More information in vendorErrorCode.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_OTHER_ERROR ChargePointErrorCode = 8
-	// OverCurrentFailure.
+	// Over current protection device has tripped.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE ChargePointErrorCode = 9
-	// OverVoltage.
+	// Voltage has risen above an acceptable level.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE ChargePointErrorCode = 10
-	// PowerMeterFailure.
+	// Failure to read electrical/energy/power meter.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE ChargePointErrorCode = 11
-	// PowerSwitchFailure.
+	// Failure to control power switch.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE ChargePointErrorCode = 12
-	// ReaderFailure.
+	// Failure with idTag reader.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_READER_FAILURE ChargePointErrorCode = 13
-	// ResetFailure.
+	// Unable to perform a reset.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_RESET_FAILURE ChargePointErrorCode = 14
-	// UnderVoltage.
+	// Voltage has dropped below an acceptable level.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE ChargePointErrorCode = 15
-	// WeakSignal.
+	// Wireless communication device reports a weak signal.
 	ChargePointErrorCode_CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL ChargePointErrorCode = 16
 )
 
@@ -418,23 +428,42 @@ type ChargePointStatus int32
 const (
 	// Not a spec value.
 	ChargePointStatus_CHARGE_POINT_STATUS_UNSPECIFIED ChargePointStatus = 0
-	// Available.
+	// When a Connector becomes available for a new user (Operative).
 	ChargePointStatus_CHARGE_POINT_STATUS_AVAILABLE ChargePointStatus = 1
-	// Preparing.
+	// When a Connector becomes no longer available for a new user but there is no
+	// ongoing Transaction (yet). Typically a Connector is in preparing state when
+	// a user presents a tag, inserts a cable or a vehicle occupies the parking
+	// bay (Operative).
 	ChargePointStatus_CHARGE_POINT_STATUS_PREPARING ChargePointStatus = 2
-	// Charging.
+	// When the contactor of a Connector closes, allowing the vehicle to charge
+	// (Operative).
 	ChargePointStatus_CHARGE_POINT_STATUS_CHARGING ChargePointStatus = 3
-	// SuspendedEVSE.
+	// When the EV is connected to the EVSE but the EVSE is not offering energy to
+	// the EV, e.g. due to a smart charging restriction, local supply power
+	// constraints, or as the result of StartTransaction.conf indicating that
+	// charging is not allowed etc. (Operative)
 	ChargePointStatus_CHARGE_POINT_STATUS_SUSPENDED_EVSE ChargePointStatus = 4
-	// SuspendedEV.
+	// When the EV is connected to the EVSE and the EVSE is willing and ready to
+	// offer energy, but EV is not asking or taking energy. For example: A Charge
+	// Point using mode 3: if the EV is in B2 this also means SuspendedEV.
+	// (Operative)
 	ChargePointStatus_CHARGE_POINT_STATUS_SUSPENDED_EV ChargePointStatus = 5
-	// Finishing.
+	// When a Transaction has stopped at a Connector, but the Connector is not yet
+	// available for a new user, e.g. the cable has not been removed or the
+	// vehicle has not left the parking bay (Operative).
 	ChargePointStatus_CHARGE_POINT_STATUS_FINISHING ChargePointStatus = 6
-	// Reserved.
+	// When a Connector becomes reserved as a result of a Reserve Now command
+	// (Operative).
 	ChargePointStatus_CHARGE_POINT_STATUS_RESERVED ChargePointStatus = 7
-	// Unavailable.
+	// When a Connector becomes unavailable as the result of a Change Availability
+	// command or an event upon which the Charge Point transitions to unavailable
+	// at its discretion. Upon receipt of a Change Availability command, the
+	// status MAY change immediately or the change MAY be scheduled. When
+	// scheduled, the Status Notification shall be send when the availability
+	// change becomes effective (Inoperative).
 	ChargePointStatus_CHARGE_POINT_STATUS_UNAVAILABLE ChargePointStatus = 8
-	// Faulted.
+	// When a Charge Point or connector has reported an error and is not available
+	// for energy delivery. (Inoperative)
 	ChargePointStatus_CHARGE_POINT_STATUS_FAULTED ChargePointStatus = 9
 )
 
@@ -499,21 +528,21 @@ type ReadingContext int32
 const (
 	// Not a spec value.
 	ReadingContext_READING_CONTEXT_UNSPECIFIED ReadingContext = 0
-	// Interruption.Begin.
+	// Value taken at start of interruption.
 	ReadingContext_READING_CONTEXT_INTERRUPTION_BEGIN ReadingContext = 1
-	// Interruption.End.
+	// Value taken when resuming after interruption.
 	ReadingContext_READING_CONTEXT_INTERRUPTION_END ReadingContext = 2
-	// Other.
+	// Value for any other situations.
 	ReadingContext_READING_CONTEXT_OTHER ReadingContext = 3
-	// Sample.Clock.
+	// Value taken at clock aligned interval.
 	ReadingContext_READING_CONTEXT_SAMPLE_CLOCK ReadingContext = 4
-	// Sample.Periodic.
+	// Value taken as periodic sample relative to start time of transaction.
 	ReadingContext_READING_CONTEXT_SAMPLE_PERIODIC ReadingContext = 5
-	// Transaction.Begin.
+	// Value taken at start of transaction.
 	ReadingContext_READING_CONTEXT_TRANSACTION_BEGIN ReadingContext = 6
-	// Transaction.End.
+	// Value taken at end of transaction.
 	ReadingContext_READING_CONTEXT_TRANSACTION_END ReadingContext = 7
-	// Trigger.
+	// Value taken in response to a TriggerMessage.req.
 	ReadingContext_READING_CONTEXT_TRIGGER ReadingContext = 8
 )
 
@@ -576,9 +605,9 @@ type ValueFormat int32
 const (
 	// Not a spec value.
 	ValueFormat_VALUE_FORMAT_UNSPECIFIED ValueFormat = 0
-	// Raw: data is to be interpreted as integer/decimal numeric data.
+	// Data is to be interpreted as integer/decimal numeric data.
 	ValueFormat_VALUE_FORMAT_RAW ValueFormat = 1
-	// SignedData: data is represented as a signed binary data block.
+	// Data is represented as a signed binary data block, encoded as hex data.
 	ValueFormat_VALUE_FORMAT_SIGNED_DATA ValueFormat = 2
 )
 
@@ -630,49 +659,74 @@ type Measurand int32
 const (
 	// Not a spec value.
 	Measurand_MEASURAND_UNSPECIFIED Measurand = 0
-	// Current.Export.
+	// Instantaneous current flow from EV.
 	Measurand_MEASURAND_CURRENT_EXPORT Measurand = 1
-	// Current.Import.
+	// Instantaneous current flow to EV.
 	Measurand_MEASURAND_CURRENT_IMPORT Measurand = 2
-	// Current.Offered.
+	// Maximum current offered to EV.
 	Measurand_MEASURAND_CURRENT_OFFERED Measurand = 3
-	// Energy.Active.Export.Register.
+	// Numerical value read from the "active electrical energy" (Wh or kWh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// exported (to the grid).
 	Measurand_MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER Measurand = 4
-	// Energy.Active.Import.Register.
+	// Numerical value read from the "active electrical energy" (Wh or kWh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// imported (from the grid supply).
 	Measurand_MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER Measurand = 5
-	// Energy.Reactive.Export.Register.
+	// Numerical value read from the "reactive electrical energy" (VARh or kVARh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// exported (to the grid).
 	Measurand_MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER Measurand = 6
-	// Energy.Reactive.Import.Register.
+	// Numerical value read from the "reactive electrical energy" (VARh or kVARh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// imported (from the grid supply).
 	Measurand_MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER Measurand = 7
-	// Energy.Active.Export.Interval.
+	// Absolute amount of "active electrical energy" (Wh or kWh) exported (to the
+	// grid) during an associated time "interval", specified by a Metervalues
+	// ReadingContext, and applicable interval duration configuration values (in
+	// seconds) for "ClockAlignedDataInterval" and "MeterValueSampleInterval".
 	Measurand_MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL Measurand = 8
-	// Energy.Active.Import.Interval.
+	// Absolute amount of "active electrical energy" (Wh or kWh) imported (from
+	// the grid supply) during an associated time "interval", specified by a
+	// Metervalues ReadingContext, and applicable interval duration configuration
+	// values (in seconds) for "ClockAlignedDataInterval" and
+	// "MeterValueSampleInterval".
 	Measurand_MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL Measurand = 9
-	// Energy.Reactive.Export.Interval.
+	// Absolute amount of "reactive electrical energy" (VARh or kVARh) exported
+	// (to the grid) during an associated time "interval", specified by a
+	// Metervalues ReadingContext, and applicable interval duration configuration
+	// values (in seconds) for "ClockAlignedDataInterval" and
+	// "MeterValueSampleInterval".
 	Measurand_MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL Measurand = 10
-	// Energy.Reactive.Import.Interval.
+	// Absolute amount of "reactive electrical energy" (VARh or kVARh) imported
+	// (from the grid supply) during an associated time "interval", specified by a
+	// Metervalues ReadingContext, and applicable interval duration configuration
+	// values (in seconds) for "ClockAlignedDataInterval" and
+	// "MeterValueSampleInterval".
 	Measurand_MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL Measurand = 11
-	// Frequency.
+	// Instantaneous reading of powerline frequency. NOTE: OCPP 1.6 does not have
+	// a UnitOfMeasure for frequency, the UnitOfMeasure for any SampledValue with
+	// measurand: Frequency is Hertz.
 	Measurand_MEASURAND_FREQUENCY Measurand = 12
-	// Power.Active.Export.
+	// Instantaneous active power exported by EV. (W or kW)
 	Measurand_MEASURAND_POWER_ACTIVE_EXPORT Measurand = 13
-	// Power.Active.Import.
+	// Instantaneous active power imported by EV. (W or kW)
 	Measurand_MEASURAND_POWER_ACTIVE_IMPORT Measurand = 14
-	// Power.Factor.
+	// Instantaneous power factor of total energy flow.
 	Measurand_MEASURAND_POWER_FACTOR Measurand = 15
-	// Power.Offered.
+	// Maximum power offered to EV.
 	Measurand_MEASURAND_POWER_OFFERED Measurand = 16
-	// Power.Reactive.Export.
+	// Instantaneous reactive power exported by EV. (var or kvar)
 	Measurand_MEASURAND_POWER_REACTIVE_EXPORT Measurand = 17
-	// Power.Reactive.Import.
+	// Instantaneous reactive power imported by EV. (var or kvar)
 	Measurand_MEASURAND_POWER_REACTIVE_IMPORT Measurand = 18
-	// RPM.
+	// Fan speed in RPM.
 	Measurand_MEASURAND_RPM Measurand = 19
-	// SoC.
+	// State of charge of charging vehicle in percentage.
 	Measurand_MEASURAND_SOC Measurand = 20
-	// Temperature.
+	// Temperature reading inside Charge Point.
 	Measurand_MEASURAND_TEMPERATURE Measurand = 21
-	// Voltage.
+	// Instantaneous AC RMS supply voltage.
 	Measurand_MEASURAND_VOLTAGE Measurand = 22
 )
 
@@ -763,25 +817,25 @@ type Phase int32
 const (
 	// Not a spec value.
 	Phase_PHASE_UNSPECIFIED Phase = 0
-	// L1.
+	// Measured on L1.
 	Phase_PHASE_L1 Phase = 1
-	// L2.
+	// Measured on L2.
 	Phase_PHASE_L2 Phase = 2
-	// L3.
+	// Measured on L3.
 	Phase_PHASE_L3 Phase = 3
-	// N.
+	// Measured on Neutral.
 	Phase_PHASE_N Phase = 4
-	// L1-N.
+	// Measured on L1 with respect to Neutral conductor.
 	Phase_PHASE_L1_N Phase = 5
-	// L2-N.
+	// Measured on L2 with respect to Neutral conductor.
 	Phase_PHASE_L2_N Phase = 6
-	// L3-N.
+	// Measured on L3 with respect to Neutral conductor.
 	Phase_PHASE_L3_N Phase = 7
-	// L1-L2.
+	// Measured between L1 and L2.
 	Phase_PHASE_L1_L2 Phase = 8
-	// L2-L3.
+	// Measured between L2 and L3.
 	Phase_PHASE_L2_L3 Phase = 9
-	// L3-L1.
+	// Measured between L3 and L1.
 	Phase_PHASE_L3_L1 Phase = 10
 )
 
@@ -848,15 +902,15 @@ type Location int32
 const (
 	// Not a spec value.
 	Location_LOCATION_UNSPECIFIED Location = 0
-	// Body.
+	// Measurement inside body of Charge Point (e.g. Temperature).
 	Location_LOCATION_BODY Location = 1
-	// Cable.
+	// Measurement taken from cable between EV and Charge Point.
 	Location_LOCATION_CABLE Location = 2
-	// EV.
+	// Measurement taken by EV.
 	Location_LOCATION_EV Location = 3
-	// Inlet.
+	// Measurement at network ("grid") inlet connection.
 	Location_LOCATION_INLET Location = 4
-	// Outlet.
+	// Measurement at a Connector. Default value.
 	Location_LOCATION_OUTLET Location = 5
 )
 
@@ -913,37 +967,37 @@ type UnitOfMeasure int32
 const (
 	// Not a spec value.
 	UnitOfMeasure_UNIT_OF_MEASURE_UNSPECIFIED UnitOfMeasure = 0
-	// Wh.
+	// Watt-hours (energy). Default.
 	UnitOfMeasure_UNIT_OF_MEASURE_WH UnitOfMeasure = 1
-	// kWh.
+	// kiloWatt-hours (energy).
 	UnitOfMeasure_UNIT_OF_MEASURE_KWH UnitOfMeasure = 2
-	// varh.
+	// Var-hours (reactive energy).
 	UnitOfMeasure_UNIT_OF_MEASURE_VARH UnitOfMeasure = 3
-	// kvarh.
+	// kilovar-hours (reactive energy).
 	UnitOfMeasure_UNIT_OF_MEASURE_KVARH UnitOfMeasure = 4
-	// W.
+	// Watts (power).
 	UnitOfMeasure_UNIT_OF_MEASURE_W UnitOfMeasure = 5
-	// kW.
+	// kilowatts (power).
 	UnitOfMeasure_UNIT_OF_MEASURE_KW UnitOfMeasure = 6
-	// VA.
+	// VoltAmpere (apparent power).
 	UnitOfMeasure_UNIT_OF_MEASURE_VA UnitOfMeasure = 7
-	// kVA.
+	// kiloVolt Ampere (apparent power).
 	UnitOfMeasure_UNIT_OF_MEASURE_KVA UnitOfMeasure = 8
-	// var.
+	// Vars (reactive power).
 	UnitOfMeasure_UNIT_OF_MEASURE_VAR UnitOfMeasure = 9
-	// kvar.
+	// kilovars (reactive power).
 	UnitOfMeasure_UNIT_OF_MEASURE_KVAR UnitOfMeasure = 10
-	// A.
+	// Amperes (current).
 	UnitOfMeasure_UNIT_OF_MEASURE_A UnitOfMeasure = 11
-	// V.
+	// Voltage (r.m.s. AC).
 	UnitOfMeasure_UNIT_OF_MEASURE_V UnitOfMeasure = 12
-	// Celsius.
+	// Degrees (temperature).
 	UnitOfMeasure_UNIT_OF_MEASURE_CELSIUS UnitOfMeasure = 13
-	// Fahrenheit.
+	// Degrees (temperature).
 	UnitOfMeasure_UNIT_OF_MEASURE_FAHRENHEIT UnitOfMeasure = 14
-	// K.
+	// Degrees Kelvin (temperature).
 	UnitOfMeasure_UNIT_OF_MEASURE_K UnitOfMeasure = 15
-	// Percent.
+	// Percentage.
 	UnitOfMeasure_UNIT_OF_MEASURE_PERCENT UnitOfMeasure = 16
 )
 
@@ -1153,11 +1207,15 @@ type SampledValue struct {
 	// Optional. Type of measurement. The spec default is
 	// Energy.Active.Import.Register.
 	Measurand Measurand `protobuf:"varint,4,opt,name=measurand,proto3,enum=ocppapi.ocpp16.types.v1.Measurand" json:"measurand,omitempty"`
-	// Optional. Indicates how the measured value is to be interpreted.
+	// Optional. Indicates how the measured value is to be interpreted. For
+	// instance between L1 and neutral (L1-N). Please note that not all values of
+	// phase are applicable to all Measurands. When phase is absent, the measured
+	// value is interpreted as an overall value.
 	Phase Phase `protobuf:"varint,5,opt,name=phase,proto3,enum=ocppapi.ocpp16.types.v1.Phase" json:"phase,omitempty"`
-	// Optional. Indicates where the measured value has been sampled.
+	// Optional. Location of measurement. The spec default is Outlet.
 	Location Location `protobuf:"varint,6,opt,name=location,proto3,enum=ocppapi.ocpp16.types.v1.Location" json:"location,omitempty"`
-	// Optional. Unit of the value. The spec default is Wh.
+	// Optional. Unit of the value. The spec default is Wh, if the (default)
+	// measurand is an "Energy" type.
 	Unit          UnitOfMeasure `protobuf:"varint,7,opt,name=unit,proto3,enum=ocppapi.ocpp16.types.v1.UnitOfMeasure" json:"unit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

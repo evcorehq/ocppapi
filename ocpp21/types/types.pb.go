@@ -215,7 +215,7 @@ const (
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED AuthorizationStatusEnumType = 2
 	// Identifier is already involved in another transaction and multiple
 	// transactions are not allowed. (Only relevant for the response to a
-	// TransactionEventRequest(eventType=Started).).
+	// TransactionEventRequest(eventType=Started).)
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX AuthorizationStatusEnumType = 3
 	// Identifier has expired. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED AuthorizationStatusEnumType = 4
@@ -6183,8 +6183,8 @@ func (ReportBaseEnumType) EnumDescriptor() ([]byte, []int) {
 }
 
 // RequestStartStopStatusEnumType is an enumeration (OCPP 2.1 Part 2,
-// Datatypes, section 3.87). Status indicating whether Charging Station
-// accepts the request to stop a transaction.
+// Datatypes, section 3.87). The result of a RequestStartTransactionRequest or
+// RequestStopTransactionRequest.
 type RequestStartStopStatusEnumType int32
 
 const (
@@ -7641,14 +7641,17 @@ type AbsolutePriceScheduleType struct {
 	// Optional. Maximum amount to be billed for the overall charging session
 	// (e.g. including energy, parking, and overstay).
 	MaximumCost *RationalNumberType `protobuf:"bytes,8,opt,name=maximum_cost,json=maximumCost,proto3" json:"maximum_cost,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule. At most 1024 items.
+	// Required. A set of pricing rules for parking and energy costs. At most 1024
+	// items.
 	PriceRuleStacks []*PriceRuleStackType `protobuf:"bytes,9,rep,name=price_rule_stacks,json=priceRuleStacks,proto3" json:"price_rule_stacks,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule. At most 10 items.
+	// Optional. Describes the applicable tax rule(s) for this price schedule. At
+	// most 10 items.
 	TaxRules []*TaxRuleType `protobuf:"bytes,10,rep,name=tax_rules,json=taxRules,proto3" json:"tax_rules,omitempty"`
 	// Optional. A set of overstay rules that allows for escalation of charges
 	// after the overstay is triggered.
 	OverstayRuleList *OverstayRuleListType `protobuf:"bytes,11,opt,name=overstay_rule_list,json=overstayRuleList,proto3" json:"overstay_rule_list,omitempty"`
-	// Optional. Part of ISO 15118-20 price schedule. At most 5 items.
+	// Optional. A set of prices for optional services (e.g. valet, carwash). At
+	// most 5 items.
 	AdditionalSelectedServices []*AdditionalSelectedServicesType `protobuf:"bytes,12,rep,name=additional_selected_services,json=additionalSelectedServices,proto3" json:"additional_selected_services,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,13,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -8410,7 +8413,8 @@ type CertificateHashDataChainType struct {
 	CertificateHashData *CertificateHashDataType `protobuf:"bytes,1,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
 	// Required. Indicates the type of the requested certificate(s).
 	CertificateType GetCertificateIdUseEnumType `protobuf:"varint,2,opt,name=certificate_type,json=certificateType,proto3,enum=ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType" json:"certificate_type,omitempty"`
-	// Optional. At most 4 items.
+	// Optional. Information to identify the child certificate(s). At most 4
+	// items.
 	ChildCertificateHashData []*CertificateHashDataType `protobuf:"bytes,3,rep,name=child_certificate_hash_data,json=childCertificateHashData,proto3" json:"child_certificate_hash_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9421,9 +9425,17 @@ type ChargingSchedulePeriodType struct {
 	// Optional. (2.1) Charging operation mode to use during this time interval.
 	// When absent defaults to ChargingOnly.
 	OperationMode OperationModeEnumType `protobuf:"varint,19,opt,name=operation_mode,json=operationMode,proto3,enum=ocppapi.ocpp21.types.v1.OperationModeEnumType" json:"operation_mode,omitempty"`
-	// Optional. (2.1) A point of a frequency-watt curve. At most 20 items.
+	// Optional. (2.1) Only required when operationMode = LocalFrequency. When
+	// used it must contain at least two coordinates to specify a power-frequency
+	// table to use during this period. The table determines the value of setpoint
+	// power for a given frequency. chargingRateUnit must be W for LocalFrequency
+	// control. At most 20 items.
 	V2XFreqWattCurve []*V2XFreqWattPointType `protobuf:"bytes,20,rep,name=v2x_freq_watt_curve,json=v2xFreqWattCurve,proto3" json:"v2x_freq_watt_curve,omitempty"`
-	// Optional. (2.1) A point of a signal-watt curve. At most 20 items.
+	// Optional. (2.1) Only used, but not required, when operationMode =
+	// LocalFrequency. When used it must contain at least two coordinates to
+	// specify a signal-frequency curve to use during this period. The curve
+	// determines the value of setpoint power for a given signal. chargingRateUnit
+	// must be W for LocalFrequency control. At most 20 items.
 	V2XSignalWattCurve []*V2XSignalWattPointType `protobuf:"bytes,21,rep,name=v2x_signal_watt_curve,json=v2xSignalWattCurve,proto3" json:"v2x_signal_watt_curve,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,22,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -10265,7 +10277,7 @@ func (x *ClearMonitoringResultType) GetCustomData() string {
 // 2.24).
 type ClearTariffsResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. Element providing more information about the status.
+	// Optional. Additional info on status.
 	StatusInfo *StatusInfoType `protobuf:"bytes,1,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Id of tariff for which status is reported. If no tariffs were
 	// found, then this field is absent, and status will be `NoTariff`. At most
@@ -10564,7 +10576,7 @@ type ConsumptionCostType struct {
 	// of this consumption block. The block interval extends to the start of the
 	// next interval. The decimal text, for example "16.5".
 	StartValue string `protobuf:"bytes,1,opt,name=start_value,json=startValue,proto3" json:"start_value,omitempty"`
-	// Required. At most 3 items.
+	// Required. This field contains the cost details. At most 3 items.
 	Cost []*CostType `protobuf:"bytes,2,rep,name=cost,proto3" json:"cost,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -11717,7 +11729,8 @@ func (x *DERCurvePointsType) GetCustomData() string {
 // DERCurveType is a class (OCPP 2.1 Part 2, Datatypes, section 2.37).
 type DERCurveType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. At most 10 items.
+	// Required. Coordinates of the DER curve. X-axis is determined by curveType.
+	// Y-axis is determined by yUnit. At most 10 items.
 	CurveData []*DERCurvePointsType `protobuf:"bytes,1,rep,name=curve_data,json=curveData,proto3" json:"curve_data,omitempty"`
 	// Optional. Hysteresis parameters for curve.
 	Hysteresis *HysteresisType `protobuf:"bytes,2,opt,name=hysteresis,proto3" json:"hysteresis,omitempty"`
@@ -13447,7 +13460,7 @@ type GetVariableResultType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The result for this variable.
 	AttributeStatus GetVariableStatusEnumType `protobuf:"varint,1,opt,name=attribute_status,json=attributeStatus,proto3,enum=ocppapi.ocpp21.types.v1.GetVariableStatusEnumType" json:"attribute_status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed attribute status information.
 	AttributeStatusInfo *StatusInfoType `protobuf:"bytes,2,opt,name=attribute_status_info,json=attributeStatusInfo,proto3" json:"attribute_status_info,omitempty"`
 	// Optional. Attribute type for which value is requested. When absent,
 	// default Actual is assumed.
@@ -14150,8 +14163,9 @@ type LimitMaxDischargeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Priority of setting (0=highest)
 	Priority int32 `protobuf:"varint,1,opt,name=priority,proto3" json:"priority,omitempty"`
-	// Optional. Only for PowerMonitoring. The value specifies a percentage (0 to
-	// 100) of the rated maximum discharge power of EV. The PowerMonitoring curve
+	// Optional. Should be treated as required (errata 2026-09, item 2.28). The
+	// value specifies a percentage (0 to 100) of the rated maximum discharge
+	// power of EV. If present, the PowerMonitoring MonitoringMustTrip curve
 	// becomes active when power exceeds this percentage. The decimal text, for
 	// example "16.5".
 	PctMaxDischargePower *string `protobuf:"bytes,2,opt,name=pct_max_discharge_power,json=pctMaxDischargePower,proto3,oneof" json:"pct_max_discharge_power,omitempty"`
@@ -14334,8 +14348,8 @@ type MessageContentType struct {
 	// Optional. Message language identifier. Contains a language code as defined
 	// in RFC 5646. At most 8 characters.
 	Language *string `protobuf:"bytes,2,opt,name=language,proto3,oneof" json:"language,omitempty"`
-	// Required. (2.1) Required. Message contents. Maximum length supported by
-	// Charging Station is given in
+	// Required. (2.1) Message contents. Maximum length supported by Charging
+	// Station is given in
 	// OCPPCommCtrlr.FieldLength["MessageContentType.content"]. Maximum length
 	// defaults to 1024. At most 1024 characters.
 	Content string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
@@ -15008,7 +15022,7 @@ type OverstayRuleListType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Power threshold in W at which the overstay applies.
 	OverstayPowerThreshold *RationalNumberType `protobuf:"bytes,1,opt,name=overstay_power_threshold,json=overstayPowerThreshold,proto3" json:"overstay_power_threshold,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule. At most 5 items.
+	// Required. Overstay rules that will be applied. At most 5 items.
 	OverstayRule []*OverstayRuleType `protobuf:"bytes,2,rep,name=overstay_rule,json=overstayRule,proto3" json:"overstay_rule,omitempty"`
 	// Optional. Time till overstay is applied in seconds.
 	OverstayTimeThreshold *int32 `protobuf:"varint,3,opt,name=overstay_time_threshold,json=overstayTimeThreshold,proto3,oneof" json:"overstay_time_threshold,omitempty"`
@@ -15303,7 +15317,7 @@ func (x *PriceLevelScheduleEntryType) GetCustomData() string {
 // the signature.
 type PriceLevelScheduleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Part of ISO 15118-20 price schedule. At most 100 items.
+	// Required. List of entries of the schedule. At most 100 items.
 	PriceLevelScheduleEntries []*PriceLevelScheduleEntryType `protobuf:"bytes,1,rep,name=price_level_schedule_entries,json=priceLevelScheduleEntries,proto3" json:"price_level_schedule_entries,omitempty"`
 	// Required. Starting point of this price schedule.
 	TimeAnchor *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=time_anchor,json=timeAnchor,proto3" json:"time_anchor,omitempty"`
@@ -15396,10 +15410,10 @@ func (x *PriceLevelScheduleType) GetCustomData() string {
 // Part of ISO 15118-20 price schedule.
 type PriceRuleStackType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Duration of the stack of price rules. he amount of seconds that
+	// Required. Duration of the stack of price rules. The amount of seconds that
 	// define the duration of the given PriceRule(s).
 	Duration int32 `protobuf:"varint,1,opt,name=duration,proto3" json:"duration,omitempty"`
-	// Required. Part of ISO 15118-20 price schedule. At most 8 items.
+	// Required. Contains the price rules. At most 8 items.
 	PriceRule []*PriceRuleType `protobuf:"bytes,2,rep,name=price_rule,json=priceRule,proto3" json:"price_rule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -15464,7 +15478,7 @@ type PriceRuleType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. The duration of the parking fee period (in seconds). When the
 	// time enters into a ParkingFeePeriod, the ParkingFee will apply to the
-	// session. .
+	// session.
 	ParkingFeePeriod *int32 `protobuf:"varint,1,opt,name=parking_fee_period,json=parkingFeePeriod,proto3,oneof" json:"parking_fee_period,omitempty"`
 	// Optional. Number of grams of CO2 per kWh.
 	CarbonDioxideEmission *int32 `protobuf:"varint,2,opt,name=carbon_dioxide_emission,json=carbonDioxideEmission,proto3,oneof" json:"carbon_dioxide_emission,omitempty"`
@@ -15576,7 +15590,8 @@ type PriceType struct {
 	// Optional. Price/cost including tax. Can be absent if exclTax is present.
 	// The decimal text, for example "16.5".
 	InclTax *string `protobuf:"bytes,2,opt,name=incl_tax,json=inclTax,proto3,oneof" json:"incl_tax,omitempty"`
-	// Optional. Tax percentage. At most 5 items.
+	// Optional. Tax percentages that were used to calculate inclTax from exclTax
+	// (for displaying/printing on invoices). At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,3,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -15944,7 +15959,8 @@ type SalesTariffEntryType struct {
 	// TariffEntry. Large values for the EPriceLevel represent a more expensive
 	// TariffEntry.
 	EPriceLevel *int32 `protobuf:"varint,2,opt,name=e_price_level,json=ePriceLevel,proto3,oneof" json:"e_price_level,omitempty"`
-	// Optional. At most 3 items.
+	// Optional. Defines additional means for further relative price information
+	// and/or alternative costs. At most 3 items.
 	ConsumptionCost []*ConsumptionCostType `protobuf:"bytes,3,rep,name=consumption_cost,json=consumptionCost,proto3" json:"consumption_cost,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16025,7 +16041,9 @@ type SalesTariffType struct {
 	// Optional. Defines the overall number of distinct price levels used across
 	// all provided SalesTariff elements.
 	NumEPriceLevels *int32 `protobuf:"varint,3,opt,name=num_e_price_levels,json=numEPriceLevels,proto3,oneof" json:"num_e_price_levels,omitempty"`
-	// Required. At most 1024 items.
+	// Required. Encapsulating element describing all relevant details for one
+	// time interval of the SalesTariff. The number of SalesTariffEntry elements
+	// is limited by the parameter maxScheduleTuples. At most 1024 items.
 	SalesTariffEntry []*SalesTariffEntryType `protobuf:"bytes,4,rep,name=sales_tariff_entry,json=salesTariffEntry,proto3" json:"sales_tariff_entry,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16370,7 +16388,7 @@ type SetMonitoringResultType struct {
 	// should have unique id's but the id's of removed Installed monitors should
 	// have unique id's but the id's of removed monitors MAY be reused.
 	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed status information.
 	StatusInfo *StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Required. Status is OK if a value could be returned. Otherwise this will
 	// indicate the reason why a value could not be returned.
@@ -16589,7 +16607,7 @@ type SetVariableResultType struct {
 	AttributeType AttributeEnumType `protobuf:"varint,1,opt,name=attribute_type,json=attributeType,proto3,enum=ocppapi.ocpp21.types.v1.AttributeEnumType" json:"attribute_type,omitempty"`
 	// Required. Result status of setting the variable.
 	AttributeStatus SetVariableStatusEnumType `protobuf:"varint,2,opt,name=attribute_status,json=attributeStatus,proto3,enum=ocppapi.ocpp21.types.v1.SetVariableStatusEnumType" json:"attribute_status,omitempty"`
-	// Optional. Element providing more information about the status.
+	// Optional. Detailed attribute status information.
 	AttributeStatusInfo *StatusInfoType `protobuf:"bytes,3,opt,name=attribute_status_info,json=attributeStatusInfo,proto3" json:"attribute_status_info,omitempty"`
 	// Required. The component for which result is returned.
 	Component *ComponentType `protobuf:"bytes,4,opt,name=component,proto3" json:"component,omitempty"`
@@ -16834,8 +16852,8 @@ func (x *StatusInfoType) GetCustomData() string {
 // 2.94).
 type StreamDataElementType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Offset relative to basetime of this message. basetime + t is
-	// timestamp of recorded value. The decimal text, for example "16.5".
+	// Required. Offset in seconds relative to basetime of this message. basetime
+	// + t is timestamp of recorded value. The decimal text, for example "16.5".
 	T string `protobuf:"bytes,1,opt,name=t,proto3" json:"t,omitempty"`
 	// Required. At most 2500 characters.
 	V string `protobuf:"bytes,2,opt,name=v,proto3" json:"v,omitempty"`
@@ -17469,7 +17487,9 @@ type TariffEnergyType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Element tariff price and conditions.
 	Prices []*TariffEnergyPriceType `protobuf:"bytes,1,rep,name=prices,proto3" json:"prices,omitempty"`
-	// Optional. Tax percentage. At most 5 items.
+	// Optional. Applicable tax percentages for this tariff dimension. If omitted,
+	// no tax is applicable. Not providing a tax is different from 0% tax, which
+	// would be a value of 0.0 here. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,2,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17600,7 +17620,9 @@ type TariffFixedType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Tariff with optional conditions for a fixed price.
 	Prices []*TariffFixedPriceType `protobuf:"bytes,1,rep,name=prices,proto3" json:"prices,omitempty"`
-	// Optional. Tax percentage. At most 5 items.
+	// Optional. Applicable tax percentages for this tariff dimension. If omitted,
+	// no tax is applicable. Not providing a tax is different from 0% tax, which
+	// would be a value of 0.0 here. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,2,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -17732,7 +17754,9 @@ type TariffTimeType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Element tariff price and conditions.
 	Prices []*TariffTimePriceType `protobuf:"bytes,1,rep,name=prices,proto3" json:"prices,omitempty"`
-	// Optional. Tax percentage. At most 5 items.
+	// Optional. Applicable tax percentages for this tariff dimension. If omitted,
+	// no tax is applicable. Not providing a tax is different from 0% tax, which
+	// would be a value of 0.0 here. At most 5 items.
 	TaxRates []*TaxRateType `protobuf:"bytes,2,rep,name=tax_rates,json=taxRates,proto3" json:"tax_rates,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`

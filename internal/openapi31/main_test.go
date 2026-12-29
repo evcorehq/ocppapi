@@ -25,7 +25,7 @@ const source = `{
   "produces": ["application/json"],
   "paths": {"/v1/stations/{id}/commands/Reset": {"post": {
     "summary": "Reset resets.",
-    "description": "It is quick.",
+    "description": "- A: one\n    line.\n  - B: two.",
     "operationId": "CommandService_Reset",
     "parameters": [
       {"name": "id", "in": "path", "required": true, "type": "string"},
@@ -38,7 +38,7 @@ const source = `{
       "200": {"description": "A.(streaming responses)", "schema": {
         "title": "Stream result of ocppapi.command.v1.ResetResponse"
       }},
-      "default": {"description": "B.", "schema": {}}
+      "default": {"description": "B.", "schema": {"type": "object"}}
     },
     "tags": ["ocppapi.command.v1.CommandService"]
   }}},
@@ -51,11 +51,13 @@ const source = `{
     },
     "ocppapi.ocpp21.types.v1.ControlModeEnumType": {
       "type": "string",
+      "title": "The mode (2.1)",
 "description": "- CONTROL_MODE_ENUM_TYPE_UNSPECIFIED: No.` +
 	`\n - CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL: S.\n - x"
     },
     "ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType": {
       "type": "object",
+      "title": "A period",
       "properties": {"limit": {"type": "string"}}
     },
     "ocppapi.command.v1.CommandService.ResetBody": {
@@ -94,7 +96,7 @@ const want = `{
   "paths": {"/v1/stations/{id}/commands/Reset": {"post": {
     "tags": ["Command"],
     "summary": "Reset",
-    "description": "Reset resets.\n\nIt is quick.",
+    "description": "Reset resets.\n\n  - A: one\n    line.\n  - B: two.",
     "operationId": "Reset",
     "parameters": [{
       "name": "id", "in": "path", "required": true,
@@ -111,8 +113,10 @@ const want = `{
         }}}
       },
       "default": {
-        "description": "An error: a gRPC status, in JSON.",
-        "content": {"application/json": {"schema": {}}}
+        "description": "An error: an object with a gRPC status, in JSON.",
+        "content": {"application/json": {"schema": {
+          "type": "object", "properties": {"error": {"type": "object"}}
+        }}}
       }
     }
   }}},
@@ -124,15 +128,16 @@ const want = `{
     }, "ocpp21.types.ControlModeEnumType": {
       "type": "string",
       "enum": ["ScheduledControl", "DynamicControl"],
-      "description": "- ScheduledControl: S.\n - x"
+      "description": "The mode (2.1)\n\n - ScheduledControl: S.\n - x"
     }, "ocpp21.types.ChargingSchedulePeriodType": {
       "type": "object",
+      "description": "A period",
       "properties": {"limit": {"type": "number"}}
     }, "command.ResetBody": {
       "type": "object",
       "properties": {
         "type": {"type": "string", "description": "Required. The type."},
-        "id": {"type": "string", "title": "Required. The id (dec)"},
+        "id": {"type": "string", "description": "Required. The id (dec)"},
         "evse": {"type": "string", "description": "Required for an EVSE."},
         "customData": {"description": "A."}
       },

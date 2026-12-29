@@ -28,8 +28,11 @@ func failed(err error) error {
 
 // Marshal returns the message as JSON, in the form of the spec. It leaves out a
 // field that is not set and an enumeration value UNSPECIFIED. A required
-// number, text or boolean is always there. So is a list outside the messages of
-// the spec, such as a page of transactions.
+// integer, text or boolean is always there. So is a list outside the messages
+// of the spec, such as a page of transactions.
+//
+// A required decimal that is empty has no value, so Marshal leaves it out. An
+// event of a station that was deleted has such decimals.
 //
 // The error names a value that the JSON of the spec cannot hold, for example a
 // decimal that is no number.
@@ -98,7 +101,7 @@ func omitted(
 	}
 
 	if !field.IsList() {
-		return mayOmit(field)
+		return mayOmit(field) || specoption.IsDecimal(field)
 	}
 
 	// The lists of the spec have at least one item when they are there.

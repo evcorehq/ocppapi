@@ -178,11 +178,21 @@ func TestUnmarshal_refuses(t *testing.T) {
 		},
 		"field given twice": {
 			new(command.ResetRequest),
-			`{"type":"OnIdle","type":"Immediate"}`, "",
+			`{"type":"OnIdle","type":"Immediate"}`, typeField,
 		},
 		"field given twice, in a JSON value": {
 			new(command.DataTransferRequest),
-			`{"vendorId":"v","data":[{"a":{},"b":[1],"a":2}]}`, "",
+			`{"vendorId":"v","data":[1,{"a":{},"b":[{"c":1}],"a":2}]}`,
+			"data[1].a",
+		},
+		"field given twice, after a list": {
+			new(command.DataTransferRequest),
+			`{"vendorId":"v","data":{"b":[[1,2],{}],"c":{"b":1,"d":2,` +
+				`"d":[]}}}`, "data.c.d",
+		},
+		"two members of a oneof": {
+			new(events.Event),
+			`{"stationId":"CS001","ocpp16":{},"ocpp21":{}}`, "ocpp21",
 		},
 		"text for a decimal, in a list": {
 			new(command.SetChargingProfileRequest),
@@ -234,6 +244,8 @@ func TestUnmarshal_surrogates(t *testing.T) {
 	}
 
 	for text, want := range map[string]string{
+		`\uD800\uDC00`: "\U00010000", `\udbff\udfff`: "\U0010FFFF",
+		`\uD7FF`: "\uD7FF", `\uE000`: "\uE000",
 		`\uD83D\uDE97`: "\U0001F697", `\\uD83D`: `\uD83D`, `\u0041`: "A",
 	} {
 		got, err := vendor(text)
@@ -243,6 +255,8 @@ func TestUnmarshal_surrogates(t *testing.T) {
 	}
 
 	for _, text := range []string{
+		`\uD800`, `\uDBFF`, `\uDC00`, `\uDFFF`, `\uD7FF\uDC00`,
+		`\uD800\uE000`, `\uD800\uDBFF`,
 		`\uD83D`, `\uDE97`, `\uD83D\u0041`, `\uD83Dabcdef`, `\uDE97\uD83D`,
 	} {
 		got, err := vendor(text)
@@ -338,6 +352,7 @@ func TestUnmarshal_integer(t *testing.T) {
 		"100.5", "1e-1", "2147483648.0", "1e999", `"100.0"`,
 		"0.9999999999999999999999", "100.00000000000000000001",
 		"1e999999999999999999999", "1e-999999999999999999999",
+		"1e999999999",
 	} {
 		err := specjson.Unmarshal(
 			[]byte(`{"reservationId":`+text+`}`),
@@ -410,6 +425,21 @@ func TestMarshal_refusesDecimal(t *testing.T) {
 		if !ok || fault.Field != "limit" {
 			t.Errorf("%q: got %v, want an error of limit", text, err)
 		}
+	}
+}
+
+// The engine empties the numbers of an event when it removes a station. The
+// event then has no value for a decimal that the spec requires, and its other
+// fields still have to reach the reader.
+func TestMarshal_emptyRequiredDecimal(t *testing.T) {
+	t.Parallel()
+
+	//nolint:exhaustruct_v5 // the decimal has no value
+	text, err := specjson.Marshal(&types.SampledValueType{
+		Context: types.ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_TRIGGER,
+	})
+	if err != nil || string(text) != `{"context":"Trigger"}` {
+		t.Errorf("got %s, %v", text, err)
 	}
 }
 

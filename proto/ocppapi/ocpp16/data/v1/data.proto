@@ -14,7 +14,7 @@ message ChargePoint {
   string station_id = 1;
 
   // The status in the last BootNotification.conf that the engine sent.
-  // Unset (UNSPECIFIED) before the first one.
+  // Not set before the first one.
   ocppapi.ocpp16.types.v1.RegistrationStatus registration_status = 2;
 
   // The last BootNotification.req of the Charge Point. Unset before the

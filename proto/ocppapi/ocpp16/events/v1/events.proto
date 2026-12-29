@@ -192,7 +192,9 @@ message MeterValues {
   // Point.
   int32 connector_id = 1;
 
-  // Optional. The transaction these values belong to.
+  // Optional. The transaction these values belong to. A Charge Point that got
+  // no StartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,
+  // item 3.18).
   optional int32 transaction_id = 2;
 
   // Required. The sampled meter values, each with a timestamp.
@@ -213,8 +215,8 @@ message StopTransaction {
   google.protobuf.Timestamp timestamp = 3;
 
   // Required. The transaction that stopped. A Charge Point that got no
-  // StartTransaction.conf, and so no transaction id, sends -1 (errata 4.0,
-  // section 3.18).
+  // StartTransaction.conf, and so no transaction id, sends -1 (errata v4.0,
+  // item 3.18).
   int32 transaction_id = 4;
 
   // Optional. Why the transaction stopped.

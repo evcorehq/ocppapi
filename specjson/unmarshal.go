@@ -37,6 +37,7 @@ var (
 	errDateTime = errors.New("not a dateTime")
 	errUTF8     = errors.New("not UTF-8")
 	errObject   = errors.New("not a JSON object")
+	errSecond   = errors.New("the message has another field in its place")
 	errEmpty    = errors.New("a list without items: leave the field out")
 )
 
@@ -67,11 +68,9 @@ func Unmarshal(text []byte, message proto.Message) error {
 	}
 
 	err := checkText(text)
-	if err != nil {
-		return &Error{Field: "", err: err}
+	if err == nil {
+		err = fromObject(text, reflected)
 	}
-
-	err = fromObject(text, reflected)
 
 	var inner *Error
 	if err == nil || errors.As(err, &inner) {
@@ -92,18 +91,34 @@ func fromObject(text json.RawMessage, message protoreflect.Message) error {
 	fields := message.Descriptor().Fields()
 
 	for _, name := range slices.Sorted(maps.Keys(object)) {
-		field := fields.ByJSONName(name)
-		if field == nil {
-			return &Error{Field: name, err: errUnknown}
-		}
-
-		err = setField(message, field, object[name])
+		err = setMember(message, fields.ByJSONName(name), object[name])
 		if err != nil {
 			return inField(name, err)
 		}
 	}
 
 	return checkRequired(fields, object)
+}
+
+// setMember sets the field to the value in text. field is nil when the message
+// has none of that name.
+func setMember(
+	message protoreflect.Message,
+	field protoreflect.FieldDescriptor,
+	text json.RawMessage,
+) error {
+	if field == nil {
+		return errUnknown
+	}
+
+	// The message can hold one field of a oneof: the next one would remove
+	// the first in silence.
+	oneof := field.ContainingOneof()
+	if oneof != nil && message.WhichOneof(oneof) != nil {
+		return errSecond
+	}
+
+	return setField(message, field, text)
 }
 
 // checkRequired returns an error when the object has no value for a required

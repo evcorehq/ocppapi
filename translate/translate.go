@@ -137,18 +137,9 @@ func New(version Version, request proto.Message) (*Call, error) {
 //
 // The caller has checked the payload with the message library of the version.
 func (c *Call) Response(payload []byte, response proto.Message) error {
-	text := payload
-
-	if c.answer != nil {
-		content, err := decode(payload)
-		if err != nil {
-			return failed(fmt.Errorf("answer: %w", err))
-		}
-
-		text, err = encode(c.answer(content))
-		if err != nil {
-			return failed(fmt.Errorf("answer: %w", err))
-		}
+	text, err := c.toAPI(payload)
+	if err != nil {
+		return failed(fmt.Errorf("answer: %w", err))
 	}
 
 	reflected := response.ProtoReflect()
@@ -160,7 +151,7 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 		))
 	}
 
-	err := specjson.Unmarshal(text, response)
+	err = specjson.Unmarshal(text, response)
 	if err != nil {
 		return failed(fmt.Errorf("answer: %w", err))
 	}
@@ -176,6 +167,25 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 	reflected.Set(field, protoreflect.ValueOfMessage(shown.ProtoReflect()))
 
 	return nil
+}
+
+// toAPI returns the Payload of a CALLRESULT in the form of the API.
+//
+// It decodes and encodes every payload. The library of the version accepted the
+// answer, and the station has run the command. So a name that is twice, or half
+// of a surrogate pair, must not hide the answer from the caller, as it would in
+// [specjson.Unmarshal].
+func (c *Call) toAPI(payload []byte) ([]byte, error) {
+	content, err := decode(payload)
+	if err != nil {
+		return nil, err
+	}
+
+	if c.answer != nil {
+		content = c.answer(content)
+	}
+
+	return encode(content)
 }
 
 // check checks the payload against the official schema of OCPP 2.x.

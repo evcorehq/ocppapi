@@ -68,8 +68,8 @@ type OperatorServiceClient interface {
 	// RenameOperator changes the name of an operator. The slug stays, because the
 	// stations have it in their URL.
 	RenameOperator(ctx context.Context, in *RenameOperatorRequest, opts ...grpc.CallOption) (*RenameOperatorResponse, error)
-	// SetOperatorDecider changes the address of the Decider of an operator. The
-	// engine uses it from the next message of a station on.
+	// SetOperatorDecider changes the address of the Decider of an operator, or
+	// removes it. The engine uses it from the next message of a station on.
 	SetOperatorDecider(ctx context.Context, in *SetOperatorDeciderRequest, opts ...grpc.CallOption) (*SetOperatorDeciderResponse, error)
 	// ReplaceOperatorToken makes a new API token for an operator. The engine
 	// refuses each new request with the old token at once. An event stream that
@@ -198,8 +198,8 @@ type OperatorServiceServer interface {
 	// RenameOperator changes the name of an operator. The slug stays, because the
 	// stations have it in their URL.
 	RenameOperator(context.Context, *RenameOperatorRequest) (*RenameOperatorResponse, error)
-	// SetOperatorDecider changes the address of the Decider of an operator. The
-	// engine uses it from the next message of a station on.
+	// SetOperatorDecider changes the address of the Decider of an operator, or
+	// removes it. The engine uses it from the next message of a station on.
 	SetOperatorDecider(context.Context, *SetOperatorDeciderRequest) (*SetOperatorDeciderResponse, error)
 	// ReplaceOperatorToken makes a new API token for an operator. The engine
 	// refuses each new request with the old token at once. An event stream that

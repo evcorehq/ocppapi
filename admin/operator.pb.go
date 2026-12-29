@@ -528,9 +528,10 @@ type SetOperatorDeciderRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The operator id.
 	OperatorId string `protobuf:"bytes,1,opt,name=operator_id,json=operatorId,proto3" json:"operator_id,omitempty"`
-	// The address of the Decider service, as host:port. Empty: the engine gives
-	// the fallback answers of the spec.
-	DeciderAddress string `protobuf:"bytes,2,opt,name=decider_address,json=deciderAddress,proto3" json:"decider_address,omitempty"`
+	// Required. The address of the Decider service, as host:port. An empty text
+	// removes the Decider: the engine then gives the fallback answers of the
+	// spec. A request without this field gets INVALID_ARGUMENT.
+	DeciderAddress *string `protobuf:"bytes,2,opt,name=decider_address,json=deciderAddress,proto3,oneof" json:"decider_address,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -573,8 +574,8 @@ func (x *SetOperatorDeciderRequest) GetOperatorId() string {
 }
 
 func (x *SetOperatorDeciderRequest) GetDeciderAddress() string {
-	if x != nil {
-		return x.DeciderAddress
+	if x != nil && x.DeciderAddress != nil {
+		return *x.DeciderAddress
 	}
 	return ""
 }
@@ -835,11 +836,12 @@ const file_ocppapi_admin_v1_operator_proto_rawDesc = "" +
 	"operatorId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"P\n" +
 	"\x16RenameOperatorResponse\x126\n" +
-	"\boperator\x18\x01 \x01(\v2\x1a.ocppapi.admin.v1.OperatorR\boperator\"e\n" +
+	"\boperator\x18\x01 \x01(\v2\x1a.ocppapi.admin.v1.OperatorR\boperator\"~\n" +
 	"\x19SetOperatorDeciderRequest\x12\x1f\n" +
 	"\voperator_id\x18\x01 \x01(\tR\n" +
-	"operatorId\x12'\n" +
-	"\x0fdecider_address\x18\x02 \x01(\tR\x0edeciderAddress\"T\n" +
+	"operatorId\x12,\n" +
+	"\x0fdecider_address\x18\x02 \x01(\tH\x00R\x0edeciderAddress\x88\x01\x01B\x12\n" +
+	"\x10_decider_address\"T\n" +
 	"\x1aSetOperatorDeciderResponse\x126\n" +
 	"\boperator\x18\x01 \x01(\v2\x1a.ocppapi.admin.v1.OperatorR\boperator\">\n" +
 	"\x1bReplaceOperatorTokenRequest\x12\x1f\n" +
@@ -922,6 +924,7 @@ func file_ocppapi_admin_v1_operator_proto_init() {
 	if File_ocppapi_admin_v1_operator_proto != nil {
 		return
 	}
+	file_ocppapi_admin_v1_operator_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -20,11 +20,16 @@ message AuthorizeRequest {
   // Required. This contains the identifier that needs to be authorized.
   ocppapi.ocpp201.types.v1.IdTokenType id_token = 1;
 
-  // Optional. The X.509 certificate presented by EV and encoded in PEM format.
-  // At most 5500 characters.
+  // Optional. The X.509 certificate chain presented by EV and encoded in PEM
+  // format. Order of certificates in chain is from leaf up to (but excluding)
+  // root certificate. Only needed in case of central contract validation when
+  // Charging Station cannot validate the contract certificate. At most 5500
+  // characters.
   optional string certificate = 2;
 
-  // Optional. At most 4 items.
+  // Optional. Contains the information needed to verify the EV Contract
+  // Certificate via OCSP. Not needed if certificate is provided. At most 4
+  // items.
   repeated ocppapi.ocpp201.types.v1.OCSPRequestDataType iso15118_certificate_hash_data = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -76,7 +81,7 @@ message BootNotificationResponse {
   // within the CSMS.
   ocppapi.ocpp201.types.v1.RegistrationStatusEnumType status = 3;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -129,7 +134,7 @@ message DataTransferResponse {
   // Required. This indicates the success or failure of the data transfer.
   ocppapi.ocpp201.types.v1.DataTransferStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Optional. Data without specified length or format, in response to
@@ -188,11 +193,14 @@ message Get15118EVCertificateResponse {
   // Required. Indicates whether the message was processed properly.
   ocppapi.ocpp201.types.v1.Iso15118EVCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Required. Raw CertificateInstallationRes response for the EV, Base64
-  // encoded. At most 5600 characters.
+  // encoded. The Charging Station can let the CSMS know it supports a higher
+  // field size by reporting this using the device model as
+  // OCPPCommCtrlr.FieldLength["Get15118EVCertificateResponse.exiResponse"] =
+  // <New max length>. At most 5600 characters.
   string exi_response = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -216,7 +224,7 @@ message GetCertificateStatusResponse {
   // the OCSP certificate status.
   ocppapi.ocpp201.types.v1.GetCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Optional. OCSPResponse class as defined in IETF RFC 6960. DER encoded (as
@@ -400,7 +408,7 @@ message NotifyEVChargingNeedsResponse {
   // the current charging profile.
   ocppapi.ocpp201.types.v1.NotifyEVChargingNeedsStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -433,7 +441,7 @@ message NotifyEVChargingScheduleResponse {
   // successfully. It does not imply any approval of the charging schedule.
   ocppapi.ocpp201.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -668,7 +676,7 @@ message SignCertificateResponse {
   // Required. Specifies whether the CSMS can process the request.
   ocppapi.ocpp201.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp201.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.

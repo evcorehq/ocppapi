@@ -4,6 +4,7 @@ package ocpp16_test
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/evcorehq/ocppapi/internal/testutil"
@@ -82,17 +83,88 @@ func TestEvent_schemas(t *testing.T) {
 		stopTransaction:  {idTagInfo},
 	}
 
-	bodies := new(events.Event).ProtoReflect().Descriptor().Oneofs().
-		ByName("body").Fields()
-
-	for index := range bodies.Len() {
-		message := bodies.Get(index).Message()
+	fields := bodies()
+	for index := range fields.Len() {
+		message := fields.Get(index).Message()
 		name := string(message.Name())
 
 		if !slices.Contains(connectionEvents(), name) {
 			compare(t, name, message, answers[name]...)
 		}
 	}
+}
+
+// The answer fields of an event have the types of the answer in the Decider
+// API, whose schemas other tests check.
+func TestEvent_answerTypes(t *testing.T) {
+	t.Parallel()
+
+	methods := testutil.Methods(t,
+		decider.File_ocppapi_ocpp16_decider_v1_decider_proto)
+	for index := range methods.Len() {
+		method := methods.Get(index)
+
+		body := bodyOf(method.Name())
+		if body != nil {
+			checkAnswerTypes(t, body, method.Output())
+		}
+	}
+
+	transaction := new(events.StartTransaction).ProtoReflect().Descriptor().
+		Fields().ByJSONName(transactionID)
+	if transaction.Kind() != protoreflect.Int32Kind {
+		t.Errorf("transactionId is a %s", transaction.Kind())
+	}
+}
+
+// checkAnswerTypes checks that the event has each field of the answer.
+func checkAnswerTypes(
+	t *testing.T, body, answer protoreflect.MessageDescriptor,
+) {
+	t.Helper()
+
+	for index := range answer.Fields().Len() {
+		want := answer.Fields().Get(index)
+		got := body.Fields().ByName(answerName(body.Name(), want.Name()))
+
+		if got == nil || got.Kind() != want.Kind() ||
+			got.Enum() != want.Enum() || got.Message() != want.Message() {
+			t.Errorf("%s has no %s as in the answer", body.Name(), want.Name())
+		}
+	}
+}
+
+// bodies returns the fields of Event that hold what it tells of.
+//
+//nolint:ireturn // protoreflect descriptors are interfaces
+func bodies() protoreflect.FieldDescriptors {
+	return new(events.Event).ProtoReflect().Descriptor().Oneofs().
+		ByName("body").Fields()
+}
+
+// bodyOf returns the event of the message. Authorize and SignCertificate have
+// none.
+//
+//nolint:ireturn // protoreflect descriptors are interfaces
+func bodyOf(message protoreflect.Name) protoreflect.MessageDescriptor {
+	fields := bodies()
+	for index := range fields.Len() {
+		if body := fields.Get(index).Message(); body.Name() == message {
+			return body
+		}
+	}
+
+	return nil
+}
+
+// answerName returns the name of an answer field in the event. The request of
+// DataTransfer has data too.
+func answerName(message, field protoreflect.Name) protoreflect.Name {
+	if message == dataTransfer && field == "data" {
+		return "response_data"
+	}
+
+	return field
 }
 
 // Each call of the Decider API has the fields of its request, and returns the
@@ -139,12 +211,16 @@ func connectionEvents() []string {
 func TestEvent_bodies(t *testing.T) {
 	t.Parallel()
 
-	fields := new(events.Event).ProtoReflect().Descriptor().Oneofs().
-		ByName("body").Fields()
+	fields := bodies()
 	got := make([]string, fields.Len())
 
 	for i := range got {
 		got[i] = string(fields.Get(i).Message().Name())
+
+		name := strings.ReplaceAll(string(fields.Get(i).Name()), "_", "")
+		if !strings.EqualFold(name, got[i]) {
+			t.Errorf("%s holds a %s", name, got[i])
+		}
 	}
 
 	want := slices.Concat(connectionEvents(), []string{

@@ -98,17 +98,20 @@ message AbsolutePriceScheduleType {
   // (e.g. including energy, parking, and overstay).
   RationalNumberType maximum_cost = 8;
 
-  // Required. Part of ISO 15118-20 price schedule. At most 1024 items.
+  // Required. A set of pricing rules for parking and energy costs. At most 1024
+  // items.
   repeated PriceRuleStackType price_rule_stacks = 9;
 
-  // Optional. Part of ISO 15118-20 price schedule. At most 10 items.
+  // Optional. Describes the applicable tax rule(s) for this price schedule. At
+  // most 10 items.
   repeated TaxRuleType tax_rules = 10;
 
   // Optional. A set of overstay rules that allows for escalation of charges
   // after the overstay is triggered.
   OverstayRuleListType overstay_rule_list = 11;
 
-  // Optional. Part of ISO 15118-20 price schedule. At most 5 items.
+  // Optional. A set of prices for optional services (e.g. valet, carwash). At
+  // most 5 items.
   repeated AdditionalSelectedServicesType additional_selected_services = 12;
 
   // Optional. A CustomDataType, as JSON text.
@@ -295,7 +298,8 @@ message CertificateHashDataChainType {
   // Required. Indicates the type of the requested certificate(s).
   GetCertificateIdUseEnumType certificate_type = 2;
 
-  // Optional. At most 4 items.
+  // Optional. Information to identify the child certificate(s). At most 4
+  // items.
   repeated CertificateHashDataType child_certificate_hash_data = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -675,10 +679,18 @@ message ChargingSchedulePeriodType {
   // When absent defaults to ChargingOnly.
   OperationModeEnumType operation_mode = 19;
 
-  // Optional. (2.1) A point of a frequency-watt curve. At most 20 items.
+  // Optional. (2.1) Only required when operationMode = LocalFrequency. When
+  // used it must contain at least two coordinates to specify a power-frequency
+  // table to use during this period. The table determines the value of setpoint
+  // power for a given frequency. chargingRateUnit must be W for LocalFrequency
+  // control. At most 20 items.
   repeated V2XFreqWattPointType v2x_freq_watt_curve = 20;
 
-  // Optional. (2.1) A point of a signal-watt curve. At most 20 items.
+  // Optional. (2.1) Only used, but not required, when operationMode =
+  // LocalFrequency. When used it must contain at least two coordinates to
+  // specify a signal-frequency curve to use during this period. The curve
+  // determines the value of setpoint power for a given signal. chargingRateUnit
+  // must be W for LocalFrequency control. At most 20 items.
   repeated V2XSignalWattPointType v2x_signal_watt_curve = 21;
 
   // Optional. A CustomDataType, as JSON text.
@@ -906,7 +918,7 @@ message ClearMonitoringResultType {
 // ClearTariffsResultType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.24).
 message ClearTariffsResultType {
-  // Optional. Element providing more information about the status.
+  // Optional. Additional info on status.
   StatusInfoType status_info = 1;
 
   // Optional. Id of tariff for which status is reported. If no tariffs were
@@ -980,7 +992,7 @@ message ConsumptionCostType {
   // next interval. The decimal text, for example "16.5".
   string start_value = 1 [(encoding) = ENCODING_DECIMAL];
 
-  // Required. At most 3 items.
+  // Required. This field contains the cost details. At most 3 items.
   repeated CostType cost = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1404,7 +1416,8 @@ message DERCurvePointsType {
 
 // DERCurveType is a class (OCPP 2.1 Part 2, Datatypes, section 2.37).
 message DERCurveType {
-  // Required. At most 10 items.
+  // Required. Coordinates of the DER curve. X-axis is determined by curveType.
+  // Y-axis is determined by yUnit. At most 10 items.
   repeated DERCurvePointsType curve_data = 1;
 
   // Optional. Hysteresis parameters for curve.
@@ -1853,7 +1866,7 @@ message GetVariableResultType {
   // Required. The result for this variable.
   GetVariableStatusEnumType attribute_status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed attribute status information.
   StatusInfoType attribute_status_info = 2;
 
   // Optional. Attribute type for which value is requested. When absent,
@@ -2044,8 +2057,9 @@ message LimitMaxDischargeType {
   // Required. Priority of setting (0=highest)
   int32 priority = 1;
 
-  // Optional. Only for PowerMonitoring. The value specifies a percentage (0 to
-  // 100) of the rated maximum discharge power of EV. The PowerMonitoring curve
+  // Optional. Should be treated as required (errata 2026-09, item 2.28). The
+  // value specifies a percentage (0 to 100) of the rated maximum discharge
+  // power of EV. If present, the PowerMonitoring MonitoringMustTrip curve
   // becomes active when power exceeds this percentage. The decimal text, for
   // example "16.5".
   optional string pct_max_discharge_power = 2 [(encoding) = ENCODING_DECIMAL];
@@ -2101,8 +2115,8 @@ message MessageContentType {
   // in RFC 5646. At most 8 characters.
   optional string language = 2;
 
-  // Required. (2.1) Required. Message contents. Maximum length supported by
-  // Charging Station is given in
+  // Required. (2.1) Message contents. Maximum length supported by Charging
+  // Station is given in
   // OCPPCommCtrlr.FieldLength["MessageContentType.content"]. Maximum length
   // defaults to 1024. At most 1024 characters.
   string content = 3;
@@ -2290,7 +2304,7 @@ message OverstayRuleListType {
   // Optional. Power threshold in W at which the overstay applies.
   RationalNumberType overstay_power_threshold = 1;
 
-  // Required. Part of ISO 15118-20 price schedule. At most 5 items.
+  // Required. Overstay rules that will be applied. At most 5 items.
   repeated OverstayRuleType overstay_rule = 2;
 
   // Optional. Time till overstay is applied in seconds.
@@ -2358,7 +2372,7 @@ message PriceLevelScheduleEntryType {
 // ISO 15118-20) does not change the digest and therefore does not invalidate
 // the signature.
 message PriceLevelScheduleType {
-  // Required. Part of ISO 15118-20 price schedule. At most 100 items.
+  // Required. List of entries of the schedule. At most 100 items.
   repeated PriceLevelScheduleEntryType price_level_schedule_entries = 1;
 
   // Required. Starting point of this price schedule.
@@ -2381,11 +2395,11 @@ message PriceLevelScheduleType {
 // PriceRuleStackType is a class (OCPP 2.1 Part 2, Datatypes, section 2.78).
 // Part of ISO 15118-20 price schedule.
 message PriceRuleStackType {
-  // Required. Duration of the stack of price rules. he amount of seconds that
+  // Required. Duration of the stack of price rules. The amount of seconds that
   // define the duration of the given PriceRule(s).
   int32 duration = 1;
 
-  // Required. Part of ISO 15118-20 price schedule. At most 8 items.
+  // Required. Contains the price rules. At most 8 items.
   repeated PriceRuleType price_rule = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2397,7 +2411,7 @@ message PriceRuleStackType {
 message PriceRuleType {
   // Optional. The duration of the parking fee period (in seconds). When the
   // time enters into a ParkingFeePeriod, the ParkingFee will apply to the
-  // session. .
+  // session.
   optional int32 parking_fee_period = 1;
 
   // Optional. Number of grams of CO2 per kWh.
@@ -2435,7 +2449,8 @@ message PriceType {
   // The decimal text, for example "16.5".
   optional string incl_tax = 2 [(encoding) = ENCODING_DECIMAL];
 
-  // Optional. Tax percentage. At most 5 items.
+  // Optional. Tax percentages that were used to calculate inclTax from exclTax
+  // (for displaying/printing on invoices). At most 5 items.
   repeated TaxRateType tax_rates = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2519,7 +2534,8 @@ message SalesTariffEntryType {
   // TariffEntry.
   optional int32 e_price_level = 2;
 
-  // Optional. At most 3 items.
+  // Optional. Defines additional means for further relative price information
+  // and/or alternative costs. At most 3 items.
   repeated ConsumptionCostType consumption_cost = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2543,7 +2559,9 @@ message SalesTariffType {
   // all provided SalesTariff elements.
   optional int32 num_e_price_levels = 3;
 
-  // Required. At most 1024 items.
+  // Required. Encapsulating element describing all relevant details for one
+  // time interval of the SalesTariff. The number of SalesTariffEntry elements
+  // is limited by the parameter maxScheduleTuples. At most 1024 items.
   repeated SalesTariffEntryType sales_tariff_entry = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -2652,7 +2670,7 @@ message SetMonitoringResultType {
   // have unique id's but the id's of removed monitors MAY be reused.
   optional int32 id = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   StatusInfoType status_info = 2;
 
   // Required. Status is OK if a value could be returned. Otherwise this will
@@ -2726,7 +2744,7 @@ message SetVariableResultType {
   // Required. Result status of setting the variable.
   SetVariableStatusEnumType attribute_status = 2;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed attribute status information.
   StatusInfoType attribute_status_info = 3;
 
   // Required. The component for which result is returned.
@@ -2783,8 +2801,8 @@ message StatusInfoType {
 // StreamDataElementType is a class (OCPP 2.1 Part 2, Datatypes, section
 // 2.94).
 message StreamDataElementType {
-  // Required. Offset relative to basetime of this message. basetime + t is
-  // timestamp of recorded value. The decimal text, for example "16.5".
+  // Required. Offset in seconds relative to basetime of this message. basetime
+  // + t is timestamp of recorded value. The decimal text, for example "16.5".
   string t = 1 [(encoding) = ENCODING_DECIMAL];
 
   // Required. At most 2500 characters.
@@ -3009,7 +3027,9 @@ message TariffEnergyType {
   // Required. Element tariff price and conditions.
   repeated TariffEnergyPriceType prices = 1;
 
-  // Optional. Tax percentage. At most 5 items.
+  // Optional. Applicable tax percentages for this tariff dimension. If omitted,
+  // no tax is applicable. Not providing a tax is different from 0% tax, which
+  // would be a value of 0.0 here. At most 5 items.
   repeated TaxRateType tax_rates = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3036,7 +3056,9 @@ message TariffFixedType {
   // Required. Tariff with optional conditions for a fixed price.
   repeated TariffFixedPriceType prices = 1;
 
-  // Optional. Tax percentage. At most 5 items.
+  // Optional. Applicable tax percentages for this tariff dimension. If omitted,
+  // no tax is applicable. Not providing a tax is different from 0% tax, which
+  // would be a value of 0.0 here. At most 5 items.
   repeated TaxRateType tax_rates = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3064,7 +3086,9 @@ message TariffTimeType {
   // Required. Element tariff price and conditions.
   repeated TariffTimePriceType prices = 1;
 
-  // Optional. Tax percentage. At most 5 items.
+  // Optional. Applicable tax percentages for this tariff dimension. If omitted,
+  // no tax is applicable. Not providing a tax is different from 0% tax, which
+  // would be a value of 0.0 here. At most 5 items.
   repeated TaxRateType tax_rates = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -3748,7 +3772,7 @@ enum AuthorizationStatusEnumType {
   AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED = 2 [(spec_value) = "Blocked"];
   // Identifier is already involved in another transaction and multiple
   // transactions are not allowed. (Only relevant for the response to a
-  // TransactionEventRequest(eventType=Started).).
+  // TransactionEventRequest(eventType=Started).)
   AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX = 3 [(spec_value) = "ConcurrentTx"];
   // Identifier has expired. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED = 4 [(spec_value) = "Expired"];
@@ -5559,8 +5583,8 @@ enum ReportBaseEnumType {
 }
 
 // RequestStartStopStatusEnumType is an enumeration (OCPP 2.1 Part 2,
-// Datatypes, section 3.87). Status indicating whether Charging Station
-// accepts the request to stop a transaction.
+// Datatypes, section 3.87). The result of a RequestStartTransactionRequest or
+// RequestStopTransactionRequest.
 enum RequestStartStopStatusEnumType {
   // Not a spec value.
   REQUEST_START_STOP_STATUS_ENUM_TYPE_UNSPECIFIED = 0;

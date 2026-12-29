@@ -63,15 +63,7 @@ func CheckEvents(
 ) {
 	t.Helper()
 
-	bodies := event.Oneofs().ByName("body").Fields()
-	got := make([]string, bodies.Len())
-
-	for index := range got {
-		got[index] = strings.TrimSuffix(
-			string(bodies.Get(index).Message().Name()), requestSuffix,
-		)
-	}
-
+	got := bodiesOf(t, event)
 	want := []string{"Connected", "Disconnected", "CallRefused"}
 
 	for index := range file.Messages().Len() {
@@ -90,6 +82,28 @@ func CheckEvents(
 	if !slices.Equal(got, want) {
 		t.Errorf("Event bodies = %v, want %v", got, want)
 	}
+}
+
+// bodiesOf returns the actions of the bodies of an event. Each body has the
+// name of its action.
+func bodiesOf(t *testing.T, event protoreflect.MessageDescriptor) []string {
+	t.Helper()
+
+	bodies := event.Oneofs().ByName("body").Fields()
+	names := make([]string, bodies.Len())
+
+	for index := range names {
+		body := bodies.Get(index)
+		names[index] = strings.TrimSuffix(
+			string(body.Message().Name()), requestSuffix,
+		)
+
+		if letters(string(body.Name())) != letters(names[index]) {
+			t.Errorf("%s holds a %s", body.FullName(), names[index])
+		}
+	}
+
+	return names
 }
 
 // CheckDecider checks the Decider API of OCPP 2.x. Its RPCs are the actions.

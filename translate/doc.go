@@ -9,9 +9,10 @@
 //
 // The spec decides each rule:
 //
-//   - A station of OCPP 2.1 or 2.0.1 gets the request as it is. OCPP 2.1 only
-//     adds messages, fields and values to OCPP 2.0.1, so New refuses the ones
-//     that the official schema of the version does not have.
+//   - A station of OCPP 2.1 or 2.0.1 gets the fields of the request as they
+//     are, without the station id. OCPP 2.1 only adds messages, fields and
+//     values to OCPP 2.0.1, so New refuses the ones that the official schema of
+//     the version does not have.
 //   - A station of OCPP 1.6 gets the message that has the same purpose. The
 //     code cites the section of OCPP 1.6 or of its Security Whitepaper for
 //     each message, field and value.
@@ -19,7 +20,10 @@
 //     [FieldError]. A message that the version does not have is [ErrAction].
 //   - Four fields that OCPP 2.1 requires have no place in OCPP 1.6. New does
 //     not send them, and lists them in [Call].Omitted.
-//   - Response adds no status and no value of its own.
+//   - Response adds no status. It changes two values of OCPP 1.6 to the form of
+//     OCPP 2.1: a listVersion of -1 is the versionNumber 0 (D02.FR.03), and
+//     each installed certificate has the certificateType that the request asked
+//     for.
 //
 // One rule is not of the spec: the reset type Immediate is another name of
 // Soft in OCPP 1.6.

@@ -52,7 +52,8 @@ type DataServiceClient interface {
 	// each connector and the newest meter values.
 	GetState(ctx context.Context, in *GetStateRequest, opts ...grpc.CallOption) (*GetStateResponse, error)
 	// GetTransaction returns one transaction, with all that the station reported
-	// about it.
+	// about it. A station that changed its version can have two transactions with
+	// the same id: GetTransaction returns the one of the newest version.
 	GetTransaction(ctx context.Context, in *GetTransactionRequest, opts ...grpc.CallOption) (*GetTransactionResponse, error)
 	// ListTransactions returns the transactions of a station, in pages, the
 	// newest first. It leaves out the meter values of OCPP 1.6 and the Updated
@@ -140,7 +141,8 @@ type DataServiceServer interface {
 	// each connector and the newest meter values.
 	GetState(context.Context, *GetStateRequest) (*GetStateResponse, error)
 	// GetTransaction returns one transaction, with all that the station reported
-	// about it.
+	// about it. A station that changed its version can have two transactions with
+	// the same id: GetTransaction returns the one of the newest version.
 	GetTransaction(context.Context, *GetTransactionRequest) (*GetTransactionResponse, error)
 	// ListTransactions returns the transactions of a station, in pages, the
 	// newest first. It leaves out the meter values of OCPP 1.6 and the Updated

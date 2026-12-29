@@ -40,8 +40,22 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp201/decider;decider";
 //     when a Decider is set and gives no answer.
 //   - NotifyEVChargingSchedule: CALLERROR InternalError.
 //
-// The engine checks every answer against the spec. An answer that breaks a
-// rule of the spec counts as no answer, and the engine sends the fallback.
+// The engine checks the fields, the values and the lengths of every answer
+// against the spec, and these rules:
+//
+//   - Authorize: idTokenInfo.evseId is absent with status NotAtThisLocation
+//     (C01.FR.22). For a request with a certificate or its hash data,
+//     certificateStatus gives the result, and idTokenInfo.status fits it
+//     (C07.FR.13 to C07.FR.17).
+//   - TransactionEvent: idTokenInfo is there when the request has an idToken
+//     (E01.FR.12), with status Accepted for the type NoAuthorization
+//     (C02.FR.02).
+//
+// An answer that breaks a rule counts as no answer: the engine sends the
+// fallback, and logs the error.
+//
+// A time has at most 3 decimals for the seconds on the wire (Part 2, section
+// 2.1.4). The engine cuts the other ones.
 service DeciderService {
   // Authorize decides whether an idToken may charge (functional block C).
   rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);

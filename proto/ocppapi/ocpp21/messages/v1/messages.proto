@@ -27,7 +27,8 @@ message AuthorizeRequest {
   // At most 10000 characters.
   optional string certificate = 2;
 
-  // Optional. Information about a certificate for an OCSP check. At most 4
+  // Optional. Contains the information needed to verify the EV Contract
+  // Certificate via OCSP. Not needed if certificate is provided. At most 4
   // items.
   repeated ocppapi.ocpp21.types.v1.OCSPRequestDataType iso15118_certificate_hash_data = 3;
 
@@ -114,7 +115,7 @@ message BootNotificationResponse {
   // within the CSMS.
   ocppapi.ocpp21.types.v1.RegistrationStatusEnumType status = 3;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -185,7 +186,7 @@ message DataTransferResponse {
   // Required. This indicates the success or failure of the data transfer.
   ocppapi.ocpp21.types.v1.DataTransferStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. Data without specified length or format, in response to
@@ -208,7 +209,7 @@ message FirmwareStatusNotificationRequest {
   // update ongoing.
   optional int32 request_id = 2;
 
-  // Optional. Element providing more information about the status.
+  // Optional. (2.1) Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -261,7 +262,7 @@ message Get15118EVCertificateResponse {
   // Required. Indicates whether the message was processed properly.
   ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Required. (2.1) Raw CertificateInstallationRes response for the EV, Base64
@@ -317,7 +318,7 @@ message GetCertificateStatusResponse {
   // the OCSP certificate status.
   ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. (2.1) OCSPResponse class as defined in IETF RFC 6960. DER
@@ -360,7 +361,7 @@ message LogStatusNotificationRequest {
   // triggered by a TriggerMessageRequest AND there is no log upload ongoing.
   optional int32 request_id = 2;
 
-  // Optional. Element providing more information about the status.
+  // Optional. (2.1) Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -614,7 +615,7 @@ message NotifyEVChargingScheduleResponse {
   // successfully. It does not imply any approval of the charging schedule.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -816,7 +817,7 @@ message OpenPeriodicEventStreamResponse {
   // Required. Result of request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -839,7 +840,7 @@ message PublishFirmwareStatusNotificationRequest {
   // which triggered this action.
   optional int32 request_id = 3;
 
-  // Optional. Detailed status info.
+  // Optional. (2.1) Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 4;
 
   // Optional. A CustomDataType, as JSON text.
@@ -872,7 +873,7 @@ message PullDynamicScheduleUpdateResponse {
   // Required. Result of request.
   ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType status = 2;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Additional info about status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 3;
 
   // Optional. A CustomDataType, as JSON text.
@@ -917,28 +918,31 @@ message ReportChargingProfilesResponse {
 // ReportDERControlRequest is sent by the Charging Station (OCPP 2.1 Part 2,
 // Messages, section 1.64).
 message ReportDERControlRequest {
-  // Optional. At most 24 items.
+  // Optional. Voltage/Frequency/Active/Reactive curve. At most 24 items.
   repeated ocppapi.ocpp21.types.v1.DERCurveGetType curve = 1;
 
-  // Optional. At most 24 items.
+  // Optional. Enter service after trip parameters. At most 24 items.
   repeated ocppapi.ocpp21.types.v1.EnterServiceGetType enter_service = 2;
 
-  // Optional. At most 24 items.
+  // Optional. Fixed power factor setpoint when absorbing active power. At most
+  // 24 items.
   repeated ocppapi.ocpp21.types.v1.FixedPFGetType fixed_pf_absorb = 3 [json_name = "fixedPFAbsorb"];
 
-  // Optional. At most 24 items.
+  // Optional. Fixed power factor setpoint when injecting active power. At most
+  // 24 items.
   repeated ocppapi.ocpp21.types.v1.FixedPFGetType fixed_pf_inject = 4 [json_name = "fixedPFInject"];
 
-  // Optional. At most 24 items.
+  // Optional. Fixed reactive power setting. At most 24 items.
   repeated ocppapi.ocpp21.types.v1.FixedVarGetType fixed_var = 5;
 
-  // Optional. At most 24 items.
+  // Optional. Frequency-Watt parameterized mode. At most 24 items.
   repeated ocppapi.ocpp21.types.v1.FreqDroopGetType freq_droop = 6;
 
-  // Optional. At most 24 items.
+  // Optional. Gradient settings. At most 24 items.
   repeated ocppapi.ocpp21.types.v1.GradientGetType gradient = 7;
 
-  // Optional. At most 24 items.
+  // Optional. Limit maximum discharge as percentage of rated capability. At
+  // most 24 items.
   repeated ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType limit_max_discharge = 8;
 
   // Required. RequestId from GetDERControlRequest.
@@ -1036,7 +1040,7 @@ message SignCertificateResponse {
   // Required. Specifies whether the CSMS can process the request.
   ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Detailed status information.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. A CustomDataType, as JSON text.
@@ -1209,7 +1213,7 @@ message VatNumberValidationResponse {
   // Optional. Company address associated with vatNumber.
   ocppapi.ocpp21.types.v1.AddressType company = 1;
 
-  // Optional. Element providing more information about the status.
+  // Optional. Additional info on status.
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Required. VAT number that was requested. At most 20 characters.

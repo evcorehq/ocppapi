@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"unicode/utf8"
 )
 
@@ -37,13 +38,13 @@ func checkText(text []byte) error {
 	return checkNames(text)
 }
 
-// checkNames refuses a name that is twice in one object, and a text that is not
-// JSON.
+// checkNames refuses a name that is twice in one object, with the path of the
+// field, and a text that is not JSON.
 func checkNames(text []byte) error {
 	decoder := json.NewDecoder(bytes.NewReader(text))
 	decoder.UseNumber()
 
-	place := &place{open: []names{nil}, isValue: false}
+	place := place{{names: nil, name: "", items: none, isValue: true}}
 
 	for {
 		token, err := decoder.Token()
@@ -63,62 +64,80 @@ func checkNames(text []byte) error {
 	}
 }
 
-// names holds the names of an object. It is nil for a list.
-type names map[string]bool
+// one is the distance from the end to the last container, and from the start to
+// the first container after the text itself.
+const one = 1
 
-// place is where a token of a JSON text is.
-type place struct {
-	// open has the objects and lists around the token.
-	open []names
-	// isValue tells that the next token of an object is a value.
+// container is an object or a list that is open.
+type container struct {
+	// names holds the names of an object. It is nil for a list.
+	names map[string]bool
+	// name is the last name of an object.
+	name string
+	// items is the number of values that have started.
+	items int
+	// isValue tells that the next token is a value, not a name.
 	isValue bool
 }
 
+// place is where a token of a JSON text is: the text, and then the objects and
+// lists around the token, from the outside to the inside.
+type place []container
+
 // pass goes past the token.
 func (p *place) pass(token json.Token) error {
+	inside := &(*p)[len(*p)-one]
+
+	switch {
+	case token == json.Delim('}'), token == json.Delim(']'):
+		*p = (*p)[:len(*p)-one]
+
+		return nil
+	case !inside.isValue:
+		return p.passName(inside, fmt.Sprint(token))
+	default:
+	}
+
+	inside.items++
+	inside.isValue = inside.names == nil
+
 	switch token {
 	case json.Delim('{'):
-		p.open = append(p.open, names{})
-		p.isValue = false
+		*p = append(*p, container{
+			names: map[string]bool{}, name: "", items: none, isValue: false,
+		})
 	case json.Delim('['):
-		p.open = append(p.open, nil)
-	case json.Delim('}'), json.Delim(']'):
-		_, p.open = p.leave()
-		p.isValue = false
+		*p = append(*p, container{
+			names: nil, name: "", items: none, isValue: true,
+		})
 	default:
-		object, _ := p.leave()
-
-		return p.passText(object, token)
 	}
 
 	return nil
 }
 
-// leave returns the last of open, and the others.
-func (p *place) leave() (names, []names) {
-	const one = 1
-
-	last := len(p.open) - one
-
-	return p.open[last], p.open[:last]
-}
-
-// passText goes past a name or a value that is neither an object nor a list.
-func (p *place) passText(object names, token json.Token) error {
-	if object == nil {
-		return nil
+// passName goes past a name of the object.
+func (p *place) passName(object *container, name string) error {
+	if object.names[name] {
+		return p.at(&Error{Field: name, err: errTwice})
 	}
 
-	name, isText := token.(string)
-	if isText && !p.isValue {
-		if object[name] {
-			return fmt.Errorf("%w: %q", errTwice, name)
+	object.names[name] = true
+	object.name = name
+	object.isValue = true
+
+	return nil
+}
+
+// at puts the path of the innermost object before the path of an error.
+func (p *place) at(err error) error {
+	for _, around := range slices.Backward((*p)[one : len(*p)-one]) {
+		if around.names == nil {
+			err = inItem(around.items-one, err)
+		} else {
+			err = inField(around.name, err)
 		}
-
-		object[name] = true
 	}
 
-	p.isValue = !p.isValue
-
-	return nil
+	return err
 }

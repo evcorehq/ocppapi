@@ -18,8 +18,9 @@ option go_package = "github.com/evcorehq/ocppapi/admin;admin";
 //   - NOT_FOUND: no station has the station id.
 //   - ALREADY_EXISTS: CreateStation got the station id of a station that
 //     exists.
-//   - FAILED_PRECONDITION: SetSecurityProfile got profile 3 for a station
-//     without a certificate subject.
+//   - FAILED_PRECONDITION: SetSecurityProfile got profile 1 or 2 for a station
+//     without a password, or profile 3 for a station without a certificate
+//     subject.
 service AdministrationService {
   // CreateStation adds a station, so that it may connect.
   rpc CreateStation(CreateStationRequest) returns (CreateStationResponse);
@@ -31,8 +32,9 @@ service AdministrationService {
   rpc ListStations(ListStationsRequest) returns (ListStationsResponse);
 
   // SetSecurityProfile changes the security profile of a station by hand, to
-  // any profile. The engine uses it from the next connection on. Profile 3
-  // needs a certificate subject: call SetCertificateSubject first. A station
+  // any profile. The engine uses it from the next connection on. Profiles 1
+  // and 2 need a password: call SetAuthorizationKey first. Profile 3 needs a
+  // certificate subject: call SetCertificateSubject first. A station
   // that changes its own profile needs no call, because the engine records it:
   // after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
   // Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
@@ -47,8 +49,9 @@ service AdministrationService {
   // is set by hand. To change the password over OCPP, use the Command API:
   // ChangeConfiguration of AuthorizationKey in OCPP 1.6 (Security Whitepaper,
   // use case A01), and SetVariables of BasicAuthPassword in OCPP 2.0.1 and 2.1
-  // (Part 2, use case A01). When the station accepts it, the engine records
-  // the new password.
+  // (Part 2, use case A01). In OCPP 2.1, SetNetworkProfile can also carry a
+  // new password, in basicAuthPassword (Datatypes, section 2.71). When the
+  // station accepts it, the engine records the new password.
   rpc SetAuthorizationKey(SetAuthorizationKeyRequest) returns (SetAuthorizationKeyResponse);
 
   // SetCertificateSubject changes what the certificate of a station must
@@ -109,8 +112,13 @@ message CertificateSubject {
 
 // CreateStationRequest describes the station to add.
 message CreateStationRequest {
-  // Required. The station identity. It is 1 to 255 characters long and has
-  // no "/".
+  // Required. The station identity. It is 1 to 255 characters long, and has no
+  // "/" and no control character. The identity of a station of OCPP 2.0.1 or
+  // 2.1 has at most 48 characters and no ":" (Part 4, section 3.1.1). The
+  // engine does not check that here, because it learns the version when the
+  // station connects. A station of any version with a ":" in its identity
+  // cannot use a password, because the ":" ends the username (security profiles
+  // 1 and 2).
   string station_id = 1;
 
   // The security profile that the station must connect with, 0 to 3. Empty

@@ -30,7 +30,7 @@ type ChargePoint struct {
 	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// The status in the last BootNotification.conf that the engine sent.
-	// Unset (UNSPECIFIED) before the first one.
+	// Not set before the first one.
 	RegistrationStatus types.RegistrationStatus `protobuf:"varint,2,opt,name=registration_status,json=registrationStatus,proto3,enum=ocppapi.ocpp16.types.v1.RegistrationStatus" json:"registration_status,omitempty"`
 	// The last BootNotification.req of the Charge Point. Unset before the
 	// first one.

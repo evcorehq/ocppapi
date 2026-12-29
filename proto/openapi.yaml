@@ -38,7 +38,10 @@ openapiOptions:
 
             **Errors.** An error is a gRPC status in JSON: `code` is the number of
             the gRPC status code, and `message` tells what is wrong. The HTTP
-            status follows from the code:
+            status follows from the code. The error of an events path has the
+            status in `error`: `{"error": {"code": 3, "message": "..."}}`. When the
+            station answers a command with a CALLERROR, the code is ABORTED, and
+            `details` has one `command.CallError`.
 
             | gRPC status | HTTP status |
             | --- | --- |
@@ -47,6 +50,7 @@ openapiOptions:
             | PERMISSION_DENIED | 403 |
             | NOT_FOUND | 404 |
             | ALREADY_EXISTS, ABORTED | 409 |
+            | INTERNAL | 500 |
             | UNAVAILABLE | 503 |
             | DEADLINE_EXCEEDED | 504 |
           license:

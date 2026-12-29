@@ -44,8 +44,8 @@ service OperatorService {
   // stations have it in their URL.
   rpc RenameOperator(RenameOperatorRequest) returns (RenameOperatorResponse);
 
-  // SetOperatorDecider changes the address of the Decider of an operator. The
-  // engine uses it from the next message of a station on.
+  // SetOperatorDecider changes the address of the Decider of an operator, or
+  // removes it. The engine uses it from the next message of a station on.
   rpc SetOperatorDecider(SetOperatorDeciderRequest) returns (SetOperatorDeciderResponse);
 
   // ReplaceOperatorToken makes a new API token for an operator. The engine
@@ -151,9 +151,10 @@ message SetOperatorDeciderRequest {
   // Required. The operator id.
   string operator_id = 1;
 
-  // The address of the Decider service, as host:port. Empty: the engine gives
-  // the fallback answers of the spec.
-  string decider_address = 2;
+  // Required. The address of the Decider service, as host:port. An empty text
+  // removes the Decider: the engine then gives the fallback answers of the
+  // spec. A request without this field gets INVALID_ARGUMENT.
+  optional string decider_address = 2;
 }
 
 // SetOperatorDeciderResponse returns the operator.
