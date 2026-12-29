@@ -14,13 +14,9 @@ import (
 )
 
 const (
-	// The only service of the proto file.
-	firstService = 0
 	// The folders with the official schemas.
 	folder16 = "../internal/schemas/ocpp16/"
 	folder21 = "../internal/schemas/ocpp21/"
-	// The field that names the station in every request.
-	stationIDField protoreflect.FieldNumber = 1
 	// The fields that the API adds to a request and to a response.
 	stationID = "stationId"
 	exchange  = "exchange"
@@ -31,19 +27,12 @@ func only16() []string {
 	return []string{"ChangeConfiguration", "GetConfiguration", "GetDiagnostics"}
 }
 
-// methods returns the RPCs of the service.
-//
-//nolint:ireturn // protoreflect descriptors are interfaces
-func methods() protoreflect.MethodDescriptors {
-	return command.File_ocppapi_command_v1_command_proto.
-		Services().Get(firstService).Methods()
-}
-
 // Each request and response has the fields and the values of its JSON schema in
 // OCPP 2.1 (Part 3). The API adds the values of OCPP 1.6 to five enumerations.
 func TestCommandService_schemas(t *testing.T) {
 	t.Parallel()
 
+	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
 	notSupported := []string{"NotSupported"}
 	more := map[string][]string{
 		"ResetEnumType": {"Soft", "Hard"},
@@ -55,8 +44,8 @@ func TestCommandService_schemas(t *testing.T) {
 		"ChargingProfileStatusEnumType": notSupported,
 	}
 
-	for index := range methods().Len() {
-		method := methods().Get(index)
+	for index := range methods.Len() {
+		method := methods.Get(index)
 		name := string(method.Name())
 
 		request := folder21 + name + "Request.json"
@@ -80,6 +69,8 @@ func TestCommandService_schemas(t *testing.T) {
 func TestCommandService_messages(t *testing.T) {
 	t.Parallel()
 
+	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
+
 	files, err := os.ReadDir(folder21)
 	if err != nil {
 		t.Fatal(err)
@@ -89,7 +80,7 @@ func TestCommandService_messages(t *testing.T) {
 
 	for _, file := range files {
 		name, isRequest := strings.CutSuffix(file.Name(), "Request.json")
-		if isRequest && methods().ByName(protoreflect.Name(name)) == nil {
+		if isRequest && methods.ByName(protoreflect.Name(name)) == nil {
 			got = append(got, name)
 		}
 	}
@@ -121,14 +112,11 @@ func TestCommandService_messages(t *testing.T) {
 func TestRequests_names(t *testing.T) {
 	t.Parallel()
 
-	for index := range methods().Len() {
-		method := methods().Get(index)
+	testutil.CheckStationID(t, command.File_ocppapi_command_v1_command_proto)
 
-		field := method.Input().Fields().ByNumber(stationIDField)
-		if field == nil || field.JSONName() != stationID ||
-			field.Kind() != protoreflect.StringKind {
-			t.Errorf("%s: field 1 is not %s", method.Name(), stationID)
-		}
+	methods := testutil.Methods(t, command.File_ocppapi_command_v1_command_proto)
+	for index := range methods.Len() {
+		method := methods.Get(index)
 
 		if method.Input().Name() != method.Name()+"Request" ||
 			method.Output().Name() != method.Name()+"Response" {

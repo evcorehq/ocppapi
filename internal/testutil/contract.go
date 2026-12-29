@@ -16,6 +16,9 @@ import (
 // definitions is the prefix of a reference in a JSON schema.
 const definitions = "#/definitions/"
 
+// timestamp is the message of a dateTime.
+const timestamp protoreflect.FullName = "google.protobuf.Timestamp"
+
 // schema is the part of a JSON schema of the spec (Part 3) that the tests
 // read.
 type schema struct {
@@ -103,7 +106,7 @@ func (c checker) field(
 	switch {
 	case want.Enum != nil:
 		c.enum(t, got, name, want.Enum)
-	case want.Properties != nil && name != "CustomDataType":
+	case want.Properties != nil:
 		c.class(t, got, name, want)
 	default:
 		checkScalar(t, got, want, name)
@@ -199,21 +202,23 @@ func checkScalar(
 ) {
 	t.Helper()
 
-	switch {
-	case name != "" || want.Type == "":
-		if !specoption.IsJSON(got) {
-			t.Errorf("%s does not say that it holds JSON", got.FullName())
-		}
-	case want.Type == "number":
-		if !specoption.IsDecimal(got) {
-			t.Errorf("%s does not say that it is a decimal", got.FullName())
-		}
-	default:
+	anyJSON := name != "" || want.Type == ""
+	if specoption.IsJSON(got) != anyJSON {
+		t.Errorf("%s: holds JSON = %t", got.FullName(), !anyJSON)
+	}
+
+	decimal := want.Type == "number"
+	if specoption.IsDecimal(got) != decimal {
+		t.Errorf("%s: is a decimal = %t", got.FullName(), !decimal)
 	}
 
 	kind := kindOf(want)
 	if got.Kind() != kind {
 		t.Errorf("%s is a %s, want a %s", got.FullName(), got.Kind(), kind)
+	}
+
+	if got.Message() != nil && got.Message().FullName() != timestamp {
+		t.Errorf("%s is no %s", got.FullName(), timestamp)
 	}
 }
 

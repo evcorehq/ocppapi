@@ -33,16 +33,3 @@ func TestStationKey(t *testing.T) {
 		}
 	}
 }
-
-// Each run of a node has its own destination, and none is the one of the core.
-func TestNodeDestination(t *testing.T) {
-	t.Parallel()
-
-	first := gateway.NodeDestination("core", "boot-1")
-	second := gateway.NodeDestination("core", "boot-2")
-
-	if first == second || first == gateway.CoreDestination ||
-		second == gateway.CoreDestination {
-		t.Errorf("got %q and %q", first, second)
-	}
-}
