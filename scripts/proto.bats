@@ -138,8 +138,33 @@ commit() {
   run bash scripts/proto-check.sh "${events}"
   [ "${status}" -eq 1 ]
   [[ "${output}" == *"stored or queued"* ]]
-  [[ "$(<"${WIRE}.args")" == *"--path proto/a/events/v1/e.proto"* ]]
-  [[ "$(<"${WIRE}.args")" != *"d.proto"* ]]
+  [[ "$(<"${WIRE}.args")" == *"--path proto/a/events/v1"* ]]
+  [[ "$(<"${WIRE}.args")" != *"proto/a/data"* ]]
+}
+
+@test "check compares stored messages of a file with a new name" {
+  mkdir -p proto/a/events/v1
+  echo 'syntax = "proto3";' > proto/a/events/v1/e.proto
+  commit 'feat: events'
+  events="$(git rev-parse HEAD)"
+  git mv proto/a/events/v1/e.proto proto/a/events/v1/new.proto
+  echo 100 > "${WIRE}"
+  commit 'feat(proto)!: new name'
+  run bash scripts/proto-check.sh "${events}"
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"stored or queued"* ]]
+}
+
+@test "check fails when the stored messages are gone, also for a declared change" {
+  mkdir -p proto/a/events/v1
+  echo 'syntax = "proto3";' > proto/a/events/v1/e.proto
+  commit 'feat: events'
+  events="$(git rev-parse HEAD)"
+  git rm -q -r proto/a/events
+  commit 'feat(proto)!: no events'
+  run bash scripts/proto-check.sh "${events}"
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"proto/a/events/v1 is gone"* ]]
 }
 
 @test "check fails when buf cannot compare the stored messages" {

@@ -34,9 +34,11 @@ const (
     }
   }
 }`
-	// streamError is the schema of an error of a stream, around that of the
-	// status. grpc-gateway puts it in an object, as each message of the stream.
-	streamError = `{"type":"object","properties":{"error":%s}}`
+	// streamError is the schema of an error of a stream. Before the stream
+	// starts, it is the status. After that, grpc-gateway puts the status in an
+	// object, as each message of the stream.
+	streamError = `{"anyOf":[%[1]s,{"type":"object",` +
+		`"properties":{"error":%[1]s},"required":["error"]}]}`
 )
 
 // errorResponse returns the OpenAPI 3.1 form of the error of an operation,
@@ -53,7 +55,7 @@ func errorResponse(
 	}
 
 	return response{
-		Description: "An error: an object with a gRPC status, in JSON.",
+		Description: "An error: a gRPC status, or an object with it.",
 		Content:     content(fmt.Appendf(nil, streamError, schema)),
 	}
 }

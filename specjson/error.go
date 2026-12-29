@@ -39,7 +39,7 @@ func inField(name string, err error) error {
 	}
 
 	if !strings.HasPrefix(inner.Field, "[") {
-		name += "."
+		name += dot
 	}
 
 	return &Error{Field: name + inner.Field, err: inner.err}

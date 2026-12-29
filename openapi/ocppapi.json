@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "evcore OCPP engine API",
-    "description": "The REST API of the evcore OCPP engine. A CSMS uses it to manage its\ncharging stations, to send them OCPP commands and to read what they\nreported. The engine serves the same operations over gRPC and MCP.\n\n**Token.** Each request needs the API token, as\n`Authorization: Bearer \u003ctoken\u003e`. The token selects the operator.\n\n**Commands.** One command works on the stations of every OCPP version\nthat has the message. The names, the fields and the values are those\nof OCPP 2.1. A request does not tell the OCPP version: the engine\nknows it from the connection of the station, and sends the message in\nthat version. A response holds what the station said, and `exchange`\nshows the messages as they went over the wire.\n\n**Reports.** The events, the state and the transactions of a station\nhave the form of the OCPP version that it speaks. They are in\n`ocpp16`, `ocpp201` or `ocpp21`.\n\n**Values.** A value has the form of the OCPP spec: `OnIdle` for an\nenumeration, a number for a decimal, an RFC 3339 string for a\ndateTime, and any JSON value for a CustomDataType. A field without a\nvalue is left out. The engine refuses a field that a message does not\nhave.\n\n**Events.** An events path answers with a stream that does not end:\none JSON object on each line.\n\n**Errors.** An error is a gRPC status in JSON: `code` is the number of\nthe gRPC status code, and `message` tells what is wrong. The HTTP\nstatus follows from the code. The error of an events path has the\nstatus in `error`: `{\"error\": {\"code\": 3, \"message\": \"...\"}}`. When the\nstation answers a command with a CALLERROR, the code is ABORTED, and\n`details` has one `command.CallError`.\n\n| gRPC status | HTTP status |\n| --- | --- |\n| INVALID_ARGUMENT, FAILED_PRECONDITION | 400 |\n| UNAUTHENTICATED | 401 |\n| PERMISSION_DENIED | 403 |\n| NOT_FOUND | 404 |\n| ALREADY_EXISTS, ABORTED | 409 |\n| INTERNAL | 500 |\n| UNAVAILABLE | 503 |\n| DEADLINE_EXCEEDED | 504 |\n",
+    "description": "The REST API of the evcore OCPP engine. A CSMS uses it to manage its\ncharging stations, to send them OCPP commands and to read what they\nreported. The engine serves the same operations over gRPC and MCP.\n\n**Token.** Each request needs the API token, as\n`Authorization: Bearer \u003ctoken\u003e`. The token selects the operator.\n\n**Commands.** One command works on the stations of every OCPP version\nthat has the message. The names, the fields and the values are those\nof OCPP 2.1. A request does not tell the OCPP version: the engine\nknows it from the connection of the station, and sends the message in\nthat version. A response holds what the station said, and `exchange`\nshows the messages as they went over the wire.\n\n**Reports.** The events, the state and the transactions of a station\nhave the form of the OCPP version that it speaks. They are in\n`ocpp16`, `ocpp201` or `ocpp21`.\n\n**Values.** A value has the form of the OCPP spec: `OnIdle` for an\nenumeration, a number for a decimal, an RFC 3339 string for a\ndateTime, and any JSON value for a CustomDataType. A field without a\nvalue is left out. The engine refuses a field that a message does not\nhave.\n\n**Events.** An events path answers with a stream that does not end:\none JSON object on each line.\n\n**Errors.** An error is a gRPC status in JSON: `code` is the number of\nthe gRPC status code, and `message` tells what is wrong. The HTTP\nstatus follows from the code. An events path can also put the status\nin `error`: `{\"error\": {\"code\": 3, \"message\": \"...\"}}`. It does so for\neach error after the stream has started. When the station answers a\ncommand with a CALLERROR, the code is ABORTED, and `details` has one\n`command.CallError`.\n\n| gRPC status | HTTP status |\n| --- | --- |\n| INVALID_ARGUMENT, FAILED_PRECONDITION | 400 |\n| UNAUTHENTICATED | 401 |\n| PERMISSION_DENIED | 403 |\n| NOT_FOUND | 404 |\n| ALREADY_EXISTS, ABORTED | 409 |\n| INTERNAL | 500 |\n| UNAVAILABLE | 503 |\n| DEADLINE_EXCEEDED | 504 |\n",
     "version": "v1",
     "license": {
       "name": "MIT",
@@ -96,16 +96,26 @@
             }
           },
           "default": {
-            "description": "An error: an object with a gRPC status, in JSON.",
+            "description": "An error: a gRPC status, or an object with it.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
+                  "anyOf": [
+                    {
                       "$ref": "#/components/schemas/google.rpc.Status"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "$ref": "#/components/schemas/google.rpc.Status"
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
                     }
-                  }
+                  ]
                 }
               }
             }

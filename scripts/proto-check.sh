@@ -70,13 +70,19 @@ stop_on_failure() {
 }
 
 # The events are in the outbox and the webhook queue of a program, with the
-# types in them. The gateway queues its frames.
+# types in them. The gateway queues its frames. The paths are directories, so
+# that a file with a new name is compared too.
 stored=()
-while IFS= read -r file; do
-  if [[ "${file}" =~ /(events|types|messages|gateway)/v1/[^/]+\.proto$ && -e "${file}" ]]; then
-    stored+=(--path "${file}")
+while IFS= read -r directory; do
+  if [[ ! "${directory}" =~ /(events|types|messages|gateway)/v1$ ]]; then
+    continue
   fi
-done <<<"${files}"
+  if [[ ! -d "${directory}" ]]; then
+    echo "::error::${directory} is gone: a program cannot read its stored or queued messages of ${base} any more."
+    exit 1
+  fi
+  stored+=(--path "${directory}")
+done < <(grep '\.proto$' <<<"${files}" | sed 's|/[^/]*$||' | sort -u)
 
 if ((${#stored[@]} > 0)); then
   wire='{"version":"v2","modules":[{"path":"proto"}],"breaking":{"use":["WIRE_JSON"]}}'
