@@ -55,7 +55,7 @@ func (s source) schedule() fields {
 
 	moved := fields{}
 
-	s.need("chargingRateUnit")
+	s.need("chargingRateUnit", list)
 	s.omit("id")
 	s.keep(moved, "duration", "startSchedule", "chargingRateUnit",
 		"minChargingRate")

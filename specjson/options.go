@@ -57,3 +57,15 @@ func mayOmit(field protoreflect.FieldDescriptor) bool {
 	return field.HasPresence() || field.IsList() ||
 		field.Kind() == protoreflect.EnumKind
 }
+
+// mayBeEmpty reports whether the list may be there without an item. The spec
+// allows no empty field (OCPP-J 2.1, section 4.1.5), and an empty list can mean
+// more than its caller wants: ClearTariffs without ids clears every tariff
+// (I10.FR.01). The lists of GetConfiguration may be empty (OCPP 1.6, section
+// 5.8), and so may those that are not of the spec.
+func mayBeEmpty(list protoreflect.FieldDescriptor) bool {
+	message := list.ContainingMessage()
+
+	return !isOfVersion(message) ||
+		strings.HasPrefix(string(message.Name()), "GetConfiguration")
+}

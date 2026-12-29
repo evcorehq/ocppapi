@@ -2,16 +2,16 @@ package specjson
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
-	"math"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -20,8 +20,14 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-// base10 is the base of the numbers of JSON.
-const base10 = 10
+const (
+	// none is the length of an empty list.
+	none = 0
+	// zero is the digit that changes no value at the ends of a number.
+	zero = "0"
+	// maxDigits is the length of the largest uint32.
+	maxDigits = 10
+)
 
 var (
 	errUnknown  = errors.New("the message has no such field")
@@ -31,6 +37,14 @@ var (
 	errDateTime = errors.New("not a dateTime")
 	errUTF8     = errors.New("not UTF-8")
 	errObject   = errors.New("not a JSON object")
+	errEmpty    = errors.New("a list without items: leave the field out")
+)
+
+// strictDateTime is the date-time of RFC 3339, section 5.6. The package time
+// takes a comma, an hour of one digit and an offset of a day too.
+var strictDateTime = regexp.MustCompile(
+	`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?` +
+		`(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$`,
 )
 
 // Unmarshal sets message from JSON in the form of the spec. It clears the
@@ -52,12 +66,12 @@ func Unmarshal(text []byte, message proto.Message) error {
 		return nil
 	}
 
-	// The decoder of Go would replace a wrong byte in silence.
-	if !utf8.Valid(text) {
-		return &Error{Field: "", err: errUTF8}
+	err := checkText(text)
+	if err != nil {
+		return &Error{Field: "", err: err}
 	}
 
-	err := fromObject(text, reflected)
+	err = fromObject(text, reflected)
 
 	var inner *Error
 	if err == nil || errors.As(err, &inner) {
@@ -142,6 +156,10 @@ func setList(
 		return err
 	}
 
+	if len(items) == none && !mayBeEmpty(field) {
+		return errEmpty
+	}
+
 	for index, item := range items {
 		value, err := fromValue(list.NewElement(), field, item)
 		if err != nil {
@@ -203,19 +221,39 @@ func scalar[T any](text json.RawMessage) (T, error) {
 // integer returns text without a fraction or an exponent when its value is an
 // integer. The schemas of OCPP are JSON Schema draft 6, where 100.0 and 1e2 are
 // integers (json-schema-validation-01, section 6.25). Any other text stays as
-// it is.
+// it is. It reads the digits, because a float would round them.
 func integer(text json.RawMessage) json.RawMessage {
-	if !bytes.ContainsAny(text, ".eE") {
+	if !isNumber(text) || !bytes.ContainsAny(text, ".eE") {
 		return text
 	}
 
-	value, err := scalar[float64](text)
-	if err != nil || value != math.Trunc(value) ||
-		math.Abs(value) > math.MaxUint32 {
+	number, negative := strings.CutPrefix(strings.ToLower(string(text)), "-")
+	mantissa, power, _ := strings.Cut(number, "e")
+	whole, fraction, _ := strings.Cut(mantissa, ".")
+
+	// The value is 0.digits times ten to the power of point.
+	digits := strings.TrimLeft(whole+fraction, zero)
+	point := len(digits) - len(fraction)
+	digits = strings.TrimRight(digits, zero)
+
+	if digits == "" {
+		return json.RawMessage(zero)
+	}
+
+	// A power that is no int makes no number that a field can hold.
+	exponent, err := strconv.Atoi(cmp.Or(power, zero))
+
+	point += exponent
+	if err != nil || point < len(digits) || point > maxDigits {
 		return text
 	}
 
-	return strconv.AppendInt(nil, int64(value), base10)
+	digits += strings.Repeat(zero, point-len(digits))
+	if negative {
+		digits = "-" + digits
+	}
+
+	return json.RawMessage(digits)
 }
 
 func isNull(text json.RawMessage) bool {
@@ -251,21 +289,19 @@ func fromText(
 }
 
 // fromDateTime returns the Timestamp of a dateTime (RFC 3339, section 5.6). The
-// letters T and Z may be small ones there, which the package time refuses. It
-// takes a comma before the fraction, which the RFC does not have.
+// letters T and Z may be small ones there, which the package time refuses.
 func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
 	value, err := scalar[string](text)
 	if err != nil {
 		return protoreflect.Value{}, err
 	}
 
-	if strings.Contains(value, ",") {
+	value = strings.ToUpper(value)
+	if !strictDateTime.MatchString(value) {
 		return protoreflect.Value{}, errDateTime
 	}
 
-	var moment time.Time
-
-	err = moment.UnmarshalText([]byte(strings.ToUpper(value)))
+	moment, err := time.Parse(time.RFC3339, value)
 	if err != nil {
 		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
 	}
