@@ -12,13 +12,16 @@ with the section names of Conventional Changelog. The project follows
 
 - The JSON of the Administration API leaves out a message field that has no
   value, such as `certificateSubject`. It wrote `null` before.
+- The packages `types` hold only the datatypes that a message of an API uses. 76
+  others are gone: 64 of OCPP 2.0.1, 5 of OCPP 2.1 and 7 of OCPP 1.6, with the
+  option `encoding` of OCPP 1.6. The Command API has them in `ocpp21/types` and
+  in `command`.
 
 ### Features
 
 - TriggerMessage takes `SignedFirmwareStatusNotification`, for OCPP 1.6 only:
   ExtendedTriggerMessage with FirmwareStatusNotification (Security Whitepaper,
   section 6.16).
-
 - `CreateStationResponse` and `SetAuthorizationKeyResponse` have
   `basic_auth_password`: the password that the engine made, in the form of OCPP
   2.0.1 and 2.1 (Part 2, A00.FR.205). `authorization_key` holds the same
@@ -51,6 +54,8 @@ with the section names of Conventional Changelog. The project follows
   SetNetworkProfile.
 - The example of the Gateway contract sends a `CoreInput`, as the queue needs.
   The one of Authorize compares an idTag without case (OCPP 1.6, section 7.28).
+- `make proto` deletes the Go code of a service or a proto that is gone.
+  `make proto-check` accepts a change that is not committed yet.
 - The website shows the introduction of the types of each OCPP version, gives
   the spec value of an enumeration more room, and names the type of an argument
   that takes any JSON value.

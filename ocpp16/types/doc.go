@@ -13,7 +13,6 @@
 //
 //	Spec          Here
 //	integer       int32
-//	decimal       string, the decimal text, never a float
 //	dateTime      google.protobuf.Timestamp
 //	CiString      string
 //	optional      proto3 optional field or message field

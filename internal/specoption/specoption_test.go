@@ -24,7 +24,7 @@ func TestValue(t *testing.T) {
 	for want, enum := range map[string]protoreflect.EnumDescriptor{
 		"Accepted":  types16.AuthorizationStatus(unspecified).Descriptor(),
 		"Alerting":  types201.EventTriggerEnumType(unspecified).Descriptor(),
-		"Immediate": types21.ResetEnumType(unspecified).Descriptor(),
+		"BatteryIn": types21.BatterySwapEventEnumType(unspecified).Descriptor(),
 	} {
 		_, found := specoption.Value(enum.Values().ByNumber(unspecified))
 		if found {
@@ -58,7 +58,6 @@ func TestEncoding(t *testing.T) {
 	t.Parallel()
 
 	for _, message := range []protoreflect.ProtoMessage{
-		new(types16.ChargingSchedule),
 		new(types201.ChargingScheduleType),
 		new(types21.ChargingScheduleType),
 	} {

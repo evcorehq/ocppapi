@@ -53,7 +53,7 @@ const source = `{
       "type": "string",
 "description": "- CONTROL_MODE_ENUM_TYPE_UNSPECIFIED: No.\n - CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL: S.\n - x"
     },
-    "ocppapi.ocpp16.types.v1.ChargingSchedulePeriod": {
+    "ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType": {
       "type": "object",
       "properties": {"limit": {"type": "string"}}
     },
@@ -124,7 +124,7 @@ const want = `{
       "type": "string",
       "enum": ["ScheduledControl", "DynamicControl"],
       "description": "- ScheduledControl: S.\n - x"
-    }, "ocpp16.types.ChargingSchedulePeriod": {
+    }, "ocpp21.types.ChargingSchedulePeriodType": {
       "type": "object",
       "properties": {"limit": {"type": "number"}}
     }, "command.ResetBody": {
