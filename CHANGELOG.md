@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.7.0] - 2026-12-29
+
 ### ⚠ BREAKING CHANGES
 
 - The JSON of the Administration API leaves out a message field that has no
