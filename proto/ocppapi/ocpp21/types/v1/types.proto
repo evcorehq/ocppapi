@@ -225,7 +225,7 @@ message APNType {
   optional string apn_password = 3 [debug_redact = true];
 
   // Optional. SIM card pin code.
-  optional int32 sim_pin = 4;
+  optional int32 sim_pin = 4 [debug_redact = true];
 
   // Optional. Preferred network, written as MCC and MNC concatenated. See
   // note. At most 6 characters.
@@ -2667,7 +2667,7 @@ message SetVariableDataType {
   // SetVariableData.attributeValue and VariableCharacteristics.valuesList.
   // The max size of these values will always remain equal. At most 2500
   // characters.
-  string attribute_value = 2;
+  string attribute_value = 2 [debug_redact = true];
 
   // Required. The component for which the variable data is set.
   ComponentType component = 3;

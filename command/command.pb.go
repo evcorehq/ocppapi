@@ -466,7 +466,7 @@ type Exchange struct {
 	OcppVersion string `protobuf:"bytes,1,opt,name=ocpp_version,json=ocppVersion,proto3" json:"ocpp_version,omitempty"`
 	// The Action of the CALL, for example "RemoteStartTransaction".
 	Action string `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
-	// The Payload of the CALL, as JSON text.
+	// The Payload of the CALL, as JSON text. It can hold a new password.
 	Request string `protobuf:"bytes,3,opt,name=request,proto3" json:"request,omitempty"`
 	// The Payload of the CALLRESULT, as JSON text.
 	Response string `protobuf:"bytes,4,opt,name=response,proto3" json:"response,omitempty"`
@@ -1399,7 +1399,8 @@ type ChangeConfigurationRequest struct {
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
 	// Required. The name of the configuration setting to change (CiString50).
 	Key string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
-	// Required. The new value (CiString500).
+	// Required. The new value (CiString500). It is a password for the key
+	// AuthorizationKey.
 	Value         string `protobuf:"bytes,3,opt,name=value,proto3" json:"value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9552,11 +9553,11 @@ var File_ocppapi_command_v1_command_proto protoreflect.FileDescriptor
 
 const file_ocppapi_command_v1_command_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/command/v1/command.proto\x12\x12ocppapi.command.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a#ocppapi/ocpp21/types/v1/types.proto\"\xa1\x01\n" +
+	" ocppapi/command/v1/command.proto\x12\x12ocppapi.command.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a#ocppapi/ocpp21/types/v1/types.proto\"\xa4\x01\n" +
 	"\bExchange\x12!\n" +
 	"\focpp_version\x18\x01 \x01(\tR\vocppVersion\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x1e\n" +
-	"\arequest\x18\x03 \x01(\tB\x04\x90\xb5\x18\x02R\arequest\x12 \n" +
+	"\x06action\x18\x02 \x01(\tR\x06action\x12!\n" +
+	"\arequest\x18\x03 \x01(\tB\a\x90\xb5\x18\x02\x80\x01\x01R\arequest\x12 \n" +
 	"\bresponse\x18\x04 \x01(\tB\x04\x90\xb5\x18\x02R\bresponse\x12\x18\n" +
 	"\aomitted\x18\x05 \x03(\tR\aomitted\"\xbe\x03\n" +
 	"\x15CompositeScheduleType\x12\x1c\n" +
@@ -9652,12 +9653,12 @@ const file_ocppapi_command_v1_command_proto_rawDesc = "" +
 	"\vcustom_data\x18\x03 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
 	"customData\x88\x01\x01\x128\n" +
 	"\bexchange\x18\x04 \x01(\v2\x1c.ocppapi.command.v1.ExchangeR\bexchangeB\x0e\n" +
-	"\f_custom_data\"c\n" +
+	"\f_custom_data\"h\n" +
 	"\x1aChangeConfigurationRequest\x12\x1d\n" +
 	"\n" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12\x10\n" +
-	"\x03key\x18\x02 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x03 \x01(\tR\x05value\"\x98\x01\n" +
+	"\x03key\x18\x02 \x01(\tR\x03key\x12\x19\n" +
+	"\x05value\x18\x03 \x01(\tB\x03\x80\x01\x01R\x05value\"\x98\x01\n" +
 	"\x1bChangeConfigurationResponse\x12?\n" +
 	"\x06status\x18\x01 \x01(\x0e2'.ocppapi.command.v1.ConfigurationStatusR\x06status\x128\n" +
 	"\bexchange\x18\x02 \x01(\v2\x1c.ocppapi.command.v1.ExchangeR\bexchange\"\xdf\x01\n" +

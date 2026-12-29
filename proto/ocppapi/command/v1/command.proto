@@ -461,8 +461,11 @@ message Exchange {
   // The Action of the CALL, for example "RemoteStartTransaction".
   string action = 2;
 
-  // The Payload of the CALL, as JSON text.
-  string request = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+  // The Payload of the CALL, as JSON text. It can hold a new password.
+  string request = 3 [
+    (ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON,
+    debug_redact = true
+  ];
 
   // The Payload of the CALLRESULT, as JSON text.
   string response = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
@@ -793,8 +796,9 @@ message ChangeConfigurationRequest {
   // Required. The name of the configuration setting to change (CiString50).
   string key = 2;
 
-  // Required. The new value (CiString500).
-  string value = 3;
+  // Required. The new value (CiString500). It is a password for the key
+  // AuthorizationKey.
+  string value = 3 [debug_redact = true];
 }
 
 // ChangeConfigurationResponse is ChangeConfiguration.conf (OCPP 1.6, section

@@ -512,7 +512,7 @@ type StopTransactionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The Charge Point identity (OCPP-J 1.6, section 3.1.1).
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Optional in the spec, always set here: the identifier that requested to
+	// Required here, optional in the spec: the identifier that requested to
 	// stop the transaction (IdToken, CiString20). The engine calls the
 	// Decider only when the Charge Point sent one.
 	IdTag string `protobuf:"bytes,2,opt,name=id_tag,json=idTag,proto3" json:"id_tag,omitempty"`

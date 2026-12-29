@@ -4,10 +4,12 @@ package testutil
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"slices"
 	"strings"
 	"testing"
+	"unicode"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -29,6 +31,8 @@ type schema struct {
 	Required    []string          `json:"required"`
 	Properties  map[string]schema `json:"properties"`
 	Items       *schema           `json:"items"`
+	MaxLength   *int              `json:"maxLength"`
+	MaxItems    *int              `json:"maxItems"`
 	Definitions map[string]schema `json:"definitions"`
 }
 
@@ -40,10 +44,12 @@ type checker struct {
 	// checked holds the datatypes compared so far, because some of them
 	// appear more than once.
 	checked map[protoreflect.FullName]bool
+	// comments holds the comments of the protos read so far, by their path.
+	comments map[string]comments
 }
 
 // message compares a proto message with its schema: the same fields, with the
-// JSON names of the spec. skip is the number of fields that the API adds.
+// JSON names of the spec. Only one of the two has a field of skip.
 func (c checker) message(
 	t *testing.T,
 	got protoreflect.MessageDescriptor,
@@ -59,30 +65,48 @@ func (c checker) message(
 	c.checked[got.FullName()] = true
 
 	fields := got.Fields()
+	differ := slices.Collect(maps.Keys(want.Properties))
 
 	for index := range fields.Len() {
 		field := fields.Get(index)
-		name := field.JSONName()
 
-		if slices.Contains(skip, name) {
-			continue
-		}
-
-		property, found := want.Properties[name]
+		property, found := want.Properties[field.JSONName()]
 		if !found {
-			t.Errorf("%s is not a field of the spec", field.FullName())
+			differ = append(differ, field.JSONName())
 
 			continue
 		}
 
-		checkPresence(t, field, want)
+		differ = slices.DeleteFunc(differ, func(name string) bool {
+			return name == field.JSONName()
+		})
+		comment := c.commentOf(t, field)
+
+		checkPresence(t, field, want, comment)
+		checkComment(t, field, want, comment)
 		c.field(t, field, property)
 	}
 
-	if fields.Len() != len(want.Properties)+len(skip) {
-		t.Errorf("%s has %d fields, want %d", got.FullName(), fields.Len(),
-			len(want.Properties)+len(skip))
+	slices.Sort(differ)
+
+	if !slices.Equal(differ, slices.Sorted(slices.Values(skip))) {
+		t.Errorf("%s: only the API or only the spec has %v, want %v",
+			got.FullName(), differ, skip)
 	}
+}
+
+// commentOf returns the comment of a field in its proto.
+func (c checker) commentOf(
+	t *testing.T, field protoreflect.FieldDescriptor,
+) string {
+	t.Helper()
+
+	path := field.ParentFile().Path()
+	if c.comments[path] == nil {
+		c.comments[path] = commentsOf(t, field.ParentFile())
+	}
+
+	return c.comments[path][field.FullName()]
 }
 
 // field compares one field with its property.
@@ -131,9 +155,10 @@ func (c checker) class(
 }
 
 // checkPresence checks that a list of the class is a list in the API, and
-// that an optional field of the class is optional.
+// that a field is optional in the API when it is in the class.
 func checkPresence(
 	t *testing.T, got protoreflect.FieldDescriptor, class schema,
+	comment string,
 ) {
 	t.Helper()
 
@@ -143,8 +168,16 @@ func checkPresence(
 		t.Errorf("%s: list = %t", got.FullName(), got.IsList())
 	}
 
-	if losesOptional(got) && !slices.Contains(class.Required, name) {
+	required := slices.Contains(class.Required, name)
+
+	if losesOptional(got) && !required &&
+		!strings.HasPrefix(comment, requiredHere) {
 		t.Errorf("%s is optional in the spec", got.FullName())
+	}
+
+	if got.HasOptionalKeyword() && required &&
+		!strings.HasPrefix(comment, onlyIn2) {
+		t.Errorf("%s is required in the spec", got.FullName())
 	}
 }
 
@@ -153,6 +186,40 @@ func checkPresence(
 func losesOptional(field protoreflect.FieldDescriptor) bool {
 	return !field.IsList() && field.Kind() != protoreflect.EnumKind &&
 		!field.HasPresence()
+}
+
+// checkValueNames checks that the name of each value in the proto is its spec
+// value, so that no two are swapped.
+func checkValueNames(t *testing.T, enum protoreflect.EnumDescriptor) {
+	t.Helper()
+
+	for index := range enum.Values().Len() {
+		value := enum.Values().Get(index)
+
+		text, found := specoption.Value(value)
+		if !found {
+			continue
+		}
+
+		if letters(string(value.Name())) !=
+			letters(string(enum.Name())+text) {
+			t.Errorf("%s has the spec value %q", value.FullName(), text)
+		}
+	}
+}
+
+// letters returns the letters and the digits of a name in upper case. The names
+// of the protos and of the spec separate their words in different ways.
+func letters(name string) string {
+	const none = -1
+
+	return strings.Map(func(char rune) rune {
+		if unicode.IsLetter(char) || unicode.IsDigit(char) {
+			return unicode.ToUpper(char)
+		}
+
+		return none
+	}, name)
 }
 
 // enum checks that an enumeration holds UNSPECIFIED and then the spec values.
@@ -169,12 +236,22 @@ func (c checker) enum(
 		return
 	}
 
+	checkValueNames(t, enum)
+
 	got := specValues(enum)
 	want = slices.Concat(want, c.more[string(enum.Name())])
 
-	// Some schemas list the same values in another order.
+	// Some schemas list the same values in another order. Those of OCPP 1.6
+	// have Celsius with a spelling mistake too, or only that (errata v1.0, item
+	// 2.1).
+	for index, value := range want {
+		//nolint:misspell // the schemas have the mistake.
+		want[index] = strings.ReplaceAll(value, "Celcius", "Celsius")
+	}
+
 	slices.Sort(got)
 	slices.Sort(want)
+	want = slices.Compact(want)
 
 	if !slices.Equal(got, want) {
 		t.Errorf("%s = %q, want %q", enum.FullName(), got, want)
@@ -238,8 +315,9 @@ func specValues(enum protoreflect.EnumDescriptor) []string {
 }
 
 // CheckMessage compares a message with the schema in the file: the same
-// fields, with the JSON names of the spec. more holds the values that the API
-// adds to an enumeration, by its name. skip are the fields that the API adds.
+// fields, with the JSON names of the spec, and what their comments say of them.
+// more holds the values that the API adds to an enumeration, by its name. skip
+// are the fields that only the API has, or only the spec.
 func CheckMessage(
 	t *testing.T,
 	file string,
@@ -266,5 +344,6 @@ func CheckMessage(
 		definitions: want.Definitions,
 		more:        more,
 		checked:     map[protoreflect.FullName]bool{},
+		comments:    map[string]comments{},
 	}.message(t, message, want, skip...)
 }

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -66,21 +67,35 @@ func names() map[string]string {
 	}
 }
 
-// The API can say every status that a station of OCPP 1.6 can answer.
-func TestResponse_everyStatus(t *testing.T) {
-	t.Parallel()
+// answers returns the names of the messages whose answer comes from the
+// station. The other answers with a status are those of the CSMS.
+func answers(t *testing.T) []string {
+	t.Helper()
 
 	files, err := filepath.Glob(directory + "*" + suffix)
 	if err != nil || files == nil {
 		t.Fatalf("no schemas: %v", err)
 	}
 
-	for _, file := range files {
-		action := strings.TrimSuffix(filepath.Base(file), suffix)
+	names := make([]string, len(files))
+	for index, file := range files {
+		names[index] = strings.TrimSuffix(filepath.Base(file), suffix)
+	}
+
+	return slices.DeleteFunc(names, func(name string) bool {
+		return name == "BootNotification" || name == "SignCertificate"
+	})
+}
+
+// The API can say every status that a station of OCPP 1.6 can answer.
+func TestResponse_everyStatus(t *testing.T) {
+	t.Parallel()
+
+	for _, action := range answers(t) {
 		t.Run(action, func(t *testing.T) {
 			t.Parallel()
 
-			for _, status := range statuses(t, file) {
+			for _, status := range statuses(t, directory+action+suffix) {
 				checkStatus(t, action, status)
 			}
 		})

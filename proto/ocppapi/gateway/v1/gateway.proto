@@ -65,7 +65,7 @@ message CoreInput {
     // the CSMS that waits for its turn. It uses the key of the station, so it
     // keeps its place between the frames. Only the core knows its format. A
     // gateway never sends it.
-    bytes core_message = 3;
+    bytes core_message = 3 [debug_redact = true];
   }
 }
 
@@ -273,8 +273,8 @@ message FrameHandled {
 // station.
 message Send {
   // The payload of the frame, byte for byte. The gateway sends it as a text
-  // frame and does not change it.
-  bytes data = 1;
+  // frame and does not change it. It can hold a new password of the station.
+  bytes data = 1 [debug_redact = true];
 }
 
 // Closed tells the core that the socket closed, by either side or because

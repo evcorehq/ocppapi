@@ -101,3 +101,15 @@ func redacted(
 
 	return found
 }
+
+// A caller that forgets the security profile must not set it to 0, the one
+// without a password. So the server can tell that it was not sent.
+func TestSetSecurityProfile_profileHasPresence(t *testing.T) {
+	t.Parallel()
+
+	field := new(admin.SetSecurityProfileRequest).ProtoReflect().Descriptor().
+		Fields().ByName("security_profile")
+	if !field.HasPresence() {
+		t.Errorf("%s has no presence", field.FullName())
+	}
+}
