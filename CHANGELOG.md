@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.8.0] - 2026-12-29
+
 ### ⚠ BREAKING CHANGES
 
 - `specjson.Unmarshal` refuses an empty list. The spec does not allow an empty
@@ -67,6 +69,8 @@ with the section names of Conventional Changelog. The project follows
 
 - On macOS too, `make test-coverage` fails when a test fails, and
   `make test-bench` when a benchmark fails.
+- `make proto-check` fails for a base commit that does not exist, and when buf
+  itself fails. Both could pass before.
 
 ## [v0.7.0] - 2026-12-29
 
