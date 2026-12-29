@@ -6,10 +6,10 @@
 #      change that is not committed yet is no error.
 #   3. buf breaking finds no breaking change against a base git ref, given as
 #      the first argument. With no argument, or a base that has no protos
-#      yet, this check is skipped. A change that declares itself breaking in
-#      a commit message, as "type!:" in the subject or with a "BREAKING
-#      CHANGE:" footer, passes with a notice, as in the API diff of the CI
-#      workflow.
+#      yet, this check is skipped. A base that does not exist is an error. A
+#      change that declares itself breaking in a commit message, as "type!:"
+#      in the subject or with a "BREAKING CHANGE:" footer, passes with a
+#      notice, as in the API diff of the CI workflow.
 #
 # buf and the protoc plugins must be on PATH. make proto-check
 # installs them at the pinned versions and runs this script.
@@ -45,14 +45,28 @@ if [[ -z "${base}" ]]; then
   exit 0
 fi
 
-if ! git ls-tree -r --name-only "${base}" -- proto | grep -q '\.proto$'; then
+if ! git rev-parse --verify --quiet "${base}^{commit}" >/dev/null; then
+  echo "::error::There is no commit ${base} to compare the protos with."
+  exit 1
+fi
+
+if [[ "$(git ls-tree -r --name-only "${base}" -- proto)" != *.proto* ]]; then
   echo "The base ${base} has no .proto files: skipping buf breaking."
   exit 0
 fi
 
-if buf breaking --against ".git#ref=${base}"; then
+status=0
+buf breaking --against ".git#ref=${base}" || status=$?
+if ((status == 0)); then
   echo "No breaking change against ${base}."
   exit 0
+fi
+
+# buf exits with 100 for a breaking change, and with another code for a failure
+# of its own.
+if ((status != 100)); then
+  echo "::error::buf could not compare the protos with ${base}."
+  exit 1
 fi
 
 subjects="$(git log --format='%s' "${base}..HEAD")"

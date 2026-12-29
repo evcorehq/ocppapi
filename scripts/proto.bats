@@ -2,7 +2,8 @@
 #
 # Tests of proto-generate.sh and proto-check.sh. Each test runs in a temporary
 # repository. buf and go are fakes on PATH: "buf generate" writes the files of
-# ${FILES}, and "buf breaking" fails when ${BREAKS} exists.
+# ${FILES}, and "buf breaking" exits with the code in ${BREAKS}, if it exists.
+# The code of buf for a breaking change is 100.
 
 setup() {
   export FILES="${BATS_TEST_TMPDIR}/files"
@@ -15,7 +16,7 @@ setup() {
 #!/usr/bin/env bash
 case "$1" in
   generate) cp -R "${FILES}/." "$3" ;;
-  breaking) [[ ! -e "${BREAKS}" ]] ;;
+  breaking) [[ ! -e "${BREAKS}" ]] || exit "$(<"${BREAKS}")" ;;
 esac
 EOF
   printf '#!/usr/bin/env bash\ncat\n' > "${FAKEBIN}/go"
@@ -96,7 +97,7 @@ commit() {
 }
 
 @test "check fails for a breaking change that no commit declares" {
-  touch "${BREAKS}"
+  echo 100 > "${BREAKS}"
   commit $'feat: more\n\nfix!: is not a subject here'
   run bash scripts/proto-check.sh "${BASE}"
   [ "${status}" -eq 1 ]
@@ -104,15 +105,43 @@ commit() {
 }
 
 @test "check passes a breaking change with a mark in the subject" {
-  touch "${BREAKS}"
+  echo 100 > "${BREAKS}"
   commit 'feat(proto)!: less'
   run bash scripts/proto-check.sh "${BASE}"
   [ "${status}" -eq 0 ]
 }
 
 @test "check passes a breaking change with a footer" {
-  touch "${BREAKS}"
+  echo 100 > "${BREAKS}"
   commit $'feat: less\n\nBREAKING CHANGE: a is gone.'
   run bash scripts/proto-check.sh "${BASE}"
   [ "${status}" -eq 0 ]
+}
+
+@test "check fails when buf cannot compare, also for a declared change" {
+  echo 1 > "${BREAKS}"
+  commit 'feat(proto)!: less'
+  run bash scripts/proto-check.sh "${BASE}"
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"could not compare"* ]]
+}
+
+@test "check fails for a base that does not exist" {
+  run bash scripts/proto-check.sh no-such-ref
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"no commit no-such-ref"* ]]
+}
+
+@test "check skips the comparison for a base without protos" {
+  echo 100 > "${BREAKS}"
+  empty="$(git commit-tree -m empty "$(git hash-object -t tree /dev/null)")"
+  run bash scripts/proto-check.sh "${empty}"
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"has no .proto files"* ]]
+}
+
+@test "check passes without a breaking change" {
+  run bash scripts/proto-check.sh "${BASE}"
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"No breaking change"* ]]
 }
