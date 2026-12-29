@@ -4162,8 +4162,8 @@ enum CostDimensionEnumType {
   // Not a spec value.
   COST_DIMENSION_ENUM_TYPE_UNSPECIFIED = 0;
   // Total amount of energy (dis-)charged during this charging period, defined
-  // in Wh (kiloWatt-hours). When negative, more energy was feed into the grid
-  // then charged into the EV.
+  // in Wh (watt-hours; the spec writes "kiloWatt-hours"). When negative, more
+  // energy was feed into the grid then charged into the EV.
   COST_DIMENSION_ENUM_TYPE_ENERGY = 1 [(spec_value) = "Energy"];
   // Sum of the maximum current over all phases, reached during this charging
   // period, defined in A (Ampere).
@@ -4190,11 +4190,13 @@ enum CostKindEnumType {
   COST_KIND_ENUM_TYPE_UNSPECIFIED = 0;
   // Absolute value. Carbon Dioxide emissions, in grams per kWh.
   COST_KIND_ENUM_TYPE_CARBON_DIOXIDE_EMISSION = 1 [(spec_value) = "CarbonDioxideEmission"];
-  // Relative value. Percentage of renewable generation within total
-  // generation.
-  COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE = 2 [(spec_value) = "RelativePricePercentage"];
   // Relative value. Price per kWh, as percentage relative to the maximum price
-  // stated in any of all tariffs indicated to the EV.
+  // stated in any of all tariffs indicated to the EV. The spec exchanges this
+  // text with the one of RenewableGenerationPercentage; OCPP 2.0.1 does not.
+  COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE = 2 [(spec_value) = "RelativePricePercentage"];
+  // Relative value. Percentage of renewable generation within total
+  // generation. The spec exchanges this text with the one of
+  // RelativePricePercentage; OCPP 2.0.1 does not.
   COST_KIND_ENUM_TYPE_RENEWABLE_GENERATION_PERCENTAGE = 3 [(spec_value) = "RenewableGenerationPercentage"];
 }
 

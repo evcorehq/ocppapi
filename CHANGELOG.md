@@ -49,6 +49,9 @@ with the section names of Conventional Changelog. The project follows
     decimal text.
   - The engine does not record the step from security profile 3 to 2. The station
     gets HTTP 401 until SetSecurityProfile sets profile 2.
+  - `RelativePricePercentage` and `RenewableGenerationPercentage` of OCPP 2.1
+    describe what their names say. The spec has the two texts exchanged; OCPP
+    2.0.1 has them right. The energy of a cost dimension is in watt-hours.
   - With no answer of a Decider, the engine accepts a TransactionEvent with an
     idToken of type `NoAuthorization` (OCPP 2.0.1 and 2.1, C02.FR.02).
 - `UpdateFirmwareResponse.status` and `CompositeScheduleType.scheduleStart` are
@@ -62,8 +65,8 @@ with the section names of Conventional Changelog. The project follows
 
 ### Build System
 
-- `make test-coverage` and `make test-bench` fail on macOS too when a test
-  fails.
+- On macOS too, `make test-coverage` fails when a test fails, and
+  `make test-bench` when a benchmark fails.
 
 ## [v0.7.0] - 2026-12-29
 

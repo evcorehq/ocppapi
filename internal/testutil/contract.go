@@ -238,7 +238,7 @@ func (c checker) enum(
 
 	checkValueNames(t, enum)
 
-	got := specValues(enum)
+	got := specValues(t, enum)
 	want = slices.Concat(want, c.more[string(enum.Name())])
 
 	// Some schemas list the same values in another order. Those of OCPP 1.6
@@ -300,14 +300,24 @@ func checkScalar(
 }
 
 // specValues returns the spec value of each value of the enumeration, without
-// UNSPECIFIED.
-func specValues(enum protoreflect.EnumDescriptor) []string {
+// UNSPECIFIED. Every other value must have one.
+func specValues(t *testing.T, enum protoreflect.EnumDescriptor) []string {
+	t.Helper()
+
+	const unspecified = 0
+
 	var values []string
 
 	for index := range enum.Values().Len() {
-		value, found := specoption.Value(enum.Values().Get(index))
+		value := enum.Values().Get(index)
+
+		text, found := specoption.Value(value)
+		if found == (value.Number() == unspecified) {
+			t.Errorf("%s: has a spec value = %t", value.FullName(), found)
+		}
+
 		if found {
-			values = append(values, value)
+			values = append(values, text)
 		}
 	}
 

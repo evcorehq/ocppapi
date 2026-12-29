@@ -26,6 +26,9 @@ const references = "#/components/schemas/"
 // oneItem is the least length of a list of the spec.
 const oneItem = 1
 
+// noItem is the least length of a list that may be empty.
+const noItem = 0
+
 // schema is the part of a schema that the tests read.
 type schema struct {
 	Reference   string            `json:"$ref"`
@@ -165,6 +168,15 @@ func checkFields(
 	}
 }
 
+// leastOf returns the least length of a list.
+func leastOf(field protoreflect.FieldDescriptor) int {
+	if specoption.MayBeEmpty(field) {
+		return noItem
+	}
+
+	return oneItem
+}
+
 // checkField checks the type of a field, or the schema that it refers to.
 func checkField(
 	t *testing.T, got schema, field protoreflect.FieldDescriptor,
@@ -173,7 +185,7 @@ func checkField(
 
 	if field.IsList() {
 		if got.Type != "array" || got.Items == nil ||
-			(got.MinItems != oneItem) != specoption.MayBeEmpty(field) {
+			got.MinItems != leastOf(field) {
 			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 
