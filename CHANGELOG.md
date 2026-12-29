@@ -8,6 +8,14 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.6.1] - 2026-12-29
+
+### Bug Fixes
+
+- The OpenAPI document names `http://localhost:8080` as the default server, and
+  no longer `https://localhost:8080`: a new engine has no TLS certificate. Set
+  the server variable `scheme` to `https` for an engine that has one.
+
 ## [v0.6.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES
@@ -55,9 +63,6 @@ with the section names of Conventional Changelog. The project follows
   mode.
 - The website names each list of types after its service, and lists the services
   in a fixed order.
-- The OpenAPI document names `http://localhost:8080` as the default server, and
-  no longer `https://localhost:8080`: a new engine has no TLS certificate. Set
-  the server variable `scheme` to `https` for an engine that has one.
 
 ### Build System
 
