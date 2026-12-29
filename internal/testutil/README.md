@@ -13,8 +13,9 @@ messages, for the contract tests of the API packages.
 
 | Name | What it is |
 | --- | --- |
+| [`CheckDecider`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckDecider) | CheckDecider checks the Decider API of OCPP 2.x. |
 | [`CheckEvents`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckEvents) | CheckEvents checks that the event has a body for each message of the proto file that a Charging Station starts, and for nothing else but the connection and a refused CALL. |
-| [`CheckMessage`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckMessage) | CheckMessage compares a message with the schema in the file: the same fields, with the JSON names of the spec. |
+| [`CheckMessage`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckMessage) | CheckMessage compares a message with the schema in the file: the same fields, with the JSON names of the spec, and what their comments say of them. |
 | [`CheckMessages`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckMessages) | CheckMessages compares the messages of a proto file with the JSON schemas in the folder (OCPP 2.x, Part 3). |
 | [`CheckStationID`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#CheckStationID) | CheckStationID checks that every request of the only service of a proto file names the station in field 1, station_id. |
 | [`EnumValues`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/testutil#EnumValues) | EnumValues returns the values of an enumeration in the JSON that package specjson writes, without UNSPECIFIED. |

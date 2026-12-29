@@ -20,13 +20,29 @@ func TestMessages(t *testing.T) {
 		messages.File_ocppapi_ocpp21_messages_v1_messages_proto)
 }
 
-// Every request of the Decider API names the Charging Station in field 1,
-// station_id (Part 4, section 3.1.1).
-func TestRequests_stationID(t *testing.T) {
+// The Decider API asks the CSMS for the answers that need a decision, with the
+// messages of the spec.
+func TestDeciderService(t *testing.T) {
 	t.Parallel()
 
-	testutil.CheckStationID(t,
-		decider.File_ocppapi_ocpp21_decider_v1_decider_proto)
+	testutil.CheckDecider(t, "../internal/schemas/ocpp21/",
+		decider.File_ocppapi_ocpp21_decider_v1_decider_proto,
+		messages.File_ocppapi_ocpp21_messages_v1_messages_proto,
+		[]string{
+			"Authorize",
+			"BootNotification",
+			"DataTransfer",
+			"Get15118EVCertificate",
+			"GetCertificateStatus",
+			"NotifyEVChargingNeeds",
+			"NotifyEVChargingSchedule",
+			"NotifySettlement",
+			"OpenPeriodicEventStream",
+			"PullDynamicScheduleUpdate",
+			"SignCertificate",
+			"TransactionEvent",
+			"VatNumberValidation",
+		})
 }
 
 // The CSMS learns of every message that a Charging Station starts from the

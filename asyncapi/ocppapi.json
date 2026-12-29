@@ -405,7 +405,7 @@
           "data": {
             "type": "string",
             "format": "binary",
-            "description": "The payload of the frame, byte for byte. The gateway sends it as a text frame and does not change it."
+            "description": "The payload of the frame, byte for byte. The gateway sends it as a text frame and does not change it. It can hold a new password of the station."
           }
         }
       }

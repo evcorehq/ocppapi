@@ -168,7 +168,7 @@ message StopTransactionRequest {
   // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
   string station_id = 1;
 
-  // Optional in the spec, always set here: the identifier that requested to
+  // Required here, optional in the spec: the identifier that requested to
   // stop the transaction (IdToken, CiString20). The engine calls the
   // Decider only when the Charge Point sent one.
   string id_tag = 2;

@@ -19615,12 +19615,12 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"customData\x88\x01\x01B\v\n" +
 	"\t_address2B\x0e\n" +
 	"\f_postal_codeB\x0e\n" +
-	"\f_custom_data\"\x86\x04\n" +
+	"\f_custom_data\"\x8b\x04\n" +
 	"\aAPNType\x12\x10\n" +
 	"\x03apn\x18\x01 \x01(\tR\x03apn\x12'\n" +
 	"\rapn_user_name\x18\x02 \x01(\tH\x00R\vapnUserName\x88\x01\x01\x12+\n" +
-	"\fapn_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\vapnPassword\x88\x01\x01\x12\x1c\n" +
-	"\asim_pin\x18\x04 \x01(\x05H\x02R\x06simPin\x88\x01\x01\x120\n" +
+	"\fapn_password\x18\x03 \x01(\tB\x03\x80\x01\x01H\x01R\vapnPassword\x88\x01\x01\x12!\n" +
+	"\asim_pin\x18\x04 \x01(\x05B\x03\x80\x01\x01H\x02R\x06simPin\x88\x01\x01\x120\n" +
 	"\x11preferred_network\x18\x05 \x01(\tH\x03R\x10preferredNetwork\x88\x01\x01\x12@\n" +
 	"\x1ause_only_preferred_network\x18\x06 \x01(\bH\x04R\x17useOnlyPreferredNetwork\x88\x01\x01\x12a\n" +
 	"\x12apn_authentication\x18\a \x01(\x0e22.ocppapi.ocpp21.types.v1.APNAuthenticationEnumTypeR\x11apnAuthentication\x12*\n" +
@@ -20594,10 +20594,10 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"\vcustom_data\x18\b \x01(\tB\x04\x90\xb5\x18\x02H\x01R\n" +
 	"customData\x88\x01\x01B\x05\n" +
 	"\x03_idB\x0e\n" +
-	"\f_custom_data\"\xd6\x02\n" +
+	"\f_custom_data\"\xdb\x02\n" +
 	"\x13SetVariableDataType\x12Q\n" +
-	"\x0eattribute_type\x18\x01 \x01(\x0e2*.ocppapi.ocpp21.types.v1.AttributeEnumTypeR\rattributeType\x12'\n" +
-	"\x0fattribute_value\x18\x02 \x01(\tR\x0eattributeValue\x12D\n" +
+	"\x0eattribute_type\x18\x01 \x01(\x0e2*.ocppapi.ocpp21.types.v1.AttributeEnumTypeR\rattributeType\x12,\n" +
+	"\x0fattribute_value\x18\x02 \x01(\tB\x03\x80\x01\x01R\x0eattributeValue\x12D\n" +
 	"\tcomponent\x18\x03 \x01(\v2&.ocppapi.ocpp21.types.v1.ComponentTypeR\tcomponent\x12A\n" +
 	"\bvariable\x18\x04 \x01(\v2%.ocppapi.ocpp21.types.v1.VariableTypeR\bvariable\x12*\n" +
 	"\vcustom_data\x18\x05 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +

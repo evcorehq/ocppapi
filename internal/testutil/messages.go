@@ -91,3 +91,68 @@ func CheckEvents(
 		t.Errorf("Event bodies = %v, want %v", got, want)
 	}
 }
+
+// CheckDecider checks the Decider API of OCPP 2.x. Its RPCs are the actions.
+// Each one takes the station id with the request of the spec, and returns the
+// answer of the spec. Only BootNotification returns a part of its answer: the
+// engine adds the time.
+func CheckDecider(
+	t *testing.T,
+	folder string,
+	decider protoreflect.FileDescriptor,
+	messages protoreflect.FileDescriptor,
+	actions []string,
+) {
+	t.Helper()
+
+	CheckStationID(t, decider)
+
+	if got := MethodNames(t, decider); !slices.Equal(got, actions) {
+		t.Errorf("%s has %v, want %v", decider.Path(), got, actions)
+	}
+
+	list := messages.Messages()
+
+	methods := Methods(t, decider)
+	for index := range methods.Len() {
+		method := methods.Get(index)
+		request := method.Name() + requestSuffix
+		response := method.Name() + responseSuffix
+
+		checkWrapper(t, method.Input(), "request", list.ByName(request))
+
+		if method.Name() == "BootNotification" {
+			CheckMessage(t, folder+string(response)+".json",
+				method.Output(), nil, "currentTime", "customData")
+
+			continue
+		}
+
+		checkWrapper(t, method.Output(), "response", list.ByName(response))
+	}
+}
+
+// checkWrapper checks that the last field of the message has the name and holds
+// want. The only field before it is the station id.
+func checkWrapper(
+	t *testing.T, message protoreflect.MessageDescriptor,
+	name protoreflect.Name, want protoreflect.MessageDescriptor,
+) {
+	t.Helper()
+
+	fields := message.Fields()
+
+	const (
+		onlyField   = 1
+		withStation = 2
+	)
+
+	last := fields.Get(fields.Len() - onlyField)
+	if want == nil || last.Name() != name || last.Message() != want {
+		t.Errorf("%s is not the %s of the spec", last.FullName(), name)
+	}
+
+	if fields.Len() > withStation {
+		t.Errorf("%s has %d fields", message.FullName(), fields.Len())
+	}
+}

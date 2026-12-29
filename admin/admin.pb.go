@@ -548,8 +548,10 @@ type SetSecurityProfileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The station identity.
 	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// The security profile, 0 to 3.
-	SecurityProfile int32 `protobuf:"varint,2,opt,name=security_profile,json=securityProfile,proto3" json:"security_profile,omitempty"`
+	// Required. The security profile, 0 to 3. A request without it gets
+	// INVALID_ARGUMENT: 0 lets the station connect without a password, so it must
+	// be said.
+	SecurityProfile *int32 `protobuf:"varint,2,opt,name=security_profile,json=securityProfile,proto3,oneof" json:"security_profile,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -592,8 +594,8 @@ func (x *SetSecurityProfileRequest) GetStationId() string {
 }
 
 func (x *SetSecurityProfileRequest) GetSecurityProfile() int32 {
-	if x != nil {
-		return x.SecurityProfile
+	if x != nil && x.SecurityProfile != nil {
+		return *x.SecurityProfile
 	}
 	return 0
 }
@@ -1002,11 +1004,12 @@ const file_ocppapi_admin_v1_admin_proto_rawDesc = "" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\"u\n" +
 	"\x14ListStationsResponse\x125\n" +
 	"\bstations\x18\x01 \x03(\v2\x19.ocppapi.admin.v1.StationR\bstations\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"e\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x7f\n" +
 	"\x19SetSecurityProfileRequest\x12\x1d\n" +
 	"\n" +
-	"station_id\x18\x01 \x01(\tR\tstationId\x12)\n" +
-	"\x10security_profile\x18\x02 \x01(\x05R\x0fsecurityProfile\"Q\n" +
+	"station_id\x18\x01 \x01(\tR\tstationId\x12.\n" +
+	"\x10security_profile\x18\x02 \x01(\x05H\x00R\x0fsecurityProfile\x88\x01\x01B\x13\n" +
+	"\x11_security_profile\"Q\n" +
 	"\x1aSetSecurityProfileResponse\x123\n" +
 	"\astation\x18\x01 \x01(\v2\x19.ocppapi.admin.v1.StationR\astation\"\xda\x01\n" +
 	"\x1aSetAuthorizationKeyRequest\x12\x1d\n" +
@@ -1109,6 +1112,7 @@ func file_ocppapi_admin_v1_admin_proto_init() {
 	}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[2].OneofWrappers = []any{}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[3].OneofWrappers = []any{}
+	file_ocppapi_admin_v1_admin_proto_msgTypes[8].OneofWrappers = []any{}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[10].OneofWrappers = []any{}
 	file_ocppapi_admin_v1_admin_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}

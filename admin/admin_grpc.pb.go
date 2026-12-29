@@ -61,7 +61,10 @@ type AdministrationServiceClient interface {
 	// that changes its own profile needs no call, because the engine records it:
 	// after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
 	// Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
-	// 2.1 (Part 2, use case A05).
+	// 2.1 (Part 2, use case A05). The engine does not record the step down from
+	// profile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08
+	// in 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets
+	// profile 2.
 	SetSecurityProfile(ctx context.Context, in *SetSecurityProfileRequest, opts ...grpc.CallOption) (*SetSecurityProfileResponse, error)
 	// SetAuthorizationKey changes the password that the engine accepts from a
 	// station. It does not tell the station: use it for a station whose password
@@ -194,7 +197,10 @@ type AdministrationServiceServer interface {
 	// that changes its own profile needs no call, because the engine records it:
 	// after ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security
 	// Whitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and
-	// 2.1 (Part 2, use case A05).
+	// 2.1 (Part 2, use case A05). The engine does not record the step down from
+	// profile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08
+	// in 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets
+	// profile 2.
 	SetSecurityProfile(context.Context, *SetSecurityProfileRequest) (*SetSecurityProfileResponse, error)
 	// SetAuthorizationKey changes the password that the engine accepts from a
 	// station. It does not tell the station: use it for a station whose password

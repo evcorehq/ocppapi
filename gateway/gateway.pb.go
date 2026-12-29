@@ -918,7 +918,7 @@ func (x *FrameHandled) GetNumber() uint64 {
 type Send struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The payload of the frame, byte for byte. The gateway sends it as a text
-	// frame and does not change it.
+	// frame and does not change it. It can hold a new password of the station.
 	Data          []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1146,11 +1146,11 @@ var File_ocppapi_gateway_v1_gateway_proto protoreflect.FileDescriptor
 
 const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"\n" +
-	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd3\x01\n" +
+	" ocppapi/gateway/v1/gateway.proto\x12\x12ocppapi.gateway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x01\n" +
 	"\tCoreInput\x12M\n" +
 	"\x0fgateway_message\x18\x01 \x01(\v2\".ocppapi.gateway.v1.GatewayMessageH\x00R\x0egatewayMessage\x12J\n" +
-	"\x0enode_heartbeat\x18\x02 \x01(\v2!.ocppapi.gateway.v1.NodeHeartbeatH\x00R\rnodeHeartbeat\x12#\n" +
-	"\fcore_message\x18\x03 \x01(\fH\x00R\vcoreMessageB\x06\n" +
+	"\x0enode_heartbeat\x18\x02 \x01(\v2!.ocppapi.gateway.v1.NodeHeartbeatH\x00R\rnodeHeartbeat\x12(\n" +
+	"\fcore_message\x18\x03 \x01(\fB\x03\x80\x01\x01H\x00R\vcoreMessageB\x06\n" +
 	"\x04body\"\x9f\x03\n" +
 	"\x0eGatewayMessage\x12\x1d\n" +
 	"\n" +
@@ -1202,9 +1202,9 @@ const file_ocppapi_gateway_v1_gateway_proto_rawDesc = "" +
 	"receivedAt\x12\x16\n" +
 	"\x06number\x18\x03 \x01(\x04R\x06number\"&\n" +
 	"\fFrameHandled\x12\x16\n" +
-	"\x06number\x18\x01 \x01(\x04R\x06number\"\x1a\n" +
-	"\x04Send\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data\"4\n" +
+	"\x06number\x18\x01 \x01(\x04R\x06number\"\x1f\n" +
+	"\x04Send\x12\x17\n" +
+	"\x04data\x18\x01 \x01(\fB\x03\x80\x01\x01R\x04data\"4\n" +
 	"\x06Closed\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\rR\x04code\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"3\n" +

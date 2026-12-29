@@ -17,6 +17,9 @@ with the section names of Conventional Changelog. The project follows
 - `translate` refuses an idToken of type `NoAuthorization` for a station of OCPP
   1.6. RemoteStartTransaction needs an identifier (section 5.11), and the
   station got an empty `idTag`.
+- `SetSecurityProfileRequest.security_profile` is `optional`: a pointer in Go. A
+  server can tell that a caller forgot it. The value 0 lets a station connect
+  without a password.
 
 ### Features
 
@@ -27,6 +30,9 @@ with the section names of Conventional Changelog. The project follows
 
 ### Bug Fixes
 
+- `debug_redact` is on every field that can hold a new password of a station: the
+  value of ChangeConfiguration and SetVariables, the CALL in `Exchange` and in
+  the messages of the gateway, and also `simPin` (A01.FR.09).
 - The descriptions follow the spec and its errata, and what the engine does:
   - `gradient` and `softGradient` are a percentage of the power level per second,
     not seconds (OCPP 2.1, errata 2026-09, item 2.27).
@@ -38,6 +44,8 @@ with the section names of Conventional Changelog. The project follows
     `UnknownVendorId`, not with a CALLERROR.
   - The OpenAPI document and the MCP tools no longer describe a number as a
     decimal text.
+  - The engine does not record the step from security profile 3 to 2. The station
+    gets HTTP 401 until SetSecurityProfile sets profile 2.
 - `UpdateFirmwareResponse.status` and `CompositeScheduleType.scheduleStart` are
   no longer required in the published schemas. OCPP 1.6 does not have them in
   every answer.

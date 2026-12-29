@@ -3803,7 +3803,7 @@
           "Administration"
         ],
         "summary": "SetSecurityProfile",
-        "description": "SetSecurityProfile changes the security profile of a station by hand, to\nany profile. The engine uses it from the next connection on. Profile 3\nneeds a certificate subject: call SetCertificateSubject first. A station\nthat changes its own profile needs no call, because the engine records it:\nafter ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security\nWhitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and\n2.1 (Part 2, use case A05).",
+        "description": "SetSecurityProfile changes the security profile of a station by hand, to\nany profile. The engine uses it from the next connection on. Profile 3\nneeds a certificate subject: call SetCertificateSubject first. A station\nthat changes its own profile needs no call, because the engine records it:\nafter ChangeConfiguration of SecurityProfile in OCPP 1.6 (Security\nWhitepaper, use case A05), and after SetNetworkProfile in OCPP 2.0.1 and\n2.1 (Part 2, use case A05). The engine does not record the step down from\nprofile 3 to 2, which a station may allow (A05.FR.10 in OCPP 1.6, A05.FR.08\nin 2.0.1 and 2.1). Such a station gets HTTP 401 until this call sets\nprofile 2.",
         "operationId": "SetSecurityProfile",
         "parameters": [
           {
@@ -4354,11 +4354,14 @@
         "description": "SetSecurityProfileRequest gives the new security profile of a station.",
         "properties": {
           "securityProfile": {
-            "description": "The security profile, 0 to 3.",
+            "description": "Required. The security profile, 0 to 3. A request without it gets\nINVALID_ARGUMENT: 0 lets the station connect without a password, so it must\nbe said.",
             "format": "int32",
             "type": "integer"
           }
         },
+        "required": [
+          "securityProfile"
+        ],
         "type": "object"
       },
       "admin.SetSecurityProfileResponse": {
@@ -4637,7 +4640,7 @@
             "type": "string"
           },
           "value": {
-            "description": "Required. The new value (CiString500).",
+            "description": "Required. The new value (CiString500). It is a password for the key\nAuthorizationKey.",
             "type": "string"
           }
         },
@@ -5233,7 +5236,7 @@
             "type": "array"
           },
           "request": {
-            "description": "The Payload of the CALL."
+            "description": "The Payload of the CALL. It can hold a new password."
           },
           "response": {
             "description": "The Payload of the CALLRESULT."
