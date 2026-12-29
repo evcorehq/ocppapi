@@ -2,12 +2,14 @@
 # Checks the protos under proto/:
 #
 #   1. buf lint passes.
-#   2. The committed code is what proto-generate.sh writes.
+#   2. The Go code and the documents are what proto-generate.sh writes. A
+#      change that is not committed yet is no error.
 #   3. buf breaking finds no breaking change against a base git ref, given as
 #      the first argument. With no argument, or a base that has no protos
 #      yet, this check is skipped. A change that declares itself breaking in
-#      a commit message, as "type!:" or with a "BREAKING CHANGE:" footer,
-#      passes with a notice, as in the API diff of the CI workflow.
+#      a commit message, as "type!:" in the subject or with a "BREAKING
+#      CHANGE:" footer, passes with a notice, as in the API diff of the CI
+#      workflow.
 #
 # buf and the protoc plugins must be on PATH. make proto-check
 # installs them at the pinned versions and runs this script.
@@ -15,19 +17,25 @@ set -euo pipefail
 
 base="${1:-}"
 
-if [[ -z "$(find proto -name '*.proto' -print -quit 2>/dev/null)" ]]; then
-  echo "No .proto files under proto/: nothing to check."
-  exit 0
-fi
+index="$(mktemp)"
+trap 'rm -f "${index}"' EXIT
+
+# Prints the git tree of all files as they are now, with the changes that are
+# not committed.
+files_now() {
+  cp "$(git rev-parse --git-path index)" "${index}"
+  GIT_INDEX_FILE="${index}" git add --all
+  GIT_INDEX_FILE="${index}" git write-tree
+}
 
 buf lint
 
+before="$(files_now)"
 bash "$(dirname "$0")/proto-generate.sh"
-changes="$(git status --porcelain)"
-if [[ -n "${changes}" ]]; then
+after="$(files_now)"
+if [[ "${before}" != "${after}" ]]; then
   echo "::error::The generated code is not up to date. Run make proto and commit the result."
-  echo "${changes}"
-  git --no-pager diff
+  git --no-pager diff "${before}" "${after}"
   exit 1
 fi
 echo "The generated code is up to date."
@@ -47,8 +55,10 @@ if buf breaking --against ".git#ref=${base}"; then
   exit 0
 fi
 
+subjects="$(git log --format='%s' "${base}..HEAD")"
 messages="$(git log --format='%B' "${base}..HEAD")"
-if grep -qE '^([a-z]+(\([^)]*\))?!|BREAKING CHANGE): ' <<<"${messages}"; then
+if grep -qE '^[a-z]+(\([^)]*\))?!: ' <<<"${subjects}" ||
+  grep -q '^BREAKING CHANGE: ' <<<"${messages}"; then
   echo "::notice::Breaking changes of the protos against ${base}, declared as breaking."
   exit 0
 fi

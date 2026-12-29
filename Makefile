@@ -16,7 +16,8 @@ COVER_FLOOR ?= 90
 COVER_FLOOR_CMD ?= 50
 # Packages held to no floor: test helpers, scripts and generated code.
 # gateway, admin, command, events, data and the ocpp16, ocpp201 and ocpp21
-# packages hold only the code buf generates and their doc.go.
+# packages hold the code buf generates and their doc.go. gateway holds also the
+# queue names of queue.go, which its tests run in full.
 COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)|/gateway$$|/(admin|command|events|data)$$|/ocpp16/(types|data|events|decider)$$|/(ocpp201|ocpp21)/(types|messages|data|events|decider)$$
 # Test tooling from github.com/evcorehq/testkit, at one version.
 TESTKIT_VERSION ?= latest
