@@ -28,6 +28,9 @@ const (
 // separator stands between the parts of a proto name.
 const separator = "."
 
+// slash separates the parts of the name of a method.
+const slash = "/"
+
 // typesPackage is the part of a package name that holds the data types.
 const typesPackage = "types"
 
@@ -304,9 +307,9 @@ func newArguments(text json.RawMessage) ([]argument, error) {
 
 // Page returns the address of the gRPC method that the tool calls.
 func (t tool) Page() string {
-	name := strings.TrimPrefix(t.Method, "/"+root)
-	service, _, _ := strings.Cut(name, "/")
+	name := strings.TrimPrefix(t.Method, slash+root)
+	service, _, _ := strings.Cut(name, slash)
 	parent := protoreflect.FullName(service).Parent()
 
-	return fileOf(parent) + "#" + strings.ReplaceAll(name, "/", separator)
+	return fileOf(parent) + "#" + strings.ReplaceAll(name, slash, separator)
 }

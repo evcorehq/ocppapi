@@ -19,6 +19,8 @@ const (
 	bodySuffix = "Body"
 	// line starts the line of a value in the description of an enumeration.
 	line = "\n - "
+	// afterName follows the name of a value in such a line.
+	afterName = ": "
 	// description, enumeration and dataType are keywords of a schema.
 	description = "description"
 	enumeration = "enum"
@@ -84,7 +86,10 @@ func writeEnum(enum protoreflect.EnumDescriptor, schema map[string]any) {
 
 		values = append(values, spec)
 		text = strings.Replace(
-			text, line+string(value.Name())+": ", line+spec+": ", first,
+			text,
+			line+string(value.Name())+afterName,
+			line+spec+afterName,
+			first,
 		)
 	}
 
@@ -99,7 +104,7 @@ func writeEnum(enum protoreflect.EnumDescriptor, schema map[string]any) {
 func withoutUnspecified(enum protoreflect.EnumDescriptor, text string) string {
 	const first = 0
 
-	start := line + string(enum.Values().Get(first).Name()) + ": "
+	start := line + string(enum.Values().Get(first).Name()) + afterName
 
 	before, after, found := strings.Cut(text, start)
 	if !found {

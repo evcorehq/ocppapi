@@ -14,17 +14,17 @@ import (
 
 // The numbers of the first two values of an enumeration.
 const (
-	unspecified protoreflect.EnumNumber = 0
-	first       protoreflect.EnumNumber = 1
+	unspecified = 0
+	first       = 1
 )
 
 func TestValue(t *testing.T) {
 	t.Parallel()
 
 	for want, enum := range map[string]protoreflect.EnumDescriptor{
-		"Accepted":  types16.AuthorizationStatus(0).Descriptor(),
-		"Alerting":  types201.EventTriggerEnumType(0).Descriptor(),
-		"Immediate": types21.ResetEnumType(0).Descriptor(),
+		"Accepted":  types16.AuthorizationStatus(unspecified).Descriptor(),
+		"Alerting":  types201.EventTriggerEnumType(unspecified).Descriptor(),
+		"Immediate": types21.ResetEnumType(unspecified).Descriptor(),
 	} {
 		_, found := specoption.Value(enum.Values().ByNumber(unspecified))
 		if found {
