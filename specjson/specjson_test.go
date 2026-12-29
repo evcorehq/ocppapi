@@ -548,11 +548,17 @@ func FuzzUnmarshal(f *testing.F) {
 }
 
 // checkMarshal checks that a message that Unmarshal gives survives Marshal and
-// Unmarshal.
+// Unmarshal, and that the error of Unmarshal is an *Error.
 func checkMarshal(t *testing.T, message proto.Message, text []byte) {
 	t.Helper()
 
-	if specjson.Unmarshal(text, message) != nil {
+	err := specjson.Unmarshal(text, message)
+	if err != nil {
+		_, isError := errors.AsType[*specjson.Error](err)
+		if !isError {
+			t.Errorf("%q: got %T, want *specjson.Error", text, err)
+		}
+
 		return
 	}
 

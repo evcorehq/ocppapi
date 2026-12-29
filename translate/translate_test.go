@@ -984,6 +984,8 @@ func TestResponse_refuses(t *testing.T) {
 		"value that the version does not have": `{"status":"Perhaps"}`,
 		"unknown field":                        `{"status":"Accepted","x":1}`,
 		"no object":                            `[]`,
+		"null":                                 `null`,
+		"text after the object":                `{"status":"Accepted"}0`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
