@@ -18,7 +18,8 @@ setup() {
   # call number in ${STATE}/view-ok-from on. "release create" is logged
   # with the notes it was given. "api" prints the trees that Full tests
   # passed for: those in ${STATE}/full-test-trees, or the tree of HEAD without
-  # that file. It fails when ${STATE}/api-fails exists.
+  # that file. It fails when ${STATE}/api-fails exists. A request for other runs
+  # than the successful ones gets the tree of HEAD too, as of a failed run.
   cat > "${FAKEBIN}/gh" <<'EOF'
 #!/usr/bin/env bash
 echo "gh $*" >> "${LOG}"
@@ -37,6 +38,9 @@ fi
 if [[ "$1" == "api" ]]; then
   if [[ -e "${STATE}/api-fails" ]]; then
     exit 1
+  fi
+  if [[ "$*" != *"/runs?status=success&"* ]]; then
+    git rev-parse 'HEAD^{tree}'
   fi
   if [[ -e "${STATE}/full-test-trees" ]]; then
     cat "${STATE}/full-test-trees"

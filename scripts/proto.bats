@@ -3,11 +3,13 @@
 # Tests of proto-generate.sh and proto-check.sh. Each test runs in a temporary
 # repository. buf and go are fakes on PATH: "buf generate" writes the files of
 # ${FILES}, and "buf breaking" exits with the code in ${BREAKS}, if it exists.
-# The code of buf for a breaking change is 100.
+# With the category WIRE_JSON, it takes the code in ${WIRE}, and writes its arguments
+# to ${WIRE}.args. The code of buf for a breaking change is 100.
 
 setup() {
   export FILES="${BATS_TEST_TMPDIR}/files"
   export BREAKS="${BATS_TEST_TMPDIR}/breaks"
+  export WIRE="${BATS_TEST_TMPDIR}/wire"
   FAKEBIN="${BATS_TEST_TMPDIR}/fakebin"
   REPO="${BATS_TEST_TMPDIR}/repo"
   mkdir -p "${FAKEBIN}" "${FILES}/a" "${FILES}/bin/openapi" "${REPO}/openapi"
@@ -16,7 +18,14 @@ setup() {
 #!/usr/bin/env bash
 case "$1" in
   generate) cp -R "${FILES}/." "$3" ;;
-  breaking) [[ ! -e "${BREAKS}" ]] || exit "$(<"${BREAKS}")" ;;
+  breaking)
+    codes="${BREAKS}"
+    if [[ "$*" == *WIRE_JSON* ]]; then
+      codes="${WIRE}"
+      echo "$*" > "${WIRE}.args"
+    fi
+    [[ ! -e "${codes}" ]] || exit "$(<"${codes}")"
+    ;;
 esac
 EOF
   printf '#!/usr/bin/env bash\ncat\n' > "${FAKEBIN}/go"
@@ -116,6 +125,32 @@ commit() {
   commit $'feat: less\n\nBREAKING CHANGE: a is gone.'
   run bash scripts/proto-check.sh "${BASE}"
   [ "${status}" -eq 0 ]
+}
+
+@test "check fails when stored messages cannot be read, also for a declared change" {
+  mkdir -p proto/a/events/v1 proto/a/data/v1
+  echo 'syntax = "proto3";' | tee proto/a/events/v1/e.proto > proto/a/data/v1/d.proto
+  commit 'feat: events'
+  events="$(git rev-parse HEAD)"
+  echo 100 > "${BREAKS}"
+  echo 100 > "${WIRE}"
+  commit 'feat(proto)!: less'
+  run bash scripts/proto-check.sh "${events}"
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"stored or queued"* ]]
+  [[ "$(<"${WIRE}.args")" == *"--path proto/a/events/v1/e.proto"* ]]
+  [[ "$(<"${WIRE}.args")" != *"d.proto"* ]]
+}
+
+@test "check fails when buf cannot compare the stored messages" {
+  mkdir -p proto/a/events/v1
+  echo 'syntax = "proto3";' > proto/a/events/v1/e.proto
+  commit 'feat: events'
+  events="$(git rev-parse HEAD)"
+  echo 1 > "${WIRE}"
+  run bash scripts/proto-check.sh "${events}"
+  [ "${status}" -eq 1 ]
+  [[ "${output}" == *"could not compare"* ]]
 }
 
 @test "check fails when buf cannot compare, also for a declared change" {
