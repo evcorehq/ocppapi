@@ -50,7 +50,8 @@ if ! git rev-parse --verify --quiet "${base}^{commit}" >/dev/null; then
   exit 1
 fi
 
-if [[ "$(git ls-tree -r --name-only "${base}" -- proto)" != *.proto* ]]; then
+files="$(git ls-tree -r --name-only "${base}" -- proto)"
+if ! grep -q '\.proto$' <<<"${files}"; then
   echo "The base ${base} has no .proto files: skipping buf breaking."
   exit 0
 fi

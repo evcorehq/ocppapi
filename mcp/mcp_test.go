@@ -23,6 +23,9 @@ const notFound = -1
 // oneItem is the least length of a list of the spec.
 const oneItem = 1
 
+// noItem is the least length of a list that may be empty.
+const noItem = 0
+
 // typeObject is the type of a message.
 const typeObject = "object"
 
@@ -153,6 +156,15 @@ func checkProperties(
 	}
 }
 
+// leastOf returns the least length of a list.
+func leastOf(field protoreflect.FieldDescriptor) int {
+	if specoption.MayBeEmpty(field) {
+		return noItem
+	}
+
+	return oneItem
+}
+
 // checkValue checks that the schema of a field has the type and the values of
 // the JSON of the spec, down to the last message.
 func checkValue(
@@ -162,7 +174,7 @@ func checkValue(
 
 	if field.IsList() {
 		if got.Type != "array" || got.Items == nil ||
-			(got.MinItems != oneItem) != specoption.MayBeEmpty(field) {
+			got.MinItems != leastOf(field) {
 			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 

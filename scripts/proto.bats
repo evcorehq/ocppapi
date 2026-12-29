@@ -145,3 +145,16 @@ commit() {
   [ "${status}" -eq 0 ]
   [[ "${output}" == *"No breaking change"* ]]
 }
+
+@test "check skips the comparison for a base with only the settings of a linter" {
+  echo 100 > "${BREAKS}"
+  git rm --quiet proto/a.proto
+  mkdir -p proto
+  echo 'lint:' > proto/.protolint.yaml
+  commit 'chore: only settings'
+  settings="$(git rev-parse HEAD)"
+  git checkout --quiet "${BASE}"
+  run bash scripts/proto-check.sh "${settings}"
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"has no .proto files"* ]]
+}
