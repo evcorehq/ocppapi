@@ -11,7 +11,7 @@
         },
         "basicAuthPassword": {
           "type": "string",
-          "description": "Optional. The password of an OCPP 2.0.1 or 2.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (Part 2, A00.FR.205). A request with both is wrong."
+          "description": "Optional. The password of an OCPP 2.0.1 or 2.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (Part 2, A00.FR.205). Each character is a letter from a to z or from A to Z, a digit, or one of \"*-_=:+|@.\" (Part 2, section 2.1.4). A request with both is wrong."
         },
         "certificateSubject": {
           "type": "object",
@@ -123,7 +123,7 @@
         },
         "basicAuthPassword": {
           "type": "string",
-          "description": "Optional. The new password of an OCPP 2.0.1 or 2.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (Part 2, A00.FR.205). A request with both is wrong."
+          "description": "Optional. The new password of an OCPP 2.0.1 or 2.1 station, in place of authorization_key: a text of 16 to 64 characters, which the station sends as it is (Part 2, A00.FR.205). Each character is a letter from a to z or from A to Z, a digit, or one of \"*-_=:+|@.\" (Part 2, section 2.1.4). A request with both is wrong."
         },
         "stationId": {
           "type": "string",
@@ -311,7 +311,7 @@
   },
   {
     "name": "ReplaceOperatorToken",
-    "description": "ReplaceOperatorToken makes a new API token for an operator. The old token stops working at once.",
+    "description": "ReplaceOperatorToken makes a new API token for an operator. The engine refuses each new request with the old token at once. An event stream that is open with the old token goes on until it ends.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -625,7 +625,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -645,11 +646,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -657,7 +658,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -669,11 +670,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -681,7 +682,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -707,14 +708,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -731,7 +733,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -743,7 +745,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -792,7 +795,8 @@
                   "content"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "energy": {
               "type": "object",
@@ -828,7 +832,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -848,11 +853,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -860,7 +865,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -872,11 +877,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -884,7 +889,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -910,14 +915,15 @@
                       },
                       "priceKwh": {
                         "type": "number",
-                        "description": "Required. Price per kWh (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per kWh (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceKwh"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -934,7 +940,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -946,7 +952,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -988,7 +995,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -1030,14 +1038,15 @@
                       },
                       "priceFixed": {
                         "type": "number",
-                        "description": "Required. Fixed price for this element e.g. a start fee. The decimal text, for example \"16.5\"."
+                        "description": "Required. Fixed price for this element e.g. a start fee."
                       }
                     },
                     "required": [
                       "priceFixed"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -1054,7 +1063,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1066,7 +1075,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -1108,7 +1118,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -1128,11 +1139,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -1140,7 +1151,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -1152,11 +1163,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -1164,7 +1175,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -1190,14 +1201,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -1214,7 +1226,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1226,7 +1238,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -1243,11 +1256,11 @@
                 },
                 "exclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present."
                 },
                 "inclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present."
                 },
                 "taxRates": {
                   "type": "array",
@@ -1264,7 +1277,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1276,7 +1289,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "additionalProperties": false
@@ -1290,11 +1304,11 @@
                 },
                 "exclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present."
                 },
                 "inclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present."
                 },
                 "taxRates": {
                   "type": "array",
@@ -1311,7 +1325,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1323,7 +1337,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "additionalProperties": false
@@ -1362,7 +1377,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -1404,14 +1420,15 @@
                       },
                       "priceFixed": {
                         "type": "number",
-                        "description": "Required. Fixed price for this element e.g. a start fee. The decimal text, for example \"16.5\"."
+                        "description": "Required. Fixed price for this element e.g. a start fee."
                       }
                     },
                     "required": [
                       "priceFixed"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -1428,7 +1445,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1440,7 +1457,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -1482,7 +1500,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -1502,11 +1521,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -1514,7 +1533,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -1526,11 +1545,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -1538,7 +1557,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -1564,14 +1583,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -1588,7 +1608,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -1600,7 +1620,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -1825,7 +1846,8 @@
           "description": "Optional. List of tariff Ids to clear. When absent clears all tariffs at evseId. At most 60 characters.",
           "items": {
             "type": "string"
-          }
+          },
+          "minItems": 1
         }
       },
       "required": [
@@ -1850,7 +1872,8 @@
           "description": "Required. List of the monitors to be cleared, identified by their Id.",
           "items": {
             "type": "integer"
-          }
+          },
+          "minItems": 1
         },
         "stationId": {
           "type": "string",
@@ -1881,7 +1904,7 @@
         },
         "totalCost": {
           "type": "number",
-          "description": "Required. Current total cost, based on the information known by the CSMS, of the transaction including taxes. In the currency configured with the configuration Variable: Currency. The decimal text, for example \"16.5\"."
+          "description": "Required. Current total cost, based on the information known by the CSMS, of the transaction including taxes. In the currency configured with the configuration Variable: Currency."
         },
         "transactionId": {
           "type": "string",
@@ -1979,7 +2002,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -2169,14 +2193,16 @@
               "description": "Optional. For which charging limit sources, charging profiles SHALL be reported. If omitted, the Charging Station SHALL not filter on chargingLimitSource. Values defined in Appendix as ChargingLimitSourceEnumStringType. At most 4 items. At most 20 characters.",
               "items": {
                 "type": "string"
-              }
+              },
+              "minItems": 1
             },
             "chargingProfileId": {
               "type": "array",
               "description": "Optional. List of all the chargingProfileIds requested. Any ChargingProfile that matches one of these profiles will be reported. If omitted, the Charging Station SHALL not filter on chargingProfileId. This field SHALL NOT contain more ids than set in ChargingProfileEntries.maxLimit.",
               "items": {
                 "type": "integer"
-              }
+              },
+              "minItems": 1
             },
             "chargingProfilePurpose": {
               "type": "string",
@@ -2411,7 +2437,8 @@
           "description": "Optional. If provided the Charging Station shall return Display Messages of the given ids. This field SHALL NOT contain more ids than set in NumberOfDisplayMessages.maxLimit.",
           "items": {
             "type": "integer"
-          }
+          },
+          "minItems": 1
         },
         "priority": {
           "type": "string",
@@ -2471,7 +2498,8 @@
               "ManufacturerRootCertificate",
               "OEMRootCertificate"
             ]
-          }
+          },
+          "minItems": 1
         },
         "customData": {
           "description": "Optional. A CustomDataType."
@@ -2667,7 +2695,8 @@
               "component"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "customData": {
           "description": "Optional. A CustomDataType."
@@ -2682,7 +2711,8 @@
               "DeltaMonitoring",
               "PeriodicMonitoring"
             ]
-          }
+          },
+          "minItems": 1
         },
         "requestId": {
           "type": "integer",
@@ -2741,7 +2771,8 @@
               "Enabled",
               "Problem"
             ]
-          }
+          },
+          "minItems": 1
         },
         "componentVariable": {
           "type": "array",
@@ -2820,7 +2851,8 @@
               "component"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "customData": {
           "description": "Optional. A CustomDataType."
@@ -2993,7 +3025,8 @@
               "variable"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "stationId": {
           "type": "string",
@@ -3072,7 +3105,8 @@
               "DC_ACDP_BPT",
               "WPT"
             ]
-          }
+          },
+          "minItems": 1
         },
         "customData": {
           "description": "Optional. A CustomDataType."
@@ -3209,7 +3243,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -3331,7 +3366,8 @@
                             "serviceName"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "currency": {
                         "type": "string",
@@ -3467,7 +3503,8 @@
                                 "overstayFeePeriod"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "minItems": 1
                           },
                           "overstayTimeThreshold": {
                             "type": "integer",
@@ -3589,7 +3626,8 @@
                                   "powerRangeStart"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "minItems": 1
                             }
                           },
                           "required": [
@@ -3597,7 +3635,8 @@
                             "priceRule"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "priceScheduleDescription": {
                         "type": "string",
@@ -3676,7 +3715,8 @@
                             "taxRate"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "timeAnchor": {
                         "type": "string",
@@ -3713,15 +3753,15 @@
                         },
                         "dischargeLimit": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "dischargeLimit_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with."
                         },
                         "dischargeLimit_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with."
                         },
                         "evseSleep": {
                           "type": "boolean",
@@ -3729,15 +3769,15 @@
                         },
                         "limit": {
                           "type": "number",
-                          "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. When using chargingRateUnit = `W`, this field represents the sum of the power of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. When using chargingRateUnit = `W`, this field represents the sum of the power of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "limit_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit."
                         },
                         "limit_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit."
                         },
                         "numberPhases": {
                           "type": "integer",
@@ -3767,27 +3807,27 @@
                         },
                         "setpoint": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "setpointReactive": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "setpointReactive_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible."
                         },
                         "setpointReactive_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible."
                         },
                         "setpoint_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible."
                         },
                         "setpoint_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible."
                         },
                         "startPeriod": {
                           "type": "integer",
@@ -3795,7 +3835,7 @@
                         },
                         "v2xBaseline": {
                           "type": "number",
-                          "description": "Optional. (2.1) Power value that, when present, is used as a baseline on top of which values from v2xFreqWattCurve and v2xSignalWattCurve are added. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Power value that, when present, is used as a baseline on top of which values from v2xFreqWattCurve and v2xSignalWattCurve are added."
                         },
                         "v2xFreqWattCurve": {
                           "type": "array",
@@ -3808,11 +3848,11 @@
                               },
                               "frequency": {
                                 "type": "number",
-                                "description": "Required. Net frequency in Hz. The decimal text, for example \"16.5\"."
+                                "description": "Required. Net frequency in Hz."
                               },
                               "power": {
                                 "type": "number",
-                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency."
                               }
                             },
                             "required": [
@@ -3820,7 +3860,8 @@
                               "power"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "minItems": 1
                         },
                         "v2xSignalWattCurve": {
                           "type": "array",
@@ -3833,7 +3874,7 @@
                               },
                               "power": {
                                 "type": "number",
-                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency."
                               },
                               "signal": {
                                 "type": "integer",
@@ -3845,14 +3886,16 @@
                               "power"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "minItems": 1
                         }
                       },
                       "required": [
                         "startPeriod"
                       ],
                       "additionalProperties": false
-                    }
+                    },
+                    "minItems": 1
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -3878,7 +3921,7 @@
                       },
                       "limit": {
                         "type": "number",
-                        "description": "Required. Charging rate limit beyond the SoC value. The unit is defined by chargingSchedule.chargingRateUnit. The decimal text, for example \"16.5\"."
+                        "description": "Required. Charging rate limit beyond the SoC value. The unit is defined by chargingSchedule.chargingRateUnit."
                       },
                       "soc": {
                         "type": "integer",
@@ -3893,11 +3936,11 @@
                   },
                   "minChargingRate": {
                     "type": "number",
-                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates. The decimal text, for example \"16.5\"."
+                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates."
                   },
                   "powerTolerance": {
                     "type": "number",
-                    "description": "Optional. (2.1) Power tolerance when following EVPowerProfile. The decimal text, for example \"16.5\"."
+                    "description": "Optional. (2.1) Power tolerance when following EVPowerProfile."
                   },
                   "priceLevelSchedule": {
                     "type": "object",
@@ -3933,7 +3976,8 @@
                             "priceLevel"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "priceScheduleDescription": {
                         "type": "string",
@@ -4024,14 +4068,15 @@
                                         "amount"
                                       ],
                                       "additionalProperties": false
-                                    }
+                                    },
+                                    "minItems": 1
                                   },
                                   "customData": {
                                     "description": "Optional. A CustomDataType."
                                   },
                                   "startValue": {
                                     "type": "number",
-                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval. The decimal text, for example \"16.5\"."
+                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval."
                                   }
                                 },
                                 "required": [
@@ -4039,7 +4084,8 @@
                                   "cost"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "minItems": 1
                             },
                             "customData": {
                               "description": "Optional. A CustomDataType."
@@ -4074,7 +4120,8 @@
                             "relativeTimeInterval"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       }
                     },
                     "required": [
@@ -4103,7 +4150,8 @@
                   "chargingSchedulePeriod"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -4203,7 +4251,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -4250,7 +4299,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -4365,7 +4415,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -4416,7 +4467,8 @@
                   "type"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -4535,7 +4587,8 @@
                         "type"
                       ],
                       "additionalProperties": false
-                    }
+                    },
+                    "minItems": 1
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -4576,7 +4629,8 @@
                     "description": "Optional. Only used when the IdToken is only valid for one or more specific EVSEs, not for the entire Charging Station.",
                     "items": {
                       "type": "integer"
-                    }
+                    },
+                    "minItems": 1
                   },
                   "groupIdToken": {
                     "type": "object",
@@ -4605,7 +4659,8 @@
                             "type"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "customData": {
                         "description": "Optional. A CustomDataType."
@@ -4693,7 +4748,8 @@
               "idToken"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "stationId": {
           "type": "string",
@@ -4805,7 +4861,8 @@
                             "serviceName"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "currency": {
                         "type": "string",
@@ -4941,7 +4998,8 @@
                                 "overstayFeePeriod"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "minItems": 1
                           },
                           "overstayTimeThreshold": {
                             "type": "integer",
@@ -5063,7 +5121,8 @@
                                   "powerRangeStart"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "minItems": 1
                             }
                           },
                           "required": [
@@ -5071,7 +5130,8 @@
                             "priceRule"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "priceScheduleDescription": {
                         "type": "string",
@@ -5150,7 +5210,8 @@
                             "taxRate"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "timeAnchor": {
                         "type": "string",
@@ -5187,15 +5248,15 @@
                         },
                         "dischargeLimit": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "dischargeLimit_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with."
                         },
                         "dischargeLimit_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with."
                         },
                         "evseSleep": {
                           "type": "boolean",
@@ -5203,15 +5264,15 @@
                         },
                         "limit": {
                           "type": "number",
-                          "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. When using chargingRateUnit = `W`, this field represents the sum of the power of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. When using chargingRateUnit = `W`, this field represents the sum of the power of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "limit_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit."
                         },
                         "limit_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit."
                         },
                         "numberPhases": {
                           "type": "integer",
@@ -5241,27 +5302,27 @@
                         },
                         "setpoint": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "setpointReactive": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
                         },
                         "setpointReactive_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible."
                         },
                         "setpointReactive_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible."
                         },
                         "setpoint_L2": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible."
                         },
                         "setpoint_L3": {
                           "type": "number",
-                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible."
                         },
                         "startPeriod": {
                           "type": "integer",
@@ -5269,7 +5330,7 @@
                         },
                         "v2xBaseline": {
                           "type": "number",
-                          "description": "Optional. (2.1) Power value that, when present, is used as a baseline on top of which values from v2xFreqWattCurve and v2xSignalWattCurve are added. The decimal text, for example \"16.5\"."
+                          "description": "Optional. (2.1) Power value that, when present, is used as a baseline on top of which values from v2xFreqWattCurve and v2xSignalWattCurve are added."
                         },
                         "v2xFreqWattCurve": {
                           "type": "array",
@@ -5282,11 +5343,11 @@
                               },
                               "frequency": {
                                 "type": "number",
-                                "description": "Required. Net frequency in Hz. The decimal text, for example \"16.5\"."
+                                "description": "Required. Net frequency in Hz."
                               },
                               "power": {
                                 "type": "number",
-                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency."
                               }
                             },
                             "required": [
@@ -5294,7 +5355,8 @@
                               "power"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "minItems": 1
                         },
                         "v2xSignalWattCurve": {
                           "type": "array",
@@ -5307,7 +5369,7 @@
                               },
                               "power": {
                                 "type": "number",
-                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency. The decimal text, for example \"16.5\"."
+                                "description": "Required. Power in W to charge (positive) or discharge (negative) at specified frequency."
                               },
                               "signal": {
                                 "type": "integer",
@@ -5319,14 +5381,16 @@
                               "power"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "minItems": 1
                         }
                       },
                       "required": [
                         "startPeriod"
                       ],
                       "additionalProperties": false
-                    }
+                    },
+                    "minItems": 1
                   },
                   "customData": {
                     "description": "Optional. A CustomDataType."
@@ -5352,7 +5416,7 @@
                       },
                       "limit": {
                         "type": "number",
-                        "description": "Required. Charging rate limit beyond the SoC value. The unit is defined by chargingSchedule.chargingRateUnit. The decimal text, for example \"16.5\"."
+                        "description": "Required. Charging rate limit beyond the SoC value. The unit is defined by chargingSchedule.chargingRateUnit."
                       },
                       "soc": {
                         "type": "integer",
@@ -5367,11 +5431,11 @@
                   },
                   "minChargingRate": {
                     "type": "number",
-                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates. The decimal text, for example \"16.5\"."
+                    "description": "Optional. Minimum charging rate supported by the EV. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates."
                   },
                   "powerTolerance": {
                     "type": "number",
-                    "description": "Optional. (2.1) Power tolerance when following EVPowerProfile. The decimal text, for example \"16.5\"."
+                    "description": "Optional. (2.1) Power tolerance when following EVPowerProfile."
                   },
                   "priceLevelSchedule": {
                     "type": "object",
@@ -5407,7 +5471,8 @@
                             "priceLevel"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       },
                       "priceScheduleDescription": {
                         "type": "string",
@@ -5498,14 +5563,15 @@
                                         "amount"
                                       ],
                                       "additionalProperties": false
-                                    }
+                                    },
+                                    "minItems": 1
                                   },
                                   "customData": {
                                     "description": "Optional. A CustomDataType."
                                   },
                                   "startValue": {
                                     "type": "number",
-                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval. The decimal text, for example \"16.5\"."
+                                    "description": "Required. The lowest level of consumption that defines the starting point of this consumption block. The block interval extends to the start of the next interval."
                                   }
                                 },
                                 "required": [
@@ -5513,7 +5579,8 @@
                                   "cost"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "minItems": 1
                             },
                             "customData": {
                               "description": "Optional. A CustomDataType."
@@ -5548,7 +5615,8 @@
                             "relativeTimeInterval"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "minItems": 1
                       }
                     },
                     "required": [
@@ -5577,7 +5645,8 @@
                   "chargingSchedulePeriod"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
@@ -5718,11 +5787,11 @@
                   },
                   "x": {
                     "type": "number",
-                    "description": "Required. The data value of the X-axis (independent) variable, depending on the curve type. The decimal text, for example \"16.5\"."
+                    "description": "Required. The data value of the X-axis (independent) variable, depending on the curve type."
                   },
                   "y": {
                     "type": "number",
-                    "description": "Required. The data value of the Y-axis (dependent) variable, depending on the DERUnitEnumType of the curve. If y is power factor, then a positive value means DER is absorbing reactive power (under-excited), a negative value when DER is injecting reactive power (over-excited). The decimal text, for example \"16.5\"."
+                    "description": "Required. The data value of the Y-axis (dependent) variable, depending on the DERUnitEnumType of the curve. If y is power factor, then a positive value means DER is absorbing reactive power (under-excited), a negative value when DER is injecting reactive power (over-excited)."
                   }
                 },
                 "required": [
@@ -5730,14 +5799,15 @@
                   "y"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "customData": {
               "description": "Optional. A CustomDataType."
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this curve will be active. Only absent when default is true. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this curve will be active. Only absent when default is true."
             },
             "hysteresis": {
               "type": "object",
@@ -5748,19 +5818,19 @@
                 },
                 "hysteresisDelay": {
                   "type": "number",
-                  "description": "Optional. Delay in seconds, once grid parameter within HysteresisLow and HysteresisHigh, for the EV to return to normal operation after a grid event. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Delay in seconds, once grid parameter within HysteresisLow and HysteresisHigh, for the EV to return to normal operation after a grid event."
                 },
                 "hysteresisGradient": {
                   "type": "number",
-                  "description": "Optional. Set default rate of change (ramp rate %/s) for the EV to return to normal operation after a grid event. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Set default rate of change (ramp rate %/s) for the EV to return to normal operation after a grid event."
                 },
                 "hysteresisHigh": {
                   "type": "number",
-                  "description": "Optional. High value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit. The decimal text, for example \"16.5\"."
+                  "description": "Optional. High value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit."
                 },
                 "hysteresisLow": {
                   "type": "number",
-                  "description": "Optional. Low value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Low value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit."
                 }
               },
               "additionalProperties": false
@@ -5779,21 +5849,21 @@
                 },
                 "autonomousVRefTimeConstant": {
                   "type": "number",
-                  "description": "Optional. Only for VoltVar: Adjustment range for VRef time constant. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Only for VoltVar: Adjustment range for VRef time constant."
                 },
                 "customData": {
                   "description": "Optional. A CustomDataType."
                 },
                 "vRef": {
                   "type": "number",
-                  "description": "Optional. Only for VoltVar curve: The nominal ac voltage (rms) adjustment to the voltage curve points for Volt-Var curves (percentage). The decimal text, for example \"16.5\"."
+                  "description": "Optional. Only for VoltVar curve: The nominal ac voltage (rms) adjustment to the voltage curve points for Volt-Var curves (percentage)."
                 }
               },
               "additionalProperties": false
             },
             "responseTime": {
               "type": "number",
-              "description": "Optional. Open loop response time, the time to ramp up to 90% of the new target in response to the change in voltage, in seconds. A value of 0 is used to mean no limit. When not present, the device should follow its default behavior. The decimal text, for example \"16.5\"."
+              "description": "Optional. Open loop response time, the time to ramp up to 90% of the new target in response to the change in voltage, in seconds. A value of 0 is used to mean no limit. When not present, the device should follow its default behavior."
             },
             "startTime": {
               "type": "string",
@@ -5809,11 +5879,11 @@
                 },
                 "hv10MinMeanTripDelay": {
                   "type": "number",
-                  "description": "Optional. Time for which the voltage is allowed to stay above the 10 min mean value. After this time, the EV must trip. This value is mandatory if OverVoltageMeanValue10min is set. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Time for which the voltage is allowed to stay above the 10 min mean value. After this time, the EV must trip. This value is mandatory if OverVoltageMeanValue10min is set."
                 },
                 "hv10MinMeanValue": {
                   "type": "number",
-                  "description": "Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time window mean value monitoring. The 10 min mean is recalculated up to every 3 s. If the present voltage is above this threshold for more than the time defined by hv10MinMeanValue, the EV must trip. This value is mandatory if hv10MinMeanTripDelay is set. The decimal text, for example \"16.5\"."
+                  "description": "Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time window mean value monitoring. The 10 min mean is recalculated up to every 3 s. If the present voltage is above this threshold for more than the time defined by hv10MinMeanValue, the EV must trip. This value is mandatory if hv10MinMeanTripDelay is set."
                 },
                 "powerDuringCessation": {
                   "type": "string",
@@ -5858,23 +5928,23 @@
             },
             "delay": {
               "type": "number",
-              "description": "Optional. Enter service delay. The decimal text, for example \"16.5\"."
+              "description": "Optional. Enter service delay."
             },
             "highFreq": {
               "type": "number",
-              "description": "Required. Enter service frequency high. The decimal text, for example \"16.5\"."
+              "description": "Required. Enter service frequency high."
             },
             "highVoltage": {
               "type": "number",
-              "description": "Required. Enter service voltage high. The decimal text, for example \"16.5\"."
+              "description": "Required. Enter service voltage high."
             },
             "lowFreq": {
               "type": "number",
-              "description": "Required. Enter service frequency low. The decimal text, for example \"16.5\"."
+              "description": "Required. Enter service frequency low."
             },
             "lowVoltage": {
               "type": "number",
-              "description": "Required. Enter service voltage low. The decimal text, for example \"16.5\"."
+              "description": "Required. Enter service voltage low."
             },
             "priority": {
               "type": "integer",
@@ -5882,11 +5952,11 @@
             },
             "rampRate": {
               "type": "number",
-              "description": "Optional. Enter service ramp rate in seconds. The decimal text, for example \"16.5\"."
+              "description": "Optional. Enter service ramp rate in seconds."
             },
             "randomDelay": {
               "type": "number",
-              "description": "Optional. Enter service randomized delay. The decimal text, for example \"16.5\"."
+              "description": "Optional. Enter service randomized delay."
             }
           },
           "required": [
@@ -5907,11 +5977,11 @@
             },
             "displacement": {
               "type": "number",
-              "description": "Required. Power factor, cos(phi), as value between 0..1. The decimal text, for example \"16.5\"."
+              "description": "Required. Power factor, cos(phi), as value between 0..1."
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this setting is active. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this setting is active."
             },
             "excitation": {
               "type": "boolean",
@@ -5943,11 +6013,11 @@
             },
             "displacement": {
               "type": "number",
-              "description": "Required. Power factor, cos(phi), as value between 0..1. The decimal text, for example \"16.5\"."
+              "description": "Required. Power factor, cos(phi), as value between 0..1."
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this setting is active. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this setting is active."
             },
             "excitation": {
               "type": "boolean",
@@ -5979,7 +6049,7 @@
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this setting is active. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this setting is active."
             },
             "priority": {
               "type": "integer",
@@ -5987,7 +6057,7 @@
             },
             "setpoint": {
               "type": "number",
-              "description": "Required. The value specifies a target var output interpreted as a signed percentage (-100 to 100). A negative value refers to charging, whereas a positive one refers to discharging. The value type is determined by the unit field. The decimal text, for example \"16.5\"."
+              "description": "Required. The value specifies a target var output interpreted as a signed percentage (-100 to 100). A negative value refers to charging, whereas a positive one refers to discharging. The value type is determined by the unit field."
             },
             "startTime": {
               "type": "string",
@@ -6023,15 +6093,15 @@
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this setting is active. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this setting is active."
             },
             "overDroop": {
               "type": "number",
-              "description": "Required. Over-frequency droop per unit, oFDroop. The decimal text, for example \"16.5\"."
+              "description": "Required. Over-frequency droop per unit, oFDroop."
             },
             "overFreq": {
               "type": "number",
-              "description": "Required. Over-frequency start of droop. The decimal text, for example \"16.5\"."
+              "description": "Required. Over-frequency start of droop."
             },
             "priority": {
               "type": "integer",
@@ -6039,7 +6109,7 @@
             },
             "responseTime": {
               "type": "number",
-              "description": "Required. Open loop response time in seconds. The decimal text, for example \"16.5\"."
+              "description": "Required. Open loop response time in seconds."
             },
             "startTime": {
               "type": "string",
@@ -6048,11 +6118,11 @@
             },
             "underDroop": {
               "type": "number",
-              "description": "Required. Under-frequency droop per unit, uFDroop. The decimal text, for example \"16.5\"."
+              "description": "Required. Under-frequency droop per unit, uFDroop."
             },
             "underFreq": {
               "type": "number",
-              "description": "Required. Under-frequency start of droop. The decimal text, for example \"16.5\"."
+              "description": "Required. Under-frequency start of droop."
             }
           },
           "required": [
@@ -6074,15 +6144,15 @@
             },
             "gradient": {
               "type": "number",
-              "description": "Required. Default ramp rate in seconds (0 if not applicable) The decimal text, for example \"16.5\"."
+              "description": "Required. The default gradient (ramp) for changing power levels. The value is the percentage of the (new) power level per second. For example, if power is set at 100 kW, then a value of 10 means 10%, thus the ramp rate (gradient) is 10 kW/s. (Range 0 - 100, 0 if not applicable)."
             },
             "priority": {
               "type": "integer",
-              "description": "Required. Id of setting."
+              "description": "Required. Priority of setting (0=highest)."
             },
             "softGradient": {
               "type": "number",
-              "description": "Required. Soft-start ramp rate in seconds (0 if not applicable) The decimal text, for example \"16.5\"."
+              "description": "Required. Similar to gradient. This is a soft-start ramp rate when starting from zero to energize the grid. (Range 0 - 100, 0 if not applicable)."
             }
           },
           "required": [
@@ -6105,11 +6175,11 @@
             },
             "duration": {
               "type": "number",
-              "description": "Optional. Duration in seconds that this setting is active. The decimal text, for example \"16.5\"."
+              "description": "Optional. Duration in seconds that this setting is active."
             },
             "pctMaxDischargePower": {
               "type": "number",
-              "description": "Optional. Only for PowerMonitoring. The value specifies a percentage (0 to 100) of the rated maximum discharge power of EV. The PowerMonitoring curve becomes active when power exceeds this percentage. The decimal text, for example \"16.5\"."
+              "description": "Optional. Only for PowerMonitoring. The value specifies a percentage (0 to 100) of the rated maximum discharge power of EV. The PowerMonitoring curve becomes active when power exceeds this percentage."
             },
             "powerMonitoringMustTrip": {
               "type": "object",
@@ -6126,11 +6196,11 @@
                       },
                       "x": {
                         "type": "number",
-                        "description": "Required. The data value of the X-axis (independent) variable, depending on the curve type. The decimal text, for example \"16.5\"."
+                        "description": "Required. The data value of the X-axis (independent) variable, depending on the curve type."
                       },
                       "y": {
                         "type": "number",
-                        "description": "Required. The data value of the Y-axis (dependent) variable, depending on the DERUnitEnumType of the curve. If y is power factor, then a positive value means DER is absorbing reactive power (under-excited), a negative value when DER is injecting reactive power (over-excited). The decimal text, for example \"16.5\"."
+                        "description": "Required. The data value of the Y-axis (dependent) variable, depending on the DERUnitEnumType of the curve. If y is power factor, then a positive value means DER is absorbing reactive power (under-excited), a negative value when DER is injecting reactive power (over-excited)."
                       }
                     },
                     "required": [
@@ -6138,14 +6208,15 @@
                       "y"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "customData": {
                   "description": "Optional. A CustomDataType."
                 },
                 "duration": {
                   "type": "number",
-                  "description": "Optional. Duration in seconds that this curve will be active. Only absent when default is true. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Duration in seconds that this curve will be active. Only absent when default is true."
                 },
                 "hysteresis": {
                   "type": "object",
@@ -6156,19 +6227,19 @@
                     },
                     "hysteresisDelay": {
                       "type": "number",
-                      "description": "Optional. Delay in seconds, once grid parameter within HysteresisLow and HysteresisHigh, for the EV to return to normal operation after a grid event. The decimal text, for example \"16.5\"."
+                      "description": "Optional. Delay in seconds, once grid parameter within HysteresisLow and HysteresisHigh, for the EV to return to normal operation after a grid event."
                     },
                     "hysteresisGradient": {
                       "type": "number",
-                      "description": "Optional. Set default rate of change (ramp rate %/s) for the EV to return to normal operation after a grid event. The decimal text, for example \"16.5\"."
+                      "description": "Optional. Set default rate of change (ramp rate %/s) for the EV to return to normal operation after a grid event."
                     },
                     "hysteresisHigh": {
                       "type": "number",
-                      "description": "Optional. High value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit. The decimal text, for example \"16.5\"."
+                      "description": "Optional. High value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit."
                     },
                     "hysteresisLow": {
                       "type": "number",
-                      "description": "Optional. Low value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit. The decimal text, for example \"16.5\"."
+                      "description": "Optional. Low value for return to normal operation after a grid event, in absolute value. This value adopts the same unit as defined by yUnit."
                     }
                   },
                   "additionalProperties": false
@@ -6187,21 +6258,21 @@
                     },
                     "autonomousVRefTimeConstant": {
                       "type": "number",
-                      "description": "Optional. Only for VoltVar: Adjustment range for VRef time constant. The decimal text, for example \"16.5\"."
+                      "description": "Optional. Only for VoltVar: Adjustment range for VRef time constant."
                     },
                     "customData": {
                       "description": "Optional. A CustomDataType."
                     },
                     "vRef": {
                       "type": "number",
-                      "description": "Optional. Only for VoltVar curve: The nominal ac voltage (rms) adjustment to the voltage curve points for Volt-Var curves (percentage). The decimal text, for example \"16.5\"."
+                      "description": "Optional. Only for VoltVar curve: The nominal ac voltage (rms) adjustment to the voltage curve points for Volt-Var curves (percentage)."
                     }
                   },
                   "additionalProperties": false
                 },
                 "responseTime": {
                   "type": "number",
-                  "description": "Optional. Open loop response time, the time to ramp up to 90% of the new target in response to the change in voltage, in seconds. A value of 0 is used to mean no limit. When not present, the device should follow its default behavior. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Open loop response time, the time to ramp up to 90% of the new target in response to the change in voltage, in seconds. A value of 0 is used to mean no limit. When not present, the device should follow its default behavior."
                 },
                 "startTime": {
                   "type": "string",
@@ -6217,11 +6288,11 @@
                     },
                     "hv10MinMeanTripDelay": {
                       "type": "number",
-                      "description": "Optional. Time for which the voltage is allowed to stay above the 10 min mean value. After this time, the EV must trip. This value is mandatory if OverVoltageMeanValue10min is set. The decimal text, for example \"16.5\"."
+                      "description": "Optional. Time for which the voltage is allowed to stay above the 10 min mean value. After this time, the EV must trip. This value is mandatory if OverVoltageMeanValue10min is set."
                     },
                     "hv10MinMeanValue": {
                       "type": "number",
-                      "description": "Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time window mean value monitoring. The 10 min mean is recalculated up to every 3 s. If the present voltage is above this threshold for more than the time defined by hv10MinMeanValue, the EV must trip. This value is mandatory if hv10MinMeanTripDelay is set. The decimal text, for example \"16.5\"."
+                      "description": "Optional. EN 50549-1 chapter 4.9.3.4 Voltage threshold for the 10 min time window mean value monitoring. The 10 min mean is recalculated up to every 3 s. If the present voltage is above this threshold for more than the time defined by hv10MinMeanValue, the EV must trip. This value is mandatory if hv10MinMeanTripDelay is set."
                     },
                     "powerDuringCessation": {
                       "type": "string",
@@ -6340,7 +6411,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -6360,11 +6432,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -6372,7 +6444,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -6384,11 +6456,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -6396,7 +6468,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -6422,14 +6494,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -6446,7 +6519,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -6458,7 +6531,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -6507,7 +6581,8 @@
                   "content"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "energy": {
               "type": "object",
@@ -6543,7 +6618,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -6563,11 +6639,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -6575,7 +6651,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -6587,11 +6663,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -6599,7 +6675,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -6625,14 +6701,15 @@
                       },
                       "priceKwh": {
                         "type": "number",
-                        "description": "Required. Price per kWh (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per kWh (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceKwh"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -6649,7 +6726,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -6661,7 +6738,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -6703,7 +6781,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -6745,14 +6824,15 @@
                       },
                       "priceFixed": {
                         "type": "number",
-                        "description": "Required. Fixed price for this element e.g. a start fee. The decimal text, for example \"16.5\"."
+                        "description": "Required. Fixed price for this element e.g. a start fee."
                       }
                     },
                     "required": [
                       "priceFixed"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -6769,7 +6849,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -6781,7 +6861,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -6823,7 +6904,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -6843,11 +6925,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -6855,7 +6937,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -6867,11 +6949,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -6879,7 +6961,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -6905,14 +6987,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -6929,7 +7012,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -6941,7 +7024,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -6958,11 +7042,11 @@
                 },
                 "exclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present."
                 },
                 "inclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present."
                 },
                 "taxRates": {
                   "type": "array",
@@ -6979,7 +7063,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -6991,7 +7075,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "additionalProperties": false
@@ -7005,11 +7090,11 @@
                 },
                 "exclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost excluding tax. Can be absent if inclTax is present."
                 },
                 "inclTax": {
                   "type": "number",
-                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present. The decimal text, for example \"16.5\"."
+                  "description": "Optional. Price/cost including tax. Can be absent if exclTax is present."
                 },
                 "taxRates": {
                   "type": "array",
@@ -7026,7 +7111,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -7038,7 +7123,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "additionalProperties": false
@@ -7077,7 +7163,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -7119,14 +7206,15 @@
                       },
                       "priceFixed": {
                         "type": "number",
-                        "description": "Required. Fixed price for this element e.g. a start fee. The decimal text, for example \"16.5\"."
+                        "description": "Required. Fixed price for this element e.g. a start fee."
                       }
                     },
                     "required": [
                       "priceFixed"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -7143,7 +7231,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -7155,7 +7243,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -7197,7 +7286,8 @@
                                 "Saturday",
                                 "Sunday"
                               ]
-                            }
+                            },
+                            "minItems": 1
                           },
                           "endTimeOfDay": {
                             "type": "string",
@@ -7217,11 +7307,11 @@
                           },
                           "maxCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the maximum current (in Amperes) over all phases, for example 20 A. When the EV is charging with less than the defined amount of current, this price becomes/is active. If the charging current is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum current over the entire transaction."
                           },
                           "maxEnergy": {
                             "type": "number",
-                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum consumed energy in Wh, for example 50000 Wh. Valid until this amount of energy (exclusive) being used."
                           },
                           "maxIdleTime": {
                             "type": "integer",
@@ -7229,7 +7319,7 @@
                           },
                           "maxPower": {
                             "type": "number",
-                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Maximum power in W, for example 20000 W. When the EV is charging with less than the defined amount of power, this price becomes/is active. If the charging power is or becomes higher, this price is not or no longer valid and becomes inactive. This is NOT about the maximum power over the entire transaction."
                           },
                           "maxTime": {
                             "type": "integer",
@@ -7241,11 +7331,11 @@
                           },
                           "minCurrent": {
                             "type": "number",
-                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Sum of the minimum current (in Amperes) over all phases, for example 5 A. When the EV is charging with more than, or equal to, the defined amount of current, this price is/becomes active. If the charging current is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum current over the entire transaction."
                           },
                           "minEnergy": {
                             "type": "number",
-                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum consumed energy in Wh, for example 20000 Wh. Valid from this amount of energy (inclusive) being used."
                           },
                           "minIdleTime": {
                             "type": "integer",
@@ -7253,7 +7343,7 @@
                           },
                           "minPower": {
                             "type": "number",
-                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction. The decimal text, for example \"16.5\"."
+                            "description": "Optional. Minimum power in W, for example 5000 W. When the EV is charging with more than, or equal to, the defined amount of power, this price is/becomes active. If the charging power is or becomes lower, this price is not or no longer valid and becomes inactive. This is NOT about the minimum power over the entire transaction."
                           },
                           "minTime": {
                             "type": "integer",
@@ -7279,14 +7369,15 @@
                       },
                       "priceMinute": {
                         "type": "number",
-                        "description": "Required. Price per minute (excl. tax) for this element. The decimal text, for example \"16.5\"."
+                        "description": "Required. Price per minute (excl. tax) for this element."
                       }
                     },
                     "required": [
                       "priceMinute"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 },
                 "taxRates": {
                   "type": "array",
@@ -7303,7 +7394,7 @@
                       },
                       "tax": {
                         "type": "number",
-                        "description": "Required. Tax percentage. The decimal text, for example \"16.5\"."
+                        "description": "Required. Tax percentage."
                       },
                       "type": {
                         "type": "string",
@@ -7315,7 +7406,8 @@
                       "tax"
                     ],
                     "additionalProperties": false
-                  }
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -7484,7 +7576,8 @@
                   "content"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "priority": {
               "type": "string",
@@ -7897,7 +7990,7 @@
               },
               "value": {
                 "type": "number",
-                "description": "Required. Value for threshold or delta monitoring. For Periodic or PeriodicClockAligned this is the interval in seconds. The decimal text, for example \"16.5\"."
+                "description": "Required. Value for threshold or delta monitoring. For Periodic or PeriodicClockAligned this is the interval in seconds."
               },
               "variable": {
                 "type": "object",
@@ -7929,7 +8022,8 @@
               "variable"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "stationId": {
           "type": "string",
@@ -8047,7 +8141,8 @@
               "variable"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "stationId": {
           "type": "string",
@@ -8065,7 +8160,7 @@
   },
   {
     "name": "TriggerMessage",
-    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries LogStatusNotification, SignChargingStationCertificate and SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and TriggerMessage the others. SignedFirmwareStatusNotification is there FirmwareStatusNotification, the name of the Security Whitepaper.",
+    "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1, Messages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries LogStatusNotification, SignChargingStationCertificate and SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and TriggerMessage carries BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification. The engine refuses any other trigger. SignedFirmwareStatusNotification has the name FirmwareStatusNotification in the Security Whitepaper.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8213,51 +8308,51 @@
             },
             "dischargeLimit": {
               "type": "number",
-              "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Limit in chargingRateUnit that the EV is allowed to discharge with. Note, these are negative values in order to be consistent with setpoint, which can be positive and negative. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
             },
             "dischargeLimit_L2": {
               "type": "number",
-              "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Limit in chargingRateUnit on phase L2 that the EV is allowed to discharge with."
             },
             "dischargeLimit_L3": {
               "type": "number",
-              "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Limit in chargingRateUnit on phase L3 that the EV is allowed to discharge with."
             },
             "limit": {
               "type": "number",
-              "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+              "description": "Optional. Optional only when not required by the operationMode, as in CentralSetpoint, ExternalSetpoint, ExternalLimits, LocalFrequency, LocalLoadBalancing. Charging rate limit during the schedule period, in the applicable chargingRateUnit. This SHOULD be a non-negative value; a negative value is only supported for backwards compatibility with older systems that use a negative value to specify a discharging limit. For AC this field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
             },
             "limit_L2": {
               "type": "number",
-              "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Charging rate limit on phase L2 in the applicable chargingRateUnit."
             },
             "limit_L3": {
               "type": "number",
-              "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Charging rate limit on phase L3 in the applicable chargingRateUnit."
             },
             "setpoint": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow as close as possible. Use negative values for discharging. When a limit and/or dischargeLimit are given the overshoot when following setpoint must remain within these values. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
             },
             "setpointReactive": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow as closely as possible. Positive values for inductive, negative for capacitive reactive power or current. This field represents the sum of all phases, unless values are provided for L2 and L3, in which case this field represents phase L1."
             },
             "setpointReactive_L2": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L2 as closely as possible."
             },
             "setpointReactive_L3": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint for reactive power (or current) in chargingRateUnit that the EV should follow on phase L3 as closely as possible."
             },
             "setpoint_L2": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L2 as close as possible."
             },
             "setpoint_L3": {
               "type": "number",
-              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible. The decimal text, for example \"16.5\"."
+              "description": "Optional. (2.1) Setpoint in chargingRateUnit that the EV should follow on phase L3 as close as possible."
             }
           },
           "additionalProperties": false

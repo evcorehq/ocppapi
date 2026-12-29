@@ -71,8 +71,9 @@ type OperatorServiceClient interface {
 	// SetOperatorDecider changes the address of the Decider of an operator. The
 	// engine uses it from the next message of a station on.
 	SetOperatorDecider(ctx context.Context, in *SetOperatorDeciderRequest, opts ...grpc.CallOption) (*SetOperatorDeciderResponse, error)
-	// ReplaceOperatorToken makes a new API token for an operator. The old token
-	// stops working at once.
+	// ReplaceOperatorToken makes a new API token for an operator. The engine
+	// refuses each new request with the old token at once. An event stream that
+	// is open with the old token goes on until it ends.
 	ReplaceOperatorToken(ctx context.Context, in *ReplaceOperatorTokenRequest, opts ...grpc.CallOption) (*ReplaceOperatorTokenResponse, error)
 	// DeleteOperator removes an operator without stations, and the anonymous
 	// history of the stations that it had. This cannot be undone.
@@ -200,8 +201,9 @@ type OperatorServiceServer interface {
 	// SetOperatorDecider changes the address of the Decider of an operator. The
 	// engine uses it from the next message of a station on.
 	SetOperatorDecider(context.Context, *SetOperatorDeciderRequest) (*SetOperatorDeciderResponse, error)
-	// ReplaceOperatorToken makes a new API token for an operator. The old token
-	// stops working at once.
+	// ReplaceOperatorToken makes a new API token for an operator. The engine
+	// refuses each new request with the old token at once. An event stream that
+	// is open with the old token goes on until it ends.
 	ReplaceOperatorToken(context.Context, *ReplaceOperatorTokenRequest) (*ReplaceOperatorTokenResponse, error)
 	// DeleteOperator removes an operator without stations, and the anonymous
 	// history of the stations that it had. This cannot be undone.

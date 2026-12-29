@@ -46,11 +46,15 @@ type schema struct {
 	Format      string             `json:"format,omitempty"`
 	Enum        []string           `json:"enum,omitempty"`
 	Items       *schema            `json:"items,omitempty"`
+	MinItems    int                `json:"minItems,omitempty"`
 	Properties  map[string]*schema `json:"properties,omitempty"`
 	Required    []string           `json:"required,omitempty"`
 	// Closed is false for an object: it takes no other property.
 	Closed *bool `json:"additionalProperties,omitempty"`
 }
+
+// oneItem is the least length of a list of the spec.
+const oneItem = 1
 
 // newSchema returns the schema of a JSON type.
 func newSchema(jsonType string) *schema {
@@ -176,11 +180,16 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 	if field.Desc.IsList() {
 		list := newSchema("array")
 		list.Items = result
+
+		if !specoption.MayBeEmpty(field.Desc) {
+			list.MinItems = oneItem
+		}
+
 		result = list
 	}
 
 	result.Description = plugin.Text(field.Comments.Leading)
-	if specoption.IsJSON(field.Desc) {
+	if specoption.IsJSON(field.Desc) || specoption.IsDecimal(field.Desc) {
 		result.Description = specoption.AsValue(result.Description)
 	}
 

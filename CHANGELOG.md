@@ -18,8 +18,29 @@ with the section names of Conventional Changelog. The project follows
   1.6. RemoteStartTransaction needs an identifier (section 5.11), and the
   station got an empty `idTag`.
 
+### Features
+
+- The OpenAPI document and the MCP tools say that a list of the spec has at least
+  one item (`minItems`).
+- Each value of an enumeration of OCPP 2.0.1 and 2.1 has the description of the
+  spec. Before, 800 of them only repeated the name.
+
 ### Bug Fixes
 
+- The descriptions follow the spec and its errata, and what the engine does:
+  - `gradient` and `softGradient` are a percentage of the power level per second,
+    not seconds (OCPP 2.1, errata 2026-09, item 2.27).
+  - `totalCost` of OCPP 2.0.1 holds the running cost when the eventType is
+    Updated (Part 2, Messages, section 1.60.2).
+  - The Command API can return INTERNAL: the answer of the station breaks the
+    spec. The Events API ends a stream with INVALID_ARGUMENT or UNAVAILABLE.
+  - With no Decider set, the engine answers a DataTransfer with
+    `UnknownVendorId`, not with a CALLERROR.
+  - The OpenAPI document and the MCP tools no longer describe a number as a
+    decimal text.
+- `UpdateFirmwareResponse.status` and `CompositeScheduleType.scheduleStart` are
+  no longer required in the published schemas. OCPP 1.6 does not have them in
+  every answer.
 - `specjson.Unmarshal` refuses a name that is twice in one object, half of a
   surrogate pair, a dateTime with an offset of 24 hours, and an integer field
   with a value such as 0.9999999999999999999999. It changed each one in silence.

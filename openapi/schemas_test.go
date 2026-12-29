@@ -13,6 +13,7 @@ import (
 	_ "github.com/evcorehq/ocppapi/admin"
 	_ "github.com/evcorehq/ocppapi/data"
 	_ "github.com/evcorehq/ocppapi/events"
+	"github.com/evcorehq/ocppapi/internal/specoption"
 	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/openapi"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -21,6 +22,9 @@ import (
 
 // references starts a reference to a schema of the document.
 const references = "#/components/schemas/"
+
+// oneItem is the least length of a list of the spec.
+const oneItem = 1
 
 // schema is the part of a schema that the tests read.
 type schema struct {
@@ -31,6 +35,7 @@ type schema struct {
 	Enum        []string          `json:"enum"`
 	Properties  map[string]schema `json:"properties"`
 	Items       *schema           `json:"items"`
+	MinItems    int               `json:"minItems"`
 }
 
 // components is the part of the document with the schemas.
@@ -167,7 +172,8 @@ func checkField(
 	t.Helper()
 
 	if field.IsList() {
-		if got.Type != "array" || got.Items == nil {
+		if got.Type != "array" || got.Items == nil ||
+			(got.MinItems != oneItem) != specoption.MayBeEmpty(field) {
 			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 
@@ -204,7 +210,9 @@ func TestDocument_descriptions(t *testing.T) {
 	// A property has a title and a description.
 	const none, bothTexts = 0, 2
 
-	wrong := regexp.MustCompile(`_UNSPECIFIED\b|as JSON\s+text`)
+	wrong := regexp.MustCompile(
+		`_UNSPECIFIED\b|as JSON\s+text|decimal\s+text`,
+	)
 
 	for name, got := range schemas(t) {
 		texts := make([]string, none, bothTexts*len(got.Properties))

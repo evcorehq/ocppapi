@@ -40,8 +40,13 @@ const (
 // see an event twice and must apply it only once, by its event_id.
 type EventsServiceClient interface {
 	// Subscribe streams the events after SubscribeRequest.after_event_id, in
-	// order, then every new event as it happens. The stream ends only when the
-	// CSMS cancels it or the engine stops.
+	// order, then every new event as it happens. The stream ends when the CSMS
+	// cancels it, or with an error, as a gRPC status code:
+	//
+	//   - INVALID_ARGUMENT: after_event_id is not the id of an event. The same
+	//     request fails again.
+	//   - UNAVAILABLE: the engine stops, or cannot read the events now. Subscribe
+	//     again, after the last event handled.
 	Subscribe(ctx context.Context, in *SubscribeRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SubscribeResponse], error)
 }
 
@@ -90,8 +95,13 @@ type EventsService_SubscribeClient = grpc.ServerStreamingClient[SubscribeRespons
 // see an event twice and must apply it only once, by its event_id.
 type EventsServiceServer interface {
 	// Subscribe streams the events after SubscribeRequest.after_event_id, in
-	// order, then every new event as it happens. The stream ends only when the
-	// CSMS cancels it or the engine stops.
+	// order, then every new event as it happens. The stream ends when the CSMS
+	// cancels it, or with an error, as a gRPC status code:
+	//
+	//   - INVALID_ARGUMENT: after_event_id is not the id of an event. The same
+	//     request fails again.
+	//   - UNAVAILABLE: the engine stops, or cannot read the events now. Subscribe
+	//     again, after the last event handled.
 	Subscribe(*SubscribeRequest, grpc.ServerStreamingServer[SubscribeResponse]) error
 	mustEmbedUnimplementedEventsServiceServer()
 }

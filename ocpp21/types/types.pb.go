@@ -84,13 +84,13 @@ type APNAuthenticationEnumType int32
 const (
 	// Not a spec value.
 	APNAuthenticationEnumType_APN_AUTHENTICATION_ENUM_TYPE_UNSPECIFIED APNAuthenticationEnumType = 0
-	// PAP.
+	// Use PAP authentication.
 	APNAuthenticationEnumType_APN_AUTHENTICATION_ENUM_TYPE_PAP APNAuthenticationEnumType = 1
-	// CHAP.
+	// Use CHAP authentication.
 	APNAuthenticationEnumType_APN_AUTHENTICATION_ENUM_TYPE_CHAP APNAuthenticationEnumType = 2
-	// NONE.
+	// Use no authentication.
 	APNAuthenticationEnumType_APN_AUTHENTICATION_ENUM_TYPE_NONE APNAuthenticationEnumType = 3
-	// AUTO.
+	// Sequentially try CHAP, PAP, NONE.
 	APNAuthenticationEnumType_APN_AUTHENTICATION_ENUM_TYPE_AUTO APNAuthenticationEnumType = 4
 )
 
@@ -147,13 +147,13 @@ type AttributeEnumType int32
 const (
 	// Not a spec value.
 	AttributeEnumType_ATTRIBUTE_ENUM_TYPE_UNSPECIFIED AttributeEnumType = 0
-	// Actual.
+	// The actual value of the variable.
 	AttributeEnumType_ATTRIBUTE_ENUM_TYPE_ACTUAL AttributeEnumType = 1
-	// Target.
+	// The target value for this variable.
 	AttributeEnumType_ATTRIBUTE_ENUM_TYPE_TARGET AttributeEnumType = 2
-	// MinSet.
+	// The minimal allowed value for this variable.
 	AttributeEnumType_ATTRIBUTE_ENUM_TYPE_MIN_SET AttributeEnumType = 3
-	// MaxSet.
+	// The maximum allowed value for this variable.
 	AttributeEnumType_ATTRIBUTE_ENUM_TYPE_MAX_SET AttributeEnumType = 4
 )
 
@@ -209,25 +209,29 @@ type AuthorizationStatusEnumType int32
 const (
 	// Not a spec value.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_UNSPECIFIED AuthorizationStatusEnumType = 0
-	// Accepted.
+	// Identifier is allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED AuthorizationStatusEnumType = 1
-	// Blocked.
+	// Identifier has been blocked. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED AuthorizationStatusEnumType = 2
-	// ConcurrentTx.
+	// Identifier is already involved in another transaction and multiple
+	// transactions are not allowed. (Only relevant for the response to a
+	// TransactionEventRequest(eventType=Started).).
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX AuthorizationStatusEnumType = 3
-	// Expired.
+	// Identifier has expired. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED AuthorizationStatusEnumType = 4
-	// Invalid.
+	// Identifier is invalid. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_INVALID AuthorizationStatusEnumType = 5
-	// NoCredit.
+	// Identifier is valid, but EV Driver doesn’t have enough credit to start
+	// charging. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_NO_CREDIT AuthorizationStatusEnumType = 6
-	// NotAllowedTypeEVSE.
+	// Identifier is valid, but not allowed to charge at this type of EVSE.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_NOT_ALLOWED_TYPE_EVSE AuthorizationStatusEnumType = 7
-	// NotAtThisLocation.
+	// Identifier is valid, but not allowed to charge at this location.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_LOCATION AuthorizationStatusEnumType = 8
-	// NotAtThisTime.
+	// Identifier is valid, but not allowed to charge at this location at this
+	// time.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_TIME AuthorizationStatusEnumType = 9
-	// Unknown.
+	// Identifier is unknown. Not allowed for charging.
 	AuthorizationStatusEnumType_AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN AuthorizationStatusEnumType = 10
 )
 
@@ -297,19 +301,22 @@ type AuthorizeCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED AuthorizeCertificateStatusEnumType = 0
-	// Accepted.
+	// Positive response.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED AuthorizeCertificateStatusEnumType = 1
-	// SignatureError.
+	// <not used>.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_SIGNATURE_ERROR AuthorizeCertificateStatusEnumType = 2
-	// CertificateExpired.
+	// If the contract certificate in the AuthorizeRequest is expired.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERTIFICATE_EXPIRED AuthorizeCertificateStatusEnumType = 3
-	// CertificateRevoked.
+	// If the Charging Station or CSMS determine (via a CRL or OCSP response)
+	// that the contract certificate in the AuthorizeRequest is marked as
+	// revoked.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERTIFICATE_REVOKED AuthorizeCertificateStatusEnumType = 4
-	// NoCertificateAvailable.
+	// <not used>.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_NO_CERTIFICATE_AVAILABLE AuthorizeCertificateStatusEnumType = 5
-	// CertChainError.
+	// If the contract certificate contained in the AuthorizeRequest message is
+	// not valid.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERT_CHAIN_ERROR AuthorizeCertificateStatusEnumType = 6
-	// ContractCancelled.
+	// If the EMAID provided by EVCC is invalid, unknown, expired or blocked.
 	AuthorizeCertificateStatusEnumType_AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CONTRACT_CANCELLED AuthorizeCertificateStatusEnumType = 7
 )
 
@@ -371,11 +378,11 @@ type BatterySwapEventEnumType int32
 const (
 	// Not a spec value.
 	BatterySwapEventEnumType_BATTERY_SWAP_EVENT_ENUM_TYPE_UNSPECIFIED BatterySwapEventEnumType = 0
-	// BatteryIn.
+	// Battery (or set of batteries) is inserted.
 	BatterySwapEventEnumType_BATTERY_SWAP_EVENT_ENUM_TYPE_BATTERY_IN BatterySwapEventEnumType = 1
-	// BatteryOut.
+	// Battery (or set of batteries) is removed.
 	BatterySwapEventEnumType_BATTERY_SWAP_EVENT_ENUM_TYPE_BATTERY_OUT BatterySwapEventEnumType = 2
-	// BatteryOutTimeout.
+	// The offered batteries have not been removed within timeout.
 	BatterySwapEventEnumType_BATTERY_SWAP_EVENT_ENUM_TYPE_BATTERY_OUT_TIMEOUT BatterySwapEventEnumType = 3
 )
 
@@ -429,23 +436,23 @@ type BootReasonEnumType int32
 const (
 	// Not a spec value.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_UNSPECIFIED BootReasonEnumType = 0
-	// ApplicationReset.
+	// The Charging Station rebooted due to an application error.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_APPLICATION_RESET BootReasonEnumType = 1
-	// FirmwareUpdate.
+	// The Charging Station rebooted due to a firmware update.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_FIRMWARE_UPDATE BootReasonEnumType = 2
-	// LocalReset.
+	// The Charging Station rebooted due to a local reset command.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_LOCAL_RESET BootReasonEnumType = 3
-	// PowerUp.
+	// The Charging Station powered up and registers itself with the CSMS.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_POWER_UP BootReasonEnumType = 4
-	// RemoteReset.
+	// The Charging Station rebooted due to a remote reset command.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_REMOTE_RESET BootReasonEnumType = 5
-	// ScheduledReset.
+	// The Charging Station rebooted due to a scheduled reset command.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_SCHEDULED_RESET BootReasonEnumType = 6
-	// Triggered.
+	// Requested by the CSMS via a TriggerMessage.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_TRIGGERED BootReasonEnumType = 7
-	// Unknown.
+	// The boot reason is unknown.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_UNKNOWN BootReasonEnumType = 8
-	// Watchdog.
+	// The Charging Station rebooted due to an elapsed watchdog timer.
 	BootReasonEnumType_BOOT_REASON_ENUM_TYPE_WATCHDOG BootReasonEnumType = 9
 )
 
@@ -512,9 +519,10 @@ type CancelReservationStatusEnumType int32
 const (
 	// Not a spec value.
 	CancelReservationStatusEnumType_CANCEL_RESERVATION_STATUS_ENUM_TYPE_UNSPECIFIED CancelReservationStatusEnumType = 0
-	// Accepted.
+	// Reservation for the identifier has been canceled.
 	CancelReservationStatusEnumType_CANCEL_RESERVATION_STATUS_ENUM_TYPE_ACCEPTED CancelReservationStatusEnumType = 1
-	// Rejected.
+	// Reservation could not be canceled, because there is no reservation active
+	// for the identifier.
 	CancelReservationStatusEnumType_CANCEL_RESERVATION_STATUS_ENUM_TYPE_REJECTED CancelReservationStatusEnumType = 2
 )
 
@@ -566,9 +574,9 @@ type CertificateActionEnumType int32
 const (
 	// Not a spec value.
 	CertificateActionEnumType_CERTIFICATE_ACTION_ENUM_TYPE_UNSPECIFIED CertificateActionEnumType = 0
-	// Install.
+	// Install the provided certificate.
 	CertificateActionEnumType_CERTIFICATE_ACTION_ENUM_TYPE_INSTALL CertificateActionEnumType = 1
-	// Update.
+	// Update the provided certificate.
 	CertificateActionEnumType_CERTIFICATE_ACTION_ENUM_TYPE_UPDATE CertificateActionEnumType = 2
 )
 
@@ -621,9 +629,9 @@ type CertificateSignedStatusEnumType int32
 const (
 	// Not a spec value.
 	CertificateSignedStatusEnumType_CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_UNSPECIFIED CertificateSignedStatusEnumType = 0
-	// Accepted.
+	// Signed certificate is valid.
 	CertificateSignedStatusEnumType_CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_ACCEPTED CertificateSignedStatusEnumType = 1
-	// Rejected.
+	// Signed certificate is invalid or requestId is unknown.
 	CertificateSignedStatusEnumType_CERTIFICATE_SIGNED_STATUS_ENUM_TYPE_REJECTED CertificateSignedStatusEnumType = 2
 )
 
@@ -681,11 +689,14 @@ type CertificateSigningUseEnumType int32
 const (
 	// Not a spec value.
 	CertificateSigningUseEnumType_CERTIFICATE_SIGNING_USE_ENUM_TYPE_UNSPECIFIED CertificateSigningUseEnumType = 0
-	// ChargingStationCertificate.
+	// Client side certificate used by the Charging Station to connect the
+	// CSMS.
 	CertificateSigningUseEnumType_CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE CertificateSigningUseEnumType = 1
-	// V2GCertificate.
+	// Use for certificate for ISO 15118-2 connections. This means that the
+	// certificate should be derived from the V2G root.
 	CertificateSigningUseEnumType_CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE CertificateSigningUseEnumType = 2
-	// V2G20Certificate.
+	// Use for certificate for ISO 15118-20 connections. This means that the
+	// certificate should be derived from the V2G root.
 	CertificateSigningUseEnumType_CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G20_CERTIFICATE CertificateSigningUseEnumType = 3
 )
 
@@ -740,11 +751,12 @@ type ChangeAvailabilityStatusEnumType int32
 const (
 	// Not a spec value.
 	ChangeAvailabilityStatusEnumType_CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED ChangeAvailabilityStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted and will be executed.
 	ChangeAvailabilityStatusEnumType_CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_ACCEPTED ChangeAvailabilityStatusEnumType = 1
-	// Rejected.
+	// Request has not been accepted and will not be executed.
 	ChangeAvailabilityStatusEnumType_CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_REJECTED ChangeAvailabilityStatusEnumType = 2
-	// Scheduled.
+	// Request has been accepted and will be executed when transaction(s) in
+	// progress have finished.
 	ChangeAvailabilityStatusEnumType_CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_SCHEDULED ChangeAvailabilityStatusEnumType = 3
 )
 
@@ -798,13 +810,22 @@ type ChargingProfileKindEnumType int32
 const (
 	// Not a spec value.
 	ChargingProfileKindEnumType_CHARGING_PROFILE_KIND_ENUM_TYPE_UNSPECIFIED ChargingProfileKindEnumType = 0
-	// Absolute.
+	// Schedule periods are relative to a fixed point in time defined in the
+	// schedule. This requires that startSchedule is set to a starting point in
+	// time.
 	ChargingProfileKindEnumType_CHARGING_PROFILE_KIND_ENUM_TYPE_ABSOLUTE ChargingProfileKindEnumType = 1
-	// Recurring.
+	// The schedule restarts periodically at the first schedule period. To be
+	// most useful, this requires that startSchedule is set to a starting point
+	// in time.
 	ChargingProfileKindEnumType_CHARGING_PROFILE_KIND_ENUM_TYPE_RECURRING ChargingProfileKindEnumType = 2
-	// Relative.
+	// Charging schedule periods start when the EVSE is ready to deliver energy.
+	// i.e. when the EV driver is authorized and the EV is connected. When a
+	// ChargingProfile is received for a transaction that is already charging,
+	// then the charging schedule periods remain relative to the PowerPathClosed
+	// moment. No value for startSchedule must be supplied.
 	ChargingProfileKindEnumType_CHARGING_PROFILE_KIND_ENUM_TYPE_RELATIVE ChargingProfileKindEnumType = 3
-	// Dynamic.
+	// The schedule consists of only one charging schedule period, which is
+	// updated dynamically by CSMS.
 	ChargingProfileKindEnumType_CHARGING_PROFILE_KIND_ENUM_TYPE_DYNAMIC ChargingProfileKindEnumType = 4
 )
 
@@ -861,17 +882,31 @@ type ChargingProfilePurposeEnumType int32
 const (
 	// Not a spec value.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED ChargingProfilePurposeEnumType = 0
-	// ChargingStationExternalConstraints.
+	// Additional constraints from an external source (e.g. an EMS) that will be
+	// incorporated into a local power schedule. When applied to evse.Id = 0 it
+	// sets a limit to the entire Charging Station. Note: In OCPP 2.0.1 this
+	// purpose was only allowed on evse.Id = 0. In OCPP 2.1 it can be set to an
+	// individual EVSE.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS ChargingProfilePurposeEnumType = 1
-	// ChargingStationMaxProfile.
+	// Configuration for the maximum power or current available for an entire
+	// Charging Station.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE ChargingProfilePurposeEnumType = 2
-	// TxDefaultProfile.
+	// Default profile that can be configured in the Charging Station. When a new
+	// transaction is started, this profile SHALL be used, unless it was a
+	// transaction that was started by a RequestStartTransactionRequest with a
+	// ChargingProfile that is accepted by the Charging Station.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE ChargingProfilePurposeEnumType = 3
-	// TxProfile.
+	// Profile with constraints to be imposed by the Charging Station on the
+	// current transaction, or on a new transaction when this is started via a
+	// RequestStartTransactionRequest with a ChargingProfile. A profile with this
+	// purpose SHALL cease to be valid when the transaction terminates.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE ChargingProfilePurposeEnumType = 4
-	// PriorityCharging.
+	// This profile is used in place of a Tx(Default)Profile, when priority
+	// charging is requested, either locally on Charging Station or via a request
+	// from CSMS.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_PRIORITY_CHARGING ChargingProfilePurposeEnumType = 5
-	// LocalGeneration.
+	// This profile adds capacity from local generation. Its capacity is added on
+	// top of other charging profiles.
 	ChargingProfilePurposeEnumType_CHARGING_PROFILE_PURPOSE_ENUM_TYPE_LOCAL_GENERATION ChargingProfilePurposeEnumType = 6
 )
 
@@ -932,9 +967,9 @@ type ChargingProfileStatusEnumType int32
 const (
 	// Not a spec value.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED ChargingProfileStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted and will be executed.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED ChargingProfileStatusEnumType = 1
-	// Rejected.
+	// Request has not been accepted and will not be executed.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED ChargingProfileStatusEnumType = 2
 )
 
@@ -987,9 +1022,17 @@ type ChargingRateUnitEnumType int32
 const (
 	// Not a spec value.
 	ChargingRateUnitEnumType_CHARGING_RATE_UNIT_ENUM_TYPE_UNSPECIFIED ChargingRateUnitEnumType = 0
-	// W.
+	// Watts (power). This is the TOTAL allowed charging power. If used for AC
+	// Charging, the phase current should be calculated via: Current per phase =
+	// Power / (Line Voltage * Number of Phases). The "Line Voltage" used in the
+	// calculation is not the measured voltage, but the set voltage for the area
+	// (hence, 230 of 110 volt). The "Number of Phases" is the numberPhases from
+	// the ChargingSchedulePeriod. It is usually more convenient to use this for
+	// DC charging. Note that if numberPhases in a ChargingSchedulePeriod is
+	// absent, 3 SHALL be assumed.
 	ChargingRateUnitEnumType_CHARGING_RATE_UNIT_ENUM_TYPE_W ChargingRateUnitEnumType = 1
-	// A.
+	// Amperes (current). The amount of Ampere per phase, not the sum of all
+	// phases. It is usually more convenient to use this for AC charging.
 	ChargingRateUnitEnumType_CHARGING_RATE_UNIT_ENUM_TYPE_A ChargingRateUnitEnumType = 2
 )
 
@@ -1043,15 +1086,23 @@ type ChargingStateEnumType int32
 const (
 	// Not a spec value.
 	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_UNSPECIFIED ChargingStateEnumType = 0
-	// EVConnected.
-	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_EV_CONNECTED ChargingStateEnumType = 1
+	// There is a connection between EV and EVSE, in case the protocol used
+	// between EV and the Charging Station can detect a connection, the protocol
+	// needs to detect this for the state to become active. The connection can
+	// either be wired or wireless. Authorization is required to proceed to state
 	// Charging.
+	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_EV_CONNECTED ChargingStateEnumType = 1
+	// The contactor of the Connector is closed and energy is flowing to between
+	// EVSE and EV.
 	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_CHARGING ChargingStateEnumType = 2
-	// SuspendedEV.
+	// When the EV is connected to the EVSE and the EVSE is offering energy but
+	// the EV is not taking any energy.
 	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_SUSPENDED_EV ChargingStateEnumType = 3
-	// SuspendedEVSE.
+	// When the EV is connected to the EVSE but the EVSE is not offering energy
+	// to the EV, e.g. due to a smart charging restrictions or local supply power
+	// constraints.
 	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_SUSPENDED_EVSE ChargingStateEnumType = 4
-	// Idle.
+	// There is no connection between EV and EVSE.
 	ChargingStateEnumType_CHARGING_STATE_ENUM_TYPE_IDLE ChargingStateEnumType = 5
 )
 
@@ -1110,9 +1161,9 @@ type ClearCacheStatusEnumType int32
 const (
 	// Not a spec value.
 	ClearCacheStatusEnumType_CLEAR_CACHE_STATUS_ENUM_TYPE_UNSPECIFIED ClearCacheStatusEnumType = 0
-	// Accepted.
+	// Command has been executed.
 	ClearCacheStatusEnumType_CLEAR_CACHE_STATUS_ENUM_TYPE_ACCEPTED ClearCacheStatusEnumType = 1
-	// Rejected.
+	// Command has not been executed.
 	ClearCacheStatusEnumType_CLEAR_CACHE_STATUS_ENUM_TYPE_REJECTED ClearCacheStatusEnumType = 2
 )
 
@@ -1165,9 +1216,9 @@ type ClearChargingProfileStatusEnumType int32
 const (
 	// Not a spec value.
 	ClearChargingProfileStatusEnumType_CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED ClearChargingProfileStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted.
 	ClearChargingProfileStatusEnumType_CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED ClearChargingProfileStatusEnumType = 1
-	// Unknown.
+	// No Charging Profile(s) were found matching the request.
 	ClearChargingProfileStatusEnumType_CLEAR_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNKNOWN ClearChargingProfileStatusEnumType = 2
 )
 
@@ -1220,11 +1271,11 @@ type ClearMessageStatusEnumType int32
 const (
 	// Not a spec value.
 	ClearMessageStatusEnumType_CLEAR_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED ClearMessageStatusEnumType = 0
-	// Accepted.
+	// Request successfully executed: message cleared.
 	ClearMessageStatusEnumType_CLEAR_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED ClearMessageStatusEnumType = 1
-	// Unknown.
+	// Given message (based on the id) not known.
 	ClearMessageStatusEnumType_CLEAR_MESSAGE_STATUS_ENUM_TYPE_UNKNOWN ClearMessageStatusEnumType = 2
-	// Rejected.
+	// Request could not be executed.
 	ClearMessageStatusEnumType_CLEAR_MESSAGE_STATUS_ENUM_TYPE_REJECTED ClearMessageStatusEnumType = 3
 )
 
@@ -1279,11 +1330,11 @@ type ClearMonitoringStatusEnumType int32
 const (
 	// Not a spec value.
 	ClearMonitoringStatusEnumType_CLEAR_MONITORING_STATUS_ENUM_TYPE_UNSPECIFIED ClearMonitoringStatusEnumType = 0
-	// Accepted.
+	// Monitor successfully cleared.
 	ClearMonitoringStatusEnumType_CLEAR_MONITORING_STATUS_ENUM_TYPE_ACCEPTED ClearMonitoringStatusEnumType = 1
-	// Rejected.
+	// Clearing of monitor rejected.
 	ClearMonitoringStatusEnumType_CLEAR_MONITORING_STATUS_ENUM_TYPE_REJECTED ClearMonitoringStatusEnumType = 2
-	// NotFound.
+	// Monitor Id is not found.
 	ClearMonitoringStatusEnumType_CLEAR_MONITORING_STATUS_ENUM_TYPE_NOT_FOUND ClearMonitoringStatusEnumType = 3
 )
 
@@ -1337,13 +1388,13 @@ type ComponentCriterionEnumType int32
 const (
 	// Not a spec value.
 	ComponentCriterionEnumType_COMPONENT_CRITERION_ENUM_TYPE_UNSPECIFIED ComponentCriterionEnumType = 0
-	// Active.
+	// Components that are active, i.e. having Active = 1.
 	ComponentCriterionEnumType_COMPONENT_CRITERION_ENUM_TYPE_ACTIVE ComponentCriterionEnumType = 1
-	// Available.
+	// Components that are available, i.e. having Available = 1.
 	ComponentCriterionEnumType_COMPONENT_CRITERION_ENUM_TYPE_AVAILABLE ComponentCriterionEnumType = 2
-	// Enabled.
+	// Components that are enabled, i.e. having Enabled = 1.
 	ComponentCriterionEnumType_COMPONENT_CRITERION_ENUM_TYPE_ENABLED ComponentCriterionEnumType = 3
-	// Problem.
+	// Components that reported a problem, i.e. having Problem = 1.
 	ComponentCriterionEnumType_COMPONENT_CRITERION_ENUM_TYPE_PROBLEM ComponentCriterionEnumType = 4
 )
 
@@ -1399,15 +1450,24 @@ type ConnectorStatusEnumType int32
 const (
 	// Not a spec value.
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_UNSPECIFIED ConnectorStatusEnumType = 0
-	// Available.
+	// When a Connector becomes available for a new User (Operative).
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_AVAILABLE ConnectorStatusEnumType = 1
-	// Occupied.
+	// When a Connector becomes occupied, so it is not available for a new EV
+	// driver. (Operative).
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_OCCUPIED ConnectorStatusEnumType = 2
-	// Reserved.
+	// When a Connector becomes reserved as a result of ReserveNow command
+	// (Operative).
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_RESERVED ConnectorStatusEnumType = 3
-	// Unavailable.
+	// When a Connector becomes unavailable as the result of a Change
+	// Availability command or an event upon which the Charging Station
+	// transitions to unavailable at its discretion. Upon receipt of
+	// ChangeAvailability message command, the status MAY change immediately or
+	// the change MAY be scheduled. When scheduled, StatusNotification SHALL be
+	// send when the availability change becomes effective (Inoperative).
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_UNAVAILABLE ConnectorStatusEnumType = 4
-	// Faulted.
+	// When a Connector (or the EVSE or the entire Charging Station it belongs
+	// to) has reported an error and is not available for energy delivery.
+	// (Inoperative).
 	ConnectorStatusEnumType_CONNECTOR_STATUS_ENUM_TYPE_FAULTED ConnectorStatusEnumType = 5
 )
 
@@ -1467,9 +1527,11 @@ type ControlModeEnumType int32
 const (
 	// Not a spec value.
 	ControlModeEnumType_CONTROL_MODE_ENUM_TYPE_UNSPECIFIED ControlModeEnumType = 0
-	// ScheduledControl.
+	// Scheduled control mode, EVSE provides up to three schedules for EV to
+	// choose from. EV follows the selected schedule.
 	ControlModeEnumType_CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL ControlModeEnumType = 1
-	// DynamicControl.
+	// Dynamic control mode, EVSE executes a single schedule by sending setpoints
+	// to EV at every interval.
 	ControlModeEnumType_CONTROL_MODE_ENUM_TYPE_DYNAMIC_CONTROL ControlModeEnumType = 2
 )
 
@@ -1521,19 +1583,25 @@ type CostDimensionEnumType int32
 const (
 	// Not a spec value.
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_UNSPECIFIED CostDimensionEnumType = 0
-	// Energy.
+	// Total amount of energy (dis-)charged during this charging period, defined
+	// in Wh (kiloWatt-hours). When negative, more energy was feed into the grid
+	// then charged into the EV.
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_ENERGY CostDimensionEnumType = 1
-	// MaxCurrent.
+	// Sum of the maximum current over all phases, reached during this charging
+	// period, defined in A (Ampere).
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_MAX_CURRENT CostDimensionEnumType = 2
-	// MinCurrent.
+	// Sum of the minimum current over all phases, reached during this charging
+	// period, when negative, current has flowed from the EV to the grid. Defined
+	// in A (Ampere).
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_MIN_CURRENT CostDimensionEnumType = 3
-	// MaxPower.
+	// Maximum power reached during this charging period: defined in W (Watt).
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_MAX_POWER CostDimensionEnumType = 4
-	// MinPower.
+	// Minimum power reached during this charging period: defined in W (Watt),
+	// when negative, the power has flowed from the EV to the grid.
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_MIN_POWER CostDimensionEnumType = 5
-	// IdleTIme.
+	// Time not charging during this charging period: defined in seconds.
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_IDLE_T_IME CostDimensionEnumType = 6
-	// ChargingTime.
+	// Time charging during this charging period: defined in seconds.
 	CostDimensionEnumType_COST_DIMENSION_ENUM_TYPE_CHARGING_TIME CostDimensionEnumType = 7
 )
 
@@ -1595,11 +1663,13 @@ type CostKindEnumType int32
 const (
 	// Not a spec value.
 	CostKindEnumType_COST_KIND_ENUM_TYPE_UNSPECIFIED CostKindEnumType = 0
-	// CarbonDioxideEmission.
+	// Absolute value. Carbon Dioxide emissions, in grams per kWh.
 	CostKindEnumType_COST_KIND_ENUM_TYPE_CARBON_DIOXIDE_EMISSION CostKindEnumType = 1
-	// RelativePricePercentage.
+	// Relative value. Percentage of renewable generation within total
+	// generation.
 	CostKindEnumType_COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE CostKindEnumType = 2
-	// RenewableGenerationPercentage.
+	// Relative value. Price per kWh, as percentage relative to the maximum price
+	// stated in any of all tariffs indicated to the EV.
 	CostKindEnumType_COST_KIND_ENUM_TYPE_RENEWABLE_GENERATION_PERCENTAGE CostKindEnumType = 3
 )
 
@@ -1653,11 +1723,13 @@ type CustomerInformationStatusEnumType int32
 const (
 	// Not a spec value.
 	CustomerInformationStatusEnumType_CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_UNSPECIFIED CustomerInformationStatusEnumType = 0
-	// Accepted.
+	// The Charging Station accepted the message.
 	CustomerInformationStatusEnumType_CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_ACCEPTED CustomerInformationStatusEnumType = 1
-	// Rejected.
+	// When the Charging Station is in a state where it cannot process this
+	// request.
 	CustomerInformationStatusEnumType_CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_REJECTED CustomerInformationStatusEnumType = 2
-	// Invalid.
+	// In a request to the Charging Station no reference to a customer is
+	// included.
 	CustomerInformationStatusEnumType_CUSTOMER_INFORMATION_STATUS_ENUM_TYPE_INVALID CustomerInformationStatusEnumType = 3
 )
 
@@ -1711,21 +1783,21 @@ type DataEnumType int32
 const (
 	// Not a spec value.
 	DataEnumType_DATA_ENUM_TYPE_UNSPECIFIED DataEnumType = 0
-	// string.
+	// This variable is of the type string.
 	DataEnumType_DATA_ENUM_TYPE_STRING DataEnumType = 1
-	// decimal.
+	// This variable is of the type decimal.
 	DataEnumType_DATA_ENUM_TYPE_DECIMAL DataEnumType = 2
-	// integer.
+	// This variable is of the type integer.
 	DataEnumType_DATA_ENUM_TYPE_INTEGER DataEnumType = 3
-	// dateTime.
+	// DateTime following the [RFC3339] specification.
 	DataEnumType_DATA_ENUM_TYPE_DATE_TIME DataEnumType = 4
-	// boolean.
+	// This variable is of the type boolean.
 	DataEnumType_DATA_ENUM_TYPE_BOOLEAN DataEnumType = 5
-	// OptionList.
+	// Supported/allowed values for a single choice, enumerated, text variable.
 	DataEnumType_DATA_ENUM_TYPE_OPTION_LIST DataEnumType = 6
-	// SequenceList.
+	// Supported/allowed values for an ordered sequence variable.
 	DataEnumType_DATA_ENUM_TYPE_SEQUENCE_LIST DataEnumType = 7
-	// MemberList.
+	// Supported/allowed values for a mathematical set variable.
 	DataEnumType_DATA_ENUM_TYPE_MEMBER_LIST DataEnumType = 8
 )
 
@@ -1789,13 +1861,13 @@ type DataTransferStatusEnumType int32
 const (
 	// Not a spec value.
 	DataTransferStatusEnumType_DATA_TRANSFER_STATUS_ENUM_TYPE_UNSPECIFIED DataTransferStatusEnumType = 0
-	// Accepted.
+	// Message has been accepted and the contained request is accepted.
 	DataTransferStatusEnumType_DATA_TRANSFER_STATUS_ENUM_TYPE_ACCEPTED DataTransferStatusEnumType = 1
-	// Rejected.
+	// Message has been accepted but the contained request is rejected.
 	DataTransferStatusEnumType_DATA_TRANSFER_STATUS_ENUM_TYPE_REJECTED DataTransferStatusEnumType = 2
-	// UnknownMessageId.
+	// Message could not be interpreted due to unknown messageId string.
 	DataTransferStatusEnumType_DATA_TRANSFER_STATUS_ENUM_TYPE_UNKNOWN_MESSAGE_ID DataTransferStatusEnumType = 3
-	// UnknownVendorId.
+	// Message could not be interpreted due to unknown vendorId string.
 	DataTransferStatusEnumType_DATA_TRANSFER_STATUS_ENUM_TYPE_UNKNOWN_VENDOR_ID DataTransferStatusEnumType = 4
 )
 
@@ -1926,11 +1998,13 @@ type DeleteCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED DeleteCertificateStatusEnumType = 0
-	// Accepted.
+	// Normal successful completion (no errors).
 	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED DeleteCertificateStatusEnumType = 1
-	// Failed.
+	// The Charging Station either failed to remove the certificate or rejected
+	// the request. A Charging Station may reject the request to prevent the
+	// deletion of a certificate, if it is the last one of its certificate type.
 	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_FAILED DeleteCertificateStatusEnumType = 2
-	// NotFound.
+	// Requested resource not found.
 	DeleteCertificateStatusEnumType_DELETE_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND DeleteCertificateStatusEnumType = 3
 )
 
@@ -1984,49 +2058,51 @@ type DERControlEnumType int32
 const (
 	// Not a spec value.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_UNSPECIFIED DERControlEnumType = 0
-	// EnterService.
+	// Enter Service parameters setting.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_ENTER_SERVICE DERControlEnumType = 1
-	// FreqDroop.
+	// Frequency droop settings.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_FREQ_DROOP DERControlEnumType = 2
-	// FreqWatt.
+	// Frequency-Watt curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_FREQ_WATT DERControlEnumType = 3
-	// FixedPFAbsorb.
+	// Fixed power factor when absorbing power setting.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_FIXED_PF_ABSORB DERControlEnumType = 4
-	// FixedPFInject.
+	// Fixed power factor when injecting power setting.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_FIXED_PF_INJECT DERControlEnumType = 5
-	// FixedVar.
+	// Fixed reactive power setpoint.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_FIXED_VAR DERControlEnumType = 6
-	// Gradients.
+	// Gradient settings.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_GRADIENTS DERControlEnumType = 7
-	// HFMustTrip.
+	// High Frequency Must Trip curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_HF_MUST_TRIP DERControlEnumType = 8
-	// HFMayTrip.
+	// High Frequency May Trip curve (ride-through).
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_HF_MAY_TRIP DERControlEnumType = 9
-	// HVMustTrip.
+	// High Voltage Must Trip curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_HV_MUST_TRIP DERControlEnumType = 10
-	// HVMomCess.
+	// High Voltage Momentary Cessation curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_HV_MOM_CESS DERControlEnumType = 11
-	// HVMayTrip.
+	// High Voltage May Trip curve (ride-through).
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_HV_MAY_TRIP DERControlEnumType = 12
-	// LimitMaxDischarge.
+	// Limit discharge power to percentage of rated discharge power.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_LIMIT_MAX_DISCHARGE DERControlEnumType = 13
-	// LFMustTrip.
+	// Low Frequency Must Trip curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_LF_MUST_TRIP DERControlEnumType = 14
-	// LVMustTrip.
+	// Low Voltage Must Trip curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_LV_MUST_TRIP DERControlEnumType = 15
-	// LVMomCess.
+	// Low Voltage Momentary Cessation curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_LV_MOM_CESS DERControlEnumType = 16
-	// LVMayTrip.
+	// Low Voltage May Trip curve (ride-through).
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_LV_MAY_TRIP DERControlEnumType = 17
-	// PowerMonitoringMustTrip.
+	// Not valid as a DER control! The PowerMonitoringMustTrip DER control only
+	// exists as part of a LimitMaxDischarge DER control. It cannot be defined
+	// stand-alone.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_POWER_MONITORING_MUST_TRIP DERControlEnumType = 18
-	// VoltVar.
+	// Volt-Var curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_VOLT_VAR DERControlEnumType = 19
-	// VoltWatt.
+	// Volt-Watt curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_VOLT_WATT DERControlEnumType = 20
-	// WattPF.
+	// Watt-PowerFactor curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_WATT_PF DERControlEnumType = 21
-	// WattVar.
+	// Watt-Var curve.
 	DERControlEnumType_DER_CONTROL_ENUM_TYPE_WATT_VAR DERControlEnumType = 22
 )
 
@@ -2118,13 +2194,13 @@ type DERControlStatusEnumType int32
 const (
 	// Not a spec value.
 	DERControlStatusEnumType_DER_CONTROL_STATUS_ENUM_TYPE_UNSPECIFIED DERControlStatusEnumType = 0
-	// Accepted.
+	// Operation successful.
 	DERControlStatusEnumType_DER_CONTROL_STATUS_ENUM_TYPE_ACCEPTED DERControlStatusEnumType = 1
-	// Rejected.
+	// Operation failed.
 	DERControlStatusEnumType_DER_CONTROL_STATUS_ENUM_TYPE_REJECTED DERControlStatusEnumType = 2
-	// NotSupported.
+	// Type of DER setting or curve is not supported.
 	DERControlStatusEnumType_DER_CONTROL_STATUS_ENUM_TYPE_NOT_SUPPORTED DERControlStatusEnumType = 3
-	// NotFound.
+	// Type or Id in clear/get request was not found.
 	DERControlStatusEnumType_DER_CONTROL_STATUS_ENUM_TYPE_NOT_FOUND DERControlStatusEnumType = 4
 )
 
@@ -2180,17 +2256,17 @@ type DERUnitEnumType int32
 const (
 	// Not a spec value.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_UNSPECIFIED DERUnitEnumType = 0
-	// Not_Applicable.
+	// No unit applicable (e.g. for ride-through curves).
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_NOT_APPLICABLE DERUnitEnumType = 1
-	// PctMaxW.
+	// Percentage of configured active power.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_PCT_MAX_W DERUnitEnumType = 2
-	// PctMaxVar.
+	// Percentage of configured reactive power.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_PCT_MAX_VAR DERUnitEnumType = 3
-	// PctWAvail.
+	// Percentage of available reserve active power.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_PCT_W_AVAIL DERUnitEnumType = 4
-	// PctVarAvail.
+	// Percentage of available reserve reactive power.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_PCT_VAR_AVAIL DERUnitEnumType = 5
-	// PctEffectiveV.
+	// Percentage of effective voltage.
 	DERUnitEnumType_DER_UNIT_ENUM_TYPE_PCT_EFFECTIVE_V DERUnitEnumType = 6
 )
 
@@ -2251,19 +2327,22 @@ type DisplayMessageStatusEnumType int32
 const (
 	// Not a spec value.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED DisplayMessageStatusEnumType = 0
-	// Accepted.
+	// Request to display message accepted.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED DisplayMessageStatusEnumType = 1
-	// NotSupportedMessageFormat.
+	// None of the formats in the given message are supported.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_NOT_SUPPORTED_MESSAGE_FORMAT DisplayMessageStatusEnumType = 2
-	// Rejected.
+	// Request cannot be handled.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_REJECTED DisplayMessageStatusEnumType = 3
-	// NotSupportedPriority.
+	// The given MessagePriority not supported for displaying messages by
+	// Charging Station.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_NOT_SUPPORTED_PRIORITY DisplayMessageStatusEnumType = 4
-	// NotSupportedState.
+	// The given MessageState not supported for displaying messages by Charging
+	// Station.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_NOT_SUPPORTED_STATE DisplayMessageStatusEnumType = 5
-	// UnknownTransaction.
+	// Given Transaction not known/ongoing.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_UNKNOWN_TRANSACTION DisplayMessageStatusEnumType = 6
-	// LanguageNotSupported.
+	// Message contains one or more languages that are not supported by Charging
+	// Station.
 	DisplayMessageStatusEnumType_DISPLAY_MESSAGE_STATUS_ENUM_TYPE_LANGUAGE_NOT_SUPPORTED DisplayMessageStatusEnumType = 7
 )
 
@@ -2325,27 +2404,28 @@ type EnergyTransferModeEnumType int32
 const (
 	// Not a spec value.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED EnergyTransferModeEnumType = 0
-	// AC_single_phase.
+	// AC single phase charging according to IEC 62196.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE EnergyTransferModeEnumType = 1
-	// AC_two_phase.
+	// AC two phase charging according to IEC 62196.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE EnergyTransferModeEnumType = 2
-	// AC_three_phase.
+	// AC three phase charging according to IEC 62196.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE EnergyTransferModeEnumType = 3
-	// DC.
+	// DC charging.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_DC EnergyTransferModeEnumType = 4
-	// AC_BPT.
+	// AC bidirectional (no DER control), ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT EnergyTransferModeEnumType = 5
-	// AC_BPT_DER.
+	// AC bidirectional with DER control, ISO 15118-20 (amendment to -20).
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_BPT_DER EnergyTransferModeEnumType = 6
-	// AC_DER.
+	// AC charging-only with DER control, ISO 15118-20 (amendment to -20) Note:
+	// at time of writing (July 2024) not yet defined for ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_DER EnergyTransferModeEnumType = 7
-	// DC_BPT.
+	// DC bidirectional power transfer, ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_BPT EnergyTransferModeEnumType = 8
-	// DC_ACDP.
+	// DC via ACDP connector (pantograph), ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP EnergyTransferModeEnumType = 9
-	// DC_ACDP_BPT.
+	// DC bidirectional via ACDP connector (pantograph), ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_DC_ACDP_BPT EnergyTransferModeEnumType = 10
-	// WPT.
+	// Wireless power transfer, ISO 15118-20.
 	EnergyTransferModeEnumType_ENERGY_TRANSFER_MODE_ENUM_TYPE_WPT EnergyTransferModeEnumType = 11
 )
 
@@ -2415,13 +2495,15 @@ type EventNotificationEnumType int32
 const (
 	// Not a spec value.
 	EventNotificationEnumType_EVENT_NOTIFICATION_ENUM_TYPE_UNSPECIFIED EventNotificationEnumType = 0
-	// HardWiredNotification.
+	// The software implemented by the manufacturer triggered a hardwired
+	// notification.
 	EventNotificationEnumType_EVENT_NOTIFICATION_ENUM_TYPE_HARD_WIRED_NOTIFICATION EventNotificationEnumType = 1
-	// HardWiredMonitor.
+	// Triggered by a monitor, which is hardwired by the manufacturer.
 	EventNotificationEnumType_EVENT_NOTIFICATION_ENUM_TYPE_HARD_WIRED_MONITOR EventNotificationEnumType = 2
-	// PreconfiguredMonitor.
+	// Triggered by a monitor, which is preconfigured by the manufacturer.
 	EventNotificationEnumType_EVENT_NOTIFICATION_ENUM_TYPE_PRECONFIGURED_MONITOR EventNotificationEnumType = 3
-	// CustomMonitor.
+	// Triggered by a monitor, which is set with the setvariablemonitoringrequest
+	// message by the Charging Station Operator.
 	EventNotificationEnumType_EVENT_NOTIFICATION_ENUM_TYPE_CUSTOM_MONITOR EventNotificationEnumType = 4
 )
 
@@ -2477,11 +2559,13 @@ type EventTriggerEnumType int32
 const (
 	// Not a spec value.
 	EventTriggerEnumType_EVENT_TRIGGER_ENUM_TYPE_UNSPECIFIED EventTriggerEnumType = 0
-	// Alerting.
+	// Monitored variable has passed a Lower or Upper Threshold. Also used as
+	// trigger type for a HardwiredNotification.
 	EventTriggerEnumType_EVENT_TRIGGER_ENUM_TYPE_ALERTING EventTriggerEnumType = 1
-	// Delta.
+	// Delta Monitored Variable value has changed by more than specified amount.
 	EventTriggerEnumType_EVENT_TRIGGER_ENUM_TYPE_DELTA EventTriggerEnumType = 2
-	// Periodic.
+	// Periodic Monitored Variable has been sampled for reporting at the
+	// specified interval.
 	EventTriggerEnumType_EVENT_TRIGGER_ENUM_TYPE_PERIODIC EventTriggerEnumType = 3
 )
 
@@ -2535,9 +2619,9 @@ type EvseKindEnumType int32
 const (
 	// Not a spec value.
 	EvseKindEnumType_EVSE_KIND_ENUM_TYPE_UNSPECIFIED EvseKindEnumType = 0
-	// AC.
+	// AC current EVSE.
 	EvseKindEnumType_EVSE_KIND_ENUM_TYPE_AC EvseKindEnumType = 1
-	// DC.
+	// DC current EVSE.
 	EvseKindEnumType_EVSE_KIND_ENUM_TYPE_DC EvseKindEnumType = 2
 )
 
@@ -2590,33 +2674,45 @@ type FirmwareStatusEnumType int32
 const (
 	// Not a spec value.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED FirmwareStatusEnumType = 0
-	// Downloaded.
+	// Intermediate state. New firmware has been downloaded by Charging Station.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED FirmwareStatusEnumType = 1
-	// DownloadFailed.
+	// Failure end state. Charging Station failed to download firmware.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED FirmwareStatusEnumType = 2
-	// Downloading.
+	// Intermediate state. Firmware is being downloaded.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING FirmwareStatusEnumType = 3
-	// DownloadScheduled.
+	// Intermediate state. Downloading of new firmware has been scheduled.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED FirmwareStatusEnumType = 4
-	// DownloadPaused.
+	// Intermediate state. Downloading has been paused.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED FirmwareStatusEnumType = 5
-	// Idle.
+	// Charging Station is not performing firmware update related tasks. Status
+	// Idle SHALL only be used as in a FirmwareStatusNotificationRequest that was
+	// triggered by TriggerMessageRequest.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_IDLE FirmwareStatusEnumType = 6
-	// InstallationFailed.
+	// Failure end state. Installation of new firmware has failed.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED FirmwareStatusEnumType = 7
-	// Installing.
+	// Intermediate state. Firmware is being installed.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALLING FirmwareStatusEnumType = 8
-	// Installed.
+	// Successful end state. New firmware has successfully been installed in
+	// Charging Station.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALLED FirmwareStatusEnumType = 9
-	// InstallRebooting.
+	// Intermediate state. If sent before installing the firmware, it indicates
+	// the Charging Station is about to reboot to start installing new firmware.
+	// If sent after installing the new firmware, it indicates the Charging
+	// Station has finished installing, but requires a reboot to activate the new
+	// firmware, which will be done automatically when idle. This status MAY be
+	// omitted if a reboot is an integral part of the installation and cannot be
+	// reported separately.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING FirmwareStatusEnumType = 10
-	// InstallScheduled.
+	// Intermediate state. Installation of the downloaded firmware is scheduled
+	// to take place on installDateTime given in UpdateFirmware request.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED FirmwareStatusEnumType = 11
-	// InstallVerificationFailed.
+	// Failure end state. Verification of the new firmware (e.g. using a checksum
+	// or some other means) has failed and installation will not proceed. (Final
+	// failure state).
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED FirmwareStatusEnumType = 12
-	// InvalidSignature.
+	// Failure end state. The firmware signature is not valid.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE FirmwareStatusEnumType = 13
-	// SignatureVerified.
+	// Intermediate state. Provide signature successfully verified.
 	FirmwareStatusEnumType_FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED FirmwareStatusEnumType = 14
 )
 
@@ -2693,13 +2789,13 @@ type GenericDeviceModelStatusEnumType int32
 const (
 	// Not a spec value.
 	GenericDeviceModelStatusEnumType_GENERIC_DEVICE_MODEL_STATUS_ENUM_TYPE_UNSPECIFIED GenericDeviceModelStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted and will be executed.
 	GenericDeviceModelStatusEnumType_GENERIC_DEVICE_MODEL_STATUS_ENUM_TYPE_ACCEPTED GenericDeviceModelStatusEnumType = 1
-	// Rejected.
+	// Request has not been accepted and will not be executed.
 	GenericDeviceModelStatusEnumType_GENERIC_DEVICE_MODEL_STATUS_ENUM_TYPE_REJECTED GenericDeviceModelStatusEnumType = 2
-	// NotSupported.
+	// The content of the request message is not supported.
 	GenericDeviceModelStatusEnumType_GENERIC_DEVICE_MODEL_STATUS_ENUM_TYPE_NOT_SUPPORTED GenericDeviceModelStatusEnumType = 3
-	// EmptyResultSet.
+	// If the combination of received criteria result in an empty result set.
 	GenericDeviceModelStatusEnumType_GENERIC_DEVICE_MODEL_STATUS_ENUM_TYPE_EMPTY_RESULT_SET GenericDeviceModelStatusEnumType = 4
 )
 
@@ -2755,9 +2851,9 @@ type GenericStatusEnumType int32
 const (
 	// Not a spec value.
 	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED GenericStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted and will be executed.
 	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_ACCEPTED GenericStatusEnumType = 1
-	// Rejected.
+	// Request has not been accepted and will not be executed.
 	GenericStatusEnumType_GENERIC_STATUS_ENUM_TYPE_REJECTED GenericStatusEnumType = 2
 )
 
@@ -2809,17 +2905,19 @@ type GetCertificateIdUseEnumType int32
 const (
 	// Not a spec value.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_UNSPECIFIED GetCertificateIdUseEnumType = 0
-	// V2GRootCertificate.
+	// Use for certificate of the ISO 15118 V2G Root.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE GetCertificateIdUseEnumType = 1
-	// MORootCertificate.
+	// Use for certificate from an eMobility Service provider. To support PnC
+	// charging with contracts from service providers that not derived their
+	// certificates from the V2G root.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE GetCertificateIdUseEnumType = 2
-	// CSMSRootCertificate.
+	// Root certificate for verification of the CSMS certificate.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE GetCertificateIdUseEnumType = 3
-	// V2GCertificateChain.
+	// ISO 15118 V2G certificate chain (excluding the V2GRootCertificate).
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_V2_G_CERTIFICATE_CHAIN GetCertificateIdUseEnumType = 4
-	// ManufacturerRootCertificate.
+	// Root certificate for verification of the Manufacturer certificate.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE GetCertificateIdUseEnumType = 5
-	// OEMRootCertificate.
+	// OEM root certificate for 2-way TLS with EV.
 	GetCertificateIdUseEnumType_GET_CERTIFICATE_ID_USE_ENUM_TYPE_OEM_ROOT_CERTIFICATE GetCertificateIdUseEnumType = 6
 )
 
@@ -2880,9 +2978,9 @@ type GetCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	GetCertificateStatusEnumType_GET_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED GetCertificateStatusEnumType = 0
-	// Accepted.
+	// Successfully retrieved the OCSP certificate status.
 	GetCertificateStatusEnumType_GET_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED GetCertificateStatusEnumType = 1
-	// Failed.
+	// Failed to retrieve the OCSP certificate status.
 	GetCertificateStatusEnumType_GET_CERTIFICATE_STATUS_ENUM_TYPE_FAILED GetCertificateStatusEnumType = 2
 )
 
@@ -2936,9 +3034,10 @@ type GetChargingProfileStatusEnumType int32
 const (
 	// Not a spec value.
 	GetChargingProfileStatusEnumType_GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED GetChargingProfileStatusEnumType = 0
-	// Accepted.
+	// Normal successful completion (no errors).
 	GetChargingProfileStatusEnumType_GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED GetChargingProfileStatusEnumType = 1
-	// NoProfiles.
+	// No ChargingProfiles found that match the information in the
+	// GetChargingProfilesRequest.
 	GetChargingProfileStatusEnumType_GET_CHARGING_PROFILE_STATUS_ENUM_TYPE_NO_PROFILES GetChargingProfileStatusEnumType = 2
 )
 
@@ -2991,9 +3090,12 @@ type GetDisplayMessagesStatusEnumType int32
 const (
 	// Not a spec value.
 	GetDisplayMessagesStatusEnumType_GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNSPECIFIED GetDisplayMessagesStatusEnumType = 0
-	// Accepted.
+	// Request accepted, there are Display Messages found that match all the
+	// requested criteria. The Charging Station will send
+	// NotifyDisplayMessagesRequest messages to report the requested Display
+	// Messages.
 	GetDisplayMessagesStatusEnumType_GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_ACCEPTED GetDisplayMessagesStatusEnumType = 1
-	// Unknown.
+	// No messages found that match the given criteria.
 	GetDisplayMessagesStatusEnumType_GET_DISPLAY_MESSAGES_STATUS_ENUM_TYPE_UNKNOWN GetDisplayMessagesStatusEnumType = 2
 )
 
@@ -3046,9 +3148,9 @@ type GetInstalledCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED GetInstalledCertificateStatusEnumType = 0
-	// Accepted.
+	// Normal successful completion (no errors).
 	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED GetInstalledCertificateStatusEnumType = 1
-	// NotFound.
+	// Requested resource not found.
 	GetInstalledCertificateStatusEnumType_GET_INSTALLED_CERTIFICATE_STATUS_ENUM_TYPE_NOT_FOUND GetInstalledCertificateStatusEnumType = 2
 )
 
@@ -3100,15 +3202,15 @@ type GetVariableStatusEnumType int32
 const (
 	// Not a spec value.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_UNSPECIFIED GetVariableStatusEnumType = 0
-	// Accepted.
+	// Variable successfully retrieved.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_ACCEPTED GetVariableStatusEnumType = 1
-	// Rejected.
+	// Request is rejected.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_REJECTED GetVariableStatusEnumType = 2
-	// UnknownComponent.
+	// Component is not known.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_UNKNOWN_COMPONENT GetVariableStatusEnumType = 3
-	// UnknownVariable.
+	// Variable is not known.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_UNKNOWN_VARIABLE GetVariableStatusEnumType = 4
-	// NotSupportedAttributeType.
+	// The AttributeType is not supported.
 	GetVariableStatusEnumType_GET_VARIABLE_STATUS_ENUM_TYPE_NOT_SUPPORTED_ATTRIBUTE_TYPE GetVariableStatusEnumType = 5
 )
 
@@ -3166,27 +3268,27 @@ type GridEventFaultEnumType int32
 const (
 	// Not a spec value.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_UNSPECIFIED GridEventFaultEnumType = 0
-	// CurrentImbalance.
+	// Current imbalance detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_CURRENT_IMBALANCE GridEventFaultEnumType = 1
-	// LocalEmergency.
+	// A local emergency detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_LOCAL_EMERGENCY GridEventFaultEnumType = 2
-	// LowInputPower.
+	// Low input power detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_LOW_INPUT_POWER GridEventFaultEnumType = 3
-	// OverCurrent.
+	// Overcurrent detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_OVER_CURRENT GridEventFaultEnumType = 4
-	// OverFrequency.
+	// Over frequency detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_OVER_FREQUENCY GridEventFaultEnumType = 5
-	// OverVoltage.
+	// Over voltage detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_OVER_VOLTAGE GridEventFaultEnumType = 6
-	// PhaseRotation.
+	// Phase rotation detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_PHASE_ROTATION GridEventFaultEnumType = 7
-	// RemoteEmergency.
+	// A remote emergency detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_REMOTE_EMERGENCY GridEventFaultEnumType = 8
-	// UnderFrequency.
+	// Under frequency detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_UNDER_FREQUENCY GridEventFaultEnumType = 9
-	// UnderVoltage.
+	// Under voltage detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_UNDER_VOLTAGE GridEventFaultEnumType = 10
-	// VoltageImbalance.
+	// Voltage imbalance detected.
 	GridEventFaultEnumType_GRID_EVENT_FAULT_ENUM_TYPE_VOLTAGE_IMBALANCE GridEventFaultEnumType = 11
 )
 
@@ -3256,11 +3358,11 @@ type HashAlgorithmEnumType int32
 const (
 	// Not a spec value.
 	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED HashAlgorithmEnumType = 0
-	// SHA256.
+	// SHA-256 hash algorithm.
 	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA256 HashAlgorithmEnumType = 1
-	// SHA384.
+	// SHA-384 hash algorithm.
 	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA384 HashAlgorithmEnumType = 2
-	// SHA512.
+	// SHA-512 hash algorithm.
 	HashAlgorithmEnumType_HASH_ALGORITHM_ENUM_TYPE_SHA512 HashAlgorithmEnumType = 3
 )
 
@@ -3315,11 +3417,13 @@ type InstallCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	InstallCertificateStatusEnumType_INSTALL_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED InstallCertificateStatusEnumType = 0
-	// Accepted.
+	// The installation of the certificate succeeded.
 	InstallCertificateStatusEnumType_INSTALL_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED InstallCertificateStatusEnumType = 1
-	// Rejected.
+	// The certificate is invalid and/or incorrect OR the CSO tries to install
+	// more certificates than allowed.
 	InstallCertificateStatusEnumType_INSTALL_CERTIFICATE_STATUS_ENUM_TYPE_REJECTED InstallCertificateStatusEnumType = 2
-	// Failed.
+	// The certificate is valid and correct, but there is another reason the
+	// installation did not succeed.
 	InstallCertificateStatusEnumType_INSTALL_CERTIFICATE_STATUS_ENUM_TYPE_FAILED InstallCertificateStatusEnumType = 3
 )
 
@@ -3373,15 +3477,20 @@ type InstallCertificateUseEnumType int32
 const (
 	// Not a spec value.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_UNSPECIFIED InstallCertificateUseEnumType = 0
-	// V2GRootCertificate.
+	// Use for certificate of the ISO 15118 V2G Root. A V2G Charging Station
+	// Certificate MUST be derived from one of the installed V2GRootCertificate
+	// certificates.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_V2_G_ROOT_CERTIFICATE InstallCertificateUseEnumType = 1
-	// MORootCertificate.
+	// Use for certificate from an eMobility Service provider. To support PnC
+	// charging with contracts from service providers that not derived their
+	// certificates from the V2G root.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_MO_ROOT_CERTIFICATE InstallCertificateUseEnumType = 2
-	// ManufacturerRootCertificate.
+	// Root certificate for verification of the Manufacturer certificate.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_MANUFACTURER_ROOT_CERTIFICATE InstallCertificateUseEnumType = 3
-	// CSMSRootCertificate.
+	// Root certificate, used by the CA to sign the CSMS and Charging Station
+	// certificate.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_CSMS_ROOT_CERTIFICATE InstallCertificateUseEnumType = 4
-	// OEMRootCertificate.
+	// OEM root certificate for 2-way TLS with EV.
 	InstallCertificateUseEnumType_INSTALL_CERTIFICATE_USE_ENUM_TYPE_OEM_ROOT_CERTIFICATE InstallCertificateUseEnumType = 5
 )
 
@@ -3439,35 +3548,35 @@ type IslandingDetectionEnumType int32
 const (
 	// Not a spec value.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_UNSPECIFIED IslandingDetectionEnumType = 0
-	// NoAntiIslandingSupport.
+	// No anti-island detection supported.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_NO_ANTI_ISLANDING_SUPPORT IslandingDetectionEnumType = 1
-	// RoCoF.
+	// RoCoF - Rate of Change of Frequency.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_RO_CO_F IslandingDetectionEnumType = 2
-	// UVP_OVP.
+	// Under/over voltage (UVP/OVP).
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_UVP_OVP IslandingDetectionEnumType = 3
-	// UFP_OFP.
+	// Under/over frequency (UFP/OFP).
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_UFP_OFP IslandingDetectionEnumType = 4
-	// VoltageVectorShift.
+	// Voltage Vector Shift.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_VOLTAGE_VECTOR_SHIFT IslandingDetectionEnumType = 5
-	// ZeroCrossingDetection.
+	// Zero Crossing Detection.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_ZERO_CROSSING_DETECTION IslandingDetectionEnumType = 6
-	// OtherPassive.
+	// Other passive anti-island detection method supported.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_OTHER_PASSIVE IslandingDetectionEnumType = 7
-	// ImpedanceMeasurement.
+	// Impedance measurement.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_IMPEDANCE_MEASUREMENT IslandingDetectionEnumType = 8
-	// ImpedanceAtFrequency.
+	// Impedance detection at a specific frequency.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_IMPEDANCE_AT_FREQUENCY IslandingDetectionEnumType = 9
-	// SlipModeFrequencyShift.
+	// Slip-mode frequency shift.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_SLIP_MODE_FREQUENCY_SHIFT IslandingDetectionEnumType = 10
-	// SandiaFrequencyShift.
+	// Frequency bias/Sandia frequency shift.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_SANDIA_FREQUENCY_SHIFT IslandingDetectionEnumType = 11
-	// SandiaVoltageShift.
+	// Sandia voltage shift.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_SANDIA_VOLTAGE_SHIFT IslandingDetectionEnumType = 12
-	// FrequencyJump.
+	// Frequency jump.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_FREQUENCY_JUMP IslandingDetectionEnumType = 13
-	// RCLQFactor.
+	// RCL Q factor.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_RCLQ_FACTOR IslandingDetectionEnumType = 14
-	// OtherActive.
+	// Other active anti-island detection method supported.
 	IslandingDetectionEnumType_ISLANDING_DETECTION_ENUM_TYPE_OTHER_ACTIVE IslandingDetectionEnumType = 15
 )
 
@@ -3546,9 +3655,10 @@ type Iso15118EVCertificateStatusEnumType int32
 const (
 	// Not a spec value.
 	Iso15118EVCertificateStatusEnumType_ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED Iso15118EVCertificateStatusEnumType = 0
-	// Accepted.
+	// exiResponse included. This is no indication whether the update was
+	// successful, just that the message was processed properly.
 	Iso15118EVCertificateStatusEnumType_ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED Iso15118EVCertificateStatusEnumType = 1
-	// Failed.
+	// Processing of the message was not successful, no exiResponse included.
 	Iso15118EVCertificateStatusEnumType_ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_FAILED Iso15118EVCertificateStatusEnumType = 2
 )
 
@@ -3601,17 +3711,22 @@ type LocationEnumType int32
 const (
 	// Not a spec value.
 	LocationEnumType_LOCATION_ENUM_TYPE_UNSPECIFIED LocationEnumType = 0
-	// Body.
+	// Measurement inside body of Charging Station (e.g. Temperature).
 	LocationEnumType_LOCATION_ENUM_TYPE_BODY LocationEnumType = 1
-	// Cable.
+	// Measurement taken from cable between EV and Charging Station.
 	LocationEnumType_LOCATION_ENUM_TYPE_CABLE LocationEnumType = 2
-	// EV.
+	// Measurement taken by EV.
 	LocationEnumType_LOCATION_ENUM_TYPE_EV LocationEnumType = 3
-	// Inlet.
+	// For the Charging Station (evseId = 0): measurement at network ("grid")
+	// inlet connection of the station. For measurements with evseId > 0, these
+	// are measurements taken at the EVSE inlet (This can be useful for a DC
+	// charger).
 	LocationEnumType_LOCATION_ENUM_TYPE_INLET LocationEnumType = 4
-	// Outlet.
+	// Measurement at a Connector. Default value.
 	LocationEnumType_LOCATION_ENUM_TYPE_OUTLET LocationEnumType = 5
-	// Upstream.
+	// Measurement taken from an upstream local grid meter of the premise. This
+	// can be useful for charging stations that are connected "behind the meter"
+	// of a building, and that are able to read the building energy meter.
 	LocationEnumType_LOCATION_ENUM_TYPE_UPSTREAM LocationEnumType = 6
 )
 
@@ -3671,11 +3786,12 @@ type LogEnumType int32
 const (
 	// Not a spec value.
 	LogEnumType_LOG_ENUM_TYPE_UNSPECIFIED LogEnumType = 0
-	// DiagnosticsLog.
+	// This contains the field definition of a diagnostics log file.
 	LogEnumType_LOG_ENUM_TYPE_DIAGNOSTICS_LOG LogEnumType = 1
-	// SecurityLog.
+	// Sent by the CSMS to the Charging Station to request that the Charging
+	// Station uploads the security log.
 	LogEnumType_LOG_ENUM_TYPE_SECURITY_LOG LogEnumType = 2
-	// DataCollectorLog.
+	// The log of sampled measurements from the DataCollector component.
 	LogEnumType_LOG_ENUM_TYPE_DATA_COLLECTOR_LOG LogEnumType = 3
 )
 
@@ -3730,11 +3846,13 @@ type LogStatusEnumType int32
 const (
 	// Not a spec value.
 	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_UNSPECIFIED LogStatusEnumType = 0
-	// Accepted.
+	// Accepted this log upload. This does not mean the log file is uploaded is
+	// successfully, the Charging Station will now start the log file upload.
 	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_ACCEPTED LogStatusEnumType = 1
-	// Rejected.
+	// Log update request rejected.
 	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_REJECTED LogStatusEnumType = 2
-	// AcceptedCanceled.
+	// Accepted this log upload, but in doing this has canceled an ongoing log
+	// file upload.
 	LogStatusEnumType_LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED LogStatusEnumType = 3
 )
 
@@ -3788,117 +3906,165 @@ type MeasurandEnumType int32
 const (
 	// Not a spec value.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_UNSPECIFIED MeasurandEnumType = 0
-	// Current.Export.
+	// Instantaneous current flow from EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_EXPORT MeasurandEnumType = 1
-	// Current.Export.Offered.
+	// Maximum current EV is offered to export. Min(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_EXPORT_OFFERED MeasurandEnumType = 2
-	// Current.Export.Minimum.
+	// Minimum current EV can discharge with. Max(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_EXPORT_MINIMUM MeasurandEnumType = 3
-	// Current.Import.
+	// Instantaneous current flow to EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_IMPORT MeasurandEnumType = 4
-	// Current.Import.Offered.
+	// Maximum current offered to EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_IMPORT_OFFERED MeasurandEnumType = 5
-	// Current.Import.Minimum.
+	// Minimum current EV can be charged with. Max(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_IMPORT_MINIMUM MeasurandEnumType = 6
-	// Current.Offered.
+	// Maximum current offered to EV. Synonymous to Current.Import.Offered.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_CURRENT_OFFERED MeasurandEnumType = 7
-	// Display.PresentSOC.
+	// Current state of charge of the EV battery.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_PRESENT_SOC MeasurandEnumType = 8
-	// Display.MinimumSOC.
+	// Minimum State of Charge EV needs after charging of the EV battery the EV
+	// to keep throughout the charging session.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_MINIMUM_SOC MeasurandEnumType = 9
-	// Display.TargetSOC.
+	// Target State of Charge of the EV battery EV needs after charging.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_TARGET_SOC MeasurandEnumType = 10
-	// Display.MaximumSOC.
+	// The SOC at which the EV will prohibit any further charging.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_MAXIMUM_SOC MeasurandEnumType = 11
-	// Display.RemainingTimeToMinimumSOC.
+	// The remaining time it takes to reach the minimum SOC. It is communicated
+	// as the offset in seconds from the point in time this value was received
+	// from EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_REMAINING_TIME_TO_MINIMUM_SOC MeasurandEnumType = 12
-	// Display.RemainingTimeToTargetSOC.
+	// The remaining time it takes to reach the TargetSOC. It is communicated as
+	// the offset in seconds from the point in time this value was received from
+	// EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_REMAINING_TIME_TO_TARGET_SOC MeasurandEnumType = 13
-	// Display.RemainingTimeToMaximumSOC.
+	// The remaining time it takes to reach the maximum SOC. It is communicated
+	// as the offset in seconds from the point in time this value was received
+	// from EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_REMAINING_TIME_TO_MAXIMUM_SOC MeasurandEnumType = 14
-	// Display.ChargingComplete.
+	// Indication if the charging is complete from EV point of view (value = 1).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_CHARGING_COMPLETE MeasurandEnumType = 15
-	// Display.BatteryEnergyCapacity.
+	// The calculated amount of electrical Energy in Wh stored in the battery
+	// when the displayed SOC equals 100 %.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_BATTERY_ENERGY_CAPACITY MeasurandEnumType = 16
-	// Display.InletHot.
+	// Inlet temperature too high to accept specific operating condition.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_DISPLAY_INLET_HOT MeasurandEnumType = 17
-	// Energy.Active.Export.Interval.
+	// Absolute amount of "active electrical energy" (Wh or kWh) exported (to the
+	// grid) during an associated time "interval", specified by a Metervalues
+	// ReadingContext, and applicable interval duration configuration values (in
+	// seconds) for ClockAlignedDataInterval and TxnMeterValueSampleInterval.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_EXPORT_INTERVAL MeasurandEnumType = 18
-	// Energy.Active.Export.Register.
+	// Numerical value read from the "active electrical energy" (Wh or kWh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// exported (to the grid).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_EXPORT_REGISTER MeasurandEnumType = 19
-	// Energy.Active.Import.Interval.
+	// Absolute amount of "active electrical energy" (Wh or kWh) imported (from
+	// the grid supply) during an associated time "interval", specified by a
+	// Metervalues ReadingContext, and applicable interval duration configuration
+	// values (in seconds) for ClockAlignedDataInterval and
+	// TxnMeterValueSampleInterval.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_INTERVAL MeasurandEnumType = 20
-	// Energy.Active.Import.Register.
+	// Numerical value read from the "active electrical energy" (Wh or kWh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// imported (from the grid supply).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_REGISTER MeasurandEnumType = 21
-	// Energy.Active.Import.CableLoss.
+	// Calculated energy loss after energy meter. Will be reset to 0 at start of
+	// transaction. Unit is Wh.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_CABLE_LOSS MeasurandEnumType = 22
-	// Energy.Active.Import.LocalGeneration.Register.
+	// Cumulative amount of imported energy that was from local generation. Value
+	// will be cumulative during a transaction, but is allowed to be reset to 0
+	// at start of a transaction.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_LOCAL_GENERATION_REGISTER MeasurandEnumType = 23
-	// Energy.Active.Net.
+	// Numerical value read from the “net active electrical energy" (Wh or kWh)
+	// register.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_NET MeasurandEnumType = 24
-	// Energy.Active.Setpoint.Interval.
+	// Energy during interval when Setpoint would be followed exactly, as
+	// calculated by Charging Station. Relevant when Setpoint changes frequently
+	// during an interval as result of LocalLoadBalancing or
+	// LocalFrequencyControl. Can be negative if energy was exported.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_SETPOINT_INTERVAL MeasurandEnumType = 25
-	// Energy.Apparent.Export.
+	// Numerical value read from the "apparent electrical export energy" (VAh or
+	// kVAh) register.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_APPARENT_EXPORT MeasurandEnumType = 26
-	// Energy.Apparent.Import.
+	// Numerical value read from the "apparent electrical import energy" (VAh or
+	// kVAh) register.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_APPARENT_IMPORT MeasurandEnumType = 27
-	// Energy.Apparent.Net.
+	// Numerical value read from the "apparent electrical energy" (VAh or kVAh)
+	// register.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_APPARENT_NET MeasurandEnumType = 28
-	// Energy.Reactive.Export.Interval.
+	// Absolute amount of "reactive electrical energy" (varh or kvarh) exported
+	// (to the grid) during an associated time "interval", specified by a
+	// Metervalues ReadingContext, and applicable interval duration configuration
+	// values (in seconds) for ClockAlignedDataInterval and
+	// TxnMeterValueSampleInterval.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_EXPORT_INTERVAL MeasurandEnumType = 29
-	// Energy.Reactive.Export.Register.
+	// Numerical value read from the "reactive electrical energy" (varh or kvarh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// exported (to the grid).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_EXPORT_REGISTER MeasurandEnumType = 30
-	// Energy.Reactive.Import.Interval.
+	// Absolute amount of "reactive electrical energy" (varh or kvarh) imported
+	// (from the grid supply) during an associated time "interval", specified by
+	// a Metervalues ReadingContext, and applicable interval duration
+	// configuration values (in seconds) for ClockAlignedDataInterval and
+	// TxnMeterValueSampleInterval.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_IMPORT_INTERVAL MeasurandEnumType = 31
-	// Energy.Reactive.Import.Register.
+	// Numerical value read from the "reactive electrical energy" (varh or kvarh)
+	// register of the (most authoritative) electrical meter measuring energy
+	// imported (from the grid supply).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_IMPORT_REGISTER MeasurandEnumType = 32
-	// Energy.Reactive.Net.
+	// Numerical value read from the “net reactive electrical energy" (varh or
+	// kvarh) register.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_NET MeasurandEnumType = 33
-	// EnergyRequest.Target.
+	// Energy to requested state of charge. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_TARGET MeasurandEnumType = 34
-	// EnergyRequest.Minimum.
+	// Energy to minimum allowed state of charge. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_MINIMUM MeasurandEnumType = 35
-	// EnergyRequest.Maximum.
+	// Energy to maximum allowed state of charge. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_MAXIMUM MeasurandEnumType = 36
-	// EnergyRequest.Minimum.V2X.
+	// Energy to minimum state of charge for cycling (V2X) activity. Positive
+	// value means that current state of charge is below V2X range. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_MINIMUM_V2_X MeasurandEnumType = 37
-	// EnergyRequest.Maximum.V2X.
+	// Energy to maximum state of charge for cycling (V2X) activity. Negative
+	// value means that current state of charge is above V2X range. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_MAXIMUM_V2_X MeasurandEnumType = 38
-	// EnergyRequest.Bulk.
+	// Energy to end of bulk charging. (Wh).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_ENERGY_REQUEST_BULK MeasurandEnumType = 39
-	// Frequency.
+	// Instantaneous reading of powerline frequency.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_FREQUENCY MeasurandEnumType = 40
-	// Power.Active.Export.
+	// Instantaneous active power exported by EV. (W or kW).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_ACTIVE_EXPORT MeasurandEnumType = 41
-	// Power.Active.Import.
+	// Instantaneous active power imported by EV. (W or kW).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_ACTIVE_IMPORT MeasurandEnumType = 42
-	// Power.Active.Setpoint.
+	// Power setpoint for charging or discharging (negative for discharging),
+	// that should be followed as close as possible.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_ACTIVE_SETPOINT MeasurandEnumType = 43
-	// Power.Active.Residual.
+	// Difference between the given charging setpoint and the actual power
+	// measured. Can be negative.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_ACTIVE_RESIDUAL MeasurandEnumType = 44
-	// Power.Export.Minimum.
+	// Minimum power the EV can be discharged with. Max(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_EXPORT_MINIMUM MeasurandEnumType = 45
-	// Power.Export.Offered.
+	// Power offered to EV for discharging. Min(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_EXPORT_OFFERED MeasurandEnumType = 46
-	// Power.Factor.
+	// Instantaneous power factor of total energy flow.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_FACTOR MeasurandEnumType = 47
-	// Power.Import.Offered.
+	// Power offered to EV for charging. Min(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_IMPORT_OFFERED MeasurandEnumType = 48
-	// Power.Import.Minimum.
+	// Minimum power the EV can be charged with. Max(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_IMPORT_MINIMUM MeasurandEnumType = 49
-	// Power.Offered.
+	// Maximum power offered to EV. Synonymous to Power.Import.Offered.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_OFFERED MeasurandEnumType = 50
-	// Power.Reactive.Export.
+	// Instantaneous reactive power exported by EV. (var or kvar).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_REACTIVE_EXPORT MeasurandEnumType = 51
-	// Power.Reactive.Import.
+	// Instantaneous reactive power imported by EV. (var or kvar).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_POWER_REACTIVE_IMPORT MeasurandEnumType = 52
-	// SoC.
+	// State of charge of charging vehicle in percentage.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_SOC MeasurandEnumType = 53
-	// Voltage.
+	// Instantaneous DC or AC RMS supply voltage. For location = Inlet and evseId
+	// = 0: voltage at charging station grid connection. For location = Outlet
+	// and evseId > 0: voltage at EVSE outlet towards the EV.
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_VOLTAGE MeasurandEnumType = 54
-	// Voltage.Minimum.
+	// Minimum voltage the EV can be charged or discharged with. Max(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_VOLTAGE_MINIMUM MeasurandEnumType = 55
-	// Voltage.Maximum.
+	// Maximum voltage the EV can be charged or discharged with. Min(EV, EVSE).
 	MeasurandEnumType_MEASURAND_ENUM_TYPE_VOLTAGE_MAXIMUM MeasurandEnumType = 56
 )
 
@@ -4058,15 +4224,18 @@ type MessageFormatEnumType int32
 const (
 	// Not a spec value.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_UNSPECIFIED MessageFormatEnumType = 0
-	// ASCII.
+	// Message content is ASCII formatted, only 7-bit printable ASCII allowed.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_ASCII MessageFormatEnumType = 1
-	// HTML.
+	// Message content is HTML formatted.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_HTML MessageFormatEnumType = 2
-	// URI.
+	// Message content is URI that Charging Station should download and use to
+	// display. for example a HTML page to be shown in a web-browser.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_URI MessageFormatEnumType = 3
-	// UTF8.
+	// Message content is UTF-8 formatted.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_UTF8 MessageFormatEnumType = 4
-	// QRCODE.
+	// Message content is a text (usually a URL) that Charging Station will
+	// display as a QR code on the display. Note: this is not a dynamic QR code
+	// and should not be used for payments.
 	MessageFormatEnumType_MESSAGE_FORMAT_ENUM_TYPE_QRCODE MessageFormatEnumType = 5
 )
 
@@ -4124,11 +4293,15 @@ type MessagePriorityEnumType int32
 const (
 	// Not a spec value.
 	MessagePriorityEnumType_MESSAGE_PRIORITY_ENUM_TYPE_UNSPECIFIED MessagePriorityEnumType = 0
-	// AlwaysFront.
+	// Show this message always in front. Highest priority, don’t cycle with
+	// other messages. When a newer message with this MessagePriority is
+	// received, this message is replaced. No Charging Station own message may
+	// override this message.
 	MessagePriorityEnumType_MESSAGE_PRIORITY_ENUM_TYPE_ALWAYS_FRONT MessagePriorityEnumType = 1
-	// InFront.
+	// Show this message in front of the normal cycle of messages. When more
+	// messages with this priority are to be shown, they SHALL be cycled.
 	MessagePriorityEnumType_MESSAGE_PRIORITY_ENUM_TYPE_IN_FRONT MessagePriorityEnumType = 2
-	// NormalCycle.
+	// Show this message in the cycle of messages.
 	MessagePriorityEnumType_MESSAGE_PRIORITY_ENUM_TYPE_NORMAL_CYCLE MessagePriorityEnumType = 3
 )
 
@@ -4183,17 +4356,20 @@ type MessageStateEnumType int32
 const (
 	// Not a spec value.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_UNSPECIFIED MessageStateEnumType = 0
-	// Charging.
+	// Message only to be shown while the Charging Station is charging.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_CHARGING MessageStateEnumType = 1
-	// Faulted.
+	// Message only to be shown while the Charging Station is in faulted state.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_FAULTED MessageStateEnumType = 2
-	// Idle.
+	// Message only to be shown while the Charging Station is idle (no
+	// transaction active).
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_IDLE MessageStateEnumType = 3
-	// Unavailable.
+	// Message only to be shown while the Charging Station is in unavailable
+	// state.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_UNAVAILABLE MessageStateEnumType = 4
-	// Suspended.
+	// Message only to be shown when Charging Station (or EV) has suspending the
+	// charging during a transaction.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_SUSPENDED MessageStateEnumType = 5
-	// Discharging.
+	// Message only to be shown while the EV is discharging.
 	MessageStateEnumType_MESSAGE_STATE_ENUM_TYPE_DISCHARGING MessageStateEnumType = 6
 )
 
@@ -4256,9 +4432,10 @@ type MobilityNeedsModeEnumType int32
 const (
 	// Not a spec value.
 	MobilityNeedsModeEnumType_MOBILITY_NEEDS_MODE_ENUM_TYPE_UNSPECIFIED MobilityNeedsModeEnumType = 0
-	// EVCC.
+	// Only EV determines min/target SOC and departure time.
 	MobilityNeedsModeEnumType_MOBILITY_NEEDS_MODE_ENUM_TYPE_EVCC MobilityNeedsModeEnumType = 1
-	// EVCC_SECC.
+	// Charging station or CSMS may also update min/target SOC and departure
+	// time.
 	MobilityNeedsModeEnumType_MOBILITY_NEEDS_MODE_ENUM_TYPE_EVCC_SECC MobilityNeedsModeEnumType = 2
 )
 
@@ -4311,19 +4488,40 @@ type MonitorEnumType int32
 const (
 	// Not a spec value.
 	MonitorEnumType_MONITOR_ENUM_TYPE_UNSPECIFIED MonitorEnumType = 0
-	// UpperThreshold.
+	// Triggers an event notice when the actual value of the Variable rises above
+	// value.
 	MonitorEnumType_MONITOR_ENUM_TYPE_UPPER_THRESHOLD MonitorEnumType = 1
-	// LowerThreshold.
+	// Triggers an event notice when the actual value of the Variable drops below
+	// value.
 	MonitorEnumType_MONITOR_ENUM_TYPE_LOWER_THRESHOLD MonitorEnumType = 2
-	// Delta.
+	// Triggers an event notice when the actual value has changed more than plus
+	// or minus value since the time that this monitor was set or since the last
+	// time this event notice was sent, whichever was last. For variables that
+	// are not numeric, like boolean, string or enumerations, a monitor of type
+	// Delta will trigger an event notice whenever the variable changes,
+	// regardless of the value of value.
 	MonitorEnumType_MONITOR_ENUM_TYPE_DELTA MonitorEnumType = 3
-	// Periodic.
+	// Triggers an event notice every value seconds interval, starting from the
+	// time that this monitor was set.
 	MonitorEnumType_MONITOR_ENUM_TYPE_PERIODIC MonitorEnumType = 4
-	// PeriodicClockAligned.
+	// Triggers an event notice every value seconds interval, starting from the
+	// nearest clock-aligned interval after this monitor was set. For example, a
+	// value of 900 will trigger event notices at 0, 15, 30 and 45 minutes after
+	// the hour, every hour.
 	MonitorEnumType_MONITOR_ENUM_TYPE_PERIODIC_CLOCK_ALIGNED MonitorEnumType = 5
-	// TargetDelta.
+	// Triggers an event notice when the actual value differs from the target
+	// value more than plus or minus value since the time that this monitor was
+	// set or since the last time this event notice was sent, whichever was last.
+	// Behavior of this type of monitor for a variable that is not numeric, is
+	// not defined. Example: when target = 100, value = 10, then an event is
+	// triggered when actual < 90 or actual > 110.
 	MonitorEnumType_MONITOR_ENUM_TYPE_TARGET_DELTA MonitorEnumType = 6
-	// TargetDeltaRelative.
+	// Triggers an event notice when the actual value differs from the target
+	// value more than plus or minus (value * target value) since the time that
+	// this monitor was set or since the last time this event notice was sent,
+	// whichever was last. Behavior of this type of monitor for a variable that
+	// is not numeric, is not defined. Example: when target = 100, value = 0.1,
+	// then an event is triggered when actual < 90 or actual > 110.
 	MonitorEnumType_MONITOR_ENUM_TYPE_TARGET_DELTA_RELATIVE MonitorEnumType = 7
 )
 
@@ -4385,11 +4583,13 @@ type MonitoringBaseEnumType int32
 const (
 	// Not a spec value.
 	MonitoringBaseEnumType_MONITORING_BASE_ENUM_TYPE_UNSPECIFIED MonitoringBaseEnumType = 0
-	// All.
+	// Activate all pre-configured monitors while leaving custom monitors intact,
+	// including those that overrule a pre-configured monitor.
 	MonitoringBaseEnumType_MONITORING_BASE_ENUM_TYPE_ALL MonitoringBaseEnumType = 1
-	// FactoryDefault.
+	// (Re)activate the default monitors of the charging station and remove all
+	// custom monitors.
 	MonitoringBaseEnumType_MONITORING_BASE_ENUM_TYPE_FACTORY_DEFAULT MonitoringBaseEnumType = 2
-	// HardWiredOnly.
+	// Removes all custom monitors and disables all pre-configured monitors.
 	MonitoringBaseEnumType_MONITORING_BASE_ENUM_TYPE_HARD_WIRED_ONLY MonitoringBaseEnumType = 3
 )
 
@@ -4443,11 +4643,13 @@ type MonitoringCriterionEnumType int32
 const (
 	// Not a spec value.
 	MonitoringCriterionEnumType_MONITORING_CRITERION_ENUM_TYPE_UNSPECIFIED MonitoringCriterionEnumType = 0
-	// ThresholdMonitoring.
+	// Report variables and components with a monitor of type UpperThreshold or
+	// LowerThreshold.
 	MonitoringCriterionEnumType_MONITORING_CRITERION_ENUM_TYPE_THRESHOLD_MONITORING MonitoringCriterionEnumType = 1
-	// DeltaMonitoring.
+	// Report variables and components with a monitor of type Delta.
 	MonitoringCriterionEnumType_MONITORING_CRITERION_ENUM_TYPE_DELTA_MONITORING MonitoringCriterionEnumType = 2
-	// PeriodicMonitoring.
+	// Report variables and components with a monitor of type Periodic or
+	// PeriodicClockAligned.
 	MonitoringCriterionEnumType_MONITORING_CRITERION_ENUM_TYPE_PERIODIC_MONITORING MonitoringCriterionEnumType = 3
 )
 
@@ -4502,11 +4704,11 @@ type MutabilityEnumType int32
 const (
 	// Not a spec value.
 	MutabilityEnumType_MUTABILITY_ENUM_TYPE_UNSPECIFIED MutabilityEnumType = 0
-	// ReadOnly.
+	// This variable is read-only.
 	MutabilityEnumType_MUTABILITY_ENUM_TYPE_READ_ONLY MutabilityEnumType = 1
-	// WriteOnly.
+	// This variable is write-only.
 	MutabilityEnumType_MUTABILITY_ENUM_TYPE_WRITE_ONLY MutabilityEnumType = 2
-	// ReadWrite.
+	// This variable is read-write.
 	MutabilityEnumType_MUTABILITY_ENUM_TYPE_READ_WRITE MutabilityEnumType = 3
 )
 
@@ -4560,9 +4762,10 @@ type NotifyAllowedEnergyTransferStatusEnumType int32
 const (
 	// Not a spec value.
 	NotifyAllowedEnergyTransferStatusEnumType_NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_UNSPECIFIED NotifyAllowedEnergyTransferStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted.
 	NotifyAllowedEnergyTransferStatusEnumType_NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_ACCEPTED NotifyAllowedEnergyTransferStatusEnumType = 1
-	// Rejected.
+	// Request has been rejected. Should not occur, unless there are some
+	// technical problems.
 	NotifyAllowedEnergyTransferStatusEnumType_NOTIFY_ALLOWED_ENERGY_TRANSFER_STATUS_ENUM_TYPE_REJECTED NotifyAllowedEnergyTransferStatusEnumType = 2
 )
 
@@ -4616,13 +4819,19 @@ type NotifyEVChargingNeedsStatusEnumType int32
 const (
 	// Not a spec value.
 	NotifyEVChargingNeedsStatusEnumType_NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED NotifyEVChargingNeedsStatusEnumType = 0
-	// Accepted.
+	// A schedule will be provided momentarily.
 	NotifyEVChargingNeedsStatusEnumType_NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED NotifyEVChargingNeedsStatusEnumType = 1
-	// Rejected.
+	// Service not available. No charging profile can be provided. For an ISO
+	// 15118-20 session this is used to convey that the requested energy transfer
+	// type is not possible.
 	NotifyEVChargingNeedsStatusEnumType_NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED NotifyEVChargingNeedsStatusEnumType = 2
-	// Processing.
+	// The CSMS is gathering information to provide a schedule.
 	NotifyEVChargingNeedsStatusEnumType_NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING NotifyEVChargingNeedsStatusEnumType = 3
-	// NoChargingProfile.
+	// CSMS will not provide a charging profile at this time. CS should not wait
+	// for it. For an ISO 15118-20 session this value is used instead of Rejected
+	// to differentiate between the situation where no charging profile is
+	// available (NoChargingProfile) and requested energy transfer type is not
+	// available (Rejected).
 	NotifyEVChargingNeedsStatusEnumType_NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_NO_CHARGING_PROFILE NotifyEVChargingNeedsStatusEnumType = 4
 )
 
@@ -4680,23 +4889,23 @@ type OCPPInterfaceEnumType int32
 const (
 	// Not a spec value.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_UNSPECIFIED OCPPInterfaceEnumType = 0
-	// Wired0.
+	// Use wired connection 0.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRED0 OCPPInterfaceEnumType = 1
-	// Wired1.
+	// Use wired connection 1.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRED1 OCPPInterfaceEnumType = 2
-	// Wired2.
+	// Use wired connection 2.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRED2 OCPPInterfaceEnumType = 3
-	// Wired3.
+	// Use wired connection 3.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRED3 OCPPInterfaceEnumType = 4
-	// Wireless0.
+	// Use wireless connection 0.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRELESS0 OCPPInterfaceEnumType = 5
-	// Wireless1.
+	// Use wireless connection 1.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRELESS1 OCPPInterfaceEnumType = 6
-	// Wireless2.
+	// Use wireless connection 2.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRELESS2 OCPPInterfaceEnumType = 7
-	// Wireless3.
+	// Use wireless connection 3.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_WIRELESS3 OCPPInterfaceEnumType = 8
-	// Any.
+	// Use any interface.
 	OCPPInterfaceEnumType_OCPP_INTERFACE_ENUM_TYPE_ANY OCPPInterfaceEnumType = 9
 )
 
@@ -4764,9 +4973,9 @@ type OCPPTransportEnumType int32
 const (
 	// Not a spec value.
 	OCPPTransportEnumType_OCPP_TRANSPORT_ENUM_TYPE_UNSPECIFIED OCPPTransportEnumType = 0
-	// SOAP.
+	// Use SOAP for transport of OCPP PDU’s.
 	OCPPTransportEnumType_OCPP_TRANSPORT_ENUM_TYPE_SOAP OCPPTransportEnumType = 1
-	// JSON.
+	// Use JSON over WebSockets for transport of OCPP PDU’s.
 	OCPPTransportEnumType_OCPP_TRANSPORT_ENUM_TYPE_JSON OCPPTransportEnumType = 2
 )
 
@@ -4820,17 +5029,18 @@ type OCPPVersionEnumType int32
 const (
 	// Not a spec value.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_UNSPECIFIED OCPPVersionEnumType = 0
-	// OCPP12.
+	// OCPP version 1.2.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP12 OCPPVersionEnumType = 1
-	// OCPP15.
+	// OCPP version 1.5.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP15 OCPPVersionEnumType = 2
-	// OCPP16.
+	// OCPP version 1.6, websocket subprotocol: ocpp1.6.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP16 OCPPVersionEnumType = 3
-	// OCPP20.
+	// No longer in use. The OCPP 2.0 release of OCPP has been withdrawn. The
+	// value OCPP20 is treated as OCPP2.0.1.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP20 OCPPVersionEnumType = 4
-	// OCPP201.
+	// OCPP version 2.0.1, websocket subprotocol: ocpp2.0.1.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP201 OCPPVersionEnumType = 5
-	// OCPP21.
+	// OCPP version 2.1, websocket subprotocol: ocpp2.1.
 	OCPPVersionEnumType_OCPP_VERSION_ENUM_TYPE_OCPP21 OCPPVersionEnumType = 6
 )
 
@@ -4891,9 +5101,9 @@ type OperationalStatusEnumType int32
 const (
 	// Not a spec value.
 	OperationalStatusEnumType_OPERATIONAL_STATUS_ENUM_TYPE_UNSPECIFIED OperationalStatusEnumType = 0
-	// Inoperative.
+	// Charging Station is not available for charging.
 	OperationalStatusEnumType_OPERATIONAL_STATUS_ENUM_TYPE_INOPERATIVE OperationalStatusEnumType = 1
-	// Operative.
+	// Charging Station is available for charging.
 	OperationalStatusEnumType_OPERATIONAL_STATUS_ENUM_TYPE_OPERATIVE OperationalStatusEnumType = 2
 )
 
@@ -4946,21 +5156,25 @@ type OperationModeEnumType int32
 const (
 	// Not a spec value.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_UNSPECIFIED OperationModeEnumType = 0
-	// Idle.
+	// Minimize energy consumption by having the EV either on standby or in
+	// sleep.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_IDLE OperationModeEnumType = 1
-	// ChargingOnly.
+	// Classic charging or smart charging mode. (default).
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_CHARGING_ONLY OperationModeEnumType = 2
-	// CentralSetpoint.
+	// Control of setpoint by CSMS or some secondary actor that relays through
+	// the CSMS.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_CENTRAL_SETPOINT OperationModeEnumType = 3
-	// ExternalSetpoint.
+	// Control of setpoint by an external actor directly on the Charging Station.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_EXTERNAL_SETPOINT OperationModeEnumType = 4
-	// ExternalLimits.
+	// Control of (dis)charging limits by an external actor on the Charging
+	// Station.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_EXTERNAL_LIMITS OperationModeEnumType = 5
-	// CentralFrequency.
+	// Frequency support with control by CSMS or some secondary actor that relays
+	// through the CSMS.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_CENTRAL_FREQUENCY OperationModeEnumType = 6
-	// LocalFrequency.
+	// Frequency support with control in the Charging Station.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_LOCAL_FREQUENCY OperationModeEnumType = 7
-	// LocalLoadBalancing.
+	// Load-balancing performed by the Charging Station.
 	OperationModeEnumType_OPERATION_MODE_ENUM_TYPE_LOCAL_LOAD_BALANCING OperationModeEnumType = 8
 )
 
@@ -5024,13 +5238,13 @@ type PaymentStatusEnumType int32
 const (
 	// Not a spec value.
 	PaymentStatusEnumType_PAYMENT_STATUS_ENUM_TYPE_UNSPECIFIED PaymentStatusEnumType = 0
-	// Settled.
+	// Settled successfully by the PSP.
 	PaymentStatusEnumType_PAYMENT_STATUS_ENUM_TYPE_SETTLED PaymentStatusEnumType = 1
-	// Canceled.
+	// No billable part of the OCPP transaction, cancelation sent to the PSP.
 	PaymentStatusEnumType_PAYMENT_STATUS_ENUM_TYPE_CANCELED PaymentStatusEnumType = 2
-	// Rejected.
+	// Rejected by the PSP.
 	PaymentStatusEnumType_PAYMENT_STATUS_ENUM_TYPE_REJECTED PaymentStatusEnumType = 3
-	// Failed.
+	// Sent after the final attempt that fails due to communication problems.
 	PaymentStatusEnumType_PAYMENT_STATUS_ENUM_TYPE_FAILED PaymentStatusEnumType = 4
 )
 
@@ -5089,25 +5303,25 @@ type PhaseEnumType int32
 const (
 	// Not a spec value.
 	PhaseEnumType_PHASE_ENUM_TYPE_UNSPECIFIED PhaseEnumType = 0
-	// L1.
+	// Measured on L1.
 	PhaseEnumType_PHASE_ENUM_TYPE_L1 PhaseEnumType = 1
-	// L2.
+	// Measured on L2.
 	PhaseEnumType_PHASE_ENUM_TYPE_L2 PhaseEnumType = 2
-	// L3.
+	// Measured on L3.
 	PhaseEnumType_PHASE_ENUM_TYPE_L3 PhaseEnumType = 3
-	// N.
+	// Measured on Neutral.
 	PhaseEnumType_PHASE_ENUM_TYPE_N PhaseEnumType = 4
-	// L1-N.
+	// Measured on L1 with respect to Neutral conductor.
 	PhaseEnumType_PHASE_ENUM_TYPE_L1_N PhaseEnumType = 5
-	// L2-N.
+	// Measured on L2 with respect to Neutral conductor.
 	PhaseEnumType_PHASE_ENUM_TYPE_L2_N PhaseEnumType = 6
-	// L3-N.
+	// Measured on L3 with respect to Neutral conductor.
 	PhaseEnumType_PHASE_ENUM_TYPE_L3_N PhaseEnumType = 7
-	// L1-L2.
+	// Measured between L1 and L2.
 	PhaseEnumType_PHASE_ENUM_TYPE_L1_L2 PhaseEnumType = 8
-	// L2-L3.
+	// Measured between L2 and L3.
 	PhaseEnumType_PHASE_ENUM_TYPE_L2_L3 PhaseEnumType = 9
-	// L3-L1.
+	// Measured between L3 and L1.
 	PhaseEnumType_PHASE_ENUM_TYPE_L3_L1 PhaseEnumType = 10
 )
 
@@ -5177,9 +5391,9 @@ type PowerDuringCessationEnumType int32
 const (
 	// Not a spec value.
 	PowerDuringCessationEnumType_POWER_DURING_CESSATION_ENUM_TYPE_UNSPECIFIED PowerDuringCessationEnumType = 0
-	// Active.
+	// Active power.
 	PowerDuringCessationEnumType_POWER_DURING_CESSATION_ENUM_TYPE_ACTIVE PowerDuringCessationEnumType = 1
-	// Reactive.
+	// Reactive power.
 	PowerDuringCessationEnumType_POWER_DURING_CESSATION_ENUM_TYPE_REACTIVE PowerDuringCessationEnumType = 2
 )
 
@@ -5232,13 +5446,15 @@ type PreconditioningStatusEnumType int32
 const (
 	// Not a spec value.
 	PreconditioningStatusEnumType_PRECONDITIONING_STATUS_ENUM_TYPE_UNSPECIFIED PreconditioningStatusEnumType = 0
-	// Unknown.
+	// No information available on the status of preconditioning.
 	PreconditioningStatusEnumType_PRECONDITIONING_STATUS_ENUM_TYPE_UNKNOWN PreconditioningStatusEnumType = 1
-	// Ready.
+	// The battery is preconditioned and ready to react directly on a given
+	// setpoint for charging (and discharging when available).
 	PreconditioningStatusEnumType_PRECONDITIONING_STATUS_ENUM_TYPE_READY PreconditioningStatusEnumType = 2
-	// NotReady.
+	// Busy with preconditioning the BMS. When done will move to status Ready.
 	PreconditioningStatusEnumType_PRECONDITIONING_STATUS_ENUM_TYPE_NOT_READY PreconditioningStatusEnumType = 3
-	// Preconditioning.
+	// The battery is not preconditioned and not able to directly react to given
+	// setpoint.
 	PreconditioningStatusEnumType_PRECONDITIONING_STATUS_ENUM_TYPE_PRECONDITIONING PreconditioningStatusEnumType = 4
 )
 
@@ -5294,11 +5510,11 @@ type PriorityChargingStatusEnumType int32
 const (
 	// Not a spec value.
 	PriorityChargingStatusEnumType_PRIORITY_CHARGING_STATUS_ENUM_TYPE_UNSPECIFIED PriorityChargingStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted.
 	PriorityChargingStatusEnumType_PRIORITY_CHARGING_STATUS_ENUM_TYPE_ACCEPTED PriorityChargingStatusEnumType = 1
-	// Rejected.
+	// Request has been rejected.
 	PriorityChargingStatusEnumType_PRIORITY_CHARGING_STATUS_ENUM_TYPE_REJECTED PriorityChargingStatusEnumType = 2
-	// NoProfile.
+	// No priority charging profile present.
 	PriorityChargingStatusEnumType_PRIORITY_CHARGING_STATUS_ENUM_TYPE_NO_PROFILE PriorityChargingStatusEnumType = 3
 )
 
@@ -5440,21 +5656,21 @@ type ReadingContextEnumType int32
 const (
 	// Not a spec value.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_UNSPECIFIED ReadingContextEnumType = 0
-	// Interruption.Begin.
+	// Value taken at start of interruption.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_INTERRUPTION_BEGIN ReadingContextEnumType = 1
-	// Interruption.End.
+	// Value taken when resuming after interruption.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_INTERRUPTION_END ReadingContextEnumType = 2
-	// Other.
+	// Value for any other situations.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_OTHER ReadingContextEnumType = 3
-	// Sample.Clock.
+	// Value taken at clock aligned interval.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_SAMPLE_CLOCK ReadingContextEnumType = 4
-	// Sample.Periodic.
+	// Value taken as periodic sample relative to start time of transaction.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_SAMPLE_PERIODIC ReadingContextEnumType = 5
-	// Transaction.Begin.
+	// Value taken at start of transaction.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_TRANSACTION_BEGIN ReadingContextEnumType = 6
-	// Transaction.End.
+	// Value taken at end of transaction.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_TRANSACTION_END ReadingContextEnumType = 7
-	// Trigger.
+	// Value taken in response to TriggerMessageRequest.
 	ReadingContextEnumType_READING_CONTEXT_ENUM_TYPE_TRIGGER ReadingContextEnumType = 8
 )
 
@@ -5524,45 +5740,61 @@ type ReasonEnumType int32
 const (
 	// Not a spec value.
 	ReasonEnumType_REASON_ENUM_TYPE_UNSPECIFIED ReasonEnumType = 0
-	// DeAuthorized.
+	// The transaction was stopped because of the authorization status in the
+	// response to a TransactionEventRequest. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_DE_AUTHORIZED ReasonEnumType = 1
-	// EmergencyStop.
+	// Emergency stop button was used. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_EMERGENCY_STOP ReasonEnumType = 2
-	// EnergyLimitReached.
+	// Deprecated, because it stops energy transfer, not the transaction. EV
+	// charging session reached a locally enforced maximum energy transfer limit.
+	// (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_ENERGY_LIMIT_REACHED ReasonEnumType = 3
-	// EVDisconnected.
+	// Disconnecting of cable, vehicle moved away from inductive charge unit.
+	// (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_EV_DISCONNECTED ReasonEnumType = 4
-	// GroundFault.
+	// A GroundFault has occurred. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_GROUND_FAULT ReasonEnumType = 5
-	// ImmediateReset.
+	// A Reset(Immediate) command was received. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_IMMEDIATE_RESET ReasonEnumType = 6
-	// MasterPass.
+	// The transaction was stopped using a token that belongs to the
+	// MasterPassGroupId. (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_MASTER_PASS ReasonEnumType = 7
-	// Local.
+	// Stopped locally on request of the EV Driver at the Charge Point. This is a
+	// regular termination of a transaction. Examples: presenting an IdToken tag,
+	// pressing a button to stop. (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_LOCAL ReasonEnumType = 8
-	// LocalOutOfCredit.
+	// Deprecated, because it stops energy transfer, not the transaction. A local
+	// credit limit enforced through the Charging Station has been exceeded.
+	// (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_LOCAL_OUT_OF_CREDIT ReasonEnumType = 9
-	// Other.
+	// Any other reason. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_OTHER ReasonEnumType = 10
-	// OvercurrentFault.
+	// A larger than intended electric current has occurred. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_OVERCURRENT_FAULT ReasonEnumType = 11
-	// PowerLoss.
+	// Complete loss of power. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_POWER_LOSS ReasonEnumType = 12
-	// PowerQuality.
+	// Quality of power too low, e.g. voltage too low/high, phase imbalance, etc.
+	// (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_POWER_QUALITY ReasonEnumType = 13
-	// Reboot.
+	// A locally initiated reset/reboot occurred. (for instance watchdog kicked
+	// in). (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_REBOOT ReasonEnumType = 14
-	// Remote.
+	// Stopped remotely on request of the CSMS. This is a regular termination of
+	// a transaction. Examples: termination using a smartphone app, exceeding a
+	// (non local) prepaid credit. (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_REMOTE ReasonEnumType = 15
-	// SOCLimitReached.
+	// Deprecated, because it stops energy transfer, not the transaction.
+	// Electric vehicle has reported reaching a locally enforced maximum battery
+	// State of Charge (SOC). (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_SOC_LIMIT_REACHED ReasonEnumType = 16
-	// StoppedByEV.
+	// The transaction was stopped by the EV. (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_STOPPED_BY_EV ReasonEnumType = 17
-	// TimeLimitReached.
+	// Deprecated, because it stops energy transfer, not the transaction. EV
+	// charging session reached a locally enforced time limit. (Successful).
 	ReasonEnumType_REASON_ENUM_TYPE_TIME_LIMIT_REACHED ReasonEnumType = 18
-	// Timeout.
+	// EV not connected within timeout. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_TIMEOUT ReasonEnumType = 19
-	// ReqEnergyTransferRejected.
+	// CSMS cannot accept the requested energy transfer type. (Failed).
 	ReasonEnumType_REASON_ENUM_TYPE_REQ_ENERGY_TRANSFER_REJECTED ReasonEnumType = 20
 )
 
@@ -5650,9 +5882,11 @@ type RecurrencyKindEnumType int32
 const (
 	// Not a spec value.
 	RecurrencyKindEnumType_RECURRENCY_KIND_ENUM_TYPE_UNSPECIFIED RecurrencyKindEnumType = 0
-	// Daily.
+	// The schedule restarts every 24 hours, at the same time as in the
+	// startSchedule.
 	RecurrencyKindEnumType_RECURRENCY_KIND_ENUM_TYPE_DAILY RecurrencyKindEnumType = 1
-	// Weekly.
+	// The schedule restarts every 7 days, at the same time and day-of-the-week
+	// as in the startSchedule.
 	RecurrencyKindEnumType_RECURRENCY_KIND_ENUM_TYPE_WEEKLY RecurrencyKindEnumType = 2
 )
 
@@ -5705,11 +5939,13 @@ type RegistrationStatusEnumType int32
 const (
 	// Not a spec value.
 	RegistrationStatusEnumType_REGISTRATION_STATUS_ENUM_TYPE_UNSPECIFIED RegistrationStatusEnumType = 0
-	// Accepted.
+	// Charging Station is accepted by the CSMS.
 	RegistrationStatusEnumType_REGISTRATION_STATUS_ENUM_TYPE_ACCEPTED RegistrationStatusEnumType = 1
-	// Pending.
+	// CSMS is not yet ready to accept the Charging Station. CSMS may send
+	// messages to retrieve information or prepare the Charging Station.
 	RegistrationStatusEnumType_REGISTRATION_STATUS_ENUM_TYPE_PENDING RegistrationStatusEnumType = 2
-	// Rejected.
+	// Charging Station is not accepted by CSMS. This may happen when the
+	// Charging Station id is not known by CSMS.
 	RegistrationStatusEnumType_REGISTRATION_STATUS_ENUM_TYPE_REJECTED RegistrationStatusEnumType = 3
 )
 
@@ -5763,11 +5999,25 @@ type ReportBaseEnumType int32
 const (
 	// Not a spec value.
 	ReportBaseEnumType_REPORT_BASE_ENUM_TYPE_UNSPECIFIED ReportBaseEnumType = 0
-	// ConfigurationInventory.
+	// Required. A (configuration) report that lists all Components/Variables
+	// that can be set by the operator.
 	ReportBaseEnumType_REPORT_BASE_ENUM_TYPE_CONFIGURATION_INVENTORY ReportBaseEnumType = 1
-	// FullInventory.
+	// Required. A (full) report that lists everything except monitoring
+	// settings.
 	ReportBaseEnumType_REPORT_BASE_ENUM_TYPE_FULL_INVENTORY ReportBaseEnumType = 2
-	// SummaryInventory.
+	// Optional. A (summary) report that lists Components/Variables relating to
+	// the Charging Station’s current charging availability, and to any existing
+	// problem conditions. For the Charging Station Component: -
+	// AvailabilityState. For each EVSE Component: - AvailabilityState. For each
+	// Connector Component: - AvailabilityState (if known and different from
+	// EVSE). For all Components in an abnormal State: - Active (Problem,
+	// Tripped, Overload, Fallback) variables. - Any other diagnostically
+	// relevant Variables of the Components. - Include TechCode and TechInfo
+	// where available. All monitored Component.Variables in Critical or Alert
+	// state shall also be included. - Charging Stations that do not have
+	// Monitoring implemented are NOT REQUIRED to include Connector Availability,
+	// monitoring alerts, and MAY limit problem reporting detail to just the
+	// active Problem boolean Variable.
 	ReportBaseEnumType_REPORT_BASE_ENUM_TYPE_SUMMARY_INVENTORY ReportBaseEnumType = 3
 )
 
@@ -5822,9 +6072,9 @@ type RequestStartStopStatusEnumType int32
 const (
 	// Not a spec value.
 	RequestStartStopStatusEnumType_REQUEST_START_STOP_STATUS_ENUM_TYPE_UNSPECIFIED RequestStartStopStatusEnumType = 0
-	// Accepted.
+	// Command will be executed.
 	RequestStartStopStatusEnumType_REQUEST_START_STOP_STATUS_ENUM_TYPE_ACCEPTED RequestStartStopStatusEnumType = 1
-	// Rejected.
+	// Command will not be executed.
 	RequestStartStopStatusEnumType_REQUEST_START_STOP_STATUS_ENUM_TYPE_REJECTED RequestStartStopStatusEnumType = 2
 )
 
@@ -5876,11 +6126,11 @@ type ReservationUpdateStatusEnumType int32
 const (
 	// Not a spec value.
 	ReservationUpdateStatusEnumType_RESERVATION_UPDATE_STATUS_ENUM_TYPE_UNSPECIFIED ReservationUpdateStatusEnumType = 0
-	// Expired.
+	// The reservation is expired.
 	ReservationUpdateStatusEnumType_RESERVATION_UPDATE_STATUS_ENUM_TYPE_EXPIRED ReservationUpdateStatusEnumType = 1
-	// Removed.
+	// The reservation is removed.
 	ReservationUpdateStatusEnumType_RESERVATION_UPDATE_STATUS_ENUM_TYPE_REMOVED ReservationUpdateStatusEnumType = 2
-	// NoTransaction.
+	// The reservation was used, but no transaction was started.
 	ReservationUpdateStatusEnumType_RESERVATION_UPDATE_STATUS_ENUM_TYPE_NO_TRANSACTION ReservationUpdateStatusEnumType = 3
 )
 
@@ -5934,15 +6184,19 @@ type ReserveNowStatusEnumType int32
 const (
 	// Not a spec value.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_UNSPECIFIED ReserveNowStatusEnumType = 0
-	// Accepted.
+	// Reservation has been made.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_ACCEPTED ReserveNowStatusEnumType = 1
-	// Faulted.
+	// Reservation has not been made, because evse, connectors or specified
+	// connector are in a faulted state.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_FAULTED ReserveNowStatusEnumType = 2
-	// Occupied.
+	// Reservation has not been made. The evse or the specified connector is
+	// occupied.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_OCCUPIED ReserveNowStatusEnumType = 3
-	// Rejected.
+	// Reservation has not been made. Charging Station is not configured to
+	// accept reservations.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_REJECTED ReserveNowStatusEnumType = 4
-	// Unavailable.
+	// Reservation has not been made, because evse, connectors or specified
+	// connector are in an unavailable state.
 	ReserveNowStatusEnumType_RESERVE_NOW_STATUS_ENUM_TYPE_UNAVAILABLE ReserveNowStatusEnumType = 5
 )
 
@@ -6001,11 +6255,13 @@ type ResetStatusEnumType int32
 const (
 	// Not a spec value.
 	ResetStatusEnumType_RESET_STATUS_ENUM_TYPE_UNSPECIFIED ResetStatusEnumType = 0
-	// Accepted.
+	// Command will be executed.
 	ResetStatusEnumType_RESET_STATUS_ENUM_TYPE_ACCEPTED ResetStatusEnumType = 1
-	// Rejected.
+	// Command will not be executed.
 	ResetStatusEnumType_RESET_STATUS_ENUM_TYPE_REJECTED ResetStatusEnumType = 2
-	// Scheduled.
+	// Reset command is scheduled, Charging Station is busy with a process that
+	// cannot be interrupted at the moment. Reset will be executed when process
+	// is finished.
 	ResetStatusEnumType_RESET_STATUS_ENUM_TYPE_SCHEDULED ResetStatusEnumType = 3
 )
 
@@ -6060,17 +6316,17 @@ type SetMonitoringStatusEnumType int32
 const (
 	// Not a spec value.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_UNSPECIFIED SetMonitoringStatusEnumType = 0
-	// Accepted.
+	// Monitor successfully set.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_ACCEPTED SetMonitoringStatusEnumType = 1
-	// UnknownComponent.
+	// Component is not known.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_UNKNOWN_COMPONENT SetMonitoringStatusEnumType = 2
-	// UnknownVariable.
+	// Variable is not known.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_UNKNOWN_VARIABLE SetMonitoringStatusEnumType = 3
-	// UnsupportedMonitorType.
+	// Requested monitor type is not supported.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_UNSUPPORTED_MONITOR_TYPE SetMonitoringStatusEnumType = 4
-	// Rejected.
+	// Request is rejected.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_REJECTED SetMonitoringStatusEnumType = 5
-	// Duplicate.
+	// A monitor already exists for the given type/severity combination.
 	SetMonitoringStatusEnumType_SET_MONITORING_STATUS_ENUM_TYPE_DUPLICATE SetMonitoringStatusEnumType = 6
 )
 
@@ -6130,11 +6386,11 @@ type SetNetworkProfileStatusEnumType int32
 const (
 	// Not a spec value.
 	SetNetworkProfileStatusEnumType_SET_NETWORK_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED SetNetworkProfileStatusEnumType = 0
-	// Accepted.
+	// Setting new data successful.
 	SetNetworkProfileStatusEnumType_SET_NETWORK_PROFILE_STATUS_ENUM_TYPE_ACCEPTED SetNetworkProfileStatusEnumType = 1
-	// Rejected.
+	// Setting new data rejected.
 	SetNetworkProfileStatusEnumType_SET_NETWORK_PROFILE_STATUS_ENUM_TYPE_REJECTED SetNetworkProfileStatusEnumType = 2
-	// Failed.
+	// Setting new data failed.
 	SetNetworkProfileStatusEnumType_SET_NETWORK_PROFILE_STATUS_ENUM_TYPE_FAILED SetNetworkProfileStatusEnumType = 3
 )
 
@@ -6188,17 +6444,17 @@ type SetVariableStatusEnumType int32
 const (
 	// Not a spec value.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_UNSPECIFIED SetVariableStatusEnumType = 0
-	// Accepted.
+	// Variable successfully set.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_ACCEPTED SetVariableStatusEnumType = 1
-	// Rejected.
+	// Request is rejected.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_REJECTED SetVariableStatusEnumType = 2
-	// UnknownComponent.
+	// Component is not known.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_UNKNOWN_COMPONENT SetVariableStatusEnumType = 3
-	// UnknownVariable.
+	// Variable is not known.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_UNKNOWN_VARIABLE SetVariableStatusEnumType = 4
-	// NotSupportedAttributeType.
+	// The AttributeType is not supported.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_NOT_SUPPORTED_ATTRIBUTE_TYPE SetVariableStatusEnumType = 5
-	// RebootRequired.
+	// A reboot is required.
 	SetVariableStatusEnumType_SET_VARIABLE_STATUS_ENUM_TYPE_REBOOT_REQUIRED SetVariableStatusEnumType = 6
 )
 
@@ -6258,17 +6514,17 @@ type TariffChangeStatusEnumType int32
 const (
 	// Not a spec value.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_UNSPECIFIED TariffChangeStatusEnumType = 0
-	// Accepted.
+	// Tariff has been accepted.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_ACCEPTED TariffChangeStatusEnumType = 1
-	// Rejected.
+	// Tariff has been rejected. More info in statusInfo.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_REJECTED TariffChangeStatusEnumType = 2
-	// TooManyElements.
+	// Tariff has too many elements and cannot be processed.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_TOO_MANY_ELEMENTS TariffChangeStatusEnumType = 3
-	// ConditionNotSupported.
+	// A condition is not supported, or conditions are not supported at all.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_CONDITION_NOT_SUPPORTED TariffChangeStatusEnumType = 4
-	// TxNotFound.
+	// Transaction does not exist or has already ended.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_TX_NOT_FOUND TariffChangeStatusEnumType = 5
-	// NoCurrencyChange.
+	// Cannot change currency during a transaction.
 	TariffChangeStatusEnumType_TARIFF_CHANGE_STATUS_ENUM_TYPE_NO_CURRENCY_CHANGE TariffChangeStatusEnumType = 6
 )
 
@@ -6328,11 +6584,11 @@ type TariffClearStatusEnumType int32
 const (
 	// Not a spec value.
 	TariffClearStatusEnumType_TARIFF_CLEAR_STATUS_ENUM_TYPE_UNSPECIFIED TariffClearStatusEnumType = 0
-	// Accepted.
+	// Clearing tariff has been accepted.
 	TariffClearStatusEnumType_TARIFF_CLEAR_STATUS_ENUM_TYPE_ACCEPTED TariffClearStatusEnumType = 1
-	// Rejected.
+	// Clearing tariff has been rejected. More info in statusInfo.
 	TariffClearStatusEnumType_TARIFF_CLEAR_STATUS_ENUM_TYPE_REJECTED TariffClearStatusEnumType = 2
-	// NoTariff.
+	// No tariff for EVSE of IdToken.
 	TariffClearStatusEnumType_TARIFF_CLEAR_STATUS_ENUM_TYPE_NO_TARIFF TariffClearStatusEnumType = 3
 )
 
@@ -6386,11 +6642,11 @@ type TariffCostEnumType int32
 const (
 	// Not a spec value.
 	TariffCostEnumType_TARIFF_COST_ENUM_TYPE_UNSPECIFIED TariffCostEnumType = 0
-	// NormalCost.
+	// Cost is result of normal cost calculation.
 	TariffCostEnumType_TARIFF_COST_ENUM_TYPE_NORMAL_COST TariffCostEnumType = 1
-	// MinCost.
+	// Cost is the minimum cost for this tariff.
 	TariffCostEnumType_TARIFF_COST_ENUM_TYPE_MIN_COST TariffCostEnumType = 2
-	// MaxCost.
+	// Cost is the maximum cost for this tariff.
 	TariffCostEnumType_TARIFF_COST_ENUM_TYPE_MAX_COST TariffCostEnumType = 3
 )
 
@@ -6444,11 +6700,11 @@ type TariffGetStatusEnumType int32
 const (
 	// Not a spec value.
 	TariffGetStatusEnumType_TARIFF_GET_STATUS_ENUM_TYPE_UNSPECIFIED TariffGetStatusEnumType = 0
-	// Accepted.
+	// Tariff has been accepted.
 	TariffGetStatusEnumType_TARIFF_GET_STATUS_ENUM_TYPE_ACCEPTED TariffGetStatusEnumType = 1
-	// Rejected.
+	// Tariff has been rejected. More info in statusInfo.
 	TariffGetStatusEnumType_TARIFF_GET_STATUS_ENUM_TYPE_REJECTED TariffGetStatusEnumType = 2
-	// NoTariff.
+	// No tariff present on Charging Station or EVSE.
 	TariffGetStatusEnumType_TARIFF_GET_STATUS_ENUM_TYPE_NO_TARIFF TariffGetStatusEnumType = 3
 )
 
@@ -6502,9 +6758,9 @@ type TariffKindEnumType int32
 const (
 	// Not a spec value.
 	TariffKindEnumType_TARIFF_KIND_ENUM_TYPE_UNSPECIFIED TariffKindEnumType = 0
-	// DefaultTariff.
+	// Default tariff.
 	TariffKindEnumType_TARIFF_KIND_ENUM_TYPE_DEFAULT_TARIFF TariffKindEnumType = 1
-	// DriverTariff.
+	// Driver-specific tariff.
 	TariffKindEnumType_TARIFF_KIND_ENUM_TYPE_DRIVER_TARIFF TariffKindEnumType = 2
 )
 
@@ -6556,15 +6812,15 @@ type TariffSetStatusEnumType int32
 const (
 	// Not a spec value.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_UNSPECIFIED TariffSetStatusEnumType = 0
-	// Accepted.
+	// Tariff has been accepted.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_ACCEPTED TariffSetStatusEnumType = 1
-	// Rejected.
+	// Tariff has been rejected. More info in statusInfo.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_REJECTED TariffSetStatusEnumType = 2
-	// TooManyElements.
+	// Tariff has too many elements and cannot be processed.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_TOO_MANY_ELEMENTS TariffSetStatusEnumType = 3
-	// ConditionNotSupported.
+	// A condition is not supported, or conditions are not supported at all.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_CONDITION_NOT_SUPPORTED TariffSetStatusEnumType = 4
-	// DuplicateTariffId.
+	// TariffId already exists in Charging Station.
 	TariffSetStatusEnumType_TARIFF_SET_STATUS_ENUM_TYPE_DUPLICATE_TARIFF_ID TariffSetStatusEnumType = 5
 )
 
@@ -6625,11 +6881,11 @@ type TransactionEventEnumType int32
 const (
 	// Not a spec value.
 	TransactionEventEnumType_TRANSACTION_EVENT_ENUM_TYPE_UNSPECIFIED TransactionEventEnumType = 0
-	// Ended.
+	// Last event of a transaction.
 	TransactionEventEnumType_TRANSACTION_EVENT_ENUM_TYPE_ENDED TransactionEventEnumType = 1
-	// Started.
+	// First event of a transaction.
 	TransactionEventEnumType_TRANSACTION_EVENT_ENUM_TYPE_STARTED TransactionEventEnumType = 2
-	// Updated.
+	// Transaction event in between 'Started' and 'Ended'.
 	TransactionEventEnumType_TRANSACTION_EVENT_ENUM_TYPE_UPDATED TransactionEventEnumType = 3
 )
 
@@ -6684,11 +6940,12 @@ type TriggerMessageStatusEnumType int32
 const (
 	// Not a spec value.
 	TriggerMessageStatusEnumType_TRIGGER_MESSAGE_STATUS_ENUM_TYPE_UNSPECIFIED TriggerMessageStatusEnumType = 0
-	// Accepted.
+	// Requested message will be sent.
 	TriggerMessageStatusEnumType_TRIGGER_MESSAGE_STATUS_ENUM_TYPE_ACCEPTED TriggerMessageStatusEnumType = 1
-	// Rejected.
+	// Requested message will not be sent.
 	TriggerMessageStatusEnumType_TRIGGER_MESSAGE_STATUS_ENUM_TYPE_REJECTED TriggerMessageStatusEnumType = 2
-	// NotImplemented.
+	// Requested message cannot be sent because it is either not implemented or
+	// unknown.
 	TriggerMessageStatusEnumType_TRIGGER_MESSAGE_STATUS_ENUM_TYPE_NOT_IMPLEMENTED TriggerMessageStatusEnumType = 3
 )
 
@@ -6742,63 +6999,74 @@ type TriggerReasonEnumType int32
 const (
 	// Not a spec value.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_UNSPECIFIED TriggerReasonEnumType = 0
-	// AbnormalCondition.
+	// An Abnormal Error or Fault Condition has occurred.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_ABNORMAL_CONDITION TriggerReasonEnumType = 1
-	// Authorized.
+	// Charging is authorized, by any means. Might be an RFID, or other
+	// authorization means.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_AUTHORIZED TriggerReasonEnumType = 2
-	// CablePluggedIn.
+	// Cable is plugged in and EVDetected.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_CABLE_PLUGGED_IN TriggerReasonEnumType = 3
-	// ChargingRateChanged.
+	// Rate of charging changed by more than LimitChangeSignificance by an
+	// external actor (e.g. an EMS).
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_CHARGING_RATE_CHANGED TriggerReasonEnumType = 4
-	// ChargingStateChanged.
+	// Charging State changed.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_CHARGING_STATE_CHANGED TriggerReasonEnumType = 5
-	// CostLimitReached.
+	// Maximum cost has been reached, as defined by transactionLimit.maxCost.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_COST_LIMIT_REACHED TriggerReasonEnumType = 6
-	// Deauthorized.
+	// The transaction was stopped because of the authorization status in the
+	// response to a transactionEventRequest.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_DEAUTHORIZED TriggerReasonEnumType = 7
-	// EnergyLimitReached.
+	// Maximum energy of charging reached as defined by
+	// transactionLimit.maxEnergy.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_ENERGY_LIMIT_REACHED TriggerReasonEnumType = 8
-	// EVCommunicationLost.
+	// Communication with EV lost, for example: cable disconnected.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_EV_COMMUNICATION_LOST TriggerReasonEnumType = 9
-	// EVConnectTimeout.
+	// EV not connected before the connection is timed out.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_EV_CONNECT_TIMEOUT TriggerReasonEnumType = 10
-	// EVDeparted.
+	// EV departed. For example: When a departing EV triggers a parking bay
+	// detector.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_EV_DEPARTED TriggerReasonEnumType = 11
-	// EVDetected.
+	// EV detected. For example: When an arriving EV triggers a parking bay
+	// detector.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_EV_DETECTED TriggerReasonEnumType = 12
-	// LimitSet.
+	// Limit of cost/time/energy/SoC for transaction has set or changed.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_LIMIT_SET TriggerReasonEnumType = 13
-	// MeterValueClock.
+	// Needed to send a clock aligned meter value.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_METER_VALUE_CLOCK TriggerReasonEnumType = 14
-	// MeterValuePeriodic.
+	// Needed to send a periodic meter value.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_METER_VALUE_PERIODIC TriggerReasonEnumType = 15
-	// OperationModeChanged.
+	// V2X operation mode has changed (at start of a new charging schedule
+	// period).
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_OPERATION_MODE_CHANGED TriggerReasonEnumType = 16
-	// RemoteStart.
+	// A RequestStartTransactionRequest has been sent.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_REMOTE_START TriggerReasonEnumType = 17
-	// RemoteStop.
+	// A RequestStopTransactionRequest has been sent.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_REMOTE_STOP TriggerReasonEnumType = 18
-	// ResetCommand.
+	// CSMS sent a Reset Charging Station command.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_RESET_COMMAND TriggerReasonEnumType = 19
-	// RunningCost.
+	// Trigger used when TransactionEvent is sent (only) to report a running cost
+	// update.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_RUNNING_COST TriggerReasonEnumType = 20
-	// SignedDataReceived.
+	// Signed data is received from the energy meter.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_SIGNED_DATA_RECEIVED TriggerReasonEnumType = 21
-	// SoCLimitReached.
+	// State of charge limit has been reached, as defined by
+	// transactionLimit.maxSoC.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_SO_C_LIMIT_REACHED TriggerReasonEnumType = 22
-	// StopAuthorized.
+	// An EV Driver has been authorized to stop charging. For example: By swiping
+	// an RFID card.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_STOP_AUTHORIZED TriggerReasonEnumType = 23
-	// TariffChanged.
+	// Tariff for transaction has changed.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_TARIFF_CHANGED TriggerReasonEnumType = 24
-	// TariffNotAccepted.
+	// Trigger to notify that EV Driver has not accepted the tariff for
+	// transaction. idToken becomes deauthorized.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_TARIFF_NOT_ACCEPTED TriggerReasonEnumType = 25
-	// TimeLimitReached.
+	// Maximum time of charging reached, as defined by transactionLimit.maxTime.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_TIME_LIMIT_REACHED TriggerReasonEnumType = 26
-	// Trigger.
+	// Requested by the CSMS via a TriggerMessageRequest.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_TRIGGER TriggerReasonEnumType = 27
-	// TxResumed.
+	// Transaction has resumed after reset or power outage.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_TX_RESUMED TriggerReasonEnumType = 28
-	// UnlockCommand.
+	// CSMS sent an Unlock Connector command.
 	TriggerReasonEnumType_TRIGGER_REASON_ENUM_TYPE_UNLOCK_COMMAND TriggerReasonEnumType = 29
 )
 
@@ -6963,9 +7231,11 @@ type UpdateEnumType int32
 const (
 	// Not a spec value.
 	UpdateEnumType_UPDATE_ENUM_TYPE_UNSPECIFIED UpdateEnumType = 0
-	// Differential.
+	// Indicates that the current Local Authorization List must be updated with
+	// the values in this message.
 	UpdateEnumType_UPDATE_ENUM_TYPE_DIFFERENTIAL UpdateEnumType = 1
-	// Full.
+	// Indicates that the current Local Authorization List must be replaced by
+	// the values in this message.
 	UpdateEnumType_UPDATE_ENUM_TYPE_FULL UpdateEnumType = 2
 )
 
@@ -7018,15 +7288,18 @@ type UpdateFirmwareStatusEnumType int32
 const (
 	// Not a spec value.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED UpdateFirmwareStatusEnumType = 0
-	// Accepted.
+	// Accepted this firmware update request. This does not mean the firmware
+	// update is successful, the Charging Station will now start the firmware
+	// update process.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED UpdateFirmwareStatusEnumType = 1
-	// Rejected.
+	// Firmware update request rejected.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REJECTED UpdateFirmwareStatusEnumType = 2
-	// AcceptedCanceled.
+	// Accepted this firmware update request, but in doing this has canceled an
+	// ongoing firmware update.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_ACCEPTED_CANCELED UpdateFirmwareStatusEnumType = 3
-	// InvalidCertificate.
+	// The certificate is invalid.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_INVALID_CERTIFICATE UpdateFirmwareStatusEnumType = 4
-	// RevokedCertificate.
+	// Failure end state. The Firmware Signing certificate has been revoked.
 	UpdateFirmwareStatusEnumType_UPDATE_FIRMWARE_STATUS_ENUM_TYPE_REVOKED_CERTIFICATE UpdateFirmwareStatusEnumType = 5
 )
 
@@ -7084,21 +7357,23 @@ type UploadLogStatusEnumType int32
 const (
 	// Not a spec value.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED UploadLogStatusEnumType = 0
-	// BadMessage.
+	// A badly formatted packet or other protocol incompatibility was detected.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE UploadLogStatusEnumType = 1
-	// Idle.
+	// The Charging Station is not uploading a log file. Idle SHALL only be used
+	// when the message was triggered by a TriggerMessageRequest.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE UploadLogStatusEnumType = 2
-	// NotSupportedOperation.
+	// The server does not support the operation.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION UploadLogStatusEnumType = 3
-	// PermissionDenied.
+	// Insufficient permissions to perform the operation.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED UploadLogStatusEnumType = 4
-	// Uploaded.
+	// File has been uploaded successfully.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED UploadLogStatusEnumType = 5
-	// UploadFailure.
+	// Failed to upload the requested file.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE UploadLogStatusEnumType = 6
-	// Uploading.
+	// File is being uploaded.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING UploadLogStatusEnumType = 7
-	// AcceptedCanceled.
+	// On-going log upload is canceled and new request to upload log has been
+	// accepted.
 	UploadLogStatusEnumType_UPLOAD_LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED UploadLogStatusEnumType = 8
 )
 
@@ -7162,13 +7437,13 @@ type VPNEnumType int32
 const (
 	// Not a spec value.
 	VPNEnumType_VPN_ENUM_TYPE_UNSPECIFIED VPNEnumType = 0
-	// IKEv2.
+	// IKEv2 VPN.
 	VPNEnumType_VPN_ENUM_TYPE_IK_EV2 VPNEnumType = 1
-	// IPSec.
+	// IPSec VPN.
 	VPNEnumType_VPN_ENUM_TYPE_IP_SEC VPNEnumType = 2
-	// L2TP.
+	// L2TP VPN.
 	VPNEnumType_VPN_ENUM_TYPE_L2_TP VPNEnumType = 3
-	// PPTP.
+	// PPTP VPN.
 	VPNEnumType_VPN_ENUM_TYPE_PPTP VPNEnumType = 4
 )
 
@@ -13060,16 +13335,21 @@ func (x *GradientGetType) GetCustomData() string {
 	return ""
 }
 
-// GradientType is a class (OCPP 2.1 Part 2, Datatypes, section 2.58).
+// GradientType is a class (OCPP 2.1 Part 2, Datatypes, section 2.58, with
+// errata 2026-09, item 2.27).
 type GradientType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Id of setting.
+	// Required. Priority of setting (0=highest).
 	Priority int32 `protobuf:"varint,1,opt,name=priority,proto3" json:"priority,omitempty"`
-	// Required. Default ramp rate in seconds (0 if not applicable) The decimal
+	// Required. The default gradient (ramp) for changing power levels. The value
+	// is the percentage of the (new) power level per second. For example, if
+	// power is set at 100 kW, then a value of 10 means 10%, thus the ramp rate
+	// (gradient) is 10 kW/s. (Range 0 - 100, 0 if not applicable). The decimal
 	// text, for example "16.5".
 	Gradient string `protobuf:"bytes,2,opt,name=gradient,proto3" json:"gradient,omitempty"`
-	// Required. Soft-start ramp rate in seconds (0 if not applicable) The
-	// decimal text, for example "16.5".
+	// Required. Similar to gradient. This is a soft-start ramp rate when
+	// starting from zero to energize the grid. (Range 0 - 100, 0 if not
+	// applicable). The decimal text, for example "16.5".
 	SoftGradient string `protobuf:"bytes,3,opt,name=soft_gradient,json=softGradient,proto3" json:"soft_gradient,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -16277,7 +16557,7 @@ func (x *StatusInfoType) GetCustomData() string {
 // 2.94).
 type StreamDataElementType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. Offset relative to basetime of this message. basetime; t is
+	// Required. Offset relative to basetime of this message. basetime + t is
 	// timestamp of recorded value. The decimal text, for example "16.5".
 	T string `protobuf:"bytes,1,opt,name=t,proto3" json:"t,omitempty"`
 	// Required. At most 2500 characters.

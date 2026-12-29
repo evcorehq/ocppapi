@@ -19,18 +19,9 @@
 // # Deadline and fallback
 //
 // The engine calls with a deadline below the Charging Station's own timeout.
-// When the Decider does not answer in time, answers with an error or an
-// answer that breaks the spec, or is not set, the engine sends the answer the
-// spec defines for that message (ADR 0017 in evcorehq/ocpp):
-//
-//	BootNotification                     status Pending, with a retry interval
-//	SignCertificate                      status Rejected (A02.FR.12)
-//	TransactionEvent without an idToken  an empty TransactionEventResponse
-//	TransactionEvent with an idToken     CALLERROR InternalError; the Charging Station sends it again (E13)
-//	Get15118EVCertificate                status Failed, with an empty exiResponse
-//	GetCertificateStatus                 status Failed (M06.FR.04)
-//	NotifyEVChargingNeeds                status Rejected (K15.FR.04)
-//	Every other message                  CALLERROR InternalError
+// When the Decider gives no answer, or one that breaks the spec, the engine
+// sends the answer that the spec defines for the message. The comment of
+// [DeciderServiceServer] lists it for each one.
 //
 // The engine never invents a business answer.
 //

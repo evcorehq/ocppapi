@@ -46,6 +46,8 @@ func TestComments_noMarkup(t *testing.T) {
 
 	for path, text := range protos(t) {
 		for _, comment := range comments(text) {
+			// The one plus sign that is no line break: StreamDataElementType.
+			comment = strings.ReplaceAll(comment, "basetime + t", "")
 			if found := markup.FindString(comment); found != "" {
 				t.Errorf("%s: %q in %q", path, found, comment)
 			}

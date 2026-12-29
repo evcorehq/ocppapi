@@ -156,7 +156,7 @@ func setList(
 		return err
 	}
 
-	if len(items) == none && !mayBeEmpty(field) {
+	if len(items) == none && !specoption.MayBeEmpty(field) {
 		return errEmpty
 	}
 

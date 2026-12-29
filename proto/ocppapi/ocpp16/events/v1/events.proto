@@ -212,7 +212,9 @@ message StopTransaction {
   // Required. When the transaction stopped.
   google.protobuf.Timestamp timestamp = 3;
 
-  // Required. The transaction that stopped.
+  // Required. The transaction that stopped. A Charge Point that got no
+  // StartTransaction.conf, and so no transaction id, sends -1 (errata 4.0,
+  // section 3.18).
   int32 transaction_id = 4;
 
   // Optional. Why the transaction stopped.
@@ -238,7 +240,7 @@ message DataTransfer {
   // Optional. The data the Charge Point sent.
   optional string data = 3;
 
-  // The status that the engine answered. Unset (UNSPECIFIED) when the engine
+  // The status that the engine answered. There is no event when the engine
   // answered with a CALLERROR because the Decider gave no answer.
   ocppapi.ocpp16.types.v1.DataTransferStatus status = 4;
 

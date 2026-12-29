@@ -961,13 +961,13 @@ message VariableType {
 enum AttributeEnumType {
   // Not a spec value.
   ATTRIBUTE_ENUM_TYPE_UNSPECIFIED = 0;
-  // Actual.
+  // The actual value of the variable.
   ATTRIBUTE_ENUM_TYPE_ACTUAL = 1 [(spec_value) = "Actual"];
-  // Target.
+  // The target value for this variable.
   ATTRIBUTE_ENUM_TYPE_TARGET = 2 [(spec_value) = "Target"];
-  // MinSet.
+  // The minimal allowed value for this variable.
   ATTRIBUTE_ENUM_TYPE_MIN_SET = 3 [(spec_value) = "MinSet"];
-  // MaxSet.
+  // The maximum allowed value for this variable.
   ATTRIBUTE_ENUM_TYPE_MAX_SET = 4 [(spec_value) = "MaxSet"];
 }
 
@@ -976,25 +976,29 @@ enum AttributeEnumType {
 enum AuthorizationStatusEnumType {
   // Not a spec value.
   AUTHORIZATION_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Identifier is allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Blocked.
+  // Identifier has been blocked. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_BLOCKED = 2 [(spec_value) = "Blocked"];
-  // ConcurrentTx.
+  // Identifier is already involved in another transaction and multiple
+  // transactions are not allowed. (Only relevant for the response to a
+  // transactionEventRequest(eventType=Started).).
   AUTHORIZATION_STATUS_ENUM_TYPE_CONCURRENT_TX = 3 [(spec_value) = "ConcurrentTx"];
-  // Expired.
+  // Identifier has expired. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_EXPIRED = 4 [(spec_value) = "Expired"];
-  // Invalid.
+  // Identifier is invalid. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_INVALID = 5 [(spec_value) = "Invalid"];
-  // NoCredit.
+  // Identifier is valid, but EV Driver doesn’t have enough credit to start
+  // charging. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_NO_CREDIT = 6 [(spec_value) = "NoCredit"];
-  // NotAllowedTypeEVSE.
+  // Identifier is valid, but not allowed to charge at this type of EVSE.
   AUTHORIZATION_STATUS_ENUM_TYPE_NOT_ALLOWED_TYPE_EVSE = 7 [(spec_value) = "NotAllowedTypeEVSE"];
-  // NotAtThisLocation.
+  // Identifier is valid, but not allowed to charge at this location.
   AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_LOCATION = 8 [(spec_value) = "NotAtThisLocation"];
-  // NotAtThisTime.
+  // Identifier is valid, but not allowed to charge at this location at this
+  // time.
   AUTHORIZATION_STATUS_ENUM_TYPE_NOT_AT_THIS_TIME = 9 [(spec_value) = "NotAtThisTime"];
-  // Unknown.
+  // Identifier is unknown. Not allowed for charging.
   AUTHORIZATION_STATUS_ENUM_TYPE_UNKNOWN = 10 [(spec_value) = "Unknown"];
 }
 
@@ -1005,19 +1009,22 @@ enum AuthorizationStatusEnumType {
 enum AuthorizeCertificateStatusEnumType {
   // Not a spec value.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Positive response.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // SignatureError.
+  // <not used>.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_SIGNATURE_ERROR = 2 [(spec_value) = "SignatureError"];
-  // CertificateExpired.
+  // If the contract certificate in the AuthorizeRequest is expired.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERTIFICATE_EXPIRED = 3 [(spec_value) = "CertificateExpired"];
-  // CertificateRevoked.
+  // If the Charging Station or CSMS determine (via a CRL or OCSP response)
+  // that the contract certificate in the AuthorizeRequest is marked as
+  // revoked.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERTIFICATE_REVOKED = 4 [(spec_value) = "CertificateRevoked"];
-  // NoCertificateAvailable.
+  // <not used>.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_NO_CERTIFICATE_AVAILABLE = 5 [(spec_value) = "NoCertificateAvailable"];
-  // CertChainError.
+  // If the contract certificate contained in the AuthorizeRequest message is
+  // not valid.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CERT_CHAIN_ERROR = 6 [(spec_value) = "CertChainError"];
-  // ContractCancelled.
+  // If the EMAID provided by EVCC is invalid, unknown, expired or blocked.
   AUTHORIZE_CERTIFICATE_STATUS_ENUM_TYPE_CONTRACT_CANCELLED = 7 [(spec_value) = "ContractCancelled"];
 }
 
@@ -1026,23 +1033,23 @@ enum AuthorizeCertificateStatusEnumType {
 enum BootReasonEnumType {
   // Not a spec value.
   BOOT_REASON_ENUM_TYPE_UNSPECIFIED = 0;
-  // ApplicationReset.
+  // The Charging Station rebooted due to an application error.
   BOOT_REASON_ENUM_TYPE_APPLICATION_RESET = 1 [(spec_value) = "ApplicationReset"];
-  // FirmwareUpdate.
+  // The Charging Station rebooted due to a firmware update.
   BOOT_REASON_ENUM_TYPE_FIRMWARE_UPDATE = 2 [(spec_value) = "FirmwareUpdate"];
-  // LocalReset.
+  // The Charging Station rebooted due to a local reset command.
   BOOT_REASON_ENUM_TYPE_LOCAL_RESET = 3 [(spec_value) = "LocalReset"];
-  // PowerUp.
+  // The Charging Station powered up and registers itself with the CSMS.
   BOOT_REASON_ENUM_TYPE_POWER_UP = 4 [(spec_value) = "PowerUp"];
-  // RemoteReset.
+  // The Charging Station rebooted due to a remote reset command.
   BOOT_REASON_ENUM_TYPE_REMOTE_RESET = 5 [(spec_value) = "RemoteReset"];
-  // ScheduledReset.
+  // The Charging Station rebooted due to a scheduled reset command.
   BOOT_REASON_ENUM_TYPE_SCHEDULED_RESET = 6 [(spec_value) = "ScheduledReset"];
-  // Triggered.
+  // Requested by the CSMS via a TriggerMessage.
   BOOT_REASON_ENUM_TYPE_TRIGGERED = 7 [(spec_value) = "Triggered"];
-  // Unknown.
+  // The boot reason is unknown.
   BOOT_REASON_ENUM_TYPE_UNKNOWN = 8 [(spec_value) = "Unknown"];
-  // Watchdog.
+  // The Charging Station rebooted due to an elapsed watchdog timer.
   BOOT_REASON_ENUM_TYPE_WATCHDOG = 9 [(spec_value) = "Watchdog"];
 }
 
@@ -1051,9 +1058,9 @@ enum BootReasonEnumType {
 enum CertificateActionEnumType {
   // Not a spec value.
   CERTIFICATE_ACTION_ENUM_TYPE_UNSPECIFIED = 0;
-  // Install.
+  // Install the provided certificate.
   CERTIFICATE_ACTION_ENUM_TYPE_INSTALL = 1 [(spec_value) = "Install"];
-  // Update.
+  // Update the provided certificate.
   CERTIFICATE_ACTION_ENUM_TYPE_UPDATE = 2 [(spec_value) = "Update"];
 }
 
@@ -1068,9 +1075,11 @@ enum CertificateActionEnumType {
 enum CertificateSigningUseEnumType {
   // Not a spec value.
   CERTIFICATE_SIGNING_USE_ENUM_TYPE_UNSPECIFIED = 0;
-  // ChargingStationCertificate.
+  // Client side certificate used by the Charging Station to connect the
+  // CSMS.
   CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE = 1 [(spec_value) = "ChargingStationCertificate"];
-  // V2GCertificate.
+  // Use for certificate for 15118 connections. This means that the certificate
+  // should be derived from the V2G root.
   CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE = 2 [(spec_value) = "V2GCertificate"];
 }
 
@@ -1079,13 +1088,14 @@ enum CertificateSigningUseEnumType {
 enum ChargingLimitSourceEnumType {
   // Not a spec value.
   CHARGING_LIMIT_SOURCE_ENUM_TYPE_UNSPECIFIED = 0;
-  // EMS.
+  // Indicates that an Energy Management System has sent a charging limit.
   CHARGING_LIMIT_SOURCE_ENUM_TYPE_EMS = 1 [(spec_value) = "EMS"];
-  // Other.
+  // Indicates that an external source, not being an EMS or system operator,
+  // has sent a charging limit.
   CHARGING_LIMIT_SOURCE_ENUM_TYPE_OTHER = 2 [(spec_value) = "Other"];
-  // SO.
+  // Indicates that a System Operator (DSO or TSO) has sent a charging limit.
   CHARGING_LIMIT_SOURCE_ENUM_TYPE_SO = 3 [(spec_value) = "SO"];
-  // CSO.
+  // Indicates that the CSO has set this charging profile.
   CHARGING_LIMIT_SOURCE_ENUM_TYPE_CSO = 4 [(spec_value) = "CSO"];
 }
 
@@ -1094,11 +1104,19 @@ enum ChargingLimitSourceEnumType {
 enum ChargingProfileKindEnumType {
   // Not a spec value.
   CHARGING_PROFILE_KIND_ENUM_TYPE_UNSPECIFIED = 0;
-  // Absolute.
+  // Schedule periods are relative to a fixed point in time defined in the
+  // schedule. This requires that startSchedule is set to a starting point in
+  // time.
   CHARGING_PROFILE_KIND_ENUM_TYPE_ABSOLUTE = 1 [(spec_value) = "Absolute"];
-  // Recurring.
+  // The schedule restarts periodically at the first schedule period. To be
+  // most useful, this requires that startSchedule is set to a starting point
+  // in time.
   CHARGING_PROFILE_KIND_ENUM_TYPE_RECURRING = 2 [(spec_value) = "Recurring"];
-  // Relative.
+  // Charging schedule periods should start when the EVSE is ready to deliver
+  // energy. i.e. when the EV driver is authorized and the EV is connected.
+  // When a ChargingProfile is received for a transaction that is already
+  // charging, then the charging schedule periods should remain relative to the
+  // PowerPathClosed moment. No value for startSchedule should be supplied.
   CHARGING_PROFILE_KIND_ENUM_TYPE_RELATIVE = 3 [(spec_value) = "Relative"];
 }
 
@@ -1108,13 +1126,22 @@ enum ChargingProfileKindEnumType {
 enum ChargingProfilePurposeEnumType {
   // Not a spec value.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_UNSPECIFIED = 0;
-  // ChargingStationExternalConstraints.
+  // Additional constraints that will be incorporated into a local power
+  // schedule. Only valid for a Charging Station. Therefore evse.Id MUST be 0
+  // in the SetChargingProfileRequest message.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_EXTERNAL_CONSTRAINTS = 1 [(spec_value) = "ChargingStationExternalConstraints"];
-  // ChargingStationMaxProfile.
+  // Configuration for the maximum power or current available for an entire
+  // Charging Station.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_CHARGING_STATION_MAX_PROFILE = 2 [(spec_value) = "ChargingStationMaxProfile"];
-  // TxDefaultProfile.
+  // Default profile that can be configured in the Charging Station. When a new
+  // transaction is started, this profile SHALL be used, unless it was a
+  // transaction that was started by a RequestStartTransactionRequest with a
+  // ChargingProfile that is accepted by the Charging Station.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_DEFAULT_PROFILE = 3 [(spec_value) = "TxDefaultProfile"];
-  // TxProfile.
+  // Profile with constraints to be imposed by the Charging Station on the
+  // current transaction, or on a new transaction when this is started via a
+  // RequestStartTransactionRequest with a ChargingProfile. A profile with this
+  // purpose SHALL cease to be valid when the transaction terminates.
   CHARGING_PROFILE_PURPOSE_ENUM_TYPE_TX_PROFILE = 4 [(spec_value) = "TxProfile"];
 }
 
@@ -1123,9 +1150,17 @@ enum ChargingProfilePurposeEnumType {
 enum ChargingRateUnitEnumType {
   // Not a spec value.
   CHARGING_RATE_UNIT_ENUM_TYPE_UNSPECIFIED = 0;
-  // W.
+  // Watts (power). This is the TOTAL allowed charging power. If used for AC
+  // Charging, the phase current should be calculated via: Current per phase =
+  // Power / (Line Voltage * Number of Phases). The "Line Voltage" used in the
+  // calculation is not the measured voltage, but the set voltage for the area
+  // (hence, 230 of 110 volt). The "Number of Phases" is the numberPhases from
+  // the ChargingSchedulePeriod. It is usually more convenient to use this for
+  // DC charging. Note that if numberPhases in a ChargingSchedulePeriod is
+  // absent, 3 SHALL be assumed.
   CHARGING_RATE_UNIT_ENUM_TYPE_W = 1 [(spec_value) = "W"];
-  // A.
+  // Amperes (current). The amount of Ampere per phase, not the sum of all
+  // phases. It is usually more convenient to use this for AC charging.
   CHARGING_RATE_UNIT_ENUM_TYPE_A = 2 [(spec_value) = "A"];
 }
 
@@ -1134,15 +1169,24 @@ enum ChargingRateUnitEnumType {
 enum ChargingStateEnumType {
   // Not a spec value.
   CHARGING_STATE_ENUM_TYPE_UNSPECIFIED = 0;
-  // Charging.
+  // The contactor of the Connector is closed and energy is flowing to between
+  // EVSE and EV.
   CHARGING_STATE_ENUM_TYPE_CHARGING = 1 [(spec_value) = "Charging"];
-  // EVConnected.
+  // There is a connection between EV and EVSE, in case the protocol used
+  // between EV and the Charging Station can detect a connection, the protocol
+  // needs to detect this for the state to become active. The connection can
+  // either be wired or wireless.
   CHARGING_STATE_ENUM_TYPE_EV_CONNECTED = 2 [(spec_value) = "EVConnected"];
-  // SuspendedEV.
+  // When the EV is connected to the EVSE and the EVSE is offering energy but
+  // the EV is not taking any energy.
   CHARGING_STATE_ENUM_TYPE_SUSPENDED_EV = 3 [(spec_value) = "SuspendedEV"];
-  // SuspendedEVSE.
+  // When the EV is connected to the EVSE but the EVSE is not offering energy
+  // to the EV, e.g. due to a smart charging restriction, local supply power
+  // constraints, or when charging has stopped because of the authorization
+  // status in the response to a transactionEventRequest indicating that
+  // charging is not allowed etc.
   CHARGING_STATE_ENUM_TYPE_SUSPENDED_EVSE = 4 [(spec_value) = "SuspendedEVSE"];
-  // Idle.
+  // There is no connection between EV and EVSE.
   CHARGING_STATE_ENUM_TYPE_IDLE = 5 [(spec_value) = "Idle"];
 }
 
@@ -1151,15 +1195,24 @@ enum ChargingStateEnumType {
 enum ConnectorStatusEnumType {
   // Not a spec value.
   CONNECTOR_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Available.
+  // When a Connector becomes available for a new User (Operative).
   CONNECTOR_STATUS_ENUM_TYPE_AVAILABLE = 1 [(spec_value) = "Available"];
-  // Occupied.
+  // When a Connector becomes occupied, so it is not available for a new EV
+  // driver. (Operative).
   CONNECTOR_STATUS_ENUM_TYPE_OCCUPIED = 2 [(spec_value) = "Occupied"];
-  // Reserved.
+  // When a Connector becomes reserved as a result of ReserveNow command
+  // (Operative).
   CONNECTOR_STATUS_ENUM_TYPE_RESERVED = 3 [(spec_value) = "Reserved"];
-  // Unavailable.
+  // When a Connector becomes unavailable as the result of a Change
+  // Availability command or an event upon which the Charging Station
+  // transitions to unavailable at its discretion. Upon receipt of
+  // ChangeAvailability message command, the status MAY change immediately or
+  // the change MAY be scheduled. When scheduled, StatusNotification SHALL be
+  // send when the availability change becomes effective (Inoperative).
   CONNECTOR_STATUS_ENUM_TYPE_UNAVAILABLE = 4 [(spec_value) = "Unavailable"];
-  // Faulted.
+  // When a Connector (or the EVSE or the entire Charging Station it belongs
+  // to) has reported an error and is not available for energy delivery.
+  // (Inoperative).
   CONNECTOR_STATUS_ENUM_TYPE_FAULTED = 5 [(spec_value) = "Faulted"];
 }
 
@@ -1168,11 +1221,13 @@ enum ConnectorStatusEnumType {
 enum CostKindEnumType {
   // Not a spec value.
   COST_KIND_ENUM_TYPE_UNSPECIFIED = 0;
-  // CarbonDioxideEmission.
+  // Absolute value. Carbon Dioxide emissions, in grams per kWh.
   COST_KIND_ENUM_TYPE_CARBON_DIOXIDE_EMISSION = 1 [(spec_value) = "CarbonDioxideEmission"];
-  // RelativePricePercentage.
+  // Relative value. Price per kWh, as percentage relative to the maximum price
+  // stated in any of all tariffs indicated to the EV.
   COST_KIND_ENUM_TYPE_RELATIVE_PRICE_PERCENTAGE = 2 [(spec_value) = "RelativePricePercentage"];
-  // RenewableGenerationPercentage.
+  // Relative value. Percentage of renewable generation within total
+  // generation.
   COST_KIND_ENUM_TYPE_RENEWABLE_GENERATION_PERCENTAGE = 3 [(spec_value) = "RenewableGenerationPercentage"];
 }
 
@@ -1181,21 +1236,21 @@ enum CostKindEnumType {
 enum DataEnumType {
   // Not a spec value.
   DATA_ENUM_TYPE_UNSPECIFIED = 0;
-  // string.
+  // This variable is of the type string.
   DATA_ENUM_TYPE_STRING = 1 [(spec_value) = "string"];
-  // decimal.
+  // This variable is of the type decimal.
   DATA_ENUM_TYPE_DECIMAL = 2 [(spec_value) = "decimal"];
-  // integer.
+  // This variable is of the type integer.
   DATA_ENUM_TYPE_INTEGER = 3 [(spec_value) = "integer"];
-  // dateTime.
+  // DateTime following the [RFC3339] specification.
   DATA_ENUM_TYPE_DATE_TIME = 4 [(spec_value) = "dateTime"];
-  // boolean.
+  // This variable is of the type boolean.
   DATA_ENUM_TYPE_BOOLEAN = 5 [(spec_value) = "boolean"];
-  // OptionList.
+  // Supported/allowed values for a single choice, enumerated, text variable.
   DATA_ENUM_TYPE_OPTION_LIST = 6 [(spec_value) = "OptionList"];
-  // SequenceList.
+  // Supported/allowed values for an ordered sequence variable.
   DATA_ENUM_TYPE_SEQUENCE_LIST = 7 [(spec_value) = "SequenceList"];
-  // MemberList.
+  // Supported/allowed values for a mathematical set variable.
   DATA_ENUM_TYPE_MEMBER_LIST = 8 [(spec_value) = "MemberList"];
 }
 
@@ -1204,13 +1259,13 @@ enum DataEnumType {
 enum DataTransferStatusEnumType {
   // Not a spec value.
   DATA_TRANSFER_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Message has been accepted and the contained request is accepted.
   DATA_TRANSFER_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Rejected.
+  // Message has been accepted but the contained request is rejected.
   DATA_TRANSFER_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
-  // UnknownMessageId.
+  // Message could not be interpreted due to unknown messageId string.
   DATA_TRANSFER_STATUS_ENUM_TYPE_UNKNOWN_MESSAGE_ID = 3 [(spec_value) = "UnknownMessageId"];
-  // UnknownVendorId.
+  // Message could not be interpreted due to unknown vendorId string.
   DATA_TRANSFER_STATUS_ENUM_TYPE_UNKNOWN_VENDOR_ID = 4 [(spec_value) = "UnknownVendorId"];
 }
 
@@ -1219,13 +1274,13 @@ enum DataTransferStatusEnumType {
 enum EnergyTransferModeEnumType {
   // Not a spec value.
   ENERGY_TRANSFER_MODE_ENUM_TYPE_UNSPECIFIED = 0;
-  // DC.
+  // DC charging.
   ENERGY_TRANSFER_MODE_ENUM_TYPE_DC = 1 [(spec_value) = "DC"];
-  // AC_single_phase.
+  // AC single phase charging according to IEC 62196.
   ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_SINGLE_PHASE = 2 [(spec_value) = "AC_single_phase"];
-  // AC_two_phase.
+  // AC two phase charging according to IEC 62196.
   ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_TWO_PHASE = 3 [(spec_value) = "AC_two_phase"];
-  // AC_three_phase.
+  // AC three phase charging according to IEC 62196.
   ENERGY_TRANSFER_MODE_ENUM_TYPE_AC_THREE_PHASE = 4 [(spec_value) = "AC_three_phase"];
 }
 
@@ -1234,13 +1289,15 @@ enum EnergyTransferModeEnumType {
 enum EventNotificationEnumType {
   // Not a spec value.
   EVENT_NOTIFICATION_ENUM_TYPE_UNSPECIFIED = 0;
-  // HardWiredNotification.
+  // The software implemented by the manufacturer triggered a hardwired
+  // notification.
   EVENT_NOTIFICATION_ENUM_TYPE_HARD_WIRED_NOTIFICATION = 1 [(spec_value) = "HardWiredNotification"];
-  // HardWiredMonitor.
+  // Triggered by a monitor, which is hardwired by the manufacturer.
   EVENT_NOTIFICATION_ENUM_TYPE_HARD_WIRED_MONITOR = 2 [(spec_value) = "HardWiredMonitor"];
-  // PreconfiguredMonitor.
+  // Triggered by a monitor, which is preconfigured by the manufacturer.
   EVENT_NOTIFICATION_ENUM_TYPE_PRECONFIGURED_MONITOR = 3 [(spec_value) = "PreconfiguredMonitor"];
-  // CustomMonitor.
+  // Triggered by a monitor, which is set with the setvariablemonitoringrequest
+  // message by the Charging Station Operator.
   EVENT_NOTIFICATION_ENUM_TYPE_CUSTOM_MONITOR = 4 [(spec_value) = "CustomMonitor"];
 }
 
@@ -1250,11 +1307,13 @@ enum EventNotificationEnumType {
 enum EventTriggerEnumType {
   // Not a spec value.
   EVENT_TRIGGER_ENUM_TYPE_UNSPECIFIED = 0;
-  // Alerting.
+  // Monitored variable has passed an Lower or Upper Threshold. Also used as
+  // trigger type for a HardWiredNotification.
   EVENT_TRIGGER_ENUM_TYPE_ALERTING = 1 [(spec_value) = "Alerting"];
-  // Delta.
+  // Delta Monitored Variable value has changed by more than specified amount.
   EVENT_TRIGGER_ENUM_TYPE_DELTA = 2 [(spec_value) = "Delta"];
-  // Periodic.
+  // Periodic Monitored Variable has been sampled for reporting at the
+  // specified interval.
   EVENT_TRIGGER_ENUM_TYPE_PERIODIC = 3 [(spec_value) = "Periodic"];
 }
 
@@ -1264,33 +1323,46 @@ enum EventTriggerEnumType {
 enum FirmwareStatusEnumType {
   // Not a spec value.
   FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Downloaded.
+  // Intermediate state. New firmware has been downloaded by Charging Station.
   FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED = 1 [(spec_value) = "Downloaded"];
-  // DownloadFailed.
+  // Failure end state. Charging Station failed to download firmware.
   FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED = 2 [(spec_value) = "DownloadFailed"];
-  // Downloading.
+  // Intermediate state. Firmware is being downloaded.
   FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING = 3 [(spec_value) = "Downloading"];
-  // DownloadScheduled.
+  // Intermediate state. Downloading of new firmware has been scheduled.
   FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED = 4 [(spec_value) = "DownloadScheduled"];
-  // DownloadPaused.
+  // Intermediate state. Downloading has been paused.
   FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED = 5 [(spec_value) = "DownloadPaused"];
-  // Idle.
+  // Charging Station is not performing firmware update related tasks. Status
+  // Idle SHALL only be used as in a FirmwareStatusNotificationRequest that was
+  // triggered by TriggerMessageRequest.
   FIRMWARE_STATUS_ENUM_TYPE_IDLE = 6 [(spec_value) = "Idle"];
-  // InstallationFailed.
+  // Failure end state. Installation of new firmware has failed.
   FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED = 7 [(spec_value) = "InstallationFailed"];
-  // Installing.
+  // Intermediate state. Firmware is being installed.
   FIRMWARE_STATUS_ENUM_TYPE_INSTALLING = 8 [(spec_value) = "Installing"];
-  // Installed.
+  // Successful end state. New firmware has successfully been installed in
+  // Charging Station.
   FIRMWARE_STATUS_ENUM_TYPE_INSTALLED = 9 [(spec_value) = "Installed"];
-  // InstallRebooting.
+  // Intermediate state. Charging Station is about to reboot to activate new
+  // firmware. If sent before installing the firmware, it indicates the
+  // Charging Station is about to reboot to start installing new firmware. If
+  // sent after installing the new firmware, it indicates the Charging Station
+  // has finished installing, but requires a reboot to activate the new
+  // firmware, which will be done automatically when idle. This status MAY be
+  // omitted if a reboot is an integral part of the installation and cannot be
+  // reported separately.
   FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING = 10 [(spec_value) = "InstallRebooting"];
-  // InstallScheduled.
+  // Intermediate state. Installation of the downloaded firmware is scheduled
+  // to take place on installDateTime given in UpdateFirmware request.
   FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED = 11 [(spec_value) = "InstallScheduled"];
-  // InstallVerificationFailed.
+  // Failure end state. Verification of the new firmware (e.g. using a checksum
+  // or some other means) has failed and installation will not proceed. (Final
+  // failure state).
   FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED = 12 [(spec_value) = "InstallVerificationFailed"];
-  // InvalidSignature.
+  // Failure end state. The firmware signature is not valid.
   FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE = 13 [(spec_value) = "InvalidSignature"];
-  // SignatureVerified.
+  // Intermediate state. Provide signature successfully verified.
   FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED = 14 [(spec_value) = "SignatureVerified"];
 }
 
@@ -1299,9 +1371,9 @@ enum FirmwareStatusEnumType {
 enum GenericStatusEnumType {
   // Not a spec value.
   GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Request has been accepted and will be executed.
   GENERIC_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Rejected.
+  // Request has not been accepted and will not be executed.
   GENERIC_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
 }
 
@@ -1311,9 +1383,9 @@ enum GenericStatusEnumType {
 enum GetCertificateStatusEnumType {
   // Not a spec value.
   GET_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Successfully retrieved the OCSP certificate status.
   GET_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Failed.
+  // Failed to retrieve the OCSP certificate status.
   GET_CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2 [(spec_value) = "Failed"];
 }
 
@@ -1322,11 +1394,11 @@ enum GetCertificateStatusEnumType {
 enum HashAlgorithmEnumType {
   // Not a spec value.
   HASH_ALGORITHM_ENUM_TYPE_UNSPECIFIED = 0;
-  // SHA256.
+  // SHA-256 hash algorithm.
   HASH_ALGORITHM_ENUM_TYPE_SHA256 = 1 [(spec_value) = "SHA256"];
-  // SHA384.
+  // SHA-384 hash algorithm.
   HASH_ALGORITHM_ENUM_TYPE_SHA384 = 2 [(spec_value) = "SHA384"];
-  // SHA512.
+  // SHA-512 hash algorithm.
   HASH_ALGORITHM_ENUM_TYPE_SHA512 = 3 [(spec_value) = "SHA512"];
 }
 
@@ -1335,21 +1407,31 @@ enum HashAlgorithmEnumType {
 enum IdTokenEnumType {
   // Not a spec value.
   ID_TOKEN_ENUM_TYPE_UNSPECIFIED = 0;
-  // Central.
+  // A centrally, in the CSMS (or other server) generated id (for example used
+  // for a remotely started transaction that is activated by SMS). No format
+  // defined, might be a UUID.
   ID_TOKEN_ENUM_TYPE_CENTRAL = 1 [(spec_value) = "Central"];
-  // eMAID.
+  // Electro-mobility account id as defined in ISO 15118.
   ID_TOKEN_ENUM_TYPE_E_MAID = 2 [(spec_value) = "eMAID"];
-  // ISO14443.
+  // ISO 14443 UID of RFID card. It is represented as an array of 4 or 7 bytes
+  // in hexadecimal representation.
   ID_TOKEN_ENUM_TYPE_ISO14443 = 3 [(spec_value) = "ISO14443"];
-  // ISO15693.
+  // ISO 15693 UID of RFID card. It is represented as an array of 8 bytes in
+  // hexadecimal representation.
   ID_TOKEN_ENUM_TYPE_ISO15693 = 4 [(spec_value) = "ISO15693"];
-  // KeyCode.
+  // User use a private key-code to authorize a charging transaction. For
+  // example: Pin-code.
   ID_TOKEN_ENUM_TYPE_KEY_CODE = 5 [(spec_value) = "KeyCode"];
-  // Local.
+  // A locally generated id (e.g. internal id created by the Charging Station).
+  // No format defined, might be a UUID.
   ID_TOKEN_ENUM_TYPE_LOCAL = 6 [(spec_value) = "Local"];
-  // MacAddress.
+  // The MacAddress of the EVCC (Electric Vehicle Communication Controller)
+  // that is connected to the EVSE. This is used as a token type when the MAC
+  // address is used for authorization ("Autocharge").
   ID_TOKEN_ENUM_TYPE_MAC_ADDRESS = 7 [(spec_value) = "MacAddress"];
-  // NoAuthorization.
+  // Transaction is started and no authorization possible. Charging Station
+  // only has a start button or mechanical key etc. IdToken field SHALL be left
+  // empty.
   ID_TOKEN_ENUM_TYPE_NO_AUTHORIZATION = 8 [(spec_value) = "NoAuthorization"];
 }
 
@@ -1359,9 +1441,10 @@ enum IdTokenEnumType {
 enum Iso15118EVCertificateStatusEnumType {
   // Not a spec value.
   ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // exiResponse included. This is no indication whether the update was
+  // successful, just that the message was processed properly.
   ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Failed.
+  // Processing of the message was not successful, no exiResponse included.
   ISO15118EV_CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 2 [(spec_value) = "Failed"];
 }
 
@@ -1371,15 +1454,17 @@ enum Iso15118EVCertificateStatusEnumType {
 enum LocationEnumType {
   // Not a spec value.
   LOCATION_ENUM_TYPE_UNSPECIFIED = 0;
-  // Body.
+  // Measurement inside body of Charging Station (e.g. Temperature).
   LOCATION_ENUM_TYPE_BODY = 1 [(spec_value) = "Body"];
-  // Cable.
+  // Measurement taken from cable between EV and Charging Station.
   LOCATION_ENUM_TYPE_CABLE = 2 [(spec_value) = "Cable"];
-  // EV.
+  // Measurement taken by EV.
   LOCATION_ENUM_TYPE_EV = 3 [(spec_value) = "EV"];
-  // Inlet.
+  // For the Charging Station (evseId = 0): measurement at network ("grid")
+  // inlet connection. For measurements with evseId > 0, these are measurements
+  // taken at the EVSE inlet (This can be useful for a DC charger).
   LOCATION_ENUM_TYPE_INLET = 4 [(spec_value) = "Inlet"];
-  // Outlet.
+  // Measurement at a Connector. Default value.
   LOCATION_ENUM_TYPE_OUTLET = 5 [(spec_value) = "Outlet"];
 }
 
@@ -1388,55 +1473,85 @@ enum LocationEnumType {
 enum MeasurandEnumType {
   // Not a spec value.
   MEASURAND_ENUM_TYPE_UNSPECIFIED = 0;
-  // Current.Export.
+  // Instantaneous current flow from EV.
   MEASURAND_ENUM_TYPE_CURRENT_EXPORT = 1 [(spec_value) = "Current.Export"];
-  // Current.Import.
+  // Instantaneous current flow to EV.
   MEASURAND_ENUM_TYPE_CURRENT_IMPORT = 2 [(spec_value) = "Current.Import"];
-  // Current.Offered.
+  // Maximum current offered to EV.
   MEASURAND_ENUM_TYPE_CURRENT_OFFERED = 3 [(spec_value) = "Current.Offered"];
-  // Energy.Active.Export.Register.
+  // Numerical value read from the "active electrical energy" (Wh or kWh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // exported (to the grid).
   MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_EXPORT_REGISTER = 4 [(spec_value) = "Energy.Active.Export.Register"];
-  // Energy.Active.Import.Register.
+  // Numerical value read from the "active electrical energy" (Wh or kWh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // imported (from the grid supply).
   MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_REGISTER = 5 [(spec_value) = "Energy.Active.Import.Register"];
-  // Energy.Reactive.Export.Register.
+  // Numerical value read from the "reactive electrical energy" (varh or kvarh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // exported (to the grid).
   MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_EXPORT_REGISTER = 6 [(spec_value) = "Energy.Reactive.Export.Register"];
-  // Energy.Reactive.Import.Register.
+  // Numerical value read from the "reactive electrical energy" (varh or kvarh)
+  // register of the (most authoritative) electrical meter measuring energy
+  // imported (from the grid supply).
   MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_IMPORT_REGISTER = 7 [(spec_value) = "Energy.Reactive.Import.Register"];
-  // Energy.Active.Export.Interval.
+  // Absolute amount of "active electrical energy" (Wh or kWh) exported (to the
+  // grid) during an associated time "interval", specified by a Metervalues
+  // ReadingContext, and applicable interval duration configuration values (in
+  // seconds) for ClockAlignedDataInterval and TxnMeterValueSampleInterval.
   MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_EXPORT_INTERVAL = 8 [(spec_value) = "Energy.Active.Export.Interval"];
-  // Energy.Active.Import.Interval.
+  // Absolute amount of "active electrical energy" (Wh or kWh) imported (from
+  // the grid supply) during an associated time "interval", specified by a
+  // Metervalues ReadingContext, and applicable interval duration configuration
+  // values (in seconds) for ClockAlignedDataInterval and
+  // TxnMeterValueSampleInterval.
   MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_IMPORT_INTERVAL = 9 [(spec_value) = "Energy.Active.Import.Interval"];
-  // Energy.Active.Net.
+  // Numerical value read from the “net active electrical energy" (Wh or kWh)
+  // register.
   MEASURAND_ENUM_TYPE_ENERGY_ACTIVE_NET = 10 [(spec_value) = "Energy.Active.Net"];
-  // Energy.Reactive.Export.Interval.
+  // Absolute amount of "reactive electrical energy" (varh or kvarh) exported
+  // (to the grid) during an associated time "interval", specified by a
+  // Metervalues ReadingContext, and applicable interval duration configuration
+  // values (in seconds) for ClockAlignedDataInterval and
+  // TxnMeterValueSampleInterval.
   MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_EXPORT_INTERVAL = 11 [(spec_value) = "Energy.Reactive.Export.Interval"];
-  // Energy.Reactive.Import.Interval.
+  // Absolute amount of "reactive electrical energy" (varh or kvarh) imported
+  // (from the grid supply) during an associated time "interval", specified by
+  // a Metervalues ReadingContext, and applicable interval duration
+  // configuration values (in seconds) for ClockAlignedDataInterval and
+  // TxnMeterValueSampleInterval.
   MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_IMPORT_INTERVAL = 12 [(spec_value) = "Energy.Reactive.Import.Interval"];
-  // Energy.Reactive.Net.
+  // Numerical value read from the “net reactive electrical energy" (varh or
+  // kvarh) register.
   MEASURAND_ENUM_TYPE_ENERGY_REACTIVE_NET = 13 [(spec_value) = "Energy.Reactive.Net"];
-  // Energy.Apparent.Net.
+  // Numerical value read from the "apparent electrical energy" (VAh or kVAh)
+  // register.
   MEASURAND_ENUM_TYPE_ENERGY_APPARENT_NET = 14 [(spec_value) = "Energy.Apparent.Net"];
-  // Energy.Apparent.Import.
+  // Numerical value read from the "apparent electrical import energy" (VAh or
+  // kVAh) register.
   MEASURAND_ENUM_TYPE_ENERGY_APPARENT_IMPORT = 15 [(spec_value) = "Energy.Apparent.Import"];
-  // Energy.Apparent.Export.
+  // Numerical value read from the "apparent electrical export energy" (VAh or
+  // kVAh) register.
   MEASURAND_ENUM_TYPE_ENERGY_APPARENT_EXPORT = 16 [(spec_value) = "Energy.Apparent.Export"];
-  // Frequency.
+  // Instantaneous reading of powerline frequency.
   MEASURAND_ENUM_TYPE_FREQUENCY = 17 [(spec_value) = "Frequency"];
-  // Power.Active.Export.
+  // Instantaneous active power exported by EV. (W or kW).
   MEASURAND_ENUM_TYPE_POWER_ACTIVE_EXPORT = 18 [(spec_value) = "Power.Active.Export"];
-  // Power.Active.Import.
+  // Instantaneous active power imported by EV. (W or kW).
   MEASURAND_ENUM_TYPE_POWER_ACTIVE_IMPORT = 19 [(spec_value) = "Power.Active.Import"];
-  // Power.Factor.
+  // Instantaneous power factor of total energy flow.
   MEASURAND_ENUM_TYPE_POWER_FACTOR = 20 [(spec_value) = "Power.Factor"];
-  // Power.Offered.
+  // Maximum power offered to EV.
   MEASURAND_ENUM_TYPE_POWER_OFFERED = 21 [(spec_value) = "Power.Offered"];
-  // Power.Reactive.Export.
+  // Instantaneous reactive power exported by EV. (var or kvar).
   MEASURAND_ENUM_TYPE_POWER_REACTIVE_EXPORT = 22 [(spec_value) = "Power.Reactive.Export"];
-  // Power.Reactive.Import.
+  // Instantaneous reactive power imported by EV. (var or kvar).
   MEASURAND_ENUM_TYPE_POWER_REACTIVE_IMPORT = 23 [(spec_value) = "Power.Reactive.Import"];
-  // SoC.
+  // State of charge of charging vehicle in percentage.
   MEASURAND_ENUM_TYPE_SOC = 24 [(spec_value) = "SoC"];
-  // Voltage.
+  // Instantaneous DC or AC RMS supply voltage. For location = Inlet and evseId
+  // = 0: voltage at charging station grid connection. For location = Outlet
+  // and evseId > 0: voltage at EVSE outlet towards the EV.
   MEASURAND_ENUM_TYPE_VOLTAGE = 25 [(spec_value) = "Voltage"];
 }
 
@@ -1445,13 +1560,14 @@ enum MeasurandEnumType {
 enum MessageFormatEnumType {
   // Not a spec value.
   MESSAGE_FORMAT_ENUM_TYPE_UNSPECIFIED = 0;
-  // ASCII.
+  // Message content is ASCII formatted, only printable ASCII allowed.
   MESSAGE_FORMAT_ENUM_TYPE_ASCII = 1 [(spec_value) = "ASCII"];
-  // HTML.
+  // Message content is HTML formatted.
   MESSAGE_FORMAT_ENUM_TYPE_HTML = 2 [(spec_value) = "HTML"];
-  // URI.
+  // Message content is URI that Charging Station should download and use to
+  // display. for example a HTML page to be shown in a web-browser.
   MESSAGE_FORMAT_ENUM_TYPE_URI = 3 [(spec_value) = "URI"];
-  // UTF8.
+  // Message content is UTF-8 formatted.
   MESSAGE_FORMAT_ENUM_TYPE_UTF8 = 4 [(spec_value) = "UTF8"];
 }
 
@@ -1460,11 +1576,15 @@ enum MessageFormatEnumType {
 enum MessagePriorityEnumType {
   // Not a spec value.
   MESSAGE_PRIORITY_ENUM_TYPE_UNSPECIFIED = 0;
-  // AlwaysFront.
+  // Show this message always in front. Highest priority, don’t cycle with
+  // other messages. When a newer message with this MessagePriority is
+  // received, this message is replaced. No Charging Station own message may
+  // override this message.
   MESSAGE_PRIORITY_ENUM_TYPE_ALWAYS_FRONT = 1 [(spec_value) = "AlwaysFront"];
-  // InFront.
+  // Show this message in front of the normal cycle of messages. When more
+  // messages with this priority are to be shown, they SHALL be cycled.
   MESSAGE_PRIORITY_ENUM_TYPE_IN_FRONT = 2 [(spec_value) = "InFront"];
-  // NormalCycle.
+  // Show this message in the cycle of messages.
   MESSAGE_PRIORITY_ENUM_TYPE_NORMAL_CYCLE = 3 [(spec_value) = "NormalCycle"];
 }
 
@@ -1474,13 +1594,15 @@ enum MessagePriorityEnumType {
 enum MessageStateEnumType {
   // Not a spec value.
   MESSAGE_STATE_ENUM_TYPE_UNSPECIFIED = 0;
-  // Charging.
+  // Message only to be shown while the Charging Station is charging.
   MESSAGE_STATE_ENUM_TYPE_CHARGING = 1 [(spec_value) = "Charging"];
-  // Faulted.
+  // Message only to be shown while the Charging Station is in faulted state.
   MESSAGE_STATE_ENUM_TYPE_FAULTED = 2 [(spec_value) = "Faulted"];
-  // Idle.
+  // Message only to be shown while the Charging Station is idle (not
+  // charging).
   MESSAGE_STATE_ENUM_TYPE_IDLE = 3 [(spec_value) = "Idle"];
-  // Unavailable.
+  // Message only to be shown while the Charging Station is in unavailable
+  // state.
   MESSAGE_STATE_ENUM_TYPE_UNAVAILABLE = 4 [(spec_value) = "Unavailable"];
 }
 
@@ -1490,15 +1612,26 @@ enum MessageStateEnumType {
 enum MonitorEnumType {
   // Not a spec value.
   MONITOR_ENUM_TYPE_UNSPECIFIED = 0;
-  // UpperThreshold.
+  // Triggers an event notice when the actual value of the Variable rises above
+  // monitorValue.
   MONITOR_ENUM_TYPE_UPPER_THRESHOLD = 1 [(spec_value) = "UpperThreshold"];
-  // LowerThreshold.
+  // Triggers an event notice when the actual value of the Variable drops below
+  // monitorValue.
   MONITOR_ENUM_TYPE_LOWER_THRESHOLD = 2 [(spec_value) = "LowerThreshold"];
-  // Delta.
+  // Triggers an event notice when the actual value has changed more than plus
+  // or minus monitorValue since the time that this monitor was set or since
+  // the last time this event notice was sent, whichever was last. For
+  // variables that are not numeric, like boolean, string or enumerations, a
+  // monitor of type Delta will trigger an event notice whenever the variable
+  // changes, regardless of the value of monitorValue.
   MONITOR_ENUM_TYPE_DELTA = 3 [(spec_value) = "Delta"];
-  // Periodic.
+  // Triggers an event notice every monitorValue seconds interval, starting
+  // from the time that this monitor was set.
   MONITOR_ENUM_TYPE_PERIODIC = 4 [(spec_value) = "Periodic"];
-  // PeriodicClockAligned.
+  // Triggers an event notice every monitorValue seconds interval, starting
+  // from the nearest clock-aligned interval after this monitor was set. For
+  // example, a monitorValue of 900 will trigger event notices at 0, 15, 30 and
+  // 45 minutes after the hour, every hour.
   MONITOR_ENUM_TYPE_PERIODIC_CLOCK_ALIGNED = 5 [(spec_value) = "PeriodicClockAligned"];
 }
 
@@ -1508,11 +1641,11 @@ enum MonitorEnumType {
 enum MutabilityEnumType {
   // Not a spec value.
   MUTABILITY_ENUM_TYPE_UNSPECIFIED = 0;
-  // ReadOnly.
+  // This variable is read-only.
   MUTABILITY_ENUM_TYPE_READ_ONLY = 1 [(spec_value) = "ReadOnly"];
-  // WriteOnly.
+  // This variable is write-only.
   MUTABILITY_ENUM_TYPE_WRITE_ONLY = 2 [(spec_value) = "WriteOnly"];
-  // ReadWrite.
+  // This variable is read-write.
   MUTABILITY_ENUM_TYPE_READ_WRITE = 3 [(spec_value) = "ReadWrite"];
 }
 
@@ -1523,11 +1656,11 @@ enum MutabilityEnumType {
 enum NotifyEVChargingNeedsStatusEnumType {
   // Not a spec value.
   NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // A schedule will be provided momentarily.
   NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Rejected.
+  // Service not available.
   NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_REJECTED = 2 [(spec_value) = "Rejected"];
-  // Processing.
+  // The CSMS is gathering information to provide a schedule.
   NOTIFY_EV_CHARGING_NEEDS_STATUS_ENUM_TYPE_PROCESSING = 3 [(spec_value) = "Processing"];
 }
 
@@ -1539,25 +1672,25 @@ enum NotifyEVChargingNeedsStatusEnumType {
 enum PhaseEnumType {
   // Not a spec value.
   PHASE_ENUM_TYPE_UNSPECIFIED = 0;
-  // L1.
+  // Measured on L1.
   PHASE_ENUM_TYPE_L1 = 1 [(spec_value) = "L1"];
-  // L2.
+  // Measured on L2.
   PHASE_ENUM_TYPE_L2 = 2 [(spec_value) = "L2"];
-  // L3.
+  // Measured on L3.
   PHASE_ENUM_TYPE_L3 = 3 [(spec_value) = "L3"];
-  // N.
+  // Measured on Neutral.
   PHASE_ENUM_TYPE_N = 4 [(spec_value) = "N"];
-  // L1-N.
+  // Measured on L1 with respect to Neutral conductor.
   PHASE_ENUM_TYPE_L1_N = 5 [(spec_value) = "L1-N"];
-  // L2-N.
+  // Measured on L2 with respect to Neutral conductor.
   PHASE_ENUM_TYPE_L2_N = 6 [(spec_value) = "L2-N"];
-  // L3-N.
+  // Measured on L3 with respect to Neutral conductor.
   PHASE_ENUM_TYPE_L3_N = 7 [(spec_value) = "L3-N"];
-  // L1-L2.
+  // Measured between L1 and L2.
   PHASE_ENUM_TYPE_L1_L2 = 8 [(spec_value) = "L1-L2"];
-  // L2-L3.
+  // Measured between L2 and L3.
   PHASE_ENUM_TYPE_L2_L3 = 9 [(spec_value) = "L2-L3"];
-  // L3-L1.
+  // Measured between L3 and L1.
   PHASE_ENUM_TYPE_L3_L1 = 10 [(spec_value) = "L3-L1"];
 }
 
@@ -1595,21 +1728,21 @@ enum PublishFirmwareStatusEnumType {
 enum ReadingContextEnumType {
   // Not a spec value.
   READING_CONTEXT_ENUM_TYPE_UNSPECIFIED = 0;
-  // Interruption.Begin.
+  // Value taken at start of interruption.
   READING_CONTEXT_ENUM_TYPE_INTERRUPTION_BEGIN = 1 [(spec_value) = "Interruption.Begin"];
-  // Interruption.End.
+  // Value taken when resuming after interruption.
   READING_CONTEXT_ENUM_TYPE_INTERRUPTION_END = 2 [(spec_value) = "Interruption.End"];
-  // Other.
+  // Value for any other situations.
   READING_CONTEXT_ENUM_TYPE_OTHER = 3 [(spec_value) = "Other"];
-  // Sample.Clock.
+  // Value taken at clock aligned interval.
   READING_CONTEXT_ENUM_TYPE_SAMPLE_CLOCK = 4 [(spec_value) = "Sample.Clock"];
-  // Sample.Periodic.
+  // Value taken as periodic sample relative to start time of transaction.
   READING_CONTEXT_ENUM_TYPE_SAMPLE_PERIODIC = 5 [(spec_value) = "Sample.Periodic"];
-  // Transaction.Begin.
+  // Value taken at start of transaction.
   READING_CONTEXT_ENUM_TYPE_TRANSACTION_BEGIN = 6 [(spec_value) = "Transaction.Begin"];
-  // Transaction.End.
+  // Value taken at end of transaction.
   READING_CONTEXT_ENUM_TYPE_TRANSACTION_END = 7 [(spec_value) = "Transaction.End"];
-  // Trigger.
+  // Value taken in response to TriggerMessageRequest.
   READING_CONTEXT_ENUM_TYPE_TRIGGER = 8 [(spec_value) = "Trigger"];
 }
 
@@ -1619,43 +1752,52 @@ enum ReadingContextEnumType {
 enum ReasonEnumType {
   // Not a spec value.
   REASON_ENUM_TYPE_UNSPECIFIED = 0;
-  // DeAuthorized.
+  // The transaction was stopped because of the authorization status in the
+  // response to a transactionEventRequest.
   REASON_ENUM_TYPE_DE_AUTHORIZED = 1 [(spec_value) = "DeAuthorized"];
-  // EmergencyStop.
+  // Emergency stop button was used.
   REASON_ENUM_TYPE_EMERGENCY_STOP = 2 [(spec_value) = "EmergencyStop"];
-  // EnergyLimitReached.
+  // EV charging session reached a locally enforced maximum energy transfer
+  // limit.
   REASON_ENUM_TYPE_ENERGY_LIMIT_REACHED = 3 [(spec_value) = "EnergyLimitReached"];
-  // EVDisconnected.
+  // Disconnecting of cable, vehicle moved away from inductive charge unit.
   REASON_ENUM_TYPE_EV_DISCONNECTED = 4 [(spec_value) = "EVDisconnected"];
-  // GroundFault.
+  // A GroundFault has occurred.
   REASON_ENUM_TYPE_GROUND_FAULT = 5 [(spec_value) = "GroundFault"];
-  // ImmediateReset.
+  // A Reset(Immediate) command was received.
   REASON_ENUM_TYPE_IMMEDIATE_RESET = 6 [(spec_value) = "ImmediateReset"];
-  // Local.
+  // Stopped locally on request of the EV Driver at the Charging Station. This
+  // is a regular termination of a transaction. Examples: presenting an IdToken
+  // tag, pressing a button to stop.
   REASON_ENUM_TYPE_LOCAL = 7 [(spec_value) = "Local"];
-  // LocalOutOfCredit.
+  // A local credit limit enforced through the Charging Station has been
+  // exceeded.
   REASON_ENUM_TYPE_LOCAL_OUT_OF_CREDIT = 8 [(spec_value) = "LocalOutOfCredit"];
-  // MasterPass.
+  // The transaction was stopped using a token with a MasterPassGroupId.
   REASON_ENUM_TYPE_MASTER_PASS = 9 [(spec_value) = "MasterPass"];
-  // Other.
+  // Any other reason.
   REASON_ENUM_TYPE_OTHER = 10 [(spec_value) = "Other"];
-  // OvercurrentFault.
+  // A larger than intended electric current has occurred.
   REASON_ENUM_TYPE_OVERCURRENT_FAULT = 11 [(spec_value) = "OvercurrentFault"];
-  // PowerLoss.
+  // Complete loss of power.
   REASON_ENUM_TYPE_POWER_LOSS = 12 [(spec_value) = "PowerLoss"];
-  // PowerQuality.
+  // Quality of power too low, e.g. voltage too low/high, phase imbalance, etc.
   REASON_ENUM_TYPE_POWER_QUALITY = 13 [(spec_value) = "PowerQuality"];
-  // Reboot.
+  // A locally initiated reset/reboot occurred. (for instance watchdog kicked
+  // in).
   REASON_ENUM_TYPE_REBOOT = 14 [(spec_value) = "Reboot"];
-  // Remote.
+  // Stopped remotely on request of the CSMS. This is a regular termination of
+  // a transaction. Examples: termination using a smartphone app, exceeding a
+  // (non local) prepaid credit.
   REASON_ENUM_TYPE_REMOTE = 15 [(spec_value) = "Remote"];
-  // SOCLimitReached.
+  // Electric vehicle has reported reaching a locally enforced maximum battery
+  // State of Charge (SOC).
   REASON_ENUM_TYPE_SOC_LIMIT_REACHED = 16 [(spec_value) = "SOCLimitReached"];
-  // StoppedByEV.
+  // The transaction was stopped by the EV.
   REASON_ENUM_TYPE_STOPPED_BY_EV = 17 [(spec_value) = "StoppedByEV"];
-  // TimeLimitReached.
+  // EV charging session reached a locally enforced time limit.
   REASON_ENUM_TYPE_TIME_LIMIT_REACHED = 18 [(spec_value) = "TimeLimitReached"];
-  // Timeout.
+  // EV not connected within timeout.
   REASON_ENUM_TYPE_TIMEOUT = 19 [(spec_value) = "Timeout"];
 }
 
@@ -1664,9 +1806,11 @@ enum ReasonEnumType {
 enum RecurrencyKindEnumType {
   // Not a spec value.
   RECURRENCY_KIND_ENUM_TYPE_UNSPECIFIED = 0;
-  // Daily.
+  // The schedule restarts every 24 hours, at the same time as in the
+  // startSchedule.
   RECURRENCY_KIND_ENUM_TYPE_DAILY = 1 [(spec_value) = "Daily"];
-  // Weekly.
+  // The schedule restarts every 7 days, at the same time and day-of-the-week
+  // as in the startSchedule.
   RECURRENCY_KIND_ENUM_TYPE_WEEKLY = 2 [(spec_value) = "Weekly"];
 }
 
@@ -1676,11 +1820,13 @@ enum RecurrencyKindEnumType {
 enum RegistrationStatusEnumType {
   // Not a spec value.
   REGISTRATION_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Charging Station is accepted by the CSMS.
   REGISTRATION_STATUS_ENUM_TYPE_ACCEPTED = 1 [(spec_value) = "Accepted"];
-  // Pending.
+  // CSMS is not yet ready to accept the Charging Station. CSMS may send
+  // messages to retrieve information or prepare the Charging Station.
   REGISTRATION_STATUS_ENUM_TYPE_PENDING = 2 [(spec_value) = "Pending"];
-  // Rejected.
+  // Charging Station is not accepted by CSMS. This may happen when the
+  // Charging Station id is not known by CSMS.
   REGISTRATION_STATUS_ENUM_TYPE_REJECTED = 3 [(spec_value) = "Rejected"];
 }
 
@@ -1689,9 +1835,9 @@ enum RegistrationStatusEnumType {
 enum ReservationUpdateStatusEnumType {
   // Not a spec value.
   RESERVATION_UPDATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Expired.
+  // The reservation is expired.
   RESERVATION_UPDATE_STATUS_ENUM_TYPE_EXPIRED = 1 [(spec_value) = "Expired"];
-  // Removed.
+  // The reservation is removed.
   RESERVATION_UPDATE_STATUS_ENUM_TYPE_REMOVED = 2 [(spec_value) = "Removed"];
 }
 
@@ -1703,11 +1849,11 @@ enum ReservationUpdateStatusEnumType {
 enum TransactionEventEnumType {
   // Not a spec value.
   TRANSACTION_EVENT_ENUM_TYPE_UNSPECIFIED = 0;
-  // Ended.
+  // Last event of a transaction.
   TRANSACTION_EVENT_ENUM_TYPE_ENDED = 1 [(spec_value) = "Ended"];
-  // Started.
+  // First event of a transaction.
   TRANSACTION_EVENT_ENUM_TYPE_STARTED = 2 [(spec_value) = "Started"];
-  // Updated.
+  // Transaction event in between 'Started' and 'Ended'.
   TRANSACTION_EVENT_ENUM_TYPE_UPDATED = 3 [(spec_value) = "Updated"];
 }
 
@@ -1716,47 +1862,54 @@ enum TransactionEventEnumType {
 enum TriggerReasonEnumType {
   // Not a spec value.
   TRIGGER_REASON_ENUM_TYPE_UNSPECIFIED = 0;
-  // Authorized.
+  // Charging is authorized, by any means. Might be an RFID, or other
+  // authorization means.
   TRIGGER_REASON_ENUM_TYPE_AUTHORIZED = 1 [(spec_value) = "Authorized"];
-  // CablePluggedIn.
+  // Cable is plugged in and EVDetected.
   TRIGGER_REASON_ENUM_TYPE_CABLE_PLUGGED_IN = 2 [(spec_value) = "CablePluggedIn"];
-  // ChargingRateChanged.
+  // Rate of charging changed by more than LimitChangeSignificance.
   TRIGGER_REASON_ENUM_TYPE_CHARGING_RATE_CHANGED = 3 [(spec_value) = "ChargingRateChanged"];
-  // ChargingStateChanged.
+  // Charging State changed.
   TRIGGER_REASON_ENUM_TYPE_CHARGING_STATE_CHANGED = 4 [(spec_value) = "ChargingStateChanged"];
-  // Deauthorized.
+  // The transaction was stopped because of the authorization status in the
+  // response to a transactionEventRequest.
   TRIGGER_REASON_ENUM_TYPE_DEAUTHORIZED = 5 [(spec_value) = "Deauthorized"];
-  // EnergyLimitReached.
+  // Maximum energy of charging reached. For example: in a pre-paid charging
+  // solution.
   TRIGGER_REASON_ENUM_TYPE_ENERGY_LIMIT_REACHED = 6 [(spec_value) = "EnergyLimitReached"];
-  // EVCommunicationLost.
+  // Communication with EV lost, for example: cable disconnected.
   TRIGGER_REASON_ENUM_TYPE_EV_COMMUNICATION_LOST = 7 [(spec_value) = "EVCommunicationLost"];
-  // EVConnectTimeout.
+  // EV not connected before the connection is timed out.
   TRIGGER_REASON_ENUM_TYPE_EV_CONNECT_TIMEOUT = 8 [(spec_value) = "EVConnectTimeout"];
-  // MeterValueClock.
+  // Needed to send a clock aligned meter value.
   TRIGGER_REASON_ENUM_TYPE_METER_VALUE_CLOCK = 9 [(spec_value) = "MeterValueClock"];
-  // MeterValuePeriodic.
+  // Needed to send a periodic meter value.
   TRIGGER_REASON_ENUM_TYPE_METER_VALUE_PERIODIC = 10 [(spec_value) = "MeterValuePeriodic"];
-  // TimeLimitReached.
+  // Maximum time of charging reached. For example: in a pre-paid charging
+  // solution.
   TRIGGER_REASON_ENUM_TYPE_TIME_LIMIT_REACHED = 11 [(spec_value) = "TimeLimitReached"];
-  // Trigger.
+  // Requested by the CSMS via a TriggerMessageRequest.
   TRIGGER_REASON_ENUM_TYPE_TRIGGER = 12 [(spec_value) = "Trigger"];
-  // UnlockCommand.
+  // CSMS sent an Unlock Connector command.
   TRIGGER_REASON_ENUM_TYPE_UNLOCK_COMMAND = 13 [(spec_value) = "UnlockCommand"];
-  // StopAuthorized.
+  // An EV Driver has been authorized to stop charging. For example: By swiping
+  // an RFID card.
   TRIGGER_REASON_ENUM_TYPE_STOP_AUTHORIZED = 14 [(spec_value) = "StopAuthorized"];
-  // EVDeparted.
+  // EV departed. For example: When a departing EV triggers a parking bay
+  // detector.
   TRIGGER_REASON_ENUM_TYPE_EV_DEPARTED = 15 [(spec_value) = "EVDeparted"];
-  // EVDetected.
+  // EV detected. For example: When an arriving EV triggers a parking bay
+  // detector.
   TRIGGER_REASON_ENUM_TYPE_EV_DETECTED = 16 [(spec_value) = "EVDetected"];
-  // RemoteStop.
+  // A RequestStopTransactionRequest has been sent.
   TRIGGER_REASON_ENUM_TYPE_REMOTE_STOP = 17 [(spec_value) = "RemoteStop"];
-  // RemoteStart.
+  // A RequestStartTransactionRequest has been sent.
   TRIGGER_REASON_ENUM_TYPE_REMOTE_START = 18 [(spec_value) = "RemoteStart"];
-  // AbnormalCondition.
+  // An Abnormal Error or Fault Condition has occurred.
   TRIGGER_REASON_ENUM_TYPE_ABNORMAL_CONDITION = 19 [(spec_value) = "AbnormalCondition"];
-  // SignedDataReceived.
+  // Signed data is received from the energy meter.
   TRIGGER_REASON_ENUM_TYPE_SIGNED_DATA_RECEIVED = 20 [(spec_value) = "SignedDataReceived"];
-  // ResetCommand.
+  // CSMS sent a Reset Charging Station command.
   TRIGGER_REASON_ENUM_TYPE_RESET_COMMAND = 21 [(spec_value) = "ResetCommand"];
 }
 
@@ -1765,20 +1918,22 @@ enum TriggerReasonEnumType {
 enum UploadLogStatusEnumType {
   // Not a spec value.
   UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // BadMessage.
+  // A badly formatted packet or other protocol incompatibility was detected.
   UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE = 1 [(spec_value) = "BadMessage"];
-  // Idle.
+  // The Charging Station is not uploading a log file. Idle SHALL only be used
+  // when the message was triggered by a TriggerMessageRequest.
   UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE = 2 [(spec_value) = "Idle"];
-  // NotSupportedOperation.
+  // The server does not support the operation.
   UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION = 3 [(spec_value) = "NotSupportedOperation"];
-  // PermissionDenied.
+  // Insufficient permissions to perform the operation.
   UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED = 4 [(spec_value) = "PermissionDenied"];
-  // Uploaded.
+  // File has been uploaded successfully.
   UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED = 5 [(spec_value) = "Uploaded"];
-  // UploadFailure.
+  // Failed to upload the requested file.
   UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE = 6 [(spec_value) = "UploadFailure"];
-  // Uploading.
+  // File is being uploaded.
   UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING = 7 [(spec_value) = "Uploading"];
-  // AcceptedCanceled.
+  // On-going log upload is canceled and new request to upload log has been
+  // accepted.
   UPLOAD_LOG_STATUS_ENUM_TYPE_ACCEPTED_CANCELED = 8 [(spec_value) = "AcceptedCanceled"];
 }

@@ -35,11 +35,11 @@ type ResetEnumType int32
 const (
 	// Not a spec value.
 	ResetEnumType_RESET_ENUM_TYPE_UNSPECIFIED ResetEnumType = 0
-	// Immediate.
+	// Immediate reset of the Charging Station or EVSE.
 	ResetEnumType_RESET_ENUM_TYPE_IMMEDIATE ResetEnumType = 1
-	// OnIdle.
+	// Delay reset until no more transactions are active.
 	ResetEnumType_RESET_ENUM_TYPE_ON_IDLE ResetEnumType = 2
-	// ImmediateAndResume.
+	// Immediate reset and resume transaction(s) afterwards. OCPP 2.1 only.
 	ResetEnumType_RESET_ENUM_TYPE_IMMEDIATE_AND_RESUME ResetEnumType = 3
 	// Soft. OCPP 1.6 only (section 7.42).
 	ResetEnumType_RESET_ENUM_TYPE_SOFT ResetEnumType = 4
@@ -101,31 +101,34 @@ type MessageTriggerEnumType int32
 const (
 	// Not a spec value.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED MessageTriggerEnumType = 0
-	// BootNotification.
+	// To trigger BootNotification.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION MessageTriggerEnumType = 1
-	// LogStatusNotification.
+	// To trigger LogStatusNotification.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION MessageTriggerEnumType = 2
-	// FirmwareStatusNotification.
+	// To trigger FirmwareStatusNotification.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION MessageTriggerEnumType = 3
-	// Heartbeat.
+	// To trigger Heartbeat.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT MessageTriggerEnumType = 4
-	// MeterValues.
+	// To trigger MeterValues.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES MessageTriggerEnumType = 5
-	// SignChargingStationCertificate.
+	// To trigger a SignCertificate with typeOfCertificate:
+	// ChargingStationCertificate.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGING_STATION_CERTIFICATE MessageTriggerEnumType = 6
-	// SignV2GCertificate.
+	// To trigger a SignCertificate with typeOfCertificate: V2GCertificate.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G_CERTIFICATE MessageTriggerEnumType = 7
-	// SignV2G20Certificate.
+	// Same as SignV2GCertificate, but this triggers Charging Station explicitly
+	// to only sign V2G certificate for ISO 15118-20. OCPP 2.1 only.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G20_CERTIFICATE MessageTriggerEnumType = 8
-	// StatusNotification.
+	// To trigger StatusNotification.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION MessageTriggerEnumType = 9
-	// TransactionEvent.
+	// To trigger TransactionEvent.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_TRANSACTION_EVENT MessageTriggerEnumType = 10
-	// SignCombinedCertificate.
+	// To trigger a SignCertificate with typeOfCertificate:
+	// ChargingStationCertificate AND V2GCertificate.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_SIGN_COMBINED_CERTIFICATE MessageTriggerEnumType = 11
-	// PublishFirmwareStatusNotification.
+	// To trigger PublishFirmwareStatusNotification.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION MessageTriggerEnumType = 12
-	// CustomTrigger.
+	// To trigger the message referred to in customTrigger field. OCPP 2.1 only.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER MessageTriggerEnumType = 13
 	// DiagnosticsStatusNotification. OCPP 1.6 only.
 	MessageTriggerEnumType_MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION MessageTriggerEnumType = 14
@@ -209,13 +212,14 @@ type UnlockStatusEnumType int32
 const (
 	// Not a spec value.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_UNSPECIFIED UnlockStatusEnumType = 0
-	// Unlocked.
+	// Connector has successfully been unlocked.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_UNLOCKED UnlockStatusEnumType = 1
-	// UnlockFailed.
+	// Failed to unlock the connector.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_UNLOCK_FAILED UnlockStatusEnumType = 2
-	// OngoingAuthorizedTransaction.
+	// The connector is not unlocked, because there is still an authorized
+	// transaction ongoing.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_ONGOING_AUTHORIZED_TRANSACTION UnlockStatusEnumType = 3
-	// UnknownConnector.
+	// The specified connector is not known by the Charging Station.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR UnlockStatusEnumType = 4
 	// NotSupported. OCPP 1.6 only.
 	UnlockStatusEnumType_UNLOCK_STATUS_ENUM_TYPE_NOT_SUPPORTED UnlockStatusEnumType = 5
@@ -276,11 +280,12 @@ type SendLocalListStatusEnumType int32
 const (
 	// Not a spec value.
 	SendLocalListStatusEnumType_SEND_LOCAL_LIST_STATUS_ENUM_TYPE_UNSPECIFIED SendLocalListStatusEnumType = 0
-	// Accepted.
+	// Local Authorization List successfully updated.
 	SendLocalListStatusEnumType_SEND_LOCAL_LIST_STATUS_ENUM_TYPE_ACCEPTED SendLocalListStatusEnumType = 1
-	// Failed.
+	// Failed to update the Local Authorization List.
 	SendLocalListStatusEnumType_SEND_LOCAL_LIST_STATUS_ENUM_TYPE_FAILED SendLocalListStatusEnumType = 2
-	// VersionMismatch.
+	// Version number in the request for a differential update is less or equal
+	// then version number of current list.
 	SendLocalListStatusEnumType_SEND_LOCAL_LIST_STATUS_ENUM_TYPE_VERSION_MISMATCH SendLocalListStatusEnumType = 3
 	// NotSupported. OCPP 1.6 only.
 	SendLocalListStatusEnumType_SEND_LOCAL_LIST_STATUS_ENUM_TYPE_NOT_SUPPORTED SendLocalListStatusEnumType = 4
@@ -339,9 +344,9 @@ type ChargingProfileStatusEnumType int32
 const (
 	// Not a spec value.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED ChargingProfileStatusEnumType = 0
-	// Accepted.
+	// Request has been accepted and will be executed.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED ChargingProfileStatusEnumType = 1
-	// Rejected.
+	// Request has not been accepted and will not be executed.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED ChargingProfileStatusEnumType = 2
 	// NotSupported. OCPP 1.6 only.
 	ChargingProfileStatusEnumType_CHARGING_PROFILE_STATUS_ENUM_TYPE_NOT_SUPPORTED ChargingProfileStatusEnumType = 3
@@ -547,7 +552,8 @@ type CompositeScheduleType struct {
 	EvseId *int32 `protobuf:"varint,1,opt,name=evse_id,json=evseId,proto3,oneof" json:"evse_id,omitempty"`
 	// Required in OCPP 2.x. Not set when an OCPP 1.6 station left it out.
 	Duration *int32 `protobuf:"varint,2,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	// Required. The time at which the schedule starts.
+	// Required in OCPP 2.x. The time at which the schedule starts. Not set when
+	// an OCPP 1.6 station left it out.
 	ScheduleStart *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=schedule_start,json=scheduleStart,proto3" json:"schedule_start,omitempty"`
 	// Required. The unit of measure in which limits and setpoints are
 	// expressed.
@@ -2921,8 +2927,8 @@ type DataTransferResponse struct {
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. Data without specified length or format, in response to request.
-	// Any JSON value, as JSON text. A station of OCPP 1.6 gets only text
-	// (CiString), so the value must be a JSON string there.
+	// Any JSON value, as JSON text. A station of OCPP 1.6 sends only text, so
+	// the value is a JSON string there.
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
@@ -9190,8 +9196,9 @@ func (x *UpdateFirmwareRequest) GetCustomData() string {
 // UpdateFirmwareResponse is the answer of the Charging Station.
 type UpdateFirmwareResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. This field indicates whether the Charging Station was able to
-	// accept the request.
+	// Required in OCPP 2.x. This field indicates whether the Charging Station
+	// was able to accept the request. Not set when an OCPP 1.6 station got an
+	// UpdateFirmware, whose answer has no fields (section 6.56).
 	Status types.UpdateFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType" json:"status,omitempty"`
 	// Optional. Element providing more information about the status.
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`

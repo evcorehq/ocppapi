@@ -102,7 +102,7 @@ func omitted(
 	}
 
 	// The lists of the spec have at least one item when they are there.
-	return isOfVersion(message.Descriptor())
+	return specoption.IsOfVersion(message.Descriptor())
 }
 
 func toField(
