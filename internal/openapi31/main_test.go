@@ -70,12 +70,19 @@ const want = `{
   "openapi": "3.1.1",
   "info": {"title": "Test", "version": "v1"},
   "servers": [{
-    "url": "https://{host}",
+    "url": "{scheme}://{host}",
     "description": "Your engine",
-    "variables": {"host": {
-      "default": "localhost:8080",
-      "description": "The host and the port of the API of your engine."
-    }}
+    "variables": {
+      "scheme": {
+        "enum": ["http", "https"],
+        "default": "http",
+        "description": "Use https if your engine has a TLS certificate."
+      },
+      "host": {
+        "default": "localhost:8080",
+        "description": "The host and the port of the API of your engine."
+      }
+    }
   }],
   "security": [{"apiToken": []}],
   "tags": [{"name": "Command"}],

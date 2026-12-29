@@ -17,8 +17,8 @@
 </table>
 
 <h2>Call the engine</h2>
-<p>Each request to the engine needs the API token. This one resets a station. The engine knows its OCPP version, and sends the message in that version:</p>
-<pre><code>curl https://localhost:8080/v1/stations/CS001/commands/Reset \
+<p>Each request to the engine needs the API token. This one resets a station. The engine knows its OCPP version, and sends the message in that version. Use <code>https</code> if your engine has a TLS certificate:</p>
+<pre><code>curl http://localhost:8080/v1/stations/CS001/commands/Reset \
   -H "Authorization: Bearer $OCPP_API_TOKEN" \
   -d '{"type": "Immediate"}'</code></pre>
 
