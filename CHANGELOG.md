@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.9.0] - 2026-12-29
+
 ### ⚠ BREAKING CHANGES
 
 - `SetOperatorDeciderRequest.decider_address` is `optional`: a pointer in Go. A
