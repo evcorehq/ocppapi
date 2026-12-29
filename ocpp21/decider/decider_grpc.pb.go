@@ -23,6 +23,7 @@ const (
 	DeciderService_BootNotification_FullMethodName          = "/ocppapi.ocpp21.decider.v1.DeciderService/BootNotification"
 	DeciderService_DataTransfer_FullMethodName              = "/ocppapi.ocpp21.decider.v1.DeciderService/DataTransfer"
 	DeciderService_Get15118EVCertificate_FullMethodName     = "/ocppapi.ocpp21.decider.v1.DeciderService/Get15118EVCertificate"
+	DeciderService_GetCertificateChainStatus_FullMethodName = "/ocppapi.ocpp21.decider.v1.DeciderService/GetCertificateChainStatus"
 	DeciderService_GetCertificateStatus_FullMethodName      = "/ocppapi.ocpp21.decider.v1.DeciderService/GetCertificateStatus"
 	DeciderService_NotifyEVChargingNeeds_FullMethodName     = "/ocppapi.ocpp21.decider.v1.DeciderService/NotifyEVChargingNeeds"
 	DeciderService_NotifyEVChargingSchedule_FullMethodName  = "/ocppapi.ocpp21.decider.v1.DeciderService/NotifyEVChargingSchedule"
@@ -59,9 +60,14 @@ const (
 //   - SignCertificate: status Rejected (A02.FR.12).
 //   - TransactionEvent without an idToken: an empty TransactionEventResponse,
 //     because every field of it is optional.
-//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
-//     The Charging Station sends a TransactionEvent again (E13).
+//   - TransactionEvent with an idToken of type NoAuthorization, for example a
+//     start by button: idTokenInfo with status Accepted (C02.FR.02).
+//   - TransactionEvent with any other idToken, Authorize: CALLERROR
+//     InternalError. The Charging Station sends a TransactionEvent again (E13).
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
+//   - GetCertificateChainStatus: status Failed for each certificate (M07.FR.02
+//     and M07.FR.05), with a nextUpdate that lets the Charging Station ask
+//     again at once.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
 //     NoChargingProfile when the request has a controlMode, which only
@@ -91,6 +97,10 @@ type DeciderServiceClient interface {
 	// certificate (use cases M01 and M02), with the response of the contract
 	// certificate pool.
 	Get15118EVCertificate(ctx context.Context, in *Get15118EVCertificateRequest, opts ...grpc.CallOption) (*Get15118EVCertificateResponse, error)
+	// GetCertificateChainStatus gives the revocation status of each certificate
+	// of a chain, from OCSP or a certificate revocation list (use case M07). The
+	// CSMS makes the requests to the URLs.
+	GetCertificateChainStatus(ctx context.Context, in *GetCertificateChainStatusRequest, opts ...grpc.CallOption) (*GetCertificateChainStatusResponse, error)
 	// GetCertificateStatus gives the OCSP status of a certificate (use case M06).
 	GetCertificateStatus(ctx context.Context, in *GetCertificateStatusRequest, opts ...grpc.CallOption) (*GetCertificateStatusResponse, error)
 	// NotifyEVChargingNeeds tells whether the CSMS will send a charging profile
@@ -165,6 +175,16 @@ func (c *deciderServiceClient) Get15118EVCertificate(ctx context.Context, in *Ge
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Get15118EVCertificateResponse)
 	err := c.cc.Invoke(ctx, DeciderService_Get15118EVCertificate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deciderServiceClient) GetCertificateChainStatus(ctx context.Context, in *GetCertificateChainStatusRequest, opts ...grpc.CallOption) (*GetCertificateChainStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCertificateChainStatusResponse)
+	err := c.cc.Invoke(ctx, DeciderService_GetCertificateChainStatus_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -286,9 +306,14 @@ func (c *deciderServiceClient) VatNumberValidation(ctx context.Context, in *VatN
 //   - SignCertificate: status Rejected (A02.FR.12).
 //   - TransactionEvent without an idToken: an empty TransactionEventResponse,
 //     because every field of it is optional.
-//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
-//     The Charging Station sends a TransactionEvent again (E13).
+//   - TransactionEvent with an idToken of type NoAuthorization, for example a
+//     start by button: idTokenInfo with status Accepted (C02.FR.02).
+//   - TransactionEvent with any other idToken, Authorize: CALLERROR
+//     InternalError. The Charging Station sends a TransactionEvent again (E13).
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
+//   - GetCertificateChainStatus: status Failed for each certificate (M07.FR.02
+//     and M07.FR.05), with a nextUpdate that lets the Charging Station ask
+//     again at once.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04), and
 //     NoChargingProfile when the request has a controlMode, which only
@@ -318,6 +343,10 @@ type DeciderServiceServer interface {
 	// certificate (use cases M01 and M02), with the response of the contract
 	// certificate pool.
 	Get15118EVCertificate(context.Context, *Get15118EVCertificateRequest) (*Get15118EVCertificateResponse, error)
+	// GetCertificateChainStatus gives the revocation status of each certificate
+	// of a chain, from OCSP or a certificate revocation list (use case M07). The
+	// CSMS makes the requests to the URLs.
+	GetCertificateChainStatus(context.Context, *GetCertificateChainStatusRequest) (*GetCertificateChainStatusResponse, error)
 	// GetCertificateStatus gives the OCSP status of a certificate (use case M06).
 	GetCertificateStatus(context.Context, *GetCertificateStatusRequest) (*GetCertificateStatusResponse, error)
 	// NotifyEVChargingNeeds tells whether the CSMS will send a charging profile
@@ -369,6 +398,9 @@ func (UnimplementedDeciderServiceServer) DataTransfer(context.Context, *DataTran
 }
 func (UnimplementedDeciderServiceServer) Get15118EVCertificate(context.Context, *Get15118EVCertificateRequest) (*Get15118EVCertificateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Get15118EVCertificate not implemented")
+}
+func (UnimplementedDeciderServiceServer) GetCertificateChainStatus(context.Context, *GetCertificateChainStatusRequest) (*GetCertificateChainStatusResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCertificateChainStatus not implemented")
 }
 func (UnimplementedDeciderServiceServer) GetCertificateStatus(context.Context, *GetCertificateStatusRequest) (*GetCertificateStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCertificateStatus not implemented")
@@ -486,6 +518,24 @@ func _DeciderService_Get15118EVCertificate_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DeciderServiceServer).Get15118EVCertificate(ctx, req.(*Get15118EVCertificateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeciderService_GetCertificateChainStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCertificateChainStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeciderServiceServer).GetCertificateChainStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeciderService_GetCertificateChainStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeciderServiceServer).GetCertificateChainStatus(ctx, req.(*GetCertificateChainStatusRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -674,6 +724,10 @@ var DeciderService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Get15118EVCertificate",
 			Handler:    _DeciderService_Get15118EVCertificate_Handler,
+		},
+		{
+			MethodName: "GetCertificateChainStatus",
+			Handler:    _DeciderService_GetCertificateChainStatus_Handler,
 		},
 		{
 			MethodName: "GetCertificateStatus",

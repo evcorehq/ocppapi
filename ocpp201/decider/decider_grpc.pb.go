@@ -55,8 +55,10 @@ const (
 //   - SignCertificate: status Rejected (A02.FR.12).
 //   - TransactionEvent without an idToken: an empty TransactionEventResponse,
 //     because every field of it is optional.
-//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
-//     The Charging Station sends a TransactionEvent again (E13).
+//   - TransactionEvent with an idToken of type NoAuthorization, for example a
+//     start by button: idTokenInfo with status Accepted (C02.FR.02).
+//   - TransactionEvent with any other idToken, Authorize: CALLERROR
+//     InternalError. The Charging Station sends a TransactionEvent again (E13).
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04).
@@ -225,8 +227,10 @@ func (c *deciderServiceClient) TransactionEvent(ctx context.Context, in *Transac
 //   - SignCertificate: status Rejected (A02.FR.12).
 //   - TransactionEvent without an idToken: an empty TransactionEventResponse,
 //     because every field of it is optional.
-//   - TransactionEvent with an idToken, Authorize: CALLERROR InternalError.
-//     The Charging Station sends a TransactionEvent again (E13).
+//   - TransactionEvent with an idToken of type NoAuthorization, for example a
+//     start by button: idTokenInfo with status Accepted (C02.FR.02).
+//   - TransactionEvent with any other idToken, Authorize: CALLERROR
+//     InternalError. The Charging Station sends a TransactionEvent again (E13).
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04).

@@ -33,6 +33,7 @@ func TestDeciderService(t *testing.T) {
 			"BootNotification",
 			"DataTransfer",
 			"Get15118EVCertificate",
+			"GetCertificateChainStatus",
 			"GetCertificateStatus",
 			"NotifyEVChargingNeeds",
 			"NotifyEVChargingSchedule",
@@ -55,7 +56,8 @@ func TestEvent_bodies(t *testing.T) {
 		new(events.Event).ProtoReflect().Descriptor(),
 		messages.File_ocppapi_ocpp21_messages_v1_messages_proto,
 		[]string{
-			"Authorize", "Get15118EVCertificate", "GetCertificateStatus",
+			"Authorize", "Get15118EVCertificate", "GetCertificateChainStatus",
+			"GetCertificateStatus",
 			"Heartbeat", "PullDynamicScheduleUpdate", "SignCertificate",
 			"VatNumberValidation",
 		})

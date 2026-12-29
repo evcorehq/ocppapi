@@ -327,6 +327,43 @@ message CertificateHashDataType {
   optional string custom_data = 5 [(encoding) = ENCODING_JSON];
 }
 
+// CertificateStatusRequestInfoType is a class (OCPP 2.1 Part 2, Datatypes,
+// section 2.11). Data necessary to request the revocation status of a
+// certificate.
+message CertificateStatusRequestInfoType {
+  // Required. Source of status: OCSP, CRL.
+  CertificateStatusSourceEnumType source = 1;
+
+  // Required. URL(s) of source. At most 5 items. At most 2000 characters.
+  repeated string urls = 2;
+
+  // Required. Hash data of certificate.
+  CertificateHashDataType certificate_hash_data = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(encoding) = ENCODING_JSON];
+}
+
+// CertificateStatusType is a class (OCPP 2.1 Part 2, Datatypes, section 2.12).
+// Revocation status of certificate.
+message CertificateStatusType {
+  // Required. Source of status: OCSP, CRL.
+  CertificateStatusSourceEnumType source = 1;
+
+  // Required. Status of certificate: good, revoked or unknown.
+  CertificateStatusEnumType status = 2;
+
+  // Required. Until this time the Charging Station should not ask for the
+  // status of the certificate again (M07.FR.10).
+  google.protobuf.Timestamp next_update = 3;
+
+  // Required. Hash data of the certificate.
+  CertificateHashDataType certificate_hash_data = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(encoding) = ENCODING_JSON];
+}
+
 // ChargingLimitType is a class (OCPP 2.1 Part 2, Datatypes, section 2.13).
 message ChargingLimitType {
   // Required. Represents the source of the charging limit. Values defined in
@@ -3851,6 +3888,32 @@ enum CertificateSigningUseEnumType {
   // Use for certificate for ISO 15118-20 connections. This means that the
   // certificate should be derived from the V2G root.
   CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G20_CERTIFICATE = 3 [(spec_value) = "V2G20Certificate"];
+}
+
+// CertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
+// section 3.11). OCSP or CRL status of certificate.
+enum CertificateStatusEnumType {
+  // Not a spec value.
+  CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Certificate has not been revoked.
+  CERTIFICATE_STATUS_ENUM_TYPE_GOOD = 1 [(spec_value) = "Good"];
+  // Certificate has been revoked.
+  CERTIFICATE_STATUS_ENUM_TYPE_REVOKED = 2 [(spec_value) = "Revoked"];
+  // Certificate is unknown.
+  CERTIFICATE_STATUS_ENUM_TYPE_UNKNOWN = 3 [(spec_value) = "Unknown"];
+  // The request to OCSP responder or CRL distribution point failed.
+  CERTIFICATE_STATUS_ENUM_TYPE_FAILED = 4 [(spec_value) = "Failed"];
+}
+
+// CertificateStatusSourceEnumType is an enumeration (OCPP 2.1 Part 2,
+// Datatypes, section 3.12). Source of certificate status, OCSP or CRL.
+enum CertificateStatusSourceEnumType {
+  // Not a spec value.
+  CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED = 0;
+  // Checked in a certificate revocation list.
+  CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_CRL = 1 [(spec_value) = "CRL"];
+  // Checked via OCSP request.
+  CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_OCSP = 2 [(spec_value) = "OCSP"];
 }
 
 // ChangeAvailabilityStatusEnumType is an enumeration (OCPP 2.1 Part 2,

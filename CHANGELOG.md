@@ -23,6 +23,9 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- The Decider API of OCPP 2.1 has `GetCertificateChainStatus`: the revocation
+  status of each certificate of a vehicle, from OCSP or a certificate revocation
+  list (use case M07). It was the only message of the spec without an API.
 - The OpenAPI document and the MCP tools say that a list of the spec has at least
   one item (`minItems`).
 - Each value of an enumeration of OCPP 2.0.1 and 2.1 has the description of the
@@ -46,6 +49,8 @@ with the section names of Conventional Changelog. The project follows
     decimal text.
   - The engine does not record the step from security profile 3 to 2. The station
     gets HTTP 401 until SetSecurityProfile sets profile 2.
+  - With no answer of a Decider, the engine accepts a TransactionEvent with an
+    idToken of type `NoAuthorization` (OCPP 2.0.1 and 2.1, C02.FR.02).
 - `UpdateFirmwareResponse.status` and `CompositeScheduleType.scheduleStart` are
   no longer required in the published schemas. OCPP 1.6 does not have them in
   every answer.

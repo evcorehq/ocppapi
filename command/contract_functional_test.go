@@ -99,7 +99,7 @@ func TestCommandService_messages(t *testing.T) {
 		"Authorize", "BatterySwap", "BootNotification",
 		"ClearedChargingLimit", "ClosePeriodicEventStream",
 		"FirmwareStatusNotification", "Get15118EVCertificate",
-		"GetCertificateStatus", "Heartbeat",
+		"GetCertificateChainStatus", "GetCertificateStatus", "Heartbeat",
 		"LogStatusNotification", "MeterValues", "NotifyChargingLimit",
 		"NotifyCustomerInformation", "NotifyDERAlarm", "NotifyDERStartStop",
 		"NotifyDisplayMessages", "NotifyEVChargingNeeds",

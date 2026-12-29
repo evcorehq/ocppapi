@@ -743,6 +743,122 @@ func (CertificateSigningUseEnumType) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{10}
 }
 
+// CertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
+// section 3.11). OCSP or CRL status of certificate.
+type CertificateStatusEnumType int32
+
+const (
+	// Not a spec value.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED CertificateStatusEnumType = 0
+	// Certificate has not been revoked.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_GOOD CertificateStatusEnumType = 1
+	// Certificate has been revoked.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_REVOKED CertificateStatusEnumType = 2
+	// Certificate is unknown.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_UNKNOWN CertificateStatusEnumType = 3
+	// The request to OCSP responder or CRL distribution point failed.
+	CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_FAILED CertificateStatusEnumType = 4
+)
+
+// Enum value maps for CertificateStatusEnumType.
+var (
+	CertificateStatusEnumType_name = map[int32]string{
+		0: "CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED",
+		1: "CERTIFICATE_STATUS_ENUM_TYPE_GOOD",
+		2: "CERTIFICATE_STATUS_ENUM_TYPE_REVOKED",
+		3: "CERTIFICATE_STATUS_ENUM_TYPE_UNKNOWN",
+		4: "CERTIFICATE_STATUS_ENUM_TYPE_FAILED",
+	}
+	CertificateStatusEnumType_value = map[string]int32{
+		"CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED": 0,
+		"CERTIFICATE_STATUS_ENUM_TYPE_GOOD":        1,
+		"CERTIFICATE_STATUS_ENUM_TYPE_REVOKED":     2,
+		"CERTIFICATE_STATUS_ENUM_TYPE_UNKNOWN":     3,
+		"CERTIFICATE_STATUS_ENUM_TYPE_FAILED":      4,
+	}
+)
+
+func (x CertificateStatusEnumType) Enum() *CertificateStatusEnumType {
+	p := new(CertificateStatusEnumType)
+	*p = x
+	return p
+}
+
+func (x CertificateStatusEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[11].Descriptor()
+}
+
+func (CertificateStatusEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[11]
+}
+
+func (x CertificateStatusEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CertificateStatusEnumType.Descriptor instead.
+func (CertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{11}
+}
+
+// CertificateStatusSourceEnumType is an enumeration (OCPP 2.1 Part 2,
+// Datatypes, section 3.12). Source of certificate status, OCSP or CRL.
+type CertificateStatusSourceEnumType int32
+
+const (
+	// Not a spec value.
+	CertificateStatusSourceEnumType_CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED CertificateStatusSourceEnumType = 0
+	// Checked in a certificate revocation list.
+	CertificateStatusSourceEnumType_CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_CRL CertificateStatusSourceEnumType = 1
+	// Checked via OCSP request.
+	CertificateStatusSourceEnumType_CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_OCSP CertificateStatusSourceEnumType = 2
+)
+
+// Enum value maps for CertificateStatusSourceEnumType.
+var (
+	CertificateStatusSourceEnumType_name = map[int32]string{
+		0: "CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED",
+		1: "CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_CRL",
+		2: "CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_OCSP",
+	}
+	CertificateStatusSourceEnumType_value = map[string]int32{
+		"CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED": 0,
+		"CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_CRL":         1,
+		"CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_OCSP":        2,
+	}
+)
+
+func (x CertificateStatusSourceEnumType) Enum() *CertificateStatusSourceEnumType {
+	p := new(CertificateStatusSourceEnumType)
+	*p = x
+	return p
+}
+
+func (x CertificateStatusSourceEnumType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CertificateStatusSourceEnumType) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[12].Descriptor()
+}
+
+func (CertificateStatusSourceEnumType) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[12]
+}
+
+func (x CertificateStatusSourceEnumType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CertificateStatusSourceEnumType.Descriptor instead.
+func (CertificateStatusSourceEnumType) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{12}
+}
+
 // ChangeAvailabilityStatusEnumType is an enumeration (OCPP 2.1 Part 2,
 // Datatypes, section 3.13). This indicates whether the Charging Station is
 // able to perform the availability change.
@@ -787,11 +903,11 @@ func (x ChangeAvailabilityStatusEnumType) String() string {
 }
 
 func (ChangeAvailabilityStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[11].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[13].Descriptor()
 }
 
 func (ChangeAvailabilityStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[11]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[13]
 }
 
 func (x ChangeAvailabilityStatusEnumType) Number() protoreflect.EnumNumber {
@@ -800,7 +916,7 @@ func (x ChangeAvailabilityStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChangeAvailabilityStatusEnumType.Descriptor instead.
 func (ChangeAvailabilityStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{13}
 }
 
 // ChargingProfileKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -858,11 +974,11 @@ func (x ChargingProfileKindEnumType) String() string {
 }
 
 func (ChargingProfileKindEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[12].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[14].Descriptor()
 }
 
 func (ChargingProfileKindEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[12]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[14]
 }
 
 func (x ChargingProfileKindEnumType) Number() protoreflect.EnumNumber {
@@ -871,7 +987,7 @@ func (x ChargingProfileKindEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingProfileKindEnumType.Descriptor instead.
 func (ChargingProfileKindEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{14}
 }
 
 // ChargingProfilePurposeEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -943,11 +1059,11 @@ func (x ChargingProfilePurposeEnumType) String() string {
 }
 
 func (ChargingProfilePurposeEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[13].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[15].Descriptor()
 }
 
 func (ChargingProfilePurposeEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[13]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[15]
 }
 
 func (x ChargingProfilePurposeEnumType) Number() protoreflect.EnumNumber {
@@ -956,7 +1072,7 @@ func (x ChargingProfilePurposeEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingProfilePurposeEnumType.Descriptor instead.
 func (ChargingProfilePurposeEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{13}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{15}
 }
 
 // ChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -998,11 +1114,11 @@ func (x ChargingProfileStatusEnumType) String() string {
 }
 
 func (ChargingProfileStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[14].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[16].Descriptor()
 }
 
 func (ChargingProfileStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[14]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[16]
 }
 
 func (x ChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1011,7 +1127,7 @@ func (x ChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingProfileStatusEnumType.Descriptor instead.
 func (ChargingProfileStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{14}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{16}
 }
 
 // ChargingRateUnitEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1061,11 +1177,11 @@ func (x ChargingRateUnitEnumType) String() string {
 }
 
 func (ChargingRateUnitEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[15].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[17].Descriptor()
 }
 
 func (ChargingRateUnitEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[15]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[17]
 }
 
 func (x ChargingRateUnitEnumType) Number() protoreflect.EnumNumber {
@@ -1074,7 +1190,7 @@ func (x ChargingRateUnitEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingRateUnitEnumType.Descriptor instead.
 func (ChargingRateUnitEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{15}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{17}
 }
 
 // ChargingStateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1137,11 +1253,11 @@ func (x ChargingStateEnumType) String() string {
 }
 
 func (ChargingStateEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[16].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[18].Descriptor()
 }
 
 func (ChargingStateEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[16]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[18]
 }
 
 func (x ChargingStateEnumType) Number() protoreflect.EnumNumber {
@@ -1150,7 +1266,7 @@ func (x ChargingStateEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingStateEnumType.Descriptor instead.
 func (ChargingStateEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{16}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{18}
 }
 
 // ClearCacheStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1192,11 +1308,11 @@ func (x ClearCacheStatusEnumType) String() string {
 }
 
 func (ClearCacheStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[17].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[19].Descriptor()
 }
 
 func (ClearCacheStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[17]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[19]
 }
 
 func (x ClearCacheStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1205,7 +1321,7 @@ func (x ClearCacheStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ClearCacheStatusEnumType.Descriptor instead.
 func (ClearCacheStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{17}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{19}
 }
 
 // ClearChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -1247,11 +1363,11 @@ func (x ClearChargingProfileStatusEnumType) String() string {
 }
 
 func (ClearChargingProfileStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[18].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[20].Descriptor()
 }
 
 func (ClearChargingProfileStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[18]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[20]
 }
 
 func (x ClearChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1260,7 +1376,7 @@ func (x ClearChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ClearChargingProfileStatusEnumType.Descriptor instead.
 func (ClearChargingProfileStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{18}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{20}
 }
 
 // ClearMessageStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1306,11 +1422,11 @@ func (x ClearMessageStatusEnumType) String() string {
 }
 
 func (ClearMessageStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[19].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[21].Descriptor()
 }
 
 func (ClearMessageStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[19]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[21]
 }
 
 func (x ClearMessageStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1319,7 +1435,7 @@ func (x ClearMessageStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ClearMessageStatusEnumType.Descriptor instead.
 func (ClearMessageStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{19}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{21}
 }
 
 // ClearMonitoringStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -1365,11 +1481,11 @@ func (x ClearMonitoringStatusEnumType) String() string {
 }
 
 func (ClearMonitoringStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[20].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[22].Descriptor()
 }
 
 func (ClearMonitoringStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[20]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[22]
 }
 
 func (x ClearMonitoringStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1378,7 +1494,7 @@ func (x ClearMonitoringStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ClearMonitoringStatusEnumType.Descriptor instead.
 func (ClearMonitoringStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{20}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{22}
 }
 
 // ComponentCriterionEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1427,11 +1543,11 @@ func (x ComponentCriterionEnumType) String() string {
 }
 
 func (ComponentCriterionEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[21].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[23].Descriptor()
 }
 
 func (ComponentCriterionEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[21]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[23]
 }
 
 func (x ComponentCriterionEnumType) Number() protoreflect.EnumNumber {
@@ -1440,7 +1556,7 @@ func (x ComponentCriterionEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ComponentCriterionEnumType.Descriptor instead.
 func (ComponentCriterionEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{21}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{23}
 }
 
 // ConnectorStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1502,11 +1618,11 @@ func (x ConnectorStatusEnumType) String() string {
 }
 
 func (ConnectorStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[22].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[24].Descriptor()
 }
 
 func (ConnectorStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[22]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[24]
 }
 
 func (x ConnectorStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1515,7 +1631,7 @@ func (x ConnectorStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ConnectorStatusEnumType.Descriptor instead.
 func (ConnectorStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{22}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{24}
 }
 
 // ControlModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -1560,11 +1676,11 @@ func (x ControlModeEnumType) String() string {
 }
 
 func (ControlModeEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[23].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[25].Descriptor()
 }
 
 func (ControlModeEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[23]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[25]
 }
 
 func (x ControlModeEnumType) Number() protoreflect.EnumNumber {
@@ -1573,7 +1689,7 @@ func (x ControlModeEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ControlModeEnumType.Descriptor instead.
 func (ControlModeEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{23}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{25}
 }
 
 // CostDimensionEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1640,11 +1756,11 @@ func (x CostDimensionEnumType) String() string {
 }
 
 func (CostDimensionEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[24].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[26].Descriptor()
 }
 
 func (CostDimensionEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[24]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[26]
 }
 
 func (x CostDimensionEnumType) Number() protoreflect.EnumNumber {
@@ -1653,7 +1769,7 @@ func (x CostDimensionEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CostDimensionEnumType.Descriptor instead.
 func (CostDimensionEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{24}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{26}
 }
 
 // CostKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -1700,11 +1816,11 @@ func (x CostKindEnumType) String() string {
 }
 
 func (CostKindEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[25].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[27].Descriptor()
 }
 
 func (CostKindEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[25]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[27]
 }
 
 func (x CostKindEnumType) Number() protoreflect.EnumNumber {
@@ -1713,7 +1829,7 @@ func (x CostKindEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CostKindEnumType.Descriptor instead.
 func (CostKindEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{25}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{27}
 }
 
 // CustomerInformationStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -1760,11 +1876,11 @@ func (x CustomerInformationStatusEnumType) String() string {
 }
 
 func (CustomerInformationStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[26].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[28].Descriptor()
 }
 
 func (CustomerInformationStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[26]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[28]
 }
 
 func (x CustomerInformationStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1773,7 +1889,7 @@ func (x CustomerInformationStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CustomerInformationStatusEnumType.Descriptor instead.
 func (CustomerInformationStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{26}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{28}
 }
 
 // DataEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.29).
@@ -1838,11 +1954,11 @@ func (x DataEnumType) String() string {
 }
 
 func (DataEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[27].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[29].Descriptor()
 }
 
 func (DataEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[27]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[29]
 }
 
 func (x DataEnumType) Number() protoreflect.EnumNumber {
@@ -1851,7 +1967,7 @@ func (x DataEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DataEnumType.Descriptor instead.
 func (DataEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{27}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{29}
 }
 
 // DataTransferStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -1900,11 +2016,11 @@ func (x DataTransferStatusEnumType) String() string {
 }
 
 func (DataTransferStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[28].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[30].Descriptor()
 }
 
 func (DataTransferStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[28]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[30]
 }
 
 func (x DataTransferStatusEnumType) Number() protoreflect.EnumNumber {
@@ -1913,7 +2029,7 @@ func (x DataTransferStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DataTransferStatusEnumType.Descriptor instead.
 func (DataTransferStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{28}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{30}
 }
 
 // DayOfWeekEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -1974,11 +2090,11 @@ func (x DayOfWeekEnumType) String() string {
 }
 
 func (DayOfWeekEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[29].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[31].Descriptor()
 }
 
 func (DayOfWeekEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[29]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[31]
 }
 
 func (x DayOfWeekEnumType) Number() protoreflect.EnumNumber {
@@ -1987,7 +2103,7 @@ func (x DayOfWeekEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DayOfWeekEnumType.Descriptor instead.
 func (DayOfWeekEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{29}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{31}
 }
 
 // DeleteCertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -2035,11 +2151,11 @@ func (x DeleteCertificateStatusEnumType) String() string {
 }
 
 func (DeleteCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[30].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[32].Descriptor()
 }
 
 func (DeleteCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[30]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[32]
 }
 
 func (x DeleteCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2048,7 +2164,7 @@ func (x DeleteCertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DeleteCertificateStatusEnumType.Descriptor instead.
 func (DeleteCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{30}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{32}
 }
 
 // DERControlEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -2171,11 +2287,11 @@ func (x DERControlEnumType) String() string {
 }
 
 func (DERControlEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[31].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[33].Descriptor()
 }
 
 func (DERControlEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[31]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[33]
 }
 
 func (x DERControlEnumType) Number() protoreflect.EnumNumber {
@@ -2184,7 +2300,7 @@ func (x DERControlEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DERControlEnumType.Descriptor instead.
 func (DERControlEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{31}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{33}
 }
 
 // DERControlStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2233,11 +2349,11 @@ func (x DERControlStatusEnumType) String() string {
 }
 
 func (DERControlStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[32].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[34].Descriptor()
 }
 
 func (DERControlStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[32]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[34]
 }
 
 func (x DERControlStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2246,7 +2362,7 @@ func (x DERControlStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DERControlStatusEnumType.Descriptor instead.
 func (DERControlStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{32}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{34}
 }
 
 // DERUnitEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -2303,11 +2419,11 @@ func (x DERUnitEnumType) String() string {
 }
 
 func (DERUnitEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[33].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[35].Descriptor()
 }
 
 func (DERUnitEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[33]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[35]
 }
 
 func (x DERUnitEnumType) Number() protoreflect.EnumNumber {
@@ -2316,7 +2432,7 @@ func (x DERUnitEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DERUnitEnumType.Descriptor instead.
 func (DERUnitEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{33}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{35}
 }
 
 // DisplayMessageStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2381,11 +2497,11 @@ func (x DisplayMessageStatusEnumType) String() string {
 }
 
 func (DisplayMessageStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[34].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[36].Descriptor()
 }
 
 func (DisplayMessageStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[34]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[36]
 }
 
 func (x DisplayMessageStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2394,7 +2510,7 @@ func (x DisplayMessageStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DisplayMessageStatusEnumType.Descriptor instead.
 func (DisplayMessageStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{34}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{36}
 }
 
 // EnergyTransferModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2472,11 +2588,11 @@ func (x EnergyTransferModeEnumType) String() string {
 }
 
 func (EnergyTransferModeEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[35].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[37].Descriptor()
 }
 
 func (EnergyTransferModeEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[35]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[37]
 }
 
 func (x EnergyTransferModeEnumType) Number() protoreflect.EnumNumber {
@@ -2485,7 +2601,7 @@ func (x EnergyTransferModeEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EnergyTransferModeEnumType.Descriptor instead.
 func (EnergyTransferModeEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{35}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{37}
 }
 
 // EventNotificationEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2536,11 +2652,11 @@ func (x EventNotificationEnumType) String() string {
 }
 
 func (EventNotificationEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[36].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[38].Descriptor()
 }
 
 func (EventNotificationEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[36]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[38]
 }
 
 func (x EventNotificationEnumType) Number() protoreflect.EnumNumber {
@@ -2549,7 +2665,7 @@ func (x EventNotificationEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EventNotificationEnumType.Descriptor instead.
 func (EventNotificationEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{36}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{38}
 }
 
 // EventTriggerEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -2596,11 +2712,11 @@ func (x EventTriggerEnumType) String() string {
 }
 
 func (EventTriggerEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[37].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[39].Descriptor()
 }
 
 func (EventTriggerEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[37]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[39]
 }
 
 func (x EventTriggerEnumType) Number() protoreflect.EnumNumber {
@@ -2609,7 +2725,7 @@ func (x EventTriggerEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EventTriggerEnumType.Descriptor instead.
 func (EventTriggerEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{37}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{39}
 }
 
 // EvseKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -2650,11 +2766,11 @@ func (x EvseKindEnumType) String() string {
 }
 
 func (EvseKindEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[38].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[40].Descriptor()
 }
 
 func (EvseKindEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[38]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[40]
 }
 
 func (x EvseKindEnumType) Number() protoreflect.EnumNumber {
@@ -2663,7 +2779,7 @@ func (x EvseKindEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EvseKindEnumType.Descriptor instead.
 func (EvseKindEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{38}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{40}
 }
 
 // FirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2765,11 +2881,11 @@ func (x FirmwareStatusEnumType) String() string {
 }
 
 func (FirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[39].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[41].Descriptor()
 }
 
 func (FirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[39]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[41]
 }
 
 func (x FirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2778,7 +2894,7 @@ func (x FirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FirmwareStatusEnumType.Descriptor instead.
 func (FirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{39}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{41}
 }
 
 // GenericDeviceModelStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -2828,11 +2944,11 @@ func (x GenericDeviceModelStatusEnumType) String() string {
 }
 
 func (GenericDeviceModelStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[40].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[42].Descriptor()
 }
 
 func (GenericDeviceModelStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[40]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[42]
 }
 
 func (x GenericDeviceModelStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2841,7 +2957,7 @@ func (x GenericDeviceModelStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GenericDeviceModelStatusEnumType.Descriptor instead.
 func (GenericDeviceModelStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{40}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{42}
 }
 
 // GenericStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2882,11 +2998,11 @@ func (x GenericStatusEnumType) String() string {
 }
 
 func (GenericStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[41].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[43].Descriptor()
 }
 
 func (GenericStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[41]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[43]
 }
 
 func (x GenericStatusEnumType) Number() protoreflect.EnumNumber {
@@ -2895,7 +3011,7 @@ func (x GenericStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GenericStatusEnumType.Descriptor instead.
 func (GenericStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{41}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{43}
 }
 
 // GetCertificateIdUseEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -2954,11 +3070,11 @@ func (x GetCertificateIdUseEnumType) String() string {
 }
 
 func (GetCertificateIdUseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[42].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[44].Descriptor()
 }
 
 func (GetCertificateIdUseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[42]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[44]
 }
 
 func (x GetCertificateIdUseEnumType) Number() protoreflect.EnumNumber {
@@ -2967,7 +3083,7 @@ func (x GetCertificateIdUseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetCertificateIdUseEnumType.Descriptor instead.
 func (GetCertificateIdUseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{42}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{44}
 }
 
 // GetCertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -3009,11 +3125,11 @@ func (x GetCertificateStatusEnumType) String() string {
 }
 
 func (GetCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[43].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[45].Descriptor()
 }
 
 func (GetCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[43]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[45]
 }
 
 func (x GetCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3022,7 +3138,7 @@ func (x GetCertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetCertificateStatusEnumType.Descriptor instead.
 func (GetCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{43}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{45}
 }
 
 // GetChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3066,11 +3182,11 @@ func (x GetChargingProfileStatusEnumType) String() string {
 }
 
 func (GetChargingProfileStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[44].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[46].Descriptor()
 }
 
 func (GetChargingProfileStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[44]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[46]
 }
 
 func (x GetChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3079,7 +3195,7 @@ func (x GetChargingProfileStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetChargingProfileStatusEnumType.Descriptor instead.
 func (GetChargingProfileStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{44}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{46}
 }
 
 // GetDisplayMessagesStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3124,11 +3240,11 @@ func (x GetDisplayMessagesStatusEnumType) String() string {
 }
 
 func (GetDisplayMessagesStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[45].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[47].Descriptor()
 }
 
 func (GetDisplayMessagesStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[45]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[47]
 }
 
 func (x GetDisplayMessagesStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3137,7 +3253,7 @@ func (x GetDisplayMessagesStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetDisplayMessagesStatusEnumType.Descriptor instead.
 func (GetDisplayMessagesStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{45}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{47}
 }
 
 // GetInstalledCertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3179,11 +3295,11 @@ func (x GetInstalledCertificateStatusEnumType) String() string {
 }
 
 func (GetInstalledCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[46].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[48].Descriptor()
 }
 
 func (GetInstalledCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[46]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[48]
 }
 
 func (x GetInstalledCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3192,7 +3308,7 @@ func (x GetInstalledCertificateStatusEnumType) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use GetInstalledCertificateStatusEnumType.Descriptor instead.
 func (GetInstalledCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{46}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{48}
 }
 
 // GetVariableStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -3245,11 +3361,11 @@ func (x GetVariableStatusEnumType) String() string {
 }
 
 func (GetVariableStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[47].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[49].Descriptor()
 }
 
 func (GetVariableStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[47]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[49]
 }
 
 func (x GetVariableStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3258,7 +3374,7 @@ func (x GetVariableStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetVariableStatusEnumType.Descriptor instead.
 func (GetVariableStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{47}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{49}
 }
 
 // GridEventFaultEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -3335,11 +3451,11 @@ func (x GridEventFaultEnumType) String() string {
 }
 
 func (GridEventFaultEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[48].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[50].Descriptor()
 }
 
 func (GridEventFaultEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[48]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[50]
 }
 
 func (x GridEventFaultEnumType) Number() protoreflect.EnumNumber {
@@ -3348,7 +3464,7 @@ func (x GridEventFaultEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GridEventFaultEnumType.Descriptor instead.
 func (GridEventFaultEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{48}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{50}
 }
 
 // HashAlgorithmEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -3393,11 +3509,11 @@ func (x HashAlgorithmEnumType) String() string {
 }
 
 func (HashAlgorithmEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[49].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[51].Descriptor()
 }
 
 func (HashAlgorithmEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[49]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[51]
 }
 
 func (x HashAlgorithmEnumType) Number() protoreflect.EnumNumber {
@@ -3406,7 +3522,7 @@ func (x HashAlgorithmEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use HashAlgorithmEnumType.Descriptor instead.
 func (HashAlgorithmEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{49}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{51}
 }
 
 // InstallCertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3454,11 +3570,11 @@ func (x InstallCertificateStatusEnumType) String() string {
 }
 
 func (InstallCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[50].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[52].Descriptor()
 }
 
 func (InstallCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[50]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[52]
 }
 
 func (x InstallCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3467,7 +3583,7 @@ func (x InstallCertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstallCertificateStatusEnumType.Descriptor instead.
 func (InstallCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{50}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{52}
 }
 
 // InstallCertificateUseEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3525,11 +3641,11 @@ func (x InstallCertificateUseEnumType) String() string {
 }
 
 func (InstallCertificateUseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[51].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[53].Descriptor()
 }
 
 func (InstallCertificateUseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[51]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[53]
 }
 
 func (x InstallCertificateUseEnumType) Number() protoreflect.EnumNumber {
@@ -3538,7 +3654,7 @@ func (x InstallCertificateUseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstallCertificateUseEnumType.Descriptor instead.
 func (InstallCertificateUseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{51}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{53}
 }
 
 // IslandingDetectionEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -3631,11 +3747,11 @@ func (x IslandingDetectionEnumType) String() string {
 }
 
 func (IslandingDetectionEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[52].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[54].Descriptor()
 }
 
 func (IslandingDetectionEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[52]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[54]
 }
 
 func (x IslandingDetectionEnumType) Number() protoreflect.EnumNumber {
@@ -3644,7 +3760,7 @@ func (x IslandingDetectionEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IslandingDetectionEnumType.Descriptor instead.
 func (IslandingDetectionEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{52}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{54}
 }
 
 // Iso15118EVCertificateStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -3687,11 +3803,11 @@ func (x Iso15118EVCertificateStatusEnumType) String() string {
 }
 
 func (Iso15118EVCertificateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[53].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[55].Descriptor()
 }
 
 func (Iso15118EVCertificateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[53]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[55]
 }
 
 func (x Iso15118EVCertificateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3700,7 +3816,7 @@ func (x Iso15118EVCertificateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Iso15118EVCertificateStatusEnumType.Descriptor instead.
 func (Iso15118EVCertificateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{53}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{55}
 }
 
 // LocationEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -3763,11 +3879,11 @@ func (x LocationEnumType) String() string {
 }
 
 func (LocationEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[54].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[56].Descriptor()
 }
 
 func (LocationEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[54]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[56]
 }
 
 func (x LocationEnumType) Number() protoreflect.EnumNumber {
@@ -3776,7 +3892,7 @@ func (x LocationEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LocationEnumType.Descriptor instead.
 func (LocationEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{54}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{56}
 }
 
 // LogEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.57).
@@ -3822,11 +3938,11 @@ func (x LogEnumType) String() string {
 }
 
 func (LogEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[55].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[57].Descriptor()
 }
 
 func (LogEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[55]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[57]
 }
 
 func (x LogEnumType) Number() protoreflect.EnumNumber {
@@ -3835,7 +3951,7 @@ func (x LogEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LogEnumType.Descriptor instead.
 func (LogEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{55}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{57}
 }
 
 // LogStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -3883,11 +3999,11 @@ func (x LogStatusEnumType) String() string {
 }
 
 func (LogStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[56].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[58].Descriptor()
 }
 
 func (LogStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[56]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[58]
 }
 
 func (x LogStatusEnumType) Number() protoreflect.EnumNumber {
@@ -3896,7 +4012,7 @@ func (x LogStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LogStatusEnumType.Descriptor instead.
 func (LogStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{56}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{58}
 }
 
 // MeasurandEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -4201,11 +4317,11 @@ func (x MeasurandEnumType) String() string {
 }
 
 func (MeasurandEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[57].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[59].Descriptor()
 }
 
 func (MeasurandEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[57]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[59]
 }
 
 func (x MeasurandEnumType) Number() protoreflect.EnumNumber {
@@ -4214,7 +4330,7 @@ func (x MeasurandEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MeasurandEnumType.Descriptor instead.
 func (MeasurandEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{57}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{59}
 }
 
 // MessageFormatEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4270,11 +4386,11 @@ func (x MessageFormatEnumType) String() string {
 }
 
 func (MessageFormatEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[58].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[60].Descriptor()
 }
 
 func (MessageFormatEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[58]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[60]
 }
 
 func (x MessageFormatEnumType) Number() protoreflect.EnumNumber {
@@ -4283,7 +4399,7 @@ func (x MessageFormatEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MessageFormatEnumType.Descriptor instead.
 func (MessageFormatEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{58}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{60}
 }
 
 // MessagePriorityEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4332,11 +4448,11 @@ func (x MessagePriorityEnumType) String() string {
 }
 
 func (MessagePriorityEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[59].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[61].Descriptor()
 }
 
 func (MessagePriorityEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[59]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[61]
 }
 
 func (x MessagePriorityEnumType) Number() protoreflect.EnumNumber {
@@ -4345,7 +4461,7 @@ func (x MessagePriorityEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MessagePriorityEnumType.Descriptor instead.
 func (MessagePriorityEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{59}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{61}
 }
 
 // MessageStateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -4406,11 +4522,11 @@ func (x MessageStateEnumType) String() string {
 }
 
 func (MessageStateEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[60].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[62].Descriptor()
 }
 
 func (MessageStateEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[60]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[62]
 }
 
 func (x MessageStateEnumType) Number() protoreflect.EnumNumber {
@@ -4419,7 +4535,7 @@ func (x MessageStateEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MessageStateEnumType.Descriptor instead.
 func (MessageStateEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{60}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{62}
 }
 
 // MobilityNeedsModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4464,11 +4580,11 @@ func (x MobilityNeedsModeEnumType) String() string {
 }
 
 func (MobilityNeedsModeEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[61].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[63].Descriptor()
 }
 
 func (MobilityNeedsModeEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[61]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[63]
 }
 
 func (x MobilityNeedsModeEnumType) Number() protoreflect.EnumNumber {
@@ -4477,7 +4593,7 @@ func (x MobilityNeedsModeEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MobilityNeedsModeEnumType.Descriptor instead.
 func (MobilityNeedsModeEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{61}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{63}
 }
 
 // MonitorEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -4560,11 +4676,11 @@ func (x MonitorEnumType) String() string {
 }
 
 func (MonitorEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[62].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[64].Descriptor()
 }
 
 func (MonitorEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[62]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[64]
 }
 
 func (x MonitorEnumType) Number() protoreflect.EnumNumber {
@@ -4573,7 +4689,7 @@ func (x MonitorEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MonitorEnumType.Descriptor instead.
 func (MonitorEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{62}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{64}
 }
 
 // MonitoringBaseEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4620,11 +4736,11 @@ func (x MonitoringBaseEnumType) String() string {
 }
 
 func (MonitoringBaseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[63].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[65].Descriptor()
 }
 
 func (MonitoringBaseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[63]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[65]
 }
 
 func (x MonitoringBaseEnumType) Number() protoreflect.EnumNumber {
@@ -4633,7 +4749,7 @@ func (x MonitoringBaseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MonitoringBaseEnumType.Descriptor instead.
 func (MonitoringBaseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{63}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{65}
 }
 
 // MonitoringCriterionEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4680,11 +4796,11 @@ func (x MonitoringCriterionEnumType) String() string {
 }
 
 func (MonitoringCriterionEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[64].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[66].Descriptor()
 }
 
 func (MonitoringCriterionEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[64]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[66]
 }
 
 func (x MonitoringCriterionEnumType) Number() protoreflect.EnumNumber {
@@ -4693,7 +4809,7 @@ func (x MonitoringCriterionEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MonitoringCriterionEnumType.Descriptor instead.
 func (MonitoringCriterionEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{64}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{66}
 }
 
 // MutabilityEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -4739,11 +4855,11 @@ func (x MutabilityEnumType) String() string {
 }
 
 func (MutabilityEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[65].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[67].Descriptor()
 }
 
 func (MutabilityEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[65]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[67]
 }
 
 func (x MutabilityEnumType) Number() protoreflect.EnumNumber {
@@ -4752,7 +4868,7 @@ func (x MutabilityEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MutabilityEnumType.Descriptor instead.
 func (MutabilityEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{65}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{67}
 }
 
 // NotifyAllowedEnergyTransferStatusEnumType is an enumeration (OCPP 2.1 Part
@@ -4794,11 +4910,11 @@ func (x NotifyAllowedEnergyTransferStatusEnumType) String() string {
 }
 
 func (NotifyAllowedEnergyTransferStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[66].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[68].Descriptor()
 }
 
 func (NotifyAllowedEnergyTransferStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[66]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[68]
 }
 
 func (x NotifyAllowedEnergyTransferStatusEnumType) Number() protoreflect.EnumNumber {
@@ -4807,7 +4923,7 @@ func (x NotifyAllowedEnergyTransferStatusEnumType) Number() protoreflect.EnumNum
 
 // Deprecated: Use NotifyAllowedEnergyTransferStatusEnumType.Descriptor instead.
 func (NotifyAllowedEnergyTransferStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{66}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{68}
 }
 
 // NotifyEVChargingNeedsStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -4864,11 +4980,11 @@ func (x NotifyEVChargingNeedsStatusEnumType) String() string {
 }
 
 func (NotifyEVChargingNeedsStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[67].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[69].Descriptor()
 }
 
 func (NotifyEVChargingNeedsStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[67]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[69]
 }
 
 func (x NotifyEVChargingNeedsStatusEnumType) Number() protoreflect.EnumNumber {
@@ -4877,7 +4993,7 @@ func (x NotifyEVChargingNeedsStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NotifyEVChargingNeedsStatusEnumType.Descriptor instead.
 func (NotifyEVChargingNeedsStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{67}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{69}
 }
 
 // OCPPInterfaceEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -4948,11 +5064,11 @@ func (x OCPPInterfaceEnumType) String() string {
 }
 
 func (OCPPInterfaceEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[68].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[70].Descriptor()
 }
 
 func (OCPPInterfaceEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[68]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[70]
 }
 
 func (x OCPPInterfaceEnumType) Number() protoreflect.EnumNumber {
@@ -4961,7 +5077,7 @@ func (x OCPPInterfaceEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OCPPInterfaceEnumType.Descriptor instead.
 func (OCPPInterfaceEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{68}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{70}
 }
 
 // OCPPTransportEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5004,11 +5120,11 @@ func (x OCPPTransportEnumType) String() string {
 }
 
 func (OCPPTransportEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[69].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[71].Descriptor()
 }
 
 func (OCPPTransportEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[69]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[71]
 }
 
 func (x OCPPTransportEnumType) Number() protoreflect.EnumNumber {
@@ -5017,7 +5133,7 @@ func (x OCPPTransportEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OCPPTransportEnumType.Descriptor instead.
 func (OCPPTransportEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{69}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{71}
 }
 
 // OCPPVersionEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -5077,11 +5193,11 @@ func (x OCPPVersionEnumType) String() string {
 }
 
 func (OCPPVersionEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[70].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[72].Descriptor()
 }
 
 func (OCPPVersionEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[70]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[72]
 }
 
 func (x OCPPVersionEnumType) Number() protoreflect.EnumNumber {
@@ -5090,7 +5206,7 @@ func (x OCPPVersionEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OCPPVersionEnumType.Descriptor instead.
 func (OCPPVersionEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{70}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{72}
 }
 
 // OperationalStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5132,11 +5248,11 @@ func (x OperationalStatusEnumType) String() string {
 }
 
 func (OperationalStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[71].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[73].Descriptor()
 }
 
 func (OperationalStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[71]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[73]
 }
 
 func (x OperationalStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5145,7 +5261,7 @@ func (x OperationalStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OperationalStatusEnumType.Descriptor instead.
 func (OperationalStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{71}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{73}
 }
 
 // OperationModeEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5215,11 +5331,11 @@ func (x OperationModeEnumType) String() string {
 }
 
 func (OperationModeEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[72].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[74].Descriptor()
 }
 
 func (OperationModeEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[72]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[74]
 }
 
 func (x OperationModeEnumType) Number() protoreflect.EnumNumber {
@@ -5228,7 +5344,7 @@ func (x OperationModeEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OperationModeEnumType.Descriptor instead.
 func (OperationModeEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{72}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{74}
 }
 
 // PaymentStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5277,11 +5393,11 @@ func (x PaymentStatusEnumType) String() string {
 }
 
 func (PaymentStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[73].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[75].Descriptor()
 }
 
 func (PaymentStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[73]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[75]
 }
 
 func (x PaymentStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5290,7 +5406,7 @@ func (x PaymentStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PaymentStatusEnumType.Descriptor instead.
 func (PaymentStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{73}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{75}
 }
 
 // PhaseEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.77).
@@ -5366,11 +5482,11 @@ func (x PhaseEnumType) String() string {
 }
 
 func (PhaseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[74].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[76].Descriptor()
 }
 
 func (PhaseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[74]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[76]
 }
 
 func (x PhaseEnumType) Number() protoreflect.EnumNumber {
@@ -5379,7 +5495,7 @@ func (x PhaseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PhaseEnumType.Descriptor instead.
 func (PhaseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{74}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{76}
 }
 
 // PowerDuringCessationEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5422,11 +5538,11 @@ func (x PowerDuringCessationEnumType) String() string {
 }
 
 func (PowerDuringCessationEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[75].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[77].Descriptor()
 }
 
 func (PowerDuringCessationEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[75]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[77]
 }
 
 func (x PowerDuringCessationEnumType) Number() protoreflect.EnumNumber {
@@ -5435,7 +5551,7 @@ func (x PowerDuringCessationEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PowerDuringCessationEnumType.Descriptor instead.
 func (PowerDuringCessationEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{75}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{77}
 }
 
 // PreconditioningStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -5487,11 +5603,11 @@ func (x PreconditioningStatusEnumType) String() string {
 }
 
 func (PreconditioningStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[76].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[78].Descriptor()
 }
 
 func (PreconditioningStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[76]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[78]
 }
 
 func (x PreconditioningStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5500,7 +5616,7 @@ func (x PreconditioningStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PreconditioningStatusEnumType.Descriptor instead.
 func (PreconditioningStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{76}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{78}
 }
 
 // PriorityChargingStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -5545,11 +5661,11 @@ func (x PriorityChargingStatusEnumType) String() string {
 }
 
 func (PriorityChargingStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[77].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[79].Descriptor()
 }
 
 func (PriorityChargingStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[77]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[79]
 }
 
 func (x PriorityChargingStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5558,7 +5674,7 @@ func (x PriorityChargingStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PriorityChargingStatusEnumType.Descriptor instead.
 func (PriorityChargingStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{77}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{79}
 }
 
 // PublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5632,11 +5748,11 @@ func (x PublishFirmwareStatusEnumType) String() string {
 }
 
 func (PublishFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[78].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[80].Descriptor()
 }
 
 func (PublishFirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[78]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[80]
 }
 
 func (x PublishFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5645,7 +5761,7 @@ func (x PublishFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PublishFirmwareStatusEnumType.Descriptor instead.
 func (PublishFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{78}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{80}
 }
 
 // ReadingContextEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5711,11 +5827,11 @@ func (x ReadingContextEnumType) String() string {
 }
 
 func (ReadingContextEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[79].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[81].Descriptor()
 }
 
 func (ReadingContextEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[79]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[81]
 }
 
 func (x ReadingContextEnumType) Number() protoreflect.EnumNumber {
@@ -5724,7 +5840,7 @@ func (x ReadingContextEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReadingContextEnumType.Descriptor instead.
 func (ReadingContextEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{79}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{81}
 }
 
 // ReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.83).
@@ -5859,11 +5975,11 @@ func (x ReasonEnumType) String() string {
 }
 
 func (ReasonEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[80].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[82].Descriptor()
 }
 
 func (ReasonEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[80]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[82]
 }
 
 func (x ReasonEnumType) Number() protoreflect.EnumNumber {
@@ -5872,7 +5988,7 @@ func (x ReasonEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReasonEnumType.Descriptor instead.
 func (ReasonEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{80}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{82}
 }
 
 // RecurrencyKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5915,11 +6031,11 @@ func (x RecurrencyKindEnumType) String() string {
 }
 
 func (RecurrencyKindEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[81].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[83].Descriptor()
 }
 
 func (RecurrencyKindEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[81]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[83]
 }
 
 func (x RecurrencyKindEnumType) Number() protoreflect.EnumNumber {
@@ -5928,7 +6044,7 @@ func (x RecurrencyKindEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecurrencyKindEnumType.Descriptor instead.
 func (RecurrencyKindEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{81}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{83}
 }
 
 // RegistrationStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -5976,11 +6092,11 @@ func (x RegistrationStatusEnumType) String() string {
 }
 
 func (RegistrationStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[82].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[84].Descriptor()
 }
 
 func (RegistrationStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[82]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[84]
 }
 
 func (x RegistrationStatusEnumType) Number() protoreflect.EnumNumber {
@@ -5989,7 +6105,7 @@ func (x RegistrationStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RegistrationStatusEnumType.Descriptor instead.
 func (RegistrationStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{82}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{84}
 }
 
 // ReportBaseEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -6048,11 +6164,11 @@ func (x ReportBaseEnumType) String() string {
 }
 
 func (ReportBaseEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[83].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[85].Descriptor()
 }
 
 func (ReportBaseEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[83]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[85]
 }
 
 func (x ReportBaseEnumType) Number() protoreflect.EnumNumber {
@@ -6061,7 +6177,7 @@ func (x ReportBaseEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReportBaseEnumType.Descriptor instead.
 func (ReportBaseEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{83}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{85}
 }
 
 // RequestStartStopStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -6103,11 +6219,11 @@ func (x RequestStartStopStatusEnumType) String() string {
 }
 
 func (RequestStartStopStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[84].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[86].Descriptor()
 }
 
 func (RequestStartStopStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[84]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[86]
 }
 
 func (x RequestStartStopStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6116,7 +6232,7 @@ func (x RequestStartStopStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RequestStartStopStatusEnumType.Descriptor instead.
 func (RequestStartStopStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{84}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{86}
 }
 
 // ReservationUpdateStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -6161,11 +6277,11 @@ func (x ReservationUpdateStatusEnumType) String() string {
 }
 
 func (ReservationUpdateStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[85].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[87].Descriptor()
 }
 
 func (ReservationUpdateStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[85]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[87]
 }
 
 func (x ReservationUpdateStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6174,7 +6290,7 @@ func (x ReservationUpdateStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReservationUpdateStatusEnumType.Descriptor instead.
 func (ReservationUpdateStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{85}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{87}
 }
 
 // ReserveNowStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6231,11 +6347,11 @@ func (x ReserveNowStatusEnumType) String() string {
 }
 
 func (ReserveNowStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[86].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[88].Descriptor()
 }
 
 func (ReserveNowStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[86]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[88]
 }
 
 func (x ReserveNowStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6244,7 +6360,7 @@ func (x ReserveNowStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReserveNowStatusEnumType.Descriptor instead.
 func (ReserveNowStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{86}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{88}
 }
 
 // ResetStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -6292,11 +6408,11 @@ func (x ResetStatusEnumType) String() string {
 }
 
 func (ResetStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[87].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[89].Descriptor()
 }
 
 func (ResetStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[87]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[89]
 }
 
 func (x ResetStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6305,7 +6421,7 @@ func (x ResetStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResetStatusEnumType.Descriptor instead.
 func (ResetStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{87}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{89}
 }
 
 // SetMonitoringStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6363,11 +6479,11 @@ func (x SetMonitoringStatusEnumType) String() string {
 }
 
 func (SetMonitoringStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[88].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[90].Descriptor()
 }
 
 func (SetMonitoringStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[88]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[90]
 }
 
 func (x SetMonitoringStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6376,7 +6492,7 @@ func (x SetMonitoringStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetMonitoringStatusEnumType.Descriptor instead.
 func (SetMonitoringStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{88}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{90}
 }
 
 // SetNetworkProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -6421,11 +6537,11 @@ func (x SetNetworkProfileStatusEnumType) String() string {
 }
 
 func (SetNetworkProfileStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[89].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[91].Descriptor()
 }
 
 func (SetNetworkProfileStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[89]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[91]
 }
 
 func (x SetNetworkProfileStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6434,7 +6550,7 @@ func (x SetNetworkProfileStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetNetworkProfileStatusEnumType.Descriptor instead.
 func (SetNetworkProfileStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{89}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{91}
 }
 
 // SetVariableStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6491,11 +6607,11 @@ func (x SetVariableStatusEnumType) String() string {
 }
 
 func (SetVariableStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[90].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[92].Descriptor()
 }
 
 func (SetVariableStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[90]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[92]
 }
 
 func (x SetVariableStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6504,7 +6620,7 @@ func (x SetVariableStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetVariableStatusEnumType.Descriptor instead.
 func (SetVariableStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{90}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{92}
 }
 
 // TariffChangeStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6561,11 +6677,11 @@ func (x TariffChangeStatusEnumType) String() string {
 }
 
 func (TariffChangeStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[91].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[93].Descriptor()
 }
 
 func (TariffChangeStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[91]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[93]
 }
 
 func (x TariffChangeStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6574,7 +6690,7 @@ func (x TariffChangeStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffChangeStatusEnumType.Descriptor instead.
 func (TariffChangeStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{91}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{93}
 }
 
 // TariffClearStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6619,11 +6735,11 @@ func (x TariffClearStatusEnumType) String() string {
 }
 
 func (TariffClearStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[92].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[94].Descriptor()
 }
 
 func (TariffClearStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[92]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[94]
 }
 
 func (x TariffClearStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6632,7 +6748,7 @@ func (x TariffClearStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffClearStatusEnumType.Descriptor instead.
 func (TariffClearStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{92}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{94}
 }
 
 // TariffCostEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -6677,11 +6793,11 @@ func (x TariffCostEnumType) String() string {
 }
 
 func (TariffCostEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[93].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[95].Descriptor()
 }
 
 func (TariffCostEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[93]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[95]
 }
 
 func (x TariffCostEnumType) Number() protoreflect.EnumNumber {
@@ -6690,7 +6806,7 @@ func (x TariffCostEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffCostEnumType.Descriptor instead.
 func (TariffCostEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{93}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{95}
 }
 
 // TariffGetStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6735,11 +6851,11 @@ func (x TariffGetStatusEnumType) String() string {
 }
 
 func (TariffGetStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[94].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[96].Descriptor()
 }
 
 func (TariffGetStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[94]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[96]
 }
 
 func (x TariffGetStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6748,7 +6864,7 @@ func (x TariffGetStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffGetStatusEnumType.Descriptor instead.
 func (TariffGetStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{94}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{96}
 }
 
 // TariffKindEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -6789,11 +6905,11 @@ func (x TariffKindEnumType) String() string {
 }
 
 func (TariffKindEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[95].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[97].Descriptor()
 }
 
 func (TariffKindEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[95]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[97]
 }
 
 func (x TariffKindEnumType) Number() protoreflect.EnumNumber {
@@ -6802,7 +6918,7 @@ func (x TariffKindEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffKindEnumType.Descriptor instead.
 func (TariffKindEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{95}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{97}
 }
 
 // TariffSetStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6855,11 +6971,11 @@ func (x TariffSetStatusEnumType) String() string {
 }
 
 func (TariffSetStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[96].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[98].Descriptor()
 }
 
 func (TariffSetStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[96]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[98]
 }
 
 func (x TariffSetStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6868,7 +6984,7 @@ func (x TariffSetStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TariffSetStatusEnumType.Descriptor instead.
 func (TariffSetStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{96}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{98}
 }
 
 // TransactionEventEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6916,11 +7032,11 @@ func (x TransactionEventEnumType) String() string {
 }
 
 func (TransactionEventEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[97].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[99].Descriptor()
 }
 
 func (TransactionEventEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[97]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[99]
 }
 
 func (x TransactionEventEnumType) Number() protoreflect.EnumNumber {
@@ -6929,7 +7045,7 @@ func (x TransactionEventEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TransactionEventEnumType.Descriptor instead.
 func (TransactionEventEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{97}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{99}
 }
 
 // TriggerMessageStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -6976,11 +7092,11 @@ func (x TriggerMessageStatusEnumType) String() string {
 }
 
 func (TriggerMessageStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[98].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[100].Descriptor()
 }
 
 func (TriggerMessageStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[98]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[100]
 }
 
 func (x TriggerMessageStatusEnumType) Number() protoreflect.EnumNumber {
@@ -6989,7 +7105,7 @@ func (x TriggerMessageStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TriggerMessageStatusEnumType.Descriptor instead.
 func (TriggerMessageStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{98}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{100}
 }
 
 // TriggerReasonEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -7149,11 +7265,11 @@ func (x TriggerReasonEnumType) String() string {
 }
 
 func (TriggerReasonEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[99].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[101].Descriptor()
 }
 
 func (TriggerReasonEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[99]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[101]
 }
 
 func (x TriggerReasonEnumType) Number() protoreflect.EnumNumber {
@@ -7162,7 +7278,7 @@ func (x TriggerReasonEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TriggerReasonEnumType.Descriptor instead.
 func (TriggerReasonEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{99}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{101}
 }
 
 // UnpublishFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2,
@@ -7207,11 +7323,11 @@ func (x UnpublishFirmwareStatusEnumType) String() string {
 }
 
 func (UnpublishFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[100].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[102].Descriptor()
 }
 
 func (UnpublishFirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[100]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[102]
 }
 
 func (x UnpublishFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -7220,7 +7336,7 @@ func (x UnpublishFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UnpublishFirmwareStatusEnumType.Descriptor instead.
 func (UnpublishFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{100}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{102}
 }
 
 // UpdateEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
@@ -7264,11 +7380,11 @@ func (x UpdateEnumType) String() string {
 }
 
 func (UpdateEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[101].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103].Descriptor()
 }
 
 func (UpdateEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[101]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103]
 }
 
 func (x UpdateEnumType) Number() protoreflect.EnumNumber {
@@ -7277,7 +7393,7 @@ func (x UpdateEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateEnumType.Descriptor instead.
 func (UpdateEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{101}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
 }
 
 // UpdateFirmwareStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -7334,11 +7450,11 @@ func (x UpdateFirmwareStatusEnumType) String() string {
 }
 
 func (UpdateFirmwareStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[102].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104].Descriptor()
 }
 
 func (UpdateFirmwareStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[102]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104]
 }
 
 func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
@@ -7347,7 +7463,7 @@ func (x UpdateFirmwareStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateFirmwareStatusEnumType.Descriptor instead.
 func (UpdateFirmwareStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{102}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
 }
 
 // UploadLogStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
@@ -7414,11 +7530,11 @@ func (x UploadLogStatusEnumType) String() string {
 }
 
 func (UploadLogStatusEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105].Descriptor()
 }
 
 func (UploadLogStatusEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[103]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[105]
 }
 
 func (x UploadLogStatusEnumType) Number() protoreflect.EnumNumber {
@@ -7427,7 +7543,7 @@ func (x UploadLogStatusEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UploadLogStatusEnumType.Descriptor instead.
 func (UploadLogStatusEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{105}
 }
 
 // VPNEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.110).
@@ -7476,11 +7592,11 @@ func (x VPNEnumType) String() string {
 }
 
 func (VPNEnumType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104].Descriptor()
+	return file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106].Descriptor()
 }
 
 func (VPNEnumType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[104]
+	return &file_ocppapi_ocpp21_types_v1_types_proto_enumTypes[106]
 }
 
 func (x VPNEnumType) Number() protoreflect.EnumNumber {
@@ -7489,7 +7605,7 @@ func (x VPNEnumType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VPNEnumType.Descriptor instead.
 func (VPNEnumType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{106}
 }
 
 // AbsolutePriceScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section
@@ -8447,6 +8563,165 @@ func (x *CertificateHashDataType) GetCustomData() string {
 	return ""
 }
 
+// CertificateStatusRequestInfoType is a class (OCPP 2.1 Part 2, Datatypes,
+// section 2.11). Data necessary to request the revocation status of a
+// certificate.
+type CertificateStatusRequestInfoType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Source of status: OCSP, CRL.
+	Source CertificateStatusSourceEnumType `protobuf:"varint,1,opt,name=source,proto3,enum=ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumType" json:"source,omitempty"`
+	// Required. URL(s) of source. At most 5 items. At most 2000 characters.
+	Urls []string `protobuf:"bytes,2,rep,name=urls,proto3" json:"urls,omitempty"`
+	// Required. Hash data of certificate.
+	CertificateHashData *CertificateHashDataType `protobuf:"bytes,3,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
+	// Optional. A CustomDataType, as JSON text.
+	CustomData    *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CertificateStatusRequestInfoType) Reset() {
+	*x = CertificateStatusRequestInfoType{}
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CertificateStatusRequestInfoType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CertificateStatusRequestInfoType) ProtoMessage() {}
+
+func (x *CertificateStatusRequestInfoType) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CertificateStatusRequestInfoType.ProtoReflect.Descriptor instead.
+func (*CertificateStatusRequestInfoType) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CertificateStatusRequestInfoType) GetSource() CertificateStatusSourceEnumType {
+	if x != nil {
+		return x.Source
+	}
+	return CertificateStatusSourceEnumType_CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *CertificateStatusRequestInfoType) GetUrls() []string {
+	if x != nil {
+		return x.Urls
+	}
+	return nil
+}
+
+func (x *CertificateStatusRequestInfoType) GetCertificateHashData() *CertificateHashDataType {
+	if x != nil {
+		return x.CertificateHashData
+	}
+	return nil
+}
+
+func (x *CertificateStatusRequestInfoType) GetCustomData() string {
+	if x != nil && x.CustomData != nil {
+		return *x.CustomData
+	}
+	return ""
+}
+
+// CertificateStatusType is a class (OCPP 2.1 Part 2, Datatypes, section 2.12).
+// Revocation status of certificate.
+type CertificateStatusType struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Source of status: OCSP, CRL.
+	Source CertificateStatusSourceEnumType `protobuf:"varint,1,opt,name=source,proto3,enum=ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumType" json:"source,omitempty"`
+	// Required. Status of certificate: good, revoked or unknown.
+	Status CertificateStatusEnumType `protobuf:"varint,2,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.CertificateStatusEnumType" json:"status,omitempty"`
+	// Required. Until this time the Charging Station should not ask for the
+	// status of the certificate again (M07.FR.10).
+	NextUpdate *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=next_update,json=nextUpdate,proto3" json:"next_update,omitempty"`
+	// Required. Hash data of the certificate.
+	CertificateHashData *CertificateHashDataType `protobuf:"bytes,4,opt,name=certificate_hash_data,json=certificateHashData,proto3" json:"certificate_hash_data,omitempty"`
+	// Optional. A CustomDataType, as JSON text.
+	CustomData    *string `protobuf:"bytes,5,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CertificateStatusType) Reset() {
+	*x = CertificateStatusType{}
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CertificateStatusType) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CertificateStatusType) ProtoMessage() {}
+
+func (x *CertificateStatusType) ProtoReflect() protoreflect.Message {
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CertificateStatusType.ProtoReflect.Descriptor instead.
+func (*CertificateStatusType) Descriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *CertificateStatusType) GetSource() CertificateStatusSourceEnumType {
+	if x != nil {
+		return x.Source
+	}
+	return CertificateStatusSourceEnumType_CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *CertificateStatusType) GetStatus() CertificateStatusEnumType {
+	if x != nil {
+		return x.Status
+	}
+	return CertificateStatusEnumType_CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED
+}
+
+func (x *CertificateStatusType) GetNextUpdate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.NextUpdate
+	}
+	return nil
+}
+
+func (x *CertificateStatusType) GetCertificateHashData() *CertificateHashDataType {
+	if x != nil {
+		return x.CertificateHashData
+	}
+	return nil
+}
+
+func (x *CertificateStatusType) GetCustomData() string {
+	if x != nil && x.CustomData != nil {
+		return *x.CustomData
+	}
+	return ""
+}
+
 // ChargingLimitType is a class (OCPP 2.1 Part 2, Datatypes, section 2.13).
 type ChargingLimitType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -8466,7 +8741,7 @@ type ChargingLimitType struct {
 
 func (x *ChargingLimitType) Reset() {
 	*x = ChargingLimitType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[10]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8478,7 +8753,7 @@ func (x *ChargingLimitType) String() string {
 func (*ChargingLimitType) ProtoMessage() {}
 
 func (x *ChargingLimitType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[10]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8491,7 +8766,7 @@ func (x *ChargingLimitType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingLimitType.ProtoReflect.Descriptor instead.
 func (*ChargingLimitType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ChargingLimitType) GetChargingLimitSource() string {
@@ -8567,7 +8842,7 @@ type ChargingNeedsType struct {
 
 func (x *ChargingNeedsType) Reset() {
 	*x = ChargingNeedsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[11]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8579,7 +8854,7 @@ func (x *ChargingNeedsType) String() string {
 func (*ChargingNeedsType) ProtoMessage() {}
 
 func (x *ChargingNeedsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[11]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8592,7 +8867,7 @@ func (x *ChargingNeedsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingNeedsType.ProtoReflect.Descriptor instead.
 func (*ChargingNeedsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ChargingNeedsType) GetAcChargingParameters() *ACChargingParametersType {
@@ -8695,7 +8970,7 @@ type ChargingPeriodType struct {
 
 func (x *ChargingPeriodType) Reset() {
 	*x = ChargingPeriodType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[12]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8707,7 +8982,7 @@ func (x *ChargingPeriodType) String() string {
 func (*ChargingPeriodType) ProtoMessage() {}
 
 func (x *ChargingPeriodType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[12]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8720,7 +8995,7 @@ func (x *ChargingPeriodType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingPeriodType.ProtoReflect.Descriptor instead.
 func (*ChargingPeriodType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ChargingPeriodType) GetDimensions() []*CostDimensionType {
@@ -8781,7 +9056,7 @@ type ChargingProfileCriterionType struct {
 
 func (x *ChargingProfileCriterionType) Reset() {
 	*x = ChargingProfileCriterionType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[13]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8793,7 +9068,7 @@ func (x *ChargingProfileCriterionType) String() string {
 func (*ChargingProfileCriterionType) ProtoMessage() {}
 
 func (x *ChargingProfileCriterionType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[13]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8806,7 +9081,7 @@ func (x *ChargingProfileCriterionType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingProfileCriterionType.ProtoReflect.Descriptor instead.
 func (*ChargingProfileCriterionType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{13}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ChargingProfileCriterionType) GetChargingProfilePurpose() ChargingProfilePurposeEnumType {
@@ -8920,7 +9195,7 @@ type ChargingProfileType struct {
 
 func (x *ChargingProfileType) Reset() {
 	*x = ChargingProfileType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[14]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8932,7 +9207,7 @@ func (x *ChargingProfileType) String() string {
 func (*ChargingProfileType) ProtoMessage() {}
 
 func (x *ChargingProfileType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[14]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8945,7 +9220,7 @@ func (x *ChargingProfileType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingProfileType.ProtoReflect.Descriptor instead.
 func (*ChargingProfileType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{14}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ChargingProfileType) GetId() int32 {
@@ -9156,7 +9431,7 @@ type ChargingSchedulePeriodType struct {
 
 func (x *ChargingSchedulePeriodType) Reset() {
 	*x = ChargingSchedulePeriodType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[15]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9168,7 +9443,7 @@ func (x *ChargingSchedulePeriodType) String() string {
 func (*ChargingSchedulePeriodType) ProtoMessage() {}
 
 func (x *ChargingSchedulePeriodType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[15]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9181,7 +9456,7 @@ func (x *ChargingSchedulePeriodType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingSchedulePeriodType.ProtoReflect.Descriptor instead.
 func (*ChargingSchedulePeriodType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{15}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ChargingSchedulePeriodType) GetStartPeriod() int32 {
@@ -9405,7 +9680,7 @@ type ChargingScheduleType struct {
 
 func (x *ChargingScheduleType) Reset() {
 	*x = ChargingScheduleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[16]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9417,7 +9692,7 @@ func (x *ChargingScheduleType) String() string {
 func (*ChargingScheduleType) ProtoMessage() {}
 
 func (x *ChargingScheduleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[16]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9430,7 +9705,7 @@ func (x *ChargingScheduleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingScheduleType.ProtoReflect.Descriptor instead.
 func (*ChargingScheduleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{16}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ChargingScheduleType) GetId() int32 {
@@ -9615,7 +9890,7 @@ type ChargingScheduleUpdateType struct {
 
 func (x *ChargingScheduleUpdateType) Reset() {
 	*x = ChargingScheduleUpdateType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[17]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9627,7 +9902,7 @@ func (x *ChargingScheduleUpdateType) String() string {
 func (*ChargingScheduleUpdateType) ProtoMessage() {}
 
 func (x *ChargingScheduleUpdateType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[17]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9640,7 +9915,7 @@ func (x *ChargingScheduleUpdateType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingScheduleUpdateType.ProtoReflect.Descriptor instead.
 func (*ChargingScheduleUpdateType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{17}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ChargingScheduleUpdateType) GetLimit() string {
@@ -9758,7 +10033,7 @@ type ChargingStationType struct {
 
 func (x *ChargingStationType) Reset() {
 	*x = ChargingStationType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[18]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9770,7 +10045,7 @@ func (x *ChargingStationType) String() string {
 func (*ChargingStationType) ProtoMessage() {}
 
 func (x *ChargingStationType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[18]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9783,7 +10058,7 @@ func (x *ChargingStationType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingStationType.ProtoReflect.Descriptor instead.
 func (*ChargingStationType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{18}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ChargingStationType) GetSerialNumber() string {
@@ -9853,7 +10128,7 @@ type ClearChargingProfileType struct {
 
 func (x *ClearChargingProfileType) Reset() {
 	*x = ClearChargingProfileType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[19]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9865,7 +10140,7 @@ func (x *ClearChargingProfileType) String() string {
 func (*ClearChargingProfileType) ProtoMessage() {}
 
 func (x *ClearChargingProfileType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[19]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9878,7 +10153,7 @@ func (x *ClearChargingProfileType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearChargingProfileType.ProtoReflect.Descriptor instead.
 func (*ClearChargingProfileType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{19}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ClearChargingProfileType) GetEvseId() int32 {
@@ -9928,7 +10203,7 @@ type ClearMonitoringResultType struct {
 
 func (x *ClearMonitoringResultType) Reset() {
 	*x = ClearMonitoringResultType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[20]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9940,7 +10215,7 @@ func (x *ClearMonitoringResultType) String() string {
 func (*ClearMonitoringResultType) ProtoMessage() {}
 
 func (x *ClearMonitoringResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[20]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9953,7 +10228,7 @@ func (x *ClearMonitoringResultType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearMonitoringResultType.ProtoReflect.Descriptor instead.
 func (*ClearMonitoringResultType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{20}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ClearMonitoringResultType) GetStatus() ClearMonitoringStatusEnumType {
@@ -10004,7 +10279,7 @@ type ClearTariffsResultType struct {
 
 func (x *ClearTariffsResultType) Reset() {
 	*x = ClearTariffsResultType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[21]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10016,7 +10291,7 @@ func (x *ClearTariffsResultType) String() string {
 func (*ClearTariffsResultType) ProtoMessage() {}
 
 func (x *ClearTariffsResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[21]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10029,7 +10304,7 @@ func (x *ClearTariffsResultType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearTariffsResultType.ProtoReflect.Descriptor instead.
 func (*ClearTariffsResultType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{21}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ClearTariffsResultType) GetStatusInfo() *StatusInfoType {
@@ -10083,7 +10358,7 @@ type ComponentType struct {
 
 func (x *ComponentType) Reset() {
 	*x = ComponentType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[22]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10095,7 +10370,7 @@ func (x *ComponentType) String() string {
 func (*ComponentType) ProtoMessage() {}
 
 func (x *ComponentType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[22]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10108,7 +10383,7 @@ func (x *ComponentType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComponentType.ProtoReflect.Descriptor instead.
 func (*ComponentType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{22}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ComponentType) GetEvse() *EVSEType {
@@ -10156,7 +10431,7 @@ type ComponentVariableType struct {
 
 func (x *ComponentVariableType) Reset() {
 	*x = ComponentVariableType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[23]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10168,7 +10443,7 @@ func (x *ComponentVariableType) String() string {
 func (*ComponentVariableType) ProtoMessage() {}
 
 func (x *ComponentVariableType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[23]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10181,7 +10456,7 @@ func (x *ComponentVariableType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComponentVariableType.ProtoReflect.Descriptor instead.
 func (*ComponentVariableType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{23}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ComponentVariableType) GetComponent() *ComponentType {
@@ -10224,7 +10499,7 @@ type ConstantStreamDataType struct {
 
 func (x *ConstantStreamDataType) Reset() {
 	*x = ConstantStreamDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[24]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10236,7 +10511,7 @@ func (x *ConstantStreamDataType) String() string {
 func (*ConstantStreamDataType) ProtoMessage() {}
 
 func (x *ConstantStreamDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[24]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10249,7 +10524,7 @@ func (x *ConstantStreamDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConstantStreamDataType.ProtoReflect.Descriptor instead.
 func (*ConstantStreamDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{24}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ConstantStreamDataType) GetId() int32 {
@@ -10297,7 +10572,7 @@ type ConsumptionCostType struct {
 
 func (x *ConsumptionCostType) Reset() {
 	*x = ConsumptionCostType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[25]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10309,7 +10584,7 @@ func (x *ConsumptionCostType) String() string {
 func (*ConsumptionCostType) ProtoMessage() {}
 
 func (x *ConsumptionCostType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[25]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10322,7 +10597,7 @@ func (x *ConsumptionCostType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumptionCostType.ProtoReflect.Descriptor instead.
 func (*ConsumptionCostType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{25}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ConsumptionCostType) GetStartValue() string {
@@ -10376,7 +10651,7 @@ type CostDetailsType struct {
 
 func (x *CostDetailsType) Reset() {
 	*x = CostDetailsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[26]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10388,7 +10663,7 @@ func (x *CostDetailsType) String() string {
 func (*CostDetailsType) ProtoMessage() {}
 
 func (x *CostDetailsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[26]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10401,7 +10676,7 @@ func (x *CostDetailsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CostDetailsType.ProtoReflect.Descriptor instead.
 func (*CostDetailsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{26}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CostDetailsType) GetChargingPeriods() []*ChargingPeriodType {
@@ -10463,7 +10738,7 @@ type CostDimensionType struct {
 
 func (x *CostDimensionType) Reset() {
 	*x = CostDimensionType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[27]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10475,7 +10750,7 @@ func (x *CostDimensionType) String() string {
 func (*CostDimensionType) ProtoMessage() {}
 
 func (x *CostDimensionType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[27]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10488,7 +10763,7 @@ func (x *CostDimensionType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CostDimensionType.ProtoReflect.Descriptor instead.
 func (*CostDimensionType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{27}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CostDimensionType) GetType() CostDimensionEnumType {
@@ -10531,7 +10806,7 @@ type CostType struct {
 
 func (x *CostType) Reset() {
 	*x = CostType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[28]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10543,7 +10818,7 @@ func (x *CostType) String() string {
 func (*CostType) ProtoMessage() {}
 
 func (x *CostType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[28]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10556,7 +10831,7 @@ func (x *CostType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CostType.ProtoReflect.Descriptor instead.
 func (*CostType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{28}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *CostType) GetCostKind() CostKindEnumType {
@@ -10632,7 +10907,7 @@ type DCChargingParametersType struct {
 
 func (x *DCChargingParametersType) Reset() {
 	*x = DCChargingParametersType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[29]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10644,7 +10919,7 @@ func (x *DCChargingParametersType) String() string {
 func (*DCChargingParametersType) ProtoMessage() {}
 
 func (x *DCChargingParametersType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[29]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10657,7 +10932,7 @@ func (x *DCChargingParametersType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DCChargingParametersType.ProtoReflect.Descriptor instead.
 func (*DCChargingParametersType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{29}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *DCChargingParametersType) GetEvMaxCurrent() string {
@@ -10954,7 +11229,7 @@ type DERChargingParametersType struct {
 
 func (x *DERChargingParametersType) Reset() {
 	*x = DERChargingParametersType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[30]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10966,7 +11241,7 @@ func (x *DERChargingParametersType) String() string {
 func (*DERChargingParametersType) ProtoMessage() {}
 
 func (x *DERChargingParametersType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[30]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10979,7 +11254,7 @@ func (x *DERChargingParametersType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DERChargingParametersType.ProtoReflect.Descriptor instead.
 func (*DERChargingParametersType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{30}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *DERChargingParametersType) GetEvSupportedDerControl() []DERControlEnumType {
@@ -11298,7 +11573,7 @@ type DERCurveGetType struct {
 
 func (x *DERCurveGetType) Reset() {
 	*x = DERCurveGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[31]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11310,7 +11585,7 @@ func (x *DERCurveGetType) String() string {
 func (*DERCurveGetType) ProtoMessage() {}
 
 func (x *DERCurveGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[31]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11323,7 +11598,7 @@ func (x *DERCurveGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DERCurveGetType.ProtoReflect.Descriptor instead.
 func (*DERCurveGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{31}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DERCurveGetType) GetCurve() *DERCurveType {
@@ -11388,7 +11663,7 @@ type DERCurvePointsType struct {
 
 func (x *DERCurvePointsType) Reset() {
 	*x = DERCurvePointsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[32]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11400,7 +11675,7 @@ func (x *DERCurvePointsType) String() string {
 func (*DERCurvePointsType) ProtoMessage() {}
 
 func (x *DERCurvePointsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[32]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11413,7 +11688,7 @@ func (x *DERCurvePointsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DERCurvePointsType.ProtoReflect.Descriptor instead.
 func (*DERCurvePointsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{32}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DERCurvePointsType) GetX() string {
@@ -11471,7 +11746,7 @@ type DERCurveType struct {
 
 func (x *DERCurveType) Reset() {
 	*x = DERCurveType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[33]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11483,7 +11758,7 @@ func (x *DERCurveType) String() string {
 func (*DERCurveType) ProtoMessage() {}
 
 func (x *DERCurveType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[33]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11496,7 +11771,7 @@ func (x *DERCurveType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DERCurveType.ProtoReflect.Descriptor instead.
 func (*DERCurveType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{33}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *DERCurveType) GetCurveData() []*DERCurvePointsType {
@@ -11584,7 +11859,7 @@ type EnterServiceGetType struct {
 
 func (x *EnterServiceGetType) Reset() {
 	*x = EnterServiceGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[34]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11596,7 +11871,7 @@ func (x *EnterServiceGetType) String() string {
 func (*EnterServiceGetType) ProtoMessage() {}
 
 func (x *EnterServiceGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[34]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11609,7 +11884,7 @@ func (x *EnterServiceGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterServiceGetType.ProtoReflect.Descriptor instead.
 func (*EnterServiceGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{34}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *EnterServiceGetType) GetEnterService() *EnterServiceType {
@@ -11666,7 +11941,7 @@ type EnterServiceType struct {
 
 func (x *EnterServiceType) Reset() {
 	*x = EnterServiceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[35]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11678,7 +11953,7 @@ func (x *EnterServiceType) String() string {
 func (*EnterServiceType) ProtoMessage() {}
 
 func (x *EnterServiceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[35]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11691,7 +11966,7 @@ func (x *EnterServiceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterServiceType.ProtoReflect.Descriptor instead.
 func (*EnterServiceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{35}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *EnterServiceType) GetPriority() int32 {
@@ -11774,7 +12049,7 @@ type EVAbsolutePriceScheduleEntryType struct {
 
 func (x *EVAbsolutePriceScheduleEntryType) Reset() {
 	*x = EVAbsolutePriceScheduleEntryType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[36]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11786,7 +12061,7 @@ func (x *EVAbsolutePriceScheduleEntryType) String() string {
 func (*EVAbsolutePriceScheduleEntryType) ProtoMessage() {}
 
 func (x *EVAbsolutePriceScheduleEntryType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[36]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11799,7 +12074,7 @@ func (x *EVAbsolutePriceScheduleEntryType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVAbsolutePriceScheduleEntryType.ProtoReflect.Descriptor instead.
 func (*EVAbsolutePriceScheduleEntryType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{36}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *EVAbsolutePriceScheduleEntryType) GetDuration() int32 {
@@ -11845,7 +12120,7 @@ type EVAbsolutePriceScheduleType struct {
 
 func (x *EVAbsolutePriceScheduleType) Reset() {
 	*x = EVAbsolutePriceScheduleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[37]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11857,7 +12132,7 @@ func (x *EVAbsolutePriceScheduleType) String() string {
 func (*EVAbsolutePriceScheduleType) ProtoMessage() {}
 
 func (x *EVAbsolutePriceScheduleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[37]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11870,7 +12145,7 @@ func (x *EVAbsolutePriceScheduleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVAbsolutePriceScheduleType.ProtoReflect.Descriptor instead.
 func (*EVAbsolutePriceScheduleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{37}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *EVAbsolutePriceScheduleType) GetTimeAnchor() *timestamppb.Timestamp {
@@ -11927,7 +12202,7 @@ type EVEnergyOfferType struct {
 
 func (x *EVEnergyOfferType) Reset() {
 	*x = EVEnergyOfferType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[38]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11939,7 +12214,7 @@ func (x *EVEnergyOfferType) String() string {
 func (*EVEnergyOfferType) ProtoMessage() {}
 
 func (x *EVEnergyOfferType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[38]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11952,7 +12227,7 @@ func (x *EVEnergyOfferType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVEnergyOfferType.ProtoReflect.Descriptor instead.
 func (*EVEnergyOfferType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{38}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *EVEnergyOfferType) GetEvAbsolutePriceSchedule() *EVAbsolutePriceScheduleType {
@@ -12029,7 +12304,7 @@ type EventDataType struct {
 
 func (x *EventDataType) Reset() {
 	*x = EventDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[39]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12041,7 +12316,7 @@ func (x *EventDataType) String() string {
 func (*EventDataType) ProtoMessage() {}
 
 func (x *EventDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[39]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12054,7 +12329,7 @@ func (x *EventDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventDataType.ProtoReflect.Descriptor instead.
 func (*EventDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{39}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *EventDataType) GetEventId() int32 {
@@ -12184,7 +12459,7 @@ type EVPowerScheduleEntryType struct {
 
 func (x *EVPowerScheduleEntryType) Reset() {
 	*x = EVPowerScheduleEntryType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[40]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12196,7 +12471,7 @@ func (x *EVPowerScheduleEntryType) String() string {
 func (*EVPowerScheduleEntryType) ProtoMessage() {}
 
 func (x *EVPowerScheduleEntryType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[40]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12209,7 +12484,7 @@ func (x *EVPowerScheduleEntryType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVPowerScheduleEntryType.ProtoReflect.Descriptor instead.
 func (*EVPowerScheduleEntryType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{40}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *EVPowerScheduleEntryType) GetDuration() int32 {
@@ -12249,7 +12524,7 @@ type EVPowerScheduleType struct {
 
 func (x *EVPowerScheduleType) Reset() {
 	*x = EVPowerScheduleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[41]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12261,7 +12536,7 @@ func (x *EVPowerScheduleType) String() string {
 func (*EVPowerScheduleType) ProtoMessage() {}
 
 func (x *EVPowerScheduleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[41]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12274,7 +12549,7 @@ func (x *EVPowerScheduleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVPowerScheduleType.ProtoReflect.Descriptor instead.
 func (*EVPowerScheduleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{41}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *EVPowerScheduleType) GetEvPowerScheduleEntries() []*EVPowerScheduleEntryType {
@@ -12318,7 +12593,7 @@ type EVPriceRuleType struct {
 
 func (x *EVPriceRuleType) Reset() {
 	*x = EVPriceRuleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[42]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12330,7 +12605,7 @@ func (x *EVPriceRuleType) String() string {
 func (*EVPriceRuleType) ProtoMessage() {}
 
 func (x *EVPriceRuleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[42]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12343,7 +12618,7 @@ func (x *EVPriceRuleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVPriceRuleType.ProtoReflect.Descriptor instead.
 func (*EVPriceRuleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{42}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *EVPriceRuleType) GetEnergyFee() string {
@@ -12385,7 +12660,7 @@ type EVSEType struct {
 
 func (x *EVSEType) Reset() {
 	*x = EVSEType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[43]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12397,7 +12672,7 @@ func (x *EVSEType) String() string {
 func (*EVSEType) ProtoMessage() {}
 
 func (x *EVSEType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[43]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12410,7 +12685,7 @@ func (x *EVSEType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EVSEType.ProtoReflect.Descriptor instead.
 func (*EVSEType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{43}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *EVSEType) GetId() int32 {
@@ -12459,7 +12734,7 @@ type FirmwareType struct {
 
 func (x *FirmwareType) Reset() {
 	*x = FirmwareType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[44]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12471,7 +12746,7 @@ func (x *FirmwareType) String() string {
 func (*FirmwareType) ProtoMessage() {}
 
 func (x *FirmwareType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[44]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12484,7 +12759,7 @@ func (x *FirmwareType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirmwareType.ProtoReflect.Descriptor instead.
 func (*FirmwareType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{44}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *FirmwareType) GetLocation() string {
@@ -12548,7 +12823,7 @@ type FixedPFGetType struct {
 
 func (x *FixedPFGetType) Reset() {
 	*x = FixedPFGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[45]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12560,7 +12835,7 @@ func (x *FixedPFGetType) String() string {
 func (*FixedPFGetType) ProtoMessage() {}
 
 func (x *FixedPFGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[45]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12573,7 +12848,7 @@ func (x *FixedPFGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FixedPFGetType.ProtoReflect.Descriptor instead.
 func (*FixedPFGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{45}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *FixedPFGetType) GetFixedPf() *FixedPFType {
@@ -12635,7 +12910,7 @@ type FixedPFType struct {
 
 func (x *FixedPFType) Reset() {
 	*x = FixedPFType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[46]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12647,7 +12922,7 @@ func (x *FixedPFType) String() string {
 func (*FixedPFType) ProtoMessage() {}
 
 func (x *FixedPFType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[46]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12660,7 +12935,7 @@ func (x *FixedPFType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FixedPFType.ProtoReflect.Descriptor instead.
 func (*FixedPFType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{46}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *FixedPFType) GetPriority() int32 {
@@ -12724,7 +12999,7 @@ type FixedVarGetType struct {
 
 func (x *FixedVarGetType) Reset() {
 	*x = FixedVarGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[47]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12736,7 +13011,7 @@ func (x *FixedVarGetType) String() string {
 func (*FixedVarGetType) ProtoMessage() {}
 
 func (x *FixedVarGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[47]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12749,7 +13024,7 @@ func (x *FixedVarGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FixedVarGetType.ProtoReflect.Descriptor instead.
 func (*FixedVarGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{47}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *FixedVarGetType) GetFixedVar() *FixedVarType {
@@ -12812,7 +13087,7 @@ type FixedVarType struct {
 
 func (x *FixedVarType) Reset() {
 	*x = FixedVarType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[48]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12824,7 +13099,7 @@ func (x *FixedVarType) String() string {
 func (*FixedVarType) ProtoMessage() {}
 
 func (x *FixedVarType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[48]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12837,7 +13112,7 @@ func (x *FixedVarType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FixedVarType.ProtoReflect.Descriptor instead.
 func (*FixedVarType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{48}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *FixedVarType) GetPriority() int32 {
@@ -12902,7 +13177,7 @@ type FreqDroopGetType struct {
 
 func (x *FreqDroopGetType) Reset() {
 	*x = FreqDroopGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[49]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12914,7 +13189,7 @@ func (x *FreqDroopGetType) String() string {
 func (*FreqDroopGetType) ProtoMessage() {}
 
 func (x *FreqDroopGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[49]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12927,7 +13202,7 @@ func (x *FreqDroopGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreqDroopGetType.ProtoReflect.Descriptor instead.
 func (*FreqDroopGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{49}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *FreqDroopGetType) GetFreqDroop() *FreqDroopType {
@@ -12998,7 +13273,7 @@ type FreqDroopType struct {
 
 func (x *FreqDroopType) Reset() {
 	*x = FreqDroopType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[50]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13010,7 +13285,7 @@ func (x *FreqDroopType) String() string {
 func (*FreqDroopType) ProtoMessage() {}
 
 func (x *FreqDroopType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[50]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13023,7 +13298,7 @@ func (x *FreqDroopType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreqDroopType.ProtoReflect.Descriptor instead.
 func (*FreqDroopType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{50}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *FreqDroopType) GetPriority() int32 {
@@ -13108,7 +13383,7 @@ type GetVariableDataType struct {
 
 func (x *GetVariableDataType) Reset() {
 	*x = GetVariableDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[51]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13120,7 +13395,7 @@ func (x *GetVariableDataType) String() string {
 func (*GetVariableDataType) ProtoMessage() {}
 
 func (x *GetVariableDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[51]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13133,7 +13408,7 @@ func (x *GetVariableDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVariableDataType.ProtoReflect.Descriptor instead.
 func (*GetVariableDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{51}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetVariableDataType) GetAttributeType() AttributeEnumType {
@@ -13194,7 +13469,7 @@ type GetVariableResultType struct {
 
 func (x *GetVariableResultType) Reset() {
 	*x = GetVariableResultType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[52]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13206,7 +13481,7 @@ func (x *GetVariableResultType) String() string {
 func (*GetVariableResultType) ProtoMessage() {}
 
 func (x *GetVariableResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[52]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13219,7 +13494,7 @@ func (x *GetVariableResultType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVariableResultType.ProtoReflect.Descriptor instead.
 func (*GetVariableResultType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{52}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GetVariableResultType) GetAttributeStatus() GetVariableStatusEnumType {
@@ -13286,7 +13561,7 @@ type GradientGetType struct {
 
 func (x *GradientGetType) Reset() {
 	*x = GradientGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[53]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13298,7 +13573,7 @@ func (x *GradientGetType) String() string {
 func (*GradientGetType) ProtoMessage() {}
 
 func (x *GradientGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[53]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13311,7 +13586,7 @@ func (x *GradientGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradientGetType.ProtoReflect.Descriptor instead.
 func (*GradientGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{53}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GradientGetType) GetGradient() *GradientType {
@@ -13359,7 +13634,7 @@ type GradientType struct {
 
 func (x *GradientType) Reset() {
 	*x = GradientType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[54]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13371,7 +13646,7 @@ func (x *GradientType) String() string {
 func (*GradientType) ProtoMessage() {}
 
 func (x *GradientType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[54]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13384,7 +13659,7 @@ func (x *GradientType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradientType.ProtoReflect.Descriptor instead.
 func (*GradientType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{54}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GradientType) GetPriority() int32 {
@@ -13442,7 +13717,7 @@ type HysteresisType struct {
 
 func (x *HysteresisType) Reset() {
 	*x = HysteresisType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[55]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13454,7 +13729,7 @@ func (x *HysteresisType) String() string {
 func (*HysteresisType) ProtoMessage() {}
 
 func (x *HysteresisType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[55]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13467,7 +13742,7 @@ func (x *HysteresisType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HysteresisType.ProtoReflect.Descriptor instead.
 func (*HysteresisType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{55}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *HysteresisType) GetHysteresisHigh() string {
@@ -13543,7 +13818,7 @@ type IdTokenInfoType struct {
 
 func (x *IdTokenInfoType) Reset() {
 	*x = IdTokenInfoType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[56]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13555,7 +13830,7 @@ func (x *IdTokenInfoType) String() string {
 func (*IdTokenInfoType) ProtoMessage() {}
 
 func (x *IdTokenInfoType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[56]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13568,7 +13843,7 @@ func (x *IdTokenInfoType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdTokenInfoType.ProtoReflect.Descriptor instead.
 func (*IdTokenInfoType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{56}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *IdTokenInfoType) GetStatus() AuthorizationStatusEnumType {
@@ -13661,7 +13936,7 @@ type IdTokenType struct {
 
 func (x *IdTokenType) Reset() {
 	*x = IdTokenType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[57]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13673,7 +13948,7 @@ func (x *IdTokenType) String() string {
 func (*IdTokenType) ProtoMessage() {}
 
 func (x *IdTokenType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[57]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13686,7 +13961,7 @@ func (x *IdTokenType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdTokenType.ProtoReflect.Descriptor instead.
 func (*IdTokenType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{57}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *IdTokenType) GetAdditionalInfo() []*AdditionalInfoType {
@@ -13734,7 +14009,7 @@ type LimitAtSoCType struct {
 
 func (x *LimitAtSoCType) Reset() {
 	*x = LimitAtSoCType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[58]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13746,7 +14021,7 @@ func (x *LimitAtSoCType) String() string {
 func (*LimitAtSoCType) ProtoMessage() {}
 
 func (x *LimitAtSoCType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[58]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13759,7 +14034,7 @@ func (x *LimitAtSoCType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LimitAtSoCType.ProtoReflect.Descriptor instead.
 func (*LimitAtSoCType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{58}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *LimitAtSoCType) GetSoc() int32 {
@@ -13804,7 +14079,7 @@ type LimitMaxDischargeGetType struct {
 
 func (x *LimitMaxDischargeGetType) Reset() {
 	*x = LimitMaxDischargeGetType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[59]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13816,7 +14091,7 @@ func (x *LimitMaxDischargeGetType) String() string {
 func (*LimitMaxDischargeGetType) ProtoMessage() {}
 
 func (x *LimitMaxDischargeGetType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[59]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13829,7 +14104,7 @@ func (x *LimitMaxDischargeGetType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LimitMaxDischargeGetType.ProtoReflect.Descriptor instead.
 func (*LimitMaxDischargeGetType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{59}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *LimitMaxDischargeGetType) GetId() string {
@@ -13900,7 +14175,7 @@ type LimitMaxDischargeType struct {
 
 func (x *LimitMaxDischargeType) Reset() {
 	*x = LimitMaxDischargeType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[60]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13912,7 +14187,7 @@ func (x *LimitMaxDischargeType) String() string {
 func (*LimitMaxDischargeType) ProtoMessage() {}
 
 func (x *LimitMaxDischargeType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[60]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13925,7 +14200,7 @@ func (x *LimitMaxDischargeType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LimitMaxDischargeType.ProtoReflect.Descriptor instead.
 func (*LimitMaxDischargeType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{60}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *LimitMaxDischargeType) GetPriority() int32 {
@@ -13991,7 +14266,7 @@ type LogParametersType struct {
 
 func (x *LogParametersType) Reset() {
 	*x = LogParametersType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[61]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14003,7 +14278,7 @@ func (x *LogParametersType) String() string {
 func (*LogParametersType) ProtoMessage() {}
 
 func (x *LogParametersType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[61]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14016,7 +14291,7 @@ func (x *LogParametersType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogParametersType.ProtoReflect.Descriptor instead.
 func (*LogParametersType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{61}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *LogParametersType) GetRemoteLocation() string {
@@ -14070,7 +14345,7 @@ type MessageContentType struct {
 
 func (x *MessageContentType) Reset() {
 	*x = MessageContentType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[62]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14082,7 +14357,7 @@ func (x *MessageContentType) String() string {
 func (*MessageContentType) ProtoMessage() {}
 
 func (x *MessageContentType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[62]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14095,7 +14370,7 @@ func (x *MessageContentType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MessageContentType.ProtoReflect.Descriptor instead.
 func (*MessageContentType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{62}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MessageContentType) GetFormat() MessageFormatEnumType {
@@ -14166,7 +14441,7 @@ type MessageInfoType struct {
 
 func (x *MessageInfoType) Reset() {
 	*x = MessageInfoType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[63]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14178,7 +14453,7 @@ func (x *MessageInfoType) String() string {
 func (*MessageInfoType) ProtoMessage() {}
 
 func (x *MessageInfoType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[63]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14191,7 +14466,7 @@ func (x *MessageInfoType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MessageInfoType.ProtoReflect.Descriptor instead.
 func (*MessageInfoType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{63}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *MessageInfoType) GetDisplay() *ComponentType {
@@ -14282,7 +14557,7 @@ type MeterValueType struct {
 
 func (x *MeterValueType) Reset() {
 	*x = MeterValueType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[64]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14294,7 +14569,7 @@ func (x *MeterValueType) String() string {
 func (*MeterValueType) ProtoMessage() {}
 
 func (x *MeterValueType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[64]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14307,7 +14582,7 @@ func (x *MeterValueType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MeterValueType.ProtoReflect.Descriptor instead.
 func (*MeterValueType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{64}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *MeterValueType) GetSampledValue() []*SampledValueType {
@@ -14350,7 +14625,7 @@ type ModemType struct {
 
 func (x *ModemType) Reset() {
 	*x = ModemType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[65]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14362,7 +14637,7 @@ func (x *ModemType) String() string {
 func (*ModemType) ProtoMessage() {}
 
 func (x *ModemType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[65]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14375,7 +14650,7 @@ func (x *ModemType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModemType.ProtoReflect.Descriptor instead.
 func (*ModemType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{65}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ModemType) GetIccid() string {
@@ -14417,7 +14692,7 @@ type MonitoringDataType struct {
 
 func (x *MonitoringDataType) Reset() {
 	*x = MonitoringDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[66]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14429,7 +14704,7 @@ func (x *MonitoringDataType) String() string {
 func (*MonitoringDataType) ProtoMessage() {}
 
 func (x *MonitoringDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[66]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14442,7 +14717,7 @@ func (x *MonitoringDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonitoringDataType.ProtoReflect.Descriptor instead.
 func (*MonitoringDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{66}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *MonitoringDataType) GetComponent() *ComponentType {
@@ -14521,7 +14796,7 @@ type NetworkConnectionProfileType struct {
 
 func (x *NetworkConnectionProfileType) Reset() {
 	*x = NetworkConnectionProfileType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[67]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14533,7 +14808,7 @@ func (x *NetworkConnectionProfileType) String() string {
 func (*NetworkConnectionProfileType) ProtoMessage() {}
 
 func (x *NetworkConnectionProfileType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[67]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14546,7 +14821,7 @@ func (x *NetworkConnectionProfileType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkConnectionProfileType.ProtoReflect.Descriptor instead.
 func (*NetworkConnectionProfileType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{67}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *NetworkConnectionProfileType) GetApn() *APNType {
@@ -14655,7 +14930,7 @@ type OCSPRequestDataType struct {
 
 func (x *OCSPRequestDataType) Reset() {
 	*x = OCSPRequestDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[68]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14667,7 +14942,7 @@ func (x *OCSPRequestDataType) String() string {
 func (*OCSPRequestDataType) ProtoMessage() {}
 
 func (x *OCSPRequestDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[68]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14680,7 +14955,7 @@ func (x *OCSPRequestDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OCSPRequestDataType.ProtoReflect.Descriptor instead.
 func (*OCSPRequestDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{68}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OCSPRequestDataType) GetHashAlgorithm() HashAlgorithmEnumType {
@@ -14743,7 +15018,7 @@ type OverstayRuleListType struct {
 
 func (x *OverstayRuleListType) Reset() {
 	*x = OverstayRuleListType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[69]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14755,7 +15030,7 @@ func (x *OverstayRuleListType) String() string {
 func (*OverstayRuleListType) ProtoMessage() {}
 
 func (x *OverstayRuleListType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[69]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14768,7 +15043,7 @@ func (x *OverstayRuleListType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OverstayRuleListType.ProtoReflect.Descriptor instead.
 func (*OverstayRuleListType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{69}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *OverstayRuleListType) GetOverstayPowerThreshold() *RationalNumberType {
@@ -14821,7 +15096,7 @@ type OverstayRuleType struct {
 
 func (x *OverstayRuleType) Reset() {
 	*x = OverstayRuleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[70]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14833,7 +15108,7 @@ func (x *OverstayRuleType) String() string {
 func (*OverstayRuleType) ProtoMessage() {}
 
 func (x *OverstayRuleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[70]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14846,7 +15121,7 @@ func (x *OverstayRuleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OverstayRuleType.ProtoReflect.Descriptor instead.
 func (*OverstayRuleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{70}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *OverstayRuleType) GetOverstayFee() *RationalNumberType {
@@ -14900,7 +15175,7 @@ type PeriodicEventStreamParamsType struct {
 
 func (x *PeriodicEventStreamParamsType) Reset() {
 	*x = PeriodicEventStreamParamsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[71]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14912,7 +15187,7 @@ func (x *PeriodicEventStreamParamsType) String() string {
 func (*PeriodicEventStreamParamsType) ProtoMessage() {}
 
 func (x *PeriodicEventStreamParamsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[71]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14925,7 +15200,7 @@ func (x *PeriodicEventStreamParamsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeriodicEventStreamParamsType.ProtoReflect.Descriptor instead.
 func (*PeriodicEventStreamParamsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{71}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *PeriodicEventStreamParamsType) GetInterval() int32 {
@@ -14969,7 +15244,7 @@ type PriceLevelScheduleEntryType struct {
 
 func (x *PriceLevelScheduleEntryType) Reset() {
 	*x = PriceLevelScheduleEntryType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[72]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14981,7 +15256,7 @@ func (x *PriceLevelScheduleEntryType) String() string {
 func (*PriceLevelScheduleEntryType) ProtoMessage() {}
 
 func (x *PriceLevelScheduleEntryType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[72]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14994,7 +15269,7 @@ func (x *PriceLevelScheduleEntryType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceLevelScheduleEntryType.ProtoReflect.Descriptor instead.
 func (*PriceLevelScheduleEntryType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{72}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *PriceLevelScheduleEntryType) GetDuration() int32 {
@@ -15045,7 +15320,7 @@ type PriceLevelScheduleType struct {
 
 func (x *PriceLevelScheduleType) Reset() {
 	*x = PriceLevelScheduleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[73]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15057,7 +15332,7 @@ func (x *PriceLevelScheduleType) String() string {
 func (*PriceLevelScheduleType) ProtoMessage() {}
 
 func (x *PriceLevelScheduleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[73]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15070,7 +15345,7 @@ func (x *PriceLevelScheduleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceLevelScheduleType.ProtoReflect.Descriptor instead.
 func (*PriceLevelScheduleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{73}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *PriceLevelScheduleType) GetPriceLevelScheduleEntries() []*PriceLevelScheduleEntryType {
@@ -15132,7 +15407,7 @@ type PriceRuleStackType struct {
 
 func (x *PriceRuleStackType) Reset() {
 	*x = PriceRuleStackType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[74]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15144,7 +15419,7 @@ func (x *PriceRuleStackType) String() string {
 func (*PriceRuleStackType) ProtoMessage() {}
 
 func (x *PriceRuleStackType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[74]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15157,7 +15432,7 @@ func (x *PriceRuleStackType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceRuleStackType.ProtoReflect.Descriptor instead.
 func (*PriceRuleStackType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{74}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *PriceRuleStackType) GetDuration() int32 {
@@ -15212,7 +15487,7 @@ type PriceRuleType struct {
 
 func (x *PriceRuleType) Reset() {
 	*x = PriceRuleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[75]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15224,7 +15499,7 @@ func (x *PriceRuleType) String() string {
 func (*PriceRuleType) ProtoMessage() {}
 
 func (x *PriceRuleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[75]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15237,7 +15512,7 @@ func (x *PriceRuleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceRuleType.ProtoReflect.Descriptor instead.
 func (*PriceRuleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{75}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *PriceRuleType) GetParkingFeePeriod() int32 {
@@ -15309,7 +15584,7 @@ type PriceType struct {
 
 func (x *PriceType) Reset() {
 	*x = PriceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[76]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15321,7 +15596,7 @@ func (x *PriceType) String() string {
 func (*PriceType) ProtoMessage() {}
 
 func (x *PriceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[76]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15334,7 +15609,7 @@ func (x *PriceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceType.ProtoReflect.Descriptor instead.
 func (*PriceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{76}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *PriceType) GetExclTax() string {
@@ -15381,7 +15656,7 @@ type RationalNumberType struct {
 
 func (x *RationalNumberType) Reset() {
 	*x = RationalNumberType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[77]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15393,7 +15668,7 @@ func (x *RationalNumberType) String() string {
 func (*RationalNumberType) ProtoMessage() {}
 
 func (x *RationalNumberType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[77]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15406,7 +15681,7 @@ func (x *RationalNumberType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RationalNumberType.ProtoReflect.Descriptor instead.
 func (*RationalNumberType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{77}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *RationalNumberType) GetExponent() int32 {
@@ -15451,7 +15726,7 @@ type ReactivePowerParamsType struct {
 
 func (x *ReactivePowerParamsType) Reset() {
 	*x = ReactivePowerParamsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[78]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15463,7 +15738,7 @@ func (x *ReactivePowerParamsType) String() string {
 func (*ReactivePowerParamsType) ProtoMessage() {}
 
 func (x *ReactivePowerParamsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[78]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15476,7 +15751,7 @@ func (x *ReactivePowerParamsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReactivePowerParamsType.ProtoReflect.Descriptor instead.
 func (*ReactivePowerParamsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{78}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ReactivePowerParamsType) GetVRef() string {
@@ -15523,7 +15798,7 @@ type RelativeTimeIntervalType struct {
 
 func (x *RelativeTimeIntervalType) Reset() {
 	*x = RelativeTimeIntervalType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[79]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15535,7 +15810,7 @@ func (x *RelativeTimeIntervalType) String() string {
 func (*RelativeTimeIntervalType) ProtoMessage() {}
 
 func (x *RelativeTimeIntervalType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[79]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15548,7 +15823,7 @@ func (x *RelativeTimeIntervalType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RelativeTimeIntervalType.ProtoReflect.Descriptor instead.
 func (*RelativeTimeIntervalType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{79}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *RelativeTimeIntervalType) GetStart() int32 {
@@ -15593,7 +15868,7 @@ type ReportDataType struct {
 
 func (x *ReportDataType) Reset() {
 	*x = ReportDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[80]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15605,7 +15880,7 @@ func (x *ReportDataType) String() string {
 func (*ReportDataType) ProtoMessage() {}
 
 func (x *ReportDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[80]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15618,7 +15893,7 @@ func (x *ReportDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDataType.ProtoReflect.Descriptor instead.
 func (*ReportDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{80}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ReportDataType) GetComponent() *ComponentType {
@@ -15677,7 +15952,7 @@ type SalesTariffEntryType struct {
 
 func (x *SalesTariffEntryType) Reset() {
 	*x = SalesTariffEntryType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[81]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15689,7 +15964,7 @@ func (x *SalesTariffEntryType) String() string {
 func (*SalesTariffEntryType) ProtoMessage() {}
 
 func (x *SalesTariffEntryType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[81]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15702,7 +15977,7 @@ func (x *SalesTariffEntryType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalesTariffEntryType.ProtoReflect.Descriptor instead.
 func (*SalesTariffEntryType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{81}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *SalesTariffEntryType) GetRelativeTimeInterval() *RelativeTimeIntervalType {
@@ -15758,7 +16033,7 @@ type SalesTariffType struct {
 
 func (x *SalesTariffType) Reset() {
 	*x = SalesTariffType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[82]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15770,7 +16045,7 @@ func (x *SalesTariffType) String() string {
 func (*SalesTariffType) ProtoMessage() {}
 
 func (x *SalesTariffType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[82]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15783,7 +16058,7 @@ func (x *SalesTariffType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalesTariffType.ProtoReflect.Descriptor instead.
 func (*SalesTariffType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{82}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SalesTariffType) GetId() int32 {
@@ -15858,7 +16133,7 @@ type SampledValueType struct {
 
 func (x *SampledValueType) Reset() {
 	*x = SampledValueType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[83]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15870,7 +16145,7 @@ func (x *SampledValueType) String() string {
 func (*SampledValueType) ProtoMessage() {}
 
 func (x *SampledValueType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[83]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15883,7 +16158,7 @@ func (x *SampledValueType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SampledValueType.ProtoReflect.Descriptor instead.
 func (*SampledValueType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{83}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *SampledValueType) GetValue() string {
@@ -15993,7 +16268,7 @@ type SetMonitoringDataType struct {
 
 func (x *SetMonitoringDataType) Reset() {
 	*x = SetMonitoringDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[84]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16005,7 +16280,7 @@ func (x *SetMonitoringDataType) String() string {
 func (*SetMonitoringDataType) ProtoMessage() {}
 
 func (x *SetMonitoringDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[84]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16018,7 +16293,7 @@ func (x *SetMonitoringDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMonitoringDataType.ProtoReflect.Descriptor instead.
 func (*SetMonitoringDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{84}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *SetMonitoringDataType) GetId() int32 {
@@ -16131,7 +16406,7 @@ type SetMonitoringResultType struct {
 
 func (x *SetMonitoringResultType) Reset() {
 	*x = SetMonitoringResultType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[85]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16143,7 +16418,7 @@ func (x *SetMonitoringResultType) String() string {
 func (*SetMonitoringResultType) ProtoMessage() {}
 
 func (x *SetMonitoringResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[85]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16156,7 +16431,7 @@ func (x *SetMonitoringResultType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMonitoringResultType.ProtoReflect.Descriptor instead.
 func (*SetMonitoringResultType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{85}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *SetMonitoringResultType) GetId() int32 {
@@ -16240,7 +16515,7 @@ type SetVariableDataType struct {
 
 func (x *SetVariableDataType) Reset() {
 	*x = SetVariableDataType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[86]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16252,7 +16527,7 @@ func (x *SetVariableDataType) String() string {
 func (*SetVariableDataType) ProtoMessage() {}
 
 func (x *SetVariableDataType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[86]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16265,7 +16540,7 @@ func (x *SetVariableDataType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVariableDataType.ProtoReflect.Descriptor instead.
 func (*SetVariableDataType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{86}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *SetVariableDataType) GetAttributeType() AttributeEnumType {
@@ -16326,7 +16601,7 @@ type SetVariableResultType struct {
 
 func (x *SetVariableResultType) Reset() {
 	*x = SetVariableResultType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[87]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16338,7 +16613,7 @@ func (x *SetVariableResultType) String() string {
 func (*SetVariableResultType) ProtoMessage() {}
 
 func (x *SetVariableResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[87]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16351,7 +16626,7 @@ func (x *SetVariableResultType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVariableResultType.ProtoReflect.Descriptor instead.
 func (*SetVariableResultType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{87}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *SetVariableResultType) GetAttributeType() AttributeEnumType {
@@ -16423,7 +16698,7 @@ type SignedMeterValueType struct {
 
 func (x *SignedMeterValueType) Reset() {
 	*x = SignedMeterValueType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[88]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16435,7 +16710,7 @@ func (x *SignedMeterValueType) String() string {
 func (*SignedMeterValueType) ProtoMessage() {}
 
 func (x *SignedMeterValueType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[88]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16448,7 +16723,7 @@ func (x *SignedMeterValueType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignedMeterValueType.ProtoReflect.Descriptor instead.
 func (*SignedMeterValueType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{88}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *SignedMeterValueType) GetSignedMeterData() string {
@@ -16504,7 +16779,7 @@ type StatusInfoType struct {
 
 func (x *StatusInfoType) Reset() {
 	*x = StatusInfoType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[89]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16516,7 +16791,7 @@ func (x *StatusInfoType) String() string {
 func (*StatusInfoType) ProtoMessage() {}
 
 func (x *StatusInfoType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[89]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16529,7 +16804,7 @@ func (x *StatusInfoType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusInfoType.ProtoReflect.Descriptor instead.
 func (*StatusInfoType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{89}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *StatusInfoType) GetReasonCode() string {
@@ -16570,7 +16845,7 @@ type StreamDataElementType struct {
 
 func (x *StreamDataElementType) Reset() {
 	*x = StreamDataElementType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[90]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16582,7 +16857,7 @@ func (x *StreamDataElementType) String() string {
 func (*StreamDataElementType) ProtoMessage() {}
 
 func (x *StreamDataElementType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[90]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16595,7 +16870,7 @@ func (x *StreamDataElementType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamDataElementType.ProtoReflect.Descriptor instead.
 func (*StreamDataElementType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{90}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *StreamDataElementType) GetT() string {
@@ -16641,7 +16916,7 @@ type TariffAssignmentType struct {
 
 func (x *TariffAssignmentType) Reset() {
 	*x = TariffAssignmentType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[91]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16653,7 +16928,7 @@ func (x *TariffAssignmentType) String() string {
 func (*TariffAssignmentType) ProtoMessage() {}
 
 func (x *TariffAssignmentType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[91]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16666,7 +16941,7 @@ func (x *TariffAssignmentType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffAssignmentType.ProtoReflect.Descriptor instead.
 func (*TariffAssignmentType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{91}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *TariffAssignmentType) GetTariffId() string {
@@ -16758,7 +17033,7 @@ type TariffConditionsFixedType struct {
 
 func (x *TariffConditionsFixedType) Reset() {
 	*x = TariffConditionsFixedType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[92]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16770,7 +17045,7 @@ func (x *TariffConditionsFixedType) String() string {
 func (*TariffConditionsFixedType) ProtoMessage() {}
 
 func (x *TariffConditionsFixedType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[92]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16783,7 +17058,7 @@ func (x *TariffConditionsFixedType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffConditionsFixedType.ProtoReflect.Descriptor instead.
 func (*TariffConditionsFixedType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{92}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *TariffConditionsFixedType) GetStartTimeOfDay() string {
@@ -16958,7 +17233,7 @@ type TariffConditionsType struct {
 
 func (x *TariffConditionsType) Reset() {
 	*x = TariffConditionsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[93]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16970,7 +17245,7 @@ func (x *TariffConditionsType) String() string {
 func (*TariffConditionsType) ProtoMessage() {}
 
 func (x *TariffConditionsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[93]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16983,7 +17258,7 @@ func (x *TariffConditionsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffConditionsType.ProtoReflect.Descriptor instead.
 func (*TariffConditionsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{93}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *TariffConditionsType) GetStartTimeOfDay() string {
@@ -17137,7 +17412,7 @@ type TariffEnergyPriceType struct {
 
 func (x *TariffEnergyPriceType) Reset() {
 	*x = TariffEnergyPriceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[94]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17149,7 +17424,7 @@ func (x *TariffEnergyPriceType) String() string {
 func (*TariffEnergyPriceType) ProtoMessage() {}
 
 func (x *TariffEnergyPriceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[94]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17162,7 +17437,7 @@ func (x *TariffEnergyPriceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffEnergyPriceType.ProtoReflect.Descriptor instead.
 func (*TariffEnergyPriceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{94}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *TariffEnergyPriceType) GetPriceKwh() string {
@@ -17202,7 +17477,7 @@ type TariffEnergyType struct {
 
 func (x *TariffEnergyType) Reset() {
 	*x = TariffEnergyType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[95]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17214,7 +17489,7 @@ func (x *TariffEnergyType) String() string {
 func (*TariffEnergyType) ProtoMessage() {}
 
 func (x *TariffEnergyType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[95]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17227,7 +17502,7 @@ func (x *TariffEnergyType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffEnergyType.ProtoReflect.Descriptor instead.
 func (*TariffEnergyType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{95}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *TariffEnergyType) GetPrices() []*TariffEnergyPriceType {
@@ -17269,7 +17544,7 @@ type TariffFixedPriceType struct {
 
 func (x *TariffFixedPriceType) Reset() {
 	*x = TariffFixedPriceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[96]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17281,7 +17556,7 @@ func (x *TariffFixedPriceType) String() string {
 func (*TariffFixedPriceType) ProtoMessage() {}
 
 func (x *TariffFixedPriceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[96]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17294,7 +17569,7 @@ func (x *TariffFixedPriceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffFixedPriceType.ProtoReflect.Descriptor instead.
 func (*TariffFixedPriceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{96}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *TariffFixedPriceType) GetConditions() *TariffConditionsFixedType {
@@ -17333,7 +17608,7 @@ type TariffFixedType struct {
 
 func (x *TariffFixedType) Reset() {
 	*x = TariffFixedType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[97]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17345,7 +17620,7 @@ func (x *TariffFixedType) String() string {
 func (*TariffFixedType) ProtoMessage() {}
 
 func (x *TariffFixedType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[97]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17358,7 +17633,7 @@ func (x *TariffFixedType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffFixedType.ProtoReflect.Descriptor instead.
 func (*TariffFixedType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{97}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *TariffFixedType) GetPrices() []*TariffFixedPriceType {
@@ -17400,7 +17675,7 @@ type TariffTimePriceType struct {
 
 func (x *TariffTimePriceType) Reset() {
 	*x = TariffTimePriceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[98]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17412,7 +17687,7 @@ func (x *TariffTimePriceType) String() string {
 func (*TariffTimePriceType) ProtoMessage() {}
 
 func (x *TariffTimePriceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[98]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17425,7 +17700,7 @@ func (x *TariffTimePriceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffTimePriceType.ProtoReflect.Descriptor instead.
 func (*TariffTimePriceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{98}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *TariffTimePriceType) GetPriceMinute() string {
@@ -17465,7 +17740,7 @@ type TariffTimeType struct {
 
 func (x *TariffTimeType) Reset() {
 	*x = TariffTimeType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[99]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17477,7 +17752,7 @@ func (x *TariffTimeType) String() string {
 func (*TariffTimeType) ProtoMessage() {}
 
 func (x *TariffTimeType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[99]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17490,7 +17765,7 @@ func (x *TariffTimeType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffTimeType.ProtoReflect.Descriptor instead.
 func (*TariffTimeType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{99}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *TariffTimeType) GetPrices() []*TariffTimePriceType {
@@ -17560,7 +17835,7 @@ type TariffType struct {
 
 func (x *TariffType) Reset() {
 	*x = TariffType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[100]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17572,7 +17847,7 @@ func (x *TariffType) String() string {
 func (*TariffType) ProtoMessage() {}
 
 func (x *TariffType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[100]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17585,7 +17860,7 @@ func (x *TariffType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TariffType.ProtoReflect.Descriptor instead.
 func (*TariffType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{100}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *TariffType) GetTariffId() string {
@@ -17700,7 +17975,7 @@ type TaxRateType struct {
 
 func (x *TaxRateType) Reset() {
 	*x = TaxRateType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[101]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17712,7 +17987,7 @@ func (x *TaxRateType) String() string {
 func (*TaxRateType) ProtoMessage() {}
 
 func (x *TaxRateType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[101]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17725,7 +18000,7 @@ func (x *TaxRateType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaxRateType.ProtoReflect.Descriptor instead.
 func (*TaxRateType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{101}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *TaxRateType) GetType() string {
@@ -17786,7 +18061,7 @@ type TaxRuleType struct {
 
 func (x *TaxRuleType) Reset() {
 	*x = TaxRuleType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[102]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17798,7 +18073,7 @@ func (x *TaxRuleType) String() string {
 func (*TaxRuleType) ProtoMessage() {}
 
 func (x *TaxRuleType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[102]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17811,7 +18086,7 @@ func (x *TaxRuleType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaxRuleType.ProtoReflect.Descriptor instead.
 func (*TaxRuleType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{102}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *TaxRuleType) GetTaxRuleId() int32 {
@@ -17916,7 +18191,7 @@ type TotalCostType struct {
 
 func (x *TotalCostType) Reset() {
 	*x = TotalCostType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[103]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17928,7 +18203,7 @@ func (x *TotalCostType) String() string {
 func (*TotalCostType) ProtoMessage() {}
 
 func (x *TotalCostType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[103]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17941,7 +18216,7 @@ func (x *TotalCostType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TotalCostType.ProtoReflect.Descriptor instead.
 func (*TotalCostType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{103}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *TotalCostType) GetCurrency() string {
@@ -18034,7 +18309,7 @@ type TotalPriceType struct {
 
 func (x *TotalPriceType) Reset() {
 	*x = TotalPriceType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[104]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18046,7 +18321,7 @@ func (x *TotalPriceType) String() string {
 func (*TotalPriceType) ProtoMessage() {}
 
 func (x *TotalPriceType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[104]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18059,7 +18334,7 @@ func (x *TotalPriceType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TotalPriceType.ProtoReflect.Descriptor instead.
 func (*TotalPriceType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{104}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *TotalPriceType) GetExclTax() string {
@@ -18106,7 +18381,7 @@ type TotalUsageType struct {
 
 func (x *TotalUsageType) Reset() {
 	*x = TotalUsageType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[105]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18118,7 +18393,7 @@ func (x *TotalUsageType) String() string {
 func (*TotalUsageType) ProtoMessage() {}
 
 func (x *TotalUsageType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[105]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18131,7 +18406,7 @@ func (x *TotalUsageType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TotalUsageType.ProtoReflect.Descriptor instead.
 func (*TotalUsageType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{105}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *TotalUsageType) GetEnergy() string {
@@ -18191,7 +18466,7 @@ type TransactionLimitType struct {
 
 func (x *TransactionLimitType) Reset() {
 	*x = TransactionLimitType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[106]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18203,7 +18478,7 @@ func (x *TransactionLimitType) String() string {
 func (*TransactionLimitType) ProtoMessage() {}
 
 func (x *TransactionLimitType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[106]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18216,7 +18491,7 @@ func (x *TransactionLimitType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionLimitType.ProtoReflect.Descriptor instead.
 func (*TransactionLimitType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{106}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *TransactionLimitType) GetMaxCost() string {
@@ -18295,7 +18570,7 @@ type TransactionType struct {
 
 func (x *TransactionType) Reset() {
 	*x = TransactionType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[107]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18307,7 +18582,7 @@ func (x *TransactionType) String() string {
 func (*TransactionType) ProtoMessage() {}
 
 func (x *TransactionType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[107]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18320,7 +18595,7 @@ func (x *TransactionType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionType.ProtoReflect.Descriptor instead.
 func (*TransactionType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{107}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *TransactionType) GetTransactionId() string {
@@ -18409,7 +18684,7 @@ type UnitOfMeasureType struct {
 
 func (x *UnitOfMeasureType) Reset() {
 	*x = UnitOfMeasureType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[108]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18421,7 +18696,7 @@ func (x *UnitOfMeasureType) String() string {
 func (*UnitOfMeasureType) ProtoMessage() {}
 
 func (x *UnitOfMeasureType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[108]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18434,7 +18709,7 @@ func (x *UnitOfMeasureType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnitOfMeasureType.ProtoReflect.Descriptor instead.
 func (*UnitOfMeasureType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{108}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UnitOfMeasureType) GetUnit() string {
@@ -18589,7 +18864,7 @@ type V2XChargingParametersType struct {
 
 func (x *V2XChargingParametersType) Reset() {
 	*x = V2XChargingParametersType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[109]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18601,7 +18876,7 @@ func (x *V2XChargingParametersType) String() string {
 func (*V2XChargingParametersType) ProtoMessage() {}
 
 func (x *V2XChargingParametersType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[109]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18614,7 +18889,7 @@ func (x *V2XChargingParametersType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use V2XChargingParametersType.ProtoReflect.Descriptor instead.
 func (*V2XChargingParametersType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{109}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *V2XChargingParametersType) GetMinChargePower() string {
@@ -18809,7 +19084,7 @@ type V2XFreqWattPointType struct {
 
 func (x *V2XFreqWattPointType) Reset() {
 	*x = V2XFreqWattPointType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[110]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18821,7 +19096,7 @@ func (x *V2XFreqWattPointType) String() string {
 func (*V2XFreqWattPointType) ProtoMessage() {}
 
 func (x *V2XFreqWattPointType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[110]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18834,7 +19109,7 @@ func (x *V2XFreqWattPointType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use V2XFreqWattPointType.ProtoReflect.Descriptor instead.
 func (*V2XFreqWattPointType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{110}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *V2XFreqWattPointType) GetFrequency() string {
@@ -18875,7 +19150,7 @@ type V2XSignalWattPointType struct {
 
 func (x *V2XSignalWattPointType) Reset() {
 	*x = V2XSignalWattPointType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[111]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18887,7 +19162,7 @@ func (x *V2XSignalWattPointType) String() string {
 func (*V2XSignalWattPointType) ProtoMessage() {}
 
 func (x *V2XSignalWattPointType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[111]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18900,7 +19175,7 @@ func (x *V2XSignalWattPointType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use V2XSignalWattPointType.ProtoReflect.Descriptor instead.
 func (*V2XSignalWattPointType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{111}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *V2XSignalWattPointType) GetSignal() int32 {
@@ -18954,7 +19229,7 @@ type VariableAttributeType struct {
 
 func (x *VariableAttributeType) Reset() {
 	*x = VariableAttributeType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[112]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18966,7 +19241,7 @@ func (x *VariableAttributeType) String() string {
 func (*VariableAttributeType) ProtoMessage() {}
 
 func (x *VariableAttributeType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[112]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18979,7 +19254,7 @@ func (x *VariableAttributeType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariableAttributeType.ProtoReflect.Descriptor instead.
 func (*VariableAttributeType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{112}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *VariableAttributeType) GetType() AttributeEnumType {
@@ -19067,7 +19342,7 @@ type VariableCharacteristicsType struct {
 
 func (x *VariableCharacteristicsType) Reset() {
 	*x = VariableCharacteristicsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[113]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19079,7 +19354,7 @@ func (x *VariableCharacteristicsType) String() string {
 func (*VariableCharacteristicsType) ProtoMessage() {}
 
 func (x *VariableCharacteristicsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[113]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19092,7 +19367,7 @@ func (x *VariableCharacteristicsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariableCharacteristicsType.ProtoReflect.Descriptor instead.
 func (*VariableCharacteristicsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{113}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *VariableCharacteristicsType) GetUnit() string {
@@ -19195,7 +19470,7 @@ type VariableMonitoringType struct {
 
 func (x *VariableMonitoringType) Reset() {
 	*x = VariableMonitoringType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[114]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19207,7 +19482,7 @@ func (x *VariableMonitoringType) String() string {
 func (*VariableMonitoringType) ProtoMessage() {}
 
 func (x *VariableMonitoringType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[114]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19220,7 +19495,7 @@ func (x *VariableMonitoringType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariableMonitoringType.ProtoReflect.Descriptor instead.
 func (*VariableMonitoringType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{114}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *VariableMonitoringType) GetId() int32 {
@@ -19292,7 +19567,7 @@ type VariableType struct {
 
 func (x *VariableType) Reset() {
 	*x = VariableType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[115]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19304,7 +19579,7 @@ func (x *VariableType) String() string {
 func (*VariableType) ProtoMessage() {}
 
 func (x *VariableType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[115]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19317,7 +19592,7 @@ func (x *VariableType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariableType.ProtoReflect.Descriptor instead.
 func (*VariableType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{115}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *VariableType) GetName() string {
@@ -19366,7 +19641,7 @@ type VoltageParamsType struct {
 
 func (x *VoltageParamsType) Reset() {
 	*x = VoltageParamsType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[116]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19378,7 +19653,7 @@ func (x *VoltageParamsType) String() string {
 func (*VoltageParamsType) ProtoMessage() {}
 
 func (x *VoltageParamsType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[116]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19391,7 +19666,7 @@ func (x *VoltageParamsType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoltageParamsType.ProtoReflect.Descriptor instead.
 func (*VoltageParamsType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{116}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *VoltageParamsType) GetHv10MinMeanValue() string {
@@ -19446,7 +19721,7 @@ type VPNType struct {
 
 func (x *VPNType) Reset() {
 	*x = VPNType{}
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[117]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19458,7 +19733,7 @@ func (x *VPNType) String() string {
 func (*VPNType) ProtoMessage() {}
 
 func (x *VPNType) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[117]
+	mi := &file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19471,7 +19746,7 @@ func (x *VPNType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VPNType.ProtoReflect.Descriptor instead.
 func (*VPNType) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{117}
+	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *VPNType) GetServer() string {
@@ -19663,6 +19938,22 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	"\x10issuer_name_hash\x18\x02 \x01(\tR\x0eissuerNameHash\x12&\n" +
 	"\x0fissuer_key_hash\x18\x03 \x01(\tR\rissuerKeyHash\x12#\n" +
 	"\rserial_number\x18\x04 \x01(\tR\fserialNumber\x12*\n" +
+	"\vcustom_data\x18\x05 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
+	"customData\x88\x01\x01B\x0e\n" +
+	"\f_custom_data\"\xaa\x02\n" +
+	" CertificateStatusRequestInfoType\x12P\n" +
+	"\x06source\x18\x01 \x01(\x0e28.ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumTypeR\x06source\x12\x12\n" +
+	"\x04urls\x18\x02 \x03(\tR\x04urls\x12d\n" +
+	"\x15certificate_hash_data\x18\x03 \x01(\v20.ocppapi.ocpp21.types.v1.CertificateHashDataTypeR\x13certificateHashData\x12*\n" +
+	"\vcustom_data\x18\x04 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
+	"customData\x88\x01\x01B\x0e\n" +
+	"\f_custom_data\"\x94\x03\n" +
+	"\x15CertificateStatusType\x12P\n" +
+	"\x06source\x18\x01 \x01(\x0e28.ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumTypeR\x06source\x12J\n" +
+	"\x06status\x18\x02 \x01(\x0e22.ocppapi.ocpp21.types.v1.CertificateStatusEnumTypeR\x06status\x12;\n" +
+	"\vnext_update\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"nextUpdate\x12d\n" +
+	"\x15certificate_hash_data\x18\x04 \x01(\v20.ocppapi.ocpp21.types.v1.CertificateHashDataTypeR\x13certificateHashData\x12*\n" +
 	"\vcustom_data\x18\x05 \x01(\tB\x04\x90\xb5\x18\x02H\x00R\n" +
 	"customData\x88\x01\x01B\x0e\n" +
 	"\f_custom_data\"\x94\x02\n" +
@@ -21085,6 +21376,17 @@ const file_ocppapi_ocpp21_types_v1_types_proto_rawDesc = "" +
 	">CERTIFICATE_SIGNING_USE_ENUM_TYPE_CHARGING_STATION_CERTIFICATE\x10\x01\x1a\x1e\x92\xb5\x18\x1aChargingStationCertificate\x12J\n" +
 	"2CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G_CERTIFICATE\x10\x02\x1a\x12\x92\xb5\x18\x0eV2GCertificate\x12N\n" +
 	"4CERTIFICATE_SIGNING_USE_ENUM_TYPE_V2_G20_CERTIFICATE\x10\x03\x1a\x14\x92\xb5\x18\x10V2G20Certificate*\x9d\x02\n" +
+	"\x19CertificateStatusEnumType\x12,\n" +
+	"(CERTIFICATE_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12/\n" +
+	"!CERTIFICATE_STATUS_ENUM_TYPE_GOOD\x10\x01\x1a\b\x92\xb5\x18\x04Good\x125\n" +
+	"$CERTIFICATE_STATUS_ENUM_TYPE_REVOKED\x10\x02\x1a\v\x92\xb5\x18\aRevoked\x125\n" +
+	"$CERTIFICATE_STATUS_ENUM_TYPE_UNKNOWN\x10\x03\x1a\v\x92\xb5\x18\aUnknown\x123\n" +
+	"#CERTIFICATE_STATUS_ENUM_TYPE_FAILED\x10\x04\x1a\n" +
+	"\x92\xb5\x18\x06Failed*\xc4\x01\n" +
+	"\x1fCertificateStatusSourceEnumType\x123\n" +
+	"/CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_UNSPECIFIED\x10\x00\x124\n" +
+	"'CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_CRL\x10\x01\x1a\a\x92\xb5\x18\x03CRL\x126\n" +
+	"(CERTIFICATE_STATUS_SOURCE_ENUM_TYPE_OCSP\x10\x02\x1a\b\x92\xb5\x18\x04OCSP*\x9d\x02\n" +
 	" ChangeAvailabilityStatusEnumType\x124\n" +
 	"0CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12?\n" +
 	"-CHANGE_AVAILABILITY_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x1a\f\x92\xb5\x18\bAccepted\x12?\n" +
@@ -21882,8 +22184,8 @@ func file_ocppapi_ocpp21_types_v1_types_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp21_types_v1_types_proto_rawDescData
 }
 
-var file_ocppapi_ocpp21_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 105)
-var file_ocppapi_ocpp21_types_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 118)
+var file_ocppapi_ocpp21_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 107)
+var file_ocppapi_ocpp21_types_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 120)
 var file_ocppapi_ocpp21_types_v1_types_proto_goTypes = []any{
 	(Encoding)(0),                                  // 0: ocppapi.ocpp21.types.v1.Encoding
 	(APNAuthenticationEnumType)(0),                 // 1: ocppapi.ocpp21.types.v1.APNAuthenticationEnumType
@@ -21896,448 +22198,458 @@ var file_ocppapi_ocpp21_types_v1_types_proto_goTypes = []any{
 	(CertificateActionEnumType)(0),                 // 8: ocppapi.ocpp21.types.v1.CertificateActionEnumType
 	(CertificateSignedStatusEnumType)(0),           // 9: ocppapi.ocpp21.types.v1.CertificateSignedStatusEnumType
 	(CertificateSigningUseEnumType)(0),             // 10: ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType
-	(ChangeAvailabilityStatusEnumType)(0),          // 11: ocppapi.ocpp21.types.v1.ChangeAvailabilityStatusEnumType
-	(ChargingProfileKindEnumType)(0),               // 12: ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType
-	(ChargingProfilePurposeEnumType)(0),            // 13: ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
-	(ChargingProfileStatusEnumType)(0),             // 14: ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
-	(ChargingRateUnitEnumType)(0),                  // 15: ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
-	(ChargingStateEnumType)(0),                     // 16: ocppapi.ocpp21.types.v1.ChargingStateEnumType
-	(ClearCacheStatusEnumType)(0),                  // 17: ocppapi.ocpp21.types.v1.ClearCacheStatusEnumType
-	(ClearChargingProfileStatusEnumType)(0),        // 18: ocppapi.ocpp21.types.v1.ClearChargingProfileStatusEnumType
-	(ClearMessageStatusEnumType)(0),                // 19: ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType
-	(ClearMonitoringStatusEnumType)(0),             // 20: ocppapi.ocpp21.types.v1.ClearMonitoringStatusEnumType
-	(ComponentCriterionEnumType)(0),                // 21: ocppapi.ocpp21.types.v1.ComponentCriterionEnumType
-	(ConnectorStatusEnumType)(0),                   // 22: ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
-	(ControlModeEnumType)(0),                       // 23: ocppapi.ocpp21.types.v1.ControlModeEnumType
-	(CostDimensionEnumType)(0),                     // 24: ocppapi.ocpp21.types.v1.CostDimensionEnumType
-	(CostKindEnumType)(0),                          // 25: ocppapi.ocpp21.types.v1.CostKindEnumType
-	(CustomerInformationStatusEnumType)(0),         // 26: ocppapi.ocpp21.types.v1.CustomerInformationStatusEnumType
-	(DataEnumType)(0),                              // 27: ocppapi.ocpp21.types.v1.DataEnumType
-	(DataTransferStatusEnumType)(0),                // 28: ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
-	(DayOfWeekEnumType)(0),                         // 29: ocppapi.ocpp21.types.v1.DayOfWeekEnumType
-	(DeleteCertificateStatusEnumType)(0),           // 30: ocppapi.ocpp21.types.v1.DeleteCertificateStatusEnumType
-	(DERControlEnumType)(0),                        // 31: ocppapi.ocpp21.types.v1.DERControlEnumType
-	(DERControlStatusEnumType)(0),                  // 32: ocppapi.ocpp21.types.v1.DERControlStatusEnumType
-	(DERUnitEnumType)(0),                           // 33: ocppapi.ocpp21.types.v1.DERUnitEnumType
-	(DisplayMessageStatusEnumType)(0),              // 34: ocppapi.ocpp21.types.v1.DisplayMessageStatusEnumType
-	(EnergyTransferModeEnumType)(0),                // 35: ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	(EventNotificationEnumType)(0),                 // 36: ocppapi.ocpp21.types.v1.EventNotificationEnumType
-	(EventTriggerEnumType)(0),                      // 37: ocppapi.ocpp21.types.v1.EventTriggerEnumType
-	(EvseKindEnumType)(0),                          // 38: ocppapi.ocpp21.types.v1.EvseKindEnumType
-	(FirmwareStatusEnumType)(0),                    // 39: ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
-	(GenericDeviceModelStatusEnumType)(0),          // 40: ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType
-	(GenericStatusEnumType)(0),                     // 41: ocppapi.ocpp21.types.v1.GenericStatusEnumType
-	(GetCertificateIdUseEnumType)(0),               // 42: ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType
-	(GetCertificateStatusEnumType)(0),              // 43: ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
-	(GetChargingProfileStatusEnumType)(0),          // 44: ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType
-	(GetDisplayMessagesStatusEnumType)(0),          // 45: ocppapi.ocpp21.types.v1.GetDisplayMessagesStatusEnumType
-	(GetInstalledCertificateStatusEnumType)(0),     // 46: ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType
-	(GetVariableStatusEnumType)(0),                 // 47: ocppapi.ocpp21.types.v1.GetVariableStatusEnumType
-	(GridEventFaultEnumType)(0),                    // 48: ocppapi.ocpp21.types.v1.GridEventFaultEnumType
-	(HashAlgorithmEnumType)(0),                     // 49: ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
-	(InstallCertificateStatusEnumType)(0),          // 50: ocppapi.ocpp21.types.v1.InstallCertificateStatusEnumType
-	(InstallCertificateUseEnumType)(0),             // 51: ocppapi.ocpp21.types.v1.InstallCertificateUseEnumType
-	(IslandingDetectionEnumType)(0),                // 52: ocppapi.ocpp21.types.v1.IslandingDetectionEnumType
-	(Iso15118EVCertificateStatusEnumType)(0),       // 53: ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
-	(LocationEnumType)(0),                          // 54: ocppapi.ocpp21.types.v1.LocationEnumType
-	(LogEnumType)(0),                               // 55: ocppapi.ocpp21.types.v1.LogEnumType
-	(LogStatusEnumType)(0),                         // 56: ocppapi.ocpp21.types.v1.LogStatusEnumType
-	(MeasurandEnumType)(0),                         // 57: ocppapi.ocpp21.types.v1.MeasurandEnumType
-	(MessageFormatEnumType)(0),                     // 58: ocppapi.ocpp21.types.v1.MessageFormatEnumType
-	(MessagePriorityEnumType)(0),                   // 59: ocppapi.ocpp21.types.v1.MessagePriorityEnumType
-	(MessageStateEnumType)(0),                      // 60: ocppapi.ocpp21.types.v1.MessageStateEnumType
-	(MobilityNeedsModeEnumType)(0),                 // 61: ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType
-	(MonitorEnumType)(0),                           // 62: ocppapi.ocpp21.types.v1.MonitorEnumType
-	(MonitoringBaseEnumType)(0),                    // 63: ocppapi.ocpp21.types.v1.MonitoringBaseEnumType
-	(MonitoringCriterionEnumType)(0),               // 64: ocppapi.ocpp21.types.v1.MonitoringCriterionEnumType
-	(MutabilityEnumType)(0),                        // 65: ocppapi.ocpp21.types.v1.MutabilityEnumType
-	(NotifyAllowedEnergyTransferStatusEnumType)(0), // 66: ocppapi.ocpp21.types.v1.NotifyAllowedEnergyTransferStatusEnumType
-	(NotifyEVChargingNeedsStatusEnumType)(0),       // 67: ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
-	(OCPPInterfaceEnumType)(0),                     // 68: ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType
-	(OCPPTransportEnumType)(0),                     // 69: ocppapi.ocpp21.types.v1.OCPPTransportEnumType
-	(OCPPVersionEnumType)(0),                       // 70: ocppapi.ocpp21.types.v1.OCPPVersionEnumType
-	(OperationalStatusEnumType)(0),                 // 71: ocppapi.ocpp21.types.v1.OperationalStatusEnumType
-	(OperationModeEnumType)(0),                     // 72: ocppapi.ocpp21.types.v1.OperationModeEnumType
-	(PaymentStatusEnumType)(0),                     // 73: ocppapi.ocpp21.types.v1.PaymentStatusEnumType
-	(PhaseEnumType)(0),                             // 74: ocppapi.ocpp21.types.v1.PhaseEnumType
-	(PowerDuringCessationEnumType)(0),              // 75: ocppapi.ocpp21.types.v1.PowerDuringCessationEnumType
-	(PreconditioningStatusEnumType)(0),             // 76: ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
-	(PriorityChargingStatusEnumType)(0),            // 77: ocppapi.ocpp21.types.v1.PriorityChargingStatusEnumType
-	(PublishFirmwareStatusEnumType)(0),             // 78: ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType
-	(ReadingContextEnumType)(0),                    // 79: ocppapi.ocpp21.types.v1.ReadingContextEnumType
-	(ReasonEnumType)(0),                            // 80: ocppapi.ocpp21.types.v1.ReasonEnumType
-	(RecurrencyKindEnumType)(0),                    // 81: ocppapi.ocpp21.types.v1.RecurrencyKindEnumType
-	(RegistrationStatusEnumType)(0),                // 82: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
-	(ReportBaseEnumType)(0),                        // 83: ocppapi.ocpp21.types.v1.ReportBaseEnumType
-	(RequestStartStopStatusEnumType)(0),            // 84: ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType
-	(ReservationUpdateStatusEnumType)(0),           // 85: ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
-	(ReserveNowStatusEnumType)(0),                  // 86: ocppapi.ocpp21.types.v1.ReserveNowStatusEnumType
-	(ResetStatusEnumType)(0),                       // 87: ocppapi.ocpp21.types.v1.ResetStatusEnumType
-	(SetMonitoringStatusEnumType)(0),               // 88: ocppapi.ocpp21.types.v1.SetMonitoringStatusEnumType
-	(SetNetworkProfileStatusEnumType)(0),           // 89: ocppapi.ocpp21.types.v1.SetNetworkProfileStatusEnumType
-	(SetVariableStatusEnumType)(0),                 // 90: ocppapi.ocpp21.types.v1.SetVariableStatusEnumType
-	(TariffChangeStatusEnumType)(0),                // 91: ocppapi.ocpp21.types.v1.TariffChangeStatusEnumType
-	(TariffClearStatusEnumType)(0),                 // 92: ocppapi.ocpp21.types.v1.TariffClearStatusEnumType
-	(TariffCostEnumType)(0),                        // 93: ocppapi.ocpp21.types.v1.TariffCostEnumType
-	(TariffGetStatusEnumType)(0),                   // 94: ocppapi.ocpp21.types.v1.TariffGetStatusEnumType
-	(TariffKindEnumType)(0),                        // 95: ocppapi.ocpp21.types.v1.TariffKindEnumType
-	(TariffSetStatusEnumType)(0),                   // 96: ocppapi.ocpp21.types.v1.TariffSetStatusEnumType
-	(TransactionEventEnumType)(0),                  // 97: ocppapi.ocpp21.types.v1.TransactionEventEnumType
-	(TriggerMessageStatusEnumType)(0),              // 98: ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType
-	(TriggerReasonEnumType)(0),                     // 99: ocppapi.ocpp21.types.v1.TriggerReasonEnumType
-	(UnpublishFirmwareStatusEnumType)(0),           // 100: ocppapi.ocpp21.types.v1.UnpublishFirmwareStatusEnumType
-	(UpdateEnumType)(0),                            // 101: ocppapi.ocpp21.types.v1.UpdateEnumType
-	(UpdateFirmwareStatusEnumType)(0),              // 102: ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType
-	(UploadLogStatusEnumType)(0),                   // 103: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
-	(VPNEnumType)(0),                               // 104: ocppapi.ocpp21.types.v1.VPNEnumType
-	(*AbsolutePriceScheduleType)(nil),              // 105: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
-	(*ACChargingParametersType)(nil),               // 106: ocppapi.ocpp21.types.v1.ACChargingParametersType
-	(*AdditionalInfoType)(nil),                     // 107: ocppapi.ocpp21.types.v1.AdditionalInfoType
-	(*AdditionalSelectedServicesType)(nil),         // 108: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
-	(*AddressType)(nil),                            // 109: ocppapi.ocpp21.types.v1.AddressType
-	(*APNType)(nil),                                // 110: ocppapi.ocpp21.types.v1.APNType
-	(*AuthorizationData)(nil),                      // 111: ocppapi.ocpp21.types.v1.AuthorizationData
-	(*BatteryDataType)(nil),                        // 112: ocppapi.ocpp21.types.v1.BatteryDataType
-	(*CertificateHashDataChainType)(nil),           // 113: ocppapi.ocpp21.types.v1.CertificateHashDataChainType
-	(*CertificateHashDataType)(nil),                // 114: ocppapi.ocpp21.types.v1.CertificateHashDataType
-	(*ChargingLimitType)(nil),                      // 115: ocppapi.ocpp21.types.v1.ChargingLimitType
-	(*ChargingNeedsType)(nil),                      // 116: ocppapi.ocpp21.types.v1.ChargingNeedsType
-	(*ChargingPeriodType)(nil),                     // 117: ocppapi.ocpp21.types.v1.ChargingPeriodType
-	(*ChargingProfileCriterionType)(nil),           // 118: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType
-	(*ChargingProfileType)(nil),                    // 119: ocppapi.ocpp21.types.v1.ChargingProfileType
-	(*ChargingSchedulePeriodType)(nil),             // 120: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
-	(*ChargingScheduleType)(nil),                   // 121: ocppapi.ocpp21.types.v1.ChargingScheduleType
-	(*ChargingScheduleUpdateType)(nil),             // 122: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
-	(*ChargingStationType)(nil),                    // 123: ocppapi.ocpp21.types.v1.ChargingStationType
-	(*ClearChargingProfileType)(nil),               // 124: ocppapi.ocpp21.types.v1.ClearChargingProfileType
-	(*ClearMonitoringResultType)(nil),              // 125: ocppapi.ocpp21.types.v1.ClearMonitoringResultType
-	(*ClearTariffsResultType)(nil),                 // 126: ocppapi.ocpp21.types.v1.ClearTariffsResultType
-	(*ComponentType)(nil),                          // 127: ocppapi.ocpp21.types.v1.ComponentType
-	(*ComponentVariableType)(nil),                  // 128: ocppapi.ocpp21.types.v1.ComponentVariableType
-	(*ConstantStreamDataType)(nil),                 // 129: ocppapi.ocpp21.types.v1.ConstantStreamDataType
-	(*ConsumptionCostType)(nil),                    // 130: ocppapi.ocpp21.types.v1.ConsumptionCostType
-	(*CostDetailsType)(nil),                        // 131: ocppapi.ocpp21.types.v1.CostDetailsType
-	(*CostDimensionType)(nil),                      // 132: ocppapi.ocpp21.types.v1.CostDimensionType
-	(*CostType)(nil),                               // 133: ocppapi.ocpp21.types.v1.CostType
-	(*DCChargingParametersType)(nil),               // 134: ocppapi.ocpp21.types.v1.DCChargingParametersType
-	(*DERChargingParametersType)(nil),              // 135: ocppapi.ocpp21.types.v1.DERChargingParametersType
-	(*DERCurveGetType)(nil),                        // 136: ocppapi.ocpp21.types.v1.DERCurveGetType
-	(*DERCurvePointsType)(nil),                     // 137: ocppapi.ocpp21.types.v1.DERCurvePointsType
-	(*DERCurveType)(nil),                           // 138: ocppapi.ocpp21.types.v1.DERCurveType
-	(*EnterServiceGetType)(nil),                    // 139: ocppapi.ocpp21.types.v1.EnterServiceGetType
-	(*EnterServiceType)(nil),                       // 140: ocppapi.ocpp21.types.v1.EnterServiceType
-	(*EVAbsolutePriceScheduleEntryType)(nil),       // 141: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
-	(*EVAbsolutePriceScheduleType)(nil),            // 142: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
-	(*EVEnergyOfferType)(nil),                      // 143: ocppapi.ocpp21.types.v1.EVEnergyOfferType
-	(*EventDataType)(nil),                          // 144: ocppapi.ocpp21.types.v1.EventDataType
-	(*EVPowerScheduleEntryType)(nil),               // 145: ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
-	(*EVPowerScheduleType)(nil),                    // 146: ocppapi.ocpp21.types.v1.EVPowerScheduleType
-	(*EVPriceRuleType)(nil),                        // 147: ocppapi.ocpp21.types.v1.EVPriceRuleType
-	(*EVSEType)(nil),                               // 148: ocppapi.ocpp21.types.v1.EVSEType
-	(*FirmwareType)(nil),                           // 149: ocppapi.ocpp21.types.v1.FirmwareType
-	(*FixedPFGetType)(nil),                         // 150: ocppapi.ocpp21.types.v1.FixedPFGetType
-	(*FixedPFType)(nil),                            // 151: ocppapi.ocpp21.types.v1.FixedPFType
-	(*FixedVarGetType)(nil),                        // 152: ocppapi.ocpp21.types.v1.FixedVarGetType
-	(*FixedVarType)(nil),                           // 153: ocppapi.ocpp21.types.v1.FixedVarType
-	(*FreqDroopGetType)(nil),                       // 154: ocppapi.ocpp21.types.v1.FreqDroopGetType
-	(*FreqDroopType)(nil),                          // 155: ocppapi.ocpp21.types.v1.FreqDroopType
-	(*GetVariableDataType)(nil),                    // 156: ocppapi.ocpp21.types.v1.GetVariableDataType
-	(*GetVariableResultType)(nil),                  // 157: ocppapi.ocpp21.types.v1.GetVariableResultType
-	(*GradientGetType)(nil),                        // 158: ocppapi.ocpp21.types.v1.GradientGetType
-	(*GradientType)(nil),                           // 159: ocppapi.ocpp21.types.v1.GradientType
-	(*HysteresisType)(nil),                         // 160: ocppapi.ocpp21.types.v1.HysteresisType
-	(*IdTokenInfoType)(nil),                        // 161: ocppapi.ocpp21.types.v1.IdTokenInfoType
-	(*IdTokenType)(nil),                            // 162: ocppapi.ocpp21.types.v1.IdTokenType
-	(*LimitAtSoCType)(nil),                         // 163: ocppapi.ocpp21.types.v1.LimitAtSoCType
-	(*LimitMaxDischargeGetType)(nil),               // 164: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
-	(*LimitMaxDischargeType)(nil),                  // 165: ocppapi.ocpp21.types.v1.LimitMaxDischargeType
-	(*LogParametersType)(nil),                      // 166: ocppapi.ocpp21.types.v1.LogParametersType
-	(*MessageContentType)(nil),                     // 167: ocppapi.ocpp21.types.v1.MessageContentType
-	(*MessageInfoType)(nil),                        // 168: ocppapi.ocpp21.types.v1.MessageInfoType
-	(*MeterValueType)(nil),                         // 169: ocppapi.ocpp21.types.v1.MeterValueType
-	(*ModemType)(nil),                              // 170: ocppapi.ocpp21.types.v1.ModemType
-	(*MonitoringDataType)(nil),                     // 171: ocppapi.ocpp21.types.v1.MonitoringDataType
-	(*NetworkConnectionProfileType)(nil),           // 172: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType
-	(*OCSPRequestDataType)(nil),                    // 173: ocppapi.ocpp21.types.v1.OCSPRequestDataType
-	(*OverstayRuleListType)(nil),                   // 174: ocppapi.ocpp21.types.v1.OverstayRuleListType
-	(*OverstayRuleType)(nil),                       // 175: ocppapi.ocpp21.types.v1.OverstayRuleType
-	(*PeriodicEventStreamParamsType)(nil),          // 176: ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
-	(*PriceLevelScheduleEntryType)(nil),            // 177: ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
-	(*PriceLevelScheduleType)(nil),                 // 178: ocppapi.ocpp21.types.v1.PriceLevelScheduleType
-	(*PriceRuleStackType)(nil),                     // 179: ocppapi.ocpp21.types.v1.PriceRuleStackType
-	(*PriceRuleType)(nil),                          // 180: ocppapi.ocpp21.types.v1.PriceRuleType
-	(*PriceType)(nil),                              // 181: ocppapi.ocpp21.types.v1.PriceType
-	(*RationalNumberType)(nil),                     // 182: ocppapi.ocpp21.types.v1.RationalNumberType
-	(*ReactivePowerParamsType)(nil),                // 183: ocppapi.ocpp21.types.v1.ReactivePowerParamsType
-	(*RelativeTimeIntervalType)(nil),               // 184: ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
-	(*ReportDataType)(nil),                         // 185: ocppapi.ocpp21.types.v1.ReportDataType
-	(*SalesTariffEntryType)(nil),                   // 186: ocppapi.ocpp21.types.v1.SalesTariffEntryType
-	(*SalesTariffType)(nil),                        // 187: ocppapi.ocpp21.types.v1.SalesTariffType
-	(*SampledValueType)(nil),                       // 188: ocppapi.ocpp21.types.v1.SampledValueType
-	(*SetMonitoringDataType)(nil),                  // 189: ocppapi.ocpp21.types.v1.SetMonitoringDataType
-	(*SetMonitoringResultType)(nil),                // 190: ocppapi.ocpp21.types.v1.SetMonitoringResultType
-	(*SetVariableDataType)(nil),                    // 191: ocppapi.ocpp21.types.v1.SetVariableDataType
-	(*SetVariableResultType)(nil),                  // 192: ocppapi.ocpp21.types.v1.SetVariableResultType
-	(*SignedMeterValueType)(nil),                   // 193: ocppapi.ocpp21.types.v1.SignedMeterValueType
-	(*StatusInfoType)(nil),                         // 194: ocppapi.ocpp21.types.v1.StatusInfoType
-	(*StreamDataElementType)(nil),                  // 195: ocppapi.ocpp21.types.v1.StreamDataElementType
-	(*TariffAssignmentType)(nil),                   // 196: ocppapi.ocpp21.types.v1.TariffAssignmentType
-	(*TariffConditionsFixedType)(nil),              // 197: ocppapi.ocpp21.types.v1.TariffConditionsFixedType
-	(*TariffConditionsType)(nil),                   // 198: ocppapi.ocpp21.types.v1.TariffConditionsType
-	(*TariffEnergyPriceType)(nil),                  // 199: ocppapi.ocpp21.types.v1.TariffEnergyPriceType
-	(*TariffEnergyType)(nil),                       // 200: ocppapi.ocpp21.types.v1.TariffEnergyType
-	(*TariffFixedPriceType)(nil),                   // 201: ocppapi.ocpp21.types.v1.TariffFixedPriceType
-	(*TariffFixedType)(nil),                        // 202: ocppapi.ocpp21.types.v1.TariffFixedType
-	(*TariffTimePriceType)(nil),                    // 203: ocppapi.ocpp21.types.v1.TariffTimePriceType
-	(*TariffTimeType)(nil),                         // 204: ocppapi.ocpp21.types.v1.TariffTimeType
-	(*TariffType)(nil),                             // 205: ocppapi.ocpp21.types.v1.TariffType
-	(*TaxRateType)(nil),                            // 206: ocppapi.ocpp21.types.v1.TaxRateType
-	(*TaxRuleType)(nil),                            // 207: ocppapi.ocpp21.types.v1.TaxRuleType
-	(*TotalCostType)(nil),                          // 208: ocppapi.ocpp21.types.v1.TotalCostType
-	(*TotalPriceType)(nil),                         // 209: ocppapi.ocpp21.types.v1.TotalPriceType
-	(*TotalUsageType)(nil),                         // 210: ocppapi.ocpp21.types.v1.TotalUsageType
-	(*TransactionLimitType)(nil),                   // 211: ocppapi.ocpp21.types.v1.TransactionLimitType
-	(*TransactionType)(nil),                        // 212: ocppapi.ocpp21.types.v1.TransactionType
-	(*UnitOfMeasureType)(nil),                      // 213: ocppapi.ocpp21.types.v1.UnitOfMeasureType
-	(*V2XChargingParametersType)(nil),              // 214: ocppapi.ocpp21.types.v1.V2XChargingParametersType
-	(*V2XFreqWattPointType)(nil),                   // 215: ocppapi.ocpp21.types.v1.V2XFreqWattPointType
-	(*V2XSignalWattPointType)(nil),                 // 216: ocppapi.ocpp21.types.v1.V2XSignalWattPointType
-	(*VariableAttributeType)(nil),                  // 217: ocppapi.ocpp21.types.v1.VariableAttributeType
-	(*VariableCharacteristicsType)(nil),            // 218: ocppapi.ocpp21.types.v1.VariableCharacteristicsType
-	(*VariableMonitoringType)(nil),                 // 219: ocppapi.ocpp21.types.v1.VariableMonitoringType
-	(*VariableType)(nil),                           // 220: ocppapi.ocpp21.types.v1.VariableType
-	(*VoltageParamsType)(nil),                      // 221: ocppapi.ocpp21.types.v1.VoltageParamsType
-	(*VPNType)(nil),                                // 222: ocppapi.ocpp21.types.v1.VPNType
-	(*timestamppb.Timestamp)(nil),                  // 223: google.protobuf.Timestamp
-	(*descriptorpb.EnumValueOptions)(nil),          // 224: google.protobuf.EnumValueOptions
-	(*descriptorpb.FieldOptions)(nil),              // 225: google.protobuf.FieldOptions
+	(CertificateStatusEnumType)(0),                 // 11: ocppapi.ocpp21.types.v1.CertificateStatusEnumType
+	(CertificateStatusSourceEnumType)(0),           // 12: ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumType
+	(ChangeAvailabilityStatusEnumType)(0),          // 13: ocppapi.ocpp21.types.v1.ChangeAvailabilityStatusEnumType
+	(ChargingProfileKindEnumType)(0),               // 14: ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType
+	(ChargingProfilePurposeEnumType)(0),            // 15: ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
+	(ChargingProfileStatusEnumType)(0),             // 16: ocppapi.ocpp21.types.v1.ChargingProfileStatusEnumType
+	(ChargingRateUnitEnumType)(0),                  // 17: ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
+	(ChargingStateEnumType)(0),                     // 18: ocppapi.ocpp21.types.v1.ChargingStateEnumType
+	(ClearCacheStatusEnumType)(0),                  // 19: ocppapi.ocpp21.types.v1.ClearCacheStatusEnumType
+	(ClearChargingProfileStatusEnumType)(0),        // 20: ocppapi.ocpp21.types.v1.ClearChargingProfileStatusEnumType
+	(ClearMessageStatusEnumType)(0),                // 21: ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType
+	(ClearMonitoringStatusEnumType)(0),             // 22: ocppapi.ocpp21.types.v1.ClearMonitoringStatusEnumType
+	(ComponentCriterionEnumType)(0),                // 23: ocppapi.ocpp21.types.v1.ComponentCriterionEnumType
+	(ConnectorStatusEnumType)(0),                   // 24: ocppapi.ocpp21.types.v1.ConnectorStatusEnumType
+	(ControlModeEnumType)(0),                       // 25: ocppapi.ocpp21.types.v1.ControlModeEnumType
+	(CostDimensionEnumType)(0),                     // 26: ocppapi.ocpp21.types.v1.CostDimensionEnumType
+	(CostKindEnumType)(0),                          // 27: ocppapi.ocpp21.types.v1.CostKindEnumType
+	(CustomerInformationStatusEnumType)(0),         // 28: ocppapi.ocpp21.types.v1.CustomerInformationStatusEnumType
+	(DataEnumType)(0),                              // 29: ocppapi.ocpp21.types.v1.DataEnumType
+	(DataTransferStatusEnumType)(0),                // 30: ocppapi.ocpp21.types.v1.DataTransferStatusEnumType
+	(DayOfWeekEnumType)(0),                         // 31: ocppapi.ocpp21.types.v1.DayOfWeekEnumType
+	(DeleteCertificateStatusEnumType)(0),           // 32: ocppapi.ocpp21.types.v1.DeleteCertificateStatusEnumType
+	(DERControlEnumType)(0),                        // 33: ocppapi.ocpp21.types.v1.DERControlEnumType
+	(DERControlStatusEnumType)(0),                  // 34: ocppapi.ocpp21.types.v1.DERControlStatusEnumType
+	(DERUnitEnumType)(0),                           // 35: ocppapi.ocpp21.types.v1.DERUnitEnumType
+	(DisplayMessageStatusEnumType)(0),              // 36: ocppapi.ocpp21.types.v1.DisplayMessageStatusEnumType
+	(EnergyTransferModeEnumType)(0),                // 37: ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
+	(EventNotificationEnumType)(0),                 // 38: ocppapi.ocpp21.types.v1.EventNotificationEnumType
+	(EventTriggerEnumType)(0),                      // 39: ocppapi.ocpp21.types.v1.EventTriggerEnumType
+	(EvseKindEnumType)(0),                          // 40: ocppapi.ocpp21.types.v1.EvseKindEnumType
+	(FirmwareStatusEnumType)(0),                    // 41: ocppapi.ocpp21.types.v1.FirmwareStatusEnumType
+	(GenericDeviceModelStatusEnumType)(0),          // 42: ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType
+	(GenericStatusEnumType)(0),                     // 43: ocppapi.ocpp21.types.v1.GenericStatusEnumType
+	(GetCertificateIdUseEnumType)(0),               // 44: ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType
+	(GetCertificateStatusEnumType)(0),              // 45: ocppapi.ocpp21.types.v1.GetCertificateStatusEnumType
+	(GetChargingProfileStatusEnumType)(0),          // 46: ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType
+	(GetDisplayMessagesStatusEnumType)(0),          // 47: ocppapi.ocpp21.types.v1.GetDisplayMessagesStatusEnumType
+	(GetInstalledCertificateStatusEnumType)(0),     // 48: ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType
+	(GetVariableStatusEnumType)(0),                 // 49: ocppapi.ocpp21.types.v1.GetVariableStatusEnumType
+	(GridEventFaultEnumType)(0),                    // 50: ocppapi.ocpp21.types.v1.GridEventFaultEnumType
+	(HashAlgorithmEnumType)(0),                     // 51: ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
+	(InstallCertificateStatusEnumType)(0),          // 52: ocppapi.ocpp21.types.v1.InstallCertificateStatusEnumType
+	(InstallCertificateUseEnumType)(0),             // 53: ocppapi.ocpp21.types.v1.InstallCertificateUseEnumType
+	(IslandingDetectionEnumType)(0),                // 54: ocppapi.ocpp21.types.v1.IslandingDetectionEnumType
+	(Iso15118EVCertificateStatusEnumType)(0),       // 55: ocppapi.ocpp21.types.v1.Iso15118EVCertificateStatusEnumType
+	(LocationEnumType)(0),                          // 56: ocppapi.ocpp21.types.v1.LocationEnumType
+	(LogEnumType)(0),                               // 57: ocppapi.ocpp21.types.v1.LogEnumType
+	(LogStatusEnumType)(0),                         // 58: ocppapi.ocpp21.types.v1.LogStatusEnumType
+	(MeasurandEnumType)(0),                         // 59: ocppapi.ocpp21.types.v1.MeasurandEnumType
+	(MessageFormatEnumType)(0),                     // 60: ocppapi.ocpp21.types.v1.MessageFormatEnumType
+	(MessagePriorityEnumType)(0),                   // 61: ocppapi.ocpp21.types.v1.MessagePriorityEnumType
+	(MessageStateEnumType)(0),                      // 62: ocppapi.ocpp21.types.v1.MessageStateEnumType
+	(MobilityNeedsModeEnumType)(0),                 // 63: ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType
+	(MonitorEnumType)(0),                           // 64: ocppapi.ocpp21.types.v1.MonitorEnumType
+	(MonitoringBaseEnumType)(0),                    // 65: ocppapi.ocpp21.types.v1.MonitoringBaseEnumType
+	(MonitoringCriterionEnumType)(0),               // 66: ocppapi.ocpp21.types.v1.MonitoringCriterionEnumType
+	(MutabilityEnumType)(0),                        // 67: ocppapi.ocpp21.types.v1.MutabilityEnumType
+	(NotifyAllowedEnergyTransferStatusEnumType)(0), // 68: ocppapi.ocpp21.types.v1.NotifyAllowedEnergyTransferStatusEnumType
+	(NotifyEVChargingNeedsStatusEnumType)(0),       // 69: ocppapi.ocpp21.types.v1.NotifyEVChargingNeedsStatusEnumType
+	(OCPPInterfaceEnumType)(0),                     // 70: ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType
+	(OCPPTransportEnumType)(0),                     // 71: ocppapi.ocpp21.types.v1.OCPPTransportEnumType
+	(OCPPVersionEnumType)(0),                       // 72: ocppapi.ocpp21.types.v1.OCPPVersionEnumType
+	(OperationalStatusEnumType)(0),                 // 73: ocppapi.ocpp21.types.v1.OperationalStatusEnumType
+	(OperationModeEnumType)(0),                     // 74: ocppapi.ocpp21.types.v1.OperationModeEnumType
+	(PaymentStatusEnumType)(0),                     // 75: ocppapi.ocpp21.types.v1.PaymentStatusEnumType
+	(PhaseEnumType)(0),                             // 76: ocppapi.ocpp21.types.v1.PhaseEnumType
+	(PowerDuringCessationEnumType)(0),              // 77: ocppapi.ocpp21.types.v1.PowerDuringCessationEnumType
+	(PreconditioningStatusEnumType)(0),             // 78: ocppapi.ocpp21.types.v1.PreconditioningStatusEnumType
+	(PriorityChargingStatusEnumType)(0),            // 79: ocppapi.ocpp21.types.v1.PriorityChargingStatusEnumType
+	(PublishFirmwareStatusEnumType)(0),             // 80: ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType
+	(ReadingContextEnumType)(0),                    // 81: ocppapi.ocpp21.types.v1.ReadingContextEnumType
+	(ReasonEnumType)(0),                            // 82: ocppapi.ocpp21.types.v1.ReasonEnumType
+	(RecurrencyKindEnumType)(0),                    // 83: ocppapi.ocpp21.types.v1.RecurrencyKindEnumType
+	(RegistrationStatusEnumType)(0),                // 84: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
+	(ReportBaseEnumType)(0),                        // 85: ocppapi.ocpp21.types.v1.ReportBaseEnumType
+	(RequestStartStopStatusEnumType)(0),            // 86: ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType
+	(ReservationUpdateStatusEnumType)(0),           // 87: ocppapi.ocpp21.types.v1.ReservationUpdateStatusEnumType
+	(ReserveNowStatusEnumType)(0),                  // 88: ocppapi.ocpp21.types.v1.ReserveNowStatusEnumType
+	(ResetStatusEnumType)(0),                       // 89: ocppapi.ocpp21.types.v1.ResetStatusEnumType
+	(SetMonitoringStatusEnumType)(0),               // 90: ocppapi.ocpp21.types.v1.SetMonitoringStatusEnumType
+	(SetNetworkProfileStatusEnumType)(0),           // 91: ocppapi.ocpp21.types.v1.SetNetworkProfileStatusEnumType
+	(SetVariableStatusEnumType)(0),                 // 92: ocppapi.ocpp21.types.v1.SetVariableStatusEnumType
+	(TariffChangeStatusEnumType)(0),                // 93: ocppapi.ocpp21.types.v1.TariffChangeStatusEnumType
+	(TariffClearStatusEnumType)(0),                 // 94: ocppapi.ocpp21.types.v1.TariffClearStatusEnumType
+	(TariffCostEnumType)(0),                        // 95: ocppapi.ocpp21.types.v1.TariffCostEnumType
+	(TariffGetStatusEnumType)(0),                   // 96: ocppapi.ocpp21.types.v1.TariffGetStatusEnumType
+	(TariffKindEnumType)(0),                        // 97: ocppapi.ocpp21.types.v1.TariffKindEnumType
+	(TariffSetStatusEnumType)(0),                   // 98: ocppapi.ocpp21.types.v1.TariffSetStatusEnumType
+	(TransactionEventEnumType)(0),                  // 99: ocppapi.ocpp21.types.v1.TransactionEventEnumType
+	(TriggerMessageStatusEnumType)(0),              // 100: ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType
+	(TriggerReasonEnumType)(0),                     // 101: ocppapi.ocpp21.types.v1.TriggerReasonEnumType
+	(UnpublishFirmwareStatusEnumType)(0),           // 102: ocppapi.ocpp21.types.v1.UnpublishFirmwareStatusEnumType
+	(UpdateEnumType)(0),                            // 103: ocppapi.ocpp21.types.v1.UpdateEnumType
+	(UpdateFirmwareStatusEnumType)(0),              // 104: ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType
+	(UploadLogStatusEnumType)(0),                   // 105: ocppapi.ocpp21.types.v1.UploadLogStatusEnumType
+	(VPNEnumType)(0),                               // 106: ocppapi.ocpp21.types.v1.VPNEnumType
+	(*AbsolutePriceScheduleType)(nil),              // 107: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
+	(*ACChargingParametersType)(nil),               // 108: ocppapi.ocpp21.types.v1.ACChargingParametersType
+	(*AdditionalInfoType)(nil),                     // 109: ocppapi.ocpp21.types.v1.AdditionalInfoType
+	(*AdditionalSelectedServicesType)(nil),         // 110: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
+	(*AddressType)(nil),                            // 111: ocppapi.ocpp21.types.v1.AddressType
+	(*APNType)(nil),                                // 112: ocppapi.ocpp21.types.v1.APNType
+	(*AuthorizationData)(nil),                      // 113: ocppapi.ocpp21.types.v1.AuthorizationData
+	(*BatteryDataType)(nil),                        // 114: ocppapi.ocpp21.types.v1.BatteryDataType
+	(*CertificateHashDataChainType)(nil),           // 115: ocppapi.ocpp21.types.v1.CertificateHashDataChainType
+	(*CertificateHashDataType)(nil),                // 116: ocppapi.ocpp21.types.v1.CertificateHashDataType
+	(*CertificateStatusRequestInfoType)(nil),       // 117: ocppapi.ocpp21.types.v1.CertificateStatusRequestInfoType
+	(*CertificateStatusType)(nil),                  // 118: ocppapi.ocpp21.types.v1.CertificateStatusType
+	(*ChargingLimitType)(nil),                      // 119: ocppapi.ocpp21.types.v1.ChargingLimitType
+	(*ChargingNeedsType)(nil),                      // 120: ocppapi.ocpp21.types.v1.ChargingNeedsType
+	(*ChargingPeriodType)(nil),                     // 121: ocppapi.ocpp21.types.v1.ChargingPeriodType
+	(*ChargingProfileCriterionType)(nil),           // 122: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType
+	(*ChargingProfileType)(nil),                    // 123: ocppapi.ocpp21.types.v1.ChargingProfileType
+	(*ChargingSchedulePeriodType)(nil),             // 124: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
+	(*ChargingScheduleType)(nil),                   // 125: ocppapi.ocpp21.types.v1.ChargingScheduleType
+	(*ChargingScheduleUpdateType)(nil),             // 126: ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType
+	(*ChargingStationType)(nil),                    // 127: ocppapi.ocpp21.types.v1.ChargingStationType
+	(*ClearChargingProfileType)(nil),               // 128: ocppapi.ocpp21.types.v1.ClearChargingProfileType
+	(*ClearMonitoringResultType)(nil),              // 129: ocppapi.ocpp21.types.v1.ClearMonitoringResultType
+	(*ClearTariffsResultType)(nil),                 // 130: ocppapi.ocpp21.types.v1.ClearTariffsResultType
+	(*ComponentType)(nil),                          // 131: ocppapi.ocpp21.types.v1.ComponentType
+	(*ComponentVariableType)(nil),                  // 132: ocppapi.ocpp21.types.v1.ComponentVariableType
+	(*ConstantStreamDataType)(nil),                 // 133: ocppapi.ocpp21.types.v1.ConstantStreamDataType
+	(*ConsumptionCostType)(nil),                    // 134: ocppapi.ocpp21.types.v1.ConsumptionCostType
+	(*CostDetailsType)(nil),                        // 135: ocppapi.ocpp21.types.v1.CostDetailsType
+	(*CostDimensionType)(nil),                      // 136: ocppapi.ocpp21.types.v1.CostDimensionType
+	(*CostType)(nil),                               // 137: ocppapi.ocpp21.types.v1.CostType
+	(*DCChargingParametersType)(nil),               // 138: ocppapi.ocpp21.types.v1.DCChargingParametersType
+	(*DERChargingParametersType)(nil),              // 139: ocppapi.ocpp21.types.v1.DERChargingParametersType
+	(*DERCurveGetType)(nil),                        // 140: ocppapi.ocpp21.types.v1.DERCurveGetType
+	(*DERCurvePointsType)(nil),                     // 141: ocppapi.ocpp21.types.v1.DERCurvePointsType
+	(*DERCurveType)(nil),                           // 142: ocppapi.ocpp21.types.v1.DERCurveType
+	(*EnterServiceGetType)(nil),                    // 143: ocppapi.ocpp21.types.v1.EnterServiceGetType
+	(*EnterServiceType)(nil),                       // 144: ocppapi.ocpp21.types.v1.EnterServiceType
+	(*EVAbsolutePriceScheduleEntryType)(nil),       // 145: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
+	(*EVAbsolutePriceScheduleType)(nil),            // 146: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
+	(*EVEnergyOfferType)(nil),                      // 147: ocppapi.ocpp21.types.v1.EVEnergyOfferType
+	(*EventDataType)(nil),                          // 148: ocppapi.ocpp21.types.v1.EventDataType
+	(*EVPowerScheduleEntryType)(nil),               // 149: ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
+	(*EVPowerScheduleType)(nil),                    // 150: ocppapi.ocpp21.types.v1.EVPowerScheduleType
+	(*EVPriceRuleType)(nil),                        // 151: ocppapi.ocpp21.types.v1.EVPriceRuleType
+	(*EVSEType)(nil),                               // 152: ocppapi.ocpp21.types.v1.EVSEType
+	(*FirmwareType)(nil),                           // 153: ocppapi.ocpp21.types.v1.FirmwareType
+	(*FixedPFGetType)(nil),                         // 154: ocppapi.ocpp21.types.v1.FixedPFGetType
+	(*FixedPFType)(nil),                            // 155: ocppapi.ocpp21.types.v1.FixedPFType
+	(*FixedVarGetType)(nil),                        // 156: ocppapi.ocpp21.types.v1.FixedVarGetType
+	(*FixedVarType)(nil),                           // 157: ocppapi.ocpp21.types.v1.FixedVarType
+	(*FreqDroopGetType)(nil),                       // 158: ocppapi.ocpp21.types.v1.FreqDroopGetType
+	(*FreqDroopType)(nil),                          // 159: ocppapi.ocpp21.types.v1.FreqDroopType
+	(*GetVariableDataType)(nil),                    // 160: ocppapi.ocpp21.types.v1.GetVariableDataType
+	(*GetVariableResultType)(nil),                  // 161: ocppapi.ocpp21.types.v1.GetVariableResultType
+	(*GradientGetType)(nil),                        // 162: ocppapi.ocpp21.types.v1.GradientGetType
+	(*GradientType)(nil),                           // 163: ocppapi.ocpp21.types.v1.GradientType
+	(*HysteresisType)(nil),                         // 164: ocppapi.ocpp21.types.v1.HysteresisType
+	(*IdTokenInfoType)(nil),                        // 165: ocppapi.ocpp21.types.v1.IdTokenInfoType
+	(*IdTokenType)(nil),                            // 166: ocppapi.ocpp21.types.v1.IdTokenType
+	(*LimitAtSoCType)(nil),                         // 167: ocppapi.ocpp21.types.v1.LimitAtSoCType
+	(*LimitMaxDischargeGetType)(nil),               // 168: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType
+	(*LimitMaxDischargeType)(nil),                  // 169: ocppapi.ocpp21.types.v1.LimitMaxDischargeType
+	(*LogParametersType)(nil),                      // 170: ocppapi.ocpp21.types.v1.LogParametersType
+	(*MessageContentType)(nil),                     // 171: ocppapi.ocpp21.types.v1.MessageContentType
+	(*MessageInfoType)(nil),                        // 172: ocppapi.ocpp21.types.v1.MessageInfoType
+	(*MeterValueType)(nil),                         // 173: ocppapi.ocpp21.types.v1.MeterValueType
+	(*ModemType)(nil),                              // 174: ocppapi.ocpp21.types.v1.ModemType
+	(*MonitoringDataType)(nil),                     // 175: ocppapi.ocpp21.types.v1.MonitoringDataType
+	(*NetworkConnectionProfileType)(nil),           // 176: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType
+	(*OCSPRequestDataType)(nil),                    // 177: ocppapi.ocpp21.types.v1.OCSPRequestDataType
+	(*OverstayRuleListType)(nil),                   // 178: ocppapi.ocpp21.types.v1.OverstayRuleListType
+	(*OverstayRuleType)(nil),                       // 179: ocppapi.ocpp21.types.v1.OverstayRuleType
+	(*PeriodicEventStreamParamsType)(nil),          // 180: ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	(*PriceLevelScheduleEntryType)(nil),            // 181: ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
+	(*PriceLevelScheduleType)(nil),                 // 182: ocppapi.ocpp21.types.v1.PriceLevelScheduleType
+	(*PriceRuleStackType)(nil),                     // 183: ocppapi.ocpp21.types.v1.PriceRuleStackType
+	(*PriceRuleType)(nil),                          // 184: ocppapi.ocpp21.types.v1.PriceRuleType
+	(*PriceType)(nil),                              // 185: ocppapi.ocpp21.types.v1.PriceType
+	(*RationalNumberType)(nil),                     // 186: ocppapi.ocpp21.types.v1.RationalNumberType
+	(*ReactivePowerParamsType)(nil),                // 187: ocppapi.ocpp21.types.v1.ReactivePowerParamsType
+	(*RelativeTimeIntervalType)(nil),               // 188: ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
+	(*ReportDataType)(nil),                         // 189: ocppapi.ocpp21.types.v1.ReportDataType
+	(*SalesTariffEntryType)(nil),                   // 190: ocppapi.ocpp21.types.v1.SalesTariffEntryType
+	(*SalesTariffType)(nil),                        // 191: ocppapi.ocpp21.types.v1.SalesTariffType
+	(*SampledValueType)(nil),                       // 192: ocppapi.ocpp21.types.v1.SampledValueType
+	(*SetMonitoringDataType)(nil),                  // 193: ocppapi.ocpp21.types.v1.SetMonitoringDataType
+	(*SetMonitoringResultType)(nil),                // 194: ocppapi.ocpp21.types.v1.SetMonitoringResultType
+	(*SetVariableDataType)(nil),                    // 195: ocppapi.ocpp21.types.v1.SetVariableDataType
+	(*SetVariableResultType)(nil),                  // 196: ocppapi.ocpp21.types.v1.SetVariableResultType
+	(*SignedMeterValueType)(nil),                   // 197: ocppapi.ocpp21.types.v1.SignedMeterValueType
+	(*StatusInfoType)(nil),                         // 198: ocppapi.ocpp21.types.v1.StatusInfoType
+	(*StreamDataElementType)(nil),                  // 199: ocppapi.ocpp21.types.v1.StreamDataElementType
+	(*TariffAssignmentType)(nil),                   // 200: ocppapi.ocpp21.types.v1.TariffAssignmentType
+	(*TariffConditionsFixedType)(nil),              // 201: ocppapi.ocpp21.types.v1.TariffConditionsFixedType
+	(*TariffConditionsType)(nil),                   // 202: ocppapi.ocpp21.types.v1.TariffConditionsType
+	(*TariffEnergyPriceType)(nil),                  // 203: ocppapi.ocpp21.types.v1.TariffEnergyPriceType
+	(*TariffEnergyType)(nil),                       // 204: ocppapi.ocpp21.types.v1.TariffEnergyType
+	(*TariffFixedPriceType)(nil),                   // 205: ocppapi.ocpp21.types.v1.TariffFixedPriceType
+	(*TariffFixedType)(nil),                        // 206: ocppapi.ocpp21.types.v1.TariffFixedType
+	(*TariffTimePriceType)(nil),                    // 207: ocppapi.ocpp21.types.v1.TariffTimePriceType
+	(*TariffTimeType)(nil),                         // 208: ocppapi.ocpp21.types.v1.TariffTimeType
+	(*TariffType)(nil),                             // 209: ocppapi.ocpp21.types.v1.TariffType
+	(*TaxRateType)(nil),                            // 210: ocppapi.ocpp21.types.v1.TaxRateType
+	(*TaxRuleType)(nil),                            // 211: ocppapi.ocpp21.types.v1.TaxRuleType
+	(*TotalCostType)(nil),                          // 212: ocppapi.ocpp21.types.v1.TotalCostType
+	(*TotalPriceType)(nil),                         // 213: ocppapi.ocpp21.types.v1.TotalPriceType
+	(*TotalUsageType)(nil),                         // 214: ocppapi.ocpp21.types.v1.TotalUsageType
+	(*TransactionLimitType)(nil),                   // 215: ocppapi.ocpp21.types.v1.TransactionLimitType
+	(*TransactionType)(nil),                        // 216: ocppapi.ocpp21.types.v1.TransactionType
+	(*UnitOfMeasureType)(nil),                      // 217: ocppapi.ocpp21.types.v1.UnitOfMeasureType
+	(*V2XChargingParametersType)(nil),              // 218: ocppapi.ocpp21.types.v1.V2XChargingParametersType
+	(*V2XFreqWattPointType)(nil),                   // 219: ocppapi.ocpp21.types.v1.V2XFreqWattPointType
+	(*V2XSignalWattPointType)(nil),                 // 220: ocppapi.ocpp21.types.v1.V2XSignalWattPointType
+	(*VariableAttributeType)(nil),                  // 221: ocppapi.ocpp21.types.v1.VariableAttributeType
+	(*VariableCharacteristicsType)(nil),            // 222: ocppapi.ocpp21.types.v1.VariableCharacteristicsType
+	(*VariableMonitoringType)(nil),                 // 223: ocppapi.ocpp21.types.v1.VariableMonitoringType
+	(*VariableType)(nil),                           // 224: ocppapi.ocpp21.types.v1.VariableType
+	(*VoltageParamsType)(nil),                      // 225: ocppapi.ocpp21.types.v1.VoltageParamsType
+	(*VPNType)(nil),                                // 226: ocppapi.ocpp21.types.v1.VPNType
+	(*timestamppb.Timestamp)(nil),                  // 227: google.protobuf.Timestamp
+	(*descriptorpb.EnumValueOptions)(nil),          // 228: google.protobuf.EnumValueOptions
+	(*descriptorpb.FieldOptions)(nil),              // 229: google.protobuf.FieldOptions
 }
 var file_ocppapi_ocpp21_types_v1_types_proto_depIdxs = []int32{
-	223, // 0: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	182, // 1: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.minimum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	182, // 2: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.maximum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	179, // 3: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.price_rule_stacks:type_name -> ocppapi.ocpp21.types.v1.PriceRuleStackType
-	207, // 4: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.tax_rules:type_name -> ocppapi.ocpp21.types.v1.TaxRuleType
-	174, // 5: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.overstay_rule_list:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleListType
-	108, // 6: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.additional_selected_services:type_name -> ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
-	182, // 7: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType.service_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	227, // 0: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	186, // 1: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.minimum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 2: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.maximum_cost:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	183, // 3: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.price_rule_stacks:type_name -> ocppapi.ocpp21.types.v1.PriceRuleStackType
+	211, // 4: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.tax_rules:type_name -> ocppapi.ocpp21.types.v1.TaxRuleType
+	178, // 5: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.overstay_rule_list:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleListType
+	110, // 6: ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType.additional_selected_services:type_name -> ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType
+	186, // 7: ocppapi.ocpp21.types.v1.AdditionalSelectedServicesType.service_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
 	1,   // 8: ocppapi.ocpp21.types.v1.APNType.apn_authentication:type_name -> ocppapi.ocpp21.types.v1.APNAuthenticationEnumType
-	162, // 9: ocppapi.ocpp21.types.v1.AuthorizationData.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	161, // 10: ocppapi.ocpp21.types.v1.AuthorizationData.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
-	223, // 11: ocppapi.ocpp21.types.v1.BatteryDataType.production_date:type_name -> google.protobuf.Timestamp
-	114, // 12: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
-	42,  // 13: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_type:type_name -> ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType
-	114, // 14: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.child_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
-	49,  // 15: ocppapi.ocpp21.types.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
-	106, // 16: ocppapi.ocpp21.types.v1.ChargingNeedsType.ac_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.ACChargingParametersType
-	135, // 17: ocppapi.ocpp21.types.v1.ChargingNeedsType.der_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DERChargingParametersType
-	143, // 18: ocppapi.ocpp21.types.v1.ChargingNeedsType.ev_energy_offer:type_name -> ocppapi.ocpp21.types.v1.EVEnergyOfferType
-	35,  // 19: ocppapi.ocpp21.types.v1.ChargingNeedsType.requested_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	134, // 20: ocppapi.ocpp21.types.v1.ChargingNeedsType.dc_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DCChargingParametersType
-	214, // 21: ocppapi.ocpp21.types.v1.ChargingNeedsType.v2x_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.V2XChargingParametersType
-	35,  // 22: ocppapi.ocpp21.types.v1.ChargingNeedsType.available_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
-	23,  // 23: ocppapi.ocpp21.types.v1.ChargingNeedsType.control_mode:type_name -> ocppapi.ocpp21.types.v1.ControlModeEnumType
-	61,  // 24: ocppapi.ocpp21.types.v1.ChargingNeedsType.mobility_needs_mode:type_name -> ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType
-	223, // 25: ocppapi.ocpp21.types.v1.ChargingNeedsType.departure_time:type_name -> google.protobuf.Timestamp
-	132, // 26: ocppapi.ocpp21.types.v1.ChargingPeriodType.dimensions:type_name -> ocppapi.ocpp21.types.v1.CostDimensionType
-	223, // 27: ocppapi.ocpp21.types.v1.ChargingPeriodType.start_period:type_name -> google.protobuf.Timestamp
-	13,  // 28: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
-	13,  // 29: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
-	12,  // 30: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_kind:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType
-	81,  // 31: ocppapi.ocpp21.types.v1.ChargingProfileType.recurrency_kind:type_name -> ocppapi.ocpp21.types.v1.RecurrencyKindEnumType
-	223, // 32: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_from:type_name -> google.protobuf.Timestamp
-	223, // 33: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_to:type_name -> google.protobuf.Timestamp
-	121, // 34: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
-	223, // 35: ocppapi.ocpp21.types.v1.ChargingProfileType.dyn_update_time:type_name -> google.protobuf.Timestamp
-	72,  // 36: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
-	215, // 37: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_freq_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XFreqWattPointType
-	216, // 38: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_signal_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XSignalWattPointType
-	163, // 39: ocppapi.ocpp21.types.v1.ChargingScheduleType.limit_at_so_c:type_name -> ocppapi.ocpp21.types.v1.LimitAtSoCType
-	223, // 40: ocppapi.ocpp21.types.v1.ChargingScheduleType.start_schedule:type_name -> google.protobuf.Timestamp
-	15,  // 41: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_rate_unit:type_name -> ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
-	120, // 42: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
-	187, // 43: ocppapi.ocpp21.types.v1.ChargingScheduleType.sales_tariff:type_name -> ocppapi.ocpp21.types.v1.SalesTariffType
-	105, // 44: ocppapi.ocpp21.types.v1.ChargingScheduleType.absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
-	178, // 45: ocppapi.ocpp21.types.v1.ChargingScheduleType.price_level_schedule:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleType
-	170, // 46: ocppapi.ocpp21.types.v1.ChargingStationType.modem:type_name -> ocppapi.ocpp21.types.v1.ModemType
-	13,  // 47: ocppapi.ocpp21.types.v1.ClearChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
-	20,  // 48: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.ClearMonitoringStatusEnumType
-	194, // 49: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	194, // 50: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	92,  // 51: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status:type_name -> ocppapi.ocpp21.types.v1.TariffClearStatusEnumType
-	148, // 52: ocppapi.ocpp21.types.v1.ComponentType.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
-	127, // 53: ocppapi.ocpp21.types.v1.ComponentVariableType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 54: ocppapi.ocpp21.types.v1.ComponentVariableType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	176, // 55: ocppapi.ocpp21.types.v1.ConstantStreamDataType.params:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
-	133, // 56: ocppapi.ocpp21.types.v1.ConsumptionCostType.cost:type_name -> ocppapi.ocpp21.types.v1.CostType
-	117, // 57: ocppapi.ocpp21.types.v1.CostDetailsType.charging_periods:type_name -> ocppapi.ocpp21.types.v1.ChargingPeriodType
-	208, // 58: ocppapi.ocpp21.types.v1.CostDetailsType.total_cost:type_name -> ocppapi.ocpp21.types.v1.TotalCostType
-	210, // 59: ocppapi.ocpp21.types.v1.CostDetailsType.total_usage:type_name -> ocppapi.ocpp21.types.v1.TotalUsageType
-	24,  // 60: ocppapi.ocpp21.types.v1.CostDimensionType.type:type_name -> ocppapi.ocpp21.types.v1.CostDimensionEnumType
-	25,  // 61: ocppapi.ocpp21.types.v1.CostType.cost_kind:type_name -> ocppapi.ocpp21.types.v1.CostKindEnumType
-	31,  // 62: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_supported_der_control:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
-	52,  // 63: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_islanding_detection_method:type_name -> ocppapi.ocpp21.types.v1.IslandingDetectionEnumType
-	138, // 64: ocppapi.ocpp21.types.v1.DERCurveGetType.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
-	31,  // 65: ocppapi.ocpp21.types.v1.DERCurveGetType.curve_type:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
-	137, // 66: ocppapi.ocpp21.types.v1.DERCurveType.curve_data:type_name -> ocppapi.ocpp21.types.v1.DERCurvePointsType
-	160, // 67: ocppapi.ocpp21.types.v1.DERCurveType.hysteresis:type_name -> ocppapi.ocpp21.types.v1.HysteresisType
-	183, // 68: ocppapi.ocpp21.types.v1.DERCurveType.reactive_power_params:type_name -> ocppapi.ocpp21.types.v1.ReactivePowerParamsType
-	221, // 69: ocppapi.ocpp21.types.v1.DERCurveType.voltage_params:type_name -> ocppapi.ocpp21.types.v1.VoltageParamsType
-	33,  // 70: ocppapi.ocpp21.types.v1.DERCurveType.y_unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
-	223, // 71: ocppapi.ocpp21.types.v1.DERCurveType.start_time:type_name -> google.protobuf.Timestamp
-	140, // 72: ocppapi.ocpp21.types.v1.EnterServiceGetType.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceType
-	147, // 73: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType.ev_price_rule:type_name -> ocppapi.ocpp21.types.v1.EVPriceRuleType
-	223, // 74: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	141, // 75: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.ev_absolute_price_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
-	142, // 76: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
-	146, // 77: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_power_schedule:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleType
-	223, // 78: ocppapi.ocpp21.types.v1.EventDataType.timestamp:type_name -> google.protobuf.Timestamp
-	37,  // 79: ocppapi.ocpp21.types.v1.EventDataType.trigger:type_name -> ocppapi.ocpp21.types.v1.EventTriggerEnumType
-	127, // 80: ocppapi.ocpp21.types.v1.EventDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	36,  // 81: ocppapi.ocpp21.types.v1.EventDataType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
-	220, // 82: ocppapi.ocpp21.types.v1.EventDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	145, // 83: ocppapi.ocpp21.types.v1.EVPowerScheduleType.ev_power_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
-	223, // 84: ocppapi.ocpp21.types.v1.EVPowerScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	223, // 85: ocppapi.ocpp21.types.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
-	223, // 86: ocppapi.ocpp21.types.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
-	151, // 87: ocppapi.ocpp21.types.v1.FixedPFGetType.fixed_pf:type_name -> ocppapi.ocpp21.types.v1.FixedPFType
-	223, // 88: ocppapi.ocpp21.types.v1.FixedPFType.start_time:type_name -> google.protobuf.Timestamp
-	153, // 89: ocppapi.ocpp21.types.v1.FixedVarGetType.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarType
-	33,  // 90: ocppapi.ocpp21.types.v1.FixedVarType.unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
-	223, // 91: ocppapi.ocpp21.types.v1.FixedVarType.start_time:type_name -> google.protobuf.Timestamp
-	155, // 92: ocppapi.ocpp21.types.v1.FreqDroopGetType.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopType
-	223, // 93: ocppapi.ocpp21.types.v1.FreqDroopType.start_time:type_name -> google.protobuf.Timestamp
-	2,   // 94: ocppapi.ocpp21.types.v1.GetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	127, // 95: ocppapi.ocpp21.types.v1.GetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 96: ocppapi.ocpp21.types.v1.GetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	47,  // 97: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.GetVariableStatusEnumType
-	194, // 98: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	2,   // 99: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	127, // 100: ocppapi.ocpp21.types.v1.GetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 101: ocppapi.ocpp21.types.v1.GetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	159, // 102: ocppapi.ocpp21.types.v1.GradientGetType.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientType
-	3,   // 103: ocppapi.ocpp21.types.v1.IdTokenInfoType.status:type_name -> ocppapi.ocpp21.types.v1.AuthorizationStatusEnumType
-	223, // 104: ocppapi.ocpp21.types.v1.IdTokenInfoType.cache_expiry_date_time:type_name -> google.protobuf.Timestamp
-	162, // 105: ocppapi.ocpp21.types.v1.IdTokenInfoType.group_id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
-	167, // 106: ocppapi.ocpp21.types.v1.IdTokenInfoType.personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	107, // 107: ocppapi.ocpp21.types.v1.IdTokenType.additional_info:type_name -> ocppapi.ocpp21.types.v1.AdditionalInfoType
-	165, // 108: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeType
-	138, // 109: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.power_monitoring_must_trip:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
-	223, // 110: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.start_time:type_name -> google.protobuf.Timestamp
-	223, // 111: ocppapi.ocpp21.types.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
-	223, // 112: ocppapi.ocpp21.types.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
-	58,  // 113: ocppapi.ocpp21.types.v1.MessageContentType.format:type_name -> ocppapi.ocpp21.types.v1.MessageFormatEnumType
-	127, // 114: ocppapi.ocpp21.types.v1.MessageInfoType.display:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	59,  // 115: ocppapi.ocpp21.types.v1.MessageInfoType.priority:type_name -> ocppapi.ocpp21.types.v1.MessagePriorityEnumType
-	60,  // 116: ocppapi.ocpp21.types.v1.MessageInfoType.state:type_name -> ocppapi.ocpp21.types.v1.MessageStateEnumType
-	223, // 117: ocppapi.ocpp21.types.v1.MessageInfoType.start_date_time:type_name -> google.protobuf.Timestamp
-	223, // 118: ocppapi.ocpp21.types.v1.MessageInfoType.end_date_time:type_name -> google.protobuf.Timestamp
-	167, // 119: ocppapi.ocpp21.types.v1.MessageInfoType.message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	167, // 120: ocppapi.ocpp21.types.v1.MessageInfoType.message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	188, // 121: ocppapi.ocpp21.types.v1.MeterValueType.sampled_value:type_name -> ocppapi.ocpp21.types.v1.SampledValueType
-	223, // 122: ocppapi.ocpp21.types.v1.MeterValueType.timestamp:type_name -> google.protobuf.Timestamp
-	127, // 123: ocppapi.ocpp21.types.v1.MonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 124: ocppapi.ocpp21.types.v1.MonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	219, // 125: ocppapi.ocpp21.types.v1.MonitoringDataType.variable_monitoring:type_name -> ocppapi.ocpp21.types.v1.VariableMonitoringType
-	110, // 126: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.apn:type_name -> ocppapi.ocpp21.types.v1.APNType
-	70,  // 127: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_version:type_name -> ocppapi.ocpp21.types.v1.OCPPVersionEnumType
-	68,  // 128: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_interface:type_name -> ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType
-	69,  // 129: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_transport:type_name -> ocppapi.ocpp21.types.v1.OCPPTransportEnumType
-	222, // 130: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.vpn:type_name -> ocppapi.ocpp21.types.v1.VPNType
-	49,  // 131: ocppapi.ocpp21.types.v1.OCSPRequestDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
-	182, // 132: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_power_threshold:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	175, // 133: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_rule:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleType
-	182, // 134: ocppapi.ocpp21.types.v1.OverstayRuleType.overstay_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	177, // 135: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.price_level_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
-	223, // 136: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
-	180, // 137: ocppapi.ocpp21.types.v1.PriceRuleStackType.price_rule:type_name -> ocppapi.ocpp21.types.v1.PriceRuleType
-	182, // 138: ocppapi.ocpp21.types.v1.PriceRuleType.energy_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	182, // 139: ocppapi.ocpp21.types.v1.PriceRuleType.parking_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	182, // 140: ocppapi.ocpp21.types.v1.PriceRuleType.power_range_start:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	206, // 141: ocppapi.ocpp21.types.v1.PriceType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	127, // 142: ocppapi.ocpp21.types.v1.ReportDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 143: ocppapi.ocpp21.types.v1.ReportDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	217, // 144: ocppapi.ocpp21.types.v1.ReportDataType.variable_attribute:type_name -> ocppapi.ocpp21.types.v1.VariableAttributeType
-	218, // 145: ocppapi.ocpp21.types.v1.ReportDataType.variable_characteristics:type_name -> ocppapi.ocpp21.types.v1.VariableCharacteristicsType
-	184, // 146: ocppapi.ocpp21.types.v1.SalesTariffEntryType.relative_time_interval:type_name -> ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
-	130, // 147: ocppapi.ocpp21.types.v1.SalesTariffEntryType.consumption_cost:type_name -> ocppapi.ocpp21.types.v1.ConsumptionCostType
-	186, // 148: ocppapi.ocpp21.types.v1.SalesTariffType.sales_tariff_entry:type_name -> ocppapi.ocpp21.types.v1.SalesTariffEntryType
-	57,  // 149: ocppapi.ocpp21.types.v1.SampledValueType.measurand:type_name -> ocppapi.ocpp21.types.v1.MeasurandEnumType
-	79,  // 150: ocppapi.ocpp21.types.v1.SampledValueType.context:type_name -> ocppapi.ocpp21.types.v1.ReadingContextEnumType
-	74,  // 151: ocppapi.ocpp21.types.v1.SampledValueType.phase:type_name -> ocppapi.ocpp21.types.v1.PhaseEnumType
-	54,  // 152: ocppapi.ocpp21.types.v1.SampledValueType.location:type_name -> ocppapi.ocpp21.types.v1.LocationEnumType
-	193, // 153: ocppapi.ocpp21.types.v1.SampledValueType.signed_meter_value:type_name -> ocppapi.ocpp21.types.v1.SignedMeterValueType
-	213, // 154: ocppapi.ocpp21.types.v1.SampledValueType.unit_of_measure:type_name -> ocppapi.ocpp21.types.v1.UnitOfMeasureType
-	176, // 155: ocppapi.ocpp21.types.v1.SetMonitoringDataType.periodic_event_stream:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
-	62,  // 156: ocppapi.ocpp21.types.v1.SetMonitoringDataType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
-	127, // 157: ocppapi.ocpp21.types.v1.SetMonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 158: ocppapi.ocpp21.types.v1.SetMonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	194, // 159: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	88,  // 160: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.SetMonitoringStatusEnumType
-	62,  // 161: ocppapi.ocpp21.types.v1.SetMonitoringResultType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
-	127, // 162: ocppapi.ocpp21.types.v1.SetMonitoringResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 163: ocppapi.ocpp21.types.v1.SetMonitoringResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	2,   // 164: ocppapi.ocpp21.types.v1.SetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	127, // 165: ocppapi.ocpp21.types.v1.SetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 166: ocppapi.ocpp21.types.v1.SetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	2,   // 167: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	90,  // 168: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.SetVariableStatusEnumType
-	194, // 169: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
-	127, // 170: ocppapi.ocpp21.types.v1.SetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
-	220, // 171: ocppapi.ocpp21.types.v1.SetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
-	95,  // 172: ocppapi.ocpp21.types.v1.TariffAssignmentType.tariff_kind:type_name -> ocppapi.ocpp21.types.v1.TariffKindEnumType
-	223, // 173: ocppapi.ocpp21.types.v1.TariffAssignmentType.valid_from:type_name -> google.protobuf.Timestamp
-	29,  // 174: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
-	38,  // 175: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
-	29,  // 176: ocppapi.ocpp21.types.v1.TariffConditionsType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
-	38,  // 177: ocppapi.ocpp21.types.v1.TariffConditionsType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
-	198, // 178: ocppapi.ocpp21.types.v1.TariffEnergyPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
-	199, // 179: ocppapi.ocpp21.types.v1.TariffEnergyType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyPriceType
-	206, // 180: ocppapi.ocpp21.types.v1.TariffEnergyType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	197, // 181: ocppapi.ocpp21.types.v1.TariffFixedPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsFixedType
-	201, // 182: ocppapi.ocpp21.types.v1.TariffFixedType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffFixedPriceType
-	206, // 183: ocppapi.ocpp21.types.v1.TariffFixedType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	198, // 184: ocppapi.ocpp21.types.v1.TariffTimePriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
-	203, // 185: ocppapi.ocpp21.types.v1.TariffTimeType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffTimePriceType
-	206, // 186: ocppapi.ocpp21.types.v1.TariffTimeType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
-	167, // 187: ocppapi.ocpp21.types.v1.TariffType.description:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
-	200, // 188: ocppapi.ocpp21.types.v1.TariffType.energy:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyType
-	223, // 189: ocppapi.ocpp21.types.v1.TariffType.valid_from:type_name -> google.protobuf.Timestamp
-	204, // 190: ocppapi.ocpp21.types.v1.TariffType.charging_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	204, // 191: ocppapi.ocpp21.types.v1.TariffType.idle_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	202, // 192: ocppapi.ocpp21.types.v1.TariffType.fixed_fee:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
-	204, // 193: ocppapi.ocpp21.types.v1.TariffType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
-	202, // 194: ocppapi.ocpp21.types.v1.TariffType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
-	181, // 195: ocppapi.ocpp21.types.v1.TariffType.min_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 196: ocppapi.ocpp21.types.v1.TariffType.max_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	182, // 197: ocppapi.ocpp21.types.v1.TaxRuleType.tax_rate:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
-	93,  // 198: ocppapi.ocpp21.types.v1.TotalCostType.type_of_cost:type_name -> ocppapi.ocpp21.types.v1.TariffCostEnumType
-	181, // 199: ocppapi.ocpp21.types.v1.TotalCostType.fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 200: ocppapi.ocpp21.types.v1.TotalCostType.energy:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 201: ocppapi.ocpp21.types.v1.TotalCostType.charging_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 202: ocppapi.ocpp21.types.v1.TotalCostType.idle_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 203: ocppapi.ocpp21.types.v1.TotalCostType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	181, // 204: ocppapi.ocpp21.types.v1.TotalCostType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
-	209, // 205: ocppapi.ocpp21.types.v1.TotalCostType.total:type_name -> ocppapi.ocpp21.types.v1.TotalPriceType
-	16,  // 206: ocppapi.ocpp21.types.v1.TransactionType.charging_state:type_name -> ocppapi.ocpp21.types.v1.ChargingStateEnumType
-	80,  // 207: ocppapi.ocpp21.types.v1.TransactionType.stopped_reason:type_name -> ocppapi.ocpp21.types.v1.ReasonEnumType
-	72,  // 208: ocppapi.ocpp21.types.v1.TransactionType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
-	211, // 209: ocppapi.ocpp21.types.v1.TransactionType.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
-	2,   // 210: ocppapi.ocpp21.types.v1.VariableAttributeType.type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
-	65,  // 211: ocppapi.ocpp21.types.v1.VariableAttributeType.mutability:type_name -> ocppapi.ocpp21.types.v1.MutabilityEnumType
-	27,  // 212: ocppapi.ocpp21.types.v1.VariableCharacteristicsType.data_type:type_name -> ocppapi.ocpp21.types.v1.DataEnumType
-	62,  // 213: ocppapi.ocpp21.types.v1.VariableMonitoringType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
-	36,  // 214: ocppapi.ocpp21.types.v1.VariableMonitoringType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
-	75,  // 215: ocppapi.ocpp21.types.v1.VoltageParamsType.power_during_cessation:type_name -> ocppapi.ocpp21.types.v1.PowerDuringCessationEnumType
-	104, // 216: ocppapi.ocpp21.types.v1.VPNType.type:type_name -> ocppapi.ocpp21.types.v1.VPNEnumType
-	224, // 217: ocppapi.ocpp21.types.v1.spec_value:extendee -> google.protobuf.EnumValueOptions
-	225, // 218: ocppapi.ocpp21.types.v1.encoding:extendee -> google.protobuf.FieldOptions
-	0,   // 219: ocppapi.ocpp21.types.v1.encoding:type_name -> ocppapi.ocpp21.types.v1.Encoding
-	220, // [220:220] is the sub-list for method output_type
-	220, // [220:220] is the sub-list for method input_type
-	219, // [219:220] is the sub-list for extension type_name
-	217, // [217:219] is the sub-list for extension extendee
-	0,   // [0:217] is the sub-list for field type_name
+	166, // 9: ocppapi.ocpp21.types.v1.AuthorizationData.id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	165, // 10: ocppapi.ocpp21.types.v1.AuthorizationData.id_token_info:type_name -> ocppapi.ocpp21.types.v1.IdTokenInfoType
+	227, // 11: ocppapi.ocpp21.types.v1.BatteryDataType.production_date:type_name -> google.protobuf.Timestamp
+	116, // 12: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	44,  // 13: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.certificate_type:type_name -> ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType
+	116, // 14: ocppapi.ocpp21.types.v1.CertificateHashDataChainType.child_certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	51,  // 15: ocppapi.ocpp21.types.v1.CertificateHashDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
+	12,  // 16: ocppapi.ocpp21.types.v1.CertificateStatusRequestInfoType.source:type_name -> ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumType
+	116, // 17: ocppapi.ocpp21.types.v1.CertificateStatusRequestInfoType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	12,  // 18: ocppapi.ocpp21.types.v1.CertificateStatusType.source:type_name -> ocppapi.ocpp21.types.v1.CertificateStatusSourceEnumType
+	11,  // 19: ocppapi.ocpp21.types.v1.CertificateStatusType.status:type_name -> ocppapi.ocpp21.types.v1.CertificateStatusEnumType
+	227, // 20: ocppapi.ocpp21.types.v1.CertificateStatusType.next_update:type_name -> google.protobuf.Timestamp
+	116, // 21: ocppapi.ocpp21.types.v1.CertificateStatusType.certificate_hash_data:type_name -> ocppapi.ocpp21.types.v1.CertificateHashDataType
+	108, // 22: ocppapi.ocpp21.types.v1.ChargingNeedsType.ac_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.ACChargingParametersType
+	139, // 23: ocppapi.ocpp21.types.v1.ChargingNeedsType.der_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DERChargingParametersType
+	147, // 24: ocppapi.ocpp21.types.v1.ChargingNeedsType.ev_energy_offer:type_name -> ocppapi.ocpp21.types.v1.EVEnergyOfferType
+	37,  // 25: ocppapi.ocpp21.types.v1.ChargingNeedsType.requested_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
+	138, // 26: ocppapi.ocpp21.types.v1.ChargingNeedsType.dc_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.DCChargingParametersType
+	218, // 27: ocppapi.ocpp21.types.v1.ChargingNeedsType.v2x_charging_parameters:type_name -> ocppapi.ocpp21.types.v1.V2XChargingParametersType
+	37,  // 28: ocppapi.ocpp21.types.v1.ChargingNeedsType.available_energy_transfer:type_name -> ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType
+	25,  // 29: ocppapi.ocpp21.types.v1.ChargingNeedsType.control_mode:type_name -> ocppapi.ocpp21.types.v1.ControlModeEnumType
+	63,  // 30: ocppapi.ocpp21.types.v1.ChargingNeedsType.mobility_needs_mode:type_name -> ocppapi.ocpp21.types.v1.MobilityNeedsModeEnumType
+	227, // 31: ocppapi.ocpp21.types.v1.ChargingNeedsType.departure_time:type_name -> google.protobuf.Timestamp
+	136, // 32: ocppapi.ocpp21.types.v1.ChargingPeriodType.dimensions:type_name -> ocppapi.ocpp21.types.v1.CostDimensionType
+	227, // 33: ocppapi.ocpp21.types.v1.ChargingPeriodType.start_period:type_name -> google.protobuf.Timestamp
+	15,  // 34: ocppapi.ocpp21.types.v1.ChargingProfileCriterionType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
+	15,  // 35: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
+	14,  // 36: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_profile_kind:type_name -> ocppapi.ocpp21.types.v1.ChargingProfileKindEnumType
+	83,  // 37: ocppapi.ocpp21.types.v1.ChargingProfileType.recurrency_kind:type_name -> ocppapi.ocpp21.types.v1.RecurrencyKindEnumType
+	227, // 38: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_from:type_name -> google.protobuf.Timestamp
+	227, // 39: ocppapi.ocpp21.types.v1.ChargingProfileType.valid_to:type_name -> google.protobuf.Timestamp
+	125, // 40: ocppapi.ocpp21.types.v1.ChargingProfileType.charging_schedule:type_name -> ocppapi.ocpp21.types.v1.ChargingScheduleType
+	227, // 41: ocppapi.ocpp21.types.v1.ChargingProfileType.dyn_update_time:type_name -> google.protobuf.Timestamp
+	74,  // 42: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
+	219, // 43: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_freq_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XFreqWattPointType
+	220, // 44: ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType.v2x_signal_watt_curve:type_name -> ocppapi.ocpp21.types.v1.V2XSignalWattPointType
+	167, // 45: ocppapi.ocpp21.types.v1.ChargingScheduleType.limit_at_so_c:type_name -> ocppapi.ocpp21.types.v1.LimitAtSoCType
+	227, // 46: ocppapi.ocpp21.types.v1.ChargingScheduleType.start_schedule:type_name -> google.protobuf.Timestamp
+	17,  // 47: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_rate_unit:type_name -> ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType
+	124, // 48: ocppapi.ocpp21.types.v1.ChargingScheduleType.charging_schedule_period:type_name -> ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType
+	191, // 49: ocppapi.ocpp21.types.v1.ChargingScheduleType.sales_tariff:type_name -> ocppapi.ocpp21.types.v1.SalesTariffType
+	107, // 50: ocppapi.ocpp21.types.v1.ChargingScheduleType.absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.AbsolutePriceScheduleType
+	182, // 51: ocppapi.ocpp21.types.v1.ChargingScheduleType.price_level_schedule:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleType
+	174, // 52: ocppapi.ocpp21.types.v1.ChargingStationType.modem:type_name -> ocppapi.ocpp21.types.v1.ModemType
+	15,  // 53: ocppapi.ocpp21.types.v1.ClearChargingProfileType.charging_profile_purpose:type_name -> ocppapi.ocpp21.types.v1.ChargingProfilePurposeEnumType
+	22,  // 54: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.ClearMonitoringStatusEnumType
+	198, // 55: ocppapi.ocpp21.types.v1.ClearMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	198, // 56: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	94,  // 57: ocppapi.ocpp21.types.v1.ClearTariffsResultType.status:type_name -> ocppapi.ocpp21.types.v1.TariffClearStatusEnumType
+	152, // 58: ocppapi.ocpp21.types.v1.ComponentType.evse:type_name -> ocppapi.ocpp21.types.v1.EVSEType
+	131, // 59: ocppapi.ocpp21.types.v1.ComponentVariableType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 60: ocppapi.ocpp21.types.v1.ComponentVariableType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	180, // 61: ocppapi.ocpp21.types.v1.ConstantStreamDataType.params:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	137, // 62: ocppapi.ocpp21.types.v1.ConsumptionCostType.cost:type_name -> ocppapi.ocpp21.types.v1.CostType
+	121, // 63: ocppapi.ocpp21.types.v1.CostDetailsType.charging_periods:type_name -> ocppapi.ocpp21.types.v1.ChargingPeriodType
+	212, // 64: ocppapi.ocpp21.types.v1.CostDetailsType.total_cost:type_name -> ocppapi.ocpp21.types.v1.TotalCostType
+	214, // 65: ocppapi.ocpp21.types.v1.CostDetailsType.total_usage:type_name -> ocppapi.ocpp21.types.v1.TotalUsageType
+	26,  // 66: ocppapi.ocpp21.types.v1.CostDimensionType.type:type_name -> ocppapi.ocpp21.types.v1.CostDimensionEnumType
+	27,  // 67: ocppapi.ocpp21.types.v1.CostType.cost_kind:type_name -> ocppapi.ocpp21.types.v1.CostKindEnumType
+	33,  // 68: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_supported_der_control:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
+	54,  // 69: ocppapi.ocpp21.types.v1.DERChargingParametersType.ev_islanding_detection_method:type_name -> ocppapi.ocpp21.types.v1.IslandingDetectionEnumType
+	142, // 70: ocppapi.ocpp21.types.v1.DERCurveGetType.curve:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
+	33,  // 71: ocppapi.ocpp21.types.v1.DERCurveGetType.curve_type:type_name -> ocppapi.ocpp21.types.v1.DERControlEnumType
+	141, // 72: ocppapi.ocpp21.types.v1.DERCurveType.curve_data:type_name -> ocppapi.ocpp21.types.v1.DERCurvePointsType
+	164, // 73: ocppapi.ocpp21.types.v1.DERCurveType.hysteresis:type_name -> ocppapi.ocpp21.types.v1.HysteresisType
+	187, // 74: ocppapi.ocpp21.types.v1.DERCurveType.reactive_power_params:type_name -> ocppapi.ocpp21.types.v1.ReactivePowerParamsType
+	225, // 75: ocppapi.ocpp21.types.v1.DERCurveType.voltage_params:type_name -> ocppapi.ocpp21.types.v1.VoltageParamsType
+	35,  // 76: ocppapi.ocpp21.types.v1.DERCurveType.y_unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
+	227, // 77: ocppapi.ocpp21.types.v1.DERCurveType.start_time:type_name -> google.protobuf.Timestamp
+	144, // 78: ocppapi.ocpp21.types.v1.EnterServiceGetType.enter_service:type_name -> ocppapi.ocpp21.types.v1.EnterServiceType
+	151, // 79: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType.ev_price_rule:type_name -> ocppapi.ocpp21.types.v1.EVPriceRuleType
+	227, // 80: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	145, // 81: ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType.ev_absolute_price_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleEntryType
+	146, // 82: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_absolute_price_schedule:type_name -> ocppapi.ocpp21.types.v1.EVAbsolutePriceScheduleType
+	150, // 83: ocppapi.ocpp21.types.v1.EVEnergyOfferType.ev_power_schedule:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleType
+	227, // 84: ocppapi.ocpp21.types.v1.EventDataType.timestamp:type_name -> google.protobuf.Timestamp
+	39,  // 85: ocppapi.ocpp21.types.v1.EventDataType.trigger:type_name -> ocppapi.ocpp21.types.v1.EventTriggerEnumType
+	131, // 86: ocppapi.ocpp21.types.v1.EventDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	38,  // 87: ocppapi.ocpp21.types.v1.EventDataType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
+	224, // 88: ocppapi.ocpp21.types.v1.EventDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	149, // 89: ocppapi.ocpp21.types.v1.EVPowerScheduleType.ev_power_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.EVPowerScheduleEntryType
+	227, // 90: ocppapi.ocpp21.types.v1.EVPowerScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	227, // 91: ocppapi.ocpp21.types.v1.FirmwareType.retrieve_date_time:type_name -> google.protobuf.Timestamp
+	227, // 92: ocppapi.ocpp21.types.v1.FirmwareType.install_date_time:type_name -> google.protobuf.Timestamp
+	155, // 93: ocppapi.ocpp21.types.v1.FixedPFGetType.fixed_pf:type_name -> ocppapi.ocpp21.types.v1.FixedPFType
+	227, // 94: ocppapi.ocpp21.types.v1.FixedPFType.start_time:type_name -> google.protobuf.Timestamp
+	157, // 95: ocppapi.ocpp21.types.v1.FixedVarGetType.fixed_var:type_name -> ocppapi.ocpp21.types.v1.FixedVarType
+	35,  // 96: ocppapi.ocpp21.types.v1.FixedVarType.unit:type_name -> ocppapi.ocpp21.types.v1.DERUnitEnumType
+	227, // 97: ocppapi.ocpp21.types.v1.FixedVarType.start_time:type_name -> google.protobuf.Timestamp
+	159, // 98: ocppapi.ocpp21.types.v1.FreqDroopGetType.freq_droop:type_name -> ocppapi.ocpp21.types.v1.FreqDroopType
+	227, // 99: ocppapi.ocpp21.types.v1.FreqDroopType.start_time:type_name -> google.protobuf.Timestamp
+	2,   // 100: ocppapi.ocpp21.types.v1.GetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
+	131, // 101: ocppapi.ocpp21.types.v1.GetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 102: ocppapi.ocpp21.types.v1.GetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	49,  // 103: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.GetVariableStatusEnumType
+	198, // 104: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	2,   // 105: ocppapi.ocpp21.types.v1.GetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
+	131, // 106: ocppapi.ocpp21.types.v1.GetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 107: ocppapi.ocpp21.types.v1.GetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	163, // 108: ocppapi.ocpp21.types.v1.GradientGetType.gradient:type_name -> ocppapi.ocpp21.types.v1.GradientType
+	3,   // 109: ocppapi.ocpp21.types.v1.IdTokenInfoType.status:type_name -> ocppapi.ocpp21.types.v1.AuthorizationStatusEnumType
+	227, // 110: ocppapi.ocpp21.types.v1.IdTokenInfoType.cache_expiry_date_time:type_name -> google.protobuf.Timestamp
+	166, // 111: ocppapi.ocpp21.types.v1.IdTokenInfoType.group_id_token:type_name -> ocppapi.ocpp21.types.v1.IdTokenType
+	171, // 112: ocppapi.ocpp21.types.v1.IdTokenInfoType.personal_message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	109, // 113: ocppapi.ocpp21.types.v1.IdTokenType.additional_info:type_name -> ocppapi.ocpp21.types.v1.AdditionalInfoType
+	169, // 114: ocppapi.ocpp21.types.v1.LimitMaxDischargeGetType.limit_max_discharge:type_name -> ocppapi.ocpp21.types.v1.LimitMaxDischargeType
+	142, // 115: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.power_monitoring_must_trip:type_name -> ocppapi.ocpp21.types.v1.DERCurveType
+	227, // 116: ocppapi.ocpp21.types.v1.LimitMaxDischargeType.start_time:type_name -> google.protobuf.Timestamp
+	227, // 117: ocppapi.ocpp21.types.v1.LogParametersType.oldest_timestamp:type_name -> google.protobuf.Timestamp
+	227, // 118: ocppapi.ocpp21.types.v1.LogParametersType.latest_timestamp:type_name -> google.protobuf.Timestamp
+	60,  // 119: ocppapi.ocpp21.types.v1.MessageContentType.format:type_name -> ocppapi.ocpp21.types.v1.MessageFormatEnumType
+	131, // 120: ocppapi.ocpp21.types.v1.MessageInfoType.display:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	61,  // 121: ocppapi.ocpp21.types.v1.MessageInfoType.priority:type_name -> ocppapi.ocpp21.types.v1.MessagePriorityEnumType
+	62,  // 122: ocppapi.ocpp21.types.v1.MessageInfoType.state:type_name -> ocppapi.ocpp21.types.v1.MessageStateEnumType
+	227, // 123: ocppapi.ocpp21.types.v1.MessageInfoType.start_date_time:type_name -> google.protobuf.Timestamp
+	227, // 124: ocppapi.ocpp21.types.v1.MessageInfoType.end_date_time:type_name -> google.protobuf.Timestamp
+	171, // 125: ocppapi.ocpp21.types.v1.MessageInfoType.message:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	171, // 126: ocppapi.ocpp21.types.v1.MessageInfoType.message_extra:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	192, // 127: ocppapi.ocpp21.types.v1.MeterValueType.sampled_value:type_name -> ocppapi.ocpp21.types.v1.SampledValueType
+	227, // 128: ocppapi.ocpp21.types.v1.MeterValueType.timestamp:type_name -> google.protobuf.Timestamp
+	131, // 129: ocppapi.ocpp21.types.v1.MonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 130: ocppapi.ocpp21.types.v1.MonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	223, // 131: ocppapi.ocpp21.types.v1.MonitoringDataType.variable_monitoring:type_name -> ocppapi.ocpp21.types.v1.VariableMonitoringType
+	112, // 132: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.apn:type_name -> ocppapi.ocpp21.types.v1.APNType
+	72,  // 133: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_version:type_name -> ocppapi.ocpp21.types.v1.OCPPVersionEnumType
+	70,  // 134: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_interface:type_name -> ocppapi.ocpp21.types.v1.OCPPInterfaceEnumType
+	71,  // 135: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.ocpp_transport:type_name -> ocppapi.ocpp21.types.v1.OCPPTransportEnumType
+	226, // 136: ocppapi.ocpp21.types.v1.NetworkConnectionProfileType.vpn:type_name -> ocppapi.ocpp21.types.v1.VPNType
+	51,  // 137: ocppapi.ocpp21.types.v1.OCSPRequestDataType.hash_algorithm:type_name -> ocppapi.ocpp21.types.v1.HashAlgorithmEnumType
+	186, // 138: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_power_threshold:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	179, // 139: ocppapi.ocpp21.types.v1.OverstayRuleListType.overstay_rule:type_name -> ocppapi.ocpp21.types.v1.OverstayRuleType
+	186, // 140: ocppapi.ocpp21.types.v1.OverstayRuleType.overstay_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	181, // 141: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.price_level_schedule_entries:type_name -> ocppapi.ocpp21.types.v1.PriceLevelScheduleEntryType
+	227, // 142: ocppapi.ocpp21.types.v1.PriceLevelScheduleType.time_anchor:type_name -> google.protobuf.Timestamp
+	184, // 143: ocppapi.ocpp21.types.v1.PriceRuleStackType.price_rule:type_name -> ocppapi.ocpp21.types.v1.PriceRuleType
+	186, // 144: ocppapi.ocpp21.types.v1.PriceRuleType.energy_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 145: ocppapi.ocpp21.types.v1.PriceRuleType.parking_fee:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	186, // 146: ocppapi.ocpp21.types.v1.PriceRuleType.power_range_start:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	210, // 147: ocppapi.ocpp21.types.v1.PriceType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	131, // 148: ocppapi.ocpp21.types.v1.ReportDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 149: ocppapi.ocpp21.types.v1.ReportDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	221, // 150: ocppapi.ocpp21.types.v1.ReportDataType.variable_attribute:type_name -> ocppapi.ocpp21.types.v1.VariableAttributeType
+	222, // 151: ocppapi.ocpp21.types.v1.ReportDataType.variable_characteristics:type_name -> ocppapi.ocpp21.types.v1.VariableCharacteristicsType
+	188, // 152: ocppapi.ocpp21.types.v1.SalesTariffEntryType.relative_time_interval:type_name -> ocppapi.ocpp21.types.v1.RelativeTimeIntervalType
+	134, // 153: ocppapi.ocpp21.types.v1.SalesTariffEntryType.consumption_cost:type_name -> ocppapi.ocpp21.types.v1.ConsumptionCostType
+	190, // 154: ocppapi.ocpp21.types.v1.SalesTariffType.sales_tariff_entry:type_name -> ocppapi.ocpp21.types.v1.SalesTariffEntryType
+	59,  // 155: ocppapi.ocpp21.types.v1.SampledValueType.measurand:type_name -> ocppapi.ocpp21.types.v1.MeasurandEnumType
+	81,  // 156: ocppapi.ocpp21.types.v1.SampledValueType.context:type_name -> ocppapi.ocpp21.types.v1.ReadingContextEnumType
+	76,  // 157: ocppapi.ocpp21.types.v1.SampledValueType.phase:type_name -> ocppapi.ocpp21.types.v1.PhaseEnumType
+	56,  // 158: ocppapi.ocpp21.types.v1.SampledValueType.location:type_name -> ocppapi.ocpp21.types.v1.LocationEnumType
+	197, // 159: ocppapi.ocpp21.types.v1.SampledValueType.signed_meter_value:type_name -> ocppapi.ocpp21.types.v1.SignedMeterValueType
+	217, // 160: ocppapi.ocpp21.types.v1.SampledValueType.unit_of_measure:type_name -> ocppapi.ocpp21.types.v1.UnitOfMeasureType
+	180, // 161: ocppapi.ocpp21.types.v1.SetMonitoringDataType.periodic_event_stream:type_name -> ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType
+	64,  // 162: ocppapi.ocpp21.types.v1.SetMonitoringDataType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
+	131, // 163: ocppapi.ocpp21.types.v1.SetMonitoringDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 164: ocppapi.ocpp21.types.v1.SetMonitoringDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	198, // 165: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	90,  // 166: ocppapi.ocpp21.types.v1.SetMonitoringResultType.status:type_name -> ocppapi.ocpp21.types.v1.SetMonitoringStatusEnumType
+	64,  // 167: ocppapi.ocpp21.types.v1.SetMonitoringResultType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
+	131, // 168: ocppapi.ocpp21.types.v1.SetMonitoringResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 169: ocppapi.ocpp21.types.v1.SetMonitoringResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	2,   // 170: ocppapi.ocpp21.types.v1.SetVariableDataType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
+	131, // 171: ocppapi.ocpp21.types.v1.SetVariableDataType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 172: ocppapi.ocpp21.types.v1.SetVariableDataType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	2,   // 173: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
+	92,  // 174: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status:type_name -> ocppapi.ocpp21.types.v1.SetVariableStatusEnumType
+	198, // 175: ocppapi.ocpp21.types.v1.SetVariableResultType.attribute_status_info:type_name -> ocppapi.ocpp21.types.v1.StatusInfoType
+	131, // 176: ocppapi.ocpp21.types.v1.SetVariableResultType.component:type_name -> ocppapi.ocpp21.types.v1.ComponentType
+	224, // 177: ocppapi.ocpp21.types.v1.SetVariableResultType.variable:type_name -> ocppapi.ocpp21.types.v1.VariableType
+	97,  // 178: ocppapi.ocpp21.types.v1.TariffAssignmentType.tariff_kind:type_name -> ocppapi.ocpp21.types.v1.TariffKindEnumType
+	227, // 179: ocppapi.ocpp21.types.v1.TariffAssignmentType.valid_from:type_name -> google.protobuf.Timestamp
+	31,  // 180: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
+	40,  // 181: ocppapi.ocpp21.types.v1.TariffConditionsFixedType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
+	31,  // 182: ocppapi.ocpp21.types.v1.TariffConditionsType.day_of_week:type_name -> ocppapi.ocpp21.types.v1.DayOfWeekEnumType
+	40,  // 183: ocppapi.ocpp21.types.v1.TariffConditionsType.evse_kind:type_name -> ocppapi.ocpp21.types.v1.EvseKindEnumType
+	202, // 184: ocppapi.ocpp21.types.v1.TariffEnergyPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
+	203, // 185: ocppapi.ocpp21.types.v1.TariffEnergyType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyPriceType
+	210, // 186: ocppapi.ocpp21.types.v1.TariffEnergyType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	201, // 187: ocppapi.ocpp21.types.v1.TariffFixedPriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsFixedType
+	205, // 188: ocppapi.ocpp21.types.v1.TariffFixedType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffFixedPriceType
+	210, // 189: ocppapi.ocpp21.types.v1.TariffFixedType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	202, // 190: ocppapi.ocpp21.types.v1.TariffTimePriceType.conditions:type_name -> ocppapi.ocpp21.types.v1.TariffConditionsType
+	207, // 191: ocppapi.ocpp21.types.v1.TariffTimeType.prices:type_name -> ocppapi.ocpp21.types.v1.TariffTimePriceType
+	210, // 192: ocppapi.ocpp21.types.v1.TariffTimeType.tax_rates:type_name -> ocppapi.ocpp21.types.v1.TaxRateType
+	171, // 193: ocppapi.ocpp21.types.v1.TariffType.description:type_name -> ocppapi.ocpp21.types.v1.MessageContentType
+	204, // 194: ocppapi.ocpp21.types.v1.TariffType.energy:type_name -> ocppapi.ocpp21.types.v1.TariffEnergyType
+	227, // 195: ocppapi.ocpp21.types.v1.TariffType.valid_from:type_name -> google.protobuf.Timestamp
+	208, // 196: ocppapi.ocpp21.types.v1.TariffType.charging_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	208, // 197: ocppapi.ocpp21.types.v1.TariffType.idle_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	206, // 198: ocppapi.ocpp21.types.v1.TariffType.fixed_fee:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
+	208, // 199: ocppapi.ocpp21.types.v1.TariffType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.TariffTimeType
+	206, // 200: ocppapi.ocpp21.types.v1.TariffType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.TariffFixedType
+	185, // 201: ocppapi.ocpp21.types.v1.TariffType.min_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 202: ocppapi.ocpp21.types.v1.TariffType.max_cost:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	186, // 203: ocppapi.ocpp21.types.v1.TaxRuleType.tax_rate:type_name -> ocppapi.ocpp21.types.v1.RationalNumberType
+	95,  // 204: ocppapi.ocpp21.types.v1.TotalCostType.type_of_cost:type_name -> ocppapi.ocpp21.types.v1.TariffCostEnumType
+	185, // 205: ocppapi.ocpp21.types.v1.TotalCostType.fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 206: ocppapi.ocpp21.types.v1.TotalCostType.energy:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 207: ocppapi.ocpp21.types.v1.TotalCostType.charging_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 208: ocppapi.ocpp21.types.v1.TotalCostType.idle_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 209: ocppapi.ocpp21.types.v1.TotalCostType.reservation_time:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	185, // 210: ocppapi.ocpp21.types.v1.TotalCostType.reservation_fixed:type_name -> ocppapi.ocpp21.types.v1.PriceType
+	213, // 211: ocppapi.ocpp21.types.v1.TotalCostType.total:type_name -> ocppapi.ocpp21.types.v1.TotalPriceType
+	18,  // 212: ocppapi.ocpp21.types.v1.TransactionType.charging_state:type_name -> ocppapi.ocpp21.types.v1.ChargingStateEnumType
+	82,  // 213: ocppapi.ocpp21.types.v1.TransactionType.stopped_reason:type_name -> ocppapi.ocpp21.types.v1.ReasonEnumType
+	74,  // 214: ocppapi.ocpp21.types.v1.TransactionType.operation_mode:type_name -> ocppapi.ocpp21.types.v1.OperationModeEnumType
+	215, // 215: ocppapi.ocpp21.types.v1.TransactionType.transaction_limit:type_name -> ocppapi.ocpp21.types.v1.TransactionLimitType
+	2,   // 216: ocppapi.ocpp21.types.v1.VariableAttributeType.type:type_name -> ocppapi.ocpp21.types.v1.AttributeEnumType
+	67,  // 217: ocppapi.ocpp21.types.v1.VariableAttributeType.mutability:type_name -> ocppapi.ocpp21.types.v1.MutabilityEnumType
+	29,  // 218: ocppapi.ocpp21.types.v1.VariableCharacteristicsType.data_type:type_name -> ocppapi.ocpp21.types.v1.DataEnumType
+	64,  // 219: ocppapi.ocpp21.types.v1.VariableMonitoringType.type:type_name -> ocppapi.ocpp21.types.v1.MonitorEnumType
+	38,  // 220: ocppapi.ocpp21.types.v1.VariableMonitoringType.event_notification_type:type_name -> ocppapi.ocpp21.types.v1.EventNotificationEnumType
+	77,  // 221: ocppapi.ocpp21.types.v1.VoltageParamsType.power_during_cessation:type_name -> ocppapi.ocpp21.types.v1.PowerDuringCessationEnumType
+	106, // 222: ocppapi.ocpp21.types.v1.VPNType.type:type_name -> ocppapi.ocpp21.types.v1.VPNEnumType
+	228, // 223: ocppapi.ocpp21.types.v1.spec_value:extendee -> google.protobuf.EnumValueOptions
+	229, // 224: ocppapi.ocpp21.types.v1.encoding:extendee -> google.protobuf.FieldOptions
+	0,   // 225: ocppapi.ocpp21.types.v1.encoding:type_name -> ocppapi.ocpp21.types.v1.Encoding
+	226, // [226:226] is the sub-list for method output_type
+	226, // [226:226] is the sub-list for method input_type
+	225, // [225:226] is the sub-list for extension type_name
+	223, // [223:225] is the sub-list for extension extendee
+	0,   // [0:223] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp21_types_v1_types_proto_init() }
@@ -22463,13 +22775,15 @@ func file_ocppapi_ocpp21_types_v1_types_proto_init() {
 	file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[115].OneofWrappers = []any{}
 	file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[116].OneofWrappers = []any{}
 	file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[117].OneofWrappers = []any{}
+	file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[118].OneofWrappers = []any{}
+	file_ocppapi_ocpp21_types_v1_types_proto_msgTypes[119].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp21_types_v1_types_proto_rawDesc), len(file_ocppapi_ocpp21_types_v1_types_proto_rawDesc)),
-			NumEnums:      105,
-			NumMessages:   118,
+			NumEnums:      107,
+			NumMessages:   120,
 			NumExtensions: 2,
 			NumServices:   0,
 		},

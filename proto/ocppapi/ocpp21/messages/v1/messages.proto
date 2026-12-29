@@ -280,6 +280,26 @@ message Get15118EVCertificateResponse {
   optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 }
 
+// GetCertificateChainStatusRequest is sent by the Charging Station (OCPP 2.1
+// Part 2, Messages, section 1.25).
+message GetCertificateChainStatusRequest {
+  // Required. Certificate to check revocation status for. At most 4 items.
+  repeated ocppapi.ocpp21.types.v1.CertificateStatusRequestInfoType certificate_status_requests = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCertificateChainStatusResponse is the answer of the CSMS (OCPP 2.1 Part
+// 2, Messages, section 1.25).
+message GetCertificateChainStatusResponse {
+  // Required. Status of the certificate revocation check. At most 4 items.
+  repeated ocppapi.ocpp21.types.v1.CertificateStatusType certificate_status = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
 // GetCertificateStatusRequest is sent by the Charging Station (OCPP 2.1 Part
 // 2, Messages, section 1.26).
 message GetCertificateStatusRequest {
