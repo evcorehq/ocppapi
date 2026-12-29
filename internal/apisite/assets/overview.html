@@ -8,19 +8,19 @@
 <thead><tr><th>You want to</th><th>API</th><th>Who serves it</th><th>Read it as</th></tr></thead>
 <tbody>
 <tr><td>Add stations, set their security, manage operators</td><td>Administration</td><td>The engine</td><td><a href="administration.html">gRPC</a>, <a href="rest.html">REST</a>, <a href="mcp.html">MCP</a></td></tr>
-<tr><td>Send an operation to a station, for example Reset</td><td>Command</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a>; <a href="mcp.html">MCP</a></td></tr>
-<tr><td>Follow what the stations report, as it happens</td><td>Events</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a></td></tr>
-<tr><td>Read the last state, the transactions or the device model</td><td>Data</td><td>The engine</td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a>; <a href="rest.html">REST</a>; <a href="mcp.html">MCP</a></td></tr>
+<tr><td>Send an operation to a station of any OCPP version, for example Reset</td><td>Command</td><td>The engine</td><td><a href="commands.html">gRPC</a>, <a href="rest.html">REST</a>, <a href="mcp.html">MCP</a></td></tr>
+<tr><td>Follow what the stations report, as it happens</td><td>Events</td><td>The engine</td><td><a href="reports.html">gRPC</a>, <a href="rest.html">REST</a></td></tr>
+<tr><td>Read the last state, the transactions or the device model</td><td>Data</td><td>The engine</td><td><a href="reports.html">gRPC</a>, <a href="rest.html">REST</a>, <a href="mcp.html">MCP</a></td></tr>
 <tr><td>Decide, for example whether an idToken may charge</td><td>Decider</td><td><strong>Your CSMS</strong></td><td>gRPC <a href="ocpp16.html">1.6</a>, <a href="ocpp201.html">2.0.1</a>, <a href="ocpp21.html">2.1</a></td></tr>
 <tr><td>Write another gateway for the station sockets</td><td>Gateway contract</td><td>The queue</td><td><a href="queue.html">Queue</a></td></tr>
 </tbody>
 </table>
 
 <h2>Call the engine</h2>
-<p>Each request to the engine needs the API token. This one resets a station that speaks OCPP 1.6:</p>
-<pre><code>curl https://localhost:8080/v1/stations/CP001/ocpp16/Reset \
+<p>Each request to the engine needs the API token. This one resets a station. The engine knows its OCPP version, and sends the message in that version:</p>
+<pre><code>curl https://localhost:8080/v1/stations/CS001/commands/Reset \
   -H "Authorization: Bearer $OCPP_API_TOKEN" \
-  -d '{"type": "RESET_TYPE_SOFT"}'</code></pre>
+  -d '{"type": "Immediate"}'</code></pre>
 
 <h2>Download the documents</h2>
 <table class="grid">

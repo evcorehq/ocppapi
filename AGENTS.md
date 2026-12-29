@@ -9,24 +9,31 @@ the tools you need, the commands to run and the rules of the project.
 `ocppapi` holds the API contracts of the evcore OCPP engine: the protos and
 the Go code generated from them.
 
-It holds the protos and nothing else that runs:
+It holds:
 
 - The gateway contract: the messages between the OCPP-J gateway and the
   core. The queue that carries them belongs to the programs:
   [`ocppgateway`](https://github.com/evcorehq/ocppgateway) and
   [`ocpp`](https://github.com/evcorehq/ocpp).
-- The Administration API, and the Command, Events, Data and Decider APIs of
-  each OCPP version. The servers belong to the version engines
-  ([`ocpp16`](https://github.com/evcorehq/ocpp16),
-  [`ocpp201`](https://github.com/evcorehq/ocpp201),
-  [`ocpp21`](https://github.com/evcorehq/ocpp21)) and to the core. The
-  Decider server belongs to the CSMS, for example
-  [`tcsms`](https://github.com/evcorehq/tcsms).
+- The Administration, Command, Events and Data APIs, each one API for every
+  OCPP version. The servers belong to the core,
+  [`ocpp`](https://github.com/evcorehq/ocpp).
+- The Decider API of each OCPP version. The server belongs to the CSMS, for
+  example [`tcsms`](https://github.com/evcorehq/tcsms).
+- `translate`: the translation of a request of the Command API into the OCPP
+  version of the station, and of its answer back.
+- `specjson`: the JSON of the APIs, with the values of the spec.
 
-Do not put logic here: no server, no client wrapper, no validation, no OCPP
-parsing. OCPP-J parsing belongs to `ocpp16j`, `ocpp201j` and `ocpp21j`; the
-OCPP types and messages belong to the primitive libraries. This module
-imports no other evcorehq module.
+**The spec always wins.** Each rule of `translate` cites the text of the spec
+that it follows. When the spec of a version cannot express a field or a value,
+refuse it and name the field. Do not guess, and do not add a status that the
+station did not send. The one name that is not of the spec, `Immediate` for
+`Soft` in OCPP 1.6, is in the comments of the API.
+
+Put no other logic here: no server, no client wrapper, no validation of the
+rules inside one version, no OCPP-J parsing. OCPP-J parsing belongs to
+`ocpp16j`, `ocpp201j` and `ocpp21j`; the OCPP types and messages belong to the
+primitive libraries. This module imports no other evcorehq module.
 
 The `.pb.go` and `.pb.gw.go` files, `openapi/ocppapi.json`,
 `asyncapi/ocppapi.json` and `mcp/tools.json` are generated from `proto/`.

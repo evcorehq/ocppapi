@@ -2,56 +2,19 @@ syntax = "proto3";
 
 package ocppapi.ocpp201.events.v1;
 
-import "google/protobuf/timestamp.proto";
 import "ocppapi/ocpp201/messages/v1/messages.proto";
 
 option go_package = "github.com/evcorehq/ocppapi/ocpp201/events;events";
 
-// EventsService is the Events API of OCPP 2.0.1. The CSMS calls Subscribe and
-// gets what the Charging Stations reported, as events, in the order the
-// engine stored them.
+// Event is one fact that a Charging Station reported, in the form of OCPP 2.0.1.
+// The Events API sends it in ocppapi.events.v1.Event, which has its id, the
+// station and the time.
 //
 // Each event carries the request as the Charging Station sent it, and the
-// answer that the engine sent back where the answer says something. The
-// engine stores an event in the same step as the state change (outbox), so no
-// reported fact is lost.
-//
-// Delivery is at least once. A CSMS that reconnects passes the id of the last
-// event it handled, and the engine sends every event after it. The CSMS can
-// see an event twice and must apply it only once, by its event_id.
-service EventsService {
-  // Subscribe streams the events after SubscribeRequest.after_event_id, in
-  // order, then every new event as it happens. The stream ends only when the
-  // CSMS cancels it or the engine stops.
-  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
-}
-
-// SubscribeRequest starts an event stream.
-message SubscribeRequest {
-  // The event_id of the last event the CSMS handled. The stream starts with
-  // the event after it. Empty starts with the oldest event the engine keeps.
-  // The engine keeps every event.
-  string after_event_id = 1;
-}
-
-// SubscribeResponse carries one event of the stream.
-message SubscribeResponse {
-  // The event.
-  Event event = 1;
-}
-
-// Event is one fact that a Charging Station reported.
+// answer that the engine sent back where the answer says something.
 message Event {
-  // The id of the event. Unique and opaque. The CSMS passes it back in
-  // SubscribeRequest.after_event_id, and uses it to apply an event only once.
-  string event_id = 1;
-
-  // The Charging Station identity (Part 4, section 3.1.1).
-  string station_id = 2;
-
-  // When the engine received the message. The time the Charging Station gave,
-  // where the spec has one, is in the body.
-  google.protobuf.Timestamp received_at = 3;
+  // The fields of ocppapi.events.v1.Event.
+  reserved 1 to 3;
 
   // The event itself.
   oneof body {

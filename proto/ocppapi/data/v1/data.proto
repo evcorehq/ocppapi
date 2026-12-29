@@ -1,0 +1,145 @@
+syntax = "proto3";
+
+package ocppapi.data.v1;
+
+import "ocppapi/ocpp16/data/v1/data.proto";
+import "ocppapi/ocpp201/data/v1/data.proto";
+import "ocppapi/ocpp21/data/v1/data.proto";
+import "ocppapi/ocpp21/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/data;data";
+
+// DataService is the Data API. The CSMS calls it to read the protocol state
+// that the charging stations reported and the engine stored: the last boot,
+// the last status of each connector, the device model and the transactions. It
+// changes nothing and sends nothing to a station.
+//
+// The engine does not translate a report: the state and the transactions have
+// the names and the fields of the OCPP version in which the station reported
+// them.
+//
+// The Administration API tells whether a station is connected.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
+//   - NOT_FOUND: the engine has no state for the station id, or no
+//     transaction with the transaction id.
+//   - FAILED_PRECONDITION: the OCPP version of the station does not have what
+//     the request asks for.
+service DataService {
+  // GetState returns what a station reported last: its boot, the status of
+  // each connector and the newest meter values.
+  rpc GetState(GetStateRequest) returns (GetStateResponse);
+
+  // GetTransaction returns one transaction, with all that the station reported
+  // about it.
+  rpc GetTransaction(GetTransactionRequest) returns (GetTransactionResponse);
+
+  // ListTransactions returns the transactions of a station, in pages, the
+  // newest first. It leaves out the meter values of OCPP 1.6 and the Updated
+  // events of OCPP 2.x.
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+
+  // ListVariables returns the device model of a station (use case B07): the
+  // components and variables it reported, in pages.
+  //
+  // OCPP 2.0.1 and 2.1. OCPP 1.6 has no device model: send GetConfiguration.
+  rpc ListVariables(ListVariablesRequest) returns (ListVariablesResponse);
+}
+
+// Transaction is one transaction, in the form of the OCPP version in which the
+// station reported it.
+message Transaction {
+  // The transaction.
+  oneof transaction {
+    // An OCPP 1.6 transaction (section 3.6). The engine issued its id.
+    ocppapi.ocpp16.data.v1.Transaction ocpp16 = 1;
+    // An OCPP 2.0.1 transaction (functional block E).
+    ocppapi.ocpp201.data.v1.Transaction ocpp201 = 2;
+    // An OCPP 2.1 transaction (functional block E).
+    ocppapi.ocpp21.data.v1.Transaction ocpp21 = 3;
+  }
+}
+
+// GetStateRequest names a station.
+message GetStateRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+}
+
+// GetStateResponse returns the state, in the form of the OCPP version in which
+// the station reported it.
+message GetStateResponse {
+  // The state.
+  oneof state {
+    // The station speaks OCPP 1.6.
+    ocppapi.ocpp16.data.v1.ChargePoint ocpp16 = 1;
+    // The station speaks OCPP 2.0.1.
+    ocppapi.ocpp201.data.v1.ChargingStation ocpp201 = 2;
+    // The station speaks OCPP 2.1.
+    ocppapi.ocpp21.data.v1.ChargingStation ocpp21 = 3;
+  }
+}
+
+// GetTransactionRequest names a transaction of a station.
+message GetTransactionRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // Required. The transaction id. The id of an OCPP 1.6 transaction is an
+  // integer: give it as text, for example "42".
+  string transaction_id = 2;
+}
+
+// GetTransactionResponse returns the transaction.
+message GetTransactionResponse {
+  // The transaction.
+  Transaction transaction = 1;
+}
+
+// ListTransactionsRequest asks for one page of transactions.
+message ListTransactionsRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // The largest number of transactions to return, up to 1000. 0 means 100.
+  int32 page_size = 2;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 3;
+}
+
+// ListTransactionsResponse is one page of transactions.
+message ListTransactionsResponse {
+  // The transactions of the page, the newest first. Those of the newest OCPP
+  // version come first when the station changed its version. Empty when the
+  // station has none.
+  repeated Transaction transactions = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}
+
+// ListVariablesRequest asks for one page of the device model.
+message ListVariablesRequest {
+  // Required. The Charging Station identity.
+  string station_id = 1;
+
+  // The largest number of variables to return, up to 1000. 0 means 100.
+  int32 page_size = 2;
+
+  // The next_page_token of the page before. Empty means the first page.
+  string page_token = 3;
+}
+
+// ListVariablesResponse is one page of the device model.
+message ListVariablesResponse {
+  // The variables of the page, ordered by component and variable. Each one
+  // holds the attributes that the station reported last. OCPP 2.0.1 has the
+  // same ReportDataType without maxElements.
+  repeated ocppapi.ocpp21.types.v1.ReportDataType variables = 1;
+
+  // The page_token of the next page. Empty on the last page.
+  string next_page_token = 2;
+}

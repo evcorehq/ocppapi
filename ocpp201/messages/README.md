@@ -9,9 +9,8 @@ starts, with their answers (Edition 4, Part 2, Messages), such as
 [BootNotificationRequest] and [TransactionEventRequest]. The Data, Decider and
 Events APIs share them.
 
-The messages that the CSMS starts are in
-[github.com/evcorehq/ocppapi/ocpp201/command], and the datatypes are in
-[github.com/evcorehq/ocppapi/ocpp201/types].
+The messages that the CSMS starts are in [github.com/evcorehq/ocppapi/command],
+and the datatypes are in [github.com/evcorehq/ocppapi/ocpp201/types].
 
 The Go code in this package is generated from
 proto/ocppapi/ocpp201/messages/v1/messages.proto. Do not edit the .pb.go file:
@@ -57,5 +56,5 @@ then run `make readmes`._
 
 [BootNotificationRequest]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/messages#BootNotificationRequest
 [TransactionEventRequest]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/messages#TransactionEventRequest
-[github.com/evcorehq/ocppapi/ocpp201/command]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/command
+[github.com/evcorehq/ocppapi/command]: https://pkg.go.dev/github.com/evcorehq/ocppapi/command
 [github.com/evcorehq/ocppapi/ocpp201/types]: https://pkg.go.dev/github.com/evcorehq/ocppapi/ocpp201/types

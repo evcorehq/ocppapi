@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protodesc"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -77,16 +78,19 @@ type enum struct {
 
 // enumValue is a value of an enumeration.
 type enumValue struct {
-	Name    string
+	Name string
+	// Spec is the value in the spec and in JSON. It is empty for UNSPECIFIED,
+	// and outside the spec.
+	Spec    string
 	Number  protoreflect.EnumNumber
 	Comment template.HTML
 }
 
-// typeLink is the name of a type. Anchor is empty for a type that the page
-// does not define.
+// typeLink is the name of a type, and its address. Address is empty for a type
+// of another module.
 type typeLink struct {
-	Name   string
-	Anchor string
+	Name    string
+	Address string
 }
 
 // readImage returns the protos of an image of buf.
@@ -194,7 +198,7 @@ func newField(source protoreflect.FieldDescriptor) field {
 	result := field{
 		Name:     string(source.Name()),
 		Number:   source.Number(),
-		Type:     typeLink{Name: source.Kind().String(), Anchor: ""},
+		Type:     typeLink{Name: source.Kind().String(), Address: ""},
 		Repeated: source.IsList(),
 		Choice:   "",
 		Comment:  commentOf(source),
@@ -228,8 +232,11 @@ func newEnum(source protoreflect.EnumDescriptor) enum {
 
 // newEnumValue returns a value of an enumeration.
 func newEnumValue(source protoreflect.EnumValueDescriptor) enumValue {
+	spec, _ := specoption.Value(source)
+
 	return enumValue{
 		Name:    string(source.Name()),
+		Spec:    spec,
 		Number:  source.Number(),
 		Comment: commentOf(source),
 	}
@@ -263,14 +270,19 @@ func anchor(source protoreflect.Descriptor) string {
 	return strings.TrimPrefix(string(source.FullName()), root)
 }
 
-// link returns a link to a type. The page of an API holds every type of this
-// module that the API uses.
+// link returns a link to a type.
 func link(source protoreflect.Descriptor) typeLink {
 	if !strings.HasPrefix(string(source.FullName()), root) {
-		return typeLink{Name: string(source.FullName()), Anchor: ""}
+		return typeLink{Name: string(source.FullName()), Address: ""}
 	}
 
-	return typeLink{Name: string(source.Name()), Anchor: anchor(source)}
+	id := anchor(source)
+	parent := strings.TrimPrefix(string(source.ParentFile().Package()), root)
+
+	return typeLink{
+		Name:    string(source.Name()),
+		Address: fileOf(protoreflect.FullName(parent)) + "#" + id,
+	}
 }
 
 // commentOf returns the comment before an element.

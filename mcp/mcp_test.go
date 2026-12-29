@@ -9,24 +9,15 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocppapi/admin"
+	"github.com/evcorehq/ocppapi/command"
+	"github.com/evcorehq/ocppapi/data"
+	"github.com/evcorehq/ocppapi/internal/specoption"
 	"github.com/evcorehq/ocppapi/mcp"
-	"github.com/evcorehq/ocppapi/ocpp16/command"
-	"github.com/evcorehq/ocppapi/ocpp16/data"
-	command201 "github.com/evcorehq/ocppapi/ocpp201/command"
-	data201 "github.com/evcorehq/ocppapi/ocpp201/data"
-	command21 "github.com/evcorehq/ocppapi/ocpp21/command"
-	data21 "github.com/evcorehq/ocppapi/ocpp21/data"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // notFound is the index of an element that a slice does not have.
 const notFound = -1
-
-// The names of the services of each OCPP version.
-const (
-	commandService = "CommandService"
-	dataService    = "DataService"
-)
 
 // schema is the part of a JSON Schema that the tests read.
 type schema struct {
@@ -70,26 +61,17 @@ func input(t *testing.T, name string) schema {
 	return result
 }
 
-// services lists the services that an agent can call, and the prefix of
-// their tools.
-func services() map[protoreflect.ServiceDescriptor]string {
-	return map[protoreflect.ServiceDescriptor]string{
+// services lists the services that an agent can call.
+func services() []protoreflect.ServiceDescriptor {
+	return []protoreflect.ServiceDescriptor{
 		admin.File_ocppapi_admin_v1_admin_proto.Services().
-			ByName("AdministrationService"): "",
+			ByName("AdministrationService"),
 		admin.File_ocppapi_admin_v1_operator_proto.Services().
-			ByName("OperatorService"): "",
-		command.File_ocppapi_ocpp16_command_v1_command_proto.Services().
-			ByName(commandService): "ocpp16_",
-		data.File_ocppapi_ocpp16_data_v1_data_proto.Services().
-			ByName(dataService): "ocpp16_",
-		command201.File_ocppapi_ocpp201_command_v1_command_proto.Services().
-			ByName(commandService): "ocpp201_",
-		data201.File_ocppapi_ocpp201_data_v1_data_proto.Services().
-			ByName(dataService): "ocpp201_",
-		command21.File_ocppapi_ocpp21_command_v1_command_proto.Services().
-			ByName(commandService): "ocpp21_",
-		data21.File_ocppapi_ocpp21_data_v1_data_proto.Services().
-			ByName(dataService): "ocpp21_",
+			ByName("OperatorService"),
+		command.File_ocppapi_command_v1_command_proto.Services().
+			ByName("CommandService"),
+		data.File_ocppapi_data_v1_data_proto.Services().
+			ByName("DataService"),
 	}
 }
 
@@ -100,11 +82,11 @@ func TestTools_methods(t *testing.T) {
 
 	want := map[string]string{}
 
-	for service, prefix := range services() {
+	for _, service := range services() {
 		methods := service.Methods()
 		for i := range methods.Len() {
 			name := string(methods.Get(i).Name())
-			want[prefix+name] = "/" + string(service.FullName()) + "/" + name
+			want[name] = "/" + string(service.FullName()) + "/" + name
 		}
 	}
 
@@ -150,7 +132,9 @@ func checkProperties(
 
 	for i := range fields.Len() {
 		property := got.Properties[fields.Get(i).JSONName()]
-		if property.Type == "" || property.Description == "" {
+		anyValue := specoption.IsJSON(fields.Get(i))
+
+		if (property.Type == "") != anyValue || property.Description == "" {
 			t.Errorf("%s: property = %+v", fields.Get(i).FullName(), property)
 		}
 	}
@@ -159,44 +143,44 @@ func checkProperties(
 func TestTools_properties(t *testing.T) {
 	t.Parallel()
 
-	for service, prefix := range services() {
+	for _, service := range services() {
 		methods := service.Methods()
 		for i := range methods.Len() {
 			method := methods.Get(i)
 			checkProperties(
-				t, input(t, prefix+string(method.Name())), method.Input(),
+				t, input(t, string(method.Name())), method.Input(),
 			)
 		}
 	}
 }
 
 // A schema says which fields the proto requires, and the shape of each value
-// in the JSON mapping of protobuf.
+// in the JSON of the spec.
 func TestTools_schema(t *testing.T) {
 	t.Parallel()
 
-	reset := input(t, "ocpp16_Reset")
+	reset := input(t, "Reset")
 
 	if !slices.Equal(reset.Required, []string{"stationId", "type"}) {
 		t.Errorf("Reset: required = %v", reset.Required)
 	}
 
-	reserve := input(t, "ocpp16_ReserveNow")
-	if got := reserve.Properties["expiryDate"]; got.Type != "string" ||
+	reserve := input(t, "ReserveNow")
+	if got := reserve.Properties["expiryDateTime"]; got.Type != "string" ||
 		got.Format != "date-time" {
-		t.Errorf("ReserveNow: expiryDate = %+v", got)
+		t.Errorf("ReserveNow: expiryDateTime = %+v", got)
 	}
 
-	if got := reserve.Properties["connectorId"]; got.Type != "integer" {
-		t.Errorf("ReserveNow: connectorId = %+v", got)
+	if got := reserve.Properties["evseId"]; got.Type != "integer" {
+		t.Errorf("ReserveNow: evseId = %+v", got)
 	}
 
-	send := input(t, "ocpp16_SendLocalList")
+	send := input(t, "SendLocalList")
 	list := send.Properties["localAuthorizationList"]
 
 	if list.Type != "array" || list.Items == nil ||
-		!slices.Equal(list.Items.Required, []string{"idTag"}) ||
-		list.Items.Properties["idTagInfo"].Type != "object" {
+		!slices.Equal(list.Items.Required, []string{"idToken"}) ||
+		list.Items.Properties["idTokenInfo"].Type != "object" {
 		t.Errorf("SendLocalList: localAuthorizationList = %+v", list)
 	}
 }
@@ -205,8 +189,10 @@ func TestTools_schema(t *testing.T) {
 func TestTools_enumeration(t *testing.T) {
 	t.Parallel()
 
-	got := input(t, "ocpp16_Reset").Properties["type"].Enum
-	want := []string{"RESET_TYPE_HARD", "RESET_TYPE_SOFT"}
+	got := input(t, "Reset").Properties["type"].Enum
+	want := []string{
+		"Immediate", "OnIdle", "ImmediateAndResume", "Soft", "Hard",
+	}
 
 	if !slices.Equal(got, want) {
 		t.Errorf("type of Reset = %v, want %v", got, want)
@@ -229,13 +215,8 @@ func TestTools_readOnly(t *testing.T) {
 	slices.Sort(got)
 
 	want := []string{
-		"GetOperator", "GetStation", "ListOperators", "ListStations",
-		"ocpp16_GetChargePoint",
-		"ocpp16_GetTransaction", "ocpp16_ListTransactions",
-		"ocpp201_GetChargingStation", "ocpp201_GetTransaction",
-		"ocpp201_ListTransactions", "ocpp201_ListVariables",
-		"ocpp21_GetChargingStation", "ocpp21_GetTransaction",
-		"ocpp21_ListTransactions", "ocpp21_ListVariables",
+		"GetOperator", "GetState", "GetStation", "GetTransaction",
+		"ListOperators", "ListStations", "ListTransactions", "ListVariables",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("read-only tools = %v, want %v", got, want)

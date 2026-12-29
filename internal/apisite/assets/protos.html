@@ -28,7 +28,7 @@
 
 {{define "types"}}Types of {{range .Services}}{{.Name}}{{else}}{{.Package}}{{end}}{{end}}
 
-{{define "type"}}{{if .Anchor}}<a href="#{{.Anchor}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}{{end}}
+{{define "type"}}{{if .Address}}<a href="{{.Address}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}{{end}}
 
 {{define "files"}}
 {{range .Files}}{{range .Services}}
@@ -66,9 +66,9 @@
 <h3 id="{{.ID}}"><a href="#{{.ID}}">{{.Name}}</a></h3>
 {{.Comment}}
 <table class="fields values">
-<thead><tr><th>Value</th><th>Number</th><th>Description</th></tr></thead>
+<thead><tr><th>Value</th><th>In JSON</th><th>Number</th><th>Description</th></tr></thead>
 <tbody>
-{{range .Values}}<tr><td><code>{{.Name}}</code></td><td>{{.Number}}</td><td>{{.Comment}}</td></tr>
+{{range .Values}}<tr><td><code>{{.Name}}</code></td><td>{{if .Spec}}<code>{{.Spec}}</code>{{end}}</td><td>{{.Number}}</td><td>{{.Comment}}</td></tr>
 {{end}}</tbody>
 </table>
 </article>

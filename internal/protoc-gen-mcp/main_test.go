@@ -131,7 +131,7 @@ func TestGenerate(t *testing.T) {
 
 	const want = `[
   {
-    "name": "ocpp21_GetStation",
+    "name": "GetStation",
     "description": "",
     "inputSchema": {
       "type": "object",

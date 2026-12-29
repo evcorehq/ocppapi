@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"reflect"
-	"slices"
 	"strings"
 	"testing"
 	"testing/iotest"
@@ -21,10 +20,10 @@ const once = 1
 const source = `{
   "swagger": "2.0",
   "info": {"title": "Test", "version": "v1"},
-  "tags": [{"name": "ocppapi.ocpp201.command.v1.CommandService"}],
+  "tags": [{"name": "ocppapi.command.v1.CommandService"}],
   "consumes": ["application/json"],
   "produces": ["application/json"],
-  "paths": {"/v1/stations/{id}/ocpp201/Reset": {"post": {
+  "paths": {"/v1/stations/{id}/commands/Reset": {"post": {
     "summary": "Reset resets.",
     "description": "It is quick.",
     "operationId": "CommandService_Reset",
@@ -32,29 +31,35 @@ const source = `{
       {"name": "id", "in": "path", "required": true, "type": "string"},
       {"name": "body", "in": "body", "required": true, "schema": {
         "$ref":
-        "#/definitions/ocppapi.ocpp201.command.v1.CommandService.ResetBody"
+        "#/definitions/ocppapi.command.v1.CommandService.ResetBody"
       }}
     ],
     "responses": {
       "200": {"description": "A.(streaming responses)", "schema": {
-        "title": "Stream result of ocppapi.ocpp201.command.v1.ResetResponse"
+        "title": "Stream result of ocppapi.command.v1.ResetResponse"
       }},
       "default": {"description": "B.", "schema": {}}
     },
-    "tags": ["ocppapi.ocpp201.command.v1.CommandService"]
+    "tags": ["ocppapi.command.v1.CommandService"]
   }}},
   "definitions": {
-    "ocppapi.ocpp201.types.v1.Kind": {
+    "ocppapi.ocpp16.types.v1.ValueFormat": {
       "type": "string",
-      "enum": ["KIND_UNSPECIFIED", "KIND_B", "KIND_A"],
-      "default": "KIND_UNSPECIFIED"
+      "enum": ["VALUE_FORMAT_UNSPECIFIED", "VALUE_FORMAT_RAW"],
+      "default": "VALUE_FORMAT_UNSPECIFIED",
+"description": "A.\n\n - VALUE_FORMAT_UNSPECIFIED: No.\n - VALUE_FORMAT_RAW: R."
     },
-    "ocppapi.ocpp201.command.v1.CommandService.ResetBody": {
+    "ocppapi.ocpp16.types.v1.ChargingSchedulePeriod": {
+      "type": "object",
+      "properties": {"limit": {"type": "string"}}
+    },
+    "ocppapi.command.v1.CommandService.ResetBody": {
       "type": "object",
       "properties": {
         "type": {"type": "string", "description": "Required. The type."},
         "id": {"type": "string", "title": "Required. The id (dec)"},
-        "evse": {"type": "string", "description": "Required for an EVSE."}
+        "evse": {"type": "string", "description": "Required for an EVSE."},
+        "customData": {"type": "string", "description": "A, as JSON text."}
       }
     }
   }
@@ -73,24 +78,24 @@ const want = `{
     }}
   }],
   "security": [{"apiToken": []}],
-  "tags": [{"name": "OCPP 2.0.1 Command"}],
-  "paths": {"/v1/stations/{id}/ocpp201/Reset": {"post": {
-    "tags": ["OCPP 2.0.1 Command"],
+  "tags": [{"name": "Command"}],
+  "paths": {"/v1/stations/{id}/commands/Reset": {"post": {
+    "tags": ["Command"],
     "summary": "Reset",
     "description": "Reset resets.\n\nIt is quick.",
-    "operationId": "ocpp201_Reset",
+    "operationId": "Reset",
     "parameters": [{
       "name": "id", "in": "path", "required": true,
       "schema": {"type": "string"}
     }],
     "requestBody": {"required": true, "content": {"application/json": {
-      "schema": {"$ref": "#/components/schemas/ocpp201.command.ResetBody"}
+      "schema": {"$ref": "#/components/schemas/command.ResetBody"}
     }}},
     "responses": {
       "200": {
         "description": "A stream of JSON objects, one on each line.",
         "content": {"application/json": {"schema": {
-          "title": "Stream result of ocpp201.command.ResetResponse"
+          "title": "Stream result of command.ResetResponse"
         }}}
       },
       "default": {
@@ -100,15 +105,20 @@ const want = `{
     }
   }}},
   "components": {
-    "schemas": {"ocpp201.types.Kind": {
+    "schemas": {"ocpp16.types.ValueFormat": {
       "type": "string",
-      "enum": ["KIND_B", "KIND_A", "KIND_UNSPECIFIED"]
-    }, "ocpp201.command.ResetBody": {
+      "enum": ["Raw", "SignedData"],
+"description": "A.\n\n - Raw: R."
+    }, "ocpp16.types.ChargingSchedulePeriod": {
+      "type": "object",
+      "properties": {"limit": {"type": "number"}}
+    }, "command.ResetBody": {
       "type": "object",
       "properties": {
         "type": {"type": "string", "description": "Required. The type."},
         "id": {"type": "string", "title": "Required. The id (dec)"},
-        "evse": {"type": "string", "description": "Required for an EVSE."}
+        "evse": {"type": "string", "description": "Required for an EVSE."},
+        "customData": {"description": "A."}
       },
       "required": ["id", "type"]
     }},
@@ -167,7 +177,7 @@ func TestRun_readError(t *testing.T) {
 func TestConvert_refuses(t *testing.T) {
 	t.Parallel()
 
-	const service = "ocppapi.ocpp201.command.v1.CommandService"
+	const service = "ocppapi.command.v1.CommandService"
 
 	for name, text := range map[string]string{
 		"no JSON":       "{",
@@ -199,26 +209,17 @@ func TestNewSchemas_sameName(t *testing.T) {
 	}
 }
 
-func TestAPI(t *testing.T) {
+func TestTitleOf(t *testing.T) {
 	t.Parallel()
 
-	const name = "Get"
-
-	for fullName, want := range map[string][]string{
-		"ocppapi.admin.v1.OperatorService": {"Operators", name},
-		"ocppapi.admin.v1.AdministrationService": {
-			"Administration", name,
-		},
-		"ocppapi.ocpp21.data.v1.DataService": {"OCPP 2.1 Data", "ocpp21_Get"},
+	for name, want := range map[string]string{
+		"ocppapi.admin.v1.OperatorService":       "Operators",
+		"ocppapi.admin.v1.AdministrationService": "Administration",
+		"ocppapi.data.v1.DataService":            "Data",
 	} {
-		service, err := newAPI(fullName)
-		if err != nil {
-			t.Fatal(err)
-		}
-
-		got := []string{service.title(), service.operationID(name)}
-		if !slices.Equal(got, want) {
-			t.Errorf("%s: got %q, want %q", fullName, got, want)
+		got, err := titleOf(name)
+		if err != nil || got != want {
+			t.Errorf("%s: got %q, %v, want %q", name, got, err, want)
 		}
 	}
 }

@@ -119,6 +119,15 @@ linters:
       - path: example.*_test\.go
         linters:
           - funlen
+      # Package translate is a table of names of the spec. A name is clearest
+      # as a text, next to the rule that uses it.
+      - path: ^translate/
+        linters:
+          - revive
+        text: "add-constant: string literal"
+      - path: ^translate/
+        linters:
+          - goconst
 
 output:
   formats:

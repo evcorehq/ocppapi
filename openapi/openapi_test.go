@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/evcorehq/ocppapi/command"
 	"github.com/evcorehq/ocppapi/mcp"
-	"github.com/evcorehq/ocppapi/ocpp16/command"
 	"github.com/evcorehq/ocppapi/openapi"
 )
 
@@ -65,8 +65,8 @@ func TestDocument_stations(t *testing.T) {
 	t.Parallel()
 
 	const (
-		chargePoint  = "/v1/stations/{stationId}/ocpp16"
-		transactions = chargePoint + "/transactions"
+		station      = "/v1/stations/{stationId}"
+		transactions = station + "/transactions"
 	)
 
 	paths := read(t).Paths
@@ -81,8 +81,9 @@ func TestDocument_stations(t *testing.T) {
 		"/v1/operators/{operatorId}/name":            {put},
 		"/v1/operators/{operatorId}/decider":         {put},
 		"/v1/operators/{operatorId}/token":           {post},
-		"/v1/ocpp16/events":                          {get},
-		chargePoint:                                  {get},
+		"/v1/events":                                 {get},
+		station + "/state":                           {get},
+		station + "/variables":                       {get},
 		transactions:                                 {get},
 		transactions + "/{transactionId}":            {get},
 	} {
@@ -93,12 +94,12 @@ func TestDocument_stations(t *testing.T) {
 	}
 }
 
-// Every operation of the OCPP 1.6 Command API has a path that ends with the
+// Every operation of the Command API has a path that ends with the
 // name that the spec gives it.
-func TestDocument_ocpp16Operations(t *testing.T) {
+func TestDocument_commands(t *testing.T) {
 	t.Parallel()
 
-	const prefix = "/v1/stations/{stationId}/ocpp16/"
+	const prefix = "/v1/stations/{stationId}/commands/"
 
 	var got []string
 
@@ -109,7 +110,7 @@ func TestDocument_ocpp16Operations(t *testing.T) {
 		}
 	}
 
-	methods := command.File_ocppapi_ocpp16_command_v1_command_proto.
+	methods := command.File_ocppapi_command_v1_command_proto.
 		Services().ByName("CommandService").Methods()
 	want := make([]string, methods.Len())
 
@@ -147,9 +148,7 @@ func TestDocument_operationIDs(t *testing.T) {
 	const once = 1
 
 	want := map[string]int{
-		"ocpp16_Subscribe":  once,
-		"ocpp201_Subscribe": once,
-		"ocpp21_Subscribe":  once,
+		"Subscribe": once,
 	}
 	for _, tool := range mcp.Tools() {
 		want[tool.Name]++
@@ -165,7 +164,7 @@ func TestDocument_operationIDs(t *testing.T) {
 	}
 }
 
-// Each API of each OCPP version is a group of its own, and each operation
+// Each API is a group of its own, and each operation
 // belongs to one of them.
 func TestDocument_tags(t *testing.T) {
 	t.Parallel()
@@ -182,6 +181,17 @@ func TestDocument_tags(t *testing.T) {
 
 	if !maps.Equal(got, want) {
 		t.Errorf("groups = %v, want %v", got, want)
+	}
+}
+
+// No path tells the OCPP version: the engine knows it.
+func TestDocument_noVersion(t *testing.T) {
+	t.Parallel()
+
+	for path := range read(t).Paths {
+		if strings.Contains(path, "ocpp") {
+			t.Errorf("%s holds a version", path)
+		}
 	}
 }
 

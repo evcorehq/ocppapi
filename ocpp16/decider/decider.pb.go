@@ -974,11 +974,11 @@ const file_ocppapi_ocpp16_decider_v1_decider_proto_rawDesc = "" +
 	"station_id\x18\x01 \x01(\tR\tstationId\x12\x10\n" +
 	"\x03csr\x18\x02 \x01(\tR\x03csr\"c\n" +
 	"\x17SignCertificateResponse\x12H\n" +
-	"\x06status\x18\x01 \x01(\x0e20.ocppapi.ocpp16.decider.v1.GenericStatusEnumTypeR\x06status*\x8f\x01\n" +
+	"\x06status\x18\x01 \x01(\x0e20.ocppapi.ocpp16.decider.v1.GenericStatusEnumTypeR\x06status*\xab\x01\n" +
 	"\x15GenericStatusEnumType\x12(\n" +
-	"$GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x12%\n" +
-	"!GENERIC_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x12%\n" +
-	"!GENERIC_STATUS_ENUM_TYPE_REJECTED\x10\x022\xd7\x05\n" +
+	"$GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED\x10\x00\x123\n" +
+	"!GENERIC_STATUS_ENUM_TYPE_ACCEPTED\x10\x01\x1a\f\x9a\xb5\x18\bAccepted\x123\n" +
+	"!GENERIC_STATUS_ENUM_TYPE_REJECTED\x10\x02\x1a\f\x9a\xb5\x18\bRejected2\xd7\x05\n" +
 	"\x0eDeciderService\x12{\n" +
 	"\x10BootNotification\x122.ocppapi.ocpp16.decider.v1.BootNotificationRequest\x1a3.ocppapi.ocpp16.decider.v1.BootNotificationResponse\x12f\n" +
 	"\tAuthorize\x12+.ocppapi.ocpp16.decider.v1.AuthorizeRequest\x1a,.ocppapi.ocpp16.decider.v1.AuthorizeResponse\x12{\n" +

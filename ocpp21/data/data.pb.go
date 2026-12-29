@@ -239,439 +239,6 @@ func (x *Transaction) GetUpdated() []*messages.TransactionEventRequest {
 	return nil
 }
 
-// GetChargingStationRequest names a Charging Station.
-type GetChargingStationRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity.
-	StationId     string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetChargingStationRequest) Reset() {
-	*x = GetChargingStationRequest{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetChargingStationRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetChargingStationRequest) ProtoMessage() {}
-
-func (x *GetChargingStationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetChargingStationRequest.ProtoReflect.Descriptor instead.
-func (*GetChargingStationRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetChargingStationRequest) GetStationId() string {
-	if x != nil {
-		return x.StationId
-	}
-	return ""
-}
-
-// GetChargingStationResponse returns the Charging Station.
-type GetChargingStationResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Charging Station.
-	ChargingStation *ChargingStation `protobuf:"bytes,1,opt,name=charging_station,json=chargingStation,proto3" json:"charging_station,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *GetChargingStationResponse) Reset() {
-	*x = GetChargingStationResponse{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetChargingStationResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetChargingStationResponse) ProtoMessage() {}
-
-func (x *GetChargingStationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetChargingStationResponse.ProtoReflect.Descriptor instead.
-func (*GetChargingStationResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetChargingStationResponse) GetChargingStation() *ChargingStation {
-	if x != nil {
-		return x.ChargingStation
-	}
-	return nil
-}
-
-// GetTransactionRequest names a transaction of a Charging Station.
-type GetTransactionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity.
-	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// Required. The transaction id that the Charging Station gave.
-	TransactionId string `protobuf:"bytes,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetTransactionRequest) Reset() {
-	*x = GetTransactionRequest{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetTransactionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetTransactionRequest) ProtoMessage() {}
-
-func (x *GetTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetTransactionRequest.ProtoReflect.Descriptor instead.
-func (*GetTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *GetTransactionRequest) GetStationId() string {
-	if x != nil {
-		return x.StationId
-	}
-	return ""
-}
-
-func (x *GetTransactionRequest) GetTransactionId() string {
-	if x != nil {
-		return x.TransactionId
-	}
-	return ""
-}
-
-// GetTransactionResponse returns the transaction.
-type GetTransactionResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The transaction.
-	Transaction   *Transaction `protobuf:"bytes,1,opt,name=transaction,proto3" json:"transaction,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetTransactionResponse) Reset() {
-	*x = GetTransactionResponse{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetTransactionResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetTransactionResponse) ProtoMessage() {}
-
-func (x *GetTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetTransactionResponse.ProtoReflect.Descriptor instead.
-func (*GetTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *GetTransactionResponse) GetTransaction() *Transaction {
-	if x != nil {
-		return x.Transaction
-	}
-	return nil
-}
-
-// ListTransactionsRequest asks for one page of transactions.
-type ListTransactionsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity.
-	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// The largest number of transactions to return, up to 1000. 0 means 100.
-	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// The next_page_token of the page before. Empty means the first page.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListTransactionsRequest) Reset() {
-	*x = ListTransactionsRequest{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListTransactionsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListTransactionsRequest) ProtoMessage() {}
-
-func (x *ListTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListTransactionsRequest.ProtoReflect.Descriptor instead.
-func (*ListTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *ListTransactionsRequest) GetStationId() string {
-	if x != nil {
-		return x.StationId
-	}
-	return ""
-}
-
-func (x *ListTransactionsRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ListTransactionsRequest) GetPageToken() string {
-	if x != nil {
-		return x.PageToken
-	}
-	return ""
-}
-
-// ListTransactionsResponse is one page of transactions.
-type ListTransactionsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The transactions of the page, the one the engine heard of last first.
-	// Empty when the Charging Station has none.
-	Transactions []*Transaction `protobuf:"bytes,1,rep,name=transactions,proto3" json:"transactions,omitempty"`
-	// The page_token of the next page. Empty on the last page.
-	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListTransactionsResponse) Reset() {
-	*x = ListTransactionsResponse{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListTransactionsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListTransactionsResponse) ProtoMessage() {}
-
-func (x *ListTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListTransactionsResponse.ProtoReflect.Descriptor instead.
-func (*ListTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *ListTransactionsResponse) GetTransactions() []*Transaction {
-	if x != nil {
-		return x.Transactions
-	}
-	return nil
-}
-
-func (x *ListTransactionsResponse) GetNextPageToken() string {
-	if x != nil {
-		return x.NextPageToken
-	}
-	return ""
-}
-
-// ListVariablesRequest asks for one page of the device model.
-type ListVariablesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Charging Station identity.
-	StationId string `protobuf:"bytes,1,opt,name=station_id,json=stationId,proto3" json:"station_id,omitempty"`
-	// The largest number of variables to return, up to 1000. 0 means 100.
-	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// The next_page_token of the page before. Empty means the first page.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListVariablesRequest) Reset() {
-	*x = ListVariablesRequest{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListVariablesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListVariablesRequest) ProtoMessage() {}
-
-func (x *ListVariablesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListVariablesRequest.ProtoReflect.Descriptor instead.
-func (*ListVariablesRequest) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *ListVariablesRequest) GetStationId() string {
-	if x != nil {
-		return x.StationId
-	}
-	return ""
-}
-
-func (x *ListVariablesRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ListVariablesRequest) GetPageToken() string {
-	if x != nil {
-		return x.PageToken
-	}
-	return ""
-}
-
-// ListVariablesResponse is one page of the device model.
-type ListVariablesResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The variables of the page, ordered by component and variable. Each one
-	// holds the attributes that the Charging Station reported last.
-	Variables []*types.ReportDataType `protobuf:"bytes,1,rep,name=variables,proto3" json:"variables,omitempty"`
-	// The page_token of the next page. Empty on the last page.
-	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListVariablesResponse) Reset() {
-	*x = ListVariablesResponse{}
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListVariablesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListVariablesResponse) ProtoMessage() {}
-
-func (x *ListVariablesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ocppapi_ocpp21_data_v1_data_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListVariablesResponse.ProtoReflect.Descriptor instead.
-func (*ListVariablesResponse) Descriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *ListVariablesResponse) GetVariables() []*types.ReportDataType {
-	if x != nil {
-		return x.Variables
-	}
-	return nil
-}
-
-func (x *ListVariablesResponse) GetNextPageToken() string {
-	if x != nil {
-		return x.NextPageToken
-	}
-	return ""
-}
-
 var File_ocppapi_ocpp21_data_v1_data_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp21_data_v1_data_proto_rawDesc = "" +
@@ -694,41 +261,7 @@ const file_ocppapi_ocpp21_data_v1_data_proto_rawDesc = "" +
 	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x12M\n" +
 	"\astarted\x18\x02 \x01(\v23.ocppapi.ocpp21.messages.v1.TransactionEventRequestR\astarted\x12I\n" +
 	"\x05ended\x18\x03 \x01(\v23.ocppapi.ocpp21.messages.v1.TransactionEventRequestR\x05ended\x12M\n" +
-	"\aupdated\x18\x04 \x03(\v23.ocppapi.ocpp21.messages.v1.TransactionEventRequestR\aupdated\":\n" +
-	"\x19GetChargingStationRequest\x12\x1d\n" +
-	"\n" +
-	"station_id\x18\x01 \x01(\tR\tstationId\"p\n" +
-	"\x1aGetChargingStationResponse\x12R\n" +
-	"\x10charging_station\x18\x01 \x01(\v2'.ocppapi.ocpp21.data.v1.ChargingStationR\x0fchargingStation\"]\n" +
-	"\x15GetTransactionRequest\x12\x1d\n" +
-	"\n" +
-	"station_id\x18\x01 \x01(\tR\tstationId\x12%\n" +
-	"\x0etransaction_id\x18\x02 \x01(\tR\rtransactionId\"_\n" +
-	"\x16GetTransactionResponse\x12E\n" +
-	"\vtransaction\x18\x01 \x01(\v2#.ocppapi.ocpp21.data.v1.TransactionR\vtransaction\"t\n" +
-	"\x17ListTransactionsRequest\x12\x1d\n" +
-	"\n" +
-	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
-	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x8b\x01\n" +
-	"\x18ListTransactionsResponse\x12G\n" +
-	"\ftransactions\x18\x01 \x03(\v2#.ocppapi.ocpp21.data.v1.TransactionR\ftransactions\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"q\n" +
-	"\x14ListVariablesRequest\x12\x1d\n" +
-	"\n" +
-	"station_id\x18\x01 \x01(\tR\tstationId\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
-	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x86\x01\n" +
-	"\x15ListVariablesResponse\x12E\n" +
-	"\tvariables\x18\x01 \x03(\v2'.ocppapi.ocpp21.types.v1.ReportDataTypeR\tvariables\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xe0\x03\n" +
-	"\vDataService\x12{\n" +
-	"\x12GetChargingStation\x121.ocppapi.ocpp21.data.v1.GetChargingStationRequest\x1a2.ocppapi.ocpp21.data.v1.GetChargingStationResponse\x12o\n" +
-	"\x0eGetTransaction\x12-.ocppapi.ocpp21.data.v1.GetTransactionRequest\x1a..ocppapi.ocpp21.data.v1.GetTransactionResponse\x12u\n" +
-	"\x10ListTransactions\x12/.ocppapi.ocpp21.data.v1.ListTransactionsRequest\x1a0.ocppapi.ocpp21.data.v1.ListTransactionsResponse\x12l\n" +
-	"\rListVariables\x12,.ocppapi.ocpp21.data.v1.ListVariablesRequest\x1a-.ocppapi.ocpp21.data.v1.ListVariablesResponseB.Z,github.com/evcorehq/ocppapi/ocpp21/data;datab\x06proto3"
+	"\aupdated\x18\x04 \x03(\v23.ocppapi.ocpp21.messages.v1.TransactionEventRequestR\aupdatedB.Z,github.com/evcorehq/ocppapi/ocpp21/data;datab\x06proto3"
 
 var (
 	file_ocppapi_ocpp21_data_v1_data_proto_rawDescOnce sync.Once
@@ -742,54 +275,33 @@ func file_ocppapi_ocpp21_data_v1_data_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp21_data_v1_data_proto_rawDescData
 }
 
-var file_ocppapi_ocpp21_data_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_ocppapi_ocpp21_data_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_ocppapi_ocpp21_data_v1_data_proto_goTypes = []any{
 	(*ChargingStation)(nil),                    // 0: ocppapi.ocpp21.data.v1.ChargingStation
 	(*Connector)(nil),                          // 1: ocppapi.ocpp21.data.v1.Connector
 	(*Transaction)(nil),                        // 2: ocppapi.ocpp21.data.v1.Transaction
-	(*GetChargingStationRequest)(nil),          // 3: ocppapi.ocpp21.data.v1.GetChargingStationRequest
-	(*GetChargingStationResponse)(nil),         // 4: ocppapi.ocpp21.data.v1.GetChargingStationResponse
-	(*GetTransactionRequest)(nil),              // 5: ocppapi.ocpp21.data.v1.GetTransactionRequest
-	(*GetTransactionResponse)(nil),             // 6: ocppapi.ocpp21.data.v1.GetTransactionResponse
-	(*ListTransactionsRequest)(nil),            // 7: ocppapi.ocpp21.data.v1.ListTransactionsRequest
-	(*ListTransactionsResponse)(nil),           // 8: ocppapi.ocpp21.data.v1.ListTransactionsResponse
-	(*ListVariablesRequest)(nil),               // 9: ocppapi.ocpp21.data.v1.ListVariablesRequest
-	(*ListVariablesResponse)(nil),              // 10: ocppapi.ocpp21.data.v1.ListVariablesResponse
-	(types.RegistrationStatusEnumType)(0),      // 11: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
-	(*messages.BootNotificationRequest)(nil),   // 12: ocppapi.ocpp21.messages.v1.BootNotificationRequest
-	(*messages.MeterValuesRequest)(nil),        // 13: ocppapi.ocpp21.messages.v1.MeterValuesRequest
-	(*messages.StatusNotificationRequest)(nil), // 14: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
-	(*timestamppb.Timestamp)(nil),              // 15: google.protobuf.Timestamp
-	(*messages.TransactionEventRequest)(nil),   // 16: ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	(*types.ReportDataType)(nil),               // 17: ocppapi.ocpp21.types.v1.ReportDataType
+	(types.RegistrationStatusEnumType)(0),      // 3: ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
+	(*messages.BootNotificationRequest)(nil),   // 4: ocppapi.ocpp21.messages.v1.BootNotificationRequest
+	(*messages.MeterValuesRequest)(nil),        // 5: ocppapi.ocpp21.messages.v1.MeterValuesRequest
+	(*messages.StatusNotificationRequest)(nil), // 6: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
+	(*timestamppb.Timestamp)(nil),              // 7: google.protobuf.Timestamp
+	(*messages.TransactionEventRequest)(nil),   // 8: ocppapi.ocpp21.messages.v1.TransactionEventRequest
 }
 var file_ocppapi_ocpp21_data_v1_data_proto_depIdxs = []int32{
-	11, // 0: ocppapi.ocpp21.data.v1.ChargingStation.registration_status:type_name -> ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
-	12, // 1: ocppapi.ocpp21.data.v1.ChargingStation.boot_notification:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationRequest
-	1,  // 2: ocppapi.ocpp21.data.v1.ChargingStation.connectors:type_name -> ocppapi.ocpp21.data.v1.Connector
-	13, // 3: ocppapi.ocpp21.data.v1.ChargingStation.meter_values:type_name -> ocppapi.ocpp21.messages.v1.MeterValuesRequest
-	14, // 4: ocppapi.ocpp21.data.v1.Connector.status_notification:type_name -> ocppapi.ocpp21.messages.v1.StatusNotificationRequest
-	15, // 5: ocppapi.ocpp21.data.v1.Connector.received_at:type_name -> google.protobuf.Timestamp
-	16, // 6: ocppapi.ocpp21.data.v1.Transaction.started:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	16, // 7: ocppapi.ocpp21.data.v1.Transaction.ended:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	16, // 8: ocppapi.ocpp21.data.v1.Transaction.updated:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	0,  // 9: ocppapi.ocpp21.data.v1.GetChargingStationResponse.charging_station:type_name -> ocppapi.ocpp21.data.v1.ChargingStation
-	2,  // 10: ocppapi.ocpp21.data.v1.GetTransactionResponse.transaction:type_name -> ocppapi.ocpp21.data.v1.Transaction
-	2,  // 11: ocppapi.ocpp21.data.v1.ListTransactionsResponse.transactions:type_name -> ocppapi.ocpp21.data.v1.Transaction
-	17, // 12: ocppapi.ocpp21.data.v1.ListVariablesResponse.variables:type_name -> ocppapi.ocpp21.types.v1.ReportDataType
-	3,  // 13: ocppapi.ocpp21.data.v1.DataService.GetChargingStation:input_type -> ocppapi.ocpp21.data.v1.GetChargingStationRequest
-	5,  // 14: ocppapi.ocpp21.data.v1.DataService.GetTransaction:input_type -> ocppapi.ocpp21.data.v1.GetTransactionRequest
-	7,  // 15: ocppapi.ocpp21.data.v1.DataService.ListTransactions:input_type -> ocppapi.ocpp21.data.v1.ListTransactionsRequest
-	9,  // 16: ocppapi.ocpp21.data.v1.DataService.ListVariables:input_type -> ocppapi.ocpp21.data.v1.ListVariablesRequest
-	4,  // 17: ocppapi.ocpp21.data.v1.DataService.GetChargingStation:output_type -> ocppapi.ocpp21.data.v1.GetChargingStationResponse
-	6,  // 18: ocppapi.ocpp21.data.v1.DataService.GetTransaction:output_type -> ocppapi.ocpp21.data.v1.GetTransactionResponse
-	8,  // 19: ocppapi.ocpp21.data.v1.DataService.ListTransactions:output_type -> ocppapi.ocpp21.data.v1.ListTransactionsResponse
-	10, // 20: ocppapi.ocpp21.data.v1.DataService.ListVariables:output_type -> ocppapi.ocpp21.data.v1.ListVariablesResponse
-	17, // [17:21] is the sub-list for method output_type
-	13, // [13:17] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	3, // 0: ocppapi.ocpp21.data.v1.ChargingStation.registration_status:type_name -> ocppapi.ocpp21.types.v1.RegistrationStatusEnumType
+	4, // 1: ocppapi.ocpp21.data.v1.ChargingStation.boot_notification:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationRequest
+	1, // 2: ocppapi.ocpp21.data.v1.ChargingStation.connectors:type_name -> ocppapi.ocpp21.data.v1.Connector
+	5, // 3: ocppapi.ocpp21.data.v1.ChargingStation.meter_values:type_name -> ocppapi.ocpp21.messages.v1.MeterValuesRequest
+	6, // 4: ocppapi.ocpp21.data.v1.Connector.status_notification:type_name -> ocppapi.ocpp21.messages.v1.StatusNotificationRequest
+	7, // 5: ocppapi.ocpp21.data.v1.Connector.received_at:type_name -> google.protobuf.Timestamp
+	8, // 6: ocppapi.ocpp21.data.v1.Transaction.started:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	8, // 7: ocppapi.ocpp21.data.v1.Transaction.ended:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	8, // 8: ocppapi.ocpp21.data.v1.Transaction.updated:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp21_data_v1_data_proto_init() }
@@ -803,9 +315,9 @@ func file_ocppapi_ocpp21_data_v1_data_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp21_data_v1_data_proto_rawDesc), len(file_ocppapi_ocpp21_data_v1_data_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   3,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   0,
 		},
 		GoTypes:           file_ocppapi_ocpp21_data_v1_data_proto_goTypes,
 		DependencyIndexes: file_ocppapi_ocpp21_data_v1_data_proto_depIdxs,

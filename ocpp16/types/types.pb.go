@@ -9,6 +9,7 @@ package types
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	descriptorpb "google.golang.org/protobuf/types/descriptorpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -21,6 +22,56 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// Encoding is how a string field holds a value that is not a string in the
+// spec.
+type Encoding int32
+
+const (
+	// The value is a string in the spec too.
+	Encoding_ENCODING_UNSPECIFIED Encoding = 0
+	// The text of a decimal, for example "16.5".
+	Encoding_ENCODING_DECIMAL Encoding = 1
+)
+
+// Enum value maps for Encoding.
+var (
+	Encoding_name = map[int32]string{
+		0: "ENCODING_UNSPECIFIED",
+		1: "ENCODING_DECIMAL",
+	}
+	Encoding_value = map[string]int32{
+		"ENCODING_UNSPECIFIED": 0,
+		"ENCODING_DECIMAL":     1,
+	}
+)
+
+func (x Encoding) Enum() *Encoding {
+	p := new(Encoding)
+	*p = x
+	return p
+}
+
+func (x Encoding) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Encoding) Descriptor() protoreflect.EnumDescriptor {
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[0].Descriptor()
+}
+
+func (Encoding) Type() protoreflect.EnumType {
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[0]
+}
+
+func (x Encoding) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Encoding.Descriptor instead.
+func (Encoding) EnumDescriptor() ([]byte, []int) {
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{0}
+}
 
 // AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).
 type AuthorizationStatus int32
@@ -72,11 +123,11 @@ func (x AuthorizationStatus) String() string {
 }
 
 func (AuthorizationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[0].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[1].Descriptor()
 }
 
 func (AuthorizationStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[0]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[1]
 }
 
 func (x AuthorizationStatus) Number() protoreflect.EnumNumber {
@@ -85,7 +136,7 @@ func (x AuthorizationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AuthorizationStatus.Descriptor instead.
 func (AuthorizationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{0}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{1}
 }
 
 // DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section
@@ -134,11 +185,11 @@ func (x DataTransferStatus) String() string {
 }
 
 func (DataTransferStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[1].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[2].Descriptor()
 }
 
 func (DataTransferStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[1]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[2]
 }
 
 func (x DataTransferStatus) Number() protoreflect.EnumNumber {
@@ -147,7 +198,7 @@ func (x DataTransferStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DataTransferStatus.Descriptor instead.
 func (DataTransferStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{1}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{2}
 }
 
 // RegistrationStatus is the status in BootNotification.conf (OCPP 1.6,
@@ -195,11 +246,11 @@ func (x RegistrationStatus) String() string {
 }
 
 func (RegistrationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[2].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[3].Descriptor()
 }
 
 func (RegistrationStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[2]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[3]
 }
 
 func (x RegistrationStatus) Number() protoreflect.EnumNumber {
@@ -208,7 +259,7 @@ func (x RegistrationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RegistrationStatus.Descriptor instead.
 func (RegistrationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{2}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{3}
 }
 
 // Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).
@@ -284,11 +335,11 @@ func (x Reason) String() string {
 }
 
 func (Reason) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[3].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[4].Descriptor()
 }
 
 func (Reason) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[3]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[4]
 }
 
 func (x Reason) Number() protoreflect.EnumNumber {
@@ -297,7 +348,7 @@ func (x Reason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Reason.Descriptor instead.
 func (Reason) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{3}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{4}
 }
 
 // ChargePointErrorCode is the error code in a StatusNotification (OCPP 1.6,
@@ -394,11 +445,11 @@ func (x ChargePointErrorCode) String() string {
 }
 
 func (ChargePointErrorCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[4].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[5].Descriptor()
 }
 
 func (ChargePointErrorCode) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[4]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[5]
 }
 
 func (x ChargePointErrorCode) Number() protoreflect.EnumNumber {
@@ -407,7 +458,7 @@ func (x ChargePointErrorCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargePointErrorCode.Descriptor instead.
 func (ChargePointErrorCode) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{4}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{5}
 }
 
 // ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section
@@ -476,11 +527,11 @@ func (x ChargePointStatus) String() string {
 }
 
 func (ChargePointStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[5].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[6].Descriptor()
 }
 
 func (ChargePointStatus) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[5]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[6]
 }
 
 func (x ChargePointStatus) Number() protoreflect.EnumNumber {
@@ -489,7 +540,7 @@ func (x ChargePointStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargePointStatus.Descriptor instead.
 func (ChargePointStatus) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{5}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{6}
 }
 
 // ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,
@@ -534,11 +585,11 @@ func (x ChargingProfilePurposeType) String() string {
 }
 
 func (ChargingProfilePurposeType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[6].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[7].Descriptor()
 }
 
 func (ChargingProfilePurposeType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[6]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[7]
 }
 
 func (x ChargingProfilePurposeType) Number() protoreflect.EnumNumber {
@@ -547,7 +598,7 @@ func (x ChargingProfilePurposeType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingProfilePurposeType.Descriptor instead.
 func (ChargingProfilePurposeType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{6}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{7}
 }
 
 // ChargingProfileKindType is the kind of a ChargingProfile (OCPP 1.6,
@@ -592,11 +643,11 @@ func (x ChargingProfileKindType) String() string {
 }
 
 func (ChargingProfileKindType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[7].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[8].Descriptor()
 }
 
 func (ChargingProfileKindType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[7]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[8]
 }
 
 func (x ChargingProfileKindType) Number() protoreflect.EnumNumber {
@@ -605,7 +656,7 @@ func (x ChargingProfileKindType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingProfileKindType.Descriptor instead.
 func (ChargingProfileKindType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{7}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{8}
 }
 
 // RecurrencyKindType is the recurrency of a Recurring ChargingProfile (OCPP
@@ -646,11 +697,11 @@ func (x RecurrencyKindType) String() string {
 }
 
 func (RecurrencyKindType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[8].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[9].Descriptor()
 }
 
 func (RecurrencyKindType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[8]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[9]
 }
 
 func (x RecurrencyKindType) Number() protoreflect.EnumNumber {
@@ -659,7 +710,7 @@ func (x RecurrencyKindType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecurrencyKindType.Descriptor instead.
 func (RecurrencyKindType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{8}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{9}
 }
 
 // ChargingRateUnitType is the unit of a ChargingSchedule (OCPP 1.6, section
@@ -700,11 +751,11 @@ func (x ChargingRateUnitType) String() string {
 }
 
 func (ChargingRateUnitType) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[9].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[10].Descriptor()
 }
 
 func (ChargingRateUnitType) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[9]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[10]
 }
 
 func (x ChargingRateUnitType) Number() protoreflect.EnumNumber {
@@ -713,7 +764,7 @@ func (x ChargingRateUnitType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChargingRateUnitType.Descriptor instead.
 func (ChargingRateUnitType) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{9}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{10}
 }
 
 // ReadingContext is the context of a SampledValue (OCPP 1.6, section 7.35).
@@ -777,11 +828,11 @@ func (x ReadingContext) String() string {
 }
 
 func (ReadingContext) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[10].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[11].Descriptor()
 }
 
 func (ReadingContext) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[10]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[11]
 }
 
 func (x ReadingContext) Number() protoreflect.EnumNumber {
@@ -790,7 +841,7 @@ func (x ReadingContext) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReadingContext.Descriptor instead.
 func (ReadingContext) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{10}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{11}
 }
 
 // ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).
@@ -830,11 +881,11 @@ func (x ValueFormat) String() string {
 }
 
 func (ValueFormat) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[11].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[12].Descriptor()
 }
 
 func (ValueFormat) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[11]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[12]
 }
 
 func (x ValueFormat) Number() protoreflect.EnumNumber {
@@ -843,7 +894,7 @@ func (x ValueFormat) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ValueFormat.Descriptor instead.
 func (ValueFormat) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{11}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{12}
 }
 
 // Measurand is the measured quantity of a SampledValue (OCPP 1.6, section
@@ -964,11 +1015,11 @@ func (x Measurand) String() string {
 }
 
 func (Measurand) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[12].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[13].Descriptor()
 }
 
 func (Measurand) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[12]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[13]
 }
 
 func (x Measurand) Number() protoreflect.EnumNumber {
@@ -977,7 +1028,7 @@ func (x Measurand) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Measurand.Descriptor instead.
 func (Measurand) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{12}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{13}
 }
 
 // Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).
@@ -1049,11 +1100,11 @@ func (x Phase) String() string {
 }
 
 func (Phase) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[13].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[14].Descriptor()
 }
 
 func (Phase) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[13]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[14]
 }
 
 func (x Phase) Number() protoreflect.EnumNumber {
@@ -1062,7 +1113,7 @@ func (x Phase) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Phase.Descriptor instead.
 func (Phase) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{13}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{14}
 }
 
 // Location is the location of a SampledValue (OCPP 1.6, section 7.30).
@@ -1114,11 +1165,11 @@ func (x Location) String() string {
 }
 
 func (Location) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[14].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[15].Descriptor()
 }
 
 func (Location) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[14]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[15]
 }
 
 func (x Location) Number() protoreflect.EnumNumber {
@@ -1127,7 +1178,7 @@ func (x Location) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Location.Descriptor instead.
 func (Location) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{14}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{15}
 }
 
 // UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).
@@ -1223,11 +1274,11 @@ func (x UnitOfMeasure) String() string {
 }
 
 func (UnitOfMeasure) Descriptor() protoreflect.EnumDescriptor {
-	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[15].Descriptor()
+	return file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[16].Descriptor()
 }
 
 func (UnitOfMeasure) Type() protoreflect.EnumType {
-	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[15]
+	return &file_ocppapi_ocpp16_types_v1_types_proto_enumTypes[16]
 }
 
 func (x UnitOfMeasure) Number() protoreflect.EnumNumber {
@@ -1236,7 +1287,7 @@ func (x UnitOfMeasure) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UnitOfMeasure.Descriptor instead.
 func (UnitOfMeasure) EnumDescriptor() ([]byte, []int) {
-	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{15}
+	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP(), []int{16}
 }
 
 // IdTagInfo contains status information about an identifier (OCPP 1.6,
@@ -1732,11 +1783,46 @@ func (x *SampledValue) GetUnit() UnitOfMeasure {
 	return UnitOfMeasure_UNIT_OF_MEASURE_UNSPECIFIED
 }
 
+var file_ocppapi_ocpp16_types_v1_types_proto_extTypes = []protoimpl.ExtensionInfo{
+	{
+		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
+		ExtensionType: (*string)(nil),
+		Field:         50003,
+		Name:          "ocppapi.ocpp16.types.v1.spec_value",
+		Tag:           "bytes,50003,opt,name=spec_value",
+		Filename:      "ocppapi/ocpp16/types/v1/types.proto",
+	},
+	{
+		ExtendedType:  (*descriptorpb.FieldOptions)(nil),
+		ExtensionType: (*Encoding)(nil),
+		Field:         50003,
+		Name:          "ocppapi.ocpp16.types.v1.encoding",
+		Tag:           "varint,50003,opt,name=encoding,enum=ocppapi.ocpp16.types.v1.Encoding",
+		Filename:      "ocppapi/ocpp16/types/v1/types.proto",
+	},
+}
+
+// Extension fields to descriptorpb.EnumValueOptions.
+var (
+	// The value of the enumeration in the spec, for example "L1-N".
+	//
+	// optional string spec_value = 50003;
+	E_SpecValue = &file_ocppapi_ocpp16_types_v1_types_proto_extTypes[0]
+)
+
+// Extension fields to descriptorpb.FieldOptions.
+var (
+	// How a string field holds a value that is not a string in the spec.
+	//
+	// optional ocppapi.ocpp16.types.v1.Encoding encoding = 50003;
+	E_Encoding = &file_ocppapi_ocpp16_types_v1_types_proto_extTypes[1]
+)
+
 var File_ocppapi_ocpp16_types_v1_types_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp16_types_v1_types_proto_rawDesc = "" +
 	"\n" +
-	"#ocppapi/ocpp16/types/v1/types.proto\x12\x17ocppapi.ocpp16.types.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
+	"#ocppapi/ocpp16/types/v1/types.proto\x12\x17ocppapi.ocpp16.types.v1\x1a google/protobuf/descriptor.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
 	"\tIdTagInfo\x12;\n" +
 	"\vexpiry_date\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"expiryDate\x12'\n" +
@@ -1755,18 +1841,18 @@ const file_ocppapi_ocpp16_types_v1_types_proto_rawDesc = "" +
 	"valid_from\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tvalidFrom\x125\n" +
 	"\bvalid_to\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\avalidTo\x12V\n" +
 	"\x11charging_schedule\x18\t \x01(\v2).ocppapi.ocpp16.types.v1.ChargingScheduleR\x10chargingScheduleB\x11\n" +
-	"\x0f_transaction_id\"\x92\x03\n" +
+	"\x0f_transaction_id\"\x98\x03\n" +
 	"\x10ChargingSchedule\x12\x1f\n" +
 	"\bduration\x18\x01 \x01(\x05H\x00R\bduration\x88\x01\x01\x12A\n" +
 	"\x0estart_schedule\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\rstartSchedule\x12[\n" +
 	"\x12charging_rate_unit\x18\x03 \x01(\x0e2-.ocppapi.ocpp16.types.v1.ChargingRateUnitTypeR\x10chargingRateUnit\x12i\n" +
-	"\x18charging_schedule_period\x18\x04 \x03(\v2/.ocppapi.ocpp16.types.v1.ChargingSchedulePeriodR\x16chargingSchedulePeriod\x12/\n" +
-	"\x11min_charging_rate\x18\x05 \x01(\tH\x01R\x0fminChargingRate\x88\x01\x01B\v\n" +
+	"\x18charging_schedule_period\x18\x04 \x03(\v2/.ocppapi.ocpp16.types.v1.ChargingSchedulePeriodR\x16chargingSchedulePeriod\x125\n" +
+	"\x11min_charging_rate\x18\x05 \x01(\tB\x04\x98\xb5\x18\x01H\x01R\x0fminChargingRate\x88\x01\x01B\v\n" +
 	"\t_durationB\x14\n" +
-	"\x12_min_charging_rate\"\x8d\x01\n" +
+	"\x12_min_charging_rate\"\x93\x01\n" +
 	"\x16ChargingSchedulePeriod\x12!\n" +
-	"\fstart_period\x18\x01 \x01(\x05R\vstartPeriod\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\tR\x05limit\x12(\n" +
+	"\fstart_period\x18\x01 \x01(\x05R\vstartPeriod\x12\x1a\n" +
+	"\x05limit\x18\x02 \x01(\tB\x04\x98\xb5\x18\x01R\x05limit\x12(\n" +
 	"\rnumber_phases\x18\x03 \x01(\x05H\x00R\fnumberPhases\x88\x01\x01B\x10\n" +
 	"\x0e_number_phases\"\x92\x01\n" +
 	"\n" +
@@ -1780,168 +1866,183 @@ const file_ocppapi_ocpp16_types_v1_types_proto_rawDesc = "" +
 	"\tmeasurand\x18\x04 \x01(\x0e2\".ocppapi.ocpp16.types.v1.MeasurandR\tmeasurand\x124\n" +
 	"\x05phase\x18\x05 \x01(\x0e2\x1e.ocppapi.ocpp16.types.v1.PhaseR\x05phase\x12=\n" +
 	"\blocation\x18\x06 \x01(\x0e2!.ocppapi.ocpp16.types.v1.LocationR\blocation\x12:\n" +
-	"\x04unit\x18\a \x01(\x0e2&.ocppapi.ocpp16.types.v1.UnitOfMeasureR\x04unit*\xec\x01\n" +
+	"\x04unit\x18\a \x01(\x0e2&.ocppapi.ocpp16.types.v1.UnitOfMeasureR\x04unit*:\n" +
+	"\bEncoding\x12\x18\n" +
+	"\x14ENCODING_UNSPECIFIED\x10\x00\x12\x14\n" +
+	"\x10ENCODING_DECIMAL\x10\x01*\xb3\x02\n" +
 	"\x13AuthorizationStatus\x12$\n" +
-	" AUTHORIZATION_STATUS_UNSPECIFIED\x10\x00\x12!\n" +
-	"\x1dAUTHORIZATION_STATUS_ACCEPTED\x10\x01\x12 \n" +
-	"\x1cAUTHORIZATION_STATUS_BLOCKED\x10\x02\x12 \n" +
-	"\x1cAUTHORIZATION_STATUS_EXPIRED\x10\x03\x12 \n" +
-	"\x1cAUTHORIZATION_STATUS_INVALID\x10\x04\x12&\n" +
-	"\"AUTHORIZATION_STATUS_CONCURRENT_TX\x10\x05*\xd9\x01\n" +
+	" AUTHORIZATION_STATUS_UNSPECIFIED\x10\x00\x12/\n" +
+	"\x1dAUTHORIZATION_STATUS_ACCEPTED\x10\x01\x1a\f\x9a\xb5\x18\bAccepted\x12-\n" +
+	"\x1cAUTHORIZATION_STATUS_BLOCKED\x10\x02\x1a\v\x9a\xb5\x18\aBlocked\x12-\n" +
+	"\x1cAUTHORIZATION_STATUS_EXPIRED\x10\x03\x1a\v\x9a\xb5\x18\aExpired\x12-\n" +
+	"\x1cAUTHORIZATION_STATUS_INVALID\x10\x04\x1a\v\x9a\xb5\x18\aInvalid\x128\n" +
+	"\"AUTHORIZATION_STATUS_CONCURRENT_TX\x10\x05\x1a\x10\x9a\xb5\x18\fConcurrentTx*\xa0\x02\n" +
 	"\x12DataTransferStatus\x12$\n" +
-	" DATA_TRANSFER_STATUS_UNSPECIFIED\x10\x00\x12!\n" +
-	"\x1dDATA_TRANSFER_STATUS_ACCEPTED\x10\x01\x12!\n" +
-	"\x1dDATA_TRANSFER_STATUS_REJECTED\x10\x02\x12+\n" +
-	"'DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID\x10\x03\x12*\n" +
-	"&DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID\x10\x04*\x9e\x01\n" +
+	" DATA_TRANSFER_STATUS_UNSPECIFIED\x10\x00\x12/\n" +
+	"\x1dDATA_TRANSFER_STATUS_ACCEPTED\x10\x01\x1a\f\x9a\xb5\x18\bAccepted\x12/\n" +
+	"\x1dDATA_TRANSFER_STATUS_REJECTED\x10\x02\x1a\f\x9a\xb5\x18\bRejected\x12A\n" +
+	"'DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID\x10\x03\x1a\x14\x9a\xb5\x18\x10UnknownMessageId\x12?\n" +
+	"&DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID\x10\x04\x1a\x13\x9a\xb5\x18\x0fUnknownVendorId*\xc7\x01\n" +
 	"\x12RegistrationStatus\x12#\n" +
-	"\x1fREGISTRATION_STATUS_UNSPECIFIED\x10\x00\x12 \n" +
-	"\x1cREGISTRATION_STATUS_ACCEPTED\x10\x01\x12\x1f\n" +
-	"\x1bREGISTRATION_STATUS_PENDING\x10\x02\x12 \n" +
-	"\x1cREGISTRATION_STATUS_REJECTED\x10\x03*\x9b\x02\n" +
+	"\x1fREGISTRATION_STATUS_UNSPECIFIED\x10\x00\x12.\n" +
+	"\x1cREGISTRATION_STATUS_ACCEPTED\x10\x01\x1a\f\x9a\xb5\x18\bAccepted\x12,\n" +
+	"\x1bREGISTRATION_STATUS_PENDING\x10\x02\x1a\v\x9a\xb5\x18\aPending\x12.\n" +
+	"\x1cREGISTRATION_STATUS_REJECTED\x10\x03\x1a\f\x9a\xb5\x18\bRejected*\xc2\x03\n" +
 	"\x06Reason\x12\x16\n" +
-	"\x12REASON_UNSPECIFIED\x10\x00\x12\x18\n" +
-	"\x14REASON_DE_AUTHORIZED\x10\x01\x12\x19\n" +
-	"\x15REASON_EMERGENCY_STOP\x10\x02\x12\x1a\n" +
-	"\x16REASON_EV_DISCONNECTED\x10\x03\x12\x15\n" +
-	"\x11REASON_HARD_RESET\x10\x04\x12\x10\n" +
-	"\fREASON_LOCAL\x10\x05\x12\x10\n" +
-	"\fREASON_OTHER\x10\x06\x12\x15\n" +
-	"\x11REASON_POWER_LOSS\x10\a\x12\x11\n" +
-	"\rREASON_REBOOT\x10\b\x12\x11\n" +
-	"\rREASON_REMOTE\x10\t\x12\x15\n" +
+	"\x12REASON_UNSPECIFIED\x10\x00\x12*\n" +
+	"\x14REASON_DE_AUTHORIZED\x10\x01\x1a\x10\x9a\xb5\x18\fDeAuthorized\x12,\n" +
+	"\x15REASON_EMERGENCY_STOP\x10\x02\x1a\x11\x9a\xb5\x18\rEmergencyStop\x12.\n" +
+	"\x16REASON_EV_DISCONNECTED\x10\x03\x1a\x12\x9a\xb5\x18\x0eEVDisconnected\x12$\n" +
+	"\x11REASON_HARD_RESET\x10\x04\x1a\r\x9a\xb5\x18\tHardReset\x12\x1b\n" +
+	"\fREASON_LOCAL\x10\x05\x1a\t\x9a\xb5\x18\x05Local\x12\x1b\n" +
+	"\fREASON_OTHER\x10\x06\x1a\t\x9a\xb5\x18\x05Other\x12$\n" +
+	"\x11REASON_POWER_LOSS\x10\a\x1a\r\x9a\xb5\x18\tPowerLoss\x12\x1d\n" +
+	"\rREASON_REBOOT\x10\b\x1a\n" +
+	"\x9a\xb5\x18\x06Reboot\x12\x1d\n" +
+	"\rREASON_REMOTE\x10\t\x1a\n" +
+	"\x9a\xb5\x18\x06Remote\x12$\n" +
 	"\x11REASON_SOFT_RESET\x10\n" +
-	"\x12\x19\n" +
-	"\x15REASON_UNLOCK_COMMAND\x10\v*\x97\x06\n" +
+	"\x1a\r\x9a\xb5\x18\tSoftReset\x12,\n" +
+	"\x15REASON_UNLOCK_COMMAND\x10\v\x1a\x11\x9a\xb5\x18\rUnlockCommand*\xd9\b\n" +
 	"\x14ChargePointErrorCode\x12'\n" +
-	"#CHARGE_POINT_ERROR_CODE_UNSPECIFIED\x10\x00\x122\n" +
-	".CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE\x10\x01\x122\n" +
-	".CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR\x10\x02\x12*\n" +
-	"&CHARGE_POINT_ERROR_CODE_GROUND_FAILURE\x10\x03\x12,\n" +
-	"(CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE\x10\x04\x12*\n" +
-	"&CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR\x10\x05\x12/\n" +
-	"+CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT\x10\x06\x12$\n" +
-	" CHARGE_POINT_ERROR_CODE_NO_ERROR\x10\a\x12'\n" +
-	"#CHARGE_POINT_ERROR_CODE_OTHER_ERROR\x10\b\x120\n" +
-	",CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE\x10\t\x12(\n" +
+	"#CHARGE_POINT_ERROR_CODE_UNSPECIFIED\x10\x00\x12L\n" +
+	".CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE\x10\x01\x1a\x18\x9a\xb5\x18\x14ConnectorLockFailure\x12L\n" +
+	".CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR\x10\x02\x1a\x18\x9a\xb5\x18\x14EVCommunicationError\x12=\n" +
+	"&CHARGE_POINT_ERROR_CODE_GROUND_FAILURE\x10\x03\x1a\x11\x9a\xb5\x18\rGroundFailure\x12A\n" +
+	"(CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE\x10\x04\x1a\x13\x9a\xb5\x18\x0fHighTemperature\x12=\n" +
+	"&CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR\x10\x05\x1a\x11\x9a\xb5\x18\rInternalError\x12F\n" +
+	"+CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT\x10\x06\x1a\x15\x9a\xb5\x18\x11LocalListConflict\x121\n" +
+	" CHARGE_POINT_ERROR_CODE_NO_ERROR\x10\a\x1a\v\x9a\xb5\x18\aNoError\x127\n" +
+	"#CHARGE_POINT_ERROR_CODE_OTHER_ERROR\x10\b\x1a\x0e\x9a\xb5\x18\n" +
+	"OtherError\x12H\n" +
+	",CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE\x10\t\x1a\x16\x9a\xb5\x18\x12OverCurrentFailure\x129\n" +
 	"$CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE\x10\n" +
-	"\x12/\n" +
-	"+CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE\x10\v\x120\n" +
-	",CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE\x10\f\x12*\n" +
-	"&CHARGE_POINT_ERROR_CODE_READER_FAILURE\x10\r\x12)\n" +
-	"%CHARGE_POINT_ERROR_CODE_RESET_FAILURE\x10\x0e\x12)\n" +
-	"%CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE\x10\x0f\x12'\n" +
-	"#CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL\x10\x10*\xf9\x02\n" +
+	"\x1a\x0f\x9a\xb5\x18\vOverVoltage\x12F\n" +
+	"+CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE\x10\v\x1a\x15\x9a\xb5\x18\x11PowerMeterFailure\x12H\n" +
+	",CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE\x10\f\x1a\x16\x9a\xb5\x18\x12PowerSwitchFailure\x12=\n" +
+	"&CHARGE_POINT_ERROR_CODE_READER_FAILURE\x10\r\x1a\x11\x9a\xb5\x18\rReaderFailure\x12;\n" +
+	"%CHARGE_POINT_ERROR_CODE_RESET_FAILURE\x10\x0e\x1a\x10\x9a\xb5\x18\fResetFailure\x12;\n" +
+	"%CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE\x10\x0f\x1a\x10\x9a\xb5\x18\fUnderVoltage\x127\n" +
+	"#CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL\x10\x10\x1a\x0e\x9a\xb5\x18\n" +
+	"WeakSignal*\x84\x04\n" +
 	"\x11ChargePointStatus\x12#\n" +
-	"\x1fCHARGE_POINT_STATUS_UNSPECIFIED\x10\x00\x12!\n" +
-	"\x1dCHARGE_POINT_STATUS_AVAILABLE\x10\x01\x12!\n" +
-	"\x1dCHARGE_POINT_STATUS_PREPARING\x10\x02\x12 \n" +
-	"\x1cCHARGE_POINT_STATUS_CHARGING\x10\x03\x12&\n" +
-	"\"CHARGE_POINT_STATUS_SUSPENDED_EVSE\x10\x04\x12$\n" +
-	" CHARGE_POINT_STATUS_SUSPENDED_EV\x10\x05\x12!\n" +
-	"\x1dCHARGE_POINT_STATUS_FINISHING\x10\x06\x12 \n" +
-	"\x1cCHARGE_POINT_STATUS_RESERVED\x10\a\x12#\n" +
-	"\x1fCHARGE_POINT_STATUS_UNAVAILABLE\x10\b\x12\x1f\n" +
-	"\x1bCHARGE_POINT_STATUS_FAULTED\x10\t*\xeb\x01\n" +
+	"\x1fCHARGE_POINT_STATUS_UNSPECIFIED\x10\x00\x120\n" +
+	"\x1dCHARGE_POINT_STATUS_AVAILABLE\x10\x01\x1a\r\x9a\xb5\x18\tAvailable\x120\n" +
+	"\x1dCHARGE_POINT_STATUS_PREPARING\x10\x02\x1a\r\x9a\xb5\x18\tPreparing\x12.\n" +
+	"\x1cCHARGE_POINT_STATUS_CHARGING\x10\x03\x1a\f\x9a\xb5\x18\bCharging\x129\n" +
+	"\"CHARGE_POINT_STATUS_SUSPENDED_EVSE\x10\x04\x1a\x11\x9a\xb5\x18\rSuspendedEVSE\x125\n" +
+	" CHARGE_POINT_STATUS_SUSPENDED_EV\x10\x05\x1a\x0f\x9a\xb5\x18\vSuspendedEV\x120\n" +
+	"\x1dCHARGE_POINT_STATUS_FINISHING\x10\x06\x1a\r\x9a\xb5\x18\tFinishing\x12.\n" +
+	"\x1cCHARGE_POINT_STATUS_RESERVED\x10\a\x1a\f\x9a\xb5\x18\bReserved\x124\n" +
+	"\x1fCHARGE_POINT_STATUS_UNAVAILABLE\x10\b\x1a\x0f\x9a\xb5\x18\vUnavailable\x12,\n" +
+	"\x1bCHARGE_POINT_STATUS_FAULTED\x10\t\x1a\v\x9a\xb5\x18\aFaulted*\xab\x02\n" +
 	"\x1aChargingProfilePurposeType\x12-\n" +
-	")CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED\x10\x00\x12:\n" +
-	"6CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE\x10\x01\x124\n" +
-	"0CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE\x10\x02\x12,\n" +
-	"(CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE\x10\x03*\xc1\x01\n" +
+	")CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED\x10\x00\x12U\n" +
+	"6CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE\x10\x01\x1a\x19\x9a\xb5\x18\x15ChargePointMaxProfile\x12J\n" +
+	"0CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE\x10\x02\x1a\x14\x9a\xb5\x18\x10TxDefaultProfile\x12;\n" +
+	"(CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE\x10\x03\x1a\r\x9a\xb5\x18\tTxProfile*\xec\x01\n" +
 	"\x17ChargingProfileKindType\x12*\n" +
-	"&CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED\x10\x00\x12'\n" +
-	"#CHARGING_PROFILE_KIND_TYPE_ABSOLUTE\x10\x01\x12(\n" +
-	"$CHARGING_PROFILE_KIND_TYPE_RECURRING\x10\x02\x12'\n" +
-	"#CHARGING_PROFILE_KIND_TYPE_RELATIVE\x10\x03*{\n" +
+	"&CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED\x10\x00\x125\n" +
+	"#CHARGING_PROFILE_KIND_TYPE_ABSOLUTE\x10\x01\x1a\f\x9a\xb5\x18\bAbsolute\x127\n" +
+	"$CHARGING_PROFILE_KIND_TYPE_RECURRING\x10\x02\x1a\r\x9a\xb5\x18\tRecurring\x125\n" +
+	"#CHARGING_PROFILE_KIND_TYPE_RELATIVE\x10\x03\x1a\f\x9a\xb5\x18\bRelative*\x92\x01\n" +
 	"\x12RecurrencyKindType\x12$\n" +
-	" RECURRENCY_KIND_TYPE_UNSPECIFIED\x10\x00\x12\x1e\n" +
-	"\x1aRECURRENCY_KIND_TYPE_DAILY\x10\x01\x12\x1f\n" +
-	"\x1bRECURRENCY_KIND_TYPE_WEEKLY\x10\x02*}\n" +
+	" RECURRENCY_KIND_TYPE_UNSPECIFIED\x10\x00\x12)\n" +
+	"\x1aRECURRENCY_KIND_TYPE_DAILY\x10\x01\x1a\t\x9a\xb5\x18\x05Daily\x12+\n" +
+	"\x1bRECURRENCY_KIND_TYPE_WEEKLY\x10\x02\x1a\n" +
+	"\x9a\xb5\x18\x06Weekly*\x8b\x01\n" +
 	"\x14ChargingRateUnitType\x12'\n" +
-	"#CHARGING_RATE_UNIT_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19CHARGING_RATE_UNIT_TYPE_W\x10\x01\x12\x1d\n" +
-	"\x19CHARGING_RATE_UNIT_TYPE_A\x10\x02*\xca\x02\n" +
+	"#CHARGING_RATE_UNIT_TYPE_UNSPECIFIED\x10\x00\x12$\n" +
+	"\x19CHARGING_RATE_UNIT_TYPE_W\x10\x01\x1a\x05\x9a\xb5\x18\x01W\x12$\n" +
+	"\x19CHARGING_RATE_UNIT_TYPE_A\x10\x02\x1a\x05\x9a\xb5\x18\x01A*\xe3\x03\n" +
 	"\x0eReadingContext\x12\x1f\n" +
-	"\x1bREADING_CONTEXT_UNSPECIFIED\x10\x00\x12&\n" +
-	"\"READING_CONTEXT_INTERRUPTION_BEGIN\x10\x01\x12$\n" +
-	" READING_CONTEXT_INTERRUPTION_END\x10\x02\x12\x19\n" +
-	"\x15READING_CONTEXT_OTHER\x10\x03\x12 \n" +
-	"\x1cREADING_CONTEXT_SAMPLE_CLOCK\x10\x04\x12#\n" +
-	"\x1fREADING_CONTEXT_SAMPLE_PERIODIC\x10\x05\x12%\n" +
-	"!READING_CONTEXT_TRANSACTION_BEGIN\x10\x06\x12#\n" +
-	"\x1fREADING_CONTEXT_TRANSACTION_END\x10\a\x12\x1b\n" +
-	"\x17READING_CONTEXT_TRIGGER\x10\b*_\n" +
+	"\x1bREADING_CONTEXT_UNSPECIFIED\x10\x00\x12>\n" +
+	"\"READING_CONTEXT_INTERRUPTION_BEGIN\x10\x01\x1a\x16\x9a\xb5\x18\x12Interruption.Begin\x12:\n" +
+	" READING_CONTEXT_INTERRUPTION_END\x10\x02\x1a\x14\x9a\xb5\x18\x10Interruption.End\x12$\n" +
+	"\x15READING_CONTEXT_OTHER\x10\x03\x1a\t\x9a\xb5\x18\x05Other\x122\n" +
+	"\x1cREADING_CONTEXT_SAMPLE_CLOCK\x10\x04\x1a\x10\x9a\xb5\x18\fSample.Clock\x128\n" +
+	"\x1fREADING_CONTEXT_SAMPLE_PERIODIC\x10\x05\x1a\x13\x9a\xb5\x18\x0fSample.Periodic\x12<\n" +
+	"!READING_CONTEXT_TRANSACTION_BEGIN\x10\x06\x1a\x15\x9a\xb5\x18\x11Transaction.Begin\x128\n" +
+	"\x1fREADING_CONTEXT_TRANSACTION_END\x10\a\x1a\x13\x9a\xb5\x18\x0fTransaction.End\x12(\n" +
+	"\x17READING_CONTEXT_TRIGGER\x10\b\x1a\v\x9a\xb5\x18\aTrigger*x\n" +
 	"\vValueFormat\x12\x1c\n" +
-	"\x18VALUE_FORMAT_UNSPECIFIED\x10\x00\x12\x14\n" +
-	"\x10VALUE_FORMAT_RAW\x10\x01\x12\x1c\n" +
-	"\x18VALUE_FORMAT_SIGNED_DATA\x10\x02*\xab\x06\n" +
+	"\x18VALUE_FORMAT_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x10VALUE_FORMAT_RAW\x10\x01\x1a\a\x9a\xb5\x18\x03Raw\x12,\n" +
+	"\x18VALUE_FORMAT_SIGNED_DATA\x10\x02\x1a\x0e\x9a\xb5\x18\n" +
+	"SignedData*\xd4\n" +
+	"\n" +
 	"\tMeasurand\x12\x19\n" +
-	"\x15MEASURAND_UNSPECIFIED\x10\x00\x12\x1c\n" +
-	"\x18MEASURAND_CURRENT_EXPORT\x10\x01\x12\x1c\n" +
-	"\x18MEASURAND_CURRENT_IMPORT\x10\x02\x12\x1d\n" +
-	"\x19MEASURAND_CURRENT_OFFERED\x10\x03\x12+\n" +
-	"'MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER\x10\x04\x12+\n" +
-	"'MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER\x10\x05\x12-\n" +
-	")MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER\x10\x06\x12-\n" +
-	")MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER\x10\a\x12+\n" +
-	"'MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL\x10\b\x12+\n" +
-	"'MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL\x10\t\x12-\n" +
+	"\x15MEASURAND_UNSPECIFIED\x10\x00\x120\n" +
+	"\x18MEASURAND_CURRENT_EXPORT\x10\x01\x1a\x12\x9a\xb5\x18\x0eCurrent.Export\x120\n" +
+	"\x18MEASURAND_CURRENT_IMPORT\x10\x02\x1a\x12\x9a\xb5\x18\x0eCurrent.Import\x122\n" +
+	"\x19MEASURAND_CURRENT_OFFERED\x10\x03\x1a\x13\x9a\xb5\x18\x0fCurrent.Offered\x12N\n" +
+	"'MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER\x10\x04\x1a!\x9a\xb5\x18\x1dEnergy.Active.Export.Register\x12N\n" +
+	"'MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER\x10\x05\x1a!\x9a\xb5\x18\x1dEnergy.Active.Import.Register\x12R\n" +
+	")MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER\x10\x06\x1a#\x9a\xb5\x18\x1fEnergy.Reactive.Export.Register\x12R\n" +
+	")MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER\x10\a\x1a#\x9a\xb5\x18\x1fEnergy.Reactive.Import.Register\x12N\n" +
+	"'MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL\x10\b\x1a!\x9a\xb5\x18\x1dEnergy.Active.Export.Interval\x12N\n" +
+	"'MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL\x10\t\x1a!\x9a\xb5\x18\x1dEnergy.Active.Import.Interval\x12R\n" +
 	")MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL\x10\n" +
-	"\x12-\n" +
-	")MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL\x10\v\x12\x17\n" +
-	"\x13MEASURAND_FREQUENCY\x10\f\x12!\n" +
-	"\x1dMEASURAND_POWER_ACTIVE_EXPORT\x10\r\x12!\n" +
-	"\x1dMEASURAND_POWER_ACTIVE_IMPORT\x10\x0e\x12\x1a\n" +
-	"\x16MEASURAND_POWER_FACTOR\x10\x0f\x12\x1b\n" +
-	"\x17MEASURAND_POWER_OFFERED\x10\x10\x12#\n" +
-	"\x1fMEASURAND_POWER_REACTIVE_EXPORT\x10\x11\x12#\n" +
-	"\x1fMEASURAND_POWER_REACTIVE_IMPORT\x10\x12\x12\x11\n" +
-	"\rMEASURAND_RPM\x10\x13\x12\x11\n" +
-	"\rMEASURAND_SOC\x10\x14\x12\x19\n" +
-	"\x15MEASURAND_TEMPERATURE\x10\x15\x12\x15\n" +
-	"\x11MEASURAND_VOLTAGE\x10\x16*\xb8\x01\n" +
+	"\x1a#\x9a\xb5\x18\x1fEnergy.Reactive.Export.Interval\x12R\n" +
+	")MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL\x10\v\x1a#\x9a\xb5\x18\x1fEnergy.Reactive.Import.Interval\x12&\n" +
+	"\x13MEASURAND_FREQUENCY\x10\f\x1a\r\x9a\xb5\x18\tFrequency\x12:\n" +
+	"\x1dMEASURAND_POWER_ACTIVE_EXPORT\x10\r\x1a\x17\x9a\xb5\x18\x13Power.Active.Export\x12:\n" +
+	"\x1dMEASURAND_POWER_ACTIVE_IMPORT\x10\x0e\x1a\x17\x9a\xb5\x18\x13Power.Active.Import\x12,\n" +
+	"\x16MEASURAND_POWER_FACTOR\x10\x0f\x1a\x10\x9a\xb5\x18\fPower.Factor\x12.\n" +
+	"\x17MEASURAND_POWER_OFFERED\x10\x10\x1a\x11\x9a\xb5\x18\rPower.Offered\x12>\n" +
+	"\x1fMEASURAND_POWER_REACTIVE_EXPORT\x10\x11\x1a\x19\x9a\xb5\x18\x15Power.Reactive.Export\x12>\n" +
+	"\x1fMEASURAND_POWER_REACTIVE_IMPORT\x10\x12\x1a\x19\x9a\xb5\x18\x15Power.Reactive.Import\x12\x1a\n" +
+	"\rMEASURAND_RPM\x10\x13\x1a\a\x9a\xb5\x18\x03RPM\x12\x1a\n" +
+	"\rMEASURAND_SOC\x10\x14\x1a\a\x9a\xb5\x18\x03SoC\x12*\n" +
+	"\x15MEASURAND_TEMPERATURE\x10\x15\x1a\x0f\x9a\xb5\x18\vTemperature\x12\"\n" +
+	"\x11MEASURAND_VOLTAGE\x10\x16\x1a\v\x9a\xb5\x18\aVoltage*\x96\x02\n" +
 	"\x05Phase\x12\x15\n" +
-	"\x11PHASE_UNSPECIFIED\x10\x00\x12\f\n" +
-	"\bPHASE_L1\x10\x01\x12\f\n" +
-	"\bPHASE_L2\x10\x02\x12\f\n" +
-	"\bPHASE_L3\x10\x03\x12\v\n" +
-	"\aPHASE_N\x10\x04\x12\x0e\n" +
+	"\x11PHASE_UNSPECIFIED\x10\x00\x12\x14\n" +
+	"\bPHASE_L1\x10\x01\x1a\x06\x9a\xb5\x18\x02L1\x12\x14\n" +
+	"\bPHASE_L2\x10\x02\x1a\x06\x9a\xb5\x18\x02L2\x12\x14\n" +
+	"\bPHASE_L3\x10\x03\x1a\x06\x9a\xb5\x18\x02L3\x12\x12\n" +
+	"\aPHASE_N\x10\x04\x1a\x05\x9a\xb5\x18\x01N\x12\x18\n" +
 	"\n" +
-	"PHASE_L1_N\x10\x05\x12\x0e\n" +
+	"PHASE_L1_N\x10\x05\x1a\b\x9a\xb5\x18\x04L1-N\x12\x18\n" +
 	"\n" +
-	"PHASE_L2_N\x10\x06\x12\x0e\n" +
+	"PHASE_L2_N\x10\x06\x1a\b\x9a\xb5\x18\x04L2-N\x12\x18\n" +
 	"\n" +
-	"PHASE_L3_N\x10\a\x12\x0f\n" +
-	"\vPHASE_L1_L2\x10\b\x12\x0f\n" +
-	"\vPHASE_L2_L3\x10\t\x12\x0f\n" +
+	"PHASE_L3_N\x10\a\x1a\b\x9a\xb5\x18\x04L3-N\x12\x1a\n" +
+	"\vPHASE_L1_L2\x10\b\x1a\t\x9a\xb5\x18\x05L1-L2\x12\x1a\n" +
+	"\vPHASE_L2_L3\x10\t\x1a\t\x9a\xb5\x18\x05L2-L3\x12\x1a\n" +
 	"\vPHASE_L3_L1\x10\n" +
-	"*\x85\x01\n" +
+	"\x1a\t\x9a\xb5\x18\x05L3-L1*\xb9\x01\n" +
 	"\bLocation\x12\x18\n" +
-	"\x14LOCATION_UNSPECIFIED\x10\x00\x12\x11\n" +
-	"\rLOCATION_BODY\x10\x01\x12\x12\n" +
-	"\x0eLOCATION_CABLE\x10\x02\x12\x0f\n" +
-	"\vLOCATION_EV\x10\x03\x12\x12\n" +
-	"\x0eLOCATION_INLET\x10\x04\x12\x13\n" +
-	"\x0fLOCATION_OUTLET\x10\x05*\xc8\x03\n" +
+	"\x14LOCATION_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\rLOCATION_BODY\x10\x01\x1a\b\x9a\xb5\x18\x04Body\x12\x1d\n" +
+	"\x0eLOCATION_CABLE\x10\x02\x1a\t\x9a\xb5\x18\x05Cable\x12\x17\n" +
+	"\vLOCATION_EV\x10\x03\x1a\x06\x9a\xb5\x18\x02EV\x12\x1d\n" +
+	"\x0eLOCATION_INLET\x10\x04\x1a\t\x9a\xb5\x18\x05Inlet\x12\x1f\n" +
+	"\x0fLOCATION_OUTLET\x10\x05\x1a\n" +
+	"\x9a\xb5\x18\x06Outlet*\xe0\x04\n" +
 	"\rUnitOfMeasure\x12\x1f\n" +
-	"\x1bUNIT_OF_MEASURE_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12UNIT_OF_MEASURE_WH\x10\x01\x12\x17\n" +
-	"\x13UNIT_OF_MEASURE_KWH\x10\x02\x12\x18\n" +
-	"\x14UNIT_OF_MEASURE_VARH\x10\x03\x12\x19\n" +
-	"\x15UNIT_OF_MEASURE_KVARH\x10\x04\x12\x15\n" +
-	"\x11UNIT_OF_MEASURE_W\x10\x05\x12\x16\n" +
-	"\x12UNIT_OF_MEASURE_KW\x10\x06\x12\x16\n" +
-	"\x12UNIT_OF_MEASURE_VA\x10\a\x12\x17\n" +
-	"\x13UNIT_OF_MEASURE_KVA\x10\b\x12\x17\n" +
-	"\x13UNIT_OF_MEASURE_VAR\x10\t\x12\x18\n" +
+	"\x1bUNIT_OF_MEASURE_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x12UNIT_OF_MEASURE_WH\x10\x01\x1a\x06\x9a\xb5\x18\x02Wh\x12 \n" +
+	"\x13UNIT_OF_MEASURE_KWH\x10\x02\x1a\a\x9a\xb5\x18\x03kWh\x12\"\n" +
+	"\x14UNIT_OF_MEASURE_VARH\x10\x03\x1a\b\x9a\xb5\x18\x04varh\x12$\n" +
+	"\x15UNIT_OF_MEASURE_KVARH\x10\x04\x1a\t\x9a\xb5\x18\x05kvarh\x12\x1c\n" +
+	"\x11UNIT_OF_MEASURE_W\x10\x05\x1a\x05\x9a\xb5\x18\x01W\x12\x1e\n" +
+	"\x12UNIT_OF_MEASURE_KW\x10\x06\x1a\x06\x9a\xb5\x18\x02kW\x12\x1e\n" +
+	"\x12UNIT_OF_MEASURE_VA\x10\a\x1a\x06\x9a\xb5\x18\x02VA\x12 \n" +
+	"\x13UNIT_OF_MEASURE_KVA\x10\b\x1a\a\x9a\xb5\x18\x03kVA\x12 \n" +
+	"\x13UNIT_OF_MEASURE_VAR\x10\t\x1a\a\x9a\xb5\x18\x03var\x12\"\n" +
 	"\x14UNIT_OF_MEASURE_KVAR\x10\n" +
-	"\x12\x15\n" +
-	"\x11UNIT_OF_MEASURE_A\x10\v\x12\x15\n" +
-	"\x11UNIT_OF_MEASURE_V\x10\f\x12\x1b\n" +
-	"\x17UNIT_OF_MEASURE_CELSIUS\x10\r\x12\x1e\n" +
-	"\x1aUNIT_OF_MEASURE_FAHRENHEIT\x10\x0e\x12\x15\n" +
-	"\x11UNIT_OF_MEASURE_K\x10\x0f\x12\x1b\n" +
-	"\x17UNIT_OF_MEASURE_PERCENT\x10\x10B0Z.github.com/evcorehq/ocppapi/ocpp16/types;typesb\x06proto3"
+	"\x1a\b\x9a\xb5\x18\x04kvar\x12\x1c\n" +
+	"\x11UNIT_OF_MEASURE_A\x10\v\x1a\x05\x9a\xb5\x18\x01A\x12\x1c\n" +
+	"\x11UNIT_OF_MEASURE_V\x10\f\x1a\x05\x9a\xb5\x18\x01V\x12(\n" +
+	"\x17UNIT_OF_MEASURE_CELSIUS\x10\r\x1a\v\x9a\xb5\x18\aCelsius\x12.\n" +
+	"\x1aUNIT_OF_MEASURE_FAHRENHEIT\x10\x0e\x1a\x0e\x9a\xb5\x18\n" +
+	"Fahrenheit\x12\x1c\n" +
+	"\x11UNIT_OF_MEASURE_K\x10\x0f\x1a\x05\x9a\xb5\x18\x01K\x12(\n" +
+	"\x17UNIT_OF_MEASURE_PERCENT\x10\x10\x1a\v\x9a\xb5\x18\aPercent:B\n" +
+	"\n" +
+	"spec_value\x12!.google.protobuf.EnumValueOptions\x18ӆ\x03 \x01(\tR\tspecValue:^\n" +
+	"\bencoding\x12\x1d.google.protobuf.FieldOptions\x18ӆ\x03 \x01(\x0e2!.ocppapi.ocpp16.types.v1.EncodingR\bencodingB0Z.github.com/evcorehq/ocppapi/ocpp16/types;typesb\x06proto3"
 
 var (
 	file_ocppapi_ocpp16_types_v1_types_proto_rawDescOnce sync.Once
@@ -1955,57 +2056,63 @@ func file_ocppapi_ocpp16_types_v1_types_proto_rawDescGZIP() []byte {
 	return file_ocppapi_ocpp16_types_v1_types_proto_rawDescData
 }
 
-var file_ocppapi_ocpp16_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
+var file_ocppapi_ocpp16_types_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 17)
 var file_ocppapi_ocpp16_types_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_ocppapi_ocpp16_types_v1_types_proto_goTypes = []any{
-	(AuthorizationStatus)(0),        // 0: ocppapi.ocpp16.types.v1.AuthorizationStatus
-	(DataTransferStatus)(0),         // 1: ocppapi.ocpp16.types.v1.DataTransferStatus
-	(RegistrationStatus)(0),         // 2: ocppapi.ocpp16.types.v1.RegistrationStatus
-	(Reason)(0),                     // 3: ocppapi.ocpp16.types.v1.Reason
-	(ChargePointErrorCode)(0),       // 4: ocppapi.ocpp16.types.v1.ChargePointErrorCode
-	(ChargePointStatus)(0),          // 5: ocppapi.ocpp16.types.v1.ChargePointStatus
-	(ChargingProfilePurposeType)(0), // 6: ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
-	(ChargingProfileKindType)(0),    // 7: ocppapi.ocpp16.types.v1.ChargingProfileKindType
-	(RecurrencyKindType)(0),         // 8: ocppapi.ocpp16.types.v1.RecurrencyKindType
-	(ChargingRateUnitType)(0),       // 9: ocppapi.ocpp16.types.v1.ChargingRateUnitType
-	(ReadingContext)(0),             // 10: ocppapi.ocpp16.types.v1.ReadingContext
-	(ValueFormat)(0),                // 11: ocppapi.ocpp16.types.v1.ValueFormat
-	(Measurand)(0),                  // 12: ocppapi.ocpp16.types.v1.Measurand
-	(Phase)(0),                      // 13: ocppapi.ocpp16.types.v1.Phase
-	(Location)(0),                   // 14: ocppapi.ocpp16.types.v1.Location
-	(UnitOfMeasure)(0),              // 15: ocppapi.ocpp16.types.v1.UnitOfMeasure
-	(*IdTagInfo)(nil),               // 16: ocppapi.ocpp16.types.v1.IdTagInfo
-	(*ChargingProfile)(nil),         // 17: ocppapi.ocpp16.types.v1.ChargingProfile
-	(*ChargingSchedule)(nil),        // 18: ocppapi.ocpp16.types.v1.ChargingSchedule
-	(*ChargingSchedulePeriod)(nil),  // 19: ocppapi.ocpp16.types.v1.ChargingSchedulePeriod
-	(*MeterValue)(nil),              // 20: ocppapi.ocpp16.types.v1.MeterValue
-	(*SampledValue)(nil),            // 21: ocppapi.ocpp16.types.v1.SampledValue
-	(*timestamppb.Timestamp)(nil),   // 22: google.protobuf.Timestamp
+	(Encoding)(0),                         // 0: ocppapi.ocpp16.types.v1.Encoding
+	(AuthorizationStatus)(0),              // 1: ocppapi.ocpp16.types.v1.AuthorizationStatus
+	(DataTransferStatus)(0),               // 2: ocppapi.ocpp16.types.v1.DataTransferStatus
+	(RegistrationStatus)(0),               // 3: ocppapi.ocpp16.types.v1.RegistrationStatus
+	(Reason)(0),                           // 4: ocppapi.ocpp16.types.v1.Reason
+	(ChargePointErrorCode)(0),             // 5: ocppapi.ocpp16.types.v1.ChargePointErrorCode
+	(ChargePointStatus)(0),                // 6: ocppapi.ocpp16.types.v1.ChargePointStatus
+	(ChargingProfilePurposeType)(0),       // 7: ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
+	(ChargingProfileKindType)(0),          // 8: ocppapi.ocpp16.types.v1.ChargingProfileKindType
+	(RecurrencyKindType)(0),               // 9: ocppapi.ocpp16.types.v1.RecurrencyKindType
+	(ChargingRateUnitType)(0),             // 10: ocppapi.ocpp16.types.v1.ChargingRateUnitType
+	(ReadingContext)(0),                   // 11: ocppapi.ocpp16.types.v1.ReadingContext
+	(ValueFormat)(0),                      // 12: ocppapi.ocpp16.types.v1.ValueFormat
+	(Measurand)(0),                        // 13: ocppapi.ocpp16.types.v1.Measurand
+	(Phase)(0),                            // 14: ocppapi.ocpp16.types.v1.Phase
+	(Location)(0),                         // 15: ocppapi.ocpp16.types.v1.Location
+	(UnitOfMeasure)(0),                    // 16: ocppapi.ocpp16.types.v1.UnitOfMeasure
+	(*IdTagInfo)(nil),                     // 17: ocppapi.ocpp16.types.v1.IdTagInfo
+	(*ChargingProfile)(nil),               // 18: ocppapi.ocpp16.types.v1.ChargingProfile
+	(*ChargingSchedule)(nil),              // 19: ocppapi.ocpp16.types.v1.ChargingSchedule
+	(*ChargingSchedulePeriod)(nil),        // 20: ocppapi.ocpp16.types.v1.ChargingSchedulePeriod
+	(*MeterValue)(nil),                    // 21: ocppapi.ocpp16.types.v1.MeterValue
+	(*SampledValue)(nil),                  // 22: ocppapi.ocpp16.types.v1.SampledValue
+	(*timestamppb.Timestamp)(nil),         // 23: google.protobuf.Timestamp
+	(*descriptorpb.EnumValueOptions)(nil), // 24: google.protobuf.EnumValueOptions
+	(*descriptorpb.FieldOptions)(nil),     // 25: google.protobuf.FieldOptions
 }
 var file_ocppapi_ocpp16_types_v1_types_proto_depIdxs = []int32{
-	22, // 0: ocppapi.ocpp16.types.v1.IdTagInfo.expiry_date:type_name -> google.protobuf.Timestamp
-	0,  // 1: ocppapi.ocpp16.types.v1.IdTagInfo.status:type_name -> ocppapi.ocpp16.types.v1.AuthorizationStatus
-	6,  // 2: ocppapi.ocpp16.types.v1.ChargingProfile.charging_profile_purpose:type_name -> ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
-	7,  // 3: ocppapi.ocpp16.types.v1.ChargingProfile.charging_profile_kind:type_name -> ocppapi.ocpp16.types.v1.ChargingProfileKindType
-	8,  // 4: ocppapi.ocpp16.types.v1.ChargingProfile.recurrency_kind:type_name -> ocppapi.ocpp16.types.v1.RecurrencyKindType
-	22, // 5: ocppapi.ocpp16.types.v1.ChargingProfile.valid_from:type_name -> google.protobuf.Timestamp
-	22, // 6: ocppapi.ocpp16.types.v1.ChargingProfile.valid_to:type_name -> google.protobuf.Timestamp
-	18, // 7: ocppapi.ocpp16.types.v1.ChargingProfile.charging_schedule:type_name -> ocppapi.ocpp16.types.v1.ChargingSchedule
-	22, // 8: ocppapi.ocpp16.types.v1.ChargingSchedule.start_schedule:type_name -> google.protobuf.Timestamp
-	9,  // 9: ocppapi.ocpp16.types.v1.ChargingSchedule.charging_rate_unit:type_name -> ocppapi.ocpp16.types.v1.ChargingRateUnitType
-	19, // 10: ocppapi.ocpp16.types.v1.ChargingSchedule.charging_schedule_period:type_name -> ocppapi.ocpp16.types.v1.ChargingSchedulePeriod
-	22, // 11: ocppapi.ocpp16.types.v1.MeterValue.timestamp:type_name -> google.protobuf.Timestamp
-	21, // 12: ocppapi.ocpp16.types.v1.MeterValue.sampled_value:type_name -> ocppapi.ocpp16.types.v1.SampledValue
-	10, // 13: ocppapi.ocpp16.types.v1.SampledValue.context:type_name -> ocppapi.ocpp16.types.v1.ReadingContext
-	11, // 14: ocppapi.ocpp16.types.v1.SampledValue.format:type_name -> ocppapi.ocpp16.types.v1.ValueFormat
-	12, // 15: ocppapi.ocpp16.types.v1.SampledValue.measurand:type_name -> ocppapi.ocpp16.types.v1.Measurand
-	13, // 16: ocppapi.ocpp16.types.v1.SampledValue.phase:type_name -> ocppapi.ocpp16.types.v1.Phase
-	14, // 17: ocppapi.ocpp16.types.v1.SampledValue.location:type_name -> ocppapi.ocpp16.types.v1.Location
-	15, // 18: ocppapi.ocpp16.types.v1.SampledValue.unit:type_name -> ocppapi.ocpp16.types.v1.UnitOfMeasure
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
+	23, // 0: ocppapi.ocpp16.types.v1.IdTagInfo.expiry_date:type_name -> google.protobuf.Timestamp
+	1,  // 1: ocppapi.ocpp16.types.v1.IdTagInfo.status:type_name -> ocppapi.ocpp16.types.v1.AuthorizationStatus
+	7,  // 2: ocppapi.ocpp16.types.v1.ChargingProfile.charging_profile_purpose:type_name -> ocppapi.ocpp16.types.v1.ChargingProfilePurposeType
+	8,  // 3: ocppapi.ocpp16.types.v1.ChargingProfile.charging_profile_kind:type_name -> ocppapi.ocpp16.types.v1.ChargingProfileKindType
+	9,  // 4: ocppapi.ocpp16.types.v1.ChargingProfile.recurrency_kind:type_name -> ocppapi.ocpp16.types.v1.RecurrencyKindType
+	23, // 5: ocppapi.ocpp16.types.v1.ChargingProfile.valid_from:type_name -> google.protobuf.Timestamp
+	23, // 6: ocppapi.ocpp16.types.v1.ChargingProfile.valid_to:type_name -> google.protobuf.Timestamp
+	19, // 7: ocppapi.ocpp16.types.v1.ChargingProfile.charging_schedule:type_name -> ocppapi.ocpp16.types.v1.ChargingSchedule
+	23, // 8: ocppapi.ocpp16.types.v1.ChargingSchedule.start_schedule:type_name -> google.protobuf.Timestamp
+	10, // 9: ocppapi.ocpp16.types.v1.ChargingSchedule.charging_rate_unit:type_name -> ocppapi.ocpp16.types.v1.ChargingRateUnitType
+	20, // 10: ocppapi.ocpp16.types.v1.ChargingSchedule.charging_schedule_period:type_name -> ocppapi.ocpp16.types.v1.ChargingSchedulePeriod
+	23, // 11: ocppapi.ocpp16.types.v1.MeterValue.timestamp:type_name -> google.protobuf.Timestamp
+	22, // 12: ocppapi.ocpp16.types.v1.MeterValue.sampled_value:type_name -> ocppapi.ocpp16.types.v1.SampledValue
+	11, // 13: ocppapi.ocpp16.types.v1.SampledValue.context:type_name -> ocppapi.ocpp16.types.v1.ReadingContext
+	12, // 14: ocppapi.ocpp16.types.v1.SampledValue.format:type_name -> ocppapi.ocpp16.types.v1.ValueFormat
+	13, // 15: ocppapi.ocpp16.types.v1.SampledValue.measurand:type_name -> ocppapi.ocpp16.types.v1.Measurand
+	14, // 16: ocppapi.ocpp16.types.v1.SampledValue.phase:type_name -> ocppapi.ocpp16.types.v1.Phase
+	15, // 17: ocppapi.ocpp16.types.v1.SampledValue.location:type_name -> ocppapi.ocpp16.types.v1.Location
+	16, // 18: ocppapi.ocpp16.types.v1.SampledValue.unit:type_name -> ocppapi.ocpp16.types.v1.UnitOfMeasure
+	24, // 19: ocppapi.ocpp16.types.v1.spec_value:extendee -> google.protobuf.EnumValueOptions
+	25, // 20: ocppapi.ocpp16.types.v1.encoding:extendee -> google.protobuf.FieldOptions
+	0,  // 21: ocppapi.ocpp16.types.v1.encoding:type_name -> ocppapi.ocpp16.types.v1.Encoding
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	21, // [21:22] is the sub-list for extension type_name
+	19, // [19:21] is the sub-list for extension extendee
 	0,  // [0:19] is the sub-list for field type_name
 }
 
@@ -2023,15 +2130,16 @@ func file_ocppapi_ocpp16_types_v1_types_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ocppapi_ocpp16_types_v1_types_proto_rawDesc), len(file_ocppapi_ocpp16_types_v1_types_proto_rawDesc)),
-			NumEnums:      16,
+			NumEnums:      17,
 			NumMessages:   6,
-			NumExtensions: 0,
+			NumExtensions: 2,
 			NumServices:   0,
 		},
 		GoTypes:           file_ocppapi_ocpp16_types_v1_types_proto_goTypes,
 		DependencyIndexes: file_ocppapi_ocpp16_types_v1_types_proto_depIdxs,
 		EnumInfos:         file_ocppapi_ocpp16_types_v1_types_proto_enumTypes,
 		MessageInfos:      file_ocppapi_ocpp16_types_v1_types_proto_msgTypes,
+		ExtensionInfos:    file_ocppapi_ocpp16_types_v1_types_proto_extTypes,
 	}.Build()
 	File_ocppapi_ocpp16_types_v1_types_proto = out.File
 	file_ocppapi_ocpp16_types_v1_types_proto_goTypes = nil

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/pluginpb"
@@ -45,7 +46,7 @@ type tool struct {
 
 // schema is a JSON Schema.
 type schema struct {
-	Type        string             `json:"type"`
+	Type        string             `json:"type,omitempty"`
 	Description string             `json:"description,omitempty"`
 	Format      string             `json:"format,omitempty"`
 	Enum        []string           `json:"enum,omitempty"`
@@ -144,28 +145,12 @@ func newTool(method *protogen.Method) (tool, error) {
 	service := method.Parent.Desc.FullName()
 
 	return tool{
-		Name:        toolName(method),
+		Name:        string(method.Desc.Name()),
 		Description: text(method.Comments.Leading),
 		InputSchema: input,
 		ReadOnly:    readOnly(method),
 		Method:      fmt.Sprintf("/%s/%s", service, method.Desc.Name()),
 	}, nil
-}
-
-// toolName returns the name of the method, after the OCPP version for an API
-// of one version: the proto package "ocppapi.ocpp16.data.v1" gives "ocpp16_".
-func toolName(method *protogen.Method) string {
-	name := string(method.Desc.Name())
-
-	for part := range strings.SplitSeq(
-		string(method.Parent.Desc.ParentFile().Package()), ".",
-	) {
-		if strings.HasPrefix(part, "ocpp") && part != "ocppapi" {
-			return part + "_" + name
-		}
-	}
-
-	return name
 }
 
 // readOnly reports whether the method changes nothing. The protos name such
@@ -221,41 +206,66 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 
 // valueSchema returns the schema of one value of a field.
 func valueSchema(field *protogen.Field) (*schema, error) {
-	switch kind := field.Desc.Kind(); {
+	switch {
 	case field.Desc.IsMap():
 		return nil, unsupported(field)
-	case kind == protoreflect.StringKind:
+	case specoption.IsDecimal(field.Desc):
+		return newSchema("number"), nil
+	case specoption.IsJSON(field.Desc):
+		// No type: any JSON value.
+		return newSchema(""), nil
+	default:
+		return kindSchema(field)
+	}
+}
+
+// kindSchema returns the schema of a value without an encoding.
+//
+//nolint:exhaustive // no proto uses the other kinds
+func kindSchema(field *protogen.Field) (*schema, error) {
+	switch field.Desc.Kind() {
+	case protoreflect.StringKind:
 		return newSchema(typeString), nil
-	case kind == protoreflect.BoolKind:
+	case protoreflect.BoolKind:
 		return newSchema("boolean"), nil
-	case kind == protoreflect.Int32Kind || kind == protoreflect.Uint32Kind:
+	case protoreflect.Int32Kind, protoreflect.Uint32Kind:
 		return newSchema("integer"), nil
-	case kind == protoreflect.EnumKind:
+	case protoreflect.EnumKind:
 		result := newSchema(typeString)
 		result.Enum = enumNames(field.Enum)
 
 		return result, nil
-	case kind != protoreflect.MessageKind:
-		return nil, unsupported(field)
-	case field.Message.Desc.FullName() == timestamp:
+	case protoreflect.MessageKind:
+		if field.Message.Desc.FullName() != timestamp {
+			return messageSchema(field.Message)
+		}
+
 		result := newSchema(typeString)
 		result.Format = "date-time"
 
 		return result, nil
 	default:
-		return messageSchema(field.Message)
+		return nil, unsupported(field)
 	}
 }
 
-// enumNames returns the names of the values, without UNSPECIFIED: it is
-// never a value that a request can need.
+// enumNames returns the values as the JSON of package specjson has them: those
+// of the spec, and the proto names outside it. It leaves out UNSPECIFIED, which
+// is never a value that a request can need.
 func enumNames(enum *protogen.Enum) []string {
 	var names []string
 
 	for _, value := range enum.Values {
-		if value.Desc.Number() != unspecified {
-			names = append(names, string(value.Desc.Name()))
+		if value.Desc.Number() == unspecified {
+			continue
 		}
+
+		name, found := specoption.Value(value.Desc)
+		if !found {
+			name = string(value.Desc.Name())
+		}
+
+		names = append(names, name)
 	}
 
 	return names
@@ -266,9 +276,12 @@ func unsupported(field *protogen.Field) error {
 	return fmt.Errorf("%w: %s", errUnsupported, field.Desc.FullName())
 }
 
-// text returns a comment without its line breaks inside a paragraph.
+// text returns a comment without its line breaks inside a paragraph. In JSON, a
+// CustomDataType is an object and not its text.
 func text(comment protogen.Comments) string {
-	paragraphs := strings.Split(strings.TrimSpace(string(comment)), "\n\n")
+	content := strings.ReplaceAll(string(comment), ", as JSON text", "")
+
+	paragraphs := strings.Split(strings.TrimSpace(content), "\n\n")
 	for i, paragraph := range paragraphs {
 		paragraphs[i] = strings.Join(strings.Fields(paragraph), " ")
 	}

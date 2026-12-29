@@ -231,9 +231,9 @@ enum GenericStatusEnumType {
   // Not a spec value.
   GENERIC_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
   // Request has been accepted and will be executed.
-  GENERIC_STATUS_ENUM_TYPE_ACCEPTED = 1;
+  GENERIC_STATUS_ENUM_TYPE_ACCEPTED = 1 [(ocppapi.ocpp16.types.v1.spec_value) = "Accepted"];
   // Request has not been accepted and will not be executed.
-  GENERIC_STATUS_ENUM_TYPE_REJECTED = 2;
+  GENERIC_STATUS_ENUM_TYPE_REJECTED = 2 [(ocppapi.ocpp16.types.v1.spec_value) = "Rejected"];
 }
 
 // SignCertificateRequest is SignCertificate.req (OCPP 1.6 Security

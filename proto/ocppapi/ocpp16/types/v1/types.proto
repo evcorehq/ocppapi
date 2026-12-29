@@ -2,24 +2,27 @@ syntax = "proto3";
 
 package ocppapi.ocpp16.types.v1;
 
+import "google/protobuf/descriptor.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/evcorehq/ocppapi/ocpp16/types;types";
 
-// The data types of OCPP 1.6 (chapter 7) that the Command, Events and Decider
+// The data types of OCPP 1.6 (chapter 7) that the Data, Decider and Events
 // APIs share.
 //
 // Names follow the spec. A field of the spec named "idTag" is "id_tag" here,
 // and its JSON name is "idTag" again. An enum value is the spec value in
-// upper snake case after the enum name: AuthorizationStatus "ConcurrentTx" is
+// upper snake case after the enum name, and its spec_value option is the spec
+// value itself: AuthorizationStatus "ConcurrentTx" is
 // AUTHORIZATION_STATUS_CONCURRENT_TX. The zero value of every enum is
 // UNSPECIFIED and is never a spec value.
 //
 // Encoding rules:
 //
 //   - integer: int32. ocpp16types holds integer as int32 too.
-//   - decimal: string, the decimal text, for example "16.5". Never a float,
-//     so no value changes on the way.
+//   - decimal: string, the decimal text, for example "16.5", with the option
+//     encoding = ENCODING_DECIMAL. Never a float, so no value changes on the
+//     way.
 //   - dateTime: google.protobuf.Timestamp.
 //   - CiString: string. The engine checks the length with ocpp16types.
 //   - An optional field of the spec is a proto3 optional field, or a message
@@ -29,21 +32,43 @@ option go_package = "github.com/evcorehq/ocppapi/ocpp16/types;types";
 // This file only describes the shape. The engine checks every value against
 // the spec when it converts it to the ocpp16types and ocpp16messages values.
 
+// The options have another number than those of ocppapi.ocpp201.types.v1 and
+// ocppapi.ocpp21.types.v1: two options of one program cannot share a number.
+
+extend google.protobuf.EnumValueOptions {
+  // The value of the enumeration in the spec, for example "L1-N".
+  string spec_value = 50003;
+}
+
+extend google.protobuf.FieldOptions {
+  // How a string field holds a value that is not a string in the spec.
+  Encoding encoding = 50003;
+}
+
+// Encoding is how a string field holds a value that is not a string in the
+// spec.
+enum Encoding {
+  // The value is a string in the spec too.
+  ENCODING_UNSPECIFIED = 0;
+  // The text of a decimal, for example "16.5".
+  ENCODING_DECIMAL = 1;
+}
+
 // AuthorizationStatus is the status in an IdTagInfo (OCPP 1.6, section 7.2).
 enum AuthorizationStatus {
   // Not a spec value.
   AUTHORIZATION_STATUS_UNSPECIFIED = 0;
   // Identifier is allowed for charging.
-  AUTHORIZATION_STATUS_ACCEPTED = 1;
+  AUTHORIZATION_STATUS_ACCEPTED = 1 [(spec_value) = "Accepted"];
   // Identifier has been blocked. Not allowed for charging.
-  AUTHORIZATION_STATUS_BLOCKED = 2;
+  AUTHORIZATION_STATUS_BLOCKED = 2 [(spec_value) = "Blocked"];
   // Identifier has expired. Not allowed for charging.
-  AUTHORIZATION_STATUS_EXPIRED = 3;
+  AUTHORIZATION_STATUS_EXPIRED = 3 [(spec_value) = "Expired"];
   // Identifier is unknown. Not allowed for charging.
-  AUTHORIZATION_STATUS_INVALID = 4;
+  AUTHORIZATION_STATUS_INVALID = 4 [(spec_value) = "Invalid"];
   // Identifier is already involved in another transaction and multiple
   // transactions are not allowed.
-  AUTHORIZATION_STATUS_CONCURRENT_TX = 5;
+  AUTHORIZATION_STATUS_CONCURRENT_TX = 5 [(spec_value) = "ConcurrentTx"];
 }
 
 // DataTransferStatus is the status in DataTransfer.conf (OCPP 1.6, section
@@ -52,13 +77,13 @@ enum DataTransferStatus {
   // Not a spec value.
   DATA_TRANSFER_STATUS_UNSPECIFIED = 0;
   // Message has been accepted.
-  DATA_TRANSFER_STATUS_ACCEPTED = 1;
+  DATA_TRANSFER_STATUS_ACCEPTED = 1 [(spec_value) = "Accepted"];
   // Message has been rejected.
-  DATA_TRANSFER_STATUS_REJECTED = 2;
+  DATA_TRANSFER_STATUS_REJECTED = 2 [(spec_value) = "Rejected"];
   // Message could not be interpreted due to unknown messageId string.
-  DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID = 3;
+  DATA_TRANSFER_STATUS_UNKNOWN_MESSAGE_ID = 3 [(spec_value) = "UnknownMessageId"];
   // Message could not be interpreted due to unknown vendorId string.
-  DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID = 4;
+  DATA_TRANSFER_STATUS_UNKNOWN_VENDOR_ID = 4 [(spec_value) = "UnknownVendorId"];
 }
 
 // RegistrationStatus is the status in BootNotification.conf (OCPP 1.6,
@@ -67,14 +92,14 @@ enum RegistrationStatus {
   // Not a spec value.
   REGISTRATION_STATUS_UNSPECIFIED = 0;
   // Charge point is accepted by Central System.
-  REGISTRATION_STATUS_ACCEPTED = 1;
+  REGISTRATION_STATUS_ACCEPTED = 1 [(spec_value) = "Accepted"];
   // Central System is not yet ready to accept the Charge Point. Central
   // System may send messages to retrieve information or prepare the Charge
   // Point.
-  REGISTRATION_STATUS_PENDING = 2;
+  REGISTRATION_STATUS_PENDING = 2 [(spec_value) = "Pending"];
   // Charge point is not accepted by Central System. This may happen when
   // the Charge Point id is not known by Central System.
-  REGISTRATION_STATUS_REJECTED = 3;
+  REGISTRATION_STATUS_REJECTED = 3 [(spec_value) = "Rejected"];
 }
 
 // Reason is the reason in StopTransaction.req (OCPP 1.6, section 7.36).
@@ -82,27 +107,27 @@ enum Reason {
   // Not a spec value.
   REASON_UNSPECIFIED = 0;
   // DeAuthorized.
-  REASON_DE_AUTHORIZED = 1;
+  REASON_DE_AUTHORIZED = 1 [(spec_value) = "DeAuthorized"];
   // EmergencyStop.
-  REASON_EMERGENCY_STOP = 2;
+  REASON_EMERGENCY_STOP = 2 [(spec_value) = "EmergencyStop"];
   // EVDisconnected.
-  REASON_EV_DISCONNECTED = 3;
+  REASON_EV_DISCONNECTED = 3 [(spec_value) = "EVDisconnected"];
   // HardReset.
-  REASON_HARD_RESET = 4;
+  REASON_HARD_RESET = 4 [(spec_value) = "HardReset"];
   // Local.
-  REASON_LOCAL = 5;
+  REASON_LOCAL = 5 [(spec_value) = "Local"];
   // Other.
-  REASON_OTHER = 6;
+  REASON_OTHER = 6 [(spec_value) = "Other"];
   // PowerLoss.
-  REASON_POWER_LOSS = 7;
+  REASON_POWER_LOSS = 7 [(spec_value) = "PowerLoss"];
   // Reboot.
-  REASON_REBOOT = 8;
+  REASON_REBOOT = 8 [(spec_value) = "Reboot"];
   // Remote.
-  REASON_REMOTE = 9;
+  REASON_REMOTE = 9 [(spec_value) = "Remote"];
   // SoftReset.
-  REASON_SOFT_RESET = 10;
+  REASON_SOFT_RESET = 10 [(spec_value) = "SoftReset"];
   // UnlockCommand.
-  REASON_UNLOCK_COMMAND = 11;
+  REASON_UNLOCK_COMMAND = 11 [(spec_value) = "UnlockCommand"];
 }
 
 // IdTagInfo contains status information about an identifier (OCPP 1.6,
@@ -126,37 +151,37 @@ enum ChargePointErrorCode {
   // Not a spec value.
   CHARGE_POINT_ERROR_CODE_UNSPECIFIED = 0;
   // ConnectorLockFailure.
-  CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE = 1;
+  CHARGE_POINT_ERROR_CODE_CONNECTOR_LOCK_FAILURE = 1 [(spec_value) = "ConnectorLockFailure"];
   // EVCommunicationError.
-  CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR = 2;
+  CHARGE_POINT_ERROR_CODE_EV_COMMUNICATION_ERROR = 2 [(spec_value) = "EVCommunicationError"];
   // GroundFailure.
-  CHARGE_POINT_ERROR_CODE_GROUND_FAILURE = 3;
+  CHARGE_POINT_ERROR_CODE_GROUND_FAILURE = 3 [(spec_value) = "GroundFailure"];
   // HighTemperature.
-  CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE = 4;
+  CHARGE_POINT_ERROR_CODE_HIGH_TEMPERATURE = 4 [(spec_value) = "HighTemperature"];
   // InternalError.
-  CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR = 5;
+  CHARGE_POINT_ERROR_CODE_INTERNAL_ERROR = 5 [(spec_value) = "InternalError"];
   // LocalListConflict.
-  CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT = 6;
+  CHARGE_POINT_ERROR_CODE_LOCAL_LIST_CONFLICT = 6 [(spec_value) = "LocalListConflict"];
   // NoError.
-  CHARGE_POINT_ERROR_CODE_NO_ERROR = 7;
+  CHARGE_POINT_ERROR_CODE_NO_ERROR = 7 [(spec_value) = "NoError"];
   // OtherError.
-  CHARGE_POINT_ERROR_CODE_OTHER_ERROR = 8;
+  CHARGE_POINT_ERROR_CODE_OTHER_ERROR = 8 [(spec_value) = "OtherError"];
   // OverCurrentFailure.
-  CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE = 9;
+  CHARGE_POINT_ERROR_CODE_OVER_CURRENT_FAILURE = 9 [(spec_value) = "OverCurrentFailure"];
   // OverVoltage.
-  CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE = 10;
+  CHARGE_POINT_ERROR_CODE_OVER_VOLTAGE = 10 [(spec_value) = "OverVoltage"];
   // PowerMeterFailure.
-  CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE = 11;
+  CHARGE_POINT_ERROR_CODE_POWER_METER_FAILURE = 11 [(spec_value) = "PowerMeterFailure"];
   // PowerSwitchFailure.
-  CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE = 12;
+  CHARGE_POINT_ERROR_CODE_POWER_SWITCH_FAILURE = 12 [(spec_value) = "PowerSwitchFailure"];
   // ReaderFailure.
-  CHARGE_POINT_ERROR_CODE_READER_FAILURE = 13;
+  CHARGE_POINT_ERROR_CODE_READER_FAILURE = 13 [(spec_value) = "ReaderFailure"];
   // ResetFailure.
-  CHARGE_POINT_ERROR_CODE_RESET_FAILURE = 14;
+  CHARGE_POINT_ERROR_CODE_RESET_FAILURE = 14 [(spec_value) = "ResetFailure"];
   // UnderVoltage.
-  CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE = 15;
+  CHARGE_POINT_ERROR_CODE_UNDER_VOLTAGE = 15 [(spec_value) = "UnderVoltage"];
   // WeakSignal.
-  CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL = 16;
+  CHARGE_POINT_ERROR_CODE_WEAK_SIGNAL = 16 [(spec_value) = "WeakSignal"];
 }
 
 // ChargePointStatus is the status in a StatusNotification (OCPP 1.6, section
@@ -165,23 +190,23 @@ enum ChargePointStatus {
   // Not a spec value.
   CHARGE_POINT_STATUS_UNSPECIFIED = 0;
   // Available.
-  CHARGE_POINT_STATUS_AVAILABLE = 1;
+  CHARGE_POINT_STATUS_AVAILABLE = 1 [(spec_value) = "Available"];
   // Preparing.
-  CHARGE_POINT_STATUS_PREPARING = 2;
+  CHARGE_POINT_STATUS_PREPARING = 2 [(spec_value) = "Preparing"];
   // Charging.
-  CHARGE_POINT_STATUS_CHARGING = 3;
+  CHARGE_POINT_STATUS_CHARGING = 3 [(spec_value) = "Charging"];
   // SuspendedEVSE.
-  CHARGE_POINT_STATUS_SUSPENDED_EVSE = 4;
+  CHARGE_POINT_STATUS_SUSPENDED_EVSE = 4 [(spec_value) = "SuspendedEVSE"];
   // SuspendedEV.
-  CHARGE_POINT_STATUS_SUSPENDED_EV = 5;
+  CHARGE_POINT_STATUS_SUSPENDED_EV = 5 [(spec_value) = "SuspendedEV"];
   // Finishing.
-  CHARGE_POINT_STATUS_FINISHING = 6;
+  CHARGE_POINT_STATUS_FINISHING = 6 [(spec_value) = "Finishing"];
   // Reserved.
-  CHARGE_POINT_STATUS_RESERVED = 7;
+  CHARGE_POINT_STATUS_RESERVED = 7 [(spec_value) = "Reserved"];
   // Unavailable.
-  CHARGE_POINT_STATUS_UNAVAILABLE = 8;
+  CHARGE_POINT_STATUS_UNAVAILABLE = 8 [(spec_value) = "Unavailable"];
   // Faulted.
-  CHARGE_POINT_STATUS_FAULTED = 9;
+  CHARGE_POINT_STATUS_FAULTED = 9 [(spec_value) = "Faulted"];
 }
 
 // ChargingProfilePurposeType is the purpose of a ChargingProfile (OCPP 1.6,
@@ -190,11 +215,11 @@ enum ChargingProfilePurposeType {
   // Not a spec value.
   CHARGING_PROFILE_PURPOSE_TYPE_UNSPECIFIED = 0;
   // ChargePointMaxProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE = 1;
+  CHARGING_PROFILE_PURPOSE_TYPE_CHARGE_POINT_MAX_PROFILE = 1 [(spec_value) = "ChargePointMaxProfile"];
   // TxDefaultProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE = 2;
+  CHARGING_PROFILE_PURPOSE_TYPE_TX_DEFAULT_PROFILE = 2 [(spec_value) = "TxDefaultProfile"];
   // TxProfile.
-  CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE = 3;
+  CHARGING_PROFILE_PURPOSE_TYPE_TX_PROFILE = 3 [(spec_value) = "TxProfile"];
 }
 
 // ChargingProfileKindType is the kind of a ChargingProfile (OCPP 1.6,
@@ -203,11 +228,11 @@ enum ChargingProfileKindType {
   // Not a spec value.
   CHARGING_PROFILE_KIND_TYPE_UNSPECIFIED = 0;
   // Absolute.
-  CHARGING_PROFILE_KIND_TYPE_ABSOLUTE = 1;
+  CHARGING_PROFILE_KIND_TYPE_ABSOLUTE = 1 [(spec_value) = "Absolute"];
   // Recurring.
-  CHARGING_PROFILE_KIND_TYPE_RECURRING = 2;
+  CHARGING_PROFILE_KIND_TYPE_RECURRING = 2 [(spec_value) = "Recurring"];
   // Relative.
-  CHARGING_PROFILE_KIND_TYPE_RELATIVE = 3;
+  CHARGING_PROFILE_KIND_TYPE_RELATIVE = 3 [(spec_value) = "Relative"];
 }
 
 // RecurrencyKindType is the recurrency of a Recurring ChargingProfile (OCPP
@@ -216,9 +241,9 @@ enum RecurrencyKindType {
   // Not a spec value.
   RECURRENCY_KIND_TYPE_UNSPECIFIED = 0;
   // Daily.
-  RECURRENCY_KIND_TYPE_DAILY = 1;
+  RECURRENCY_KIND_TYPE_DAILY = 1 [(spec_value) = "Daily"];
   // Weekly.
-  RECURRENCY_KIND_TYPE_WEEKLY = 2;
+  RECURRENCY_KIND_TYPE_WEEKLY = 2 [(spec_value) = "Weekly"];
 }
 
 // ChargingRateUnitType is the unit of a ChargingSchedule (OCPP 1.6, section
@@ -227,9 +252,9 @@ enum ChargingRateUnitType {
   // Not a spec value.
   CHARGING_RATE_UNIT_TYPE_UNSPECIFIED = 0;
   // W: Watts (power).
-  CHARGING_RATE_UNIT_TYPE_W = 1;
+  CHARGING_RATE_UNIT_TYPE_W = 1 [(spec_value) = "W"];
   // A: Amperes (current).
-  CHARGING_RATE_UNIT_TYPE_A = 2;
+  CHARGING_RATE_UNIT_TYPE_A = 2 [(spec_value) = "A"];
 }
 
 // ChargingProfile is a charging profile (OCPP 1.6, section 7.8).
@@ -278,7 +303,7 @@ message ChargingSchedule {
 
   // Optional. Minimum charging rate supported by the electric vehicle, a
   // decimal with at most one digit after the point, for example "8.1".
-  optional string min_charging_rate = 5;
+  optional string min_charging_rate = 5 [(encoding) = ENCODING_DECIMAL];
 }
 
 // ChargingSchedulePeriod is one period of a ChargingSchedule (OCPP 1.6,
@@ -289,7 +314,7 @@ message ChargingSchedulePeriod {
 
   // Required. Charging rate limit during the schedule period, a decimal with
   // at most one digit after the point, for example "32.0".
-  string limit = 2;
+  string limit = 2 [(encoding) = ENCODING_DECIMAL];
 
   // Optional. The number of phases that can be used for charging.
   optional int32 number_phases = 3;
@@ -300,21 +325,21 @@ enum ReadingContext {
   // Not a spec value.
   READING_CONTEXT_UNSPECIFIED = 0;
   // Interruption.Begin.
-  READING_CONTEXT_INTERRUPTION_BEGIN = 1;
+  READING_CONTEXT_INTERRUPTION_BEGIN = 1 [(spec_value) = "Interruption.Begin"];
   // Interruption.End.
-  READING_CONTEXT_INTERRUPTION_END = 2;
+  READING_CONTEXT_INTERRUPTION_END = 2 [(spec_value) = "Interruption.End"];
   // Other.
-  READING_CONTEXT_OTHER = 3;
+  READING_CONTEXT_OTHER = 3 [(spec_value) = "Other"];
   // Sample.Clock.
-  READING_CONTEXT_SAMPLE_CLOCK = 4;
+  READING_CONTEXT_SAMPLE_CLOCK = 4 [(spec_value) = "Sample.Clock"];
   // Sample.Periodic.
-  READING_CONTEXT_SAMPLE_PERIODIC = 5;
+  READING_CONTEXT_SAMPLE_PERIODIC = 5 [(spec_value) = "Sample.Periodic"];
   // Transaction.Begin.
-  READING_CONTEXT_TRANSACTION_BEGIN = 6;
+  READING_CONTEXT_TRANSACTION_BEGIN = 6 [(spec_value) = "Transaction.Begin"];
   // Transaction.End.
-  READING_CONTEXT_TRANSACTION_END = 7;
+  READING_CONTEXT_TRANSACTION_END = 7 [(spec_value) = "Transaction.End"];
   // Trigger.
-  READING_CONTEXT_TRIGGER = 8;
+  READING_CONTEXT_TRIGGER = 8 [(spec_value) = "Trigger"];
 }
 
 // ValueFormat is the format of a SampledValue (OCPP 1.6, section 7.49).
@@ -322,9 +347,9 @@ enum ValueFormat {
   // Not a spec value.
   VALUE_FORMAT_UNSPECIFIED = 0;
   // Raw: data is to be interpreted as integer/decimal numeric data.
-  VALUE_FORMAT_RAW = 1;
+  VALUE_FORMAT_RAW = 1 [(spec_value) = "Raw"];
   // SignedData: data is represented as a signed binary data block.
-  VALUE_FORMAT_SIGNED_DATA = 2;
+  VALUE_FORMAT_SIGNED_DATA = 2 [(spec_value) = "SignedData"];
 }
 
 // Measurand is the measured quantity of a SampledValue (OCPP 1.6, section
@@ -333,49 +358,49 @@ enum Measurand {
   // Not a spec value.
   MEASURAND_UNSPECIFIED = 0;
   // Current.Export.
-  MEASURAND_CURRENT_EXPORT = 1;
+  MEASURAND_CURRENT_EXPORT = 1 [(spec_value) = "Current.Export"];
   // Current.Import.
-  MEASURAND_CURRENT_IMPORT = 2;
+  MEASURAND_CURRENT_IMPORT = 2 [(spec_value) = "Current.Import"];
   // Current.Offered.
-  MEASURAND_CURRENT_OFFERED = 3;
+  MEASURAND_CURRENT_OFFERED = 3 [(spec_value) = "Current.Offered"];
   // Energy.Active.Export.Register.
-  MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER = 4;
+  MEASURAND_ENERGY_ACTIVE_EXPORT_REGISTER = 4 [(spec_value) = "Energy.Active.Export.Register"];
   // Energy.Active.Import.Register.
-  MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER = 5;
+  MEASURAND_ENERGY_ACTIVE_IMPORT_REGISTER = 5 [(spec_value) = "Energy.Active.Import.Register"];
   // Energy.Reactive.Export.Register.
-  MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER = 6;
+  MEASURAND_ENERGY_REACTIVE_EXPORT_REGISTER = 6 [(spec_value) = "Energy.Reactive.Export.Register"];
   // Energy.Reactive.Import.Register.
-  MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER = 7;
+  MEASURAND_ENERGY_REACTIVE_IMPORT_REGISTER = 7 [(spec_value) = "Energy.Reactive.Import.Register"];
   // Energy.Active.Export.Interval.
-  MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL = 8;
+  MEASURAND_ENERGY_ACTIVE_EXPORT_INTERVAL = 8 [(spec_value) = "Energy.Active.Export.Interval"];
   // Energy.Active.Import.Interval.
-  MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL = 9;
+  MEASURAND_ENERGY_ACTIVE_IMPORT_INTERVAL = 9 [(spec_value) = "Energy.Active.Import.Interval"];
   // Energy.Reactive.Export.Interval.
-  MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL = 10;
+  MEASURAND_ENERGY_REACTIVE_EXPORT_INTERVAL = 10 [(spec_value) = "Energy.Reactive.Export.Interval"];
   // Energy.Reactive.Import.Interval.
-  MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL = 11;
+  MEASURAND_ENERGY_REACTIVE_IMPORT_INTERVAL = 11 [(spec_value) = "Energy.Reactive.Import.Interval"];
   // Frequency.
-  MEASURAND_FREQUENCY = 12;
+  MEASURAND_FREQUENCY = 12 [(spec_value) = "Frequency"];
   // Power.Active.Export.
-  MEASURAND_POWER_ACTIVE_EXPORT = 13;
+  MEASURAND_POWER_ACTIVE_EXPORT = 13 [(spec_value) = "Power.Active.Export"];
   // Power.Active.Import.
-  MEASURAND_POWER_ACTIVE_IMPORT = 14;
+  MEASURAND_POWER_ACTIVE_IMPORT = 14 [(spec_value) = "Power.Active.Import"];
   // Power.Factor.
-  MEASURAND_POWER_FACTOR = 15;
+  MEASURAND_POWER_FACTOR = 15 [(spec_value) = "Power.Factor"];
   // Power.Offered.
-  MEASURAND_POWER_OFFERED = 16;
+  MEASURAND_POWER_OFFERED = 16 [(spec_value) = "Power.Offered"];
   // Power.Reactive.Export.
-  MEASURAND_POWER_REACTIVE_EXPORT = 17;
+  MEASURAND_POWER_REACTIVE_EXPORT = 17 [(spec_value) = "Power.Reactive.Export"];
   // Power.Reactive.Import.
-  MEASURAND_POWER_REACTIVE_IMPORT = 18;
+  MEASURAND_POWER_REACTIVE_IMPORT = 18 [(spec_value) = "Power.Reactive.Import"];
   // RPM.
-  MEASURAND_RPM = 19;
+  MEASURAND_RPM = 19 [(spec_value) = "RPM"];
   // SoC.
-  MEASURAND_SOC = 20;
+  MEASURAND_SOC = 20 [(spec_value) = "SoC"];
   // Temperature.
-  MEASURAND_TEMPERATURE = 21;
+  MEASURAND_TEMPERATURE = 21 [(spec_value) = "Temperature"];
   // Voltage.
-  MEASURAND_VOLTAGE = 22;
+  MEASURAND_VOLTAGE = 22 [(spec_value) = "Voltage"];
 }
 
 // Phase is the phase of a SampledValue (OCPP 1.6, section 7.34).
@@ -383,25 +408,25 @@ enum Phase {
   // Not a spec value.
   PHASE_UNSPECIFIED = 0;
   // L1.
-  PHASE_L1 = 1;
+  PHASE_L1 = 1 [(spec_value) = "L1"];
   // L2.
-  PHASE_L2 = 2;
+  PHASE_L2 = 2 [(spec_value) = "L2"];
   // L3.
-  PHASE_L3 = 3;
+  PHASE_L3 = 3 [(spec_value) = "L3"];
   // N.
-  PHASE_N = 4;
+  PHASE_N = 4 [(spec_value) = "N"];
   // L1-N.
-  PHASE_L1_N = 5;
+  PHASE_L1_N = 5 [(spec_value) = "L1-N"];
   // L2-N.
-  PHASE_L2_N = 6;
+  PHASE_L2_N = 6 [(spec_value) = "L2-N"];
   // L3-N.
-  PHASE_L3_N = 7;
+  PHASE_L3_N = 7 [(spec_value) = "L3-N"];
   // L1-L2.
-  PHASE_L1_L2 = 8;
+  PHASE_L1_L2 = 8 [(spec_value) = "L1-L2"];
   // L2-L3.
-  PHASE_L2_L3 = 9;
+  PHASE_L2_L3 = 9 [(spec_value) = "L2-L3"];
   // L3-L1.
-  PHASE_L3_L1 = 10;
+  PHASE_L3_L1 = 10 [(spec_value) = "L3-L1"];
 }
 
 // Location is the location of a SampledValue (OCPP 1.6, section 7.30).
@@ -409,15 +434,15 @@ enum Location {
   // Not a spec value.
   LOCATION_UNSPECIFIED = 0;
   // Body.
-  LOCATION_BODY = 1;
+  LOCATION_BODY = 1 [(spec_value) = "Body"];
   // Cable.
-  LOCATION_CABLE = 2;
+  LOCATION_CABLE = 2 [(spec_value) = "Cable"];
   // EV.
-  LOCATION_EV = 3;
+  LOCATION_EV = 3 [(spec_value) = "EV"];
   // Inlet.
-  LOCATION_INLET = 4;
+  LOCATION_INLET = 4 [(spec_value) = "Inlet"];
   // Outlet.
-  LOCATION_OUTLET = 5;
+  LOCATION_OUTLET = 5 [(spec_value) = "Outlet"];
 }
 
 // UnitOfMeasure is the unit of a SampledValue (OCPP 1.6, section 7.45).
@@ -425,37 +450,37 @@ enum UnitOfMeasure {
   // Not a spec value.
   UNIT_OF_MEASURE_UNSPECIFIED = 0;
   // Wh.
-  UNIT_OF_MEASURE_WH = 1;
+  UNIT_OF_MEASURE_WH = 1 [(spec_value) = "Wh"];
   // kWh.
-  UNIT_OF_MEASURE_KWH = 2;
+  UNIT_OF_MEASURE_KWH = 2 [(spec_value) = "kWh"];
   // varh.
-  UNIT_OF_MEASURE_VARH = 3;
+  UNIT_OF_MEASURE_VARH = 3 [(spec_value) = "varh"];
   // kvarh.
-  UNIT_OF_MEASURE_KVARH = 4;
+  UNIT_OF_MEASURE_KVARH = 4 [(spec_value) = "kvarh"];
   // W.
-  UNIT_OF_MEASURE_W = 5;
+  UNIT_OF_MEASURE_W = 5 [(spec_value) = "W"];
   // kW.
-  UNIT_OF_MEASURE_KW = 6;
+  UNIT_OF_MEASURE_KW = 6 [(spec_value) = "kW"];
   // VA.
-  UNIT_OF_MEASURE_VA = 7;
+  UNIT_OF_MEASURE_VA = 7 [(spec_value) = "VA"];
   // kVA.
-  UNIT_OF_MEASURE_KVA = 8;
+  UNIT_OF_MEASURE_KVA = 8 [(spec_value) = "kVA"];
   // var.
-  UNIT_OF_MEASURE_VAR = 9;
+  UNIT_OF_MEASURE_VAR = 9 [(spec_value) = "var"];
   // kvar.
-  UNIT_OF_MEASURE_KVAR = 10;
+  UNIT_OF_MEASURE_KVAR = 10 [(spec_value) = "kvar"];
   // A.
-  UNIT_OF_MEASURE_A = 11;
+  UNIT_OF_MEASURE_A = 11 [(spec_value) = "A"];
   // V.
-  UNIT_OF_MEASURE_V = 12;
+  UNIT_OF_MEASURE_V = 12 [(spec_value) = "V"];
   // Celsius.
-  UNIT_OF_MEASURE_CELSIUS = 13;
+  UNIT_OF_MEASURE_CELSIUS = 13 [(spec_value) = "Celsius"];
   // Fahrenheit.
-  UNIT_OF_MEASURE_FAHRENHEIT = 14;
+  UNIT_OF_MEASURE_FAHRENHEIT = 14 [(spec_value) = "Fahrenheit"];
   // K.
-  UNIT_OF_MEASURE_K = 15;
+  UNIT_OF_MEASURE_K = 15 [(spec_value) = "K"];
   // Percent.
-  UNIT_OF_MEASURE_PERCENT = 16;
+  UNIT_OF_MEASURE_PERCENT = 16 [(spec_value) = "Percent"];
 }
 
 // MeterValue is a collection of sampled values taken at the same point in
