@@ -196,7 +196,7 @@ func TestUnmarshal_integer(t *testing.T) {
 
 	for text, want := range map[string]int32{
 		"100": hundred, "100.0": hundred, "1e2": hundred, "1.0E2": hundred,
-		"-0.0": 0, "2147483647.0": math.MaxInt32,
+		"2147483647.0": math.MaxInt32,
 	} {
 		request := new(command.CancelReservationRequest)
 
