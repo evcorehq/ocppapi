@@ -18,13 +18,15 @@
 {{range .Files}}{{range .Services}}<details open><summary>{{.Name}}</summary><ul>
 {{range .Methods}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
 {{end}}</ul></details>
-{{end}}{{end}}{{range .Files}}{{if or .Messages .Enums}}<details{{if not .Services}} open{{end}}><summary>Types of {{.Package}}</summary><ul>
+{{end}}{{end}}{{range .Files}}{{if or .Messages .Enums}}<details{{if not .Services}} open{{end}}><summary>{{template "types" .}}</summary><ul>
 {{range .Messages}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
 {{end}}{{range .Enums}}<li><a href="#{{.ID}}">{{.Name}}</a></li>
 {{end}}</ul></details>
 {{end}}{{end}}</nav>
 </details>
 {{end}}
+
+{{define "types"}}Types of {{range .Services}}{{.Name}}{{else}}{{.Package}}{{end}}{{end}}
 
 {{define "type"}}{{if .Anchor}}<a href="#{{.Anchor}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}{{end}}
 
@@ -44,7 +46,7 @@
 {{end}}{{end}}
 {{range .Files}}{{if or .Messages .Enums}}
 <section>
-<h2>Types of {{.Package}}</h2>
+<h2>{{template "types" .}}</h2>
 <p><a href="https://github.com/evcorehq/ocppapi/blob/main/proto/{{.Source}}">{{.Source}}</a></p>
 {{.Comment}}
 {{range .Messages}}
