@@ -11,7 +11,7 @@
 <main id="content">
 <h1>{{.Title}}</h1>
 <p class="lead">{{.Summary}}</p>
-<p>The engine serves them at <code>/mcp</code>, with the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Each request needs the API token. The arguments of a tool are the JSON form of the gRPC request, and its result is the JSON form of the response.</p>
+<p>The engine serves them at <code>/mcp</code>, with the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Each request needs the API token. The arguments of a tool are the gRPC request in the JSON of the spec, and its result is the response.</p>
 {{range .Tools}}
 <article>
 <h3 id="{{.Name}}"><a href="#{{.Name}}">{{.Name}}</a>{{if .ReadOnly}} <span class="badge">read-only</span>{{end}}</h3>
@@ -20,7 +20,7 @@
 {{if .Arguments}}<table class="fields">
 <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-{{range .Arguments}}<tr><td><code>{{.Name}}</code></td><td>{{.Type}}</td><td>{{.Description}}</td></tr>
+{{range .Arguments}}<tr><td><code>{{.Name}}</code></td><td>{{or .Type "any"}}</td><td>{{.Description}}</td></tr>
 {{end}}</tbody>
 </table>{{else}}<p class="empty">No arguments.</p>{{end}}
 </article>

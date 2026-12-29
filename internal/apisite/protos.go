@@ -18,9 +18,6 @@ import (
 // root starts the name of every proto package of this module.
 const root = "ocppapi."
 
-// newline ends a line of a comment.
-const newline = "\n"
-
 // protoFile is a proto file, as a page shows it.
 type protoFile struct {
 	Package  string
@@ -143,22 +140,25 @@ func newFile(file protoreflect.FileDescriptor) protoFile {
 		Enums:    list(file.Enums(), newEnum),
 	}
 
-	// The introduction of a file without a service stands before its first
-	// message, apart from the comment of that one.
-	if result.Services == nil && result.Messages != nil {
+	// The introduction of a file with a service is the comment of the service.
+	if result.Services == nil {
 		result.Comment = introduction(file)
 	}
 
 	return result
 }
 
-// introduction returns the comments that stand apart before the first message.
+// introduction returns the first comment of a file that stands apart from what
+// follows it.
 func introduction(file protoreflect.FileDescriptor) template.HTML {
-	const first = 0
+	for index := range file.SourceLocations().Len() {
+		location := file.SourceLocations().Get(index)
+		for _, text := range location.LeadingDetachedComments {
+			return render(text)
+		}
+	}
 
-	location := file.SourceLocations().ByDescriptor(file.Messages().Get(first))
-
-	return render(strings.Join(location.LeadingDetachedComments, newline))
+	return ""
 }
 
 // newService returns a service.
@@ -300,15 +300,5 @@ func render(text string) template.HTML {
 	)
 
 	//nolint:gosec // the printer escapes the text
-	return template.HTML(printer.HTML(parser.Parse(unindent(text))))
-}
-
-// unindent removes the space that follows "//" on each line.
-func unindent(text string) string {
-	lines := strings.Split(text, newline)
-	for index, line := range lines {
-		lines[index] = strings.TrimPrefix(line, " ")
-	}
-
-	return strings.Join(lines, newline)
+	return template.HTML(printer.HTML(parser.Parse(text)))
 }

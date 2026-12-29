@@ -26,6 +26,9 @@ with the section names of Conventional Changelog. The project follows
   "JSON text", because it is any JSON value there. The descriptions of
   `ControlModeEnumType`, `MobilityNeedsModeEnumType` and `TariffKindEnumType`
   no longer name UNSPECIFIED.
+- The website shows the introduction of the types of each OCPP version, gives
+  the spec value of an enumeration more room, and names the type of an argument
+  that takes any JSON value.
 - The comments of the Administration API tell which password fits which OCPP
   version, and how a 2.0.1 or 2.1 station changes its password and its security
   profile.
