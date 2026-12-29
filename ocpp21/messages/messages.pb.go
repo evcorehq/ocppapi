@@ -3492,7 +3492,8 @@ type PublishFirmwareStatusNotificationRequest struct {
 	// installation.
 	Status types.PublishFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType" json:"status,omitempty"`
 	// Optional. Required if status is Published. Can be multiple URI’s, if the
-	// Local Controller supports e.g. HTTP, HTTPS, and FTP.
+	// Local Controller supports e.g. HTTP, HTTPS, and FTP. Each one has at most
+	// 2000 characters.
 	Location []string `protobuf:"bytes,2,rep,name=location,proto3" json:"location,omitempty"`
 	// Optional. The request id that was provided in the PublishFirmwareRequest
 	// which triggered this action.

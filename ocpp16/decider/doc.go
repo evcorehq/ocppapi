@@ -17,14 +17,9 @@
 // # Deadline and fallback
 //
 // The engine calls with a deadline below the Charge Point's own timeout.
-// When the Decider does not answer in time, answers with an error or an
-// answer that breaks the spec, or is not set, the engine sends the answer the
-// spec defines for that message (ADR 0017 in evcorehq/ocpp):
-//
-//	BootNotification                    status Pending, with a retry interval
-//	StartTransaction, StopTransaction   CALLERROR InternalError; the Charge Point retries (OCPP 1.6, section 3.7.1)
-//	Authorize, DataTransfer             CALLERROR InternalError
-//	SignCertificate                     status Rejected (OCPP 1.6 Security Whitepaper, A02.FR.12)
+// When the Decider gives no answer, or one that breaks the spec, the engine
+// sends the answer that the spec defines for the message. The comment of
+// [DeciderServiceServer] lists it for each one.
 //
 // The engine never invents a business answer.
 //

@@ -2421,7 +2421,8 @@ type PublishFirmwareStatusNotificationRequest struct {
 	// installation.
 	Status types.PublishFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp201.types.v1.PublishFirmwareStatusEnumType" json:"status,omitempty"`
 	// Optional. Required if status is Published. Can be multiple URI’s, if the
-	// Local Controller supports e.g. HTTP, HTTPS, and FTP.
+	// Local Controller supports e.g. HTTP, HTTPS, and FTP. Each one has at most
+	// 512 characters.
 	Location []string `protobuf:"bytes,2,rep,name=location,proto3" json:"location,omitempty"`
 	// Optional. The request id that was provided in the PublishFirmwareRequest
 	// which triggered this action.
@@ -3363,11 +3364,13 @@ func (x *TransactionEventRequest) GetCustomData() string {
 // Messages, section 1.60).
 type TransactionEventResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional. SHALL only be sent when charging has ended. Final total cost of
-	// this transaction, including taxes. In the currency configured with the
-	// Configuration Variable: Currency. When omitted, the transaction was NOT
-	// free. To indicate a free transaction, the CSMS SHALL send 0.00. The
-	// decimal text, for example "16.5".
+	// Optional. When eventType of TransactionEventRequest is Updated, then this
+	// value contains the running cost. When eventType of TransactionEventRequest
+	// is Ended, then this contains the final total cost of this transaction,
+	// including taxes, in the currency configured with the Configuration
+	// Variable: Currency. Absence of this value does not imply that the
+	// transaction was free. To indicate a free transaction, the CSMS SHALL send
+	// a value of 0.00. The decimal text, for example "16.5".
 	TotalCost *string `protobuf:"bytes,1,opt,name=total_cost,json=totalCost,proto3,oneof" json:"total_cost,omitempty"`
 	// Optional. Priority from a business point of view. Default priority is 0,
 	// The range is from -9 to 9. Higher values indicate a higher priority. The

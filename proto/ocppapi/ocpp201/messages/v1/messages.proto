@@ -546,7 +546,8 @@ message PublishFirmwareStatusNotificationRequest {
   ocppapi.ocpp201.types.v1.PublishFirmwareStatusEnumType status = 1;
 
   // Optional. Required if status is Published. Can be multiple URI’s, if the
-  // Local Controller supports e.g. HTTP, HTTPS, and FTP.
+  // Local Controller supports e.g. HTTP, HTTPS, and FTP. Each one has at most
+  // 512 characters.
   repeated string location = 2;
 
   // Optional. The request id that was provided in the PublishFirmwareRequest
@@ -769,11 +770,13 @@ message TransactionEventRequest {
 // TransactionEventResponse is the answer of the CSMS (OCPP 2.0.1 Part 2,
 // Messages, section 1.60).
 message TransactionEventResponse {
-  // Optional. SHALL only be sent when charging has ended. Final total cost of
-  // this transaction, including taxes. In the currency configured with the
-  // Configuration Variable: Currency. When omitted, the transaction was NOT
-  // free. To indicate a free transaction, the CSMS SHALL send 0.00. The
-  // decimal text, for example "16.5".
+  // Optional. When eventType of TransactionEventRequest is Updated, then this
+  // value contains the running cost. When eventType of TransactionEventRequest
+  // is Ended, then this contains the final total cost of this transaction,
+  // including taxes, in the currency configured with the Configuration
+  // Variable: Currency. Absence of this value does not imply that the
+  // transaction was free. To indicate a free transaction, the CSMS SHALL send
+  // a value of 0.00. The decimal text, for example "16.5".
   optional string total_cost = 1 [(ocppapi.ocpp201.types.v1.encoding) = ENCODING_DECIMAL];
 
   // Optional. Priority from a business point of view. Default priority is 0,

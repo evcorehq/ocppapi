@@ -48,8 +48,9 @@ service OperatorService {
   // engine uses it from the next message of a station on.
   rpc SetOperatorDecider(SetOperatorDeciderRequest) returns (SetOperatorDeciderResponse);
 
-  // ReplaceOperatorToken makes a new API token for an operator. The old token
-  // stops working at once.
+  // ReplaceOperatorToken makes a new API token for an operator. The engine
+  // refuses each new request with the old token at once. An event stream that
+  // is open with the old token goes on until it ends.
   rpc ReplaceOperatorToken(ReplaceOperatorTokenRequest) returns (ReplaceOperatorTokenResponse);
 
   // DeleteOperator removes an operator without stations, and the anonymous

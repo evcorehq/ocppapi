@@ -158,16 +158,22 @@ func writeFields(
 }
 
 func writeField(field protoreflect.FieldDescriptor, property map[string]any) {
-	if specoption.IsDecimal(field) {
-		property[dataType] = "number"
+	// The least length of a list of the spec.
+	const oneItem = 1
+
+	if field.IsList() && !specoption.MayBeEmpty(field) {
+		property["minItems"] = oneItem
 	}
 
-	if !specoption.IsJSON(field) {
+	switch {
+	case specoption.IsDecimal(field):
+		property[dataType] = "number"
+	case specoption.IsJSON(field):
+		// No type: any JSON value.
+		delete(property, dataType)
+	default:
 		return
 	}
-
-	// No type: any JSON value.
-	delete(property, dataType)
 
 	for _, keyword := range []string{"title", description} {
 		text, found := property[keyword].(string)

@@ -18,14 +18,14 @@ change the proto and run "make proto".
 
 ## Example
 
-Read a BootNotificationRequest, as it comes over REST or in a stored event. The
-Get methods are safe on a field that the Charging Station did not send.
+Read a BootNotificationRequest from the JSON of the spec, as the REST API writes
+it. The Get methods are safe on a field that the Charging Station did not send.
 
 ```go
 request := new(messages.BootNotificationRequest)
 
-err := protojson.Unmarshal([]byte(`{
-    "reason": "BOOT_REASON_ENUM_TYPE_POWER_UP",
+err := specjson.Unmarshal([]byte(`{
+    "reason": "PowerUp",
     "chargingStation": {"vendorName": "Acme", "model": "One"}
 }`), request)
 if err != nil {

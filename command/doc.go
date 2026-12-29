@@ -32,8 +32,11 @@
 //	DEADLINE_EXCEEDED     the station sent no answer in time
 //	ABORTED               the station answered with a CALLERROR; the status
 //	                      carries a [CallError]
+//	INTERNAL              the answer of the station breaks the spec, or the
+//	                      engine failed
 //
-// The station got the message only in the last two cases.
+// With DEADLINE_EXCEEDED and INTERNAL the command may have run on the station.
+// With ABORTED the station got it. In the other cases nothing was sent.
 //
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from proto/ocppapi/command/v1/command.proto. Do not

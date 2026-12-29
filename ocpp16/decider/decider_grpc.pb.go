@@ -53,7 +53,10 @@ const (
 //   - BootNotification: status Pending with a retry interval.
 //   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
 //     Point retries (OCPP 1.6, section 3.7.1).
-//   - Authorize, DataTransfer: CALLERROR InternalError.
+//   - Authorize: CALLERROR InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
 //   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
 //     A02.FR.12).
 //
@@ -179,7 +182,10 @@ func (c *deciderServiceClient) SignCertificate(ctx context.Context, in *SignCert
 //   - BootNotification: status Pending with a retry interval.
 //   - StartTransaction, StopTransaction: CALLERROR InternalError. The Charge
 //     Point retries (OCPP 1.6, section 3.7.1).
-//   - Authorize, DataTransfer: CALLERROR InternalError.
+//   - Authorize: CALLERROR InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (OCPP 1.6, section 4.3). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
 //   - SignCertificate: status Rejected (OCPP 1.6 Security Whitepaper,
 //     A02.FR.12).
 //

@@ -811,7 +811,8 @@ message PublishFirmwareStatusNotificationRequest {
   ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType status = 1;
 
   // Optional. Required if status is Published. Can be multiple URI’s, if the
-  // Local Controller supports e.g. HTTP, HTTPS, and FTP.
+  // Local Controller supports e.g. HTTP, HTTPS, and FTP. Each one has at most
+  // 2000 characters.
   repeated string location = 2;
 
   // Optional. The request id that was provided in the PublishFirmwareRequest

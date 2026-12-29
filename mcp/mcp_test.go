@@ -6,12 +6,12 @@ import (
 	"encoding/json"
 	"regexp"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/evcorehq/ocppapi/admin"
 	"github.com/evcorehq/ocppapi/command"
 	"github.com/evcorehq/ocppapi/data"
+	"github.com/evcorehq/ocppapi/internal/specoption"
 	"github.com/evcorehq/ocppapi/internal/testutil"
 	"github.com/evcorehq/ocppapi/mcp"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -19,6 +19,9 @@ import (
 
 // notFound is the index of an element that a slice does not have.
 const notFound = -1
+
+// oneItem is the least length of a list of the spec.
+const oneItem = 1
 
 // typeObject is the type of a message.
 const typeObject = "object"
@@ -31,6 +34,7 @@ type schema struct {
 	Enum                 []string          `json:"enum"`
 	Properties           map[string]schema `json:"properties"`
 	Required             []string          `json:"required"`
+	MinItems             int               `json:"minItems"`
 	Items                *schema           `json:"items"`
 	AdditionalProperties *bool             `json:"additionalProperties"`
 }
@@ -128,6 +132,7 @@ func checkProperties(
 	t.Helper()
 
 	fields := message.Fields()
+	asText := regexp.MustCompile(`as JSON\s+text|decimal\s+text`)
 
 	if got.Type != typeObject || got.AdditionalProperties == nil ||
 		*got.AdditionalProperties || len(got.Properties) != fields.Len() {
@@ -139,7 +144,7 @@ func checkProperties(
 
 		property := got.Properties[field.JSONName()]
 		if property.Description == "" ||
-			strings.Contains(property.Description, "as JSON text") {
+			asText.MatchString(property.Description) {
 			t.Errorf("%s: description = %q",
 				field.FullName(), property.Description)
 		}
@@ -156,7 +161,8 @@ func checkValue(
 	t.Helper()
 
 	if field.IsList() {
-		if got.Type != "array" || got.Items == nil {
+		if got.Type != "array" || got.Items == nil ||
+			(got.MinItems != oneItem) != specoption.MayBeEmpty(field) {
 			t.Fatalf("%s: schema = %+v", field.FullName(), got)
 		}
 

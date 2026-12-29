@@ -53,6 +53,8 @@ option go_package = "github.com/evcorehq/ocppapi/command;command";
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
+//   - INTERNAL: the answer of the station breaks the spec, or the engine
+//     failed. The command may or may not have run on the station.
 service CommandService {
   // AFRRSignal sends AFRRSignalRequest to the station (OCPP 2.1, Messages,
   // section 1.2).
@@ -406,8 +408,10 @@ service CommandService {
   // ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
   // LogStatusNotification, SignChargingStationCertificate and
   // SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-  // TriggerMessage the others. SignedFirmwareStatusNotification is there
-  // FirmwareStatusNotification, the name of the Security Whitepaper.
+  // TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+  // FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
+  // The engine refuses any other trigger. SignedFirmwareStatusNotification has
+  // the name FirmwareStatusNotification in the Security Whitepaper.
   rpc TriggerMessage(TriggerMessageRequest) returns (TriggerMessageResponse);
 
   // UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
@@ -479,11 +483,11 @@ message Exchange {
 enum ResetEnumType {
   // Not a spec value.
   RESET_ENUM_TYPE_UNSPECIFIED = 0;
-  // Immediate.
+  // Immediate reset of the Charging Station or EVSE.
   RESET_ENUM_TYPE_IMMEDIATE = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Immediate"];
-  // OnIdle.
+  // Delay reset until no more transactions are active.
   RESET_ENUM_TYPE_ON_IDLE = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "OnIdle"];
-  // ImmediateAndResume.
+  // Immediate reset and resume transaction(s) afterwards. OCPP 2.1 only.
   RESET_ENUM_TYPE_IMMEDIATE_AND_RESUME = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "ImmediateAndResume"];
   // Soft. OCPP 1.6 only (section 7.42).
   RESET_ENUM_TYPE_SOFT = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "Soft"];
@@ -496,31 +500,34 @@ enum ResetEnumType {
 enum MessageTriggerEnumType {
   // Not a spec value.
   MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED = 0;
-  // BootNotification.
+  // To trigger BootNotification.
   MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "BootNotification"];
-  // LogStatusNotification.
+  // To trigger LogStatusNotification.
   MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "LogStatusNotification"];
-  // FirmwareStatusNotification.
+  // To trigger FirmwareStatusNotification.
   MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "FirmwareStatusNotification"];
-  // Heartbeat.
+  // To trigger Heartbeat.
   MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "Heartbeat"];
-  // MeterValues.
+  // To trigger MeterValues.
   MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES = 5 [(ocppapi.ocpp21.types.v1.spec_value) = "MeterValues"];
-  // SignChargingStationCertificate.
+  // To trigger a SignCertificate with typeOfCertificate:
+  // ChargingStationCertificate.
   MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGING_STATION_CERTIFICATE = 6 [(ocppapi.ocpp21.types.v1.spec_value) = "SignChargingStationCertificate"];
-  // SignV2GCertificate.
+  // To trigger a SignCertificate with typeOfCertificate: V2GCertificate.
   MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G_CERTIFICATE = 7 [(ocppapi.ocpp21.types.v1.spec_value) = "SignV2GCertificate"];
-  // SignV2G20Certificate.
+  // Same as SignV2GCertificate, but this triggers Charging Station explicitly
+  // to only sign V2G certificate for ISO 15118-20. OCPP 2.1 only.
   MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G20_CERTIFICATE = 8 [(ocppapi.ocpp21.types.v1.spec_value) = "SignV2G20Certificate"];
-  // StatusNotification.
+  // To trigger StatusNotification.
   MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION = 9 [(ocppapi.ocpp21.types.v1.spec_value) = "StatusNotification"];
-  // TransactionEvent.
+  // To trigger TransactionEvent.
   MESSAGE_TRIGGER_ENUM_TYPE_TRANSACTION_EVENT = 10 [(ocppapi.ocpp21.types.v1.spec_value) = "TransactionEvent"];
-  // SignCombinedCertificate.
+  // To trigger a SignCertificate with typeOfCertificate:
+  // ChargingStationCertificate AND V2GCertificate.
   MESSAGE_TRIGGER_ENUM_TYPE_SIGN_COMBINED_CERTIFICATE = 11 [(ocppapi.ocpp21.types.v1.spec_value) = "SignCombinedCertificate"];
-  // PublishFirmwareStatusNotification.
+  // To trigger PublishFirmwareStatusNotification.
   MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION = 12 [(ocppapi.ocpp21.types.v1.spec_value) = "PublishFirmwareStatusNotification"];
-  // CustomTrigger.
+  // To trigger the message referred to in customTrigger field. OCPP 2.1 only.
   MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER = 13 [(ocppapi.ocpp21.types.v1.spec_value) = "CustomTrigger"];
   // DiagnosticsStatusNotification. OCPP 1.6 only.
   MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION = 14 [(ocppapi.ocpp21.types.v1.spec_value) = "DiagnosticsStatusNotification"];
@@ -535,13 +542,14 @@ enum MessageTriggerEnumType {
 enum UnlockStatusEnumType {
   // Not a spec value.
   UNLOCK_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Unlocked.
+  // Connector has successfully been unlocked.
   UNLOCK_STATUS_ENUM_TYPE_UNLOCKED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Unlocked"];
-  // UnlockFailed.
+  // Failed to unlock the connector.
   UNLOCK_STATUS_ENUM_TYPE_UNLOCK_FAILED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "UnlockFailed"];
-  // OngoingAuthorizedTransaction.
+  // The connector is not unlocked, because there is still an authorized
+  // transaction ongoing.
   UNLOCK_STATUS_ENUM_TYPE_ONGOING_AUTHORIZED_TRANSACTION = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "OngoingAuthorizedTransaction"];
-  // UnknownConnector.
+  // The specified connector is not known by the Charging Station.
   UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "UnknownConnector"];
   // NotSupported. OCPP 1.6 only.
   UNLOCK_STATUS_ENUM_TYPE_NOT_SUPPORTED = 5 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
@@ -553,11 +561,12 @@ enum UnlockStatusEnumType {
 enum SendLocalListStatusEnumType {
   // Not a spec value.
   SEND_LOCAL_LIST_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Local Authorization List successfully updated.
   SEND_LOCAL_LIST_STATUS_ENUM_TYPE_ACCEPTED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Accepted"];
-  // Failed.
+  // Failed to update the Local Authorization List.
   SEND_LOCAL_LIST_STATUS_ENUM_TYPE_FAILED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "Failed"];
-  // VersionMismatch.
+  // Version number in the request for a differential update is less or equal
+  // then version number of current list.
   SEND_LOCAL_LIST_STATUS_ENUM_TYPE_VERSION_MISMATCH = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "VersionMismatch"];
   // NotSupported. OCPP 1.6 only.
   SEND_LOCAL_LIST_STATUS_ENUM_TYPE_NOT_SUPPORTED = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
@@ -569,9 +578,9 @@ enum SendLocalListStatusEnumType {
 enum ChargingProfileStatusEnumType {
   // Not a spec value.
   CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
-  // Accepted.
+  // Request has been accepted and will be executed.
   CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Accepted"];
-  // Rejected.
+  // Request has not been accepted and will not be executed.
   CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "Rejected"];
   // NotSupported. OCPP 1.6 only.
   CHARGING_PROFILE_STATUS_ENUM_TYPE_NOT_SUPPORTED = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
@@ -587,7 +596,8 @@ message CompositeScheduleType {
   // Required in OCPP 2.x. Not set when an OCPP 1.6 station left it out.
   optional int32 duration = 2;
 
-  // Required. The time at which the schedule starts.
+  // Required in OCPP 2.x. The time at which the schedule starts. Not set when
+  // an OCPP 1.6 station left it out.
   google.protobuf.Timestamp schedule_start = 3;
 
   // Required. The unit of measure in which limits and setpoints are
@@ -1123,8 +1133,8 @@ message DataTransferResponse {
   ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
 
   // Optional. Data without specified length or format, in response to request.
-  // Any JSON value, as JSON text. A station of OCPP 1.6 gets only text
-  // (CiString), so the value must be a JSON string there.
+  // Any JSON value, as JSON text. A station of OCPP 1.6 sends only text, so
+  // the value is a JSON string there.
   optional string data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
   // Optional. A CustomDataType, as JSON text.
@@ -2550,8 +2560,9 @@ message UpdateFirmwareRequest {
 
 // UpdateFirmwareResponse is the answer of the Charging Station.
 message UpdateFirmwareResponse {
-  // Required. This field indicates whether the Charging Station was able to
-  // accept the request.
+  // Required in OCPP 2.x. This field indicates whether the Charging Station
+  // was able to accept the request. Not set when an OCPP 1.6 station got an
+  // UpdateFirmware, whose answer has no fields (section 6.56).
   ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType status = 1;
 
   // Optional. Element providing more information about the status.

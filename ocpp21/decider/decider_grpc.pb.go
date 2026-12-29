@@ -70,8 +70,10 @@ const (
 //     of it is optional.
 //   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
 //   - PullDynamicScheduleUpdate: status Rejected.
-//   - DataTransfer, NotifyEVChargingSchedule, VatNumberValidation: CALLERROR
-//     InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (P02.FR.06). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
+//   - NotifyEVChargingSchedule, VatNumberValidation: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -295,8 +297,10 @@ func (c *deciderServiceClient) VatNumberValidation(ctx context.Context, in *VatN
 //     of it is optional.
 //   - OpenPeriodicEventStream: status Rejected (N11.FR.05).
 //   - PullDynamicScheduleUpdate: status Rejected.
-//   - DataTransfer, NotifyEVChargingSchedule, VatNumberValidation: CALLERROR
-//     InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (P02.FR.06). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
+//   - NotifyEVChargingSchedule, VatNumberValidation: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.

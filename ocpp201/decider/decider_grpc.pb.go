@@ -60,7 +60,10 @@ const (
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04).
-//   - DataTransfer, NotifyEVChargingSchedule: CALLERROR InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (P02.FR.06). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
+//   - NotifyEVChargingSchedule: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.
@@ -227,7 +230,10 @@ func (c *deciderServiceClient) TransactionEvent(ctx context.Context, in *Transac
 //   - Get15118EVCertificate: status Failed, with an empty exiResponse.
 //   - GetCertificateStatus: status Failed (M06.FR.04).
 //   - NotifyEVChargingNeeds: status Rejected (K15.FR.04).
-//   - DataTransfer, NotifyEVChargingSchedule: CALLERROR InternalError.
+//   - DataTransfer: status UnknownVendorId when no Decider is set, because no
+//     vendorId has an implementation then (P02.FR.06). CALLERROR InternalError
+//     when a Decider is set and gives no answer.
+//   - NotifyEVChargingSchedule: CALLERROR InternalError.
 //
 // The engine checks every answer against the spec. An answer that breaks a
 // rule of the spec counts as no answer, and the engine sends the fallback.

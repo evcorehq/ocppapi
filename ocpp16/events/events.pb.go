@@ -1258,7 +1258,9 @@ type StopTransaction struct {
 	MeterStop int32 `protobuf:"varint,2,opt,name=meter_stop,json=meterStop,proto3" json:"meter_stop,omitempty"`
 	// Required. When the transaction stopped.
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	// Required. The transaction that stopped.
+	// Required. The transaction that stopped. A Charge Point that got no
+	// StartTransaction.conf, and so no transaction id, sends -1 (errata 4.0,
+	// section 3.18).
 	TransactionId int32 `protobuf:"varint,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	// Optional. Why the transaction stopped.
 	Reason types.Reason `protobuf:"varint,5,opt,name=reason,proto3,enum=ocppapi.ocpp16.types.v1.Reason" json:"reason,omitempty"`
@@ -1360,7 +1362,7 @@ type DataTransfer struct {
 	MessageId *string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3,oneof" json:"message_id,omitempty"`
 	// Optional. The data the Charge Point sent.
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
-	// The status that the engine answered. Unset (UNSPECIFIED) when the engine
+	// The status that the engine answered. There is no event when the engine
 	// answered with a CALLERROR because the Decider gave no answer.
 	Status types.DataTransferStatus `protobuf:"varint,4,opt,name=status,proto3,enum=ocppapi.ocpp16.types.v1.DataTransferStatus" json:"status,omitempty"`
 	// Optional. The data that the engine answered.

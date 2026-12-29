@@ -5,11 +5,15 @@ package specoption_test
 import (
 	"testing"
 
+	// The proto of the Command API.
+	_ "github.com/evcorehq/ocppapi/command"
+	_ "github.com/evcorehq/ocppapi/data" // declares the messages of the test
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	types16 "github.com/evcorehq/ocppapi/ocpp16/types"
 	types201 "github.com/evcorehq/ocppapi/ocpp201/types"
 	types21 "github.com/evcorehq/ocppapi/ocpp21/types"
 	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
 // The numbers of the first two values of an enumeration.
@@ -55,12 +59,38 @@ func TestText(t *testing.T) {
 	}
 }
 
+// Only the lists of GetConfiguration and those that are not of the spec can be
+// empty.
+func TestMayBeEmpty(t *testing.T) {
+	t.Parallel()
+
+	for list, want := range map[protoreflect.FullName]bool{
+		"ocppapi.command.v1.GetConfigurationRequest.key":        true,
+		"ocppapi.command.v1.ClearTariffsRequest.tariff_ids":     false,
+		"ocppapi.ocpp21.types.v1.IdTokenType.additional_info":   false,
+		"ocppapi.data.v1.ListTransactionsResponse.transactions": true,
+	} {
+		found, err := protoregistry.GlobalFiles.FindDescriptorByName(list)
+
+		field, isField := found.(protoreflect.FieldDescriptor)
+		if err != nil || !isField || specoption.MayBeEmpty(field) != want {
+			t.Errorf("%s: %v, want %t", list, err, want)
+		}
+	}
+}
+
 func TestAsValue(t *testing.T) {
 	t.Parallel()
 
-	got := specoption.AsValue("Optional. A CustomDataType, as JSON\ntext.")
-	if want := "Optional. A CustomDataType."; got != want {
-		t.Errorf("got %q, want %q", got, want)
+	for given, want := range map[string]string{
+		"Optional. A CustomDataType, as JSON\ntext.": "Optional. " +
+			"A CustomDataType.",
+		"Required. Limit. The\ndecimal text, for example \"16.5\".": "" +
+			"Required. Limit.",
+	} {
+		if got := specoption.AsValue(given); got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
 	}
 }
 

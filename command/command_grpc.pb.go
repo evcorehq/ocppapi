@@ -129,6 +129,8 @@ const (
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
+//   - INTERNAL: the answer of the station breaks the spec, or the engine
+//     failed. The command may or may not have run on the station.
 type CommandServiceClient interface {
 	// AFRRSignal sends AFRRSignalRequest to the station (OCPP 2.1, Messages,
 	// section 1.2).
@@ -430,8 +432,10 @@ type CommandServiceClient interface {
 	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
 	// LogStatusNotification, SignChargingStationCertificate and
 	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-	// TriggerMessage the others. SignedFirmwareStatusNotification is there
-	// FirmwareStatusNotification, the name of the Security Whitepaper.
+	// TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
+	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
+	// the name FirmwareStatusNotification in the Security Whitepaper.
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).
@@ -1105,6 +1109,8 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
+//   - INTERNAL: the answer of the station breaks the spec, or the engine
+//     failed. The command may or may not have run on the station.
 type CommandServiceServer interface {
 	// AFRRSignal sends AFRRSignalRequest to the station (OCPP 2.1, Messages,
 	// section 1.2).
@@ -1406,8 +1412,10 @@ type CommandServiceServer interface {
 	// ExtendedTriggerMessage (section 5.17). ExtendedTriggerMessage carries
 	// LogStatusNotification, SignChargingStationCertificate and
 	// SignedFirmwareStatusNotification (Security Whitepaper, section 5.5), and
-	// TriggerMessage the others. SignedFirmwareStatusNotification is there
-	// FirmwareStatusNotification, the name of the Security Whitepaper.
+	// TriggerMessage carries BootNotification, DiagnosticsStatusNotification,
+	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
+	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
+	// the name FirmwareStatusNotification in the Security Whitepaper.
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).

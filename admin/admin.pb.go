@@ -200,7 +200,9 @@ type CreateStationRequest struct {
 	CertificateSubject *CertificateSubject `protobuf:"bytes,4,opt,name=certificate_subject,json=certificateSubject,proto3" json:"certificate_subject,omitempty"`
 	// Optional. The password of an OCPP 2.0.1 or 2.1 station, in place of
 	// authorization_key: a text of 16 to 64 characters, which the station sends
-	// as it is (Part 2, A00.FR.205). A request with both is wrong.
+	// as it is (Part 2, A00.FR.205). Each character is a letter from a to z or
+	// from A to Z, a digit, or one of "*-_=:+|@." (Part 2, section 2.1.4). A
+	// request with both is wrong.
 	BasicAuthPassword *string `protobuf:"bytes,5,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -654,7 +656,9 @@ type SetAuthorizationKeyRequest struct {
 	AuthorizationKey *string `protobuf:"bytes,2,opt,name=authorization_key,json=authorizationKey,proto3,oneof" json:"authorization_key,omitempty"`
 	// Optional. The new password of an OCPP 2.0.1 or 2.1 station, in place of
 	// authorization_key: a text of 16 to 64 characters, which the station sends
-	// as it is (Part 2, A00.FR.205). A request with both is wrong.
+	// as it is (Part 2, A00.FR.205). Each character is a letter from a to z or
+	// from A to Z, a digit, or one of "*-_=:+|@." (Part 2, section 2.1.4). A
+	// request with both is wrong.
 	BasicAuthPassword *string `protobuf:"bytes,3,opt,name=basic_auth_password,json=basicAuthPassword,proto3,oneof" json:"basic_auth_password,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache

@@ -179,7 +179,7 @@ func TestMessageSchema(t *testing.T) {
 		`"isOpen":{"type":"boolean"},` +
 		`"kind":{"type":"string","enum":["KIND_A"]},` +
 		`"parts":{"type":"array","items":` +
-		`{"type":"object","additionalProperties":false}}` +
+		`{"type":"object","additionalProperties":false},"minItems":1}` +
 		`},"additionalProperties":false}`
 
 	// values is the index of the message Values in the file.
