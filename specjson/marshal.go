@@ -149,13 +149,13 @@ func toValue(
 }
 
 func toMessage(message protoreflect.Message) (any, error) {
-	if at, ok := message.Interface().(*timestamppb.Timestamp); ok {
-		err := at.CheckValid()
+	if stamp, ok := message.Interface().(*timestamppb.Timestamp); ok {
+		err := stamp.CheckValid()
 		if err != nil {
 			return nil, fmt.Errorf("%w: %w", errDateTime, err)
 		}
 
-		return at.AsTime().Format(time.RFC3339Nano), nil
+		return stamp.AsTime().Format(time.RFC3339Nano), nil
 	}
 
 	return toObject(message)

@@ -20,6 +20,12 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
+// The fields that the tests share.
+const (
+	typeField = "type"
+	timestamp = "timestamp"
+)
+
 // roundTrips are messages in the form of the spec, one for each way a value is
 // written.
 func roundTrips() map[string]struct {
@@ -122,14 +128,14 @@ func TestUnmarshal_refuses(t *testing.T) {
 		},
 		"UNSPECIFIED": {
 			new(command.ResetRequest),
-			`{"type":"RESET_ENUM_TYPE_UNSPECIFIED"}`, "type",
+			`{"type":"RESET_ENUM_TYPE_UNSPECIFIED"}`, typeField,
 		},
 		"proto name of a value": {
 			new(command.ResetRequest),
-			`{"type":"RESET_ENUM_TYPE_ON_IDLE"}`, "type",
+			`{"type":"RESET_ENUM_TYPE_ON_IDLE"}`, typeField,
 		},
 		"case of a value": {
-			new(command.ResetRequest), `{"type":"onIdle"}`, "type",
+			new(command.ResetRequest), `{"type":"onIdle"}`, typeField,
 		},
 		"required number left out": {
 			new(command.UnlockConnectorRequest),
@@ -166,25 +172,6 @@ func TestUnmarshal_refuses(t *testing.T) {
 			"chargingProfile.chargingSchedule[0]." +
 				"chargingSchedulePeriod[0].limit",
 		},
-		"not a dateTime": {
-			new(command.ReserveNowRequest),
-			`{"id":1,"expiryDateTime":"tomorrow","idToken":` +
-				`{"idToken":"A","type":"Central"}}`, "expiryDateTime",
-		},
-		"dateTime with a comma": {
-			new(command.AFRRSignalRequest),
-			`{"signal":1,"timestamp":"2026-12-29T10:00:00,5Z"}`, "timestamp",
-		},
-		"dateTime before the year 1": {
-			new(command.AFRRSignalRequest),
-			`{"signal":1,"timestamp":"0001-01-01T00:00:00+01:00"}`,
-			"timestamp",
-		},
-		"dateTime after the year 9999": {
-			new(command.AFRRSignalRequest),
-			`{"signal":1,"timestamp":"9999-12-31T23:59:59-01:00"}`,
-			"timestamp",
-		},
 		"not UTF-8": {
 			new(command.DataTransferRequest),
 			`{"vendorId":"v","data":"` + "\xff" + `"}`, "",
@@ -193,16 +180,42 @@ func TestUnmarshal_refuses(t *testing.T) {
 			new(command.GetVariablesRequest),
 			`{"getVariableData":{}}`, "getVariableData",
 		},
-		"data after the object": {
-			new(command.ClearCacheRequest), `{} {}`, "",
-		},
-		"not an object": {
-			new(command.ClearCacheRequest), `[]`, "",
-		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			checkRefused(t, entry.message, entry.text, entry.field)
+		})
+	}
+}
+
+// The text must be one JSON object.
+func TestUnmarshal_refusesText(t *testing.T) {
+	t.Parallel()
+
+	for _, text := range []string{"", "[]", "1", "{} {}"} {
+		checkRefused(t, new(command.ClearCacheRequest), text, "")
+	}
+}
+
+// timed returns an AFRRSignalRequest with the dateTime.
+func timed(moment string) string {
+	return `{"signal":1,"timestamp":"` + moment + `"}`
+}
+
+// A dateTime is that of RFC 3339, in the years 1 to 9999.
+func TestUnmarshal_refusesDateTime(t *testing.T) {
+	t.Parallel()
+
+	for name, text := range map[string]string{
+		"no dateTime":         "tomorrow",
+		"a comma":             "2026-12-29T10:00:00,5Z",
+		"before the year 1":   "0001-01-01T00:00:00+01:00",
+		"after the year 9999": "9999-12-31T23:59:59-01:00",
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			checkRefused(t, new(command.AFRRSignalRequest),
+				timed(text), timestamp)
 		})
 	}
 }
@@ -281,7 +294,7 @@ func TestUnmarshal_dateTime(t *testing.T) {
 		request := new(command.AFRRSignalRequest)
 
 		err := specjson.Unmarshal(
-			[]byte(`{"signal":1,"timestamp":"`+text+`"}`), request,
+			[]byte(timed(text)), request,
 		)
 		if err != nil || request.GetTimestamp().GetSeconds() != want {
 			t.Errorf("%s: got %v, %v", text, request.GetTimestamp(), err)
@@ -304,6 +317,23 @@ func TestUnmarshal_clears(t *testing.T) {
 	}
 }
 
+// A decimal is a number in JSON.
+func TestMarshal_refusesDecimal(t *testing.T) {
+	t.Parallel()
+
+	for _, text := range []string{"", "null", "true", `"16"`, "NaN", "1,5"} {
+		period := new(types.ChargingSchedulePeriodType)
+		period.Limit = &text
+
+		_, err := specjson.Marshal(period)
+
+		fault, ok := errors.AsType[*specjson.Error](err)
+		if !ok || fault.Field != "limit" {
+			t.Errorf("%q: got %v, want an error of limit", text, err)
+		}
+	}
+}
+
 // Marshal writes no JSON that the spec does not allow.
 //
 //nolint:exhaustruct_v5 // each message has the wrong field only
@@ -311,26 +341,16 @@ func TestMarshal_refuses(t *testing.T) {
 	t.Parallel()
 
 	const (
-		unknown  = 99
-		tooLate  = 253402300800
-		noNumber = "NaN"
-		aByte    = "\xff"
-		aBoolean = "true"
+		unknown = 99
+		tooLate = 253402300800
+		aByte   = "\xff"
+		oneItem = 1
 	)
-
-	limit := func(text string) proto.Message {
-		return &types.ChargingSchedulePeriodType{Limit: &text}
-	}
 
 	for name, entry := range map[string]struct {
 		message proto.Message
 		field   string
 	}{
-		"text for a decimal":    {limit(`"16"`), "limit"},
-		"boolean for a decimal": {limit(aBoolean), "limit"},
-		"null for a decimal":    {limit("null"), "limit"},
-		"no number":             {limit(noNumber), "limit"},
-		"no text":               {limit(""), "limit"},
 		"no JSON": {
 			&command.ClearCacheRequest{CustomData: new("{")}, "customData",
 		},
@@ -339,11 +359,13 @@ func TestMarshal_refuses(t *testing.T) {
 			"customData",
 		},
 		"number that is no value": {
-			&command.ResetRequest{Type: unknown}, "type",
+			&command.ResetRequest{Type: unknown}, typeField,
 		},
 		"UNSPECIFIED in a list": {
 			&command.GetInstalledCertificateIdsRequest{
-				CertificateType: make([]types.GetCertificateIdUseEnumType, 1),
+				CertificateType: make(
+					[]types.GetCertificateIdUseEnumType, oneItem,
+				),
 			},
 			"certificateType[0]",
 		},
@@ -351,7 +373,7 @@ func TestMarshal_refuses(t *testing.T) {
 			&command.AFRRSignalRequest{
 				Timestamp: &timestamppb.Timestamp{Seconds: tooLate},
 			},
-			"timestamp",
+			timestamp,
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

@@ -106,8 +106,12 @@ func calls16() []sent {
 			"CertificateSigned", `{"certificateChain":"PEM"}`, nil,
 		},
 		{
-			"whole station", "ChangeAvailability", `{"operationalStatus":"Inoperative"}`,
-			"ChangeAvailability", `{"connectorId":0,"type":"Inoperative"}`, nil,
+			"whole station",
+			"ChangeAvailability",
+			`{"operationalStatus":"Inoperative"}`,
+			"ChangeAvailability",
+			`{"connectorId":0,"type":"Inoperative"}`,
+			nil,
 		},
 		{
 			"one EVSE", "ChangeAvailability",
@@ -115,8 +119,11 @@ func calls16() []sent {
 			"ChangeAvailability", `{"connectorId":2,"type":"Operative"}`, nil,
 		},
 		{
-			"configuration key", "ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
-			"ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
+			"configuration key",
+			"ChangeConfiguration",
+			`{"key":"HeartbeatInterval","value":"60"}`,
+			"ChangeConfiguration",
+			`{"key":"HeartbeatInterval","value":"60"}`,
 			nil,
 		},
 		{"cache", "ClearCache", `{}`, "ClearCache", `{}`, nil},
@@ -134,13 +141,20 @@ func calls16() []sent {
 			nil,
 		},
 		{
-			"data", "DataTransfer", `{"vendorId":"v","messageId":"m","data":"text"}`,
-			"DataTransfer", `{"data":"text","messageId":"m","vendorId":"v"}`,
+			"data",
+			"DataTransfer",
+			`{"vendorId":"v","messageId":"m","data":"text"}`,
+			"DataTransfer",
+			`{"data":"text","messageId":"m","vendorId":"v"}`,
 			nil,
 		},
 		{
-			"certificate hash", "DeleteCertificate", `{"certificateHashData":` + hash + `}`,
-			"DeleteCertificate", `{"certificateHashData":` + hash + `}`, nil,
+			"certificate hash",
+			"DeleteCertificate",
+			`{"certificateHashData":` + hash + `}`,
+			"DeleteCertificate",
+			`{"certificateHashData":` + hash + `}`,
+			nil,
 		},
 		{
 			"composite schedule", "GetCompositeSchedule",
@@ -153,10 +167,14 @@ func calls16() []sent {
 			"GetConfiguration", `{"key":["A"]}`, nil,
 		},
 		{
-			"diagnostics", "GetDiagnostics", `{"location":"ftp://x","retries":1,` +
+			"diagnostics",
+			"GetDiagnostics",
+			`{"location":"ftp://x","retries":1,` +
 				`"startTime":"2026-12-29T00:00:00Z"}`,
-			"GetDiagnostics", `{"location":"ftp://x","retries":1,` +
-				`"startTime":"2026-12-29T00:00:00Z"}`, nil,
+			"GetDiagnostics",
+			`{"location":"ftp://x","retries":1,` +
+				`"startTime":"2026-12-29T00:00:00Z"}`,
+			nil,
 		},
 		{
 			"installed certificates", "GetInstalledCertificateIds",
@@ -164,7 +182,14 @@ func calls16() []sent {
 			"GetInstalledCertificateIds",
 			`{"certificateType":"CentralSystemRootCertificate"}`, nil,
 		},
-		{"version of the list", "GetLocalListVersion", `{}`, "GetLocalListVersion", `{}`, nil},
+		{
+			"version of the list",
+			"GetLocalListVersion",
+			`{}`,
+			"GetLocalListVersion",
+			`{}`,
+			nil,
+		},
 		{
 			"security log", "GetLog",
 			`{"log":{"remoteLocation":"ftp://x",` +
@@ -225,11 +250,19 @@ func calls16() []sent {
 				`"idTag":"A","parentIdTag":"G","reservationId":5}`,
 			[]string{"idToken.type", "groupIdToken.type"},
 		},
-		{"Immediate", "Reset", `{"type":"Immediate"}`, "Reset", `{"type":"Soft"}`, nil},
+		{
+			"Immediate",
+			"Reset",
+			`{"type":"Immediate"}`,
+			"Reset",
+			`{"type":"Soft"}`,
+			nil,
+		},
 		{"Soft", "Reset", `{"type":"Soft"}`, "Reset", `{"type":"Soft"}`, nil},
 		{"Hard", "Reset", `{"type":"Hard"}`, "Reset", `{"type":"Hard"}`, nil},
 		{
-			"full list", "SendLocalList",
+			"full list",
+			"SendLocalList",
 			`{"versionNumber":3,"updateType":"Full","localAuthorizationList":[` +
 				`{"idToken":{"idToken":"A","type":"Central"},"idTokenInfo":` +
 				`{"status":"Accepted","cacheExpiryDateTime":` +
@@ -252,8 +285,11 @@ func calls16() []sent {
 			},
 		},
 		{
-			"no entries", "SendLocalList", `{"versionNumber":4,"updateType":"Differential"}`,
-			"SendLocalList", `{"listVersion":4,"updateType":"Differential"}`,
+			"no entries",
+			"SendLocalList",
+			`{"versionNumber":4,"updateType":"Differential"}`,
+			"SendLocalList",
+			`{"listVersion":4,"updateType":"Differential"}`,
 			nil,
 		},
 		{
@@ -293,9 +329,12 @@ func calls16() []sent {
 			`{"requestedMessage":"DiagnosticsStatusNotification"}`, nil,
 		},
 		{
-			"log status", "TriggerMessage", `{"requestedMessage":"LogStatusNotification"}`,
+			"log status",
+			"TriggerMessage",
+			`{"requestedMessage":"LogStatusNotification"}`,
 			"ExtendedTriggerMessage",
-			`{"requestedMessage":"LogStatusNotification"}`, nil,
+			`{"requestedMessage":"LogStatusNotification"}`,
+			nil,
 		},
 		{
 			"certificate request", "TriggerMessage",

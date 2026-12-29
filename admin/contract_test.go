@@ -67,26 +67,37 @@ func TestSecrets_redacted(t *testing.T) {
 			},
 		},
 	} {
-		var got []protoreflect.Name
-
-		for index := range test.file.Messages().Len() {
-			message := test.file.Messages().Get(index)
-
-			field := message.Fields().ByName(name)
-			if field == nil {
-				continue
-			}
-
-			got = append(got, message.Name())
-
-			options, isField := field.Options().(*descriptorpb.FieldOptions)
-			if !isField || !options.GetDebugRedact() {
-				t.Errorf("%s has no debug_redact", field.FullName())
-			}
-		}
-
+		got := redacted(t, test.file, name)
 		if !slices.Equal(got, test.want) {
 			t.Errorf("%s is in %v, want %v", name, got, test.want)
 		}
 	}
+}
+
+// redacted returns the messages with the field, and checks that each one has
+// the option debug_redact.
+func redacted(
+	t *testing.T, file protoreflect.FileDescriptor, name protoreflect.Name,
+) []protoreflect.Name {
+	t.Helper()
+
+	var found []protoreflect.Name
+
+	for index := range file.Messages().Len() {
+		message := file.Messages().Get(index)
+
+		field := message.Fields().ByName(name)
+		if field == nil {
+			continue
+		}
+
+		found = append(found, message.Name())
+
+		options, isField := field.Options().(*descriptorpb.FieldOptions)
+		if !isField || !options.GetDebugRedact() {
+			t.Errorf("%s has no debug_redact", field.FullName())
+		}
+	}
+
+	return found
 }

@@ -1,4 +1,4 @@
-//go:build !functional && !integration
+//go:build !unit && !integration
 
 package specoption_test
 
@@ -53,46 +53,68 @@ func (u used) field(field protoreflect.FieldDescriptor) {
 	}
 }
 
+// api adds what a proto of this module uses, and reports whether it is a proto
+// of datatypes. The messages of the other ones are the API.
+func (u used) api(file protoreflect.FileDescriptor) bool {
+	if strings.Contains(file.Path(), "/types/") {
+		for index := range file.Extensions().Len() {
+			u.field(file.Extensions().Get(index))
+		}
+
+		return true
+	}
+
+	for index := range file.Messages().Len() {
+		u.message(file.Messages().Get(index))
+	}
+
+	return false
+}
+
+// datatypes returns the names of the messages and the enumerations of a proto.
+func datatypes(file protoreflect.FileDescriptor) []protoreflect.FullName {
+	const none = 0
+
+	names := make([]protoreflect.FullName, none,
+		file.Messages().Len()+file.Enums().Len())
+
+	for index := range file.Messages().Len() {
+		names = append(names, file.Messages().Get(index).FullName())
+	}
+
+	for index := range file.Enums().Len() {
+		names = append(names, file.Enums().Get(index).FullName())
+	}
+
+	return names
+}
+
 // Each datatype of a types package is in a message of an API. The packages have
 // no other datatype of the spec.
 func TestTypes_used(t *testing.T) {
 	t.Parallel()
 
-	var types []protoreflect.FileDescriptor
+	var names []protoreflect.FullName
 
 	seen := used{}
 
 	protoregistry.GlobalFiles.RangeFiles(
 		func(file protoreflect.FileDescriptor) bool {
-			switch {
-			case !strings.HasPrefix(file.Path(), "ocppapi/"):
-			case strings.Contains(file.Path(), "/types/"):
-				types = append(types, file)
-
-				for index := range file.Extensions().Len() {
-					seen.field(file.Extensions().Get(index))
-				}
-			default:
-				for index := range file.Messages().Len() {
-					seen.message(file.Messages().Get(index))
-				}
+			if strings.HasPrefix(file.Path(), "ocppapi/") && seen.api(file) {
+				names = append(names, datatypes(file)...)
 			}
 
 			return true
 		},
 	)
 
-	for _, file := range types {
-		for index := range file.Messages().Len() {
-			if name := file.Messages().Get(index).FullName(); !seen[name] {
-				t.Errorf("no API uses %s", name)
-			}
-		}
+	if names == nil {
+		t.Fatal("no datatype found")
+	}
 
-		for index := range file.Enums().Len() {
-			if name := file.Enums().Get(index).FullName(); !seen[name] {
-				t.Errorf("no API uses %s", name)
-			}
+	for _, name := range names {
+		if !seen[name] {
+			t.Errorf("no API uses %s", name)
 		}
 	}
 }

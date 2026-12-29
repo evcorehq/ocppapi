@@ -191,7 +191,8 @@ func fieldSchema(field *protogen.Field) (*schema, error) {
 func valueSchema(field *protogen.Field) (*schema, error) {
 	switch {
 	case field.Desc.IsMap():
-		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
+		//nolint:wrapcheck // it names the field
+		return nil, plugin.Unsupported(field)
 	case specoption.IsDecimal(field.Desc):
 		return newSchema("number"), nil
 	case specoption.IsJSON(field.Desc):
@@ -228,7 +229,8 @@ func kindSchema(field *protogen.Field) (*schema, error) {
 
 		return result, nil
 	default:
-		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
+		//nolint:wrapcheck // it names the field
+		return nil, plugin.Unsupported(field)
 	}
 }
 

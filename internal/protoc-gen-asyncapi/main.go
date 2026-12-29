@@ -180,7 +180,8 @@ func valueSchema(field *protogen.Field) (*schema, error) {
 	case protoreflect.MessageKind:
 		return reference(field)
 	default:
-		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
+		//nolint:wrapcheck // it names the field
+		return nil, plugin.Unsupported(field)
 	}
 }
 
@@ -192,7 +193,8 @@ func reference(field *protogen.Field) (*schema, error) {
 	case message.FullName() == timestamp:
 		return formatted(typeString, "date-time"), nil
 	case message.ParentFile().Package() != contract:
-		return nil, plugin.Unsupported(field) //nolint:wrapcheck // it names the field
+		//nolint:wrapcheck // it names the field
+		return nil, plugin.Unsupported(field)
 	default:
 		result := newSchema("")
 		result.Reference = "#/components/schemas/" + string(message.Name())

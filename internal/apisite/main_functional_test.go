@@ -43,8 +43,8 @@ const quote = `"`
 const ownMode = 0o600
 
 // newImage returns the protos of this module as an image. Two files have
-// comments: the gateway contract at its first message, and the types of OCPP 2.1
-// before the block of an option, which has no element number.
+// comments: the gateway contract at its first message, and the types of OCPP
+// 2.1 before the block of an option, which has no element number.
 func newImage(t *testing.T) []byte {
 	t.Helper()
 

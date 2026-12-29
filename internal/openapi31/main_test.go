@@ -51,7 +51,8 @@ const source = `{
     },
     "ocppapi.ocpp21.types.v1.ControlModeEnumType": {
       "type": "string",
-"description": "- CONTROL_MODE_ENUM_TYPE_UNSPECIFIED: No.\n - CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL: S.\n - x"
+"description": "- CONTROL_MODE_ENUM_TYPE_UNSPECIFIED: No.` +
+	`\n - CONTROL_MODE_ENUM_TYPE_SCHEDULED_CONTROL: S.\n - x"
     },
     "ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType": {
       "type": "object",

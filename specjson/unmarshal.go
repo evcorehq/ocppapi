@@ -250,9 +250,9 @@ func fromText(
 	return protoreflect.ValueOfString(string(text)), nil
 }
 
-// fromDateTime returns the Timestamp of a dateTime (RFC 3339). The letters T and
-// Z may be small ones (RFC 3339, section 5.6), which the package time refuses. It
-// takes a comma before the fraction, which RFC 3339 does not have.
+// fromDateTime returns the Timestamp of a dateTime (RFC 3339, section 5.6). The
+// letters T and Z may be small ones there, which the package time refuses. It
+// takes a comma before the fraction, which the RFC does not have.
 func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
 	value, err := scalar[string](text)
 	if err != nil {
@@ -271,14 +271,14 @@ func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
 	}
 
 	// An offset can move the first or the last day out of the years 1 to 9999.
-	at := timestamppb.New(moment)
+	stamp := timestamppb.New(moment)
 
-	err = at.CheckValid()
+	err = stamp.CheckValid()
 	if err != nil {
 		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
 	}
 
-	return protoreflect.ValueOfMessage(at.ProtoReflect()), nil
+	return protoreflect.ValueOfMessage(stamp.ProtoReflect()), nil
 }
 
 func fromEnum(
