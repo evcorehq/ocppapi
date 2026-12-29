@@ -65,6 +65,7 @@ type Event struct {
 	//	*Event_ReportChargingProfiles
 	//	*Event_ReportDerControl
 	//	*Event_NotifyPeriodicEventStream
+	//	*Event_PublishFirmwareStatusNotification
 	Body          isEvent_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -386,6 +387,15 @@ func (x *Event) GetNotifyPeriodicEventStream() *messages.NotifyPeriodicEventStre
 	return nil
 }
 
+func (x *Event) GetPublishFirmwareStatusNotification() *messages.PublishFirmwareStatusNotificationRequest {
+	if x != nil {
+		if x, ok := x.Body.(*Event_PublishFirmwareStatusNotification); ok {
+			return x.PublishFirmwareStatusNotification
+		}
+	}
+	return nil
+}
+
 type isEvent_Body interface {
 	isEvent_Body()
 }
@@ -546,6 +556,11 @@ type Event_NotifyPeriodicEventStream struct {
 	NotifyPeriodicEventStream *messages.NotifyPeriodicEventStream `protobuf:"bytes,34,opt,name=notify_periodic_event_stream,json=notifyPeriodicEventStream,proto3,oneof"`
 }
 
+type Event_PublishFirmwareStatusNotification struct {
+	// The Charging Station sent a PublishFirmwareStatusNotificationRequest.
+	PublishFirmwareStatusNotification *messages.PublishFirmwareStatusNotificationRequest `protobuf:"bytes,35,opt,name=publish_firmware_status_notification,json=publishFirmwareStatusNotification,proto3,oneof"`
+}
+
 func (*Event_Connected) isEvent_Body() {}
 
 func (*Event_Disconnected) isEvent_Body() {}
@@ -607,6 +622,8 @@ func (*Event_ReportChargingProfiles) isEvent_Body() {}
 func (*Event_ReportDerControl) isEvent_Body() {}
 
 func (*Event_NotifyPeriodicEventStream) isEvent_Body() {}
+
+func (*Event_PublishFirmwareStatusNotification) isEvent_Body() {}
 
 // Connected tells that the Charging Station opened its WebSocket connection
 // (Part 4, section 3).
@@ -1194,7 +1211,7 @@ var File_ocppapi_ocpp21_events_v1_events_proto protoreflect.FileDescriptor
 
 const file_ocppapi_ocpp21_events_v1_events_proto_rawDesc = "" +
 	"\n" +
-	"%ocppapi/ocpp21/events/v1/events.proto\x12\x18ocppapi.ocpp21.events.v1\x1a)ocppapi/ocpp21/messages/v1/messages.proto\"\xba\x19\n" +
+	"%ocppapi/ocpp21/events/v1/events.proto\x12\x18ocppapi.ocpp21.events.v1\x1a)ocppapi/ocpp21/messages/v1/messages.proto\"\xd4\x1a\n" +
 	"\x05Event\x12C\n" +
 	"\tconnected\x18\x04 \x01(\v2#.ocppapi.ocpp21.events.v1.ConnectedH\x00R\tconnected\x12L\n" +
 	"\fdisconnected\x18\x05 \x01(\v2&.ocppapi.ocpp21.events.v1.DisconnectedH\x00R\fdisconnected\x12Y\n" +
@@ -1227,7 +1244,8 @@ const file_ocppapi_ocpp21_events_v1_events_proto_rawDesc = "" +
 	"\x1aopen_periodic_event_stream\x18\x1f \x01(\v21.ocppapi.ocpp21.events.v1.OpenPeriodicEventStreamH\x00R\x17openPeriodicEventStream\x12u\n" +
 	"\x18report_charging_profiles\x18  \x01(\v29.ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequestH\x00R\x16reportChargingProfiles\x12c\n" +
 	"\x12report_der_control\x18! \x01(\v23.ocppapi.ocpp21.messages.v1.ReportDERControlRequestH\x00R\x10reportDerControl\x12x\n" +
-	"\x1cnotify_periodic_event_stream\x18\" \x01(\v25.ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStreamH\x00R\x19notifyPeriodicEventStreamB\x06\n" +
+	"\x1cnotify_periodic_event_stream\x18\" \x01(\v25.ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStreamH\x00R\x19notifyPeriodicEventStream\x12\x97\x01\n" +
+	"$publish_firmware_status_notification\x18# \x01(\v2D.ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequestH\x00R!publishFirmwareStatusNotificationB\x06\n" +
 	"\x04bodyJ\x04\b\x01\x10\x04\"-\n" +
 	"\tConnected\x12 \n" +
 	"\vsubprotocol\x18\x01 \x01(\tR\vsubprotocol\":\n" +
@@ -1278,52 +1296,53 @@ func file_ocppapi_ocpp21_events_v1_events_proto_rawDescGZIP() []byte {
 
 var file_ocppapi_ocpp21_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_ocppapi_ocpp21_events_v1_events_proto_goTypes = []any{
-	(*Event)(nil),                                      // 0: ocppapi.ocpp21.events.v1.Event
-	(*Connected)(nil),                                  // 1: ocppapi.ocpp21.events.v1.Connected
-	(*Disconnected)(nil),                               // 2: ocppapi.ocpp21.events.v1.Disconnected
-	(*CallRefused)(nil),                                // 3: ocppapi.ocpp21.events.v1.CallRefused
-	(*BootNotification)(nil),                           // 4: ocppapi.ocpp21.events.v1.BootNotification
-	(*DataTransfer)(nil),                               // 5: ocppapi.ocpp21.events.v1.DataTransfer
-	(*TransactionEvent)(nil),                           // 6: ocppapi.ocpp21.events.v1.TransactionEvent
-	(*NotifyEVChargingNeeds)(nil),                      // 7: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds
-	(*NotifyEVChargingSchedule)(nil),                   // 8: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule
-	(*NotifySettlement)(nil),                           // 9: ocppapi.ocpp21.events.v1.NotifySettlement
-	(*OpenPeriodicEventStream)(nil),                    // 10: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream
-	(*messages.FirmwareStatusNotificationRequest)(nil), // 11: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest
-	(*messages.LogStatusNotificationRequest)(nil),      // 12: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest
-	(*messages.MeterValuesRequest)(nil),                // 13: ocppapi.ocpp21.messages.v1.MeterValuesRequest
-	(*messages.NotifyCustomerInformationRequest)(nil),  // 14: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest
-	(*messages.NotifyDisplayMessagesRequest)(nil),      // 15: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest
-	(*messages.NotifyEventRequest)(nil),                // 16: ocppapi.ocpp21.messages.v1.NotifyEventRequest
-	(*messages.NotifyMonitoringReportRequest)(nil),     // 17: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest
-	(*messages.NotifyReportRequest)(nil),               // 18: ocppapi.ocpp21.messages.v1.NotifyReportRequest
-	(*messages.ReservationStatusUpdateRequest)(nil),    // 19: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest
-	(*messages.SecurityEventNotificationRequest)(nil),  // 20: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest
-	(*messages.StatusNotificationRequest)(nil),         // 21: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
-	(*messages.BatterySwapRequest)(nil),                // 22: ocppapi.ocpp21.messages.v1.BatterySwapRequest
-	(*messages.ClearedChargingLimitRequest)(nil),       // 23: ocppapi.ocpp21.messages.v1.ClearedChargingLimitRequest
-	(*messages.ClosePeriodicEventStreamRequest)(nil),   // 24: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamRequest
-	(*messages.NotifyChargingLimitRequest)(nil),        // 25: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest
-	(*messages.NotifyDERAlarmRequest)(nil),             // 26: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest
-	(*messages.NotifyDERStartStopRequest)(nil),         // 27: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest
-	(*messages.NotifyPriorityChargingRequest)(nil),     // 28: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingRequest
-	(*messages.ReportChargingProfilesRequest)(nil),     // 29: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest
-	(*messages.ReportDERControlRequest)(nil),           // 30: ocppapi.ocpp21.messages.v1.ReportDERControlRequest
-	(*messages.NotifyPeriodicEventStream)(nil),         // 31: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream
-	(*messages.BootNotificationRequest)(nil),           // 32: ocppapi.ocpp21.messages.v1.BootNotificationRequest
-	(*messages.BootNotificationResponse)(nil),          // 33: ocppapi.ocpp21.messages.v1.BootNotificationResponse
-	(*messages.DataTransferRequest)(nil),               // 34: ocppapi.ocpp21.messages.v1.DataTransferRequest
-	(*messages.DataTransferResponse)(nil),              // 35: ocppapi.ocpp21.messages.v1.DataTransferResponse
-	(*messages.TransactionEventRequest)(nil),           // 36: ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	(*messages.TransactionEventResponse)(nil),          // 37: ocppapi.ocpp21.messages.v1.TransactionEventResponse
-	(*messages.NotifyEVChargingNeedsRequest)(nil),      // 38: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
-	(*messages.NotifyEVChargingNeedsResponse)(nil),     // 39: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
-	(*messages.NotifyEVChargingScheduleRequest)(nil),   // 40: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
-	(*messages.NotifyEVChargingScheduleResponse)(nil),  // 41: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
-	(*messages.NotifySettlementRequest)(nil),           // 42: ocppapi.ocpp21.messages.v1.NotifySettlementRequest
-	(*messages.NotifySettlementResponse)(nil),          // 43: ocppapi.ocpp21.messages.v1.NotifySettlementResponse
-	(*messages.OpenPeriodicEventStreamRequest)(nil),    // 44: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
-	(*messages.OpenPeriodicEventStreamResponse)(nil),   // 45: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
+	(*Event)(nil),                                             // 0: ocppapi.ocpp21.events.v1.Event
+	(*Connected)(nil),                                         // 1: ocppapi.ocpp21.events.v1.Connected
+	(*Disconnected)(nil),                                      // 2: ocppapi.ocpp21.events.v1.Disconnected
+	(*CallRefused)(nil),                                       // 3: ocppapi.ocpp21.events.v1.CallRefused
+	(*BootNotification)(nil),                                  // 4: ocppapi.ocpp21.events.v1.BootNotification
+	(*DataTransfer)(nil),                                      // 5: ocppapi.ocpp21.events.v1.DataTransfer
+	(*TransactionEvent)(nil),                                  // 6: ocppapi.ocpp21.events.v1.TransactionEvent
+	(*NotifyEVChargingNeeds)(nil),                             // 7: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds
+	(*NotifyEVChargingSchedule)(nil),                          // 8: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule
+	(*NotifySettlement)(nil),                                  // 9: ocppapi.ocpp21.events.v1.NotifySettlement
+	(*OpenPeriodicEventStream)(nil),                           // 10: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream
+	(*messages.FirmwareStatusNotificationRequest)(nil),        // 11: ocppapi.ocpp21.messages.v1.FirmwareStatusNotificationRequest
+	(*messages.LogStatusNotificationRequest)(nil),             // 12: ocppapi.ocpp21.messages.v1.LogStatusNotificationRequest
+	(*messages.MeterValuesRequest)(nil),                       // 13: ocppapi.ocpp21.messages.v1.MeterValuesRequest
+	(*messages.NotifyCustomerInformationRequest)(nil),         // 14: ocppapi.ocpp21.messages.v1.NotifyCustomerInformationRequest
+	(*messages.NotifyDisplayMessagesRequest)(nil),             // 15: ocppapi.ocpp21.messages.v1.NotifyDisplayMessagesRequest
+	(*messages.NotifyEventRequest)(nil),                       // 16: ocppapi.ocpp21.messages.v1.NotifyEventRequest
+	(*messages.NotifyMonitoringReportRequest)(nil),            // 17: ocppapi.ocpp21.messages.v1.NotifyMonitoringReportRequest
+	(*messages.NotifyReportRequest)(nil),                      // 18: ocppapi.ocpp21.messages.v1.NotifyReportRequest
+	(*messages.ReservationStatusUpdateRequest)(nil),           // 19: ocppapi.ocpp21.messages.v1.ReservationStatusUpdateRequest
+	(*messages.SecurityEventNotificationRequest)(nil),         // 20: ocppapi.ocpp21.messages.v1.SecurityEventNotificationRequest
+	(*messages.StatusNotificationRequest)(nil),                // 21: ocppapi.ocpp21.messages.v1.StatusNotificationRequest
+	(*messages.BatterySwapRequest)(nil),                       // 22: ocppapi.ocpp21.messages.v1.BatterySwapRequest
+	(*messages.ClearedChargingLimitRequest)(nil),              // 23: ocppapi.ocpp21.messages.v1.ClearedChargingLimitRequest
+	(*messages.ClosePeriodicEventStreamRequest)(nil),          // 24: ocppapi.ocpp21.messages.v1.ClosePeriodicEventStreamRequest
+	(*messages.NotifyChargingLimitRequest)(nil),               // 25: ocppapi.ocpp21.messages.v1.NotifyChargingLimitRequest
+	(*messages.NotifyDERAlarmRequest)(nil),                    // 26: ocppapi.ocpp21.messages.v1.NotifyDERAlarmRequest
+	(*messages.NotifyDERStartStopRequest)(nil),                // 27: ocppapi.ocpp21.messages.v1.NotifyDERStartStopRequest
+	(*messages.NotifyPriorityChargingRequest)(nil),            // 28: ocppapi.ocpp21.messages.v1.NotifyPriorityChargingRequest
+	(*messages.ReportChargingProfilesRequest)(nil),            // 29: ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest
+	(*messages.ReportDERControlRequest)(nil),                  // 30: ocppapi.ocpp21.messages.v1.ReportDERControlRequest
+	(*messages.NotifyPeriodicEventStream)(nil),                // 31: ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream
+	(*messages.PublishFirmwareStatusNotificationRequest)(nil), // 32: ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest
+	(*messages.BootNotificationRequest)(nil),                  // 33: ocppapi.ocpp21.messages.v1.BootNotificationRequest
+	(*messages.BootNotificationResponse)(nil),                 // 34: ocppapi.ocpp21.messages.v1.BootNotificationResponse
+	(*messages.DataTransferRequest)(nil),                      // 35: ocppapi.ocpp21.messages.v1.DataTransferRequest
+	(*messages.DataTransferResponse)(nil),                     // 36: ocppapi.ocpp21.messages.v1.DataTransferResponse
+	(*messages.TransactionEventRequest)(nil),                  // 37: ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	(*messages.TransactionEventResponse)(nil),                 // 38: ocppapi.ocpp21.messages.v1.TransactionEventResponse
+	(*messages.NotifyEVChargingNeedsRequest)(nil),             // 39: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
+	(*messages.NotifyEVChargingNeedsResponse)(nil),            // 40: ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
+	(*messages.NotifyEVChargingScheduleRequest)(nil),          // 41: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
+	(*messages.NotifyEVChargingScheduleResponse)(nil),         // 42: ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
+	(*messages.NotifySettlementRequest)(nil),                  // 43: ocppapi.ocpp21.messages.v1.NotifySettlementRequest
+	(*messages.NotifySettlementResponse)(nil),                 // 44: ocppapi.ocpp21.messages.v1.NotifySettlementResponse
+	(*messages.OpenPeriodicEventStreamRequest)(nil),           // 45: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
+	(*messages.OpenPeriodicEventStreamResponse)(nil),          // 46: ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
 }
 var file_ocppapi_ocpp21_events_v1_events_proto_depIdxs = []int32{
 	1,  // 0: ocppapi.ocpp21.events.v1.Event.connected:type_name -> ocppapi.ocpp21.events.v1.Connected
@@ -1357,25 +1376,26 @@ var file_ocppapi_ocpp21_events_v1_events_proto_depIdxs = []int32{
 	29, // 28: ocppapi.ocpp21.events.v1.Event.report_charging_profiles:type_name -> ocppapi.ocpp21.messages.v1.ReportChargingProfilesRequest
 	30, // 29: ocppapi.ocpp21.events.v1.Event.report_der_control:type_name -> ocppapi.ocpp21.messages.v1.ReportDERControlRequest
 	31, // 30: ocppapi.ocpp21.events.v1.Event.notify_periodic_event_stream:type_name -> ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream
-	32, // 31: ocppapi.ocpp21.events.v1.BootNotification.request:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationRequest
-	33, // 32: ocppapi.ocpp21.events.v1.BootNotification.response:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationResponse
-	34, // 33: ocppapi.ocpp21.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp21.messages.v1.DataTransferRequest
-	35, // 34: ocppapi.ocpp21.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp21.messages.v1.DataTransferResponse
-	36, // 35: ocppapi.ocpp21.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
-	37, // 36: ocppapi.ocpp21.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventResponse
-	38, // 37: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds.request:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
-	39, // 38: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds.response:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
-	40, // 39: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule.request:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
-	41, // 40: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule.response:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
-	42, // 41: ocppapi.ocpp21.events.v1.NotifySettlement.request:type_name -> ocppapi.ocpp21.messages.v1.NotifySettlementRequest
-	43, // 42: ocppapi.ocpp21.events.v1.NotifySettlement.response:type_name -> ocppapi.ocpp21.messages.v1.NotifySettlementResponse
-	44, // 43: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream.request:type_name -> ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
-	45, // 44: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream.response:type_name -> ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
-	45, // [45:45] is the sub-list for method output_type
-	45, // [45:45] is the sub-list for method input_type
-	45, // [45:45] is the sub-list for extension type_name
-	45, // [45:45] is the sub-list for extension extendee
-	0,  // [0:45] is the sub-list for field type_name
+	32, // 31: ocppapi.ocpp21.events.v1.Event.publish_firmware_status_notification:type_name -> ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest
+	33, // 32: ocppapi.ocpp21.events.v1.BootNotification.request:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationRequest
+	34, // 33: ocppapi.ocpp21.events.v1.BootNotification.response:type_name -> ocppapi.ocpp21.messages.v1.BootNotificationResponse
+	35, // 34: ocppapi.ocpp21.events.v1.DataTransfer.request:type_name -> ocppapi.ocpp21.messages.v1.DataTransferRequest
+	36, // 35: ocppapi.ocpp21.events.v1.DataTransfer.response:type_name -> ocppapi.ocpp21.messages.v1.DataTransferResponse
+	37, // 36: ocppapi.ocpp21.events.v1.TransactionEvent.request:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventRequest
+	38, // 37: ocppapi.ocpp21.events.v1.TransactionEvent.response:type_name -> ocppapi.ocpp21.messages.v1.TransactionEventResponse
+	39, // 38: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds.request:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsRequest
+	40, // 39: ocppapi.ocpp21.events.v1.NotifyEVChargingNeeds.response:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingNeedsResponse
+	41, // 40: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule.request:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleRequest
+	42, // 41: ocppapi.ocpp21.events.v1.NotifyEVChargingSchedule.response:type_name -> ocppapi.ocpp21.messages.v1.NotifyEVChargingScheduleResponse
+	43, // 42: ocppapi.ocpp21.events.v1.NotifySettlement.request:type_name -> ocppapi.ocpp21.messages.v1.NotifySettlementRequest
+	44, // 43: ocppapi.ocpp21.events.v1.NotifySettlement.response:type_name -> ocppapi.ocpp21.messages.v1.NotifySettlementResponse
+	45, // 44: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream.request:type_name -> ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamRequest
+	46, // 45: ocppapi.ocpp21.events.v1.OpenPeriodicEventStream.response:type_name -> ocppapi.ocpp21.messages.v1.OpenPeriodicEventStreamResponse
+	46, // [46:46] is the sub-list for method output_type
+	46, // [46:46] is the sub-list for method input_type
+	46, // [46:46] is the sub-list for extension type_name
+	46, // [46:46] is the sub-list for extension extendee
+	0,  // [0:46] is the sub-list for field type_name
 }
 
 func init() { file_ocppapi_ocpp21_events_v1_events_proto_init() }
@@ -1415,6 +1435,7 @@ func file_ocppapi_ocpp21_events_v1_events_proto_init() {
 		(*Event_ReportChargingProfiles)(nil),
 		(*Event_ReportDerControl)(nil),
 		(*Event_NotifyPeriodicEventStream)(nil),
+		(*Event_PublishFirmwareStatusNotification)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

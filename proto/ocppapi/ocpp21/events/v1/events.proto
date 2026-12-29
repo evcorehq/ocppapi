@@ -81,6 +81,8 @@ message Event {
     // The Charging Station sent a NotifyPeriodicEventStream. It is a SEND
     // message, so it has no answer (Part 4, section 4.2.4).
     ocppapi.ocpp21.messages.v1.NotifyPeriodicEventStream notify_periodic_event_stream = 34;
+    // The Charging Station sent a PublishFirmwareStatusNotificationRequest.
+    ocppapi.ocpp21.messages.v1.PublishFirmwareStatusNotificationRequest publish_firmware_status_notification = 35;
   }
 }
 

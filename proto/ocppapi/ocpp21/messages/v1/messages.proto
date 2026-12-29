@@ -828,6 +828,35 @@ message OpenPeriodicEventStreamResponse {
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 }
 
+// PublishFirmwareStatusNotificationRequest is sent by the Charging Station
+// (OCPP 2.1 Part 2, Messages, section 1.61).
+message PublishFirmwareStatusNotificationRequest {
+  // Required. This contains the progress status of the publishfirmware
+  // installation.
+  ocppapi.ocpp21.types.v1.PublishFirmwareStatusEnumType status = 1;
+
+  // Optional. Required if status is Published. Can be multiple URI’s, if the
+  // Local Controller supports e.g. HTTP, HTTPS, and FTP.
+  repeated string location = 2;
+
+  // Optional. The request id that was provided in the PublishFirmwareRequest
+  // which triggered this action.
+  optional int32 request_id = 3;
+
+  // Optional. Detailed status info.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// PublishFirmwareStatusNotificationResponse is the answer of the CSMS (OCPP
+// 2.1 Part 2, Messages, section 1.61).
+message PublishFirmwareStatusNotificationResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
 // PullDynamicScheduleUpdateRequest is sent by the Charging Station (OCPP 2.1
 // Part 2, Messages, section 1.62).
 message PullDynamicScheduleUpdateRequest {
