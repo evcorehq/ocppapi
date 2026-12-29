@@ -13,16 +13,16 @@ import (
 
 	// The protos of every page.
 	_ "github.com/evcorehq/ocppapi/admin"
+	_ "github.com/evcorehq/ocppapi/command"
+	_ "github.com/evcorehq/ocppapi/data"
+	_ "github.com/evcorehq/ocppapi/events"
 	_ "github.com/evcorehq/ocppapi/gateway"
-	_ "github.com/evcorehq/ocppapi/ocpp16/command"
 	_ "github.com/evcorehq/ocppapi/ocpp16/data"
 	_ "github.com/evcorehq/ocppapi/ocpp16/decider"
 	_ "github.com/evcorehq/ocppapi/ocpp16/events"
-	_ "github.com/evcorehq/ocppapi/ocpp201/command"
 	_ "github.com/evcorehq/ocppapi/ocpp201/data"
 	_ "github.com/evcorehq/ocppapi/ocpp201/decider"
 	_ "github.com/evcorehq/ocppapi/ocpp201/events"
-	_ "github.com/evcorehq/ocppapi/ocpp21/command"
 	_ "github.com/evcorehq/ocppapi/ocpp21/data"
 	_ "github.com/evcorehq/ocppapi/ocpp21/decider"
 	_ "github.com/evcorehq/ocppapi/ocpp21/events"
@@ -185,11 +185,14 @@ func TestRun_content(t *testing.T) {
 			"The introduction.", "It holds a &lt; b:", "<li>One",
 			"one of body", "repeated string", "google.protobuf.Timestamp",
 		},
-		"ocpp16.html": {
-			"DeciderService", "RESET_TYPE_SOFT", "stream of",
+		"commands.html": {
+			"CommandService", "RESET_ENUM_TYPE_SOFT", "<code>Soft</code>",
+			`href="ocpp21.html#ocpp21.types.v1.StatusInfoType"`,
 		},
-		"mcp.html":  {"ocpp21_Reset", "read-only"},
-		"rest.html": {"openapi.json"},
+		"reports.html": {"EventsService", "DataService", "stream of"},
+		"ocpp16.html":  {"DeciderService"},
+		"mcp.html":     {"Reset", "read-only"},
+		"rest.html":    {"openapi.json"},
 	} {
 		for _, part := range parts {
 			if !strings.Contains(site[name], part) {

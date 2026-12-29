@@ -1,0 +1,329 @@
+//go:build !functional && !integration
+
+package translate_test
+
+import (
+	"testing"
+
+	"github.com/evcorehq/ocppapi/command"
+	"github.com/evcorehq/ocppapi/specjson"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/reflect/protoregistry"
+)
+
+// newMessage returns a new message of the Command API.
+//
+//nolint:ireturn // the registry gives a message as an interface
+func newMessage(t *testing.T, name string) proto.Message {
+	t.Helper()
+
+	kind, err := protoregistry.GlobalTypes.FindMessageByName(
+		command.File_ocppapi_command_v1_command_proto.Package().Append(
+			protoreflect.Name(name),
+		),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return kind.New().Interface()
+}
+
+// request returns the request of the action with the JSON text.
+//
+//nolint:ireturn // the message depends on the action
+func request(t *testing.T, action, text string) proto.Message {
+	t.Helper()
+
+	message := newMessage(t, action+"Request")
+
+	err := specjson.Unmarshal([]byte(text), message)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return message
+}
+
+// sent is a request of the API and the CALL that an OCPP 1.6 station gets.
+type sent struct {
+	name    string
+	request string
+	action  string
+	payload string
+	omitted []string
+}
+
+// profile21 returns a charging profile of OCPP 2.1 with the fields added.
+func profile21(purpose, period, more string) string {
+	return `{"id":7,"stackLevel":2,"chargingProfilePurpose":"` + purpose +
+		`","chargingProfileKind":"Recurring","recurrencyKind":"Daily",` +
+		`"validFrom":"2026-12-29T00:00:00Z","validTo":"2026-12-30T00:00:00Z",` +
+		`"chargingSchedule":[{"id":3,"duration":60,` +
+		`"startSchedule":"2026-12-29T01:00:00Z","chargingRateUnit":"A",` +
+		`"minChargingRate":6.1,"chargingSchedulePeriod":[` + period + `]` +
+		more + `}]}`
+}
+
+const (
+	period21  = `{"startPeriod":0,"limit":16.5,"numberPhases":3}`
+	profile16 = `{"chargingProfileId":7,"chargingProfileKind":"Recurring",` +
+		`"chargingProfilePurpose":"ChargePointMaxProfile",` +
+		`"chargingSchedule":{"chargingRateUnit":"A",` +
+		`"chargingSchedulePeriod":[{"limit":16.5,"numberPhases":3,` +
+		`"startPeriod":0}],"duration":60,"minChargingRate":6.1,` +
+		`"startSchedule":"2026-12-29T01:00:00Z"},"recurrencyKind":"Daily",` +
+		`"stackLevel":2,"validFrom":"2026-12-29T00:00:00Z",` +
+		`"validTo":"2026-12-30T00:00:00Z"}`
+	hash = `{"hashAlgorithm":"SHA256","issuerKeyHash":"b",` +
+		`"issuerNameHash":"a","serialNumber":"c"}`
+)
+
+// calls16 has every operation of OCPP 1.6 (chapter 5) and of the Security
+// Whitepaper that the CSMS starts.
+//
+//nolint:funlen,revive // one entry for each rule
+func calls16() []sent {
+	return []sent{
+		{
+			"CancelReservation", `{"reservationId":0}`,
+			"CancelReservation", `{"reservationId":0}`, nil,
+		},
+		{
+			"CertificateSigned", `{"certificateChain":"PEM"}`,
+			"CertificateSigned", `{"certificateChain":"PEM"}`, nil,
+		},
+		{
+			"CertificateSigned",
+			`{"certificateChain":"PEM",` +
+				`"certificateType":"ChargingStationCertificate"}`,
+			"CertificateSigned", `{"certificateChain":"PEM"}`, nil,
+		},
+		{
+			"ChangeAvailability", `{"operationalStatus":"Inoperative"}`,
+			"ChangeAvailability", `{"connectorId":0,"type":"Inoperative"}`, nil,
+		},
+		{
+			"ChangeAvailability",
+			`{"evse":{"id":2,"connectorId":1},"operationalStatus":"Operative"}`,
+			"ChangeAvailability", `{"connectorId":2,"type":"Operative"}`, nil,
+		},
+		{
+			"ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
+			"ChangeConfiguration", `{"key":"HeartbeatInterval","value":"60"}`,
+			nil,
+		},
+		{"ClearCache", `{}`, "ClearCache", `{}`, nil},
+		{
+			"ClearChargingProfile", `{"chargingProfileId":7}`,
+			"ClearChargingProfile", `{"id":7}`, nil,
+		},
+		{
+			"ClearChargingProfile",
+			`{"chargingProfileCriteria":{"evseId":1,"chargingProfilePurpose":` +
+				`"ChargingStationMaxProfile","stackLevel":0}}`,
+			"ClearChargingProfile",
+			`{"chargingProfilePurpose":"ChargePointMaxProfile",` +
+				`"connectorId":1,"stackLevel":0}`,
+			nil,
+		},
+		{
+			"DataTransfer", `{"vendorId":"v","messageId":"m","data":"text"}`,
+			"DataTransfer", `{"data":"text","messageId":"m","vendorId":"v"}`,
+			nil,
+		},
+		{
+			"DeleteCertificate", `{"certificateHashData":` + hash + `}`,
+			"DeleteCertificate", `{"certificateHashData":` + hash + `}`, nil,
+		},
+		{
+			"GetCompositeSchedule",
+			`{"evseId":0,"duration":600,"chargingRateUnit":"W"}`,
+			"GetCompositeSchedule",
+			`{"chargingRateUnit":"W","connectorId":0,"duration":600}`, nil,
+		},
+		{
+			"GetConfiguration", `{"key":["A"]}`,
+			"GetConfiguration", `{"key":["A"]}`, nil,
+		},
+		{
+			"GetDiagnostics", `{"location":"ftp://x","retries":1,` +
+				`"startTime":"2026-12-29T00:00:00Z"}`,
+			"GetDiagnostics", `{"location":"ftp://x","retries":1,` +
+				`"startTime":"2026-12-29T00:00:00Z"}`, nil,
+		},
+		{
+			"GetInstalledCertificateIds",
+			`{"certificateType":["CSMSRootCertificate"]}`,
+			"GetInstalledCertificateIds",
+			`{"certificateType":"CentralSystemRootCertificate"}`, nil,
+		},
+		{"GetLocalListVersion", `{}`, "GetLocalListVersion", `{}`, nil},
+		{
+			"GetLog",
+			`{"log":{"remoteLocation":"ftp://x",` +
+				`"oldestTimestamp":"2026-12-29T00:00:00Z"},` +
+				`"logType":"SecurityLog","requestId":4,"retries":1,` +
+				`"retryInterval":5}`,
+			"GetLog",
+			`{"log":{"oldestTimestamp":"2026-12-29T00:00:00Z",` +
+				`"remoteLocation":"ftp://x"},"logType":"SecurityLog",` +
+				`"requestId":4,"retries":1,"retryInterval":5}`,
+			nil,
+		},
+		{
+			"InstallCertificate",
+			`{"certificateType":"ManufacturerRootCertificate",` +
+				`"certificate":"PEM"}`,
+			"InstallCertificate",
+			`{"certificate":"PEM",` +
+				`"certificateType":"ManufacturerRootCertificate"}`, nil,
+		},
+		{
+			"RequestStartTransaction",
+			`{"evseId":1,"remoteStartId":9,` +
+				`"idToken":{"idToken":"04A2","type":"ISO14443"}}`,
+			"RemoteStartTransaction", `{"connectorId":1,"idTag":"04A2"}`,
+			[]string{"idToken.type", "remoteStartId"},
+		},
+		{
+			"RequestStartTransaction",
+			`{"remoteStartId":9,"idToken":{"idToken":"A","type":"Central"},` +
+				`"chargingProfile":{"id":1,"stackLevel":0,` +
+				`"chargingProfilePurpose":"TxProfile",` +
+				`"chargingProfileKind":"Relative","chargingSchedule":[{"id":1,` +
+				`"chargingRateUnit":"A","chargingSchedulePeriod":[` +
+				`{"startPeriod":0,"limit":6}]}]}}`,
+			"RemoteStartTransaction",
+			`{"chargingProfile":{"chargingProfileId":1,` +
+				`"chargingProfileKind":"Relative",` +
+				`"chargingProfilePurpose":"TxProfile","chargingSchedule":` +
+				`{"chargingRateUnit":"A","chargingSchedulePeriod":[` +
+				`{"limit":6,"startPeriod":0}]},"stackLevel":0},"idTag":"A"}`,
+			[]string{
+				"idToken.type", "remoteStartId",
+				"chargingProfile.chargingSchedule[0].id",
+			},
+		},
+		{
+			"RequestStopTransaction", `{"transactionId":"-42"}`,
+			"RemoteStopTransaction", `{"transactionId":-42}`, nil,
+		},
+		{
+			"ReserveNow",
+			`{"id":5,"expiryDateTime":"2026-12-29T10:00:00Z",` +
+				`"idToken":{"idToken":"A","type":"Central"},` +
+				`"groupIdToken":{"idToken":"G","type":"Central"}}`,
+			"ReserveNow",
+			`{"connectorId":0,"expiryDate":"2026-12-29T10:00:00Z",` +
+				`"idTag":"A","parentIdTag":"G","reservationId":5}`,
+			[]string{"idToken.type", "groupIdToken.type"},
+		},
+		{"Reset", `{"type":"Immediate"}`, "Reset", `{"type":"Soft"}`, nil},
+		{"Reset", `{"type":"Soft"}`, "Reset", `{"type":"Soft"}`, nil},
+		{"Reset", `{"type":"Hard"}`, "Reset", `{"type":"Hard"}`, nil},
+		{
+			"SendLocalList",
+			`{"versionNumber":3,"updateType":"Full","localAuthorizationList":[` +
+				`{"idToken":{"idToken":"A","type":"Central"},"idTokenInfo":` +
+				`{"status":"Accepted","cacheExpiryDateTime":` +
+				`"2026-12-30T00:00:00Z","groupIdToken":` +
+				`{"idToken":"G","type":"Central"}}},` +
+				`{"idToken":{"idToken":"B","type":"Central"},` +
+				`"idTokenInfo":{"status":"Unknown"}},` +
+				`{"idToken":{"idToken":"C","type":"Central"}}]}`,
+			"SendLocalList",
+			`{"listVersion":3,"localAuthorizationList":[{"idTag":"A",` +
+				`"idTagInfo":{"expiryDate":"2026-12-30T00:00:00Z",` +
+				`"parentIdTag":"G","status":"Accepted"}},{"idTag":"B",` +
+				`"idTagInfo":{"status":"Invalid"}},{"idTag":"C"}],` +
+				`"updateType":"Full"}`,
+			[]string{
+				"localAuthorizationList[0].idToken.type",
+				"localAuthorizationList[0].idTokenInfo.groupIdToken.type",
+				"localAuthorizationList[1].idToken.type",
+				"localAuthorizationList[2].idToken.type",
+			},
+		},
+		{
+			"SendLocalList", `{"versionNumber":4,"updateType":"Differential"}`,
+			"SendLocalList", `{"listVersion":4,"updateType":"Differential"}`,
+			nil,
+		},
+		{
+			"SetChargingProfile",
+			`{"evseId":0,"chargingProfile":` +
+				profile21("ChargingStationMaxProfile", period21, "") + `}`,
+			"SetChargingProfile",
+			`{"connectorId":0,"csChargingProfiles":` + profile16 + `}`,
+			[]string{"chargingProfile.chargingSchedule[0].id"},
+		},
+		{
+			"SetChargingProfile",
+			`{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
+				`"chargingProfilePurpose":"TxProfile","transactionId":"12",` +
+				`"chargingProfileKind":"Absolute","chargingSchedule":[{"id":1,` +
+				`"chargingRateUnit":"W","chargingSchedulePeriod":[` +
+				`{"startPeriod":0,"limit":6}]}]}}`,
+			"SetChargingProfile",
+			`{"connectorId":1,"csChargingProfiles":{"chargingProfileId":1,` +
+				`"chargingProfileKind":"Absolute",` +
+				`"chargingProfilePurpose":"TxProfile","chargingSchedule":` +
+				`{"chargingRateUnit":"W","chargingSchedulePeriod":[` +
+				`{"limit":6,"startPeriod":0}]},"stackLevel":0,` +
+				`"transactionId":12}}`,
+			[]string{"chargingProfile.chargingSchedule[0].id"},
+		},
+		{
+			"TriggerMessage",
+			`{"requestedMessage":"MeterValues","evse":{"id":1}}`,
+			"TriggerMessage",
+			`{"connectorId":1,"requestedMessage":"MeterValues"}`, nil,
+		},
+		{
+			"TriggerMessage",
+			`{"requestedMessage":"DiagnosticsStatusNotification"}`,
+			"TriggerMessage",
+			`{"requestedMessage":"DiagnosticsStatusNotification"}`, nil,
+		},
+		{
+			"TriggerMessage", `{"requestedMessage":"LogStatusNotification"}`,
+			"ExtendedTriggerMessage",
+			`{"requestedMessage":"LogStatusNotification"}`, nil,
+		},
+		{
+			"TriggerMessage",
+			`{"requestedMessage":"SignChargingStationCertificate"}`,
+			"ExtendedTriggerMessage",
+			`{"requestedMessage":"SignChargePointCertificate"}`, nil,
+		},
+		{
+			"UnlockConnector", `{"evseId":2,"connectorId":1}`,
+			"UnlockConnector", `{"connectorId":2}`, nil,
+		},
+		{
+			"UpdateFirmware",
+			`{"requestId":8,"retries":2,"retryInterval":30,"firmware":` +
+				`{"location":"ftp://x",` +
+				`"retrieveDateTime":"2026-12-29T10:00:00Z"}}`,
+			"UpdateFirmware",
+			`{"location":"ftp://x","retries":2,` +
+				`"retrieveDate":"2026-12-29T10:00:00Z","retryInterval":30}`,
+			[]string{"requestId"},
+		},
+		{
+			"UpdateFirmware",
+			`{"requestId":8,"firmware":{"location":"ftp://x",` +
+				`"retrieveDateTime":"2026-12-29T10:00:00Z",` +
+				`"installDateTime":"2026-12-29T11:00:00Z",` +
+				`"signingCertificate":"PEM","signature":"S"}}`,
+			"SignedUpdateFirmware",
+			`{"firmware":{"installDateTime":"2026-12-29T11:00:00Z",` +
+				`"location":"ftp://x",` +
+				`"retrieveDateTime":"2026-12-29T10:00:00Z",` +
+				`"signature":"S","signingCertificate":"PEM"},"requestId":8}`,
+			nil,
+		},
+	}
+}

@@ -1,0 +1,2530 @@
+syntax = "proto3";
+
+package ocppapi.command.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp21/types/v1/types.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/command;command";
+
+// CommandService is the Command API. The CSMS calls it to send a message that
+// the CSMS starts to a charging station of any OCPP version, and gets the
+// station's answer back.
+//
+// There is one RPC per message. Its name and its fields are those of OCPP 2.1
+// (Part 2, Messages). The caller does not say which OCPP version the station
+// speaks: the engine knows it from the WebSocket connection, and writes the
+// message in that version. The comment of each RPC lists its versions.
+//
+// One request is one message to the station. The engine sends the station
+// nothing else, and it never sends one of these messages by itself. What the
+// station sends afterwards, for example the NotifyReportRequests after
+// GetBaseReport, comes through the Events API.
+//
+// The translation follows the text of the spec:
+//
+//   - A field or a value that the version of the station cannot express is an
+//     error that names the field. Nothing is sent.
+//   - Four fields that OCPP 2.1 requires have no place in OCPP 1.6:
+//     remoteStartId, the id of a charging schedule, the type of an idToken, and
+//     the requestId of an UpdateFirmware without a signature. The engine does
+//     not send them, and lists each one in Exchange.omitted.
+//   - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is
+//     connectorId n.
+//   - The response holds only what the station said. A status of OCPP 1.6 that
+//     OCPP 2.1 does not have, such as NotSupported, stays as it is.
+//
+// Every response has the messages as they went over the wire, in exchange.
+//
+// Errors, as gRPC status codes:
+//
+//   - INVALID_ARGUMENT: the request breaks a rule of the spec, for example an
+//     idToken longer than 255 characters, or has a field or a value that the
+//     version of the station cannot express. Nothing was sent.
+//   - FAILED_PRECONDITION: the OCPP version of the station does not have the
+//     message, or the CSMS has not accepted the station yet. Nothing was
+//     sent.
+//   - UNAVAILABLE: the station is not connected. Nothing was sent, and the
+//     engine does not keep the command for later.
+//   - DEADLINE_EXCEEDED: the station sent no answer in time. The command may
+//     or may not have run on the station.
+//   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
+//     The status carries a CallError detail with the error code, description
+//     and details.
+service CommandService {
+  // AFRRSignal sends AFRRSignalRequest to the station (OCPP 2.1, Messages,
+  // section 1.2).
+  //
+  // OCPP 2.1 only.
+  rpc AFRRSignal(AFRRSignalRequest) returns (AFRRSignalResponse);
+
+  // AdjustPeriodicEventStream sends AdjustPeriodicEventStreamRequest to the
+  // station (OCPP 2.1, Messages, section 1.1).
+  //
+  // OCPP 2.1 only.
+  rpc AdjustPeriodicEventStream(AdjustPeriodicEventStreamRequest) returns (AdjustPeriodicEventStreamResponse);
+
+  // CancelReservation sends CancelReservationRequest to the station (OCPP 2.1,
+  // Messages, section 1.6).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets CancelReservation
+  // (section 5.1).
+  rpc CancelReservation(CancelReservationRequest) returns (CancelReservationResponse);
+
+  // CertificateSigned sends CertificateSignedRequest to the station (OCPP 2.1,
+  // Messages, section 1.7).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets CertificateSigned
+  // (Security Whitepaper). OCPP 1.6 has no V2G certificates.
+  rpc CertificateSigned(CertificateSignedRequest) returns (CertificateSignedResponse);
+
+  // ChangeAvailability sends ChangeAvailabilityRequest to the station (OCPP
+  // 2.1, Messages, section 1.8).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ChangeAvailability
+  // (section 5.2). In OCPP 1.6, evse.id is the connectorId, and no evse is
+  // connectorId 0, the whole station.
+  rpc ChangeAvailability(ChangeAvailabilityRequest) returns (ChangeAvailabilityResponse);
+
+  // ChangeConfiguration asks the station to change a configuration key (OCPP
+  // 1.6, section 5.3).
+  //
+  // OCPP 1.6 only. OCPP 2.x uses SetVariables.
+  rpc ChangeConfiguration(ChangeConfigurationRequest) returns (ChangeConfigurationResponse);
+
+  // ChangeTransactionTariff sends ChangeTransactionTariffRequest to the
+  // station (OCPP 2.1, Messages, section 1.9).
+  //
+  // OCPP 2.1 only.
+  rpc ChangeTransactionTariff(ChangeTransactionTariffRequest) returns (ChangeTransactionTariffResponse);
+
+  // ClearCache sends ClearCacheRequest to the station (OCPP 2.1, Messages,
+  // section 1.10).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearCache (section
+  // 5.4).
+  rpc ClearCache(ClearCacheRequest) returns (ClearCacheResponse);
+
+  // ClearChargingProfile sends ClearChargingProfileRequest to the station
+  // (OCPP 2.1, Messages, section 1.11).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ClearChargingProfile
+  // (section 5.5). In OCPP 1.6, evseId is the connectorId.
+  rpc ClearChargingProfile(ClearChargingProfileRequest) returns (ClearChargingProfileResponse);
+
+  // ClearDERControl sends ClearDERControlRequest to the station (OCPP 2.1,
+  // Messages, section 1.12).
+  //
+  // OCPP 2.1 only.
+  rpc ClearDERControl(ClearDERControlRequest) returns (ClearDERControlResponse);
+
+  // ClearDisplayMessage sends ClearDisplayMessageRequest to the station (OCPP
+  // 2.1, Messages, section 1.13).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc ClearDisplayMessage(ClearDisplayMessageRequest) returns (ClearDisplayMessageResponse);
+
+  // ClearTariffs sends ClearTariffsRequest to the station (OCPP 2.1, Messages,
+  // section 1.15).
+  //
+  // OCPP 2.1 only.
+  rpc ClearTariffs(ClearTariffsRequest) returns (ClearTariffsResponse);
+
+  // ClearVariableMonitoring sends ClearVariableMonitoringRequest to the
+  // station (OCPP 2.1, Messages, section 1.16).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc ClearVariableMonitoring(ClearVariableMonitoringRequest) returns (ClearVariableMonitoringResponse);
+
+  // CostUpdated sends CostUpdatedRequest to the station (OCPP 2.1, Messages,
+  // section 1.18).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc CostUpdated(CostUpdatedRequest) returns (CostUpdatedResponse);
+
+  // CustomerInformation sends CustomerInformationRequest to the station (OCPP
+  // 2.1, Messages, section 1.19).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc CustomerInformation(CustomerInformationRequest) returns (CustomerInformationResponse);
+
+  // DataTransfer sends DataTransferRequest to the station (OCPP 2.1, Messages,
+  // section 1.20).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets DataTransfer (section
+  // 5.6).
+  rpc DataTransfer(DataTransferRequest) returns (DataTransferResponse);
+
+  // DeleteCertificate sends DeleteCertificateRequest to the station (OCPP 2.1,
+  // Messages, section 1.21).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets DeleteCertificate
+  // (Security Whitepaper).
+  rpc DeleteCertificate(DeleteCertificateRequest) returns (DeleteCertificateResponse);
+
+  // GetBaseReport sends GetBaseReportRequest to the station (OCPP 2.1,
+  // Messages, section 1.24).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetBaseReport(GetBaseReportRequest) returns (GetBaseReportResponse);
+
+  // GetChargingProfiles sends GetChargingProfilesRequest to the station (OCPP
+  // 2.1, Messages, section 1.27).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetChargingProfiles(GetChargingProfilesRequest) returns (GetChargingProfilesResponse);
+
+  // GetCompositeSchedule sends GetCompositeScheduleRequest to the station
+  // (OCPP 2.1, Messages, section 1.28).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
+  // (section 5.7). In OCPP 1.6, evseId is the connectorId.
+  rpc GetCompositeSchedule(GetCompositeScheduleRequest) returns (GetCompositeScheduleResponse);
+
+  // GetConfiguration asks the station for the values of configuration keys
+  // (OCPP 1.6, section 5.8).
+  //
+  // OCPP 1.6 only. OCPP 2.x uses GetVariables.
+  rpc GetConfiguration(GetConfigurationRequest) returns (GetConfigurationResponse);
+
+  // GetDERControl sends GetDERControlRequest to the station (OCPP 2.1,
+  // Messages, section 1.29).
+  //
+  // OCPP 2.1 only.
+  rpc GetDERControl(GetDERControlRequest) returns (GetDERControlResponse);
+
+  // GetDiagnostics asks the station to upload its diagnostics to a location
+  // (OCPP 1.6, section 5.9).
+  //
+  // OCPP 1.6 only. The Events API carries the DiagnosticsStatusNotification
+  // that follows. GetLog is another message.
+  rpc GetDiagnostics(GetDiagnosticsRequest) returns (GetDiagnosticsResponse);
+
+  // GetDisplayMessages sends GetDisplayMessagesRequest to the station (OCPP
+  // 2.1, Messages, section 1.30).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetDisplayMessages(GetDisplayMessagesRequest) returns (GetDisplayMessagesResponse);
+
+  // GetInstalledCertificateIds sends GetInstalledCertificateIdsRequest to the
+  // station (OCPP 2.1, Messages, section 1.31).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets
+  // GetInstalledCertificateIds (Security Whitepaper). OCPP 1.6 takes exactly
+  // one certificateType: CSMSRootCertificate or ManufacturerRootCertificate.
+  rpc GetInstalledCertificateIds(GetInstalledCertificateIdsRequest) returns (GetInstalledCertificateIdsResponse);
+
+  // GetLocalListVersion sends GetLocalListVersionRequest to the station (OCPP
+  // 2.1, Messages, section 1.32).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetLocalListVersion
+  // (section 5.10). An OCPP 1.6 station that does not support the list answers
+  // -1, which is versionNumber 0 here, as in use case D02.FR.03 of OCPP 2.1.
+  rpc GetLocalListVersion(GetLocalListVersionRequest) returns (GetLocalListVersionResponse);
+
+  // GetLog sends GetLogRequest to the station (OCPP 2.1, Messages, section
+  // 1.33).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetLog (Security
+  // Whitepaper).
+  rpc GetLog(GetLogRequest) returns (GetLogResponse);
+
+  // GetMonitoringReport sends GetMonitoringReportRequest to the station (OCPP
+  // 2.1, Messages, section 1.34).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetMonitoringReport(GetMonitoringReportRequest) returns (GetMonitoringReportResponse);
+
+  // GetPeriodicEventStream sends GetPeriodicEventStreamRequest to the station
+  // (OCPP 2.1, Messages, section 1.35).
+  //
+  // OCPP 2.1 only.
+  rpc GetPeriodicEventStream(GetPeriodicEventStreamRequest) returns (GetPeriodicEventStreamResponse);
+
+  // GetReport sends GetReportRequest to the station (OCPP 2.1, Messages,
+  // section 1.36).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetReport(GetReportRequest) returns (GetReportResponse);
+
+  // GetTariffs sends GetTariffsRequest to the station (OCPP 2.1, Messages,
+  // section 1.37).
+  //
+  // OCPP 2.1 only.
+  rpc GetTariffs(GetTariffsRequest) returns (GetTariffsResponse);
+
+  // GetTransactionStatus sends GetTransactionStatusRequest to the station
+  // (OCPP 2.1, Messages, section 1.38).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetTransactionStatus(GetTransactionStatusRequest) returns (GetTransactionStatusResponse);
+
+  // GetVariables sends GetVariablesRequest to the station (OCPP 2.1, Messages,
+  // section 1.39).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc GetVariables(GetVariablesRequest) returns (GetVariablesResponse);
+
+  // InstallCertificate sends InstallCertificateRequest to the station (OCPP
+  // 2.1, Messages, section 1.41).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets InstallCertificate
+  // (Security Whitepaper). OCPP 1.6 takes CSMSRootCertificate and
+  // ManufacturerRootCertificate only.
+  rpc InstallCertificate(InstallCertificateRequest) returns (InstallCertificateResponse);
+
+  // NotifyAllowedEnergyTransfer sends NotifyAllowedEnergyTransferRequest to
+  // the station (OCPP 2.1, Messages, section 1.44).
+  //
+  // OCPP 2.1 only.
+  rpc NotifyAllowedEnergyTransfer(NotifyAllowedEnergyTransferRequest) returns (NotifyAllowedEnergyTransferResponse);
+
+  // RequestBatterySwap sends RequestBatterySwapRequest to the station (OCPP
+  // 2.1, Messages, section 1.65).
+  //
+  // OCPP 2.1 only.
+  rpc RequestBatterySwap(RequestBatterySwapRequest) returns (RequestBatterySwapResponse);
+
+  // RequestStartTransaction sends RequestStartTransactionRequest to the
+  // station (OCPP 2.1, Messages, section 1.66).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStartTransaction
+  // (section 5.11). OCPP 1.6 has no place for remoteStartId, for the type of
+  // the idToken and for the id of a charging schedule: they are not sent. It
+  // has no groupIdToken.
+  rpc RequestStartTransaction(RequestStartTransactionRequest) returns (RequestStartTransactionResponse);
+
+  // RequestStopTransaction sends RequestStopTransactionRequest to the station
+  // (OCPP 2.1, Messages, section 1.67).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets RemoteStopTransaction
+  // (section 5.12). The transactionId of OCPP 1.6 is an integer: give it as
+  // text, for example "42".
+  rpc RequestStopTransaction(RequestStopTransactionRequest) returns (RequestStopTransactionResponse);
+
+  // ReserveNow sends ReserveNowRequest to the station (OCPP 2.1, Messages,
+  // section 1.69).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets ReserveNow (section
+  // 5.13). In OCPP 1.6, evseId is the connectorId, and no evseId is
+  // connectorId 0. It has no connectorType.
+  rpc ReserveNow(ReserveNowRequest) returns (ReserveNowResponse);
+
+  // Reset sends ResetRequest to the station (OCPP 2.1, Messages, section
+  // 1.70).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets Reset (section 5.14).
+  // OCPP 1.6 takes Soft and Hard, and Immediate as another name of Soft. OCPP
+  // 2.0.1 takes Immediate and OnIdle.
+  rpc Reset(ResetRequest) returns (ResetResponse);
+
+  // SendLocalList sends SendLocalListRequest to the station (OCPP 2.1,
+  // Messages, section 1.72).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets SendLocalList (section
+  // 5.15). The idTagInfo of OCPP 1.6 has a status, an expiryDate and a
+  // parentIdTag only. The status Unknown is Invalid there.
+  rpc SendLocalList(SendLocalListRequest) returns (SendLocalListResponse);
+
+  // SetChargingProfile sends SetChargingProfileRequest to the station (OCPP
+  // 2.1, Messages, section 1.73).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets SetChargingProfile
+  // (section 5.16). In OCPP 1.6, evseId is the connectorId, and a profile has
+  // exactly one schedule. The purpose ChargingStationMaxProfile is
+  // ChargePointMaxProfile there.
+  rpc SetChargingProfile(SetChargingProfileRequest) returns (SetChargingProfileResponse);
+
+  // SetDERControl sends SetDERControlRequest to the station (OCPP 2.1,
+  // Messages, section 1.75).
+  //
+  // OCPP 2.1 only.
+  rpc SetDERControl(SetDERControlRequest) returns (SetDERControlResponse);
+
+  // SetDefaultTariff sends SetDefaultTariffRequest to the station (OCPP 2.1,
+  // Messages, section 1.74).
+  //
+  // OCPP 2.1 only.
+  rpc SetDefaultTariff(SetDefaultTariffRequest) returns (SetDefaultTariffResponse);
+
+  // SetDisplayMessage sends SetDisplayMessageRequest to the station (OCPP 2.1,
+  // Messages, section 1.76).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetDisplayMessage(SetDisplayMessageRequest) returns (SetDisplayMessageResponse);
+
+  // SetMonitoringBase sends SetMonitoringBaseRequest to the station (OCPP 2.1,
+  // Messages, section 1.77).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetMonitoringBase(SetMonitoringBaseRequest) returns (SetMonitoringBaseResponse);
+
+  // SetMonitoringLevel sends SetMonitoringLevelRequest to the station (OCPP
+  // 2.1, Messages, section 1.78).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetMonitoringLevel(SetMonitoringLevelRequest) returns (SetMonitoringLevelResponse);
+
+  // SetNetworkProfile sends SetNetworkProfileRequest to the station (OCPP 2.1,
+  // Messages, section 1.79).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetNetworkProfile(SetNetworkProfileRequest) returns (SetNetworkProfileResponse);
+
+  // SetVariableMonitoring sends SetVariableMonitoringRequest to the station
+  // (OCPP 2.1, Messages, section 1.80).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetVariableMonitoring(SetVariableMonitoringRequest) returns (SetVariableMonitoringResponse);
+
+  // SetVariables sends SetVariablesRequest to the station (OCPP 2.1, Messages,
+  // section 1.81).
+  //
+  // OCPP 2.0.1 and 2.1.
+  rpc SetVariables(SetVariablesRequest) returns (SetVariablesResponse);
+
+  // TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,
+  // Messages, section 1.85).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
+  // ExtendedTriggerMessage (section 5.17). OCPP 1.6 takes
+  // LogStatusNotification and SignChargingStationCertificate in
+  // ExtendedTriggerMessage, and the others in TriggerMessage.
+  rpc TriggerMessage(TriggerMessageRequest) returns (TriggerMessageResponse);
+
+  // UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
+  // Messages, section 1.86).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UnlockConnector (section
+  // 5.18). In OCPP 1.6, evseId is the connectorId. An OCPP 1.6 station with a
+  // transaction on the connector ends the transaction first (section 5.18). An
+  // OCPP 2.x station refuses (F05.FR.02).
+  rpc UnlockConnector(UnlockConnectorRequest) returns (UnlockConnectorResponse);
+
+  // UpdateDynamicSchedule sends UpdateDynamicScheduleRequest to the station
+  // (OCPP 2.1, Messages, section 1.88).
+  //
+  // OCPP 2.1 only.
+  rpc UpdateDynamicSchedule(UpdateDynamicScheduleRequest) returns (UpdateDynamicScheduleResponse);
+
+  // UpdateFirmware sends UpdateFirmwareRequest to the station (OCPP 2.1,
+  // Messages, section 1.89).
+  //
+  // OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets UpdateFirmware or
+  // SignedUpdateFirmware (section 5.19). With a signature, OCPP 1.6 gets
+  // SignedUpdateFirmware. Without one it gets UpdateFirmware, whose answer has
+  // no status, and which has no place for requestId: it is not sent.
+  rpc UpdateFirmware(UpdateFirmwareRequest) returns (UpdateFirmwareResponse);
+
+  // UsePriorityCharging sends UsePriorityChargingRequest to the station (OCPP
+  // 2.1, Messages, section 1.90).
+  //
+  // OCPP 2.1 only.
+  rpc UsePriorityCharging(UsePriorityChargingRequest) returns (UsePriorityChargingResponse);
+}
+
+// Exchange is the CALL that the station got and the CALLRESULT that it sent,
+// as they went over the wire.
+message Exchange {
+  // The OCPP version of the station: "1.6", "2.0.1" or "2.1".
+  string ocpp_version = 1;
+
+  // The Action of the CALL, for example "RemoteStartTransaction".
+  string action = 2;
+
+  // The Payload of the CALL, as JSON text.
+  string request = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The Payload of the CALLRESULT, as JSON text.
+  string response = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The required fields of the request that the OCPP version of the station
+  // has no place for, for example "remoteStartId". The station did not get
+  // them.
+  repeated string omitted = 5;
+}
+
+// ResetEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section 3.90).
+// This contains the type of reset that the Charging Station or EVSE should
+// perform.
+//
+// Soft and Hard are the values of OCPP 1.6. There, Immediate is another name of
+// Soft: both stop the transactions and then restart the station. That name is
+// of this API, not of OCPP 1.6.
+enum ResetEnumType {
+  // Not a spec value.
+  RESET_ENUM_TYPE_UNSPECIFIED = 0;
+  // Immediate.
+  RESET_ENUM_TYPE_IMMEDIATE = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Immediate"];
+  // OnIdle.
+  RESET_ENUM_TYPE_ON_IDLE = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "OnIdle"];
+  // ImmediateAndResume.
+  RESET_ENUM_TYPE_IMMEDIATE_AND_RESUME = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "ImmediateAndResume"];
+  // Soft. OCPP 1.6 only (section 7.42).
+  RESET_ENUM_TYPE_SOFT = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "Soft"];
+  // Hard. OCPP 1.6 only (section 7.42).
+  RESET_ENUM_TYPE_HARD = 5 [(ocppapi.ocpp21.types.v1.spec_value) = "Hard"];
+}
+
+// MessageTriggerEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
+// section 3.63). Type of message to be triggered.
+enum MessageTriggerEnumType {
+  // Not a spec value.
+  MESSAGE_TRIGGER_ENUM_TYPE_UNSPECIFIED = 0;
+  // BootNotification.
+  MESSAGE_TRIGGER_ENUM_TYPE_BOOT_NOTIFICATION = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "BootNotification"];
+  // LogStatusNotification.
+  MESSAGE_TRIGGER_ENUM_TYPE_LOG_STATUS_NOTIFICATION = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "LogStatusNotification"];
+  // FirmwareStatusNotification.
+  MESSAGE_TRIGGER_ENUM_TYPE_FIRMWARE_STATUS_NOTIFICATION = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "FirmwareStatusNotification"];
+  // Heartbeat.
+  MESSAGE_TRIGGER_ENUM_TYPE_HEARTBEAT = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "Heartbeat"];
+  // MeterValues.
+  MESSAGE_TRIGGER_ENUM_TYPE_METER_VALUES = 5 [(ocppapi.ocpp21.types.v1.spec_value) = "MeterValues"];
+  // SignChargingStationCertificate.
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGN_CHARGING_STATION_CERTIFICATE = 6 [(ocppapi.ocpp21.types.v1.spec_value) = "SignChargingStationCertificate"];
+  // SignV2GCertificate.
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G_CERTIFICATE = 7 [(ocppapi.ocpp21.types.v1.spec_value) = "SignV2GCertificate"];
+  // SignV2G20Certificate.
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGN_V2_G20_CERTIFICATE = 8 [(ocppapi.ocpp21.types.v1.spec_value) = "SignV2G20Certificate"];
+  // StatusNotification.
+  MESSAGE_TRIGGER_ENUM_TYPE_STATUS_NOTIFICATION = 9 [(ocppapi.ocpp21.types.v1.spec_value) = "StatusNotification"];
+  // TransactionEvent.
+  MESSAGE_TRIGGER_ENUM_TYPE_TRANSACTION_EVENT = 10 [(ocppapi.ocpp21.types.v1.spec_value) = "TransactionEvent"];
+  // SignCombinedCertificate.
+  MESSAGE_TRIGGER_ENUM_TYPE_SIGN_COMBINED_CERTIFICATE = 11 [(ocppapi.ocpp21.types.v1.spec_value) = "SignCombinedCertificate"];
+  // PublishFirmwareStatusNotification.
+  MESSAGE_TRIGGER_ENUM_TYPE_PUBLISH_FIRMWARE_STATUS_NOTIFICATION = 12 [(ocppapi.ocpp21.types.v1.spec_value) = "PublishFirmwareStatusNotification"];
+  // CustomTrigger.
+  MESSAGE_TRIGGER_ENUM_TYPE_CUSTOM_TRIGGER = 13 [(ocppapi.ocpp21.types.v1.spec_value) = "CustomTrigger"];
+  // DiagnosticsStatusNotification. OCPP 1.6 only.
+  MESSAGE_TRIGGER_ENUM_TYPE_DIAGNOSTICS_STATUS_NOTIFICATION = 14 [(ocppapi.ocpp21.types.v1.spec_value) = "DiagnosticsStatusNotification"];
+}
+
+// UnlockStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes, section
+// 3.105). This indicates whether the Charging Station has unlocked the
+// connector.
+enum UnlockStatusEnumType {
+  // Not a spec value.
+  UNLOCK_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Unlocked.
+  UNLOCK_STATUS_ENUM_TYPE_UNLOCKED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Unlocked"];
+  // UnlockFailed.
+  UNLOCK_STATUS_ENUM_TYPE_UNLOCK_FAILED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "UnlockFailed"];
+  // OngoingAuthorizedTransaction.
+  UNLOCK_STATUS_ENUM_TYPE_ONGOING_AUTHORIZED_TRANSACTION = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "OngoingAuthorizedTransaction"];
+  // UnknownConnector.
+  UNLOCK_STATUS_ENUM_TYPE_UNKNOWN_CONNECTOR = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "UnknownConnector"];
+  // NotSupported. OCPP 1.6 only.
+  UNLOCK_STATUS_ENUM_TYPE_NOT_SUPPORTED = 5 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
+}
+
+// SendLocalListStatusEnumType is an enumeration (OCPP 2.1 Part 2, Datatypes,
+// section 3.92). This indicates whether the Charging Station has successfully
+// received and applied the update of the Local Authorization List.
+enum SendLocalListStatusEnumType {
+  // Not a spec value.
+  SEND_LOCAL_LIST_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  SEND_LOCAL_LIST_STATUS_ENUM_TYPE_ACCEPTED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Accepted"];
+  // Failed.
+  SEND_LOCAL_LIST_STATUS_ENUM_TYPE_FAILED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "Failed"];
+  // VersionMismatch.
+  SEND_LOCAL_LIST_STATUS_ENUM_TYPE_VERSION_MISMATCH = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "VersionMismatch"];
+  // NotSupported. OCPP 1.6 only.
+  SEND_LOCAL_LIST_STATUS_ENUM_TYPE_NOT_SUPPORTED = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
+}
+
+// ChargingProfileStatusEnumType is an enumeration (OCPP 2.1 Part 2,
+// Datatypes, section 3.16). Returns whether message was processed
+// successfully.
+enum ChargingProfileStatusEnumType {
+  // Not a spec value.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
+  // Accepted.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_ACCEPTED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Accepted"];
+  // Rejected.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_REJECTED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "Rejected"];
+  // NotSupported. OCPP 1.6 only.
+  CHARGING_PROFILE_STATUS_ENUM_TYPE_NOT_SUPPORTED = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
+}
+
+// CompositeScheduleType is a class (OCPP 2.1 Part 2, Datatypes, section
+// 2.27).
+message CompositeScheduleType {
+  // Required in OCPP 2.x. Not set when an OCPP 1.6 station left out its
+  // connectorId.
+  optional int32 evse_id = 1;
+
+  // Required in OCPP 2.x. Not set when an OCPP 1.6 station left it out.
+  optional int32 duration = 2;
+
+  // Required.
+  google.protobuf.Timestamp schedule_start = 3;
+
+  // Required. The unit of measure in which limits and setpoints are
+  // expressed.
+  ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType charging_rate_unit = 4;
+
+  // Required. Charging schedule period structure defines a time period in a
+  // charging schedule. It is used in: CompositeScheduleType and in
+  // ChargingScheduleType. When used in a NotifyEVChargingScheduleRequest only
+  // _startPeriod_, _limit_, _limit_L2_, _limit_L3_ are relevant.
+  repeated ocppapi.ocpp21.types.v1.ChargingSchedulePeriodType charging_schedule_period = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// AFRRSignalRequest is the request of AFRRSignal (OCPP 2.1 Part 2, Messages,
+// section 1.2).
+message AFRRSignalRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Time when signal becomes active.
+  google.protobuf.Timestamp timestamp = 2;
+
+  // Required. Value of signal in _v2xSignalWattCurve_.
+  int32 signal = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// AFRRSignalResponse is the answer of the Charging Station.
+message AFRRSignalResponse {
+  // Required. Accepted or rejected the request.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// AdjustPeriodicEventStreamRequest is the request of
+// AdjustPeriodicEventStream (OCPP 2.1 Part 2, Messages, section 1.1).
+message AdjustPeriodicEventStreamRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required.
+  int32 id = 2;
+
+  // Required.
+  ocppapi.ocpp21.types.v1.PeriodicEventStreamParamsType params = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// AdjustPeriodicEventStreamResponse is the answer of the Charging Station.
+message AdjustPeriodicEventStreamResponse {
+  // Required. Accepted or rejected the request.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// CancelReservationRequest is the request of CancelReservation (OCPP 2.1 Part
+// 2, Messages, section 1.6).
+message CancelReservationRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Id of the reservation to cancel.
+  int32 reservation_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// CancelReservationResponse is the answer of the Charging Station.
+message CancelReservationResponse {
+  // Required. This indicates the success or failure of the canceling of a
+  // reservation by CSMS.
+  ocppapi.ocpp21.types.v1.CancelReservationStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// CertificateSignedRequest is the request of CertificateSigned (OCPP 2.1 Part
+// 2, Messages, section 1.7).
+message CertificateSignedRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The signed PEM encoded X.509 certificate. This SHALL also
+  // contain the necessary sub CA certificates, when applicable. The order of
+  // the bundle follows the certificate chain, starting from the leaf
+  // certificate. The Configuration Variable MaxCertificateChainSize can be
+  // used to limit the maximum size of this field. At most 10000 characters.
+  string certificate_chain = 2;
+
+  // Optional. Indicates the type of the signed certificate that is returned.
+  // When omitted the certificate is used for both the 15118 connection (if
+  // implemented) and the Charging Station to CSMS connection. This field is
+  // required when a typeOfCertificate was included in the
+  // SignCertificateRequest that requested this certificate to be signed AND
+  // both the 15118 connection and the Charging Station connection are
+  // implemented.
+  ocppapi.ocpp21.types.v1.CertificateSigningUseEnumType certificate_type = 3;
+
+  // Optional. (2.1) RequestId to correlate this message with the
+  // SignCertificateRequest.
+  optional int32 request_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// CertificateSignedResponse is the answer of the Charging Station.
+message CertificateSignedResponse {
+  // Required. Returns whether certificate signing has been accepted,
+  // otherwise rejected.
+  ocppapi.ocpp21.types.v1.CertificateSignedStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ChangeAvailabilityRequest is the request of ChangeAvailability (OCPP 2.1
+// Part 2, Messages, section 1.8).
+message ChangeAvailabilityRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Electric Vehicle Supply Equipment.
+  ocppapi.ocpp21.types.v1.EVSEType evse = 2;
+
+  // Required. This contains the type of availability change that the Charging
+  // Station should perform.
+  ocppapi.ocpp21.types.v1.OperationalStatusEnumType operational_status = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ChangeAvailabilityResponse is the answer of the Charging Station.
+message ChangeAvailabilityResponse {
+  // Required. This indicates whether the Charging Station is able to perform
+  // the availability change.
+  ocppapi.ocpp21.types.v1.ChangeAvailabilityStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ChangeConfigurationRequest is ChangeConfiguration.req (OCPP 1.6, section
+// 6.9).
+message ChangeConfigurationRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The name of the configuration setting to change (CiString50).
+  string key = 2;
+
+  // Required. The new value (CiString500).
+  string value = 3;
+}
+
+// ChangeConfigurationResponse is ChangeConfiguration.conf (OCPP 1.6, section
+// 6.10).
+message ChangeConfigurationResponse {
+  // Required. Whether the Charge Point was able to change the setting.
+  ConfigurationStatus status = 1;
+
+  // The messages as they went over the wire.
+  Exchange exchange = 2;
+}
+
+// ChangeTransactionTariffRequest is the request of ChangeTransactionTariff
+// (OCPP 2.1 Part 2, Messages, section 1.9).
+message ChangeTransactionTariffRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. A tariff is described by fields with prices for: energy,
+  // charging time, idle time, fixed fee, reservation time, reservation fixed
+  // fee. + Each of these fields may have (optional) conditions that specify
+  // when a price is applicable. + The _description_ contains a human-readable
+  // explanation of the tariff to be shown to the user. + The other fields are
+  // parameters that define the tariff. These are used by the charging station
+  // to calculate the price.
+  ocppapi.ocpp21.types.v1.TariffType tariff = 2;
+
+  // Required. Transaction id for new tariff. At most 36 characters.
+  string transaction_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ChangeTransactionTariffResponse is the answer of the Charging Station.
+message ChangeTransactionTariffResponse {
+  // Required. Status of the operation.
+  ocppapi.ocpp21.types.v1.TariffChangeStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ClearCacheRequest is the request of ClearCache (OCPP 2.1 Part 2, Messages,
+// section 1.10).
+message ClearCacheRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearCacheResponse is the answer of the Charging Station.
+message ClearCacheResponse {
+  // Required. Accepted if the Charging Station has executed the request,
+  // otherwise rejected.
+  ocppapi.ocpp21.types.v1.ClearCacheStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ClearChargingProfileRequest is the request of ClearChargingProfile (OCPP
+// 2.1 Part 2, Messages, section 1.11).
+message ClearChargingProfileRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The Id of the charging profile to clear.
+  optional int32 charging_profile_id = 2;
+
+  // Optional. A ClearChargingProfileType is a filter for charging profiles to
+  // be cleared by ClearChargingProfileRequest.
+  ocppapi.ocpp21.types.v1.ClearChargingProfileType charging_profile_criteria = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearChargingProfileResponse is the answer of the Charging Station.
+message ClearChargingProfileResponse {
+  // Required. Indicates if the Charging Station was able to execute the
+  // request.
+  ocppapi.ocpp21.types.v1.ClearChargingProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ClearDERControlRequest is the request of ClearDERControl (OCPP 2.1 Part 2,
+// Messages, section 1.12).
+message ClearDERControlRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. True: clearing default DER controls. False: clearing scheduled
+  // controls.
+  bool is_default = 2;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.DERControlEnumType control_type = 3;
+
+  // Optional. Id of control setting to clear. When omitted all settings for
+  // _controlType_ are cleared. At most 36 characters.
+  optional string control_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearDERControlResponse is the answer of the Charging Station.
+message ClearDERControlResponse {
+  // Required. Result of operation.
+  ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ClearDisplayMessageRequest is the request of ClearDisplayMessage (OCPP 2.1
+// Part 2, Messages, section 1.13).
+message ClearDisplayMessageRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Id of the message that SHALL be removed from the Charging
+  // Station.
+  int32 id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearDisplayMessageResponse is the answer of the Charging Station.
+message ClearDisplayMessageResponse {
+  // Required. Returns whether the Charging Station has been able to remove
+  // the message.
+  ocppapi.ocpp21.types.v1.ClearMessageStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ClearTariffsRequest is the request of ClearTariffs (OCPP 2.1 Part 2,
+// Messages, section 1.15).
+message ClearTariffsRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. List of tariff Ids to clear. When absent clears all tariffs at
+  // _evseId_. At most 60 characters.
+  repeated string tariff_ids = 2;
+
+  // Optional. When present only clear tariffs matching _tariffIds_ at EVSE
+  // _evseId_.
+  optional int32 evse_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearTariffsResponse is the answer of the Charging Station.
+message ClearTariffsResponse {
+  // Required.
+  repeated ocppapi.ocpp21.types.v1.ClearTariffsResultType clear_tariffs_result = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// ClearVariableMonitoringRequest is the request of ClearVariableMonitoring
+// (OCPP 2.1 Part 2, Messages, section 1.16).
+message ClearVariableMonitoringRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. List of the monitors to be cleared, identified by there Id.
+  repeated int32 id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ClearVariableMonitoringResponse is the answer of the Charging Station.
+message ClearVariableMonitoringResponse {
+  // Required.
+  repeated ocppapi.ocpp21.types.v1.ClearMonitoringResultType clear_monitoring_result = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// CostUpdatedRequest is the request of CostUpdated (OCPP 2.1 Part 2,
+// Messages, section 1.18).
+message CostUpdatedRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Current total cost, based on the information known by the CSMS,
+  // of the transaction including taxes. In the currency configured with the
+  // configuration Variable: [configkey-currency, Currency]. The decimal text,
+  // for example "16.5".
+  string total_cost = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_DECIMAL];
+
+  // Required. Transaction Id of the transaction the current cost are asked
+  // for. At most 36 characters.
+  string transaction_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// CostUpdatedResponse is the answer of the Charging Station.
+message CostUpdatedResponse {
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 2;
+}
+
+// CustomerInformationRequest is the request of CustomerInformation (OCPP 2.1
+// Part 2, Messages, section 1.19).
+message CustomerInformationRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.CertificateHashDataType customer_certificate = 2;
+
+  // Optional. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType id_token = 3;
+
+  // Required. The Id of the request.
+  int32 request_id = 4;
+
+  // Required. Flag indicating whether the Charging Station should return
+  // NotifyCustomerInformationRequest messages containing information about
+  // the customer referred to.
+  bool report = 5;
+
+  // Required. Flag indicating whether the Charging Station should clear all
+  // information about the customer referred to.
+  bool clear = 6;
+
+  // Optional. A (e.g. vendor specific) identifier of the customer this
+  // request refers to. This field contains a custom identifier other than
+  // IdToken and Certificate. One of the possible identifiers
+  // (customerIdentifier, customerIdToken or customerCertificate) should be in
+  // the request message. At most 64 characters.
+  optional string customer_identifier = 7;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 8 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// CustomerInformationResponse is the answer of the Charging Station.
+message CustomerInformationResponse {
+  // Required. Indicates whether the request was accepted.
+  ocppapi.ocpp21.types.v1.CustomerInformationStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// DataTransferRequest is the request of DataTransfer (OCPP 2.1 Part 2,
+// Messages, section 1.20).
+message DataTransferRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. May be used to indicate a specific message or implementation.
+  // At most 50 characters.
+  optional string message_id = 2;
+
+  // Optional. Data without specified length or format. This needs to be
+  // decided by both parties (Open to implementation). Any JSON value, as JSON
+  // text.
+  optional string data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // Required. This identifies the Vendor specific implementation. At most 255
+  // characters.
+  string vendor_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// DataTransferResponse is the answer of the Charging Station.
+message DataTransferResponse {
+  // Required. This indicates the success or failure of the data transfer.
+  ocppapi.ocpp21.types.v1.DataTransferStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. Data without specified length or format, in response to
+  // request. Any JSON value, as JSON text.
+  optional string data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// DeleteCertificateRequest is the request of DeleteCertificate (OCPP 2.1 Part
+// 2, Messages, section 1.21).
+message DeleteCertificateRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required.
+  ocppapi.ocpp21.types.v1.CertificateHashDataType certificate_hash_data = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// DeleteCertificateResponse is the answer of the Charging Station.
+message DeleteCertificateResponse {
+  // Required. Charging Station indicates if it can process the request.
+  ocppapi.ocpp21.types.v1.DeleteCertificateStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetBaseReportRequest is the request of GetBaseReport (OCPP 2.1 Part 2,
+// Messages, section 1.24).
+message GetBaseReportRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The Id of the request.
+  int32 request_id = 2;
+
+  // Required. This field specifies the report base.
+  ocppapi.ocpp21.types.v1.ReportBaseEnumType report_base = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetBaseReportResponse is the answer of the Charging Station.
+message GetBaseReportResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetChargingProfilesRequest is the request of GetChargingProfiles (OCPP 2.1
+// Part 2, Messages, section 1.27).
+message GetChargingProfilesRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Reference identification that is to be used by the Charging
+  // Station in the reportchargingprofilesrequest,
+  // ReportChargingProfilesRequest when provided.
+  int32 request_id = 2;
+
+  // Optional. For which EVSE installed charging profiles SHALL be reported.
+  // If 0, only charging profiles installed on the Charging Station itself
+  // (the grid connection) SHALL be reported. If omitted, all installed
+  // charging profiles SHALL be reported. + Reported charging profiles SHALL
+  // match the criteria in field _chargingProfile_.
+  optional int32 evse_id = 3;
+
+  // Required. A ChargingProfileCriterionType is a filter for charging
+  // profiles to be selected by a GetChargingProfilesRequest.
+  ocppapi.ocpp21.types.v1.ChargingProfileCriterionType charging_profile = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetChargingProfilesResponse is the answer of the Charging Station.
+message GetChargingProfilesResponse {
+  // Required. This indicates whether the Charging Station is able to process
+  // this request and will send reportchargingprofilesrequest,
+  // ReportChargingProfilesRequest messages.
+  ocppapi.ocpp21.types.v1.GetChargingProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetCompositeScheduleRequest is the request of GetCompositeSchedule (OCPP
+// 2.1 Part 2, Messages, section 1.28).
+message GetCompositeScheduleRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Length of the requested schedule in seconds.
+  int32 duration = 2;
+
+  // Optional. The unit of measure in which limits and setpoints are
+  // expressed.
+  ocppapi.ocpp21.types.v1.ChargingRateUnitEnumType charging_rate_unit = 3;
+
+  // Required. The ID of the EVSE for which the schedule is requested. When
+  // evseid=0, the Charging Station will calculate the expected consumption
+  // for the grid connection.
+  int32 evse_id = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetCompositeScheduleResponse is the answer of the Charging Station.
+message GetCompositeScheduleResponse {
+  // Required. Accepted or rejected the request.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional.
+  CompositeScheduleType schedule = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// GetConfigurationRequest is GetConfiguration.req (OCPP 1.6, section 6.23).
+message GetConfigurationRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The keys to get (each a CiString50). Empty asks for every key.
+  repeated string key = 2;
+}
+
+// GetConfigurationResponse is GetConfiguration.conf (OCPP 1.6, section
+// 6.24).
+message GetConfigurationResponse {
+  // Optional. The requested, known configuration keys.
+  repeated KeyValue configuration_key = 1;
+
+  // Optional. The requested keys that are unknown (each a CiString50).
+  repeated string unknown_key = 2;
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// GetDERControlRequest is the request of GetDERControl (OCPP 2.1 Part 2,
+// Messages, section 1.29).
+message GetDERControlRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. RequestId to be used in ReportDERControlRequest.
+  int32 request_id = 2;
+
+  // Optional. True: get a default DER control. False: get a scheduled
+  // control.
+  optional bool is_default = 3;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.DERControlEnumType control_type = 4;
+
+  // Optional. Id of setting to get. When omitted all settings for
+  // _controlType_ are retrieved. At most 36 characters.
+  optional string control_id = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetDERControlResponse is the answer of the Charging Station.
+message GetDERControlResponse {
+  // Required. Result of operation.
+  ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetDiagnosticsRequest is GetDiagnostics.req (OCPP 1.6, section 6.25).
+message GetDiagnosticsRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The location (directory) where the diagnostics file shall be
+  // uploaded to (anyURI).
+  string location = 2;
+
+  // Optional. How many times the Charge Point must retry to upload the
+  // diagnostics before giving up (errata v4.0, item 3.50).
+  optional int32 retries = 3;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  optional int32 retry_interval = 4;
+
+  // Optional. The date and time of the oldest logging information to
+  // include.
+  google.protobuf.Timestamp start_time = 5;
+
+  // Optional. The date and time of the latest logging information to
+  // include.
+  google.protobuf.Timestamp stop_time = 6;
+}
+
+// GetDiagnosticsResponse is GetDiagnostics.conf (OCPP 1.6, section 6.26).
+message GetDiagnosticsResponse {
+  // Optional. The name of the file that will be uploaded (CiString255). Not
+  // sent when no diagnostic information is available.
+  optional string file_name = 1;
+
+  // The messages as they went over the wire.
+  Exchange exchange = 2;
+}
+
+// GetDisplayMessagesRequest is the request of GetDisplayMessages (OCPP 2.1
+// Part 2, Messages, section 1.30).
+message GetDisplayMessagesRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. If provided the Charging Station shall return Display Messages
+  // of the given ids. This field SHALL NOT contain more ids than set in
+  // NumberOfDisplayMessages.maxLimit.
+  repeated int32 id = 2;
+
+  // Required. The Id of this request.
+  int32 request_id = 3;
+
+  // Optional. With what priority should this message be shown.
+  ocppapi.ocpp21.types.v1.MessagePriorityEnumType priority = 4;
+
+  // Optional. During what state should this message be shown. When omitted
+  // this message should be shown in any state of the Charging Station.
+  ocppapi.ocpp21.types.v1.MessageStateEnumType state = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetDisplayMessagesResponse is the answer of the Charging Station.
+message GetDisplayMessagesResponse {
+  // Required. Indicates if the Charging Station has Display Messages that
+  // match the request criteria in the GetDisplayMessagesRequest.
+  ocppapi.ocpp21.types.v1.GetDisplayMessagesStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetInstalledCertificateIdsRequest is the request of
+// GetInstalledCertificateIds (OCPP 2.1 Part 2, Messages, section 1.31).
+message GetInstalledCertificateIdsRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Indicates the type of certificates requested. When omitted, all
+  // certificate types are requested.
+  repeated ocppapi.ocpp21.types.v1.GetCertificateIdUseEnumType certificate_type = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetInstalledCertificateIdsResponse is the answer of the Charging Station.
+message GetInstalledCertificateIdsResponse {
+  // Required. Charging Station indicates if it can process the request.
+  ocppapi.ocpp21.types.v1.GetInstalledCertificateStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional.
+  repeated ocppapi.ocpp21.types.v1.CertificateHashDataChainType certificate_hash_data_chain = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// GetLocalListVersionRequest is the request of GetLocalListVersion (OCPP 2.1
+// Part 2, Messages, section 1.32).
+message GetLocalListVersionRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetLocalListVersionResponse is the answer of the Charging Station.
+message GetLocalListVersionResponse {
+  // Required. This contains the current version number of the local
+  // authorization list in the Charging Station.
+  int32 version_number = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// GetLogRequest is the request of GetLog (OCPP 2.1 Part 2, Messages, section
+// 1.33).
+message GetLogRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Generic class for the configuration of logging entries.
+  ocppapi.ocpp21.types.v1.LogParametersType log = 2;
+
+  // Required. This contains the type of log file that the Charging Station
+  // should send.
+  ocppapi.ocpp21.types.v1.LogEnumType log_type = 3;
+
+  // Required. The Id of this request.
+  int32 request_id = 4;
+
+  // Optional. This specifies how many times the Charging Station must retry
+  // to upload the log before giving up. If this field is not present, it is
+  // left to Charging Station to decide how many times it wants to retry. If
+  // the value is 0, it means: no retries.
+  optional int32 retries = 5;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  // If this field is not present, it is left to Charging Station to decide
+  // how long to wait between attempts.
+  optional int32 retry_interval = 6;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 7 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetLogResponse is the answer of the Charging Station.
+message GetLogResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.LogStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. This contains the name of the log file that will be uploaded.
+  // This field is not present when no logging information is available. At
+  // most 255 characters.
+  optional string filename = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// GetMonitoringReportRequest is the request of GetMonitoringReport (OCPP 2.1
+// Part 2, Messages, section 1.34).
+message GetMonitoringReportRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Class to report components, variables and variable attributes
+  // and characteristics.
+  repeated ocppapi.ocpp21.types.v1.ComponentVariableType component_variable = 2;
+
+  // Required. The Id of the request.
+  int32 request_id = 3;
+
+  // Optional. This field contains criteria for components for which a
+  // monitoring report is requested. At most 3 items.
+  repeated ocppapi.ocpp21.types.v1.MonitoringCriterionEnumType monitoring_criteria = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetMonitoringReportResponse is the answer of the Charging Station.
+message GetMonitoringReportResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetPeriodicEventStreamRequest is the request of GetPeriodicEventStream
+// (OCPP 2.1 Part 2, Messages, section 1.35).
+message GetPeriodicEventStreamRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetPeriodicEventStreamResponse is the answer of the Charging Station.
+message GetPeriodicEventStreamResponse {
+  // Optional.
+  repeated ocppapi.ocpp21.types.v1.ConstantStreamDataType constant_stream_data = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// GetReportRequest is the request of GetReport (OCPP 2.1 Part 2, Messages,
+// section 1.36).
+message GetReportRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Class to report components, variables and variable attributes
+  // and characteristics.
+  repeated ocppapi.ocpp21.types.v1.ComponentVariableType component_variable = 2;
+
+  // Required. The Id of the request.
+  int32 request_id = 3;
+
+  // Optional. This field contains criteria for components for which a report
+  // is requested. At most 4 items.
+  repeated ocppapi.ocpp21.types.v1.ComponentCriterionEnumType component_criteria = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetReportResponse is the answer of the Charging Station.
+message GetReportResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetTariffsRequest is the request of GetTariffs (OCPP 2.1 Part 2, Messages,
+// section 1.37).
+message GetTariffsRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. EVSE id to get tariff from. When _evseId_ = 0, this gets
+  // tariffs from all EVSEs.
+  int32 evse_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetTariffsResponse is the answer of the Charging Station.
+message GetTariffsResponse {
+  // Required. Status of operation.
+  ocppapi.ocpp21.types.v1.TariffGetStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. Shows assignment of tariffs to EVSE or IdToken.
+  repeated ocppapi.ocpp21.types.v1.TariffAssignmentType tariff_assignments = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// GetTransactionStatusRequest is the request of GetTransactionStatus (OCPP
+// 2.1 Part 2, Messages, section 1.38).
+message GetTransactionStatusRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. The Id of the transaction for which the status is requested. At
+  // most 36 characters.
+  optional string transaction_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetTransactionStatusResponse is the answer of the Charging Station.
+message GetTransactionStatusResponse {
+  // Optional. Whether the transaction is still ongoing.
+  optional bool ongoing_indicator = 1;
+
+  // Required. Whether there are still message to be delivered.
+  bool messages_in_queue = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// GetVariablesRequest is the request of GetVariables (OCPP 2.1 Part 2,
+// Messages, section 1.39).
+message GetVariablesRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Class to hold parameters for GetVariables request.
+  repeated ocppapi.ocpp21.types.v1.GetVariableDataType get_variable_data = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// GetVariablesResponse is the answer of the Charging Station.
+message GetVariablesResponse {
+  // Required. Class to hold results of GetVariables request.
+  repeated ocppapi.ocpp21.types.v1.GetVariableResultType get_variable_result = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// InstallCertificateRequest is the request of InstallCertificate (OCPP 2.1
+// Part 2, Messages, section 1.41).
+message InstallCertificateRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Indicates the certificate type that is sent.
+  ocppapi.ocpp21.types.v1.InstallCertificateUseEnumType certificate_type = 2;
+
+  // Required. A PEM encoded X.509 certificate. At most 10000 characters.
+  string certificate = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// InstallCertificateResponse is the answer of the Charging Station.
+message InstallCertificateResponse {
+  // Required. Charging Station indicates if installation was successful.
+  ocppapi.ocpp21.types.v1.InstallCertificateStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// NotifyAllowedEnergyTransferRequest is the request of
+// NotifyAllowedEnergyTransfer (OCPP 2.1 Part 2, Messages, section 1.44).
+message NotifyAllowedEnergyTransferRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The transaction for which the allowed energy transfer is
+  // allowed. At most 36 characters.
+  string transaction_id = 2;
+
+  // Required. Modes of energy transfer that are accepted by CSMS.
+  repeated ocppapi.ocpp21.types.v1.EnergyTransferModeEnumType allowed_energy_transfer = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// NotifyAllowedEnergyTransferResponse is the answer of the Charging Station.
+message NotifyAllowedEnergyTransferResponse {
+  // Required.
+  ocppapi.ocpp21.types.v1.NotifyAllowedEnergyTransferStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// RequestBatterySwapRequest is the request of RequestBatterySwap (OCPP 2.1
+// Part 2, Messages, section 1.65).
+message RequestBatterySwapRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType id_token = 2;
+
+  // Required. Request id to match with BatterySwapRequest.
+  int32 request_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// RequestBatterySwapResponse is the answer of the Charging Station.
+message RequestBatterySwapResponse {
+  // Required. Accepted or rejected the request.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// RequestStartTransactionRequest is the request of RequestStartTransaction
+// (OCPP 2.1 Part 2, Messages, section 1.66).
+message RequestStartTransactionRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Number of the EVSE on which to start the transaction. EvseId
+  // SHALL be 0.
+  optional int32 evse_id = 2;
+
+  // Optional. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType group_id_token = 3;
+
+  // Required. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType id_token = 4;
+
+  // Required. Id given by the server to this start request. The Charging
+  // Station will return this in the transactioneventrequest,
+  // TransactionEventRequest, letting the server know which transaction was
+  // started for this request. Use to start a transaction.
+  int32 remote_start_id = 5;
+
+  // Optional. A ChargingProfile consists of 1 to 3 ChargingSchedules with a
+  // list of ChargingSchedulePeriods, describing the amount of power or
+  // current that can be delivered per time interval.
+  // image::images/ChargingProfile-Simple.png[].
+  ocppapi.ocpp21.types.v1.ChargingProfileType charging_profile = 6;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 7 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// RequestStartTransactionResponse is the answer of the Charging Station.
+message RequestStartTransactionResponse {
+  // Required. Status indicating whether Charging Station accepts the request
+  // to stop a transaction.
+  ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. When the transaction was already started by the Charging
+  // Station before the RequestStartTransactionRequest was received, for
+  // example: cable plugged in first. This contains the transactionId of the
+  // already started transaction. At most 36 characters.
+  optional string transaction_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// RequestStopTransactionRequest is the request of RequestStopTransaction
+// (OCPP 2.1 Part 2, Messages, section 1.67).
+message RequestStopTransactionRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The identifier of the transaction which the Charging Station is
+  // requested to stop. At most 36 characters.
+  string transaction_id = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// RequestStopTransactionResponse is the answer of the Charging Station.
+message RequestStopTransactionResponse {
+  // Required. Status indicating whether Charging Station accepts the request
+  // to stop a transaction.
+  ocppapi.ocpp21.types.v1.RequestStartStopStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ReserveNowRequest is the request of ReserveNow (OCPP 2.1 Part 2, Messages,
+// section 1.69).
+message ReserveNowRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Id of reservation.
+  int32 id = 2;
+
+  // Required. Date and time at which the reservation expires.
+  google.protobuf.Timestamp expiry_date_time = 3;
+
+  // Optional. This field specifies the connector type. Values defined in
+  // Appendix as ConnectorEnumStringType. At most 20 characters.
+  optional string connector_type = 4;
+
+  // Required. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType id_token = 5;
+
+  // Optional. This contains ID of the evse to be reserved.
+  optional int32 evse_id = 6;
+
+  // Optional. Contains a case insensitive identifier to use for the
+  // authorization and the type of authorization to support multiple forms of
+  // identifiers.
+  ocppapi.ocpp21.types.v1.IdTokenType group_id_token = 7;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 8 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ReserveNowResponse is the answer of the Charging Station.
+message ReserveNowResponse {
+  // Required. This indicates the success or failure of the reservation.
+  ocppapi.ocpp21.types.v1.ReserveNowStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// ResetRequest is the request of Reset (OCPP 2.1 Part 2, Messages, section
+// 1.70).
+message ResetRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. This contains the type of reset that the Charging Station or
+  // EVSE should perform.
+  ResetEnumType type = 2;
+
+  // Optional. This contains the ID of a specific EVSE that needs to be reset,
+  // instead of the entire Charging Station.
+  optional int32 evse_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// ResetResponse is the answer of the Charging Station.
+message ResetResponse {
+  // Required. This indicates whether the Charging Station is able to perform
+  // the reset.
+  ocppapi.ocpp21.types.v1.ResetStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SendLocalListRequest is the request of SendLocalList (OCPP 2.1 Part 2,
+// Messages, section 1.72).
+message SendLocalListRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Contains the identifier to use for authorization.
+  repeated ocppapi.ocpp21.types.v1.AuthorizationData local_authorization_list = 2;
+
+  // Required. In case of a full update this is the version number of the full
+  // list. In case of a differential update it is the version number of the
+  // list after the update has been applied.
+  int32 version_number = 3;
+
+  // Required. This contains the type of update (full or differential) of this
+  // request.
+  ocppapi.ocpp21.types.v1.UpdateEnumType update_type = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SendLocalListResponse is the answer of the Charging Station.
+message SendLocalListResponse {
+  // Required. This indicates whether the Charging Station has successfully
+  // received and applied the update of the Local Authorization List.
+  SendLocalListStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetChargingProfileRequest is the request of SetChargingProfile (OCPP 2.1
+// Part 2, Messages, section 1.73).
+message SetChargingProfileRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. For TxDefaultProfile an evseId=0 applies the profile to each
+  // individual evse. For ChargingStationMaxProfile and
+  // ChargingStationExternalConstraints an evseId=0 contains an overal limit
+  // for the whole Charging Station.
+  int32 evse_id = 2;
+
+  // Required. A ChargingProfile consists of 1 to 3 ChargingSchedules with a
+  // list of ChargingSchedulePeriods, describing the amount of power or
+  // current that can be delivered per time interval.
+  // image::images/ChargingProfile-Simple.png[].
+  ocppapi.ocpp21.types.v1.ChargingProfileType charging_profile = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetChargingProfileResponse is the answer of the Charging Station.
+message SetChargingProfileResponse {
+  // Required. Returns whether message was processed successfully.
+  ChargingProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetDERControlRequest is the request of SetDERControl (OCPP 2.1 Part 2,
+// Messages, section 1.75).
+message SetDERControlRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. True if this is a default DER control.
+  bool is_default = 2;
+
+  // Required. Unique id of this control, e.g. UUID. At most 36 characters.
+  string control_id = 3;
+
+  // Required.
+  ocppapi.ocpp21.types.v1.DERControlEnumType control_type = 4;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.DERCurveType curve = 5;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.EnterServiceType enter_service = 6;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.FixedPFType fixed_pf_absorb = 7 [json_name = "fixedPFAbsorb"];
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.FixedPFType fixed_pf_inject = 8 [json_name = "fixedPFInject"];
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.FixedVarType fixed_var = 9;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.FreqDroopType freq_droop = 10;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.GradientType gradient = 11;
+
+  // Optional.
+  ocppapi.ocpp21.types.v1.LimitMaxDischargeType limit_max_discharge = 12;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 13 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetDERControlResponse is the answer of the Charging Station.
+message SetDERControlResponse {
+  // Required. Result of operation.
+  ocppapi.ocpp21.types.v1.DERControlStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. List of controlIds that are superseded as a result of setting
+  // this control. At most 24 items. At most 36 characters.
+  repeated string superseded_ids = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 5;
+}
+
+// SetDefaultTariffRequest is the request of SetDefaultTariff (OCPP 2.1 Part
+// 2, Messages, section 1.74).
+message SetDefaultTariffRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. EVSE that tariff applies to. When _evseId_ = 0, then tarriff
+  // applies to all EVSEs.
+  int32 evse_id = 2;
+
+  // Required. A tariff is described by fields with prices for: energy,
+  // charging time, idle time, fixed fee, reservation time, reservation fixed
+  // fee. + Each of these fields may have (optional) conditions that specify
+  // when a price is applicable. + The _description_ contains a human-readable
+  // explanation of the tariff to be shown to the user. + The other fields are
+  // parameters that define the tariff. These are used by the charging station
+  // to calculate the price.
+  ocppapi.ocpp21.types.v1.TariffType tariff = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetDefaultTariffResponse is the answer of the Charging Station.
+message SetDefaultTariffResponse {
+  // Required.
+  ocppapi.ocpp21.types.v1.TariffSetStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetDisplayMessageRequest is the request of SetDisplayMessage (OCPP 2.1 Part
+// 2, Messages, section 1.76).
+message SetDisplayMessageRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Contains message details, for a message to be displayed on a
+  // Charging Station.
+  ocppapi.ocpp21.types.v1.MessageInfoType message = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetDisplayMessageResponse is the answer of the Charging Station.
+message SetDisplayMessageResponse {
+  // Required. This indicates whether the Charging Station is able to display
+  // the message.
+  ocppapi.ocpp21.types.v1.DisplayMessageStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetMonitoringBaseRequest is the request of SetMonitoringBase (OCPP 2.1 Part
+// 2, Messages, section 1.77).
+message SetMonitoringBaseRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Specify which monitoring base will be set.
+  ocppapi.ocpp21.types.v1.MonitoringBaseEnumType monitoring_base = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetMonitoringBaseResponse is the answer of the Charging Station.
+message SetMonitoringBaseResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.GenericDeviceModelStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetMonitoringLevelRequest is the request of SetMonitoringLevel (OCPP 2.1
+// Part 2, Messages, section 1.78).
+message SetMonitoringLevelRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The Charging Station SHALL only report events with a severity
+  // number lower than or equal to this severity. The severity range is 0-9,
+  // with 0 as the highest and 9 as the lowest severity level. The severity
+  // levels have the following meaning: + *0-Danger* + Indicates lives are
+  // potentially in danger. Urgent attention is needed and action should be
+  // taken immediately. + *1-Hardware Failure* + Indicates that the Charging
+  // Station is unable to continue regular operations due to Hardware issues.
+  // Action is required. + *2-System Failure* + Indicates that the Charging
+  // Station is unable to continue regular operations due to software or minor
+  // hardware issues. Action is required. + *3-Critical* + Indicates a
+  // critical error. Action is required. + *4-Error* + Indicates a non-urgent
+  // error. Action is required. + *5-Alert* + Indicates an alert event.
+  // Default severity for any type of monitoring event. + *6-Warning* +
+  // Indicates a warning event. Action may be required. + *7-Notice* +
+  // Indicates an unusual event. No immediate action is required. +
+  // *8-Informational* + Indicates a regular operational event. May be used
+  // for reporting, measuring throughput, etc. No action is required. +
+  // *9-Debug* + Indicates information useful to developers for debugging, not
+  // useful during operations.
+  int32 severity = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetMonitoringLevelResponse is the answer of the Charging Station.
+message SetMonitoringLevelResponse {
+  // Required. Accepted or rejected the request.
+  ocppapi.ocpp21.types.v1.GenericStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetNetworkProfileRequest is the request of SetNetworkProfile (OCPP 2.1 Part
+// 2, Messages, section 1.79).
+message SetNetworkProfileRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Slot in which the configuration should be stored.
+  int32 configuration_slot = 2;
+
+  // Required. The NetworkConnectionProfile defines the functional and
+  // technical parameters of a communication link.
+  ocppapi.ocpp21.types.v1.NetworkConnectionProfileType connection_data = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetNetworkProfileResponse is the answer of the Charging Station.
+message SetNetworkProfileResponse {
+  // Required. Result of operation.
+  ocppapi.ocpp21.types.v1.SetNetworkProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// SetVariableMonitoringRequest is the request of SetVariableMonitoring (OCPP
+// 2.1 Part 2, Messages, section 1.80).
+message SetVariableMonitoringRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Class to hold parameters of SetVariableMonitoring request.
+  repeated ocppapi.ocpp21.types.v1.SetMonitoringDataType set_monitoring_data = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetVariableMonitoringResponse is the answer of the Charging Station.
+message SetVariableMonitoringResponse {
+  // Required. Class to hold result of SetVariableMonitoring request.
+  repeated ocppapi.ocpp21.types.v1.SetMonitoringResultType set_monitoring_result = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// SetVariablesRequest is the request of SetVariables (OCPP 2.1 Part 2,
+// Messages, section 1.81).
+message SetVariablesRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required.
+  repeated ocppapi.ocpp21.types.v1.SetVariableDataType set_variable_data = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// SetVariablesResponse is the answer of the Charging Station.
+message SetVariablesResponse {
+  // Required.
+  repeated ocppapi.ocpp21.types.v1.SetVariableResultType set_variable_result = 1;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 3;
+}
+
+// TriggerMessageRequest is the request of TriggerMessage (OCPP 2.1 Part 2,
+// Messages, section 1.85).
+message TriggerMessageRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. Electric Vehicle Supply Equipment.
+  ocppapi.ocpp21.types.v1.EVSEType evse = 2;
+
+  // Required. Type of message to be triggered.
+  MessageTriggerEnumType requested_message = 3;
+
+  // Optional. (2.1) When _requestedMessage_ = `CustomTrigger` this will
+  // trigger sending the corresponding message in field _customTrigger_, if
+  // supported by Charging Station. At most 50 characters.
+  optional string custom_trigger = 4;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 5 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// TriggerMessageResponse is the answer of the Charging Station.
+message TriggerMessageResponse {
+  // Required. Indicates whether the Charging Station will send the requested
+  // notification or not.
+  ocppapi.ocpp21.types.v1.TriggerMessageStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// UnlockConnectorRequest is the request of UnlockConnector (OCPP 2.1 Part 2,
+// Messages, section 1.86).
+message UnlockConnectorRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. This contains the identifier of the EVSE for which a connector
+  // needs to be unlocked.
+  int32 evse_id = 2;
+
+  // Required. This contains the identifier of the connector that needs to be
+  // unlocked.
+  int32 connector_id = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// UnlockConnectorResponse is the answer of the Charging Station.
+message UnlockConnectorResponse {
+  // Required. This indicates whether the Charging Station has unlocked the
+  // connector.
+  UnlockStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// UpdateDynamicScheduleRequest is the request of UpdateDynamicSchedule (OCPP
+// 2.1 Part 2, Messages, section 1.88).
+message UpdateDynamicScheduleRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. Id of charging profile to update.
+  int32 charging_profile_id = 2;
+
+  // Required. Updates to a ChargingSchedulePeriodType for dynamic charging
+  // profiles.
+  ocppapi.ocpp21.types.v1.ChargingScheduleUpdateType schedule_update = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// UpdateDynamicScheduleResponse is the answer of the Charging Station.
+message UpdateDynamicScheduleResponse {
+  // Required. Returns whether message was processed successfully.
+  ChargingProfileStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// UpdateFirmwareRequest is the request of UpdateFirmware (OCPP 2.1 Part 2,
+// Messages, section 1.89).
+message UpdateFirmwareRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Optional. This specifies how many times Charging Station must retry to
+  // download the firmware before giving up. If this field is not present, it
+  // is left to Charging Station to decide how many times it wants to retry.
+  // If the value is 0, it means: no retries.
+  optional int32 retries = 2;
+
+  // Optional. The interval in seconds after which a retry may be attempted.
+  // If this field is not present, it is left to Charging Station to decide
+  // how long to wait between attempts.
+  optional int32 retry_interval = 3;
+
+  // Required. The Id of this request.
+  int32 request_id = 4;
+
+  // Required. Represents a copy of the firmware that can be loaded/updated on
+  // the Charging Station.
+  ocppapi.ocpp21.types.v1.FirmwareType firmware = 5;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 6 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// UpdateFirmwareResponse is the answer of the Charging Station.
+message UpdateFirmwareResponse {
+  // Required. This field indicates whether the Charging Station was able to
+  // accept the request.
+  ocppapi.ocpp21.types.v1.UpdateFirmwareStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// UsePriorityChargingRequest is the request of UsePriorityCharging (OCPP 2.1
+// Part 2, Messages, section 1.90).
+message UsePriorityChargingRequest {
+  // Required. The Charging Station identity (Part 4, section 3.1.1).
+  string station_id = 1;
+
+  // Required. The transaction for which priority charging is requested. At
+  // most 36 characters.
+  string transaction_id = 2;
+
+  // Required. True to request priority charging. False to request stopping
+  // priority charging.
+  bool activate = 3;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+}
+
+// UsePriorityChargingResponse is the answer of the Charging Station.
+message UsePriorityChargingResponse {
+  // Required. Result of the request.
+  ocppapi.ocpp21.types.v1.PriorityChargingStatusEnumType status = 1;
+
+  // Optional. Element providing more information about the status.
+  ocppapi.ocpp21.types.v1.StatusInfoType status_info = 2;
+
+  // Optional. A CustomDataType, as JSON text.
+  optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
+
+  // The messages as they went over the wire.
+  Exchange exchange = 4;
+}
+
+// CallError is the detail of an ABORTED status: the CALLERROR that the
+// Charging Station sent (Part 4, section 4.2.3).
+message CallError {
+  // The error code (Part 4, section 4.3), for example "NotSupported".
+  string error_code = 1;
+
+  // The error description. Empty when the Charging Station gave none.
+  string error_description = 2;
+
+  // The error details, a JSON object as text. "{}" when there are none.
+  string error_details = 3;
+}
+
+// KeyValue is one configuration key in GetConfiguration.conf (OCPP 1.6,
+// section 7.29).
+message KeyValue {
+  // Required. The name of the key (CiString50).
+  string key = 1;
+
+  // Required. False if the value can be set with ChangeConfiguration.
+  bool readonly = 2;
+
+  // Optional. The value of the key (CiString500). Not sent when the key is
+  // known but its value is not set.
+  optional string value = 3;
+}
+
+// ConfigurationStatus is the status in ChangeConfiguration.conf (OCPP 1.6,
+// section 7.22).
+enum ConfigurationStatus {
+  // Not a spec value.
+  CONFIGURATION_STATUS_UNSPECIFIED = 0;
+  // Configuration key is supported and setting has been changed.
+  CONFIGURATION_STATUS_ACCEPTED = 1 [(ocppapi.ocpp21.types.v1.spec_value) = "Accepted"];
+  // Configuration key is supported, but setting could not be changed.
+  CONFIGURATION_STATUS_REJECTED = 2 [(ocppapi.ocpp21.types.v1.spec_value) = "Rejected"];
+  // Configuration key is supported and setting has been changed, but change
+  // will be available after reboot.
+  CONFIGURATION_STATUS_REBOOT_REQUIRED = 3 [(ocppapi.ocpp21.types.v1.spec_value) = "RebootRequired"];
+  // Configuration key is not supported.
+  CONFIGURATION_STATUS_NOT_SUPPORTED = 4 [(ocppapi.ocpp21.types.v1.spec_value) = "NotSupported"];
+}

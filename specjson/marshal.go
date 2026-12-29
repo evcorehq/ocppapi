@@ -1,0 +1,181 @@
+package specjson
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/evcorehq/ocppapi/internal/specoption"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/known/timestamppb"
+)
+
+var (
+	errEnum = errors.New("not a value of the enumeration")
+	errKind = errors.New("no JSON form for the type")
+	errJSON = errors.New("not a JSON value")
+)
+
+// failed names the package in an error.
+func failed(err error) error {
+	return fmt.Errorf("specjson: %w", err)
+}
+
+// Marshal returns the message as JSON, in the form of the spec. It leaves out a
+// field that is not set and an enumeration value UNSPECIFIED. A required
+// number, text or boolean is always there. So is a list outside the messages of
+// the spec, such as a page of transactions.
+func Marshal(message proto.Message) ([]byte, error) {
+	reflected := message.ProtoReflect()
+
+	if !isSpec(reflected.Descriptor()) {
+		options := new(protojson.MarshalOptions)
+		options.EmitUnpopulated = true
+
+		encoded, err := options.Marshal(message)
+		if err != nil {
+			return nil, failed(err)
+		}
+
+		return encoded, nil
+	}
+
+	object, err := toObject(reflected)
+	if err != nil {
+		return nil, failed(err)
+	}
+
+	var text bytes.Buffer
+
+	// The text of a station stays as it is: no escape of "<" and "&".
+	encoder := json.NewEncoder(&text)
+	encoder.SetEscapeHTML(false)
+
+	err = encoder.Encode(object)
+	if err != nil {
+		return nil, failed(err)
+	}
+
+	return bytes.TrimSuffix(text.Bytes(), []byte("\n")), nil
+}
+
+func toObject(message protoreflect.Message) (map[string]any, error) {
+	object := make(map[string]any)
+	fields := message.Descriptor().Fields()
+
+	for index := range fields.Len() {
+		field := fields.Get(index)
+		if omitted(message, field) {
+			continue
+		}
+
+		value, err := toField(message.Get(field), field)
+		if err != nil {
+			return nil, inField(field.JSONName(), err)
+		}
+
+		object[field.JSONName()] = value
+	}
+
+	return object, nil
+}
+
+// omitted reports whether the JSON leaves out the field.
+func omitted(
+	message protoreflect.Message,
+	field protoreflect.FieldDescriptor,
+) bool {
+	if message.Has(field) {
+		return false
+	}
+
+	if !field.IsList() {
+		return mayOmit(field)
+	}
+
+	parent := string(message.Descriptor().FullName())
+
+	// The lists of the spec have at least one item when they are there.
+	return strings.HasPrefix(parent, versionAPIs) ||
+		strings.HasPrefix(parent, commandAPI)
+}
+
+func toField(
+	value protoreflect.Value,
+	field protoreflect.FieldDescriptor,
+) (any, error) {
+	if !field.IsList() {
+		return toValue(value, field)
+	}
+
+	list := value.List()
+	items := make([]any, list.Len())
+
+	for index := range items {
+		item, err := toValue(list.Get(index), field)
+		if err != nil {
+			return nil, inItem(index, err)
+		}
+
+		items[index] = item
+	}
+
+	return items, nil
+}
+
+// toValue returns one value as json.Marshal takes it.
+func toValue(
+	value protoreflect.Value,
+	field protoreflect.FieldDescriptor,
+) (any, error) {
+	switch field.Kind() { //nolint:exhaustive // the kinds of the protos
+	case protoreflect.MessageKind:
+		return toMessage(value.Message())
+	case protoreflect.EnumKind:
+		return toEnum(field.Enum(), value.Enum())
+	case protoreflect.StringKind:
+		return toText(value.String(), field)
+	case protoreflect.BoolKind, protoreflect.Int32Kind,
+		protoreflect.Uint32Kind:
+		return value.Interface(), nil
+	default:
+		return nil, fmt.Errorf("%w %s", errKind, field.Kind())
+	}
+}
+
+func toMessage(message protoreflect.Message) (any, error) {
+	if at, ok := message.Interface().(*timestamppb.Timestamp); ok {
+		return at.AsTime().Format(time.RFC3339Nano), nil
+	}
+
+	return toObject(message)
+}
+
+func toText(text string, field protoreflect.FieldDescriptor) (any, error) {
+	if !specoption.IsDecimal(field) && !specoption.IsJSON(field) {
+		return text, nil
+	}
+
+	if !json.Valid([]byte(text)) {
+		return nil, errJSON
+	}
+
+	return json.RawMessage(text), nil
+}
+
+func toEnum(
+	enum protoreflect.EnumDescriptor,
+	number protoreflect.EnumNumber,
+) (string, error) {
+	value := enum.Values().ByNumber(number)
+	if value == nil {
+		return "", fmt.Errorf("%w: %d", errEnum, number)
+	}
+
+	return textOf(value), nil
+}

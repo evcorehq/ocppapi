@@ -8,6 +8,37 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- One Command, one Events and one Data API serve every OCPP version. The
+  packages `command`, `events` and `data` replace the services of
+  `ocpp16`, `ocpp201` and `ocpp21`. The engine knows the version of a station
+  from its WebSocket connection, so a caller never gives it.
+- The REST paths have no version: `/v1/stations/{station_id}/commands/{message}`,
+  `/state`, `/variables`, `/transactions` and `/v1/events`. 74 operations
+  replace 144.
+- The JSON of REST and MCP has the values of the spec, for example `OnIdle` and
+  not `RESET_ENUM_TYPE_ON_IDLE`. A decimal is a number.
+- A command that the version of the station does not have is
+  `FAILED_PRECONDITION`. Before, it was `UNAVAILABLE`.
+- The operation ids and the MCP tools have no version: `Reset`, not
+  `ocpp16_Reset`.
+- `GetChargePoint` and `GetChargingStation` are now `GetState`.
+- The fields `event_id`, `station_id` and `received_at` moved from the event of
+  each version to the shared event. Events that the engine stored before stay
+  readable.
+
+### Features
+
+- Package `translate` puts a request in the form of the OCPP version of the
+  station, and the answer in the form of the API. Each rule follows the text of
+  the spec. It refuses what a version cannot express, and names the field.
+- The response of each command shows the CALL and the CALLRESULT as they went
+  over the wire, in `exchange`.
+- Package `specjson` writes and reads the messages of the APIs as the JSON of
+  the spec.
+- On OCPP 1.6, `Immediate` is another name of the reset type `Soft`.
+
 ### Bug Fixes
 
 - The website shows its whole menu on a phone. Before, half of the links were
@@ -19,6 +50,8 @@ with the section names of Conventional Changelog. The project follows
 
 ### Build System
 
+- `make proto-check` accepts a breaking change of a proto when a commit declares
+  it, as the API diff does.
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
   files that it releases.
 - The workflow Weekly is now Full tests, and Weekly Security is now Security.

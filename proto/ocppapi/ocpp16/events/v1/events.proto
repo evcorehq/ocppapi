@@ -7,52 +7,15 @@ import "ocppapi/ocpp16/types/v1/types.proto";
 
 option go_package = "github.com/evcorehq/ocppapi/ocpp16/events;events";
 
-// EventsService is the Events API of OCPP 1.6. The CSMS calls Subscribe and
-// gets what the Charge Points reported, as events, in the order the engine
-// stored them.
+// Event is one fact that a Charge Point reported, in the form of OCPP 1.6.
+// The Events API sends it in ocppapi.events.v1.Event, which has its id, the
+// station and the time.
 //
-// Each event carries the fields of the .req message that the Charge Point
-// sent, as the Charge Point sent them, and the answer that the engine sent
-// back where there is one. The engine stores an event in the same step as
-// the state change (outbox), so no reported fact is lost.
-//
-// Delivery is at least once. A CSMS that reconnects passes the id of the
-// last event it handled, and the engine sends every event after it. The CSMS
-// can see an event twice and must apply it only once, by its event_id.
-service EventsService {
-  // Subscribe streams the events after SubscribeRequest.after_event_id, in
-  // order, then every new event as it happens. The stream ends only when
-  // the CSMS cancels it or the engine stops.
-  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
-}
-
-// SubscribeRequest starts an event stream.
-message SubscribeRequest {
-  // The event_id of the last event the CSMS handled. The stream starts with
-  // the event after it. Empty starts with the oldest event the engine keeps.
-  // The engine keeps every event.
-  string after_event_id = 1;
-}
-
-// SubscribeResponse carries one event of the stream.
-message SubscribeResponse {
-  // The event.
-  Event event = 1;
-}
-
-// Event is one fact that a Charge Point reported.
+// Each event carries the request as the Charge Point sent it, and the
+// answer that the engine sent back where the answer says something.
 message Event {
-  // The id of the event. Unique and opaque. The CSMS passes it back in
-  // SubscribeRequest.after_event_id, and uses it to apply an event only
-  // once.
-  string event_id = 1;
-
-  // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
-  string station_id = 2;
-
-  // When the engine received the message. The time the Charge Point gave,
-  // where the spec has one, is in the body.
-  google.protobuf.Timestamp received_at = 3;
+  // The fields of ocppapi.events.v1.Event.
+  reserved 1 to 3;
 
   // The event itself.
   oneof body {
@@ -290,13 +253,13 @@ enum DiagnosticsStatus {
   DIAGNOSTICS_STATUS_UNSPECIFIED = 0;
   // Charge Point is not performing diagnostics related tasks. Only sent after
   // a TriggerMessage.
-  DIAGNOSTICS_STATUS_IDLE = 1;
+  DIAGNOSTICS_STATUS_IDLE = 1 [(ocppapi.ocpp16.types.v1.spec_value) = "Idle"];
   // Diagnostics information has been uploaded.
-  DIAGNOSTICS_STATUS_UPLOADED = 2;
+  DIAGNOSTICS_STATUS_UPLOADED = 2 [(ocppapi.ocpp16.types.v1.spec_value) = "Uploaded"];
   // Uploading of diagnostics failed.
-  DIAGNOSTICS_STATUS_UPLOAD_FAILED = 3;
+  DIAGNOSTICS_STATUS_UPLOAD_FAILED = 3 [(ocppapi.ocpp16.types.v1.spec_value) = "UploadFailed"];
   // File is being uploaded.
-  DIAGNOSTICS_STATUS_UPLOADING = 4;
+  DIAGNOSTICS_STATUS_UPLOADING = 4 [(ocppapi.ocpp16.types.v1.spec_value) = "Uploading"];
 }
 
 // DiagnosticsStatusNotification is DiagnosticsStatusNotification.req (OCPP
@@ -312,20 +275,20 @@ enum FirmwareStatus {
   // Not a spec value.
   FIRMWARE_STATUS_UNSPECIFIED = 0;
   // New firmware has been downloaded by Charge Point.
-  FIRMWARE_STATUS_DOWNLOADED = 1;
+  FIRMWARE_STATUS_DOWNLOADED = 1 [(ocppapi.ocpp16.types.v1.spec_value) = "Downloaded"];
   // Charge point failed to download firmware.
-  FIRMWARE_STATUS_DOWNLOAD_FAILED = 2;
+  FIRMWARE_STATUS_DOWNLOAD_FAILED = 2 [(ocppapi.ocpp16.types.v1.spec_value) = "DownloadFailed"];
   // Firmware is being downloaded.
-  FIRMWARE_STATUS_DOWNLOADING = 3;
+  FIRMWARE_STATUS_DOWNLOADING = 3 [(ocppapi.ocpp16.types.v1.spec_value) = "Downloading"];
   // Charge Point is not performing firmware update related tasks. Only sent
   // after a TriggerMessage.
-  FIRMWARE_STATUS_IDLE = 4;
+  FIRMWARE_STATUS_IDLE = 4 [(ocppapi.ocpp16.types.v1.spec_value) = "Idle"];
   // Installation of new firmware has failed.
-  FIRMWARE_STATUS_INSTALLATION_FAILED = 5;
+  FIRMWARE_STATUS_INSTALLATION_FAILED = 5 [(ocppapi.ocpp16.types.v1.spec_value) = "InstallationFailed"];
   // Firmware is being installed.
-  FIRMWARE_STATUS_INSTALLING = 6;
+  FIRMWARE_STATUS_INSTALLING = 6 [(ocppapi.ocpp16.types.v1.spec_value) = "Installing"];
   // New firmware has successfully been installed in charge point.
-  FIRMWARE_STATUS_INSTALLED = 7;
+  FIRMWARE_STATUS_INSTALLED = 7 [(ocppapi.ocpp16.types.v1.spec_value) = "Installed"];
 }
 
 // FirmwareStatusNotification is FirmwareStatusNotification.req (OCPP 1.6,
@@ -357,20 +320,20 @@ enum UploadLogStatusEnumType {
   UPLOAD_LOG_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
   // A badly formatted packet or other protocol incompatibility was
   // detected.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE = 1;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_BAD_MESSAGE = 1 [(ocppapi.ocpp16.types.v1.spec_value) = "BadMessage"];
   // The Charge Point is not uploading a log file. Idle SHALL only be used
   // when the message was triggered by a ExtendedTriggerMessage.req.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE = 2;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_IDLE = 2 [(ocppapi.ocpp16.types.v1.spec_value) = "Idle"];
   // The server does not support the operation.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION = 3;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_NOT_SUPPORTED_OPERATION = 3 [(ocppapi.ocpp16.types.v1.spec_value) = "NotSupportedOperation"];
   // Insufficient permissions to perform the operation.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED = 4;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_PERMISSION_DENIED = 4 [(ocppapi.ocpp16.types.v1.spec_value) = "PermissionDenied"];
   // File has been uploaded successfully.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED = 5;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADED = 5 [(ocppapi.ocpp16.types.v1.spec_value) = "Uploaded"];
   // Failed to upload the requested file.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE = 6;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOAD_FAILURE = 6 [(ocppapi.ocpp16.types.v1.spec_value) = "UploadFailure"];
   // File is being uploaded.
-  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING = 7;
+  UPLOAD_LOG_STATUS_ENUM_TYPE_UPLOADING = 7 [(ocppapi.ocpp16.types.v1.spec_value) = "Uploading"];
 }
 
 // LogStatusNotification is LogStatusNotification.req (OCPP 1.6 Security
@@ -390,42 +353,42 @@ enum FirmwareStatusEnumType {
   // Not a spec value.
   FIRMWARE_STATUS_ENUM_TYPE_UNSPECIFIED = 0;
   // Intermediate state. New firmware has been downloaded by Charge Point.
-  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED = 1;
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADED = 1 [(ocppapi.ocpp16.types.v1.spec_value) = "Downloaded"];
   // Failure end state. Charge Point failed to download firmware.
-  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED = 2;
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_FAILED = 2 [(ocppapi.ocpp16.types.v1.spec_value) = "DownloadFailed"];
   // Intermediate state. Firmware is being downloaded.
-  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING = 3;
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOADING = 3 [(ocppapi.ocpp16.types.v1.spec_value) = "Downloading"];
   // Intermediate state. Downloading of new firmware has been scheduled.
-  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED = 4;
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_SCHEDULED = 4 [(ocppapi.ocpp16.types.v1.spec_value) = "DownloadScheduled"];
   // Intermediate state. Downloading has been paused.
-  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED = 5;
+  FIRMWARE_STATUS_ENUM_TYPE_DOWNLOAD_PAUSED = 5 [(ocppapi.ocpp16.types.v1.spec_value) = "DownloadPaused"];
   // Charge Point is not performing firmware update related tasks. Status
   // Idle SHALL only be used as in a SignedFirmwareStatusNotification.req
   // that was triggered by ExtendedTriggerMessage.req.
-  FIRMWARE_STATUS_ENUM_TYPE_IDLE = 6;
+  FIRMWARE_STATUS_ENUM_TYPE_IDLE = 6 [(ocppapi.ocpp16.types.v1.spec_value) = "Idle"];
   // Failure end state. Installation of new firmware has failed.
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED = 7;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLATION_FAILED = 7 [(ocppapi.ocpp16.types.v1.spec_value) = "InstallationFailed"];
   // Intermediate state. Firmware is being installed.
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALLING = 8;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLING = 8 [(ocppapi.ocpp16.types.v1.spec_value) = "Installing"];
   // Successful end state. New firmware has successfully been installed in
   // Charge Point.
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALLED = 9;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALLED = 9 [(ocppapi.ocpp16.types.v1.spec_value) = "Installed"];
   // Intermediate state. Charge Point is about to reboot to activate new
   // firmware. This status MAY be omitted if a reboot is an integral part of
   // the installation and cannot be reported separately.
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING = 10;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_REBOOTING = 10 [(ocppapi.ocpp16.types.v1.spec_value) = "InstallRebooting"];
   // Intermediate state. Installation of the downloaded firmware is
   // scheduled to take place on installDateTime given in
   // SignedUpdateFirmware.req.
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED = 11;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_SCHEDULED = 11 [(ocppapi.ocpp16.types.v1.spec_value) = "InstallScheduled"];
   // Failure end state. Verification of the new firmware (e.g. using a
   // checksum or some other means) has failed and installation will not
   // proceed. (Final failure state).
-  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED = 12;
+  FIRMWARE_STATUS_ENUM_TYPE_INSTALL_VERIFICATION_FAILED = 12 [(ocppapi.ocpp16.types.v1.spec_value) = "InstallVerificationFailed"];
   // Failure end state. The firmware signature is not valid.
-  FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE = 13;
+  FIRMWARE_STATUS_ENUM_TYPE_INVALID_SIGNATURE = 13 [(ocppapi.ocpp16.types.v1.spec_value) = "InvalidSignature"];
   // Intermediate state. Provide signature successfully verified.
-  FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED = 14;
+  FIRMWARE_STATUS_ENUM_TYPE_SIGNATURE_VERIFIED = 14 [(ocppapi.ocpp16.types.v1.spec_value) = "SignatureVerified"];
 }
 
 // SignedFirmwareStatusNotification is SignedFirmwareStatusNotification.req

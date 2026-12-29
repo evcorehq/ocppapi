@@ -156,6 +156,8 @@ func newPage(
 }
 
 // pages returns the pages of the site, in the order of the menu.
+//
+//nolint:funlen // one entry for each page
 func pages() []page {
 	return []page{
 		{
@@ -182,6 +184,24 @@ func pages() []page {
 			Template: protoTemplate,
 			Packages: []protoreflect.FullName{"admin.v1"},
 		},
+		{
+			File:  "commands.html",
+			Title: "Command API",
+			Label: "Commands",
+			Summary: "Send an operation to a station of any OCPP version, " +
+				"over gRPC.",
+			Template: protoTemplate,
+			Packages: []protoreflect.FullName{"command.v1"},
+		},
+		{
+			File:  "reports.html",
+			Title: "Events and Data APIs",
+			Label: "Events and data",
+			Summary: "Follow and read what the stations report, " +
+				"over gRPC.",
+			Template: protoTemplate,
+			Packages: []protoreflect.FullName{"events.v1", "data.v1"},
+		},
 		version("ocpp16", "1.6", typesPackage),
 		version("ocpp201", "2.0.1", "messages", typesPackage),
 		version("ocpp21", "2.1", "messages", typesPackage),
@@ -204,27 +224,36 @@ func pages() []page {
 	}
 }
 
-// version returns the page of the gRPC APIs of an OCPP version. shared are the
-// packages that its APIs share.
+// version returns the page of what belongs to one OCPP version. shared are the
+// packages that its Decider API and its reports share.
 func version(name, number string, shared ...string) page {
-	apis := slices.Concat(
-		[]string{"command", "events", "data", "decider"}, shared,
-	)
-	packages := make([]protoreflect.FullName, len(apis))
+	parts := slices.Concat([]string{"decider", "events", "data"}, shared)
+	packages := make([]protoreflect.FullName, len(parts))
 
-	for index, api := range apis {
-		packages[index] = protoreflect.FullName(name + separator + api + ".v1")
+	for index, part := range parts {
+		packages[index] = protoreflect.FullName(name + separator + part + ".v1")
 	}
 
 	return page{
 		File:  name + ".html",
-		Title: "OCPP " + number + " APIs",
+		Title: "OCPP " + number,
 		Label: "OCPP " + number,
-		Summary: "The Command, Events, Data and Decider APIs of OCPP " +
-			number + ", over gRPC.",
+		Summary: "The Decider API of OCPP " + number +
+			", and the form of its events, state and transactions.",
 		Template: protoTemplate,
 		Packages: packages,
 	}
+}
+
+// fileOf returns the page that shows a proto package, and "" when none does.
+func fileOf(name protoreflect.FullName) string {
+	for _, entry := range pages() {
+		if slices.Contains(entry.Packages, name) {
+			return entry.File
+		}
+	}
+
+	return ""
 }
 
 // newTools returns the MCP tools with their arguments.
@@ -276,11 +305,8 @@ func newArguments(text json.RawMessage) ([]argument, error) {
 // Page returns the address of the gRPC method that the tool calls.
 func (t tool) Page() string {
 	name := strings.TrimPrefix(t.Method, "/"+root)
-	service, _, _ := strings.Cut(name, separator)
+	service, _, _ := strings.Cut(name, "/")
+	parent := protoreflect.FullName(service).Parent()
 
-	if service == "admin" {
-		service = "administration"
-	}
-
-	return service + ".html#" + strings.ReplaceAll(name, "/", separator)
+	return fileOf(parent) + "#" + strings.ReplaceAll(name, "/", separator)
 }

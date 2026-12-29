@@ -1,7 +1,6 @@
-// Package events is the Events API of OCPP 2.0.1. The CSMS calls
-// [EventsServiceClient.Subscribe] and gets what the Charging Stations
-// reported, as a stream of [Event] values, in the order the engine stored
-// them.
+// Package events holds what a Charging Station of OCPP 2.0.1 reports. The Events API,
+// [github.com/evcorehq/ocppapi/events], streams each [Event] with its id and
+// its station.
 //
 // Each event carries the request that the Charging Station sent, and the
 // answer the engine sent back where the answer says something:
@@ -32,14 +31,7 @@
 //
 //	CallRefused                      the engine answered with a CALLERROR
 //
-// # Delivery
-//
-// Delivery is at least once. A CSMS that reconnects passes the event_id of
-// the last event it handled in [SubscribeRequest], and the stream starts with
-// the event after it. The CSMS can see an event twice and must apply it only
-// once, by its event_id.
-//
-// The engine serves this API; this package holds the generated code only.
+// This package holds the generated code only.
 // The Go code is generated from proto/ocppapi/ocpp201/events/v1/events.proto.
 // Do not edit the .pb.go files: change the proto and run "make proto".
 package events

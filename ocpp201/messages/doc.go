@@ -4,7 +4,7 @@
 // and Events APIs share them.
 //
 // The messages that the CSMS starts are in
-// [github.com/evcorehq/ocppapi/ocpp201/command], and the datatypes are in
+// [github.com/evcorehq/ocppapi/command], and the datatypes are in
 // [github.com/evcorehq/ocppapi/ocpp201/types].
 //
 // The Go code in this package is generated from

@@ -5,7 +5,9 @@
 #   2. The committed code is what proto-generate.sh writes.
 #   3. buf breaking finds no breaking change against a base git ref, given as
 #      the first argument. With no argument, or a base that has no protos
-#      yet, this check is skipped.
+#      yet, this check is skipped. A change that declares itself breaking in
+#      a commit message, as "type!:" or with a "BREAKING CHANGE:" footer,
+#      passes with a notice, as in the API diff of the CI workflow.
 #
 # buf and the protoc plugins must be on PATH. make proto-check
 # installs them at the pinned versions and runs this script.
@@ -40,5 +42,16 @@ if ! git ls-tree -r --name-only "${base}" -- proto | grep -q '\.proto$'; then
   exit 0
 fi
 
-buf breaking --against ".git#ref=${base}"
-echo "No breaking change against ${base}."
+if buf breaking --against ".git#ref=${base}"; then
+  echo "No breaking change against ${base}."
+  exit 0
+fi
+
+messages="$(git log --format='%B' "${base}..HEAD")"
+if grep -qE '^([a-z]+(\([^)]*\))?!|BREAKING CHANGE): ' <<<"${messages}"; then
+  echo "::notice::Breaking changes of the protos against ${base}, declared as breaking."
+  exit 0
+fi
+
+echo "::error::The protos break against ${base}, and no commit declares it."
+exit 1

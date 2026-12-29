@@ -28,8 +28,6 @@ const (
 	schemas     = "#/components/schemas/"
 	// requiredMark starts the comment of a field that a message must have.
 	requiredMark = "Required."
-	// unspecified ends the name of the enumeration value for "no value".
-	unspecified = "_UNSPECIFIED"
 	// streamMark is what the generator adds to the description of a stream.
 	streamMark = "(streaming responses)"
 	// statusOK is the HTTP status of an answer that is not an error.
@@ -104,12 +102,12 @@ func newDocument(source swagger) (*openAPI, error) {
 	tags := make([]tag, len(source.Tags))
 
 	for index, group := range source.Tags {
-		api, err := newAPI(group.Name)
+		title, err := titleOf(group.Name)
 		if err != nil {
 			return nil, err
 		}
 
-		tags[index] = tag{Name: api.title(), Description: group.Description}
+		tags[index] = tag{Name: title, Description: group.Description}
 	}
 
 	return &openAPI{
@@ -154,7 +152,7 @@ func newSchemas(
 			return nil, fmt.Errorf("%w: %s", errName, short)
 		}
 
-		schema, err := newSchema(source[name])
+		schema, err := newSchema(name, source[name])
 		if err != nil {
 			return nil, fmt.Errorf("schema %s: %w", name, err)
 		}
@@ -166,8 +164,8 @@ func newSchemas(
 }
 
 // shortName returns the name of a schema without the parts that all names
-// have: "ocppapi.ocpp16.command.v1.CommandService.ResetBody" gives
-// "ocpp16.command.ResetBody".
+// have: "ocppapi.command.v1.CommandService.ResetBody" gives
+// "command.ResetBody".
 func shortName(name string) string {
 	return noise.ReplaceAllString(name, "")
 }
@@ -186,13 +184,11 @@ func (p property) isRequired() bool {
 	return strings.HasPrefix(cmp.Or(p.Title, p.Description), requiredMark)
 }
 
-// newSchema returns a schema that lists its required properties, the ones whose
-// comment says so. An enumeration has no default value, and the value that
-// means "no value" comes last, because a viewer shows the first one as the
-// example.
-func newSchema(text json.RawMessage) (json.RawMessage, error) {
+// newSchema returns the schema with the proto name. It lists its required
+// properties, the ones whose comment says so, and has the JSON form of package
+// specjson.
+func newSchema(name string, text json.RawMessage) (json.RawMessage, error) {
 	var schema struct {
-		Enum       []string            `json:"enum"`
 		Properties map[string]property `json:"properties"`
 	}
 
@@ -217,11 +213,7 @@ func newSchema(text json.RawMessage) (json.RawMessage, error) {
 		fields["required"] = required
 	}
 
-	if schema.Enum != nil {
-		slices.SortStableFunc(schema.Enum, unspecifiedLast)
-		fields["enum"] = schema.Enum
-		delete(fields, "default")
-	}
+	writeAsSpec(name, fields)
 
 	result, err := json.Marshal(fields)
 	if err != nil {
@@ -229,20 +221,6 @@ func newSchema(text json.RawMessage) (json.RawMessage, error) {
 	}
 
 	return result, nil
-}
-
-// unspecifiedLast compares two values of an enumeration, for a stable sort.
-func unspecifiedLast(left, right string) int {
-	const before, same, after = -1, 0, 1
-
-	switch isLast := strings.HasSuffix(left, unspecified); {
-	case isLast == strings.HasSuffix(right, unspecified):
-		return same
-	case isLast:
-		return after
-	default:
-		return before
-	}
 }
 
 // newPaths returns the operations of every path.
@@ -271,7 +249,7 @@ func newPaths(
 // the name of the operation, which for a command is its name in the spec.
 func newEndpoint(source swaggerEndpoint) (endpoint, error) {
 	// The generator gives an operation one tag: its service.
-	api, err := newAPI(strings.Join(source.Tags, " "))
+	title, err := titleOf(strings.Join(source.Tags, " "))
 	if err != nil {
 		return endpoint{}, err
 	}
@@ -279,12 +257,12 @@ func newEndpoint(source swaggerEndpoint) (endpoint, error) {
 	_, name, _ := strings.Cut(source.OperationID, "_")
 
 	result := endpoint{
-		Tags:    []string{api.title()},
+		Tags:    []string{title},
 		Summary: name,
 		Description: strings.TrimSpace(
 			source.Summary + "\n\n" + source.Description,
 		),
-		OperationID: api.operationID(name),
+		OperationID: name,
 		Parameters:  nil,
 		RequestBody: nil,
 		Responses:   make(map[string]response, len(source.Responses)),

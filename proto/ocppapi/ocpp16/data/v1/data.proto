@@ -8,31 +8,6 @@ import "ocppapi/ocpp16/types/v1/types.proto";
 
 option go_package = "github.com/evcorehq/ocppapi/ocpp16/data;data";
 
-// DataService is the Data API of OCPP 1.6. The CSMS calls it to read the
-// protocol state that the Charge Points reported and the engine stored: the
-// last boot, the last status of each connector and the transactions. It
-// changes nothing and sends nothing to a Charge Point.
-//
-// The Administration API tells whether a Charge Point is connected.
-//
-// Errors, as gRPC status codes:
-//
-//   - INVALID_ARGUMENT: a field breaks a rule that its comment gives.
-//   - NOT_FOUND: the engine has no state for the station id, or no
-//     transaction with the transaction id.
-service DataService {
-  // GetChargePoint returns what a Charge Point reported last: its boot, and
-  // the status and the meter value of each connector.
-  rpc GetChargePoint(GetChargePointRequest) returns (GetChargePointResponse);
-
-  // GetTransaction returns one transaction, with its meter values.
-  rpc GetTransaction(GetTransactionRequest) returns (GetTransactionResponse);
-
-  // ListTransactions returns the transactions of a Charge Point without
-  // their meter values, in pages, the newest first.
-  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
-}
-
 // ChargePoint is what a Charge Point reported last.
 message ChargePoint {
   // The Charge Point identity (OCPP-J 1.6, section 3.1.1).
@@ -132,53 +107,4 @@ message StopTransaction {
   // Optional. Meter values for billing purposes. ListTransactions leaves
   // them out.
   repeated ocppapi.ocpp16.types.v1.MeterValue transaction_data = 5;
-}
-
-// GetChargePointRequest names a Charge Point.
-message GetChargePointRequest {
-  // Required. The Charge Point identity.
-  string station_id = 1;
-}
-
-// GetChargePointResponse returns the Charge Point.
-message GetChargePointResponse {
-  // The Charge Point.
-  ChargePoint charge_point = 1;
-}
-
-// GetTransactionRequest names a transaction of a Charge Point.
-message GetTransactionRequest {
-  // Required. The Charge Point identity.
-  string station_id = 1;
-
-  // Required. The transaction id that the engine issued.
-  int32 transaction_id = 2;
-}
-
-// GetTransactionResponse returns the transaction.
-message GetTransactionResponse {
-  // The transaction.
-  Transaction transaction = 1;
-}
-
-// ListTransactionsRequest asks for one page of transactions.
-message ListTransactionsRequest {
-  // Required. The Charge Point identity.
-  string station_id = 1;
-
-  // The largest number of transactions to return, up to 1000. 0 means 100.
-  int32 page_size = 2;
-
-  // The next_page_token of the page before. Empty means the first page.
-  string page_token = 3;
-}
-
-// ListTransactionsResponse is one page of transactions.
-message ListTransactionsResponse {
-  // The transactions of the page, the highest transaction id first. Empty
-  // when the Charge Point has none.
-  repeated Transaction transactions = 1;
-
-  // The page_token of the next page. Empty on the last page.
-  string next_page_token = 2;
 }

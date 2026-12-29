@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package ocppapi.events.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ocppapi/ocpp16/events/v1/events.proto";
+import "ocppapi/ocpp201/events/v1/events.proto";
+import "ocppapi/ocpp21/events/v1/events.proto";
+
+option go_package = "github.com/evcorehq/ocppapi/events;events";
+
+// EventsService is the Events API. The CSMS calls Subscribe and gets what the
+// charging stations of every OCPP version reported, as events, in the order
+// the engine stored them.
+//
+// The engine does not translate a report: an event has the names and the
+// fields of the OCPP version that the station speaks. The engine stores an
+// event in the same step as the state change (outbox), so no reported fact is
+// lost.
+//
+// Delivery is at least once. A CSMS that reconnects passes the id of the last
+// event it handled, and the engine sends every event after it. The CSMS can
+// see an event twice and must apply it only once, by its event_id.
+service EventsService {
+  // Subscribe streams the events after SubscribeRequest.after_event_id, in
+  // order, then every new event as it happens. The stream ends only when the
+  // CSMS cancels it or the engine stops.
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}
+
+// SubscribeRequest starts an event stream.
+message SubscribeRequest {
+  // The event_id of the last event the CSMS handled. The stream starts with
+  // the event after it. Empty starts with the oldest event the engine keeps.
+  // The engine keeps every event.
+  string after_event_id = 1;
+}
+
+// SubscribeResponse carries one event of the stream.
+message SubscribeResponse {
+  // The event.
+  Event event = 1;
+}
+
+// Event is one fact that a charging station reported.
+message Event {
+  // The numbers of the fields of the Event of each OCPP version.
+  reserved 4 to 100;
+
+  // The id of the event. Unique and opaque. The CSMS passes it back in
+  // SubscribeRequest.after_event_id, and uses it to apply an event only once.
+  string event_id = 1;
+
+  // The Charging Station identity (OCPP 2.1 Part 4, section 3.1.1; OCPP-J 1.6,
+  // section 3.1.1).
+  string station_id = 2;
+
+  // When the engine received the message. The time the station gave, where the
+  // spec has one, is in the body.
+  google.protobuf.Timestamp received_at = 3;
+
+  // The event itself, in the form of the OCPP version of the connection.
+  oneof body {
+    // The station speaks OCPP 1.6.
+    ocppapi.ocpp16.events.v1.Event ocpp16 = 101;
+    // The station speaks OCPP 2.0.1.
+    ocppapi.ocpp201.events.v1.Event ocpp201 = 102;
+    // The station speaks OCPP 2.1.
+    ocppapi.ocpp21.events.v1.Event ocpp21 = 103;
+  }
+}

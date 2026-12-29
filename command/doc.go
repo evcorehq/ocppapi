@@ -1,0 +1,41 @@
+// Package command is the Command API. The CSMS calls it to send a message to a
+// charging station of any OCPP version, and gets the station's answer back.
+//
+// [CommandServiceClient] has one method per message that the CSMS starts. Its
+// name and its fields are those of OCPP 2.1 (Part 2, Messages). The caller
+// does not say which version the station speaks: the engine knows it from the
+// WebSocket connection, and writes the message in that version. Three messages
+// exist in OCPP 1.6 only: ChangeConfiguration, GetConfiguration and
+// GetDiagnostics.
+//
+// # The spec decides
+//
+//   - One request is one message to the station.
+//   - A field or a value that the version of the station cannot express is
+//     refused, and the error names it. The station gets nothing.
+//   - The response holds only what the station said.
+//   - [Exchange], in every response, shows the CALL and the CALLRESULT as they
+//     went over the wire, and the required fields that the version has no
+//     place for.
+//
+// Package [github.com/evcorehq/ocppapi/translate] has the rules. The comment
+// of each method lists the versions that have the message.
+//
+// # Errors
+//
+// The code of the gRPC status tells what happened:
+//
+//	INVALID_ARGUMENT      a field or a value breaks the spec of the version
+//	FAILED_PRECONDITION   the version does not have the message, or the CSMS
+//	                      has not accepted the station yet
+//	UNAVAILABLE           the station is not connected
+//	DEADLINE_EXCEEDED     the station sent no answer in time
+//	ABORTED               the station answered with a CALLERROR; the status
+//	                      carries a [CallError]
+//
+// The station got the message only in the last two cases.
+//
+// The engine serves this API; this package holds the generated code only.
+// The Go code is generated from proto/ocppapi/command/v1/command.proto. Do not
+// edit the .pb.go files: change the proto and run "make proto".
+package command

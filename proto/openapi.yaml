@@ -16,12 +16,22 @@ openapiOptions:
             **Token.** Each request needs the API token, as
             `Authorization: Bearer <token>`. The token selects the operator.
 
-            **Names.** The Command APIs use the names of the OCPP spec, for the
-            operations and for the fields.
+            **Commands.** One command works on the stations of every OCPP version
+            that has the message. The names, the fields and the values are those
+            of OCPP 2.1. A request does not tell the OCPP version: the engine
+            knows it from the connection of the station, and sends the message in
+            that version. A response holds what the station said, and `exchange`
+            shows the messages as they went over the wire.
 
-            **Values.** A decimal of the spec is a string, never a number. A
-            dateTime is an RFC 3339 string. An enumeration value that ends with
-            `UNSPECIFIED` means that there is no value.
+            **Reports.** The events, the state and the transactions of a station
+            have the form of the OCPP version that it speaks. They are in
+            `ocpp16`, `ocpp201` or `ocpp21`.
+
+            **Values.** A value has the form of the OCPP spec: `OnIdle` for an
+            enumeration, a number for a decimal, an RFC 3339 string for a
+            dateTime, and any JSON value for a CustomDataType. A field without a
+            value is left out. The engine refuses a field that a message does not
+            have.
 
             **Events.** An events path answers with a stream that does not end:
             one JSON object on each line.

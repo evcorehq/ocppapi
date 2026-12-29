@@ -11,3 +11,4 @@ supersedes it, and set the old record's status to "Superseded by NNNN".
 | ADR | Title | Status |
 | --- | --- | --- |
 | [0001](0001-api-documents.md) | One document and one website for each API, generated from the protos | Accepted |
+| [0002](0002-one-api-for-every-version.md) | One Command, Events and Data API for every OCPP version | Accepted |

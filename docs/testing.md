@@ -218,24 +218,21 @@ CI runs the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: primitive library. Coverage floor: 90%.
-- Levels: unit only. The module holds contracts: protos and the Go code buf
-  generates from them. No functional, integration or end-to-end tests here;
-  the gateway and the core test the contracts in use.
-- Unit tests: `gateway/contract_test.go` checks the shape of the gateway
-  contract through its descriptors (the body of each envelope and the
-  station id and connection id fields); `gateway/example_test.go` encodes
-  and decodes the messages. `ocpp16/contract_test.go` checks the OCPP 1.6
-  APIs the same way: the operations of each service, `station_id` in every
-  request, the spec's JSON names, and that each enum holds exactly the spec
-  values in the spec's order. Each API package has an `example_test.go`.
-- Coverage: `gateway`, `ocpp16/types`, `ocpp16/command`, `ocpp16/events`
-  and `ocpp16/decider` hold only generated code and their `doc.go`, so
-  `COVER_SKIP` leaves them out; generated code is not held to a floor. The
-  other packages hold only a `doc.go` so far.
-- Fuzz targets: none. The module parses no input itself: decoding is
-  `google.golang.org/protobuf` on generated types.
+- Levels: unit and functional. No integration or end-to-end tests here; the
+  gateway and the core test the contracts in use.
+- Contract tests compare the protos with the spec through their descriptors.
+  Those of `command`, `ocpp201` and `ocpp21` read the official JSON schemas in
+  `internal/schemas`. Those of `gateway`, `events`, `data` and `ocpp16` check
+  the shape and the spec's names.
+- `translate`: one unit test per rule. Each CALL for OCPP 1.6 must also pass the
+  official schema of its message, and a functional test reads every status of
+  the OCPP 1.6 schemas.
+- `specjson`: unit tests in both directions, and a fuzz test.
+- The generators in `internal` have unit tests, and `make proto-check` compares
+  the committed files with new ones.
+- Coverage: packages with only generated code are in `COVER_SKIP`; generated
+  code is not held to a floor. Hand-written code is held to 90%.
+- Fuzz targets: `FuzzUnmarshal` in `specjson`.
 - Benchmarks and race tests: none. No hot path of section 7.3 and no shared
   state.
-- Gaps: none. `ocpp201/...` and `ocpp21/...` hold only generated code; a
-  functional test compares it with the JSON schemas of the spec. When
-  hand-written code lands there, it is held to 90%.
+- Gaps: none.
