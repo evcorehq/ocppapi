@@ -4,6 +4,7 @@ package specjson_test
 
 import (
 	"errors"
+	"math"
 	"testing"
 
 	"github.com/evcorehq/ocppapi/admin"
@@ -186,6 +187,39 @@ func checkRefused(
 
 // The station id comes from the path of a REST request, so a body without it is
 // complete.
+// JSON Schema draft 6 says that a number with no fraction is an integer,
+// however it is written.
+func TestUnmarshal_integer(t *testing.T) {
+	t.Parallel()
+
+	const hundred = 100
+
+	for text, want := range map[string]int32{
+		"100": hundred, "100.0": hundred, "1e2": hundred, "1.0E2": hundred,
+		"-0.0": 0, "2147483647.0": math.MaxInt32,
+	} {
+		request := new(command.CancelReservationRequest)
+
+		err := specjson.Unmarshal([]byte(`{"reservationId":`+text+`}`), request)
+		if err != nil || request.GetReservationId() != want {
+			t.Errorf("%s: %d, %v; want %d",
+				text, request.GetReservationId(), err, want)
+		}
+	}
+
+	for _, text := range []string{
+		"100.5", "1e-1", "2147483648.0", "1e999", `"100.0"`,
+	} {
+		err := specjson.Unmarshal(
+			[]byte(`{"reservationId":`+text+`}`),
+			new(command.CancelReservationRequest),
+		)
+		if err == nil {
+			t.Errorf("%s: no error", text)
+		}
+	}
+}
+
 func TestUnmarshal_stationID(t *testing.T) {
 	t.Parallel()
 

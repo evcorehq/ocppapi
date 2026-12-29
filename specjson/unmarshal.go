@@ -6,7 +6,9 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"math"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
@@ -15,6 +17,9 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
+
+// base10 is the base of the numbers of JSON.
+const base10 = 10
 
 var (
 	errUnknown  = errors.New("the message has no such field")
@@ -160,9 +165,9 @@ func fromValue(
 	case protoreflect.BoolKind:
 		return valueOf[bool](text)
 	case protoreflect.Int32Kind:
-		return valueOf[int32](text)
+		return valueOf[int32](integer(text))
 	case protoreflect.Uint32Kind:
-		return valueOf[uint32](text)
+		return valueOf[uint32](integer(text))
 	default:
 		return empty, fmt.Errorf("%w %s", errKind, field.Kind())
 	}
@@ -184,6 +189,24 @@ func scalar[T any](text json.RawMessage) (T, error) {
 	}
 
 	return value, nil
+}
+
+// integer returns text without a fraction or an exponent when its value is an
+// integer. The schemas of OCPP are JSON Schema draft 6, where 100.0 and 1e2 are
+// integers (json-schema-validation-01, section 6.25). Any other text stays as
+// it is.
+func integer(text json.RawMessage) json.RawMessage {
+	if !bytes.ContainsAny(text, ".eE") {
+		return text
+	}
+
+	value, err := scalar[float64](text)
+	if err != nil || value != math.Trunc(value) ||
+		math.Abs(value) > math.MaxUint32 {
+		return text
+	}
+
+	return strconv.AppendInt(nil, int64(value), base10)
 }
 
 func isNull(text json.RawMessage) bool {
