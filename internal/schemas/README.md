@@ -22,6 +22,7 @@ Whitepaper, OCPP 2.0.1 (Part 3) and OCPP 2.1 (Part 3).
 | [`ErrValue`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/schemas#ErrValue) | ErrValue is a text that is not a value of the enumeration. |
 | [`ErrRequired`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/schemas#ErrRequired) | ErrRequired is a required field that is not there. |
 | [`ErrNoSchema`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/schemas#ErrNoSchema) | ErrNoSchema tells that the OCPP version does not have the request. |
+| [`ErrPayload`](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/schemas#ErrPayload) | ErrPayload is text after the JSON object of the payload. |
 
 The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocppapi/internal/schemas).
 This package is part of [`ocppapi`](../../README.md).
