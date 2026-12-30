@@ -5,6 +5,7 @@ package openapi_test
 import (
 	"encoding/json"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -15,6 +16,31 @@ import (
 type described struct {
 	Description string               `json:"description"`
 	Properties  map[string]described `json:"properties"`
+}
+
+// fieldComments returns the comments of the fields in the text of a proto. A
+// comment of more than one line is one text, as in the document.
+func fieldComments(proto string) []string {
+	const mark = "  // "
+
+	var (
+		comments []string
+		lines    []string
+	)
+
+	for line := range strings.Lines(proto) {
+		text, isComment := strings.CutPrefix(line, mark)
+		if isComment {
+			lines = append(lines, strings.TrimSpace(text))
+
+			continue
+		}
+
+		comments = append(comments, strings.Join(lines, " "))
+		lines = nil
+	}
+
+	return comments
 }
 
 // callError returns the schema of the CallError in the document.
@@ -48,8 +74,7 @@ func TestDocument_callError(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// A comment of more than one line is one text in the document.
-	text := strings.ReplaceAll(string(proto), "\n  // ", " ")
+	comments := fieldComments(string(proto))
 
 	const fields = 3
 
@@ -63,7 +88,7 @@ func TestDocument_callError(t *testing.T) {
 		comment := strings.ReplaceAll(
 			property.Description, "in a string", "as text",
 		)
-		if !strings.Contains(text, " "+comment+"\n  string ") {
+		if !slices.Contains(comments, comment) {
 			t.Errorf("%s: %q is not the comment of the proto", name, comment)
 		}
 	}

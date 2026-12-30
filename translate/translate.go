@@ -179,7 +179,7 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 //
 // It refuses text after the JSON object.
 func (c *Call) toAPI(payload []byte) ([]byte, error) {
-	if string(bytes.TrimSpace(payload)) == "null" {
+	if string(bytes.Trim(payload, " \t\r\n")) == "null" {
 		payload = []byte("{}")
 	}
 

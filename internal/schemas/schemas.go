@@ -27,6 +27,8 @@ var (
 	ErrRequired = errors.New("required, and not given")
 	// ErrNoSchema tells that the OCPP version does not have the request.
 	ErrNoSchema = errors.New("schemas: no such request")
+	// ErrPayload is text after the JSON object of the payload.
+	ErrPayload = errors.New("schemas: payload: text after the object")
 )
 
 //go:embed ocpp16/*.json ocpp201/*Request.json ocpp21/*Request.json
@@ -118,6 +120,11 @@ func CheckRequest(version, action string, payload []byte) error {
 	err = decoder.Decode(&value)
 	if err != nil {
 		return fmt.Errorf("schemas: payload: %w", err)
+	}
+
+	_, err = decoder.Token()
+	if !errors.Is(err, io.EOF) {
+		return ErrPayload
 	}
 
 	return checker{definitions: root.Definitions}.value("", root, value)

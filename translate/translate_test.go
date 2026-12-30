@@ -1052,6 +1052,7 @@ func TestResponse_refuses(t *testing.T) {
 		"no object":                            `[]`,
 		"text after the object":                `{"status":"Accepted"}0`,
 		"text after null":                      `null 0`,
+		"vertical tab before null":             "\vnull",
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
