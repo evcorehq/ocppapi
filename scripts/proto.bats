@@ -92,7 +92,7 @@ commit() {
 }
 
 @test "check fails for code that is out of date" {
-  echo 'package b' > a/a.pb.go
+  echo 'package other' > a/a.pb.go
   run bash scripts/proto-check.sh
   [ "${status}" -eq 1 ]
   [[ "${output}" == *"not up to date"* ]]
