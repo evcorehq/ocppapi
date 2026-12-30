@@ -29,11 +29,11 @@
 //
 //	INVALID_ARGUMENT      a field or a value breaks the spec of the version
 //	FAILED_PRECONDITION   the version does not have the message, or the
-//	                      registration status of the station (Pending or
-//	                      Rejected) does not allow it
+//	                      registration status of the station does not allow it
 //	UNAVAILABLE           the station is not connected, or its connection
-//	                      closed before the message went out; or the client
-//	                      lost the connection to the engine
+//	                      closed before the message went out; or an earlier
+//	                      command took the whole time; or the client lost the
+//	                      connection to the engine
 //	DEADLINE_EXCEEDED     the station sent no answer in time, or its
 //	                      connection closed first
 //	ABORTED               the station answered with a CALLERROR; the status
