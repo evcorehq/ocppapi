@@ -6,6 +6,7 @@
 package schemas
 
 import (
+	"bytes"
 	"embed"
 	"encoding/json"
 	"errors"
@@ -110,7 +111,11 @@ func CheckRequest(version, action string, payload []byte) error {
 
 	var value any
 
-	err = json.Unmarshal(payload, &value)
+	// A number stays as text, so one that a float64 cannot hold is no error.
+	decoder := json.NewDecoder(bytes.NewReader(payload))
+	decoder.UseNumber()
+
+	err = decoder.Decode(&value)
 	if err != nil {
 		return fmt.Errorf("schemas: payload: %w", err)
 	}

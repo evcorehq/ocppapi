@@ -28,6 +28,10 @@ func TestCheckRequest(t *testing.T) {
 
 	for name, entry := range map[string]checked{
 		"valid 1.6": {"1.6", reset, `{"type":"Soft"}`, "", nil},
+		"number above float64": {
+			"2.1", "CostUpdated",
+			`{"totalCost":1e400,"transactionId":"T1"}`, "", nil,
+		},
 		"valid 2.0.1, any customData": {
 			version201, reset,
 			`{"type":"OnIdle","customData":{"vendorId":"v","x":1}}`, "", nil,

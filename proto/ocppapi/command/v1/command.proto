@@ -41,7 +41,13 @@ option go_package = "github.com/evcorehq/ocppapi/command;command";
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
-// Every response has the messages as they went over the wire, in exchange.
+// Every response has the messages that went over the wire, in exchange. The JSON
+// values are the ones on the wire. The order of the fields and the digits of a
+// number can differ: 1.50 can be 1.5.
+//
+// A time that the caller gives has at most 3 decimals for the seconds in OCPP
+// 2.0.1 and 2.1 (Part 2, section 2.1.4). The engine refuses more decimals with
+// INVALID_ARGUMENT.
 //
 // Errors, as gRPC status codes:
 //
@@ -473,8 +479,9 @@ service CommandService {
   rpc UsePriorityCharging(UsePriorityChargingRequest) returns (UsePriorityChargingResponse);
 }
 
-// Exchange is the CALL that the station got and the CALLRESULT that it sent,
-// as they went over the wire.
+// Exchange is the CALL that the station got and the CALLRESULT that it sent. The
+// JSON values are the ones on the wire. The order of the fields and the digits
+// of a number can differ.
 message Exchange {
   // The OCPP version of the station: "1.6", "2.0.1" or "2.1".
   string ocpp_version = 1;
@@ -663,7 +670,7 @@ message AFRRSignalResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -694,7 +701,7 @@ message AdjustPeriodicEventStreamResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -723,7 +730,7 @@ message CancelReservationResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -769,7 +776,7 @@ message CertificateSignedResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -804,7 +811,7 @@ message ChangeAvailabilityResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -828,7 +835,7 @@ message ChangeConfigurationResponse {
   // Required. Whether the Charge Point was able to change the setting.
   ConfigurationStatus status = 1;
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 2;
 }
 
@@ -859,7 +866,7 @@ message ChangeTransactionTariffResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -885,7 +892,7 @@ message ClearCacheResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -917,7 +924,7 @@ message ClearChargingProfileResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -954,7 +961,7 @@ message ClearDERControlResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -984,7 +991,7 @@ message ClearDisplayMessageResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1015,7 +1022,7 @@ message ClearTariffsResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1040,7 +1047,7 @@ message ClearVariableMonitoringResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1068,7 +1075,7 @@ message CostUpdatedResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 2;
 }
 
@@ -1122,7 +1129,7 @@ message CustomerInformationResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1166,7 +1173,7 @@ message DataTransferResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1194,7 +1201,7 @@ message DeleteCertificateResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1226,7 +1233,7 @@ message GetBaseReportResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1266,7 +1273,7 @@ message GetChargingProfilesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1307,7 +1314,7 @@ message GetCompositeScheduleResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1329,7 +1336,7 @@ message GetConfigurationResponse {
   // Optional. The requested keys that are unknown (each a CiString50).
   repeated string unknown_key = 2;
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1369,7 +1376,7 @@ message GetDERControlResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1404,7 +1411,7 @@ message GetDiagnosticsResponse {
   // sent when no diagnostic information is available.
   optional string file_name = 1;
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 2;
 }
 
@@ -1446,7 +1453,7 @@ message GetDisplayMessagesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1479,7 +1486,7 @@ message GetInstalledCertificateIdsResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1502,7 +1509,7 @@ message GetLocalListVersionResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1555,7 +1562,7 @@ message GetLogResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1592,7 +1599,7 @@ message GetMonitoringReportResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1614,7 +1621,7 @@ message GetPeriodicEventStreamResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1651,7 +1658,7 @@ message GetReportResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1683,7 +1690,7 @@ message GetTariffsResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1712,7 +1719,7 @@ message GetTransactionStatusResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1737,7 +1744,7 @@ message GetVariablesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -1768,7 +1775,7 @@ message InstallCertificateResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1800,7 +1807,7 @@ message NotifyAllowedEnergyTransferResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1826,7 +1833,7 @@ message NotifyWebPaymentStartedResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 1 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 2;
 }
 
@@ -1873,7 +1880,7 @@ message PublishFirmwareResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1904,7 +1911,7 @@ message RequestBatterySwapResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -1960,7 +1967,7 @@ message RequestStartTransactionResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -1990,7 +1997,7 @@ message RequestStopTransactionResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2034,7 +2041,7 @@ message ReserveNowResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2068,7 +2075,7 @@ message ResetResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2106,7 +2113,7 @@ message SendLocalListResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2143,7 +2150,7 @@ message SetChargingProfileResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2205,7 +2212,7 @@ message SetDERControlResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 4 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 5;
 }
 
@@ -2237,7 +2244,7 @@ message SetDefaultTariffResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2267,7 +2274,7 @@ message SetDisplayMessageResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2296,7 +2303,7 @@ message SetMonitoringBaseResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2342,7 +2349,7 @@ message SetMonitoringLevelResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2373,7 +2380,7 @@ message SetNetworkProfileResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2398,7 +2405,7 @@ message SetVariableMonitoringResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -2423,7 +2430,7 @@ message SetVariablesResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -2461,7 +2468,7 @@ message TriggerMessageResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2495,7 +2502,7 @@ message UnlockConnectorResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2522,7 +2529,7 @@ message UnpublishFirmwareResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 2 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 3;
 }
 
@@ -2553,7 +2560,7 @@ message UpdateDynamicScheduleResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2597,7 +2604,7 @@ message UpdateFirmwareResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2630,7 +2637,7 @@ message UsePriorityChargingResponse {
   // Optional. A CustomDataType, as JSON text.
   optional string custom_data = 3 [(ocppapi.ocpp21.types.v1.encoding) = ENCODING_JSON];
 
-  // The messages as they went over the wire.
+  // The messages that went over the wire.
   Exchange exchange = 4;
 }
 
@@ -2643,7 +2650,8 @@ message CallError {
   // The error description. Empty when the Charging Station gave none.
   string error_description = 2;
 
-  // The error details, a JSON object as text. "{}" when there are none.
+  // The error details, a JSON object as text. "{}" when there are none, or when
+  // they are longer than 4 KiB.
   string error_details = 3;
 }
 

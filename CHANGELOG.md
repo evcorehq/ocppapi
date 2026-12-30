@@ -8,6 +8,22 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `translate` reads the answer `null` as an answer without fields (OCPP-J 1.6,
+  section 4.2.2; OCPP 2.1 Part 4, section 4.1.5). It was an error, so the caller
+  of a command got INTERNAL.
+- `translate` accepts a number that a float64 cannot hold, such as `1e400`. A
+  decimal of OCPP has no such limit.
+
+### Documentation
+
+- The Command API says that `exchange` shows the values on the wire, and that
+  the order of the fields and the digits of a number can differ.
+- The Command API says that a time of the caller has at most 3 decimals for the
+  seconds in OCPP 2.0.1 and 2.1 (Part 2, section 2.1.4).
+- The error details of a `CallError` are `{}` when they are longer than 4 KiB.
+
 ### Build System
 
 - CI keeps the Go modules and the compiled code between runs, and skips its jobs

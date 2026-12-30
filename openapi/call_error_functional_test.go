@@ -48,6 +48,9 @@ func TestDocument_callError(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// A comment of more than one line is one text in the document.
+	text := strings.ReplaceAll(string(proto), "\n  // ", " ")
+
 	const fields = 3
 
 	got := callError(t)
@@ -60,9 +63,7 @@ func TestDocument_callError(t *testing.T) {
 		comment := strings.ReplaceAll(
 			property.Description, "in a string", "as text",
 		)
-		if !strings.Contains(
-			string(proto), "\n  // "+comment+"\n  string ",
-		) {
+		if !strings.Contains(text, " "+comment+"\n  string ") {
 			t.Errorf("%s: %q is not the comment of the proto", name, comment)
 		}
 	}
