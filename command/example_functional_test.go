@@ -43,7 +43,7 @@ func (engine) RequestStartTransaction(
 }
 
 // Start a transaction. The request is the same for each OCPP version, and the
-// response shows the messages as they went over the wire. This station speaks
+// response shows the messages that went over the wire. This station speaks
 // OCPP 1.6, so it got a RemoteStartTransaction.
 func Example_requestStartTransaction() {
 	var client command.CommandServiceClient = engine{CommandServiceClient: nil}

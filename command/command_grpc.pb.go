@@ -117,7 +117,13 @@ const (
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
-// Every response has the messages as they went over the wire, in exchange.
+// Every response has the messages that went over the wire, in exchange. The JSON
+// values are the ones on the wire. The order of the fields and the digits of a
+// number can differ: 1.50 can be 1.5.
+//
+// A time that the caller gives has at most 3 decimals for the seconds in OCPP
+// 2.0.1 and 2.1 (Part 2, section 2.1.4). The engine refuses more decimals with
+// INVALID_ARGUMENT.
 //
 // Errors, as gRPC status codes:
 //
@@ -1118,7 +1124,13 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 //   - The response holds only what the station said. A status of OCPP 1.6 that
 //     OCPP 2.1 does not have, such as NotSupported, stays as it is.
 //
-// Every response has the messages as they went over the wire, in exchange.
+// Every response has the messages that went over the wire, in exchange. The JSON
+// values are the ones on the wire. The order of the fields and the digits of a
+// number can differ: 1.50 can be 1.5.
+//
+// A time that the caller gives has at most 3 decimals for the seconds in OCPP
+// 2.0.1 and 2.1 (Part 2, section 2.1.4). The engine refuses more decimals with
+// INVALID_ARGUMENT.
 //
 // Errors, as gRPC status codes:
 //

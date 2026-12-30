@@ -1017,6 +1017,32 @@ func TestResponse_earlyTime(t *testing.T) {
 	}
 }
 
+// The payload null is an answer without fields. The exchange shows it as the
+// station sent it.
+func TestResponse_null(t *testing.T) {
+	t.Parallel()
+
+	const answer = "null"
+
+	call, err := translate.New(
+		translate.OCPP16, request(t, "GetConfiguration", `{}`),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	response := new(command.GetConfigurationResponse)
+
+	err = call.Response([]byte(answer), response)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := response.GetExchange().GetResponse(); got != answer {
+		t.Errorf("the exchange shows %q, want %q", got, answer)
+	}
+}
+
 func TestResponse_refuses(t *testing.T) {
 	t.Parallel()
 
@@ -1024,8 +1050,8 @@ func TestResponse_refuses(t *testing.T) {
 		"value that the version does not have": `{"status":"Perhaps"}`,
 		"unknown field":                        `{"status":"Accepted","x":1}`,
 		"no object":                            `[]`,
-		"null":                                 `null`,
 		"text after the object":                `{"status":"Accepted"}0`,
+		"text after null":                      `null 0`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

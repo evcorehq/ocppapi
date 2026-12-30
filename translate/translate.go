@@ -173,10 +173,16 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 	return nil
 }
 
-// toAPI returns the Payload of a CALLRESULT in the form of the API.
+// toAPI returns the Payload of a CALLRESULT in the form of the API. The payload
+// null is an answer without fields (OCPP-J 1.6, section 4.2.2; OCPP 2.1 Part 4,
+// section 4.1.5).
 //
 // It refuses text after the JSON object.
 func (c *Call) toAPI(payload []byte) ([]byte, error) {
+	if string(bytes.TrimSpace(payload)) == "null" {
+		payload = []byte("{}")
+	}
+
 	content, err := decode(payload)
 	if err != nil || c.answer == nil {
 		return payload, err

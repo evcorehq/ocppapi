@@ -73,8 +73,8 @@ func checkNew(t *testing.T, version translate.Version, message proto.Message) {
 	}
 }
 
-// Response refuses a text that is not one JSON object. An answer that it takes
-// can be written as JSON, and read again without a change.
+// Response refuses a text that is not one JSON object or null. An
+// answer that it takes can be written as JSON, and read again without a change.
 func FuzzResponse(f *testing.F) {
 	entries := answers16()
 
@@ -114,9 +114,9 @@ func checkResponse(t *testing.T, entry answered, answer []byte) {
 func checkAnswerText(t *testing.T, answer []byte, response proto.Message) {
 	t.Helper()
 
-	if !json.Valid(answer) || !strings.HasPrefix(
-		string(bytes.TrimSpace(answer)), "{",
-	) {
+	trimmed := string(bytes.TrimSpace(answer))
+	if !json.Valid(answer) ||
+		trimmed != "null" && !strings.HasPrefix(trimmed, "{") {
 		t.Fatalf("%q: no error, and it is not one JSON object", answer)
 	}
 

@@ -45,7 +45,7 @@
     },
     {
       "name": "Command",
-      "description": "CommandService is the Command API. The CSMS calls it to send a message that\nthe CSMS starts to a charging station of any OCPP version, and gets the\nstation's answer back.\n\nThere is one RPC per message. Its name and its fields are those of OCPP 2.1\n(Part 2, Messages). Three messages of OCPP 1.6 have no message with the same\nmeaning in OCPP 2.1 and keep their own form: ChangeConfiguration,\nGetConfiguration and GetDiagnostics. The caller does not say which OCPP\nversion the station speaks: the engine knows it from the WebSocket\nconnection, and writes the message in that version. The comment of each RPC\nlists its versions.\n\nOne request is one message to the station. The engine sends the station\nnothing else, and it never sends one of these messages by itself. What the\nstation sends afterwards, for example the NotifyReportRequests after\nGetBaseReport, comes through the Events API.\n\nThe translation follows the text of the spec:\n\n  - A field or a value that the version of the station cannot express is an\n    error that names the field. Nothing is sent.\n  - Four fields that OCPP 2.1 requires have no place in OCPP 1.6:\n    remoteStartId, the id of a charging schedule, the type of an idToken, and\n    the requestId of an UpdateFirmware without a signature. The engine does\n    not send them, and lists each one in Exchange.omitted.\n  - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is\n    connectorId n.\n  - The largest number of characters or items in a comment is that of OCPP\n    2.1. An older version can have a lower one: a certificate has at most\n    5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks\n    the limit of the version of the station.\n  - The response holds only what the station said. A status of OCPP 1.6 that\n    OCPP 2.1 does not have, such as NotSupported, stays as it is.\n\nEvery response has the messages as they went over the wire, in exchange.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example an\n    idToken longer than 255 characters, or has a field or a value that the\n    version of the station cannot express. Nothing was sent.\n  - FAILED_PRECONDITION: the OCPP version of the station does not have the\n    message, or the registration status of the station does not allow it.\n    With status Pending, the CSMS cannot start or stop a transaction, and\n    can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section\n    4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP\n    1.6, section 4.2). A TriggerMessage for a BootNotification to a station\n    of OCPP 1.6 that is Accepted gets this code too (errata v4.0, item\n    3.40). Nothing was sent.\n  - UNAVAILABLE: the station is not connected, or its connection closed\n    before the engine could send the message, or an earlier command took the\n    whole time. Nothing was sent, and the engine does not keep the command\n    for later. gRPC gives a client the same code when the connection to the\n    engine breaks, for example because the engine stops. Then the command\n    may have run on the station.\n  - DEADLINE_EXCEEDED: the station gave no answer in time, or its connection\n    closed first. The command may or may not have run on the station.\n  - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).\n    The status carries a CallError detail with the error code, description\n    and details.\n  - INTERNAL: the answer of the station breaks the spec, or the engine\n    failed. The command may or may not have run on the station."
+      "description": "CommandService is the Command API. The CSMS calls it to send a message that\nthe CSMS starts to a charging station of any OCPP version, and gets the\nstation's answer back.\n\nThere is one RPC per message. Its name and its fields are those of OCPP 2.1\n(Part 2, Messages). Three messages of OCPP 1.6 have no message with the same\nmeaning in OCPP 2.1 and keep their own form: ChangeConfiguration,\nGetConfiguration and GetDiagnostics. The caller does not say which OCPP\nversion the station speaks: the engine knows it from the WebSocket\nconnection, and writes the message in that version. The comment of each RPC\nlists its versions.\n\nOne request is one message to the station. The engine sends the station\nnothing else, and it never sends one of these messages by itself. What the\nstation sends afterwards, for example the NotifyReportRequests after\nGetBaseReport, comes through the Events API.\n\nThe translation follows the text of the spec:\n\n  - A field or a value that the version of the station cannot express is an\n    error that names the field. Nothing is sent.\n  - Four fields that OCPP 2.1 requires have no place in OCPP 1.6:\n    remoteStartId, the id of a charging schedule, the type of an idToken, and\n    the requestId of an UpdateFirmware without a signature. The engine does\n    not send them, and lists each one in Exchange.omitted.\n  - A connector of OCPP 1.6 is an EVSE with one connector: evseId n is\n    connectorId n.\n  - The largest number of characters or items in a comment is that of OCPP\n    2.1. An older version can have a lower one: a certificate has at most\n    5500 characters in OCPP 2.0.1, and 10000 in OCPP 2.1. The engine checks\n    the limit of the version of the station.\n  - The response holds only what the station said. A status of OCPP 1.6 that\n    OCPP 2.1 does not have, such as NotSupported, stays as it is.\n\nEvery response has the messages that went over the wire, in exchange. The JSON\nvalues are the ones on the wire. The order of the fields and the digits of a\nnumber can differ: 1.50 can be 1.5.\n\nA time that the caller gives has at most 3 decimals for the seconds in OCPP\n2.0.1 and 2.1 (Part 2, section 2.1.4). The engine refuses more decimals with\nINVALID_ARGUMENT.\n\nErrors, as gRPC status codes:\n\n  - INVALID_ARGUMENT: the request breaks a rule of the spec, for example an\n    idToken longer than 255 characters, or has a field or a value that the\n    version of the station cannot express. Nothing was sent.\n  - FAILED_PRECONDITION: the OCPP version of the station does not have the\n    message, or the registration status of the station does not allow it.\n    With status Pending, the CSMS cannot start or stop a transaction, and\n    can send every other message (OCPP 2.x, B02.FR.05; OCPP 1.6, section\n    4.2). With status Rejected, it can send none (OCPP 2.x, B03.FR.03; OCPP\n    1.6, section 4.2). A TriggerMessage for a BootNotification to a station\n    of OCPP 1.6 that is Accepted gets this code too (errata v4.0, item\n    3.40). Nothing was sent.\n  - UNAVAILABLE: the station is not connected, or its connection closed\n    before the engine could send the message, or an earlier command took the\n    whole time. Nothing was sent, and the engine does not keep the command\n    for later. gRPC gives a client the same code when the connection to the\n    engine breaks, for example because the engine stops. Then the command\n    may have run on the station.\n  - DEADLINE_EXCEEDED: the station gave no answer in time, or its connection\n    closed first. The command may or may not have run on the station.\n  - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).\n    The status carries a CallError detail with the error code, description\n    and details.\n  - INTERNAL: the answer of the station breaks the spec, or the engine\n    failed. The command may or may not have run on the station."
     },
     {
       "name": "Data",
@@ -4454,7 +4454,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
@@ -4500,7 +4500,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
@@ -4530,7 +4530,7 @@
           },
           "errorDetails": {
             "type": "string",
-            "description": "The error details, a JSON object in a string. \"{}\" when there are none."
+            "description": "The error details, a JSON object in a string. \"{}\" when there are none, or when they are longer than 4 KiB."
           }
         }
       },
@@ -4559,7 +4559,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.CancelReservationStatusEnumType",
@@ -4608,7 +4608,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.CertificateSignedStatusEnumType",
@@ -4652,7 +4652,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ChangeAvailabilityStatusEnumType",
@@ -4691,7 +4691,7 @@
         "properties": {
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/command.ConfigurationStatus",
@@ -4732,7 +4732,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.TariffChangeStatusEnumType",
@@ -4774,7 +4774,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ClearCacheStatusEnumType",
@@ -4816,7 +4816,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ClearChargingProfileStatusEnumType",
@@ -4864,7 +4864,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DERControlStatusEnumType",
@@ -4905,7 +4905,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ClearMessageStatusEnumType",
@@ -4960,7 +4960,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           }
         },
         "required": [
@@ -5006,7 +5006,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           }
         },
         "required": [
@@ -5094,7 +5094,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           }
         },
         "type": "object"
@@ -5146,7 +5146,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.CustomerInformationStatusEnumType",
@@ -5196,7 +5196,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DataTransferStatusEnumType",
@@ -5236,7 +5236,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DeleteCertificateStatusEnumType",
@@ -5253,7 +5253,7 @@
         "type": "object"
       },
       "command.Exchange": {
-        "description": "Exchange is the CALL that the station got and the CALLRESULT that it sent,\nas they went over the wire.",
+        "description": "Exchange is the CALL that the station got and the CALLRESULT that it sent. The\nJSON values are the ones on the wire. The order of the fields and the digits\nof a number can differ.",
         "properties": {
           "action": {
             "description": "The Action of the CALL, for example \"RemoteStartTransaction\".",
@@ -5310,7 +5310,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericDeviceModelStatusEnumType",
@@ -5361,7 +5361,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GetChargingProfileStatusEnumType",
@@ -5412,7 +5412,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "schedule": {
             "$ref": "#/components/schemas/command.CompositeScheduleType",
@@ -5458,7 +5458,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "unknownKey": {
             "description": "Optional. The requested keys that are unknown (each a CiString50).",
@@ -5507,7 +5507,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DERControlStatusEnumType",
@@ -5561,7 +5561,7 @@
         "properties": {
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "fileName": {
             "description": "Optional. The name of the file that will be uploaded (CiString255). Not\nsent when no diagnostic information is available.",
@@ -5612,7 +5612,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GetDisplayMessagesStatusEnumType",
@@ -5662,7 +5662,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GetInstalledCertificateStatusEnumType",
@@ -5695,7 +5695,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "versionNumber": {
             "description": "Required. This contains the current version number of the local\nauthorization list in the Charging Station.",
@@ -5753,7 +5753,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "filename": {
             "description": "Optional. This contains the name of the log file that will be uploaded.\nThis field is not present when no logging information is available. At\nmost 255 characters.",
@@ -5815,7 +5815,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericDeviceModelStatusEnumType",
@@ -5857,7 +5857,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           }
         },
         "type": "object"
@@ -5904,7 +5904,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericDeviceModelStatusEnumType",
@@ -5945,7 +5945,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.TariffGetStatusEnumType",
@@ -5991,7 +5991,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "messagesInQueue": {
             "description": "Required. Whether there are still messages to be delivered.",
@@ -6036,7 +6036,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "getVariableResult": {
             "description": "Required. List of requested variables and their values.",
@@ -6082,7 +6082,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.InstallCertificateStatusEnumType",
@@ -6174,7 +6174,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.NotifyAllowedEnergyTransferStatusEnumType",
@@ -6221,7 +6221,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           }
         },
         "type": "object"
@@ -6271,7 +6271,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
@@ -6317,7 +6317,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
@@ -6376,7 +6376,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.RequestStartStopStatusEnumType",
@@ -6420,7 +6420,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.RequestStartStopStatusEnumType",
@@ -6485,7 +6485,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ReserveNowStatusEnumType",
@@ -6541,7 +6541,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.ResetStatusEnumType",
@@ -6596,7 +6596,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/command.SendLocalListStatusEnumType",
@@ -6652,7 +6652,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/command.ChargingProfileStatusEnumType",
@@ -6734,7 +6734,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DERControlStatusEnumType",
@@ -6788,7 +6788,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.TariffSetStatusEnumType",
@@ -6828,7 +6828,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.DisplayMessageStatusEnumType",
@@ -6868,7 +6868,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericDeviceModelStatusEnumType",
@@ -6909,7 +6909,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.GenericStatusEnumType",
@@ -6955,7 +6955,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.SetNetworkProfileStatusEnumType",
@@ -7000,7 +7000,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "setMonitoringResult": {
             "description": "Required. List of result statuses per monitor.",
@@ -7046,7 +7046,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "setVariableResult": {
             "description": "Required. List of result statuses per Component-Variable.",
@@ -7095,7 +7095,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.TriggerMessageStatusEnumType",
@@ -7142,7 +7142,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/command.UnlockStatusEnumType",
@@ -7193,7 +7193,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.UnpublishFirmwareStatusEnumType",
@@ -7235,7 +7235,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/command.ChargingProfileStatusEnumType",
@@ -7291,7 +7291,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.UpdateFirmwareStatusEnumType",
@@ -7333,7 +7333,7 @@
           },
           "exchange": {
             "$ref": "#/components/schemas/command.Exchange",
-            "description": "The messages as they went over the wire."
+            "description": "The messages that went over the wire."
           },
           "status": {
             "$ref": "#/components/schemas/ocpp21.types.PriorityChargingStatusEnumType",

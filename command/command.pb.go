@@ -458,8 +458,9 @@ func (ConfigurationStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ocppapi_command_v1_command_proto_rawDescGZIP(), []int{5}
 }
 
-// Exchange is the CALL that the station got and the CALLRESULT that it sent,
-// as they went over the wire.
+// Exchange is the CALL that the station got and the CALLRESULT that it sent. The
+// JSON values are the ones on the wire. The order of the fields and the digits
+// of a number can differ.
 type Exchange struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The OCPP version of the station: "1.6", "2.0.1" or "2.1".
@@ -722,7 +723,7 @@ type AFRRSignalResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -869,7 +870,7 @@ type AdjustPeriodicEventStreamResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1008,7 +1009,7 @@ type CancelReservationResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1176,7 +1177,7 @@ type CertificateSignedResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1327,7 +1328,7 @@ type ChangeAvailabilityResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1463,7 +1464,7 @@ type ChangeConfigurationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Whether the Charge Point was able to change the setting.
 	Status ConfigurationStatus `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.command.v1.ConfigurationStatus" json:"status,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,2,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1596,7 +1597,7 @@ type ChangeTransactionTariffResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1726,7 +1727,7 @@ type ClearCacheResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1874,7 +1875,7 @@ type ClearChargingProfileResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2033,7 +2034,7 @@ type ClearDERControlResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2173,7 +2174,7 @@ type ClearDisplayMessageResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2321,7 +2322,7 @@ type ClearTariffsResponse struct {
 	ClearTariffsResult []*types.ClearTariffsResultType `protobuf:"bytes,1,rep,name=clear_tariffs_result,json=clearTariffsResult,proto3" json:"clear_tariffs_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2450,7 +2451,7 @@ type ClearVariableMonitoringResponse struct {
 	ClearMonitoringResult []*types.ClearMonitoringResultType `protobuf:"bytes,1,rep,name=clear_monitoring_result,json=clearMonitoringResult,proto3" json:"clear_monitoring_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2589,7 +2590,7 @@ type CostUpdatedResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,1,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,2,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2769,7 +2770,7 @@ type CustomerInformationResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2934,7 +2935,7 @@ type DataTransferResponse struct {
 	Data *string `protobuf:"bytes,3,opt,name=data,proto3,oneof" json:"data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3079,7 +3080,7 @@ type DeleteCertificateResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3227,7 +3228,7 @@ type GetBaseReportResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3389,7 +3390,7 @@ type GetChargingProfilesResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3551,7 +3552,7 @@ type GetCompositeScheduleResponse struct {
 	Schedule *CompositeScheduleType `protobuf:"bytes,3,opt,name=schedule,proto3" json:"schedule,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3685,7 +3686,7 @@ type GetConfigurationResponse struct {
 	ConfigurationKey []*KeyValue `protobuf:"bytes,1,rep,name=configuration_key,json=configurationKey,proto3" json:"configuration_key,omitempty"`
 	// Optional. The requested keys that are unknown (each a CiString50).
 	UnknownKey []string `protobuf:"bytes,2,rep,name=unknown_key,json=unknownKey,proto3" json:"unknown_key,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3846,7 +3847,7 @@ type GetDERControlResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4011,7 +4012,7 @@ type GetDiagnosticsResponse struct {
 	// Optional. The name of the file that will be uploaded (CiString255). Not
 	// sent when no diagnostic information is available.
 	FileName *string `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3,oneof" json:"file_name,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,2,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4167,7 +4168,7 @@ type GetDisplayMessagesResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4309,7 +4310,7 @@ type GetInstalledCertificateIdsResponse struct {
 	CertificateHashDataChain []*types.CertificateHashDataChainType `protobuf:"bytes,3,rep,name=certificate_hash_data_chain,json=certificateHashDataChain,proto3" json:"certificate_hash_data_chain,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4444,7 +4445,7 @@ type GetLocalListVersionResponse struct {
 	VersionNumber int32 `protobuf:"varint,1,opt,name=version_number,json=versionNumber,proto3" json:"version_number,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4623,7 +4624,7 @@ type GetLogResponse struct {
 	Filename *string `protobuf:"bytes,3,opt,name=filename,proto3,oneof" json:"filename,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4789,7 +4790,7 @@ type GetMonitoringReportResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4916,7 +4917,7 @@ type GetPeriodicEventStreamResponse struct {
 	ConstantStreamData []*types.ConstantStreamDataType `protobuf:"bytes,1,rep,name=constant_stream_data,json=constantStreamData,proto3" json:"constant_stream_data,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5068,7 +5069,7 @@ type GetReportResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5209,7 +5210,7 @@ type GetTariffsResponse struct {
 	TariffAssignments []*types.TariffAssignmentType `protobuf:"bytes,3,rep,name=tariff_assignments,json=tariffAssignments,proto3" json:"tariff_assignments,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5355,7 +5356,7 @@ type GetTransactionStatusResponse struct {
 	MessagesInQueue bool `protobuf:"varint,2,opt,name=messages_in_queue,json=messagesInQueue,proto3" json:"messages_in_queue,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5491,7 +5492,7 @@ type GetVariablesResponse struct {
 	GetVariableResult []*types.GetVariableResultType `protobuf:"bytes,1,rep,name=get_variable_result,json=getVariableResult,proto3" json:"get_variable_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5631,7 +5632,7 @@ type InstallCertificateResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5779,7 +5780,7 @@ type NotifyAllowedEnergyTransferResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5923,7 +5924,7 @@ type NotifyWebPaymentStartedResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,1,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,2,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6090,7 +6091,7 @@ type PublishFirmwareResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6237,7 +6238,7 @@ type RequestBatterySwapResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6426,7 +6427,7 @@ type RequestStartTransactionResponse struct {
 	TransactionId *string `protobuf:"bytes,3,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6573,7 +6574,7 @@ type RequestStopTransactionResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6757,7 +6758,7 @@ type ReserveNowResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -6907,7 +6908,7 @@ type ResetResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7067,7 +7068,7 @@ type SendLocalListResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7220,7 +7221,7 @@ type SetChargingProfileResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7451,7 +7452,7 @@ type SetDERControlResponse struct {
 	SupersededIds []string `protobuf:"bytes,3,rep,name=superseded_ids,json=supersededIds,proto3" json:"superseded_ids,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,4,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7606,7 +7607,7 @@ type SetDefaultTariffResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7746,7 +7747,7 @@ type SetDisplayMessageResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -7885,7 +7886,7 @@ type SetMonitoringBaseResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8041,7 +8042,7 @@ type SetMonitoringLevelResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8188,7 +8189,7 @@ type SetNetworkProfileResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8324,7 +8325,7 @@ type SetVariableMonitoringResponse struct {
 	SetMonitoringResult []*types.SetMonitoringResultType `protobuf:"bytes,1,rep,name=set_monitoring_result,json=setMonitoringResult,proto3" json:"set_monitoring_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8453,7 +8454,7 @@ type SetVariablesResponse struct {
 	SetVariableResult []*types.SetVariableResultType `protobuf:"bytes,1,rep,name=set_variable_result,json=setVariableResult,proto3" json:"set_variable_result,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8606,7 +8607,7 @@ type TriggerMessageResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8756,7 +8757,7 @@ type UnlockConnectorResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8894,7 +8895,7 @@ type UnpublishFirmwareResponse struct {
 	Status types.UnpublishFirmwareStatusEnumType `protobuf:"varint,1,opt,name=status,proto3,enum=ocppapi.ocpp21.types.v1.UnpublishFirmwareStatusEnumType" json:"status,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,2,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,3,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9034,7 +9035,7 @@ type UpdateDynamicScheduleResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9206,7 +9207,7 @@ type UpdateFirmwareResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9355,7 +9356,7 @@ type UsePriorityChargingResponse struct {
 	StatusInfo *types.StatusInfoType `protobuf:"bytes,2,opt,name=status_info,json=statusInfo,proto3" json:"status_info,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
-	// The messages as they went over the wire.
+	// The messages that went over the wire.
 	Exchange      *Exchange `protobuf:"bytes,4,opt,name=exchange,proto3" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9427,7 +9428,8 @@ type CallError struct {
 	ErrorCode string `protobuf:"bytes,1,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
 	// The error description. Empty when the Charging Station gave none.
 	ErrorDescription string `protobuf:"bytes,2,opt,name=error_description,json=errorDescription,proto3" json:"error_description,omitempty"`
-	// The error details, a JSON object as text. "{}" when there are none.
+	// The error details, a JSON object as text. "{}" when there are none, or when
+	// they are longer than 4 KiB.
 	ErrorDetails  string `protobuf:"bytes,3,opt,name=error_details,json=errorDetails,proto3" json:"error_details,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

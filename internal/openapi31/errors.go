@@ -30,7 +30,7 @@ const (
     "errorDetails": {
       "type": "string",
       "description": "The error details, a JSON object in a string. \"{}\" ` +
-		`when there are none."
+		`when there are none, or when they are longer than 4 KiB."
     }
   }
 }`
