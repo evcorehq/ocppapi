@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.10.0] - 2026-12-30
+
 ### Features
 
 - `specjson.Unmarshal` also reads the messages of a station that the message
