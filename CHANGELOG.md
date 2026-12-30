@@ -31,11 +31,21 @@ with the section names of Conventional Changelog. The project follows
 - DEADLINE_EXCEEDED of the Command API does not say that the message was sent.
 - `multiplier` of `UnitOfMeasureType` in OCPP 2.0.1 has the text of the errata
   2026-09, item 2.17.
+- `CONTRIBUTING.md` says when the module path needs the major version, such as
+  `/v2`.
 
 ### Tests
 
 - The schema of `CallError` in the OpenAPI document has the texts of the proto,
   and no tool of the Command API is read-only.
+
+### Build System
+
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when no push address of origin has it, so the release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [v0.9.0] - 2026-12-29
 
