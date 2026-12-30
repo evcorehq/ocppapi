@@ -31,6 +31,9 @@ with the section names of Conventional Changelog. The project follows
 - DEADLINE_EXCEEDED of the Command API does not say that the message was sent.
 - `multiplier` of `UnitOfMeasureType` in OCPP 2.0.1 has the text of the errata
   2026-09, item 2.17.
+- The Command API says that a command that waited for an earlier one until its
+  time was over answers `UNAVAILABLE`, and that a trigger for a BootNotification
+  of an accepted station of OCPP 1.6 answers `FAILED_PRECONDITION`.
 
 ### Tests
 
