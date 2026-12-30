@@ -20,6 +20,7 @@ the fields of the OCPP version that the station speaks:
 The package reference also explains:
 
 - [Delivery](https://pkg.go.dev/github.com/evcorehq/ocppapi/events#hdr-Delivery)
+- [Times](https://pkg.go.dev/github.com/evcorehq/ocppapi/events#hdr-Times)
 
 ## Example
 

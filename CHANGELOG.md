@@ -8,6 +8,35 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- `specjson.Unmarshal` also reads the messages of a station that the message
+  library of its OCPP version accepted, for example into a
+  `BootNotificationRequest` of `ocpp21/messages`. It stays strict with a request
+  of a caller.
+
+### Bug Fixes
+
+- A dateTime of a station before the year 1, such as `0000-01-01T00:00:00Z`,
+  gives `0001-01-01T00:00:00Z`, the first time that the APIs can hold. It was an
+  error, so the caller of a command got INTERNAL for an answer of the station.
+- `specjson.Unmarshal` reads each response and each event that `specjson.Marshal`
+  wrote. It refused an answer with a name given twice or half of a surrogate
+  pair, and an event of a station that was deleted, whose decimals are empty.
+
+### Documentation
+
+- UNAVAILABLE of the Command API does not always say that nothing was sent: gRPC
+  gives a client the same code when the connection to the engine breaks.
+- DEADLINE_EXCEEDED of the Command API does not say that the message was sent.
+- `multiplier` of `UnitOfMeasureType` in OCPP 2.0.1 has the text of the errata
+  2026-09, item 2.17.
+
+### Tests
+
+- The schema of `CallError` in the OpenAPI document has the texts of the proto,
+  and no tool of the Command API is read-only.
+
 ## [v0.9.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES

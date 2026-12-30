@@ -125,19 +125,34 @@ func checkAnswerText(t *testing.T, answer []byte, response proto.Message) {
 		t.Fatalf("%s: Marshal gave %s, %v", answer, text, err)
 	}
 
-	// The exchange shows the answer as it was, also with a name given twice.
+	reflected := response.ProtoReflect()
+
+	err = specjson.Unmarshal(text, reflected.New().Interface())
+	if err != nil {
+		t.Fatalf("%s: Unmarshal of %s: %v", answer, text, err)
+	}
+
+	// The exchange has the spaces of the answer, which Marshal leaves out.
+	checkRoundTrip(t, response)
+}
+
+// checkRoundTrip checks that Unmarshal reads what Marshal writes, for a
+// response without its exchange.
+func checkRoundTrip(t *testing.T, response proto.Message) {
+	t.Helper()
+
 	reflected := response.ProtoReflect()
 	reflected.Clear(reflected.Descriptor().Fields().ByName("exchange"))
 
-	text, err = specjson.Marshal(response)
+	text, err := specjson.Marshal(response)
 	if err != nil {
-		t.Fatalf("%s: Marshal: %v", answer, err)
+		t.Fatalf("Marshal: %v", err)
 	}
 
 	again := reflected.New().Interface()
 
 	err = specjson.Unmarshal(text, again)
 	if err != nil || !proto.Equal(response, again) {
-		t.Errorf("%s: got %v, %v, want %v", answer, again, err, response)
+		t.Errorf("%s: got %v, %v, want %v", text, again, err, response)
 	}
 }

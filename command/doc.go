@@ -32,16 +32,25 @@
 //	                      registration status of the station (Pending or
 //	                      Rejected) does not allow it
 //	UNAVAILABLE           the station is not connected, or its connection
-//	                      closed before the message went out
-//	DEADLINE_EXCEEDED     the message went out, and the station sent no answer
-//	                      in time or its connection closed
+//	                      closed before the message went out; or the client
+//	                      lost the connection to the engine
+//	DEADLINE_EXCEEDED     the station sent no answer in time, or its
+//	                      connection closed first
 //	ABORTED               the station answered with a CALLERROR; the status
 //	                      carries a [CallError]
 //	INTERNAL              the answer of the station breaks the spec, or the
 //	                      engine failed
 //
 // With DEADLINE_EXCEEDED and INTERNAL the command may have run on the station.
-// With ABORTED the station got it. In the other cases nothing was sent.
+// With ABORTED the station got it. In the other cases nothing was sent, except
+// when the client lost the connection to the engine: gRPC gives UNAVAILABLE for
+// that too, and the command may have run.
+//
+// # Times
+//
+// RFC 3339 allows the year 0000, and a station without a clock can send it. A
+// google.protobuf.Timestamp starts at 0001-01-01T00:00:00Z, so an earlier time
+// is that one here.
 //
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from proto/ocppapi/command/v1/command.proto. Do not

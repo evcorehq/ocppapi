@@ -175,21 +175,14 @@ func (c *Call) Response(payload []byte, response proto.Message) error {
 
 // toAPI returns the Payload of a CALLRESULT in the form of the API.
 //
-// It decodes and encodes every payload. The library of the version accepted the
-// answer, and the station has run the command. So a name that is twice, or half
-// of a surrogate pair, must not hide the answer from the caller, as it would in
-// [specjson.Unmarshal].
+// It refuses text after the JSON object.
 func (c *Call) toAPI(payload []byte) ([]byte, error) {
 	content, err := decode(payload)
-	if err != nil {
-		return nil, err
+	if err != nil || c.answer == nil {
+		return payload, err
 	}
 
-	if c.answer != nil {
-		content = c.answer(content)
-	}
-
-	return encode(content)
+	return encode(c.answer(content))
 }
 
 // checked returns the call when the official schema of OCPP 2.x accepts its

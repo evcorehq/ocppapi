@@ -826,7 +826,9 @@ message UnitOfMeasureType {
   optional string unit = 1;
 
   // Optional. Multiplier, this value represents the exponent to base 10. I.e.
-  // multiplier 3 means 10 raised to the 3rd power. Default is 0.
+  // multiplier 3 means 10 raised to the 3rd power. Default is 0. The
+  // multiplier only multiplies the value of the measurand. It does not specify
+  // a conversion between units, for example, kW and W.
   optional int32 multiplier = 2;
 
   // Optional. A CustomDataType, as JSON text.

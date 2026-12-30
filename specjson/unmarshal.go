@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/evcorehq/ocppapi/internal/specoption"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -27,6 +28,10 @@ const (
 	zero = "0"
 	// maxDigits is the length of the largest uint32.
 	maxDigits = 10
+	// firstSecond and lastSecond are the limits of a Timestamp:
+	// 0001-01-01T00:00:00Z and 9999-12-31T23:59:59Z.
+	firstSecond = -62135596800
+	lastSecond  = 253402300799
 )
 
 var (
@@ -51,6 +56,9 @@ var strictDateTime = regexp.MustCompile(
 // Unmarshal sets message from JSON in the form of the spec. It clears the
 // message first. The error is an [*Error].
 //
+// It is strict with a request of a caller, and it takes the other messages as a
+// station sent them. The package documentation has the differences.
+//
 // It does not check the rules of the spec, for example the length of a text:
 // the OCPP message libraries do.
 func Unmarshal(text []byte, message proto.Message) error {
@@ -67,9 +75,11 @@ func Unmarshal(text []byte, message proto.Message) error {
 		return nil
 	}
 
-	err := checkText(text)
+	source := reader{ofCaller: isCall(reflected.Descriptor())}
+
+	err := source.check(text)
 	if err == nil {
-		err = fromObject(text, reflected)
+		err = source.fromObject(text, reflected)
 	}
 
 	var inner *Error
@@ -80,7 +90,33 @@ func Unmarshal(text []byte, message proto.Message) error {
 	return &Error{Field: "", err: err}
 }
 
-func fromObject(text json.RawMessage, message protoreflect.Message) error {
+// reader sets the fields of one message.
+type reader struct {
+	// ofCaller tells that the message is a request of a caller of an API. Any
+	// other message comes from a station, and the message library of its OCPP
+	// version accepted it.
+	ofCaller bool
+}
+
+// check returns an error when text is not UTF-8. A request of a caller can have
+// no other fault of the text either; in another message, such a fault must not
+// hide what a station said.
+func (r reader) check(text []byte) error {
+	if r.ofCaller {
+		return checkText(text)
+	}
+
+	if !utf8.Valid(text) {
+		return errUTF8
+	}
+
+	return nil
+}
+
+func (r reader) fromObject(
+	text json.RawMessage,
+	message protoreflect.Message,
+) error {
 	var object map[string]json.RawMessage
 
 	err := json.Unmarshal(text, &object)
@@ -91,18 +127,18 @@ func fromObject(text json.RawMessage, message protoreflect.Message) error {
 	fields := message.Descriptor().Fields()
 
 	for _, name := range slices.Sorted(maps.Keys(object)) {
-		err = setMember(message, fields.ByJSONName(name), object[name])
+		err = r.setMember(message, fields.ByJSONName(name), object[name])
 		if err != nil {
 			return inField(name, err)
 		}
 	}
 
-	return checkRequired(fields, object)
+	return r.checkRequired(fields, object)
 }
 
 // setMember sets the field to the value in text. field is nil when the message
 // has none of that name.
-func setMember(
+func (r reader) setMember(
 	message protoreflect.Message,
 	field protoreflect.FieldDescriptor,
 	text json.RawMessage,
@@ -118,18 +154,19 @@ func setMember(
 		return errSecond
 	}
 
-	return setField(message, field, text)
+	return r.setField(message, field, text)
 }
 
 // checkRequired returns an error when the object has no value for a required
-// field.
-func checkRequired(
+// field. A decimal can have none in the event of a station that was deleted.
+func (r reader) checkRequired(
 	fields protoreflect.FieldDescriptors,
 	object map[string]json.RawMessage,
 ) error {
 	for index := range fields.Len() {
 		field := fields.Get(index)
-		if !isRequired(field) {
+		if !isRequired(field) ||
+			!r.ofCaller && specoption.IsDecimal(field) {
 			continue
 		}
 
@@ -142,16 +179,16 @@ func checkRequired(
 	return nil
 }
 
-func setField(
+func (r reader) setField(
 	message protoreflect.Message,
 	field protoreflect.FieldDescriptor,
 	text json.RawMessage,
 ) error {
 	if field.IsList() {
-		return setList(message.Mutable(field).List(), field, text)
+		return r.setList(message.Mutable(field).List(), field, text)
 	}
 
-	value, err := fromValue(message.NewField(field), field, text)
+	value, err := r.fromValue(message.NewField(field), field, text)
 	if err != nil {
 		return err
 	}
@@ -161,7 +198,7 @@ func setField(
 	return nil
 }
 
-func setList(
+func (r reader) setList(
 	list protoreflect.List,
 	field protoreflect.FieldDescriptor,
 	text json.RawMessage,
@@ -171,12 +208,12 @@ func setList(
 		return err
 	}
 
-	if len(items) == none && !specoption.MayBeEmpty(field) {
+	if r.ofCaller && len(items) == none && !specoption.MayBeEmpty(field) {
 		return errEmpty
 	}
 
 	for index, item := range items {
-		value, err := fromValue(list.NewElement(), field, item)
+		value, err := r.fromValue(list.NewElement(), field, item)
 		if err != nil {
 			return inItem(index, err)
 		}
@@ -188,7 +225,7 @@ func setList(
 }
 
 // fromValue returns the value in text. empty is a new value of the field.
-func fromValue(
+func (r reader) fromValue(
 	empty protoreflect.Value,
 	field protoreflect.FieldDescriptor,
 	text json.RawMessage,
@@ -196,10 +233,10 @@ func fromValue(
 	switch field.Kind() { //nolint:exhaustive // the kinds of the protos
 	case protoreflect.MessageKind:
 		if field.Message().FullName() == timestamp {
-			return fromDateTime(text)
+			return r.fromDateTime(text)
 		}
 
-		return empty, fromObject(text, empty.Message())
+		return empty, r.fromObject(text, empty.Message())
 	case protoreflect.EnumKind:
 		return fromEnum(field.Enum(), text)
 	case protoreflect.StringKind:
@@ -305,7 +342,9 @@ func fromText(
 
 // fromDateTime returns the Timestamp of a dateTime (RFC 3339, section 5.6). The
 // letters T and Z may be small ones there, which the package time refuses.
-func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
+func (r reader) fromDateTime(
+	text json.RawMessage,
+) (protoreflect.Value, error) {
 	value, err := scalar[string](text)
 	if err != nil {
 		return protoreflect.Value{}, err
@@ -321,6 +360,10 @@ func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
 		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
 	}
 
+	if !r.ofCaller {
+		moment = inRange(moment)
+	}
+
 	// An offset can move the first or the last day out of the years 1 to 9999.
 	stamp := timestamppb.New(moment)
 
@@ -330,6 +373,19 @@ func fromDateTime(text json.RawMessage) (protoreflect.Value, error) {
 	}
 
 	return protoreflect.ValueOfMessage(stamp.ProtoReflect()), nil
+}
+
+// inRange returns the time nearest to moment that a Timestamp can hold. RFC
+// 3339 has the year 0000, and an offset can lead to the year 10000.
+func inRange(moment time.Time) time.Time {
+	switch second := moment.Unix(); {
+	case second < firstSecond:
+		return time.Unix(firstSecond, none)
+	case second > lastSecond:
+		return time.Unix(lastSecond, none)
+	default:
+		return moment
+	}
 }
 
 func fromEnum(

@@ -5969,7 +5969,9 @@ type UnitOfMeasureType struct {
 	// 20 characters.
 	Unit *string `protobuf:"bytes,1,opt,name=unit,proto3,oneof" json:"unit,omitempty"`
 	// Optional. Multiplier, this value represents the exponent to base 10. I.e.
-	// multiplier 3 means 10 raised to the 3rd power. Default is 0.
+	// multiplier 3 means 10 raised to the 3rd power. Default is 0. The
+	// multiplier only multiplies the value of the measurand. It does not specify
+	// a conversion between units, for example, kW and W.
 	Multiplier *int32 `protobuf:"varint,2,opt,name=multiplier,proto3,oneof" json:"multiplier,omitempty"`
 	// Optional. A CustomDataType, as JSON text.
 	CustomData    *string `protobuf:"bytes,3,opt,name=custom_data,json=customData,proto3,oneof" json:"custom_data,omitempty"`
