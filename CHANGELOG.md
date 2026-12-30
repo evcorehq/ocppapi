@@ -33,6 +33,9 @@ with the section names of Conventional Changelog. The project follows
   2026-09, item 2.17.
 - `CONTRIBUTING.md` says when the module path needs the major version, such as
   `/v2`.
+- The Command API says that a command that waited for an earlier one until its
+  time was over answers `UNAVAILABLE`, and that a trigger for a BootNotification
+  of an accepted station of OCPP 1.6 answers `FAILED_PRECONDITION`.
 
 ### Tests
 
