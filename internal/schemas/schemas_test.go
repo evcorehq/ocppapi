@@ -10,6 +10,7 @@ import (
 )
 
 const (
+	version16  = "1.6"
 	version201 = "2.0.1"
 	reset      = "Reset"
 )
@@ -27,7 +28,7 @@ func TestCheckRequest(t *testing.T) {
 	t.Parallel()
 
 	for name, entry := range map[string]checked{
-		"valid 1.6": {"1.6", reset, `{"type":"Soft"}`, "", nil},
+		"valid 1.6": {version16, reset, `{"type":"Soft"}`, "", nil},
 		"number above float64": {
 			"2.1", "CostUpdated",
 			`{"totalCost":1e400,"transactionId":"T1"}`, "", nil,
@@ -37,7 +38,7 @@ func TestCheckRequest(t *testing.T) {
 			`{"type":"OnIdle","customData":{"vendorId":"v","x":1}}`, "", nil,
 		},
 		"text after the object": {
-			"1.6", reset, `{"type":"Soft"} x`, "", schemas.ErrPayload,
+			version16, reset, `{"type":"Soft"} x`, "", schemas.ErrPayload,
 		},
 		"unknown field": {
 			"2.1", reset, `{"type":"OnIdle","evse":1}`, "evse",
@@ -83,7 +84,7 @@ func checkRequest(t *testing.T, entry checked) {
 func TestCheckRequest_payload(t *testing.T) {
 	t.Parallel()
 
-	err := schemas.CheckRequest("1.6", reset, []byte("{"))
+	err := schemas.CheckRequest(version16, reset, []byte("{"))
 	if err == nil {
 		t.Error("no error")
 	}
