@@ -36,6 +36,9 @@ func TestCheckRequest(t *testing.T) {
 			version201, reset,
 			`{"type":"OnIdle","customData":{"vendorId":"v","x":1}}`, "", nil,
 		},
+		"text after the object": {
+			"1.6", reset, `{"type":"Soft"} x`, "", schemas.ErrPayload,
+		},
 		"unknown field": {
 			"2.1", reset, `{"type":"OnIdle","evse":1}`, "evse",
 			schemas.ErrUnknown,
