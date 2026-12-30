@@ -17,6 +17,7 @@ The package reference also explains:
 
 - [The spec decides](https://pkg.go.dev/github.com/evcorehq/ocppapi/command#hdr-The_spec_decides)
 - [Errors](https://pkg.go.dev/github.com/evcorehq/ocppapi/command#hdr-Errors)
+- [Times](https://pkg.go.dev/github.com/evcorehq/ocppapi/command#hdr-Times)
 
 ## Example
 

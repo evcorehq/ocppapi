@@ -977,6 +977,46 @@ func TestResponse_looseJSON(t *testing.T) {
 	}
 }
 
+// The year 0000 is a dateTime of RFC 3339. A Timestamp starts at the year 1.
+func TestResponse_earlyTime(t *testing.T) {
+	t.Parallel()
+
+	const (
+		start  = `"scheduleStart":"0000-01-01T00:00:00Z"`
+		period = `"chargingRateUnit":"A","chargingSchedulePeriod":[` +
+			`{"startPeriod":0,"limit":16}]`
+		schedule = `{"status":"Accepted","schedule":{"evseId":1,` +
+			`"duration":60,` + start + `,` + period + `}}`
+	)
+
+	for version, answer := range map[translate.Version]string{
+		translate.OCPP16: `{"status":"Accepted","connectorId":1,` + start +
+			`,"chargingSchedule":{` + period + `}}`,
+		translate.OCPP201: schedule,
+		translate.OCPP21:  schedule,
+	} {
+		call, err := translate.New(version, request(
+			t, "GetCompositeSchedule", `{"evseId":1,"duration":60}`,
+		))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		response := new(command.GetCompositeScheduleResponse)
+
+		err = call.Response([]byte(answer), response)
+		if err != nil {
+			t.Fatalf("OCPP %s: %v", version, err)
+		}
+
+		got := response.GetSchedule().GetScheduleStart().AsTime()
+		if !got.IsZero() {
+			t.Errorf("OCPP %s: got %v, want the first of the year 1",
+				version, got)
+		}
+	}
+}
+
 func TestResponse_refuses(t *testing.T) {
 	t.Parallel()
 

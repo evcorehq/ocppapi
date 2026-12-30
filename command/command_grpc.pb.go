@@ -132,10 +132,11 @@ const (
 //     1.6, section 4.2). Nothing was sent.
 //   - UNAVAILABLE: the station is not connected, or its connection closed
 //     before the engine could send the message. Nothing was sent, and the
-//     engine does not keep the command for later.
-//   - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer
-//     in time, or its connection closed first. The command may or may not have
-//     run on the station.
+//     engine does not keep the command for later. gRPC gives a client the same
+//     code when the connection to the engine breaks, for example because the
+//     engine stops. Then the command may have run on the station.
+//   - DEADLINE_EXCEEDED: the station gave no answer in time, or its connection
+//     closed first. The command may or may not have run on the station.
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
@@ -448,10 +449,11 @@ type CommandServiceClient interface {
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
 	// ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,
 	// section 5.5) carries LogStatusNotification, SignChargingStationCertificate
-	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,
-	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
-	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
-	// the name FirmwareStatusNotification in the Security Whitepaper.
+	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries
+	// BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,
+	// Heartbeat, MeterValues and StatusNotification. The engine refuses any other
+	// trigger. SignedFirmwareStatusNotification has the name
+	// FirmwareStatusNotification in the Security Whitepaper.
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).
@@ -1128,10 +1130,11 @@ func (c *commandServiceClient) UsePriorityCharging(ctx context.Context, in *UseP
 //     1.6, section 4.2). Nothing was sent.
 //   - UNAVAILABLE: the station is not connected, or its connection closed
 //     before the engine could send the message. Nothing was sent, and the
-//     engine does not keep the command for later.
-//   - DEADLINE_EXCEEDED: the message was sent, and the station gave no answer
-//     in time, or its connection closed first. The command may or may not have
-//     run on the station.
+//     engine does not keep the command for later. gRPC gives a client the same
+//     code when the connection to the engine breaks, for example because the
+//     engine stops. Then the command may have run on the station.
+//   - DEADLINE_EXCEEDED: the station gave no answer in time, or its connection
+//     closed first. The command may or may not have run on the station.
 //   - ABORTED: the station answered with a CALLERROR (Part 4, section 4.2.3).
 //     The status carries a CallError detail with the error code, description
 //     and details.
@@ -1444,10 +1447,11 @@ type CommandServiceServer interface {
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or
 	// ExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,
 	// section 5.5) carries LogStatusNotification, SignChargingStationCertificate
-	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries BootNotification, DiagnosticsStatusNotification,
-	// FirmwareStatusNotification, Heartbeat, MeterValues and StatusNotification.
-	// The engine refuses any other trigger. SignedFirmwareStatusNotification has
-	// the name FirmwareStatusNotification in the Security Whitepaper.
+	// and SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries
+	// BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,
+	// Heartbeat, MeterValues and StatusNotification. The engine refuses any other
+	// trigger. SignedFirmwareStatusNotification has the name
+	// FirmwareStatusNotification in the Security Whitepaper.
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/evcorehq/ocppapi/internal/plugin"
@@ -19,6 +20,9 @@ import (
 
 // testFile is the proto file of the run.
 const testFile = "example.proto"
+
+// fieldTypeString is the type of a string field.
+const fieldTypeString = "TYPE_STRING"
 
 // run is a run of the plugin for a service with a unary RPC and a stream. The
 // verbs are the type of the only field of the request and its comment.
@@ -91,10 +95,16 @@ proto_file {
 func newRun(t *testing.T, fieldType, comment string) *protogen.Plugin {
 	t.Helper()
 
+	return pluginOf(t, fmt.Appendf(nil, run, fieldType, comment))
+}
+
+// pluginOf returns the run in text, a CodeGeneratorRequest.
+func pluginOf(t *testing.T, text []byte) *protogen.Plugin {
+	t.Helper()
+
 	request := new(pluginpb.CodeGeneratorRequest)
 
-	err := prototext.Unmarshal(
-		fmt.Appendf(nil, run, fieldType, comment), request)
+	err := prototext.Unmarshal(text, request)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +132,7 @@ func newRun(t *testing.T, fieldType, comment string) *protogen.Plugin {
 func TestGenerate(t *testing.T) {
 	t.Parallel()
 
-	result := newRun(t, "TYPE_STRING",
+	result := newRun(t, fieldTypeString,
 		" Required. The station\n identity.\n\n Second paragraph.\n")
 
 	err := generate(result)
@@ -168,6 +178,38 @@ func TestGenerate(t *testing.T) {
 	}
 }
 
+// A command reaches the station, so no tool of the Command API is read-only,
+// also when its name starts with Get.
+func TestReadOnly_command(t *testing.T) {
+	t.Parallel()
+
+	for api, want := range map[string]bool{
+		"ocpp21.data": true, "command": false,
+	} {
+		text := strings.ReplaceAll(run, "ocpp21.data", api)
+		result := pluginOf(t, fmt.Appendf(nil, text, fieldTypeString, ""))
+
+		for _, method := range firstService(t, result).Methods {
+			if method.GoName == "GetStation" && readOnly(method) != want {
+				t.Errorf("%s: read-only = %t, want %t", api, !want, want)
+			}
+		}
+	}
+}
+
+// firstService returns the service of testFile.
+func firstService(t *testing.T, run *protogen.Plugin) *protogen.Service {
+	t.Helper()
+
+	for _, service := range run.FilesByPath[testFile].Services {
+		return service
+	}
+
+	t.Fatal("no service")
+
+	return nil
+}
+
 // The schema of a message has the type that the JSON mapping of protobuf
 // gives each field. UNSPECIFIED is no value of an enumeration.
 func TestMessageSchema(t *testing.T) {
@@ -185,7 +227,7 @@ func TestMessageSchema(t *testing.T) {
 	// values is the index of the message Values in the file.
 	const values = 1
 
-	file := newRun(t, "TYPE_STRING", "").FilesByPath[testFile]
+	file := newRun(t, fieldTypeString, "").FilesByPath[testFile]
 
 	result, err := messageSchema(file.Messages[values])
 	if err != nil {

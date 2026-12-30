@@ -19,6 +19,10 @@ const (
 	apis = "ocppapi."
 	// adminAPI is the package of the Administration API.
 	adminAPI = "ocppapi.admin."
+	// versionAPIs starts the packages with the messages of one version.
+	versionAPIs = "ocppapi.ocpp"
+	// requestSuffix ends the name of a request.
+	requestSuffix = "Request"
 )
 
 // isSpec reports whether the package writes the message in the form of the
@@ -44,4 +48,14 @@ func isRequired(field protoreflect.FieldDescriptor) bool {
 func mayOmit(field protoreflect.FieldDescriptor) bool {
 	return field.HasPresence() || field.IsList() ||
 		field.Kind() == protoreflect.EnumKind
+}
+
+// isCall reports whether the message is a request of a caller of the Command
+// API, the Data API or the Events API. The requests in the packages of an OCPP
+// version come from a station.
+func isCall(message protoreflect.MessageDescriptor) bool {
+	name := string(message.FullName())
+
+	return !strings.HasPrefix(name, versionAPIs) &&
+		strings.HasSuffix(name, requestSuffix)
 }

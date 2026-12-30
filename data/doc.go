@@ -18,6 +18,12 @@
 // The API changes nothing and sends nothing to a station. To follow the
 // changes as they happen, use the Events API.
 //
+// # Times
+//
+// RFC 3339 allows the year 0000, and a station without a clock can send it. A
+// google.protobuf.Timestamp starts at 0001-01-01T00:00:00Z, so an earlier time
+// is that one here.
+//
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from proto/ocppapi/data/v1/data.proto. Do not edit
 // the .pb.go files: change the proto and run "make proto".

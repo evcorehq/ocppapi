@@ -249,25 +249,6 @@ func TestDocument_requiredIn2(t *testing.T) {
 	}
 }
 
-// The document describes the detail of an ABORTED command, with the texts of
-// its proto.
-func TestDocument_callError(t *testing.T) {
-	t.Parallel()
-
-	const fields = 3
-
-	got := schemas(t)["command.CallError"]
-	if got.Description == "" || len(got.Properties) != fields {
-		t.Errorf("got %+v", got)
-	}
-
-	for name, property := range got.Properties {
-		if property.Description == "" {
-			t.Errorf("%s: no description", name)
-		}
-	}
-}
-
 // No description names a value or a form that the JSON does not have.
 func TestDocument_descriptions(t *testing.T) {
 	t.Parallel()

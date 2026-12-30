@@ -17,6 +17,12 @@
 // event after it. The CSMS can see an event twice and must apply it only once,
 // by its event_id.
 //
+// # Times
+//
+// RFC 3339 allows the year 0000, and a station without a clock can send it. A
+// google.protobuf.Timestamp starts at 0001-01-01T00:00:00Z, so an earlier time
+// is that one here.
+//
 // The engine serves this API; this package holds the generated code only.
 // The Go code is generated from proto/ocppapi/events/v1/events.proto. Do not
 // edit the .pb.go files: change the proto and run "make proto".
