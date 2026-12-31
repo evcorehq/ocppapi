@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.10.1] - 2026-12-31
+
 ### Bug Fixes
 
 - `translate` reads the answer `null` as an answer without fields (OCPP-J 1.6,
