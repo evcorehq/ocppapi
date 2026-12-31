@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.10.2] - 2027-01-01
+
 ### Bug Fixes
 
 - `specjson` reads a leap second with a fraction, such as `23:59:60.9Z`, as the
