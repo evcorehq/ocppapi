@@ -405,8 +405,8 @@ func parseMoment(value string) (time.Time, error) {
 // parseLeapSecond returns the time one second after before. It must be the
 // start of a month: second 60 exists only "at the end of months in which a leap
 // second occurs" (RFC 3339, section 5.7). A Timestamp has no such second, so
-// the start of the next one takes its place. A fraction would put it after times
-// that follow it.
+// the start of the next one takes its place. A fraction would put it after
+// times that follow it.
 func parseLeapSecond(before string) (time.Time, error) {
 	moment, err := parseCaller(before)
 	if err != nil {

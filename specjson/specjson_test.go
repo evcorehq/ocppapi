@@ -404,7 +404,7 @@ func TestUnmarshal_dateTime(t *testing.T) {
 func TestUnmarshal_leapSecond(t *testing.T) {
 	t.Parallel()
 
-	const nextYear = 1483228800
+	const nextYear = "2017-01-01T00:00:00Z"
 
 	for text, isDateTime := range map[string]bool{
 		"2016-12-31T23:59:60Z":      true,
@@ -423,7 +423,8 @@ func TestUnmarshal_leapSecond(t *testing.T) {
 				`"transactionInfo":{"transactionId":"T1"}}`,
 		), event)
 		if (err == nil) != isDateTime || isDateTime &&
-			!event.GetTimestamp().AsTime().Equal(time.Unix(nextYear, 0)) {
+			event.GetTimestamp().AsTime().Format(time.RFC3339Nano) !=
+				nextYear {
 			t.Errorf("%s: got %v, %v", text, event.GetTimestamp(), err)
 		}
 	}
