@@ -21,6 +21,8 @@ var (
 	errOneItem  = errors.New("must have exactly one item")
 	// An EVSE of OCPP 1.6 is a connector (section 3.8), so it has one.
 	errConnector = errors.New("an EVSE has one connector, the number 1")
+	// connectorId 0 is the whole Charge Point (section 5.17).
+	errWholeStation = errors.New("evse.id 0 is the station, without connector")
 	// CiString20Type (section 7.15).
 	errIdTag = errors.New("must have 20 characters or less")
 )
@@ -239,6 +241,10 @@ func (s source) evse(target fields, lowest int64) {
 	number, err := connector.Int64()
 	if err == nil && number < lowest {
 		evse.fail("id", errEVSE)
+	}
+
+	if err == nil && number == wholeStation && evse.values[connectorID] != nil {
+		evse.fail(connectorID, errWholeStation)
 	}
 
 	evse.onlyConnector()

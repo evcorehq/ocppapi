@@ -24,6 +24,9 @@ with the section names of Conventional Changelog. The project follows
 
 ### Documentation
 
+- `GetCompositeSchedule` no longer says that the answer of an OCPP 1.6 station
+  can have a `startSchedule`: that field "must be omitted" (errata v4.0, item
+  3.57), and the engine refuses such an answer.
 - The Command API says that `exchange` shows the values on the wire, and that
   the order of the fields and the digits of a number can differ.
 - The Command API says that a time of the caller has at most 3 decimals for the

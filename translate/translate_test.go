@@ -308,6 +308,11 @@ func refusals() []refused {
 			`{"requestedMessage":"MeterValues","evse":{"id":0}}`, "evse.id",
 		},
 		{
+			"connector of the Charge Point", v16, "TriggerMessage",
+			`{"requestedMessage":"StatusNotification",` +
+				`"evse":{"id":0,"connectorId":1}}`, "evse.connectorId",
+		},
+		{
 			"customTrigger", v16, "TriggerMessage",
 			`{"requestedMessage":"CustomTrigger","customTrigger":"x"}`,
 			"requestedMessage",
