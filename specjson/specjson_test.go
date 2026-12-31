@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/evcorehq/ocppapi/admin"
 	"github.com/evcorehq/ocppapi/command"
@@ -407,6 +408,7 @@ func TestUnmarshal_leapSecond(t *testing.T) {
 
 	for text, isDateTime := range map[string]bool{
 		"2016-12-31T23:59:60Z":      true,
+		"2016-12-31T23:59:60.9Z":    true,
 		"2017-01-01T00:59:60+01:00": true,
 		"2016-12-31T23:60:00Z":      false,
 		"2016-12-31T23:59:61Z":      false,
@@ -420,8 +422,8 @@ func TestUnmarshal_leapSecond(t *testing.T) {
 				`"triggerReason":"CablePluggedIn","seqNo":0,`+
 				`"transactionInfo":{"transactionId":"T1"}}`,
 		), event)
-		if (err == nil) != isDateTime ||
-			isDateTime && event.GetTimestamp().GetSeconds() != nextYear {
+		if (err == nil) != isDateTime || isDateTime &&
+			!event.GetTimestamp().AsTime().Equal(time.Unix(nextYear, 0)) {
 			t.Errorf("%s: got %v, %v", text, event.GetTimestamp(), err)
 		}
 	}

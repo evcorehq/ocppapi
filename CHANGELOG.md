@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `specjson` reads a leap second with a fraction, such as `23:59:60.9Z`, as the
+  start of the next second. It kept the fraction, so the message came after one
+  that the station sent later.
+
 ## [v0.10.1] - 2026-12-31
 
 ### Bug Fixes
