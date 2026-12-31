@@ -32,6 +32,10 @@ const (
 	// 0001-01-01T00:00:00Z and 9999-12-31T23:59:59Z.
 	firstSecond = -62135596800
 	lastSecond  = 253402300799
+	// untilSecond is as long as a dateTime before its second.
+	untilSecond = "2016-12-31T23:59:"
+	// firstDay is the first day of a month.
+	firstDay = 1
 )
 
 var (
@@ -40,10 +44,12 @@ var (
 	errNull     = errors.New("null is not a value")
 	errDecimal  = errors.New("not a number")
 	errDateTime = errors.New("not a dateTime")
-	errUTF8     = errors.New("not UTF-8")
-	errObject   = errors.New("not a JSON object")
-	errSecond   = errors.New("the message has another field in its place")
-	errEmpty    = errors.New("a list without items: leave the field out")
+	// A leap second is the last one of a month in UTC (RFC 3339, section 5.7).
+	errLeapSecond = errors.New("second 60 is not at the end of a month")
+	errUTF8       = errors.New("not UTF-8")
+	errObject     = errors.New("not a JSON object")
+	errSecond     = errors.New("the message has another field in its place")
+	errEmpty      = errors.New("a list without items: leave the field out")
 )
 
 // strictDateTime is the date-time of RFC 3339, section 5.6. The package time
@@ -355,13 +361,14 @@ func (r reader) fromDateTime(
 		return protoreflect.Value{}, errDateTime
 	}
 
-	moment, err := time.Parse(time.RFC3339, value)
-	if err != nil {
-		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
+	parse := parseMoment
+	if r.ofCaller {
+		parse = parseCaller
 	}
 
-	if !r.ofCaller {
-		moment = inRange(moment)
+	moment, err := parse(value)
+	if err != nil {
+		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
 	}
 
 	// An offset can move the first or the last day out of the years 1 to 9999.
@@ -373,6 +380,44 @@ func (r reader) fromDateTime(
 	}
 
 	return protoreflect.ValueOfMessage(stamp.ProtoReflect()), nil
+}
+
+// parseCaller returns the time of a caller, which must be exact.
+func parseCaller(value string) (time.Time, error) {
+	//nolint:wrapcheck // the caller wraps it.
+	return time.Parse(time.RFC3339, value)
+}
+
+// parseMoment returns the time of a station. A time that a Timestamp cannot hold
+// is the nearest one.
+func parseMoment(value string) (time.Time, error) {
+	// strictDateTime puts the second at a fixed place.
+	start, rest := value[:len(untilSecond)], value[len(untilSecond):]
+	if after, isLeap := strings.CutPrefix(rest, "60"); isLeap {
+		return parseLeapSecond(start + "59" + after)
+	}
+
+	moment, err := parseCaller(value)
+
+	return inRange(moment), err
+}
+
+// parseLeapSecond returns the time one second after before. It must be the start
+// of a month: second 60 exists only "at the end of months in which a leap second
+// occurs" (RFC 3339, section 5.7). A Timestamp has no such second, so the next
+// one takes its place.
+func parseLeapSecond(before string) (time.Time, error) {
+	moment, err := parseCaller(before)
+	if err != nil {
+		return moment, err
+	}
+
+	next := moment.UTC().Add(time.Second)
+	if next.Day() != firstDay || next.Hour() != none || next.Minute() != none {
+		return moment, errLeapSecond
+	}
+
+	return inRange(next), nil
 }
 
 // inRange returns the time nearest to moment that a Timestamp can hold. RFC

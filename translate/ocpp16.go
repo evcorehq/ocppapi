@@ -99,7 +99,7 @@ func changeAvailability(call *Call, request source, payload fields) string {
 
 	payload[connectorID] = wholeStation
 
-	request.evse(payload)
+	request.evse(payload, firstEVSE)
 	// AvailabilityType (section 7.4).
 	request.choose(payload, "operationalStatus", "type",
 		equal("Inoperative", "Operative"))
@@ -384,7 +384,15 @@ func triggerMessage(call *Call, request source, payload fields) string {
 	}
 
 	request.choose(payload, trigger, trigger, values)
-	request.evse(payload)
+
+	lowest := int64(firstEVSE)
+	if message == "StatusNotification" {
+		// "A request for a statusNotification for connectorId 0 is a request
+		// for the status of the Charge Point" (section 5.17).
+		lowest = wholeStation
+	}
+
+	request.evse(payload, lowest)
 
 	return action
 }

@@ -43,8 +43,9 @@ func certificateChain(asked any) func(fields) fields {
 }
 
 // compositeSchedule returns the answer to GetCompositeSchedule.conf (section
-// 6.22) with a CompositeScheduleType. The startSchedule and the minChargingRate
-// of OCPP 1.6 have no place there. The caller sees them in the exchange.
+// 6.22) with a CompositeScheduleType. The minChargingRate of OCPP 1.6 has no
+// place there. The caller sees it in the exchange. The answer has no
+// startSchedule (errata v4.0, item 3.57).
 func compositeSchedule(answer fields) fields {
 	result := fields{status: answer[status]}
 
@@ -53,7 +54,6 @@ func compositeSchedule(answer fields) fields {
 		return result
 	}
 
-	delete(schedule, "startSchedule")
 	delete(schedule, "minChargingRate")
 
 	for name, name16 := range map[string]string{

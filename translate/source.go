@@ -227,8 +227,8 @@ func (s source) integer(target fields, name string) {
 
 // evse moves an EVSEType to a connectorId. An OCPP 1.6 station numbers its
 // connectors from 1 (section 3.8), and each one charges one EV at a time, as an
-// EVSE does.
-func (s source) evse(target fields) {
+// EVSE does. lowest is the lowest id that the message allows.
+func (s source) evse(target fields, lowest int64) {
 	evse, given := s.object("evse")
 	if !given {
 		return
@@ -237,7 +237,7 @@ func (s source) evse(target fields) {
 	connector := as[json.Number](evse.take("id"))
 
 	number, err := connector.Int64()
-	if err == nil && number < firstEVSE {
+	if err == nil && number < lowest {
 		evse.fail("id", errEVSE)
 	}
 

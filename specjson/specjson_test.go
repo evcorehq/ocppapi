@@ -16,6 +16,7 @@ import (
 	"github.com/evcorehq/ocppapi/data"
 	"github.com/evcorehq/ocppapi/events"
 	events16 "github.com/evcorehq/ocppapi/ocpp16/events"
+	"github.com/evcorehq/ocppapi/ocpp21/messages"
 	"github.com/evcorehq/ocppapi/ocpp21/types"
 	"github.com/evcorehq/ocppapi/specjson"
 	"google.golang.org/protobuf/proto"
@@ -395,6 +396,38 @@ func TestUnmarshal_dateTime(t *testing.T) {
 			t.Errorf("%s: got %v, %v", text, request.GetTimestamp(), err)
 		}
 	}
+}
+
+// RFC 3339 allows second 60 for a leap second (section 5.7). A station may send
+// it, and a Timestamp has no such second. A caller must be exact.
+func TestUnmarshal_leapSecond(t *testing.T) {
+	t.Parallel()
+
+	const nextYear = 1483228800
+
+	for text, isDateTime := range map[string]bool{
+		"2016-12-31T23:59:60Z":      true,
+		"2017-01-01T00:59:60+01:00": true,
+		"2016-12-31T23:60:00Z":      false,
+		"2016-12-31T23:59:61Z":      false,
+		"2016-12-30T23:59:60Z":      false,
+		"2017-01-01T24:59:60Z":      false,
+	} {
+		event := new(messages.TransactionEventRequest)
+
+		err := specjson.Unmarshal([]byte(
+			`{"eventType":"Started","timestamp":"`+text+`",`+
+				`"triggerReason":"CablePluggedIn","seqNo":0,`+
+				`"transactionInfo":{"transactionId":"T1"}}`,
+		), event)
+		if (err == nil) != isDateTime ||
+			isDateTime && event.GetTimestamp().GetSeconds() != nextYear {
+			t.Errorf("%s: got %v, %v", text, event.GetTimestamp(), err)
+		}
+	}
+
+	checkRefused(t, new(command.AFRRSignalRequest),
+		timed("2016-12-31T23:59:60Z"), timestamp)
 }
 
 // Unmarshal clears the message first, also when it then finds an error.

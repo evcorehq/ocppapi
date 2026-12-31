@@ -339,6 +339,12 @@ func calls16() []sent {
 			`{"connectorId":1,"requestedMessage":"MeterValues"}`, nil,
 		},
 		{
+			"status of the Charge Point (section 5.17)", "TriggerMessage",
+			`{"requestedMessage":"StatusNotification","evse":{"id":0}}`,
+			"TriggerMessage",
+			`{"connectorId":0,"requestedMessage":"StatusNotification"}`, nil,
+		},
+		{
 			"unlock", "UnlockConnector", `{"evseId":2,"connectorId":1}`,
 			"UnlockConnector", `{"connectorId":2}`, nil,
 		},

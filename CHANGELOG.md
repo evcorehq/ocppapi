@@ -15,6 +15,12 @@ with the section names of Conventional Changelog. The project follows
   of a command got INTERNAL.
 - `translate` accepts a number that a float64 cannot hold, such as `1e400`. A
   decimal of OCPP has no such limit.
+- `specjson` reads a leap second in a message of a station, such as
+  `2016-12-31T23:59:60Z`, as the start of the next minute (RFC 3339, section
+  5.7). It was an error, so the engine could not save a TransactionEvent with
+  one (J02.FR.19).
+- `translate` accepts `evse.id` 0 in a TriggerMessage for StatusNotification:
+  the status of the Charge Point (OCPP 1.6, section 5.17).
 
 ### Documentation
 
