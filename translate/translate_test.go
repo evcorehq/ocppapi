@@ -304,6 +304,10 @@ func refusals() []refused {
 			`{"requestedMessage":"TransactionEvent"}`, "requestedMessage",
 		},
 		{
+			"meter values of the Charge Point", v16, "TriggerMessage",
+			`{"requestedMessage":"MeterValues","evse":{"id":0}}`, "evse.id",
+		},
+		{
 			"customTrigger", v16, "TriggerMessage",
 			`{"requestedMessage":"CustomTrigger","customTrigger":"x"}`,
 			"requestedMessage",
@@ -763,7 +767,7 @@ func answers16() []answered {
 			`{"status":"Accepted","connectorId":1,` +
 				`"scheduleStart":"2026-12-29T10:00:00Z","chargingSchedule":` +
 				`{"duration":60,"chargingRateUnit":"A","minChargingRate":6,` +
-				`"startSchedule":"2026-12-29T10:00:00Z",` + periods + `}}`,
+				periods + `}}`,
 			`"schedule":{"chargingRateUnit":"A",` + periods +
 				`,"duration":60,"evseId":1,` +
 				`"scheduleStart":"2026-12-29T10:00:00Z"},"status":"Accepted"`,

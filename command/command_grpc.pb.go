@@ -262,9 +262,8 @@ type CommandServiceClient interface {
 	// (OCPP 2.1, Messages, section 1.28).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
-	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule
-	// and the minChargingRate of its answer have no place in schedule. They are
-	// in exchange.
+	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The
+	// minChargingRate of its answer has no place in schedule. It is in exchange.
 	GetCompositeSchedule(ctx context.Context, in *GetCompositeScheduleRequest, opts ...grpc.CallOption) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the station for the values of configuration keys
 	// (OCPP 1.6, section 5.8).
@@ -462,7 +461,9 @@ type CommandServiceClient interface {
 	// BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,
 	// Heartbeat, MeterValues and StatusNotification. The engine refuses any other
 	// trigger. SignedFirmwareStatusNotification has the name
-	// FirmwareStatusNotification in the Security Whitepaper.
+	// FirmwareStatusNotification in the Security Whitepaper. In OCPP 1.6, evse.id
+	// is the connectorId. It can be 0 for StatusNotification: the status of the
+	// Charge Point.
 	TriggerMessage(ctx context.Context, in *TriggerMessageRequest, opts ...grpc.CallOption) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).
@@ -1269,9 +1270,8 @@ type CommandServiceServer interface {
 	// (OCPP 2.1, Messages, section 1.28).
 	//
 	// OCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule
-	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule
-	// and the minChargingRate of its answer have no place in schedule. They are
-	// in exchange.
+	// (section 5.7). In OCPP 1.6, evseId is the connectorId. The
+	// minChargingRate of its answer has no place in schedule. It is in exchange.
 	GetCompositeSchedule(context.Context, *GetCompositeScheduleRequest) (*GetCompositeScheduleResponse, error)
 	// GetConfiguration asks the station for the values of configuration keys
 	// (OCPP 1.6, section 5.8).
@@ -1469,7 +1469,9 @@ type CommandServiceServer interface {
 	// BootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,
 	// Heartbeat, MeterValues and StatusNotification. The engine refuses any other
 	// trigger. SignedFirmwareStatusNotification has the name
-	// FirmwareStatusNotification in the Security Whitepaper.
+	// FirmwareStatusNotification in the Security Whitepaper. In OCPP 1.6, evse.id
+	// is the connectorId. It can be 0 for StatusNotification: the status of the
+	// Charge Point.
 	TriggerMessage(context.Context, *TriggerMessageRequest) (*TriggerMessageResponse, error)
 	// UnlockConnector sends UnlockConnectorRequest to the station (OCPP 2.1,
 	// Messages, section 1.86).

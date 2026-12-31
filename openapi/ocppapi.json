@@ -1751,7 +1751,7 @@
           "Command"
         ],
         "summary": "GetCompositeSchedule",
-        "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station\n(OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule\n(section 5.7). In OCPP 1.6, evseId is the connectorId. The startSchedule\nand the minChargingRate of its answer have no place in schedule. They are\nin exchange.",
+        "description": "GetCompositeSchedule sends GetCompositeScheduleRequest to the station\n(OCPP 2.1, Messages, section 1.28).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets GetCompositeSchedule\n(section 5.7). In OCPP 1.6, evseId is the connectorId. The\nminChargingRate of its answer has no place in schedule. It is in exchange.",
         "operationId": "GetCompositeSchedule",
         "parameters": [
           {
@@ -3500,7 +3500,7 @@
           "Command"
         ],
         "summary": "TriggerMessage",
-        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,\nsection 5.5) carries LogStatusNotification, SignChargingStationCertificate\nand SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries\nBootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,\nHeartbeat, MeterValues and StatusNotification. The engine refuses any other\ntrigger. SignedFirmwareStatusNotification has the name\nFirmwareStatusNotification in the Security Whitepaper.",
+        "description": "TriggerMessage sends TriggerMessageRequest to the station (OCPP 2.1,\nMessages, section 1.85).\n\nOCPP 1.6, 2.0.1 and 2.1. An OCPP 1.6 station gets TriggerMessage or\nExtendedTriggerMessage. ExtendedTriggerMessage (Security Whitepaper,\nsection 5.5) carries LogStatusNotification, SignChargingStationCertificate\nand SignedFirmwareStatusNotification. TriggerMessage (section 5.17) carries\nBootNotification, DiagnosticsStatusNotification, FirmwareStatusNotification,\nHeartbeat, MeterValues and StatusNotification. The engine refuses any other\ntrigger. SignedFirmwareStatusNotification has the name\nFirmwareStatusNotification in the Security Whitepaper. In OCPP 1.6, evse.id\nis the connectorId. It can be 0 for StatusNotification: the status of the\nCharge Point.",
         "operationId": "TriggerMessage",
         "parameters": [
           {
