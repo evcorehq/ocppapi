@@ -3,10 +3,13 @@
 package specjson_test
 
 import (
+	"errors"
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/evcorehq/ocppapi/command"
+	"github.com/evcorehq/ocppapi/ocpp21/messages"
 	"github.com/evcorehq/ocppapi/ocpp21/types"
 	"github.com/evcorehq/ocppapi/specjson"
 )
@@ -84,6 +87,60 @@ func readScheduled(
 	return schedules
 }
 
+// A leap second is one in UTC, so the offset counts before it goes: "the
+// seconds field can have the value "60" at the end of months in which a leap
+// second occurs" (RFC 3339, section 5.7). Its local time is the last second of
+// the minute.
+func TestUnmarshal_localLeapSecond(t *testing.T) {
+	t.Parallel()
+
+	for start, want := range map[string]string{
+		"2017-01-01T00:59:60+01:00":   "2017-01-01T00:59:59Z",
+		"2017-01-01T00:59:60.9+01:00": "2017-01-01T00:59:59.9Z",
+		"2016-12-31T23:59:60z":        "2017-01-01T00:00:00Z",
+	} {
+		got, err := readReported(start)
+		if err != nil || got != want {
+			t.Errorf("%s: got %s, %v; want %s", start, got, err, want)
+		}
+	}
+
+	// The end of this July in UTC was two hours later.
+	got, err := readReported("2026-07-31T23:59:60+02:00")
+	if err == nil {
+		t.Errorf("no leap second: got %s, want an error", got)
+	}
+}
+
+var errNoSchedule = errors.New("no charging schedule")
+
+// readReported returns the startSchedule, a local time, that a station reported
+// as start.
+func readReported(start string) (string, error) {
+	const reported = `{"requestId":1,"chargingLimitSource":"CSO",` +
+		`"evseId":1,"chargingProfile":[{"id":1,"stackLevel":0,` +
+		`"chargingProfilePurpose":"TxDefaultProfile",` +
+		`"chargingProfileKind":"Absolute","chargingSchedule":[{"id":1,` +
+		`"chargingRateUnit":"W","useLocalTime":true,"startSchedule":"%s",` +
+		`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1}]}]}]}`
+
+	report := new(messages.ReportChargingProfilesRequest)
+
+	err := specjson.Unmarshal(fmt.Appendf(nil, reported, start), report)
+	if err != nil {
+		return "", fmt.Errorf("read the report: %w", err)
+	}
+
+	for _, profile := range report.GetChargingProfile() {
+		for _, schedule := range profile.GetChargingSchedule() {
+			return schedule.GetStartSchedule().AsTime().
+				Format(time.RFC3339Nano), nil
+		}
+	}
+
+	return "", errNoSchedule
+}
+
 // A local time must have the form of a dateTime too.
 func TestUnmarshal_wrongLocalTime(t *testing.T) {
 	t.Parallel()
@@ -91,6 +148,7 @@ func TestUnmarshal_wrongLocalTime(t *testing.T) {
 	for _, start := range []string{
 		"2026-07-25T10:00:00+25:00", "2026-07-25T10:00:00",
 		"2026-07-32T10:00:00+02:00", "10:00:00Z",
+		"2026-07-31T23:59:60+02:00",
 	} {
 		checkRefused(t, new(command.SetChargingProfileRequest),
 			fmt.Sprintf(scheduled, start, `,"useLocalTime":true`),
