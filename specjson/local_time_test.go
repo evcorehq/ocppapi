@@ -54,8 +54,11 @@ func readScheduled(
 ) []*types.ChargingScheduleType {
 	t.Helper()
 
-	// validFrom is 2026-06-30T22:00:00Z.
-	const validFrom = 1782856800
+	const (
+		// validFrom is 2026-06-30T22:00:00Z.
+		validFrom = 1782856800
+		count     = 1
+	)
 
 	request := new(command.SetChargingProfileRequest)
 
@@ -73,7 +76,12 @@ func readScheduled(
 		t.Errorf("%s: validFrom: got %d, want %d", more, got, validFrom)
 	}
 
-	return profile.GetChargingSchedule()
+	schedules := profile.GetChargingSchedule()
+	if len(schedules) != count {
+		t.Fatalf("%s: got %d schedules, want %d", more, len(schedules), count)
+	}
+
+	return schedules
 }
 
 // A local time must have the form of a dateTime too.
