@@ -34,6 +34,10 @@ const (
 	lastSecond  = 253402300799
 	// untilSecond is as long as a dateTime before its second.
 	untilSecond = "2016-12-31T23:59:"
+	// leapSecond is the second of a leap second, and lastOfMinute the one
+	// before it.
+	leapSecond   = "60"
+	lastOfMinute = "59"
 	// useLocalTime is the field of a ChargingScheduleType that makes its
 	// dateTime fields local times of the Charging Station.
 	useLocalTime = "useLocalTime"
@@ -136,7 +140,7 @@ func (r reader) fromObject(
 	fields := message.Descriptor().Fields()
 
 	if string(object[useLocalTime]) == "true" {
-		dropOffsets(fields, object)
+		r.dropOffsets(fields, object)
 	}
 
 	for _, name := range slices.Sorted(maps.Keys(object)) {
@@ -152,26 +156,51 @@ func (r reader) fromObject(
 // dropOffsets writes the dateTime fields of the object as local times: "When
 // true, disregard time zone offset in dateTime fields of ChargingScheduleType"
 // (OCPP 2.1 Part 2, Datatypes, section 2.19). A Timestamp has no offset, so it
-// holds the hour of the text. A text that is no dateTime stays as it is.
-func dropOffsets(
+// holds the hour of the text.
+func (r reader) dropOffsets(
 	fields protoreflect.FieldDescriptors,
 	object map[string]json.RawMessage,
 ) {
 	for name, text := range object {
 		field := fields.ByJSONName(name)
-		if field == nil || field.Kind() != protoreflect.MessageKind ||
-			field.Message().FullName() != timestamp {
-			continue
-		}
-
-		value, err := scalar[string](text)
-		value = strings.ToUpper(value)
-
-		if err == nil && strictDateTime.MatchString(value) {
-			local := strictDateTime.ReplaceAllString(value, "${1}Z")
-			object[name] = json.RawMessage(strconv.Quote(local))
+		if field != nil && field.Kind() == protoreflect.MessageKind &&
+			field.Message().FullName() == timestamp {
+			object[name] = r.withoutOffset(text)
 		}
 	}
+}
+
+// withoutOffset returns a dateTime without its offset. A text that is no
+// dateTime with its offset stays as it is, so that the reader refuses it.
+func (r reader) withoutOffset(text json.RawMessage) json.RawMessage {
+	value, err := scalar[string](text)
+	value = strings.ToUpper(value)
+
+	if err != nil || !strictDateTime.MatchString(value) {
+		return text
+	}
+
+	_, err = r.parse(value)
+	if err != nil {
+		return text
+	}
+
+	return json.RawMessage(strconv.Quote(localTime(value)))
+}
+
+// localTime returns the dateTime value without its offset. The end of a month
+// in UTC is another minute in most local times. A leap second there becomes
+// second 59.
+func localTime(value string) string {
+	local := strictDateTime.ReplaceAllString(value, "${1}Z")
+
+	_, err := parseMoment(local)
+	if err != nil {
+		start, rest := local[:len(untilSecond)], local[len(untilSecond):]
+		local = start + lastOfMinute + strings.TrimPrefix(rest, leapSecond)
+	}
+
+	return local
 }
 
 // setMember sets the field to the value in text. field is nil when the message
@@ -393,12 +422,7 @@ func (r reader) fromDateTime(
 		return protoreflect.Value{}, errDateTime
 	}
 
-	parse := parseMoment
-	if r.ofCaller {
-		parse = parseCaller
-	}
-
-	moment, err := parse(value)
+	moment, err := r.parse(value)
 	if err != nil {
 		return protoreflect.Value{}, fmt.Errorf("%w: %w", errDateTime, err)
 	}
@@ -414,6 +438,15 @@ func (r reader) fromDateTime(
 	return protoreflect.ValueOfMessage(stamp.ProtoReflect()), nil
 }
 
+// parse returns the time of a dateTime that has the form of strictDateTime.
+func (r reader) parse(value string) (time.Time, error) {
+	if r.ofCaller {
+		return parseCaller(value)
+	}
+
+	return parseMoment(value)
+}
+
 // parseCaller returns the time of a caller, which must be exact.
 func parseCaller(value string) (time.Time, error) {
 	//nolint:wrapcheck // the caller wraps it.
@@ -425,8 +458,8 @@ func parseCaller(value string) (time.Time, error) {
 func parseMoment(value string) (time.Time, error) {
 	// strictDateTime puts the second at a fixed place.
 	start, rest := value[:len(untilSecond)], value[len(untilSecond):]
-	if after, isLeap := strings.CutPrefix(rest, "60"); isLeap {
-		return parseLeapSecond(start + "59" + after)
+	if after, isLeap := strings.CutPrefix(rest, leapSecond); isLeap {
+		return parseLeapSecond(start + lastOfMinute + after)
 	}
 
 	moment, err := parseCaller(value)
