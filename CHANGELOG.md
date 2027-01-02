@@ -11,8 +11,9 @@ with the section names of Conventional Changelog. The project follows
 ### Bug Fixes
 
 - `specjson` reads a leap second in a local time, such as
-  `2017-01-01T00:59:60+01:00`, as the last second of its minute. It refuses a
-  second 60 that is no leap second with its offset (RFC 3339, section 5.7).
+  `2017-01-01T00:59:60+01:00`, as the last second of its minute. At the end of
+  a month in the local time too, it stays the start of the next minute. `specjson`
+  refuses a second 60 that is no leap second with its offset (RFC 3339, section 5.7).
   Before, it did the opposite.
   ([#74](https://github.com/evcorehq/ocppapi/issues/74))
 - `specjson` keeps the hour of a `startSchedule` when `useLocalTime` is true. The
