@@ -16,7 +16,10 @@ message:
   "RESET_ENUM_TYPE_ON_IDLE".
 - A decimal is a number, with the digits of the caller.
 - A CustomDataType and an anyType are JSON values.
-- A dateTime is an RFC 3339 text.
+- A dateTime is an RFC 3339 text, and a Timestamp is its moment in UTC. The
+  startSchedule of a ChargingScheduleType with useLocalTime is a local time
+  without an offset: "10:00:00+02:00" and "10:00:00Z" are both a Timestamp of
+  10:00:00 UTC.
 
 [Unmarshal] is strict with a request of a caller, such as
 [github.com/evcorehq/ocppapi/command.ResetRequest]. It refuses a field and a
