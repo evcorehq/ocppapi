@@ -34,6 +34,9 @@ const (
 	lastSecond  = 253402300799
 	// untilSecond is as long as a dateTime before its second.
 	untilSecond = "2016-12-31T23:59:"
+	// useLocalTime is the field of a ChargingScheduleType that makes its
+	// dateTime fields local times of the Charging Station.
+	useLocalTime = "useLocalTime"
 	// firstDay is the first day of a month.
 	firstDay = 1
 )
@@ -55,7 +58,7 @@ var (
 // strictDateTime is the date-time of RFC 3339, section 5.6. The package time
 // takes a comma, an hour of one digit and an offset of a day too.
 var strictDateTime = regexp.MustCompile(
-	`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?` +
+	`^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?)` +
 		`(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$`,
 )
 
@@ -132,6 +135,10 @@ func (r reader) fromObject(
 
 	fields := message.Descriptor().Fields()
 
+	if string(object[useLocalTime]) == "true" {
+		dropOffsets(fields, object)
+	}
+
 	for _, name := range slices.Sorted(maps.Keys(object)) {
 		err = r.setMember(message, fields.ByJSONName(name), object[name])
 		if err != nil {
@@ -140,6 +147,31 @@ func (r reader) fromObject(
 	}
 
 	return r.checkRequired(fields, object)
+}
+
+// dropOffsets writes the dateTime fields of the object as local times: "When
+// true, disregard time zone offset in dateTime fields of ChargingScheduleType"
+// (OCPP 2.1 Part 2, Datatypes, section 2.19). A Timestamp has no offset, so it
+// holds the hour of the text. A text that is no dateTime stays as it is.
+func dropOffsets(
+	fields protoreflect.FieldDescriptors,
+	object map[string]json.RawMessage,
+) {
+	for name, text := range object {
+		field := fields.ByJSONName(name)
+		if field == nil || field.Kind() != protoreflect.MessageKind ||
+			field.Message().FullName() != timestamp {
+			continue
+		}
+
+		value, err := scalar[string](text)
+		value = strings.ToUpper(value)
+
+		if err == nil && strictDateTime.MatchString(value) {
+			local := strictDateTime.ReplaceAllString(value, "${1}Z")
+			object[name] = json.RawMessage(strconv.Quote(local))
+		}
+	}
 }
 
 // setMember sets the field to the value in text. field is nil when the message

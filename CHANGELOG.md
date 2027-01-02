@@ -8,6 +8,14 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `specjson` keeps the hour of a `startSchedule` when `useLocalTime` is true. The
+  spec says to disregard the offset then (OCPP 2.1 Part 2, Datatypes, section
+  2.19; K01.FR.90). Before, `10:00:00+02:00` became 08:00:00 UTC, which is
+  another local time.
+  ([#72](https://github.com/evcorehq/ocppapi/issues/72))
+
 ### Documentation
 
 - The testing guide names PostgreSQL 16, the oldest version that EVCore supports,
